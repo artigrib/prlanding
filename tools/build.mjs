@@ -131,7 +131,9 @@ const CONTENT = [
   // registry of open 3D-printable projects behind the curated catalogue (data/registry, tools/registry.mjs)
   { id: 'rejstrik', cs: 'katalog/rejstrik/', en: 'en/catalogue/registry/', nav: 'katalog' },
   // the full catalogue with filters; the home page shows a featured selection and links here
-  { id: 'katalog', cs: 'katalog/', en: 'en/catalogue/', nav: 'katalog' }
+  { id: 'katalog', cs: 'katalog/', en: 'en/catalogue/', nav: 'katalog' },
+  // news, AI connection, roadmap + waitlist and the meetup: moved off the home page so it carries only the SO-101 path
+  { id: 'novinky', cs: 'novinky/', en: 'en/news/', nav: null }
 ];
 const CONTENT_EN = Object.fromEntries(CONTENT.map(c => [c.cs, c.en]));
 
@@ -214,19 +216,14 @@ function assertEnglish(html, page) {
 /* ---------- one header menu for every page (home, kits, quiz, content pages, 404; CZ + EN) ----------
    path = the file being written (from the site root); root = '../' chain to the site root ('/' for 404.html). */
 const NAV = {
-  cs: [['sim', 'sim/so101/', 'Simulace'], ['plan', 'plan/so101/', 'Plán nákupu'], ['katalog', '#katalog', 'Katalog'], ['navody', 'navody/', 'Návody'], ['skoly', 'pro-skoly/', 'Pro školy']],
-  en: [['sim', 'sim/so101/?lang=en', 'Simulation'], ['plan', 'en/plan/so101/', 'Parts plan'], ['katalog', 'en/#katalog', 'Projects'], ['navody', 'en/guides/', 'Guides'], ['skoly', 'en/for-schools/', 'For schools']]
+  cs: [['sim', 'sim/so101/', 'Simulace'], ['plan', 'plan/so101/', 'Plán nákupu'], ['stavba', 'navody/so101-sestaveni/', 'Návod ke stavbě']],
+  en: [['sim', 'sim/so101/?lang=en', 'Simulation'], ['plan', 'en/plan/so101/', 'Parts plan'], ['stavba', 'en/guides/so101-assembly/', 'Build guide']]
 };
+// the header menu carries only the SO-101 path (try -> buy -> build); everything else is linked from the footer
 function siteNav(path, root) {
   const L = path.startsWith('en/') ? 'en' : 'cs';
-  const home = path === 'index.html' || path === 'en/index.html';
-  const cur = /^(navody|en\/guides)\//.test(path) ? 'navody' : /^(pro-skoly|en\/for-schools)\//.test(path) ? 'skoly' : /^(en\/)?plan\/so101\//.test(path) ? 'plan' : '';
-  // the registry sits inside the catalogue section, but the Katalog link points at the home page: "true", not "page"
-  const inCat = /^(katalog|en\/catalogue)\//.test(path);
-  const links = NAV[L].map(([k, h, t]) => {
-    const href = home && k === 'katalog' ? '#katalog' : k === 'katalog' && L === 'cs' ? (root || './') + h : root + h;
-    return `<a href="${href}"${home && k === 'katalog' ? ' data-sec="katalog"' : ''}${k === cur ? ' aria-current="page"' : k === 'katalog' && inCat ? ' aria-current="true"' : ''}>${t}</a>`;
-  }).join('');
+  const cur = /^(navody\/so101-sestaveni|en\/guides\/so101-assembly)\//.test(path) ? 'stavba' : /^(en\/)?plan\/so101\//.test(path) ? 'plan' : '';
+  const links = NAV[L].map(([k, h, t]) => `<a href="${root + h}"${k === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   return `<nav class="nav" aria-label="${L === 'en' ? 'Main menu' : 'Hlavní menu'}">${links}</nav>`;
 }
 function withNav(path, html, root) {
@@ -386,17 +383,6 @@ function kitPage(r0, L) {
 }
 for (const r of R) { kitPage(r, 'cs'); kitPage(r, 'en'); }
 
-// home hero: "what's new" strip = the newest item of the home news list (N° Co je nového) that leads to the SO-101 path
-// (the SO-101 sim or a buying plan), so the strip never pulls visitors off the main path; no such item = no strip
-function heroNew(html) {
-  const list = /<!--news-->([\s\S]*?)<!--\/news-->/.exec(html);
-  if (!list) throw new Error('index.html: news list not found for the hero strip');
-  for (const m of list[1].matchAll(/<li><time datetime="([^"]+)">([^<]+)<\/time><span><b>([^<]+)<\/b>[\s\S]*?<\/span><a href="([^"]+)">/g)) {
-    if (!/^(sim\/so101\/|plan\/)/.test(m[4])) continue;
-    return `<a class="hero-new" href="${m[4]}" data-cta="hero-new"><span class="hero-new-k">Novinka</span><time datetime="${m[1]}">${m[2]}</time><b>${m[3]}</b><span aria-hidden="true">→</span></a>`;
-  }
-  return '';
-}
 // home hero: SO-101 facts under the buttons, all from data/components/so101.json through plan-core (the plan page's
 // own numbers): the default plan (a pair, parts printed yourself) landed total + oldest price check, one arm (the
 // default follower), delivery, print + work hours. Prices in € only: the CZK rate in the data is an assumption, not a source.
@@ -506,71 +492,42 @@ ${figOut}
 }
 // home: catalogue cards in the static HTML (scripts re-render the same cards with filters)
 const NROBOTS = R.filter(r => r.cat !== 'lab').length;   // the "N robotů" heading counts robots, not lab devices (same rule in app.js)
-const cards = R.map((r, i) => `<a class="card" href="sada/${r.id}/"><div class="tile"><span class="tag${r.preparing ? ' tag-p' : ''}">${r.preparing ? 'Připravujeme' : 'Postavte si'}</span><img src="img/${r.id}_white.jpg" alt="${esc(r.alt)}" loading="lazy" width="1200" height="900"></div>` +
-  `<span class="card-meta"><span class="mono" style="color:var(--ink)">${no(i)}</span><span class="mono">${esc(r.preparing ? 'Připravujeme' : r.level)}</span></span>` +
-  `<span><h3>${esc(r.name)}</h3><span class="type">${esc(r.type)}</span></span><span class="spec1">${r.card.map(c => esc(c[1])).join(' · ')}</span>` +
-  `<p class="desc">${esc(r.short)}</p><span class="go">Detail projektu <span aria-hidden="true">→</span></span></a>`).join('\n');
 // showcases (PR_SHOWCASE): open projects we present but do not sell; the card links to the simulation, no kit page
 const showCard = (r, L) => `<a class="card card-show" href="sim/${r.sim}/" data-showcase="${r.id}"><div class="tile"><span class="tag tag-s">${L === 'en' ? 'Showcase' : 'Ukázka'}</span><img src="img/${r.id}_poster.jpg" alt="${esc(r.alt)}" loading="lazy" width="1200" height="900"></div>` +
   `<span class="card-meta"><span class="mono" style="color:var(--ink)">OH</span><span class="mono">${L === 'en' ? 'Open hardware' : 'Otevřený hardware'}</span></span>` +
   `<span><h3>${esc(r.name)}</h3><span class="type">${esc(r.type)}</span></span><span class="spec1">${r.card.map(c => esc(c[1])).join(' · ')}</span>` +
   `<p class="desc">${esc(r.short)} <span class="mono-s">${esc(r.notAffiliated)}</span></p><span class="go">${L === 'en' ? 'Try it in the simulator' : 'Vyzkoušet v simulaci'} <span aria-hidden="true">→</span></span></a>`;
-// home catalogue = three SO-101 family projects; the whole catalogue (filters, all cards) is katalog/
-const FEATURED = ['so101', 'lekiwi', 'so102'];
-for (const id of FEATURED) if (!R.some(r => r.id === id)) throw new Error('FEATURED: unknown kit ' + id);
 const NLAB = R.length - NROBOTS;
 const czPl = (n, one, few, many) => n === 1 ? one : n >= 2 && n <= 4 ? few : many;
 // "24 robotů a 4 laboratorní přístroje": counted from data.js (same rule as the filters: cat 'lab' = lab device)
 const catCount = L => L === 'en'
   ? `${NROBOTS} robots${NLAB ? ` and ${NLAB} lab instrument${NLAB === 1 ? '' : 's'}` : ''}`
   : `${NROBOTS} ${czPl(NROBOTS, 'robot', 'roboti', 'robotů')}${NLAB ? ` a ${NLAB} ${czPl(NLAB, 'laboratorní přístroj', 'laboratorní přístroje', 'laboratorních přístrojů')}` : ''}`;
-const catHead = L => L === 'en' ? `${catCount('en')}.` : `${catCount('cs')}.`;
-const catAll = L => `<!--cat-all--><p class="cat-all"><a class="btn btn-o" href="katalog/" data-cta="catalogue">${L === 'en' ? `Full catalogue (${R.length})` : `Celý katalog (${R.length})`} <span aria-hidden="true">→</span></a></p><!--/cat-all-->`;
-// news: every item folds into one closed <details> "Všechny novinky (n)" (works without JS); all items stay in the
-// region so heroNew() and the tests can read them; idempotent: all items are re-read each build
-function foldNews(html, L) {
-  const m = /<!--news-->([\s\S]*?)<!--\/news-->/.exec(html);
-  if (!m) throw new Error('index.html: news region not found');
-  const items = m[1].match(/<li>[\s\S]*?<\/li>/g) || [];
-  if (items.length < 1) throw new Error('index.html: news region has no items');
-  return html.replace(m[0], () => `<!--news-->\n<details class="a4 news-more"><summary>${L === 'en' ? `All updates (${items.length})` : `Všechny novinky (${items.length})`}</summary>\n<ol class="news" reversed>\n${items.join('\n')}\n</ol>\n</details>\n<!--/news-->`);
-}
+// footer of every generated page: the secondary pages that are not part of the SO-101 path
+const FOOT = {
+  cs: [['katalog/', 'Katalog projektů'], ['pro-skoly/', 'Pro školy'], ['navody/', 'Návody'], ['novinky/', 'Novinky a plány'], ['sim/arena/', 'Bojová aréna'], ['navody/licence-open-source-hardwaru/', 'Licence']],
+  en: [['en/catalogue/', 'Project catalogue'], ['en/for-schools/', 'For schools'], ['en/guides/', 'Guides'], ['en/news/', 'News and plans'], ['sim/arena/?lang=en', 'Combat arena'], ['en/guides/open-source-hardware-licences/', 'Licences']]
+};
+const footLinks = (L, root) => `<nav class="foot-links" aria-label="${L === 'en' ? 'More pages' : 'Další stránky'}">${FOOT[L].map(([h, t]) => `<a href="${root}${h}">${t}</a>`).join('')}</nav>`;
 let home = read('index.html');
-home = foldNews(home, 'cs');
-home = home.replace(/<div class="cards" id="cards">[\s\S]*?<\/div><!--\/cards-->|<div class="cards" id="cards"><\/div>/, `<div class="cards" id="cards">\n${cards.split('\n').filter((c, i) => FEATURED.includes(R[i].id)).join('\n')}\n</div><!--/cards-->`)
-  .replace(/<!--cat-h-->[\s\S]*?<!--\/cat-h-->/, () => `<!--cat-h-->${catHead('cs')}<!--/cat-h-->`)
-  .replace(/<!--cat-all-->[\s\S]*?<!--\/cat-all-->/, () => catAll('cs'))
-  .replace(/<noscript><p>Pro katalog zapněte JavaScript[\s\S]*?<\/noscript>\n?/, '')
-  .replace(/id="robot-count">\d+</, `id="robot-count">${NROBOTS}<`).replace(/id="robot-count2">\d+</, `id="robot-count2">${NROBOTS}<`);
-if (!home.includes('<!--/cards-->') || !home.includes('<p class="cat-all">') || !home.includes('<details class="a4 news-more">')) throw new Error('index.html: cards, cat-all or news placeholder not found');
-// catalogue -> registry link (the registry page links back to #katalog)
-const regLink = L => `<!--registry-link--><p class="reg-link"><a href="katalog/rejstrik/" data-cta="registry">${L === 'en' ? `All ${REG.records.length} printable projects in the registry` : `Všech ${REG.records.length} tisknutelných projektů v rejstříku`} <span aria-hidden="true">→</span></a></p><!--/registry-link-->`;
-if (!/<!--registry-link-->[\s\S]*?<!--\/registry-link-->/.test(home)) throw new Error('index.html: registry-link placeholder not found');
-home = home.replace(/<!--registry-link-->[\s\S]*?<!--\/registry-link-->/, () => regLink('cs'));
-home = home.replace(/<!--hero-new-->[\s\S]*?<!--\/hero-new-->/, `<!--hero-new-->${heroNew(home)}<!--/hero-new-->`)
-  .replace(/<!--build-tl-->[\s\S]*?<!--\/build-tl-->/, `<!--build-tl-->\n${buildTimeline('cs')}\n<!--/build-tl-->`)
+home = home.replace(/<!--build-tl-->[\s\S]*?<!--\/build-tl-->/, `<!--build-tl-->\n${buildTimeline('cs')}\n<!--/build-tl-->`)
   .replace(/<!--hero-facts-->[\s\S]*?<!--\/hero-facts-->/, () => `<!--hero-facts-->${heroFacts('cs')}<!--/hero-facts-->`);
 home = fillPhotos(home, 'cs');
 home = homeMeta(home, 'cs');
-if (!home.includes('<!--/hero-new-->') || !home.includes('<!--/build-tl-->') || !home.includes('<dl class="hero-facts"')) throw new Error('index.html: hero-new or build-tl placeholder not found');
+home = home.replace(/<!--foot-links-->[\s\S]*?<!--\/foot-links-->/, () => `<!--foot-links-->${footLinks('cs', '')}<!--/foot-links-->`);
+if (!home.includes('<!--/build-tl-->') || !home.includes('<dl class="hero-facts"')) throw new Error('index.html: build-tl or hero-facts placeholder not found');
+// the home page carries only the SO-101 path; these blocks moved to novinky/, katalog/ and the footer
+for (const id of ['arena', 'ai', 'novinky', 'pripravujeme', 'katalog', 'skoly', 'komunita', 'licence']) if (home.includes(`<section id="${id}"`)) throw new Error(`index.html: section #${id} is back on the home page; it belongs off the main path`);
 // Czech home gets its hreflang pair + switcher; the English home is rendered from it
-if (home.includes('<!--/cards-->')) {
+{
   home = wireI18n(setAlternates(home, '', 'en/'), 'cs', 'index.html', '', 'en/', '');
-  const enCards = W.en.PR_ROBOTS.map((r, i) => `<a class="card" href="sada/${r.id}/"><div class="tile"><span class="tag${r.preparing ? ' tag-p' : ''}">${r.preparing ? 'Připravujeme' : 'Postavte si'}</span><img src="img/${r.id}_white.jpg" alt="${esc(r.alt)}" loading="lazy" width="1200" height="900"></div>` +
-    `<span class="card-meta"><span class="mono" style="color:var(--ink)">${no(i)}</span><span class="mono">${esc(r.preparing ? 'Připravujeme' : r.level)}</span></span>` +
-    `<span><h3>${esc(r.name)}</h3><span class="type">${esc(r.type)}</span></span><span class="spec1">${r.card.map(c => esc(c[1])).join(' · ')}</span>` +
-    `<p class="desc">${esc(r.short)}</p><span class="go">Detail projektu <span aria-hidden="true">→</span></span></a>`).join('\n');
   const page = 'en/', root = '../';
   const meta = (re, v) => en => en.replace(re, v);
   let en = home
     .replace('<html lang="cs">', '<html lang="en">')
-    .replace(/<div class="cards" id="cards">[\s\S]*?<\/div><!--\/cards-->/, `<div class="cards" id="cards">\n${enCards.split('\n').filter((c, i) => FEATURED.includes(W.en.PR_ROBOTS[i].id)).join('\n')}\n</div><!--/cards-->`)
-    .replace(/<!--cat-h-->[\s\S]*?<!--\/cat-h-->/, () => `<!--cat-h-->${catHead('en')}<!--/cat-h-->`)
-    .replace(/<!--cat-all-->[\s\S]*?<!--\/cat-all-->/, () => catAll('en'))
-    .replace(/<summary>Všechny novinky \((\d+)\)<\/summary>/, '<summary>All updates ($1)</summary>')
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE}en/">`)
     .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Try a robot in your browser, then build it">')
-    .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Free SO-101 arm simulation and a combat robot arena in your browser. Open-source robots: what to buy and where, a build guide and LeRobot practice on a virtual arm.">')
+    .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Try the SO-101 robot arm free in a browser simulation. Then find out which parts to buy and where, and build it with the guide.">')
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${SITE}en/">`)
     .replace(/<meta property="og:image:alt" content="[^"]*">/, '<meta property="og:image:alt" content="The simulated SO-101 robot arm carrying a cube into a bowl">')
     .replace('<meta property="og:locale" content="cs_CZ">', '<meta property="og:locale" content="en_GB">')
@@ -578,7 +535,7 @@ if (home.includes('<!--/cards-->')) {
     .replace(/<body data-page="home"/, `<body data-page="home" data-root="${root}"`);
   en = fillPhotos(en, 'en');
   en = homeMeta(en, 'en');
-  en = en.replace(/<!--registry-link-->[\s\S]*?<!--\/registry-link-->/, () => regLink('en'));
+  en = en.replace(/<!--foot-links-->[\s\S]*?<!--\/foot-links-->/, () => `<!--foot-links-->${footLinks('en', '../')}<!--/foot-links-->`);
   en = en.replace(/<!--build-tl-->[\s\S]*?<!--\/build-tl-->/, `<!--build-tl-->\n${buildTimeline('en')}\n<!--/build-tl-->`)
     .replace(/<!--hero-facts-->[\s\S]*?<!--\/hero-facts-->/, () => `<!--hero-facts-->${heroFacts('en')}<!--/hero-facts-->`);
   en = wireI18n(en, 'en', page, '', page, '').replace(/<script src="assets\/data\.js"><\/script>/, m => m + '\n<script src="assets/data.en.js"></script>');
@@ -737,7 +694,7 @@ ${body.trim()}
 <footer class="wrap site-f">
 <div class="g">
 <div class="a1" style="color:var(--ink)">printedrobotics.cz</div>
-<div class="a4s">${en ? 'Prague' : 'Praha'} · <a href="${root}${en ? 'en/for-schools/' : 'pro-skoly/'}">${en ? 'For schools' : 'Pro školy'}</a> · <a href="${root}${en ? 'en/guides/' : 'navody/'}">${en ? 'Guides' : 'Návody'}</a> <span id="footer-contact"></span></div>
+<div class="a4s">${en ? 'Prague' : 'Praha'} <span id="footer-contact"></span>${footLinks(L, root)}</div>
 <div class="a10">${en ? 'All projects belong to their authors. Simulation footage is labelled as such.' : 'Všechny projekty patří svým autorům. Záznamy ze simulace jsou tak označené.'}</div>
 </div>
 </footer>

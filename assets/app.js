@@ -210,7 +210,8 @@
 
   /* ---------- home ---------- */
   if (page === 'home') {
-    $('#lic-body').innerHTML = window.PR_LICENSES.map(function (l) {
+    // the licence table left the home page (see navody/licence-open-source-hardwaru/); fill it only where it exists
+    if ($('#lic-body')) $('#lic-body').innerHTML = window.PR_LICENSES.map(function (l) {
       return '<tr><th scope="row">' + l[0] + '</th><td><span class="mk ' + l[1] + '" aria-hidden="true"></span>' + l[2] + '</td><td class="ink2">' + l[3] + '</td></tr>';
     }).join('');
     // active section in nav
