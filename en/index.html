@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="printedrobotics.cz">
 <meta property="og:title" content="Try a robot in your browser, then build it">
-<meta property="og:description" content="Free SO-101 arm simulation and a combat robot arena in your browser. Open-source robots: what to buy and where, a build guide and LeRobot practice on a virtual arm.">
+<meta property="og:description" content="Try the SO-101 robot arm free in a browser simulation. Then find out which parts to buy and where, and build it with the guide.">
 <meta property="og:url" content="https://printedrobotics.cz/en/">
 <meta property="og:image" content="https://printedrobotics.cz/assets/media/og-home.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -43,7 +43,7 @@
 <header class="site-h" id="site-h">
 <div class="wrap"><div class="hbar">
 <div class="brand"><i aria-hidden="true"></i><a href="../en/">printedrobotics</a><!--lang-sw--><span class="lang-sw"><a href="../" hreflang="cs" lang="cs" data-lang="cs" title="Čeština">CZ</a><span class="sep" aria-hidden="true">/</span><span aria-current="true" lang="en" title="English">EN</span></span><!--/lang-sw--></div>
-<nav class="nav" aria-label="Main menu"><a href="../sim/so101/?lang=en">Simulation</a><a href="../en/plan/so101/">Parts plan</a><a href="#katalog" data-sec="katalog">Projects</a><a href="../en/guides/">Guides</a><a href="../en/for-schools/">For schools</a></nav>
+<nav class="nav" aria-label="Main menu"><a href="../sim/so101/?lang=en">Simulation</a><a href="../en/plan/so101/">Parts plan</a><a href="../en/guides/so101-assembly/">Build guide</a></nav>
 <a class="pill" href="../en/plan/so101/"><span class="pill-l">SO-101 parts plan</span><span class="pill-s">Parts plan</span> <span aria-hidden="true">→</span></a>
 </div></div>
 </header>
@@ -52,7 +52,6 @@
 <section id="top" class="wrap hero" aria-labelledby="hero-h">
 <div class="hero-grid">
 <div class="hero-text">
-<!--hero-new--><a class="hero-new" href="../sim/so101/?lang=en" data-cta="hero-new"><span class="hero-new-k">New</span><time datetime="2026-10-29">29 Oct 2026</time><b>Control the simulation with AI</b><span aria-hidden="true">→</span></a><!--/hero-new-->
 <h1 class="hero-h1" id="hero-h">
 <span>Build your own SO-101 robot arm.</span>
 <span class="hero-h1-3">Try it in your browser first.</span>
@@ -139,155 +138,12 @@
 <!--/build-tl-->
 </section>
 
-
-<section id="arena" class="band band-s section-band" aria-labelledby="arena-h">
-<div class="wrap">
-<div class="g rule rule-inv">
-<div class="a1 mono">N° 03 — Combat robots<code class="sec-k">arena.fight()</code></div>
-<h2 class="a4 h2" id="arena-h">A combat arena in your browser.</h2>
-</div>
-<div class="g arena-row arena-tease">
-<div class="arena-txt">
-<p class="lead">Tune a robot of up to 150 g in the garage, then fight the computer or a friend on the same keyboard.</p>
-<a class="btn btn-o" href="../sim/arena/?lang=en" data-cta="arena">Start the combat arena <span aria-hidden="true">→</span></a>
-</div>
-<a href="../sim/arena/?lang=en" class="arena-shot arena-thumb" data-cta="arena-shot" tabindex="-1" aria-hidden="true"><img src="../assets/media/arena.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></a>
-</div>
-</div>
-</section>
-<section id="ai" class="wrap section" aria-labelledby="ai-h">
-<div class="g rule">
-<div class="a1 mono">N° 04 — Connect your AI<code class="sec-k">ai.connect()</code></div>
-<h2 class="a4 h2" id="ai-h" style="max-width:52rem">Your Claude can drive the simulated arm.</h2>
-</div>
-<div class="g feat-row feat-row-solo">
-<div class="a1 hide-s"></div>
-<div class="feat-txt">
-<p class="lead">Claude or another assistant with MCP support gets tools to control the simulated SO-101: joint moves, the gripper, a camera snapshot and missions. The arm moves in your browser tab, even when the tab is in the background.</p>
-<ol class="ai-steps">
-<li>Add the server to Claude Code once:<span class="code"><code id="mcp-cmd">claude mcp add --transport http printedrobotics https://mcp.printedrobotics.cz/mcp</code></span><button type="button" class="linkbtn copy-btn" data-copy="mcp-cmd" hidden>Copy command</button></li>
-<li>Open the simulation and click Connect AI in the panel. A code appears.</li>
-<li>Give Claude the code and allow the connection in the tab.</li>
-</ol>
-<a class="btn btn-act" href="../sim/so101/?lang=en" data-cta="ai-sim">Open the simulation <span aria-hidden="true">→</span></a>
-<span class="mono-s">Simulation only: the AI cannot control a real arm. Our server only relays messages and stores nothing. Press STOP at any time.</span>
-</div>
-</div>
-</section>
-
-<section id="novinky" class="wrap section" aria-labelledby="nov-h">
-<div class="g rule">
-<div class="a1 mono">N° 05 — What’s new<code class="sec-k">log.latest()</code></div>
-<h2 class="a4 h2" id="nov-h">What we’ve added.</h2>
-</div>
-<div class="g" style="margin-top:clamp(24px,4vw,56px)">
-<div class="a1 hide-s"></div>
-<!--news-->
-<details class="a4 news-more"><summary>All updates (9)</summary>
-<ol class="news" reversed>
-<li><time datetime="2026-10-30">30 Oct 2026</time><span><b>The ROBOTO ORIGIN humanoid in your browser</b>RoboParty’s open humanoid walks in the simulation with the policy its authors trained and published. Steer it with the keys or a joystick, and push it. It is a showcase: we do not sell parts and we are not affiliated with RoboParty.</span><a href="../en/sim/origin/">Simulation</a></li>
-<li><time datetime="2026-10-29">29 Oct 2026</time><span><b>Control the simulation with AI</b>Claude or another MCP client controls the simulated SO-101 in your browser tab, even in the background. Click Connect AI in the panel and give the AI the code it shows.</span><a href="../sim/so101/?lang=en">Simulation</a></li>
-<li><time datetime="2026-10-29">29 Oct 2026</time><span><b>Missions 06–10 with objects</b>Sorting line, breakfast, tidy desk, workshop and lab. 59 scanned objects with physics (NVIDIA SimReady and Google Scanned Objects, CC BY 4.0).</span><a href="../sim/so101/objects.html?lang=en">Objects</a></li>
-<li><time datetime="2026-10-29">29 Oct 2026</time><span><b>The site in English</b>The catalogue, kit pages, quiz, guides and both simulations are available in English. Switch the language in the header.</span><a href="../en/">English</a></li>
-<li><time datetime="2026-10-29">29 Oct 2026</time><span><b>For schools, and guides</b>A 45-minute lesson with the SO-101 simulation, a printable worksheet and a marking rubric. Plus guides: SO-101 and LeRobot, 150 g combat robots, licences.</span><a href="../en/for-schools/">For schools</a></li>
-<li><time datetime="2026-10-29">29 Oct 2026</time><span><b>Project SVRN with swappable modules</b>In the arena SVRN carries a flipper, wedge or grabber at the front. Pick the module in the garage; the physics changes with it.</span><a href="../sim/arena/?lang=en">Arena</a></li>
-<li><time datetime="2026-10-29">29 Oct 2026</time><span><b>Match replays in the arena</b>Instant replay, slow motion, saving matches and a short clip to share.</span><a href="../sim/arena/?lang=en">Arena</a></li>
-<li><time datetime="2026-10-29">29 Oct 2026</time><span><b>Arena: sound and your first match</b>Motors, spinning weapons and hits have new sound. A short guide walks you through the first match, and the Beginner opponent reacts more slowly.</span><a href="../sim/arena/?lang=en">Arena</a></li>
-<li><time datetime="2026-10-29">29 Oct 2026</time><span><b>Hands-on arm</b>Pull any link and its joint turns. Tap the jaws to open or close the gripper; in the pen mission you draw with your finger.</span><a href="../sim/so101/?lang=en">Simulation</a></li>
-</ol>
-</details>
-<!--/news-->
-</div>
-</section>
-
-<section id="pripravujeme" class="wrap section" aria-labelledby="prip-h">
-<div class="g rule">
-<div class="a1 mono">N° 06 — Coming soon<code class="sec-k">roadmap.next()</code></div>
-<h2 class="a4 h2" id="prip-h" style="max-width:52rem">What we’re working on. Not available to try yet.</h2>
-</div>
-<div class="g prep-row">
-<div class="a1 hide-s"></div>
-<ul class="a4 soon">
-<li><span class="soon-t">Coming soon</span><h3>A real arm driven by the simulation</h3><p>A digital twin in the browser will drive your real SO-101. We plan for software to enforce joint and speed limits.</p></li>
-<li><span class="soon-t">Coming soon</span><h3>Combat robot builder</h3><p>Design a robot in the browser and test it in the arena.</p></li>
-</ul>
-</div>
-<div class="g">
-<div class="a1 hide-s"></div>
-<form class="a4 soft waitlist" novalidate data-soft="waitlist" id="waitlist" aria-labelledby="wl-h">
-<b id="wl-h">Connect your real SO-101</b>
-<span class="muted">We’ll email you once, when a real arm can be driven from the simulation.</span>
-<input type="hidden" name="want" value="so101">
-<span class="soft-row"><label class="sr-only" for="soft-waitlist">Email</label><input id="soft-waitlist" type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" inputmode="email" placeholder="you@example.com" required><button type="submit" class="btn" data-cta="waitlist">Email me when it’s ready</button></span>
-<span class="mono soft-note">By submitting you agree to receive this email. We never share your address. <a href="../en/privacy/">How we handle your address <span aria-hidden="true">→</span></a></span>
-<span class="soft-msg" role="status" aria-live="polite"></span>
-</form>
-</div>
-</section>
-
-<section id="katalog" class="wrap section">
-<div class="g rule" style="align-items:start">
-<div class="a1 mono">N° 07 — Catalogue<code class="sec-k">kits.list()</code></div>
-<h2 class="a4s h2"><!--cat-h-->24 robots and 4 lab instruments.<!--/cat-h--></h2>
-</div>
-<div class="cards" id="cards">
-<a class="card" href="../en/kit/so101/"><div class="tile"><span class="tag">Build it yourself</span><img src="../img/so101_white.jpg" alt="SO-101 robot arm" loading="lazy" width="1200" height="900"></div><span class="card-meta"><span class="mono" style="color:var(--ink)">01</span><span class="mono">Beginner</span></span><span><h3>SO-101</h3><span class="type">Robot arm</span></span><span class="spec1">5 + gripper · LeRobot</span><p class="desc">Five-axis arm with a gripper for AI and teleoperation with LeRobot. A leader + follower pair.</p><span class="go">Project details <span aria-hidden="true">→</span></span></a>
-<a class="card" href="../en/kit/lekiwi/"><div class="tile"><span class="tag">Build it yourself</span><img src="../img/lekiwi_white.jpg" alt="LeKiwi mobile robot with omni wheels and an SO-101 arm" loading="lazy" width="1200" height="900"></div><span class="card-meta"><span class="mono" style="color:var(--ink)">02</span><span class="mono">Intermediate</span></span><span><h3>LeKiwi</h3><span class="type">Mobile manipulator</span></span><span class="spec1">3× omni wheel · Raspberry Pi 5</span><p class="desc">Holonomic three-wheel base with an SO-101 arm, Raspberry Pi 5 and two cameras.</p><span class="go">Project details <span aria-hidden="true">→</span></span></a>
-<a class="card" href="../en/kit/so102/"><div class="tile"><span class="tag">Build it yourself</span><img src="../img/so102_white.jpg" alt="SO-ARM 102 robot arm with a parallel gripper" loading="lazy" width="1200" height="900"></div><span class="card-meta"><span class="mono" style="color:var(--ink)">11</span><span class="mono">Intermediate</span></span><span><h3>SO-ARM 102</h3><span class="type">Robot arm</span></span><span class="spec1">300 g · 483 mm</span><p class="desc">Stiffer, faster successor to the SO-101. Parallel gripper, PET-CF parts and the same kinematics for LeRobot.</p><span class="go">Project details <span aria-hidden="true">→</span></span></a>
-</div><!--/cards-->
-<!--cat-all--><p class="cat-all"><a class="btn btn-o" href="../en/catalogue/" data-cta="catalogue">Full catalogue (28) <span aria-hidden="true">→</span></a></p><!--/cat-all-->
-<!--registry-link--><p class="reg-link"><a href="../en/catalogue/registry/" data-cta="registry">All 309 printable projects in the registry <span aria-hidden="true">→</span></a></p><!--/registry-link-->
-<a class="quiz-cta" href="../en/quiz/" style="margin-top:56px"><span><b>Not sure which one?</b><span class="muted">Three questions and we’ll recommend a robot for your experience and goal — now including robot combat.</span></span><span class="btn">Find a robot in 3 questions <span aria-hidden="true">→</span></span></a>
-</section>
-
-
-<section id="skoly" class="wrap section" aria-labelledby="skoly-h">
-<div class="g rule">
-<div class="a1 mono">N° 08 — For schools and guides<code class="sec-k">docs.read()</code></div>
-<h2 class="a4 h2" id="skoly-h" style="max-width:52rem">A free robotics lesson, and guides.</h2>
-</div>
-<div class="g" style="margin-top:clamp(24px,4vw,56px)">
-<div class="a1 hide-s"></div>
-<ul class="a4 duo">
-<li><h3>For schools</h3><p>A ready-made 45-minute lesson with the SO-101 simulation, a printable worksheet and a marking rubric. Free, in the browser, no accounts or installs.</p><a class="step-a" href="../en/for-schools/">Lesson and worksheet</a></li>
-<li><h3>Guides</h3><p>SO-101 and LeRobot: first steps. Getting started with 150 g combat robots. Open-source hardware licences explained.</p><a class="step-a" href="../en/guides/">All guides</a></li>
-</ul>
-</div>
-</section>
-
-<section id="komunita" class="wrap section" aria-labelledby="proto-h">
-<div class="g rule">
-<div class="a1 mono">N° 09 — Community<code class="sec-k">meetup.join()</code></div>
-<div class="a4 proto">
-<h2 class="h2" id="proto-h">PROTO ROBOT</h2>
-<p class="lead">A Prague meetup on robotics and physical AI: talks, live demos and people who build robots or want to start. The first one took place on 23 October 2026; the next is in the works.</p>
-<a class="btn btn-o" href="https://protorobot.cz/">Programme at protorobot.cz <span aria-hidden="true">↗</span></a>
-<!--photo:meetup--><!--/photo-->
-</div>
-</div>
-</section>
-
-<section id="licence" class="wrap section">
-<div class="g rule">
-<div class="a1 mono">N° 10 — Licences<code class="sec-k">license.check()</code></div>
-<h2 class="a4s h2">A ready-made kit only where the licence allows it.</h2>
-<p class="a10 ink2" style="margin:0;font-size:16px">We check the licence of the design files separately from the software licence. If we ever offer a ready-made kit, projects with an NC clause only with the authors’ written consent.</p>
-</div>
-<div class="g" style="margin-top:clamp(24px,5vw,80px)">
-<div class="a1 hide-s"></div>
-<details class="a4 lic-more"><summary>Licence table</summary>
-<div class="lic-wrap" style="overflow-x:auto" tabindex="0" role="region" aria-label="Licence table">
-<table class="lic"><thead><tr><th scope="col">Hardware licence</th><th scope="col">Selling a kit</th><th scope="col">Our obligation</th></tr></thead><tbody id="lic-body"></tbody></table>
-</div>
-</details>
-</div>
-</section>
 </main>
 
 <footer class="wrap site-f">
 <div class="g">
 <div class="a1" style="color:var(--ink)">printedrobotics.cz</div>
-<div class="a4s">Prague · We sell nothing; you buy the parts from suppliers <span id="footer-contact"></span></div>
+<div class="a4s">Prague · We sell nothing; you buy the parts from suppliers <span id="footer-contact"></span><!--foot-links--><nav class="foot-links" aria-label="More pages"><a href="../en/catalogue/">Project catalogue</a><a href="../en/for-schools/">For schools</a><a href="../en/guides/">Guides</a><a href="../en/news/">News and plans</a><a href="../sim/arena/?lang=en">Combat arena</a><a href="../en/guides/open-source-hardware-licences/">Licences</a></nav><!--/foot-links--></div>
 <div class="a10">Renders from the projects’ open CAD models (Sawppy from the Curio model, ExoMy from ESA’s simulation model). Recordings on this page come from our browser simulations. All projects belong to their authors.</div>
 </div>
 </footer>

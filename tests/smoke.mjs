@@ -28,9 +28,16 @@ async function check(name, path, fn) {
   await ctx.close();
 }
 
-await check('home', '/', async p => {
-  await p.waitForSelector('#cards .card');
-  if ((await p.locator('#cards .card').count()) < 3) throw new Error('too few cards');
+// home = the SO-101 path only (try -> buy -> build); everything else is one click away in the footer
+await check('home carries only the path', '/', async p => {
+  const ids = await p.locator('main > section[id]').evaluateAll(ss => ss.map(s => s.id));
+  if (ids.join(',') !== 'top,vyzkousejte,stavba') throw new Error('home sections: ' + ids.join(','));
+  const nav = await p.locator('.nav a').evaluateAll(as => as.map(a => new URL(a.href).pathname));
+  if (nav.join(',') !== '/sim/so101/,/plan/so101/,/navody/so101-sestaveni/') throw new Error('header menu: ' + nav.join(','));
+  if (await p.locator('.hero-new').count()) throw new Error('news strip back in the hero');
+  const foot = await p.locator('.site-f .foot-links a').evaluateAll(as => as.map(a => new URL(a.href).pathname));
+  for (const u of ['/katalog/', '/pro-skoly/', '/navody/', '/novinky/', '/sim/arena/', '/navody/licence-open-source-hardwaru/'])
+    if (!foot.includes(u)) throw new Error('footer link missing: ' + u);
 });
 
 await check('3d flow cards', '/3d/', async p => {
@@ -69,7 +76,6 @@ for (const vp of [{ width: 360, height: 780 }, { width: 1440, height: 900 }]) {
     if (u1 !== '/sim/so101/' || u2 !== '/plan/so101/') throw new Error(`CTA targets ${u1} ${u2}`);
     const box = await sim.boundingBox();
     if (!box || box.y + box.height > vp.height) throw new Error('primary CTA below the first screen');
-    if ((await p.locator('a[data-cta="arena"]').getAttribute('href')) !== 'sim/arena/') throw new Error('arena section CTA');
     if (vp.width > 400 && (await p.evaluate(() => document.documentElement.scrollWidth)) > vp.width) throw new Error('horizontal scroll');
   });
 }
@@ -92,7 +98,7 @@ await check('home reduced motion shows poster only', '/', async p => {
   if (await p.locator('.hero-video source').count()) throw new Error('video loaded despite reduced motion');
 });
 
-await check('waitlist form (no send)', '/', async p => {
+await check('waitlist form (no send)', '/novinky/', async p => {
   const f = p.locator('form#waitlist');
   await f.locator('input[type=email]').fill('neplatny');
   await f.locator('button[type=submit]').click();
@@ -272,7 +278,7 @@ await check('kit so101 + home link the buying plan, waitlist stays', '/sada/so10
 });
 await check('legacy sada.html redirects', '/sada.html?r=svrn', async p => {
   await p.waitForURL(/\/sada\/svrn\/$/);
-  await p.goto(BASE + '/sada.html'); await p.waitForURL(/\/#katalog$/);
+  await p.goto(BASE + '/sada.html'); await p.waitForURL(/\/katalog\/$/);
 });
 
 for (const id of ['so101', 'svrn', 'vert150', 'uc2', 'sidekick', 'poseidon', 'openflexure']) {
@@ -338,7 +344,7 @@ await check('pro-skoly: lesson, missions, FAQ, nav', '/pro-skoly/', async p => {
   const missions = await p.locator('a[href*="sim/so101/?mise="]').evaluateAll(as => [...new Set(as.map(a => new URL(a.href).searchParams.get('mise')))]);
   for (const id of ['bowl', 'stack', 'sort', 'ball', 'trace', 'line', 'breakfast', 'tidy', 'workshop', 'lab']) if (!missions.includes(id)) throw new Error('mission link missing: ' + id);
   if (/trida=1/.test(html)) throw new Error('links a class mode that does not exist');
-  if ((await p.locator('.nav a[aria-current="page"]').innerText()).replace(/\s+/g, ' ').trim() !== 'Pro školy') throw new Error('nav: Pro školy not current');
+  if (!(await p.locator('.site-f a[href="../pro-skoly/"]').count())) throw new Error('footer: no Pro školy link');
   if (!(await p.locator('a[href="pro-skoly/pracovni-list/"], a[href$="/pracovni-list/"]').count())) throw new Error('no worksheet link');
 });
 await check('pro-skoly: pilot form validates and sends type=school', '/pro-skoly/', async p => {
@@ -479,9 +485,9 @@ await check('build log draft: noindex, unlinked', '/stavba/so101/', async p => {
   for (const path of ['/', '/navody/', '/navody/so101-sestaveni/', '/sada/so101/', '/en/guides/so101-assembly/'])
     if (/stavba\/so101|en\/build\/so101/.test(await (await p.request.get(BASE + path)).text())) throw new Error('build log linked from ' + path);
 });
-await check('home nav links the schools page', '/', async p => {
-  const a = p.locator('.nav a[href="pro-skoly/"]');
-  if (!(await a.count())) throw new Error('no Pro školy in the home nav');
+await check('home footer links the schools page', '/', async p => {
+  const a = p.locator('.site-f a[href="pro-skoly/"]');
+  if (!(await a.count())) throw new Error('no Pro školy in the home footer');
 });
 
 await check('sim so101', '/sim/so101/?test=1', async p => {
@@ -568,10 +574,10 @@ for (const vp of [{ width: 360, height: 780 }, { width: 1440, height: 900 }]) {
     if (vp.width > 400) {
       const sm = await (await p.request.get(BASE + '/sitemap.xml')).text();
       if (!/sim\/origin\//.test(sm) || !/en\/sim\/origin\//.test(sm)) throw new Error('origin sim not in the sitemap');
-      const home = await (await p.request.get(BASE + '/')).text();
+      const home = await (await p.request.get(BASE + '/')).text(), news = await (await p.request.get(BASE + '/novinky/')).text();
       const cat = await (await p.request.get(BASE + '/katalog/')).text();
       if (!/<a class="card card-show" href="\.\.\/sim\/origin\/"[\s\S]*?Nejsme s RoboParty spojeni[\s\S]*?Vyzkoušet v simulaci/.test(cat)) throw new Error('catalogue showcase card');
-      if (!/<li><time datetime="2026-10-30">[^<]*<\/time><span><b>Humanoid ROBOTO ORIGIN v prohlížeči<\/b>[\s\S]*?<a href="sim\/origin\/">/.test(home)) throw new Error('news item');
+      if (!/<li><time datetime="2026-10-30">[^<]*<\/time><span><b>Humanoid ROBOTO ORIGIN v prohlížeči<\/b>[\s\S]*?<a href="\.\.\/sim\/origin\/">/.test(news)) throw new Error('news item');
       if (/sada\/origin|predobjednavka[^"]*origin/.test(home)) throw new Error('buy path for the showcase');
     }
   });
@@ -693,11 +699,11 @@ for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
     if (offsite.length) throw new Error('off-site requests: ' + offsite.join(', '));
   });
 }
-await check('home catalogue links the registry and the registry links katalog/', '/', async p => {
-  const h = await p.locator('#katalog a[data-cta="registry"]').getAttribute('href');
+await check('catalogue links the registry and the registry links katalog/', '/katalog/', async p => {
+  const h = await p.locator('a[data-cta="registry"]').getAttribute('href');
   if (new URL(h, p.url()).pathname !== '/katalog/rejstrik/') throw new Error('registry link ' + h);
   const n = JSON.parse(fs.readFileSync(new URL('../data/registry/projects.json', import.meta.url), 'utf8')).length;
-  const t = (await p.locator('#katalog a[data-cta="registry"]').textContent()).replace(/\s+/g, ' ').trim();
+  const t = (await p.locator('a[data-cta="registry"]').textContent()).replace(/\s+/g, ' ').trim();
   if (t !== `Všech ${n} tisknutelných projektů v rejstříku →`) throw new Error('registry link text: ' + t);
   const html = await (await p.request.get(BASE + '/katalog/rejstrik/')).text();
   if (!/<a href="\.\.\/\.\.\/katalog\/">/.test(html)) throw new Error('no link back to katalog/');

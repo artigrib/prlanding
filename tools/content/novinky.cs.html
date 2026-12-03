@@ -1,0 +1,91 @@
+<!--meta
+{"title":"Novinky a plány | printedrobotics.cz",
+ "description":"Co jsme přidali do simulací a na web, jak připojit vlastní AI k simulaci SO-101, na čem pracujeme a setkání PROTO ROBOT v Praze.",
+ "ogTitle":"Novinky printedrobotics.cz",
+ "h":"Novinky",
+ "image":"assets/media/og-home.jpg","imageW":1200,"imageH":630,"imageAlt":"Robotická ruka SO-101 v simulaci přenáší kostku do misky"}
+-->
+<section class="g doc-hero">
+<div class="a1 mono">Novinky</div>
+<div class="a4" style="display:flex;flex-direction:column;gap:20px">
+<h1>Co je nového a na čem pracujeme.</h1>
+<p class="lead">Novinky v simulacích a na webu, připojení vlastní AI k simulaci, plány a pražské setkání PROTO ROBOT.</p>
+</div>
+</section>
+
+<section id="novinky" class="section" aria-labelledby="nov-h">
+<div class="g rule">
+<div class="a1 mono">01 — Co je nového</div>
+<h2 class="a4 h2" id="nov-h">Co jsme přidali.</h2>
+</div>
+<div class="g" style="margin-top:clamp(24px,4vw,56px)">
+<div class="a1 hide-s"></div>
+<ol class="a4 news" reversed>
+<li><time datetime="2026-10-30">30. 10. 2026</time><span><b>Humanoid ROBOTO ORIGIN v prohlížeči</b>Otevřený humanoid od RoboParty chodí v simulaci podle politiky, kterou autoři natrénovali a zveřejnili. Řídíte ho klávesami nebo joystickem a můžete do něj strčit. Je to ukázka: díly neprodáváme a s RoboParty nejsme spojeni.</span><a href="{root}sim/origin/">Simulace</a></li>
+<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Ovládejte simulaci přes AI</b>Claude nebo jiný klient MCP ovládá simulovanou SO-101 ve vaší záložce, i když je na pozadí. V panelu klikněte na Připojit AI a pošlete AI zobrazený kód.</span><a href="{root}sim/so101/">Simulace</a></li>
+<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Mise 06–10 s předměty</b>Třídicí linka, snídaně, uklizený stůl, dílna a laboratoř. 59 naskenovaných předmětů s fyzikou (NVIDIA SimReady a Google Scanned Objects, CC BY 4.0).</span><a href="{root}sim/so101/objects.html">Předměty</a></li>
+<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Web v angličtině</b>Katalog, stránky sad, kvíz, návody i obě simulace jsou i anglicky. Jazyk přepnete v záhlaví.</span><a href="{root}en/">English</a></li>
+<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Pro školy a návody</b>45minutová hodina se simulací SO-101, pracovní list k tisku a hodnoticí tabulka. K tomu návody česky: SO-101 a LeRobot, bojoví roboti 150 g, licence.</span><a href="{root}pro-skoly/">Pro školy</a></li>
+<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Project SVRN s výměnnými moduly</b>V aréně má SVRN vpředu flipper, klín nebo chapadlo. Modul vyberete v garáži, fyzika se mění s ním.</span><a href="{root}sim/arena/">Aréna</a></li>
+<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Záznamy zápasů v aréně</b>Opakování zásahu, zpomalení, uložení zápasu a krátký klip k odeslání.</span><a href="{root}sim/arena/">Aréna</a></li>
+<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Aréna: zvuk a první zápas</b>Motory, rotující zbraně a zásahy mají nový zvuk. První zápas provede krátký průvodce, soupeř Začátečník reaguje pomaleji.</span><a href="{root}sim/arena/">Aréna</a></li>
+<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Ruka na dotek</b>Táhnete za libovolný článek a otáčí se jeho kloub. Klepnutím na čelisti chapadlo otevřete nebo zavřete, v misi s perem kreslíte prstem.</span><a href="{root}sim/so101/">Simulace</a></li>
+</ol>
+</div>
+</section>
+
+<section id="ai" class="section" aria-labelledby="ai-h">
+<div class="g rule">
+<div class="a1 mono">02 — Připojte svou AI<code class="sec-k">ai.connect()</code></div>
+<h2 class="a4 h2" id="ai-h" style="max-width:52rem">Ruku v simulaci může řídit váš Claude.</h2>
+</div>
+<div class="g feat-row feat-row-solo">
+<div class="a1 hide-s"></div>
+<div class="feat-txt">
+<p class="lead">Claude nebo jiný asistent s podporou MCP dostane nástroje k ovládání simulované SO-101: pohyb kloubů, chapadlo, snímek kamery a mise. Ruka se hýbe ve vaší záložce, i když je na pozadí.</p>
+<ol class="ai-steps">
+<li>Jednou přidejte server do Claude Code:<span class="code"><code id="mcp-cmd">claude mcp add --transport http printedrobotics https://mcp.printedrobotics.cz/mcp</code></span><button type="button" class="linkbtn copy-btn" data-copy="mcp-cmd" hidden>Kopírovat příkaz</button></li>
+<li>Otevřete simulaci a v panelu klikněte na Připojit AI. Zobrazí se kód.</li>
+<li>Řekněte Claudovi kód a v záložce povolte připojení.</li>
+</ol>
+<a class="btn btn-act" href="{root}sim/so101/" data-cta="ai-sim">Otevřít simulaci <span aria-hidden="true">→</span></a>
+<span class="mono-s">Jen simulace: skutečnou ruku AI neovládá. Server zprávy jen přeposílá a nic neukládá. Kdykoli zastavíte tlačítkem STOP.</span>
+</div>
+</div>
+</section>
+
+<section id="pripravujeme" class="section" aria-labelledby="prip-h">
+<div class="g rule">
+<div class="a1 mono">03 — Připravujeme<code class="sec-k">roadmap.next()</code></div>
+<h2 class="a4 h2" id="prip-h" style="max-width:52rem">Na čem pracujeme. Zatím to vyzkoušet nejde.</h2>
+</div>
+<div class="g prep-row">
+<div class="a1 hide-s"></div>
+<ul class="a4 soon">
+<li><span class="soon-t">Připravujeme</span><h3>Skutečná ruka podle simulace</h3><p>Digitální dvojče v prohlížeči bude řídit vaši skutečnou SO-101. Chceme, aby limity kloubů a rychlosti hlídal software.</p></li>
+<li><span class="soon-t">Připravujeme</span><h3>Konstruktor bojových robotů</h3><p>Robota navrhnete v prohlížeči a otestujete v aréně.</p></li>
+</ul>
+</div>
+<div class="g">
+<div class="a1 hide-s"></div>
+<form class="a4 soft waitlist" novalidate data-soft="waitlist" id="waitlist" aria-labelledby="wl-h">
+<b id="wl-h">Připojte svou skutečnou SO-101</b>
+<span class="muted">Napíšeme jednou, až půjde skutečnou ruku řídit ze simulace.</span>
+<input type="hidden" name="want" value="so101">
+<span class="soft-row"><label class="sr-only" for="soft-waitlist">E-mail</label><input id="soft-waitlist" type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" inputmode="email" placeholder="vas@email.cz" required><button type="submit" class="btn" data-cta="waitlist">Poslat mi upozornění</button></span>
+<span class="mono soft-note">Odesláním souhlasíte se zasláním tohoto e-mailu. Adresu nikomu nepředáme. <a href="{root}soukromi/">Jak s adresou nakládáme <span aria-hidden="true">→</span></a></span>
+<span class="soft-msg" role="status" aria-live="polite"></span>
+</form>
+</div>
+</section>
+
+<section id="komunita" class="section" aria-labelledby="proto-h">
+<div class="g rule">
+<div class="a1 mono">04 — Komunita<code class="sec-k">meetup.join()</code></div>
+<div class="a4 proto">
+<h2 class="h2" id="proto-h">PROTO ROBOT</h2>
+<p class="lead">Pražské setkání o robotice a fyzické AI: přednášky, živé ukázky a lidé, kteří roboty staví nebo chtějí začít. První proběhlo 23. 10. 2026, další připravujeme.</p>
+<a class="btn btn-o" href="https://protorobot.cz/">Program na protorobot.cz <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</section>
