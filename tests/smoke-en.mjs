@@ -20,7 +20,7 @@ const CONTENT_PAGES = [['pro-skoly/', 'en/for-schools/'], ['pro-skoly/pracovni-l
   ['navody/licence-open-source-hardwaru/', 'en/guides/open-source-hardware-licences/'],
   ['navody/so101-sestaveni/', 'en/guides/so101-assembly/'], ['navody/so101-lerobot-simulace/', 'en/guides/so101-lerobot-simulation/'], ['navody/so101-sestaveni/kontrolni-seznam/', 'en/guides/so101-assembly/checklist/'],
   ['stavba/so101/', 'en/build/so101/'], ['plan/so101/', 'en/plan/so101/'], ['plan/svrn/', 'en/plan/svrn/'], ['navody/so101-baterka/', 'en/guides/so101-flashlight/'], ['bench/', 'en/bench/'],
-  ['katalog/rejstrik/', 'en/catalogue/registry/']];
+  ['katalog/rejstrik/', 'en/catalogue/registry/'], ['novinky/', 'en/news/']];
 const fail =(name, msg) => { failed++; console.log(`FAIL ${name}\n  ${msg}`); };
 
 /* ---------- 1. static hreflang / sitemap checks ---------- */
@@ -111,10 +111,10 @@ const isLang = async (page, errors, l) => { const v = await page.evaluate(() => 
 
 if (fs.existsSync(path.join(ROOT, 'en/index.html'))) {
   await check('en home', '/en/', async (p, e) => {
-    await p.waitForSelector('#cards .card'); await p.waitForTimeout(400);
+    await p.waitForSelector('#stavba'); await p.waitForTimeout(400);
     await isLang(p, e, 'en'); await noCzech(p, e); await czLink(p, e, '/');
-    const href = await p.locator('#cards .card').first().getAttribute('href');
-    if (!/en\/kit\//.test(href)) e.push('catalogue cards do not link to /en/kit/: ' + href);
+    const foot = await p.locator('.site-f .foot-links a').evaluateAll(as => as.map(a => new URL(a.href).pathname));
+    for (const u of ['/en/catalogue/', '/en/for-schools/', '/en/guides/', '/en/news/']) if (!foot.includes(u)) e.push('footer link missing: ' + u);
   });
 }
 for (const [vp, size] of [['desktop', { width: 1280, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
@@ -212,11 +212,11 @@ for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
     if ((await p.evaluate(() => document.documentElement.scrollWidth)) > vp.width) e.push('horizontal scroll');
   }, { viewport: vp });
 }
-await check('en home links the registry', '/en/', async (p, e) => {
-  const h = await p.locator('#katalog a[data-cta="registry"]').getAttribute('href');
+await check('en catalogue links the registry', '/en/catalogue/', async (p, e) => {
+  const h = await p.locator('a[data-cta="registry"]').getAttribute('href');
   if (new URL(h, p.url()).pathname !== '/en/catalogue/registry/') e.push('registry link ' + h);
   const n = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/registry/projects.json'), 'utf8')).length;
-  const t = (await p.locator('#katalog a[data-cta="registry"]').textContent()).replace(/\s+/g, ' ').trim();
+  const t = (await p.locator('a[data-cta="registry"]').textContent()).replace(/\s+/g, ' ').trim();
   if (t !== `All ${n} printable projects in the registry →`) e.push('registry link text: ' + t);
 });
 // PR-Bench leaderboard draft (English): noindex, rendered from the results JSON, mock data labelled, axe clean
@@ -331,10 +331,10 @@ await check('origin sim (en)', '/en/sim/origin/?test=1', async (p, e) => {
   if ((await p.locator('meta[name="robots"]').getAttribute('content')) !== 'index,follow') e.push('not indexable');
   const panel = (await p.locator('.panel').innerText()).replace(/\s+/g, ' ');
   for (const t of ['not affiliated with RoboParty', 'physics is approximate', 'RoboParty trained and published', 'graphics card']) if (!panel.includes(t)) e.push('honest note missing: ' + t);
-  const home = await (await p.request.get(BASE + '/en/')).text();
+  const news = await (await p.request.get(BASE + '/en/news/')).text();
   const cat = await (await p.request.get(BASE + '/en/catalogue/')).text();
   if (!/<a class="card card-show" href="\.\.\/\.\.\/en\/sim\/origin\/"[\s\S]*?not affiliated with RoboParty[\s\S]*?Try it in the simulator/.test(cat)) e.push('English catalogue showcase card');
-  if (!/<b>The ROBOTO ORIGIN humanoid in your browser<\/b>[\s\S]*?<a href="\.\.\/en\/sim\/origin\/">/.test(home)) e.push('English news item');
+  if (!/<b>The ROBOTO ORIGIN humanoid in your browser<\/b>[\s\S]*?<a href="\.\.\/\.\.\/en\/sim\/origin\/">/.test(news)) e.push('English news item');
   if ((await p.locator('html').getAttribute('lang')) !== 'en') e.push('lang');
   await noCzech(p, e);
   await p.addScriptTag({ content: AXE });
