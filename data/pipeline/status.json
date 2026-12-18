@@ -9,8 +9,8 @@
     "plan": 2,
     "guide": 1,
     "sim_at_target": 3,
-    "components_base_schema": 0,
-    "done": 0
+    "components_base_schema": 2,
+    "done": 2
   },
   "robots": [
     {
@@ -23,7 +23,7 @@
       "components": true,
       "component_map": {
         "file": "data/components/so101.json",
-        "schema": "own",
+        "schema": "base",
         "rows": 13,
         "buyable_rows": 13,
         "verified_rows": 11,
@@ -50,7 +50,7 @@
       "guide": true,
       "device": true,
       "done": {
-        "components": false,
+        "components": true,
         "plan": true,
         "sim": true
       }
@@ -440,7 +440,7 @@
       "components": true,
       "component_map": {
         "file": "data/components/svrn.json",
-        "schema": "own",
+        "schema": "base",
         "rows": 13,
         "buyable_rows": 13,
         "verified_rows": 11,
@@ -467,7 +467,7 @@
       "guide": false,
       "device": false,
       "done": {
-        "components": false,
+        "components": true,
         "plan": true,
         "sim": true
       }

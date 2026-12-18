@@ -1,0 +1,47 @@
+name: pipeline-status
+
+# Keeps the generated pipeline status on main current: data/pipeline/status.json and stav/index.html.
+# Parallel data PRs (component maps, plans, sims) each pass on their own, but once several are merged the committed
+# status no longer matches the files. This job regenerates the two files after every push to main and commits them
+# only when they changed. It touches nothing else; the regression gate (site-tests "pipeline") runs on fresh data
+# and does not depend on these files. See docs/pipeline/status.md.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline-status
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Regenerate status.json and /stav/
+        run: node tools/pipeline.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/pipeline/status.json stav/index.html; then
+            echo "pipeline status up to date"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pipeline/status.json stav/index.html
+          git commit -q -m "pipeline: regenerate status.json and /stav/ (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3; do
+            git push -q origin HEAD:main && exit 0
+            git pull -q --rebase origin main && node tools/pipeline.mjs && git add data/pipeline/status.json stav/index.html && git commit -q --amend --no-edit || true
+          done
+          exit 1
