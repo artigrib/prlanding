@@ -1,0 +1,144 @@
+{
+  "id": "sesame",
+  "version": 1,
+  "level": "S2",
+  "name": {
+    "cs": "Sesame",
+    "en": "Sesame"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/hip_fl_print.msh": "meshes/hip_fl_print.msh",
+    "meshes/hip_fl_servo.msh": "meshes/hip_fl_servo.msh",
+    "meshes/hip_fr_print.msh": "meshes/hip_fr_print.msh",
+    "meshes/hip_fr_servo.msh": "meshes/hip_fr_servo.msh",
+    "meshes/hip_rr_print.msh": "meshes/hip_rr_print.msh",
+    "meshes/hip_rr_servo.msh": "meshes/hip_rr_servo.msh",
+    "meshes/hip_rl_print.msh": "meshes/hip_rl_print.msh",
+    "meshes/hip_rl_servo.msh": "meshes/hip_rl_servo.msh",
+    "meshes/foot_fl_print.msh": "meshes/foot_fl_print.msh",
+    "meshes/foot_fr_print.msh": "meshes/foot_fr_print.msh",
+    "meshes/foot_rr_print.msh": "meshes/foot_rr_print.msh",
+    "meshes/foot_rr_servo.msh": "meshes/foot_rr_servo.msh",
+    "meshes/foot_rl_print.msh": "meshes/foot_rl_print.msh",
+    "meshes/foot_rl_servo.msh": "meshes/foot_rl_servo.msh",
+    "meshes/body_accent.msh": "meshes/body_accent.msh",
+    "meshes/body_pcb.msh": "meshes/body_pcb.msh",
+    "meshes/body_print.msh": "meshes/body_print.msh",
+    "meshes/body_servo.msh": "meshes/body_servo.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "hip_fl",
+      "actuator": "hip_fl",
+      "label": {
+        "cs": "Kyčel vpředu vlevo",
+        "en": "Front left hip"
+      },
+      "group": "front"
+    },
+    {
+      "name": "knee_fl",
+      "actuator": "knee_fl",
+      "label": {
+        "cs": "Koleno vpředu vlevo",
+        "en": "Front left knee"
+      },
+      "group": "front"
+    },
+    {
+      "name": "hip_fr",
+      "actuator": "hip_fr",
+      "label": {
+        "cs": "Kyčel vpředu vpravo",
+        "en": "Front right hip"
+      },
+      "group": "front"
+    },
+    {
+      "name": "knee_fr",
+      "actuator": "knee_fr",
+      "label": {
+        "cs": "Koleno vpředu vpravo",
+        "en": "Front right knee"
+      },
+      "group": "front"
+    },
+    {
+      "name": "hip_rr",
+      "actuator": "hip_rr",
+      "label": {
+        "cs": "Kyčel vzadu vpravo",
+        "en": "Rear right hip"
+      },
+      "group": "rear"
+    },
+    {
+      "name": "knee_rr",
+      "actuator": "knee_rr",
+      "label": {
+        "cs": "Koleno vzadu vpravo",
+        "en": "Rear right knee"
+      },
+      "group": "rear"
+    },
+    {
+      "name": "hip_rl",
+      "actuator": "hip_rl",
+      "label": {
+        "cs": "Kyčel vzadu vlevo",
+        "en": "Rear left hip"
+      },
+      "group": "rear"
+    },
+    {
+      "name": "knee_rl",
+      "actuator": "knee_rl",
+      "label": {
+        "cs": "Koleno vzadu vlevo",
+        "en": "Rear left knee"
+      },
+      "group": "rear"
+    }
+  ],
+  "groups": [
+    {
+      "id": "front",
+      "label": {
+        "cs": "Přední nohy",
+        "en": "Front legs"
+      }
+    },
+    {
+      "id": "rear",
+      "label": {
+        "cs": "Zadní nohy",
+        "en": "Rear legs"
+      }
+    }
+  ],
+  "view": {
+    "target": [
+      0,
+      0,
+      0.03
+    ],
+    "distance": 0.35,
+    "azimuth": 30,
+    "elevation": 22
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/dorianborian/sesame-robot",
+    "authors": "Dorian Todd (dorianborian)",
+    "license": "Apache-2.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/sesame-joints.json"
+  }
+}

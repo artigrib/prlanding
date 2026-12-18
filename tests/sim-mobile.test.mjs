@@ -11,7 +11,7 @@ const DRIVEN = {
   lizard: { drive: 'drive', forward: [0, -1], steer: 'steer' },
 };
 // legged and other free-standing robots: only the resting check
-const STANDING = [];
+const STANDING = ['sesame'];
 
 const ids = new Set(modelIds());
 const pos = (d) => [d.qpos[0], d.qpos[1], d.qpos[2]];
