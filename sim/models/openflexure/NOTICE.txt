@@ -1,0 +1,21 @@
+OpenFlexure Microscope simulation model (sim/models/openflexure/)
+
+Source: OpenFlexure Microscope v7 (motorised, RMS optics) by the OpenFlexure project (Richard Bowman, Julian Stirling et al.)
+        https://gitlab.com/openflexure/openflexure-microscope @ v7.0.0-beta5
+Licence: CERN-OHL-S-2.0 (https://ohwr.org/cern_ohl_s_v2.txt)
+
+Copyright notices in the sources: "(c) Richard Bowman, January 2016" (openscad/main_body.scad and other part files),
+"Copyright Richard Bowman, 2022" (openscad/libs/rms_thread.scad); for copyright and authorship information see the
+Git history at https://gitlab.com/openflexure/openflexure-microscope.
+Licensed under the CERN Open Hardware Licence v2 - Strongly Reciprocal (CERN-OHL-S-2.0), https://ohwr.org/cern_ohl_s_v2.txt.
+This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY
+AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.
+Upstream source location: https://gitlab.com/openflexure/openflexure-microscope/-/tree/v7.0.0-beta5
+Source location of this modified model: https://github.com/artigrib/prlanding/tree/main/sim/models/openflexure
+(input STLs exported part by part with tools/lab-cad/openflexure/ofm_assembly.scad, also CERN-OHL-S-2.0;
+third-party notices of the OpenSCAD libraries used are listed in models/NOTICE.txt of the same repository).
+
+Changes: converted from the authors' CAD (camera.stl, camera_cover.stl, condenser.stl, condenser_lid.stl, condenser_thumbscrew.stl, electronics_drawer.stl, foot_x.stl, foot_y.stl, foot_z.stl, illumination_dovetail.stl, large_gear_x.stl, large_gear_y.stl, large_gear_z.stl, main_body_frame.stl, main_body_stage.stl, motor_x.stl, motor_y.stl, motor_z.stl, objective.stl, optics_module.stl, raspberry_pi.stl, sample_clip_1.stl, sample_clip_2.stl, sangaboard.stl, small_gear_x.stl, small_gear_y.stl, small_gear_z.stl, stand.stl) by tools/robots-cad/cad2mjcf.py
+with tools/robots-cad/openflexure-joints.json: tessellated, simplified, parts grouped into links with joints
+and actuators, masses and inertias estimated from volumes, recoloured, same assembly as the catalogue model (models/NOTICE.txt, openflexure.glb); the one-piece main body is cut by a box around the XY stage (z 59-76 mm) so the stage can move; the flexures are shown rigid, the stage and objective translate instead; stage +-6 mm and focus +-2 mm are kept inside the design's flexure limits (flex_a = 0.15 rad: +-9.0 mm stage, +-2.9 mm z, openscad/libs/microscope_parameters.scad); gears follow at 0.5 mm per turn of the M3 lead screws, the xy lever ratio 4/7 and the gear ratio 2.
+Modified 2026-12-18 by printedrobotics.cz. This derivative is shared under the same licence, CERN-OHL-S-2.0.

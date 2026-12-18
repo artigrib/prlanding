@@ -36,3 +36,6 @@ Owners of these paths: no area of the pipeline plan; the changes keep behaviour 
 - `tools/lab-cad/uc2_glb.py` (catalogue model build script, no owner area): new optional `--stl <dir>` that also writes
   each placed part as an STL in the assembly frame. It is the input of `tools/robots-cad/uc2-joints.json`, so the sim
   model and the catalogue GLB share one assembly. Without the flag the GLB output is unchanged.
+- `tools/lab-cad/openflexure/ofm_assembly.scad`: two new PART values, `main_body_stage` and `main_body_frame`, that
+  cut the one-piece main body by a box around the XY stage so the sim model can move the stage. Existing PART values
+  and the catalogue GLB are unchanged.
