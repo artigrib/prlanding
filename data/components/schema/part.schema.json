@@ -1,0 +1,233 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://printedrobotics.cz/data/components/schema/part.schema.json",
+ "title": "Part with its supplier sources (shared library)",
+ "description": "data/parts/<id>.json. One file per part; every robot that uses the part points to it, so a price or stock check updates every plan at once. Every source needs an https URL on the supplier's domain, a checked date and a status. Price and stock come only from the supplier's own page; an assumption is status estimate. No affiliate links.",
+ "type": "object",
+ "required": [
+  "id",
+  "name",
+  "name_cs",
+  "sources"
+ ],
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]*$",
+   "description": "same as the file name"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "name_cs": {
+   "type": "string",
+   "minLength": 1
+  },
+  "specs": {
+   "type": "object"
+  },
+  "constraints": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "substitutes": {
+   "type": "array"
+  },
+  "other_options": {
+   "type": "array"
+  },
+  "sources": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "supplier",
+     "label",
+     "url",
+     "checked",
+     "status",
+     "recommend",
+     "price",
+     "currency",
+     "per",
+     "eta_days"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "supplier": {
+      "type": "string",
+      "description": "supplier id from data/parts/_suppliers.json"
+     },
+     "url": {
+      "$ref": "#/$defs/url"
+     },
+     "checked": {
+      "$ref": "#/$defs/date"
+     },
+     "status": {
+      "$ref": "#/$defs/status"
+     },
+     "recommend": {
+      "type": "boolean"
+     },
+     "kind": {
+      "enum": [
+       "offer",
+       "reference"
+      ],
+      "description": "offer (default): an orderable shop page. reference: a price or link taken from documentation (e.g. a README); never selectable as a source"
+     },
+     "price": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "currency": {
+      "enum": [
+       "EUR",
+       "CZK",
+       "RON",
+       "GBP",
+       null
+      ]
+     },
+     "per": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "eta_days": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/range"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "flag": {
+      "enum": [
+       "mislabeled",
+       "variant_not_shown",
+       "check_label",
+       "out_of_stock"
+      ]
+     },
+     "reviews": {
+      "$ref": "#/$defs/reviews"
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "date": {
+   "type": "string",
+   "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$"
+  },
+  "url": {
+   "type": "string",
+   "pattern": "^https://[^\\s]+$"
+  },
+  "status": {
+   "enum": [
+    "verified",
+    "carried",
+    "unverified",
+    "estimate"
+   ]
+  },
+  "range": {
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 2,
+   "items": {
+    "type": "number",
+    "minimum": 0
+   }
+  },
+  "reviews": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "required": [
+      "rating",
+      "count",
+      "checked",
+      "signals"
+     ],
+     "properties": {
+      "rating": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 5
+      },
+      "count": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "checked": {
+       "$ref": "#/$defs/date"
+      },
+      "url": {
+       "$ref": "#/$defs/url"
+      },
+      "signals": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "type",
+         "note_cs",
+         "note_en"
+        ],
+        "properties": {
+         "type": {
+          "enum": [
+           "variant_mismatch",
+           "shipping_time",
+           "quality",
+           "missing_parts",
+           "positive"
+          ]
+         },
+         "note_cs": {
+          "type": "string",
+          "minLength": 1
+         },
+         "note_en": {
+          "type": "string",
+          "minLength": 1
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "description": "Buyer reviews on the listing, summarised by us (never copied verbatim). count 0 = the listing has no reviews; null = could not be read."
+  }
+ }
+}

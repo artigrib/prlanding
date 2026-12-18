@@ -1,0 +1,97 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "bus-servo-driver-board",
+ "name": "Bus servo controller (Waveshare Serial Bus Servo Driver Board / Bus Servo Adapter (A), or Feetech FE-URT-1)",
+ "name_cs": "Řídicí deska sběrnice serv (Waveshare Bus Servo Adapter (A) nebo Feetech FE-URT-1)",
+ "specs": {
+  "interface": "USB-C (CH343/CH9102-class USB-UART; chip unverified)",
+  "jumpers": "Waveshare: both jumpers on 'B' (USB) per LeRobot docs",
+  "power_in": "DC 5.5 × 2.1 mm jack + screw terminals; maker: 9–12.6 V matching the servos (the SO-101 BOM still uses 5 V for 7.4 V servos)"
+ },
+ "constraints": [
+  "Board must be rated for the servo voltage used (12 V follower) – Waveshare board is sold for ST/SC servos incl. 12 V (rating unverified).",
+  "Jumpers on B, otherwise lerobot-find-port finds nothing."
+ ],
+ "substitutes": [
+  "Feetech FE-URT-1",
+  "Seeed 'driver board for LeRobot' (in Seeed kits)"
+ ],
+ "sources": [
+  {
+   "id": "eckstein",
+   "supplier": "eckstein",
+   "label": "Eckstein",
+   "country": "DE",
+   "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN",
+   "price": 5.95,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Backorder: 96 expected 2026-10-30",
+   "delivery": "4–6 days",
+   "eta_days": [
+    4,
+    6
+   ],
+   "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+   "checked": "2026-11-07",
+   "status": "verified",
+   "recommend": true,
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN"
+   },
+   "note": "On 7 Nov 2026 the shop showed “96 pcs expected on 30.10.2026”, a date already past: ask the shop for the current date.",
+   "note_cs": "Obchod 7. 11. 2026 uváděl „96 ks očekáváno 30.10.2026“, tedy datum, které už uplynulo: aktuální termín ověřte u obchodu."
+  },
+  {
+   "id": "aliexpress",
+   "supplier": "aliexpress",
+   "label": "AliExpress (FireChip) – Waveshare Bus Servo Adapter (A)",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/item/1005012794471621.html",
+   "price": 206.62,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "147 sold",
+   "delivery": "9–14 Nov",
+   "eta_days": [
+    11,
+    16
+   ],
+   "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+   "checked": "2026-10-27",
+   "status": "carried",
+   "recommend": true,
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.aliexpress.com/item/1005012794471621.html"
+   }
+  },
+  {
+   "id": "readme",
+   "supplier": "readme",
+   "kind": "reference",
+   "label": "SO-ARM100 README on GitHub (EU list price, not a shop)",
+   "country": "FR",
+   "url": "https://github.com/TheRobotStudio/SO-ARM100",
+   "price": 11.4,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "unverified",
+   "delivery": "unverified",
+   "eta_days": null,
+   "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+   "checked": "2026-10-30",
+   "status": "carried",
+   "recommend": true,
+   "note": "README list price, not checked on Amazon",
+   "reviews": null
+  }
+ ]
+}

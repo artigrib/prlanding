@@ -5,11 +5,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { buildPlan, checkData, checkPartVariant } from '../assets/plan/plan-core.mjs';
+import { loadRobot, resolvedSchema } from '../tools/check-components.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
-const data = read('data/components/svrn.json');
-const schema = read('data/components/svrn.schema.json');
-const so101 = read('data/components/so101.json');
+const ROOT = new URL('../', import.meta.url).pathname;
+const data = loadRobot('svrn', ROOT);
+const schema = resolvedSchema(ROOT);
+const so101 = loadRobot('so101', ROOT);
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const lines = (p) => p.groups.flatMap((g) => g.lines);
 

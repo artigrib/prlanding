@@ -1,5 +1,4 @@
 {
- "$schema": "./svrn.schema.json",
  "meta": {
   "robot": "svrn",
   "generated": "2026-11-07",
@@ -18,7 +17,9 @@
    "hw": "CC-BY-4.0",
    "status": "unverified",
    "checked": "2026-10-30",
-   "sources": ["https://www.printables.com/model/1272536-project-svrn-combat-robot-150g-uk-antweight-us-fai"]
+   "sources": [
+    "https://www.printables.com/model/1272536-project-svrn-combat-robot-150g-uk-antweight-us-fai"
+   ]
   },
   "project": {
    "name": "Project SVRN",
@@ -915,11 +916,8 @@
  "components": [
   {
    "id": "svrn.ctrl.malenki_nano_hv",
-   "group": "Electronics",
    "name": "Malenki Nano HV (receiver + 3 brushed ESC channels)",
    "name_cs": "Malenki Nano HV (přijímač + 3 regulátory)",
-   "role": "Drive (2× N10 per side) and weapon channel; AFHDS 2A receiver on board",
-   "role_cs": "Pohon (2× N10 na stranu) a kanál zbraně; přijímač AFHDS 2A na desce",
    "specs": {
     "voltage": "2–4S LiPo (6–18 V)",
     "current": "1 A continuous / 3 A peak per channel, 3 channels",
@@ -965,15 +963,16 @@
      "status": "verified",
      "recommend": true
     }
-   ]
+   ],
+   "group": "Electronics",
+   "role": "Drive (2× N10 per side) and weapon channel; AFHDS 2A receiver on board",
+   "role_cs": "Pohon (2× N10 na stranu) a kanál zbraně; přijímač AFHDS 2A na desce",
+   "part": "malenki-nano-hv"
   },
   {
    "id": "svrn.ctrl.malenki_nano",
-   "group": "Electronics",
    "name": "Malenki Nano (standard, 1–2S)",
    "name_cs": "Malenki Nano (standardní, 1–2S)",
-   "role": "Only for the 2-motor belt variant (one N10 per channel)",
-   "role_cs": "Jen pro dvoumotorovou variantu s řemenem (jeden N10 na kanál)",
    "specs": {
     "voltage": "1–2S LiPo (3.6–10 V)",
     "current": "1 A continuous / 1.8 A peak per channel",
@@ -1004,15 +1003,16 @@
       "url": "https://www.flsbattlebots.cz/en/obchod/components/controls/malenki-nano"
      }
     }
-   ]
+   ],
+   "group": "Electronics",
+   "role": "Only for the 2-motor belt variant (one N10 per channel)",
+   "role_cs": "Jen pro dvoumotorovou variantu s řemenem (jeden N10 na kanál)",
+   "part": "malenki-nano"
   },
   {
    "id": "svrn.motor.n10",
-   "group": "Drive",
    "name": "N10 gearmotor 6 V (choose one rpm for all four)",
    "name_cs": "Převodový motor N10, 6 V (pro všechny čtyři stejné otáčky)",
-   "role": "Drive, two per side",
-   "role_cs": "Pohon, dva na každé straně",
    "specs": {
     "voltage": "6 V nominal; runs on 2S (FLS)",
     "variants": "1000 rpm 1:30 (stall 1.08 A) or 600 rpm 1:50 (stall 1.11 A) at 6 V",
@@ -1045,15 +1045,16 @@
       "url": "https://www.flsbattlebots.cz/en/obchod/components/engines/n10-dc-motor-with-gearbox"
      }
     }
-   ]
+   ],
+   "group": "Drive",
+   "role": "Drive, two per side",
+   "role_cs": "Pohon, dva na každé straně",
+   "part": "n10-gearmotor-6v"
   },
   {
    "id": "svrn.wheels",
-   "group": "Drive",
    "name": "Rubber wheel for N10/N20, 34 mm (pack of 2)",
    "name_cs": "Gumové kolo pro N10/N20, 34 mm (balení 2 ks)",
-   "role": "Traction",
-   "role_cs": "Pohon",
    "sources": [
     {
      "id": "fls",
@@ -1082,15 +1083,16 @@
       "url": "https://www.flsbattlebots.cz/en/obchod/components/wheels/rubber-wheel-for-n10-n20-engines-2pcs"
      }
     }
-   ]
+   ],
+   "group": "Drive",
+   "role": "Traction",
+   "role_cs": "Pohon",
+   "part": "rubber-wheel-34mm-n10"
   },
   {
    "id": "svrn.switch",
-   "group": "Electronics",
    "name": "Slide switch SS12D10 (main power)",
    "name_cs": "Posuvný vypínač SS12D10 (hlavní vypínač)",
-   "role": "Rule-required power switch",
-   "role_cs": "Vypínač vyžadovaný pravidly",
    "sources": [
     {
      "id": "fls",
@@ -1116,15 +1118,16 @@
       "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/slide-switch-ss12d10"
      }
     }
-   ]
+   ],
+   "group": "Electronics",
+   "role": "Rule-required power switch",
+   "role_cs": "Vypínač vyžadovaný pravidly",
+   "part": "slide-switch-ss12d10"
   },
   {
    "id": "svrn.conn.jst_syp_f",
-   "group": "Electronics",
    "name": "JST-SYP connector, female",
    "name_cs": "Konektor JST-SYP, samice",
-   "role": "Battery lead",
-   "role_cs": "Kabel baterie",
    "sources": [
     {
      "id": "fls",
@@ -1143,15 +1146,16 @@
      "status": "verified",
      "recommend": true
     }
-   ]
+   ],
+   "group": "Electronics",
+   "role": "Battery lead",
+   "role_cs": "Kabel baterie",
+   "part": "jst-syp-female"
   },
   {
    "id": "svrn.conn.jst_syp_m",
-   "group": "Electronics",
    "name": "JST-SYP connector, male",
    "name_cs": "Konektor JST-SYP, samec",
-   "role": "Battery lead",
-   "role_cs": "Kabel baterie",
    "sources": [
     {
      "id": "fls",
@@ -1177,15 +1181,16 @@
       "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/jst-syp-connector-male"
      }
     }
-   ]
+   ],
+   "group": "Electronics",
+   "role": "Battery lead",
+   "role_cs": "Kabel baterie",
+   "part": "jst-syp-male"
   },
   {
    "id": "svrn.wire",
-   "group": "Electronics",
    "name": "Silicone wire 26 AWG, 2 × 15 cm",
    "name_cs": "Silikonový kabel 26 AWG, 2 × 15 cm",
-   "role": "Wiring",
-   "role_cs": "Kabeláž",
    "sources": [
     {
      "id": "fls",
@@ -1204,15 +1209,16 @@
      "status": "carried",
      "recommend": true
     }
-   ]
+   ],
+   "group": "Electronics",
+   "role": "Wiring",
+   "role_cs": "Kabeláž",
+   "part": "silicone-wire-26awg"
   },
   {
    "id": "svrn.fasteners",
-   "group": "Mechanics",
    "name": "Screws M2/M1.6, heat-set inserts, motor mounts (set, estimate)",
    "name_cs": "Šrouby M2/M1,6, zalisovací matice, držáky motorů (sada, odhad)",
-   "role": "Assembly",
-   "role_cs": "Montáž",
    "sources": [
     {
      "id": "fls",
@@ -1231,15 +1237,16 @@
      "status": "estimate",
      "recommend": true
     }
-   ]
+   ],
+   "group": "Mechanics",
+   "role": "Assembly",
+   "role_cs": "Montáž",
+   "part": "svrn-fasteners"
   },
   {
    "id": "svrn.servo",
-   "group": "Module",
    "name": "Servo PTK 7462W MG, 4.8–8.4 V",
    "name_cs": "Servo PTK 7462W MG, 4,8–8,4 V",
-   "role": "Flipper or grabber module",
-   "role_cs": "Modul flipper nebo chapadlo",
    "specs": {
     "voltage": "4.8–8.4 V (FLS)",
     "torque": "4.9 kg·cm at 8.4 V",
@@ -1292,15 +1299,16 @@
      "flag_reason": "No voltage on the listing; a 4.8–6 V class servo gets up to 8.4 V on the Malenki. Only with the adjustable BEC (1.19 €).",
      "flag_reason_cs": "Inzerát neuvádí napětí; servo třídy 4,8–6 V dostane na Malenki až 8,4 V. Jen s nastavitelným BEC (1,19 €)."
     }
-   ]
+   ],
+   "group": "Module",
+   "role": "Flipper or grabber module",
+   "role_cs": "Modul flipper nebo chapadlo",
+   "part": "servo-ptk-7462w-mg"
   },
   {
    "id": "svrn.batt.lipo2s",
-   "group": "Power",
    "name": "LiPo 2S 7.4 V 300 mAh, JST-SYP (Gens ace)",
    "name_cs": "LiPo 2S 7,4 V 300 mAh, JST-SYP (Gens ace)",
-   "role": "Power",
-   "role_cs": "Napájení",
    "specs": {
     "capacity": "300 mAh",
     "size": "≈ 42 × 16 × 12 mm",
@@ -1347,15 +1355,16 @@
      "status": "carried",
      "recommend": true
     }
-   ]
+   ],
+   "group": "Power",
+   "role": "Power",
+   "role_cs": "Napájení",
+   "part": "lipo-2s-300mah-jst-syp"
   },
   {
    "id": "svrn.tx.fsi6x",
-   "group": "Control",
    "name": "FlySky FS-i6X transmitter, Mode 2, AFHDS 2A (TX only)",
    "name_cs": "Vysílač FlySky FS-i6X, Mode 2, AFHDS 2A (bez přijímače)",
-   "role": "Control; reusable for every antweight",
-   "role_cs": "Ovládání; použijete ho pro každého dalšího robota",
    "sources": [
     {
      "id": "koptery",
@@ -1397,15 +1406,16 @@
      "status": "carried",
      "recommend": true
     }
-   ]
+   ],
+   "group": "Control",
+   "role": "Control; reusable for every antweight",
+   "role_cs": "Ovládání; použijete ho pro každého dalšího robota",
+   "part": "flysky-fs-i6x"
   },
   {
    "id": "svrn.charger",
-   "group": "Power",
    "name": "SkyRC B6ACneo balance charger, 230 V, 0.1–10 A",
    "name_cs": "Balanční nabíječka SkyRC B6ACneo, 230 V, 0,1–10 A",
-   "role": "Charging (one per household or club)",
-   "role_cs": "Nabíjení (jedna na domácnost nebo kroužek)",
    "specs": {
     "input": "100–240 V AC or 10–30 V DC",
     "cells": "LiPo 1–6S",
@@ -1473,7 +1483,11 @@
      "flag_reason": "Charge current 1.2 A max with no setting (SkyRC): about 4C for a 300 mAh pack. Not for this battery.",
      "flag_reason_cs": "Nabíjecí proud 1,2 A bez nastavení (SkyRC): u baterie 300 mAh asi 4C. Pro tuto baterii ne."
     }
-   ]
+   ],
+   "group": "Power",
+   "role": "Charging (one per household or club)",
+   "role_cs": "Nabíjení (jedna na domácnost nebo kroužek)",
+   "part": "skyrc-b6acneo"
   }
  ]
 }

@@ -72,8 +72,8 @@ Positions use the robot base frame: x forward, y left, z up, origin at the base 
 ### Purchase plan tools (read-only)
 
 `get_build_plan` and `check_part_variant` work without a simulation tab. They return the same plan as
-<https://printedrobotics.cz/plan/so101/>, computed from `data/components/so101.json` (copied into the
-bridge by `node tools/build.mjs`, so a data change needs a backend deploy). We are not a seller: the
+<https://printedrobotics.cz/plan/so101/>, computed from `data/components/so101.json` and the parts library `data/parts/` (resolved into
+`plan/so101/data.json` and copied into the bridge by `node tools/build.mjs`, so a data change needs a backend deploy). We are not a seller: the
 tools never place orders, fill carts, handle payments, open shop pages or read user accounts.
 `check_part_variant` only parses the text it is given. Prices carry their checked date; quote them with it.
 

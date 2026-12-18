@@ -20,8 +20,8 @@ after(async () => { await client?.close(); await b?.close(); });
 test('bridge copies of the data and the plan core match the site sources (run node tools/build.mjs)', () => {
   const src = (p: string) => readFileSync(new URL('../../../' + p, import.meta.url), 'utf8');
   const here = (p: string) => readFileSync(new URL('../src/plan/' + p, import.meta.url), 'utf8');
-  assert.equal(here('so101.json'), src('data/components/so101.json'));
-  assert.equal(here('svrn.json'), src('data/components/svrn.json'));
+  assert.equal(here('so101.json'), src('plan/so101/data.json'));
+  assert.equal(here('svrn.json'), src('plan/svrn/data.json'));
   assert.ok(here('plan-core.mjs').endsWith(src('assets/plan/plan-core.mjs')));
 });
 

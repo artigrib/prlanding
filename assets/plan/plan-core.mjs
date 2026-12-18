@@ -17,7 +17,7 @@ const DOCS_URL = /^https:\/\/(github\.com|huggingface\.co)\/|\/wiki\//;
 
 /* ---------------- data checks ---------------- */
 
-/** Minimal JSON Schema (2020-12 subset) validator: type, required, properties, additionalProperties,
+/** Minimal JSON Schema (2020-12 subset) validator: type, required, properties, additionalProperties (schema or false),
  *  items, enum, const, pattern, minLength, minimum, maximum, minItems, maxItems, anyOf, $ref (#/$defs/…). */
 export function validateSchema(schema, data) {
   const errors = [];
@@ -29,7 +29,7 @@ export function validateSchema(schema, data) {
     if (s.anyOf) {
       if (!s.anyOf.some((sub) => { const n = errors.length; walk(sub, v, path); const ok = errors.length === n; errors.length = n; return ok; }))
         errors.push(`${path}: does not match any allowed shape`);
-      return;
+      if (Object.keys(s).length === 1) return;   // other keywords next to anyOf apply too
     }
     if (s.type) { const ts = [].concat(s.type); if (!ts.some((t) => typeOk(t, v))) { errors.push(`${path}: expected ${ts.join('|')}, got ${typeOf(v)}`); return; } }
     if (s.enum && !s.enum.some((e) => e === v)) errors.push(`${path}: ${JSON.stringify(v)} not in ${JSON.stringify(s.enum)}`);
@@ -51,6 +51,7 @@ export function validateSchema(schema, data) {
       for (const [k, x] of Object.entries(v)) {
         if (s.properties && s.properties[k]) walk(s.properties[k], x, `${path}.${k}`);
         else if (s.additionalProperties && typeof s.additionalProperties === 'object') walk(s.additionalProperties, x, `${path}.${k}`);
+        else if (s.additionalProperties === false) errors.push(`${path}: unknown field "${k}"`);
       }
     }
   }

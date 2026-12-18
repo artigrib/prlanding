@@ -30,6 +30,7 @@ DEVICE = load_device()  # default platform; Toolbox(device=...) for others
 MOUNTS = DEVICE.path(DEVICE.spec["mounts"])
 CATALOG = os.path.join(HERE, "parts", "catalog.json")
 COMPONENTS_DIR = os.path.join(ROOT, "data", "components")
+PARTS_DIR = os.path.join(ROOT, "data", "parts")  # shared parts library: a robot map's component points to data/parts/<part>.json
 MAX_CODE = 64 * 1024
 SWEEP = {"quick": DEVICE.grid("quick"), "full": None}  # None = the device's full grid (SO-101: 9 900 poses)
 # bodies sandwiched under an add-on plate on a mount (they move out along the face normal)
@@ -318,7 +319,17 @@ class Toolbox:
                 d = _load(p)
             except ValueError:
                 continue
-            pool += [c for c in d.get("components", []) if isinstance(c, dict) and c.get("id")]
+            for c in d.get("components", []):
+                if not (isinstance(c, dict) and c.get("id")):
+                    continue
+                part = c.get("part")
+                if isinstance(part, str) and re.fullmatch(r"[a-z0-9][a-z0-9-]*", part):
+                    try:  # the part's name, specs and sources, with the robot's own fields on top (assets/plan/plan-data.mjs)
+                        shared = _load(os.path.join(PARTS_DIR, part + ".json"))
+                        c = {**{k: v for k, v in shared.items() if k not in ("$schema", "id")}, **c}
+                    except (OSError, ValueError):
+                        pass
+                pool.append(c)
         cat = _load(CATALOG)
         pool += cat.get("leds", []) + cat.get("others", [])
         scored = []

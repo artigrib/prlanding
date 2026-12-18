@@ -4,16 +4,17 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { buildPlan, buildTime, checkData, checkPartVariant, parseListing, validateSchema, stockState, stockText } from '../assets/plan/plan-core.mjs';
-import { checkComponents } from '../tools/check-components.mjs';
+import { checkComponents, loadRobot, resolvedSchema } from '../tools/check-components.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
-const data = read('data/components/so101.json');
-const schema = read('data/components/so101.schema.json');
+const ROOT = new URL('../', import.meta.url).pathname;
+const data = loadRobot('so101', ROOT);
+const schema = resolvedSchema(ROOT);
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
 test('data file passes the schema and cross-reference check', () => {
   assert.deepEqual(checkData(data, schema), []);
-  assert.deepEqual(checkComponents(new URL('../data/components', import.meta.url).pathname), []);
+  assert.deepEqual(checkComponents(ROOT), []);
 });
 
 test('build check fails on a source without URL or checked date', () => {

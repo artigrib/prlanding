@@ -1,0 +1,190 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://printedrobotics.cz/data/components/schema/suppliers.schema.json",
+ "title": "Suppliers shared by every robot's plan",
+ "description": "data/parts/_suppliers.json: shipping to CZ, VAT handling and delivery estimates per shop, the same for every robot.",
+ "type": "object",
+ "required": [
+  "suppliers"
+ ],
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "suppliers": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "name",
+     "country",
+     "url",
+     "vat",
+     "shipping_eur",
+     "shipping_status"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "url": {
+      "$ref": "#/$defs/url"
+     },
+     "vat": {
+      "enum": [
+       "eu_oss",
+       "cz",
+       "cz_nonvat",
+       "cn_ioss",
+       "non_eu",
+       "per_vendor",
+       "none"
+      ]
+     },
+     "shipping_eur": {
+      "$ref": "#/$defs/range"
+     },
+     "shipping_status": {
+      "$ref": "#/$defs/status"
+     },
+     "eta_days_estimate": {
+      "$ref": "#/$defs/range"
+     },
+     "duty_eur_per_line": {
+      "type": "number",
+      "minimum": 0
+     },
+     "shipping_note": {
+      "type": "string",
+      "description": "The shop's own published shipping text (paraphrased or quoted); shipping_note_cs is its Czech version"
+     },
+     "dispatch_days": {
+      "$ref": "#/$defs/range",
+      "description": "Published dispatch (order processing) time in business days, before the parcel leaves the shop"
+     },
+     "transit_days": {
+      "$ref": "#/$defs/range",
+      "description": "Published carrier transit time in business days, counted after dispatch"
+     },
+     "shipping_source": {
+      "type": "object",
+      "required": [
+       "url",
+       "checked"
+      ],
+      "properties": {
+       "url": {
+        "$ref": "#/$defs/url"
+       },
+       "checked": {
+        "$ref": "#/$defs/date"
+       }
+      }
+     },
+     "country": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "date": {
+   "type": "string",
+   "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$"
+  },
+  "url": {
+   "type": "string",
+   "pattern": "^https://[^\\s]+$"
+  },
+  "status": {
+   "enum": [
+    "verified",
+    "carried",
+    "unverified",
+    "estimate"
+   ]
+  },
+  "range": {
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 2,
+   "items": {
+    "type": "number",
+    "minimum": 0
+   }
+  },
+  "reviews": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "required": [
+      "rating",
+      "count",
+      "checked",
+      "signals"
+     ],
+     "properties": {
+      "rating": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 5
+      },
+      "count": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "checked": {
+       "$ref": "#/$defs/date"
+      },
+      "url": {
+       "$ref": "#/$defs/url"
+      },
+      "signals": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "type",
+         "note_cs",
+         "note_en"
+        ],
+        "properties": {
+         "type": {
+          "enum": [
+           "variant_mismatch",
+           "shipping_time",
+           "quality",
+           "missing_parts",
+           "positive"
+          ]
+         },
+         "note_cs": {
+          "type": "string",
+          "minLength": 1
+         },
+         "note_en": {
+          "type": "string",
+          "minLength": 1
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "description": "Buyer reviews on the listing, summarised by us (never copied verbatim). count 0 = the listing has no reviews; null = could not be read."
+  }
+ }
+}

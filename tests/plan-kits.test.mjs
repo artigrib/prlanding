@@ -4,10 +4,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { buildPlan, checkData, checkPartVariant, compareKits, kitLanded, kitVariantCheck, kitsFromEur, IOSS_LIMIT_EUR } from '../assets/plan/plan-core.mjs';
+import { loadRobot, resolvedSchema } from '../tools/check-components.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
-const data = read('data/components/so101.json');
-const schema = read('data/components/so101.schema.json');
+const ROOT = new URL('../', import.meta.url).pathname;
+const data = loadRobot('so101', ROOT);
+const schema = resolvedSchema(ROOT);
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const kit = (id) => data.kits.find((k) => k.id === id);
 

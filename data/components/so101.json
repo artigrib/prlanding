@@ -1,5 +1,5 @@
 {
- "$schema": "./so101.schema.json",
+ "$schema": "./schema/robot.schema.json",
  "meta": {
   "robot": "so101",
   "generated": "2026-11-12",
@@ -26,159 +26,19 @@
    ]
   }
  },
- "suppliers": {
-  "eckstein": {
-   "name": "Eckstein",
-   "country": "DE",
-   "url": "https://eckstein-shop.de/",
-   "vat": "eu_oss",
-   "shipping_eur": [
-    8,
-    15
-   ],
-   "shipping_status": "estimate"
-  },
-  "openelab": {
-   "name": "OpenELAB",
-   "country": "DE/CN",
-   "url": "https://openelab.io/",
-   "vat": "eu_oss",
-   "shipping_eur": [
-    0,
-    7.95
-   ],
-   "shipping_status": "unverified",
-   "shipping_note": "Shop's published rate for “selected EU countries” (FedEx Regional Economy): €7.95 for orders €0–100, free over €100. Czechia is not named; destinations are shown at checkout.",
-   "shipping_note_cs": "Sazba zveřejněná obchodem pro „vybrané země EU“ (FedEx Regional Economy): 7,95 € u objednávek do 100 €, nad 100 € zdarma. Česko není jmenováno; cíle doručení ukáže pokladna.",
-   "dispatch_days": [
-    1,
-    1
-   ],
-   "dispatch_note": "Dispatch (order processing): in-stock orders “usually dispatched within 1 business day after order confirmation”.",
-   "transit_days": [
-    3,
-    5
-   ],
-   "transit_note": "Transit (FedEx Regional Economy): 3–5 business days, counted after dispatch.",
-   "shipping_source": {
-    "url": "https://openelab.io/pages/shipping-order",
-    "checked": "2026-11-12"
-   },
-   "eta_days_estimate": [
-    5,
-    21
-   ],
-   "eta_note": "Our estimate. The shop publishes dispatch within 1 business day plus 3–5 business days FedEx transit for in-stock orders only; warehouse not stated: China warehouse if EU stock is out."
-  },
-  "alza": {
-   "name": "Alza",
-   "country": "CZ",
-   "url": "https://www.alza.cz/",
-   "vat": "cz",
-   "shipping_eur": [
-    0,
-    3
-   ],
-   "shipping_status": "estimate"
-  },
-  "hornbach": {
-   "name": "Hornbach CZ",
-   "country": "CZ",
-   "url": "https://www.hornbach.cz/",
-   "vat": "cz",
-   "shipping_eur": [
-    0,
-    4
-   ],
-   "shipping_status": "estimate"
-  },
-  "aliexpress": {
-   "name": "AliExpress",
-   "country": "CN",
-   "url": "https://www.aliexpress.com/",
-   "vat": "cn_ioss",
-   "shipping_eur": [
-    0,
-    0
-   ],
-   "duty_eur_per_line": 3,
-   "shipping_status": "estimate"
-  },
-  "sigmanortec": {
-   "name": "Sigmanortec",
-   "country": "RO",
-   "url": "https://sigmanortec.ro/",
-   "vat": "eu_oss",
-   "shipping_eur": [
-    8,
-    15
-   ],
-   "shipping_status": "estimate"
-  },
-  "readme": {
-   "name": "SO-ARM100 README (reference price, not a shop)",
-   "name_cs": "SO-ARM100 README (orientační cena, není obchod)",
-   "country": "—",
-   "url": "https://github.com/TheRobotStudio/SO-ARM100",
-   "vat": "none",
-   "shipping_eur": [
-    0,
-    0
-   ],
-   "shipping_status": "unverified"
-  },
-  "prusa": {
-   "name": "Prusa Center (Praha)",
-   "country": "CZ",
-   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
-   "vat": "cz",
-   "shipping_eur": [
-    4,
-    4
-   ],
-   "shipping_status": "verified",
-   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
-  },
-  "craftcloud": {
-   "name": "Craftcloud",
-   "country": "DE",
-   "url": "https://craftcloud3d.com",
-   "vat": "per_vendor",
-   "shipping_eur": [
-    0,
-    15
-   ],
-   "shipping_status": "estimate"
-  },
-  "none": {
-   "name": "Included with servos",
-   "name_cs": "Součást balení serv",
-   "country": "—",
-   "url": "https://github.com/TheRobotStudio/SO-ARM100",
-   "vat": "none",
-   "shipping_eur": [
-    0,
-    0
-   ],
-   "shipping_status": "verified",
-   "eta_days_estimate": [
-    0,
-    0
-   ]
-  },
-  "botland": {
-   "name": "Botland",
-   "country": "PL",
-   "url": "https://botland.store/",
-   "vat": "eu_oss",
-   "shipping_eur": [
-    8,
-    15
-   ],
-   "shipping_status": "estimate",
-   "shipping_note": "GLS from 8.07 € (seen 2026-10-30)"
-  }
- },
+ "suppliers": [
+  "eckstein",
+  "openelab",
+  "alza",
+  "hornbach",
+  "aliexpress",
+  "sigmanortec",
+  "readme",
+  "prusa",
+  "craftcloud",
+  "none",
+  "botland"
+ ],
  "variants": {
   "codes": {
    "C001": {
@@ -1631,7 +1491,12 @@
    "name_cs": "Serva (každý balík zvlášť a popsaný)",
    "needed_for_wizard": true,
    "guide_stage": "e0",
-   "components": ["so101.servo.c001", "so101.servo.c018", "so101.servo.c044", "so101.servo.c046"]
+   "components": [
+    "so101.servo.c001",
+    "so101.servo.c018",
+    "so101.servo.c044",
+    "so101.servo.c046"
+   ]
   },
   {
    "id": "board",
@@ -1639,7 +1504,9 @@
    "name_cs": "Řídicí deska (desky) serv",
    "needed_for_wizard": true,
    "guide_stage": "e4",
-   "components": ["so101.bus_board"]
+   "components": [
+    "so101.bus_board"
+   ]
   },
   {
    "id": "psu",
@@ -1647,7 +1514,10 @@
    "name_cs": "Napájecí zdroj(e)",
    "needed_for_wizard": true,
    "guide_stage": "e4",
-   "components": ["so101.psu_12v", "so101.psu_5v"]
+   "components": [
+    "so101.psu_12v",
+    "so101.psu_5v"
+   ]
   },
   {
    "id": "usb",
@@ -1655,7 +1525,9 @@
    "name_cs": "Datový kabel (kabely) USB-C",
    "needed_for_wizard": true,
    "guide_stage": "e2",
-   "components": ["so101.usb_c"]
+   "components": [
+    "so101.usb_c"
+   ]
   },
   {
    "id": "clamps",
@@ -1663,7 +1535,9 @@
    "name_cs": "Svěrky",
    "needed_for_wizard": false,
    "guide_stage": "e5",
-   "components": ["so101.clamps"]
+   "components": [
+    "so101.clamps"
+   ]
   },
   {
    "id": "printed",
@@ -1671,1119 +1545,108 @@
    "name_cs": "Tištěné díly",
    "needed_for_wizard": false,
    "guide_stage": "e3",
-   "components": ["printed"]
+   "components": [
+    "printed"
+   ]
   }
  ],
  "components": [
   {
    "id": "so101.servo.c018",
+   "part": "feetech-sts3215-c018",
    "group": "SO-101",
    "code": "C018",
-   "name": "Feetech STS3215-C018, 12 V, 1/345, 30 kg·cm",
-   "name_cs": "Servo Feetech STS3215-C018, 12 V, 1/345, 30 kg·cm",
    "role": "Follower joints 1–6 (recommended high-torque follower)",
-   "role_cs": "Follower, klouby 1–6",
-   "specs": {
-    "voltage": "12 V nominal",
-    "gear_ratio": "1/345",
-    "stall_torque": "30 kg·cm (README)",
-    "bus": "TTL half-duplex serial bus, 3-pin, daisy-chain",
-    "encoder": "12-bit magnetic, 360°",
-    "default_id": 1
-   },
-   "constraints": [
-    "Never mix 12 V and 7.4 V servos on one bus/PSU: the 12 V PSU would overdrive 7.4 V servos.",
-    "Needs 12 V ≥5 A PSU (README: '12V 5A+').",
-    "C047 is also sold as a 12 V 1/345 variant; treat C018/C047 as interchangeable only after checking the datasheet (unverified).",
-    "Leader is always 7.4 V (README) – a 12 V set alone cannot build a leader."
-   ],
-   "substitutes": [
-    "so101.servo.c001 ×6 (7.4 V follower, 16.5 kg·cm at 6 V; README calls it sufficient) with a 5 V PSU"
-   ],
-   "sources": [
-    {
-     "id": "eckstein",
-     "supplier": "eckstein",
-     "label": "Eckstein – Feetech STS3215 12 V 30 kg (HAN ST-3215-C018)",
-     "country": "DE",
-     "url": "https://eckstein-shop.de/feetech-st-3215-c018-servo-en",
-     "price": 26.45,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Available",
-     "delivery": "1–3 days",
-     "eta_days": [
-      1,
-      3
-     ],
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://eckstein-shop.de/feetech-st-3215-c018-servo-en"
-     }
-    },
-    {
-     "id": "openelab",
-     "supplier": "openelab",
-     "label": "OpenELAB (EU tag; China warehouse if out of stock)",
-     "country": "DE/CN",
-     "url": "https://openelab.io/cs/collections/feetech-motor",
-     "price": 27.25,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Out of stock",
-     "delivery": "Pre-order (China warehouse); time not stated",
-     "eta_days": null,
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "note": "Warehouse not stated on listing",
-     "reviews": {
-      "rating": null,
-      "count": null,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://openelab.io/cs/products/feetech-sts3215-c018-servo-12v"
-     }
-    },
-    {
-     "id": "aliexpress",
-     "supplier": "aliexpress",
-     "label": "AliExpress (6-pc 12 V set, check listing is C018/C047 1/345)",
-     "country": "CN",
-     "url": "https://www.aliexpress.com/item/1005009214017320.html",
-     "price": 2845.99,
-     "currency": "CZK",
-     "per": 6,
-     "stock": "115 sold",
-     "delivery": "2–3 weeks",
-     "eta_days": [
-      14,
-      21
-     ],
-     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
-     "checked": "2026-10-27",
-     "status": "carried",
-     "recommend": true,
-     "flag": "check_label",
-     "flag_reason": "Multi-variant listing: pick 12 V, 1/345 (C018/C047).",
-     "flag_reason_cs": "Inzerát s více variantami: vyberte 12 V, 1/345 (C018/C047).",
-     "reviews": {
-      "rating": null,
-      "count": null,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.aliexpress.com/item/1005009214017320.html"
-     }
-    }
-   ]
+   "role_cs": "Follower, klouby 1–6"
   },
   {
    "id": "so101.servo.c001",
+   "part": "feetech-sts3215-c001",
    "group": "SO-101",
    "code": "C001",
-   "name": "Feetech STS3215-C001, 7.4 V, 1/345, ~19 kg·cm",
-   "name_cs": "Servo Feetech STS3215-C001, 7,4 V, 1/345, ~19 kg·cm",
    "role": "Leader joint 2 (shoulder lift); follower joints 1–6 in the 7.4 V build",
-   "role_cs": "Leader, kloub 2 (rameno); ve verzi 7,4 V follower, klouby 1–6",
-   "specs": {
-    "voltage": "7.4 V nominal (run from 5 V PSU in SO-101)",
-    "gear_ratio": "1/345",
-    "stall_torque": "16.5 kg·cm at 6 V (README)"
-   },
-   "constraints": [
-    "Gear ratio is printed only on the label/listing – OpenELAB's listing shows C001 as '1/191' (data error seen 2026-10-29); confirm C001 = 1/345 on the label before assembly."
-   ],
-   "substitutes": [
-    "Seeed SO-ARM101 kit bundles (contain the right mix)"
-   ],
-   "sources": [
-    {
-     "id": "eckstein",
-     "supplier": "eckstein",
-     "label": "Eckstein – Feetech STS3215 7.4 V 19 kg (HAN STS3215-C001)",
-     "country": "DE",
-     "url": "https://eckstein-shop.de/Feetech-STS3215-74V-19kgcm-plastic-case-metal-gear-magnetic-code-dual-shaft-TTL-serial-servo",
-     "price": 24.35,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Available",
-     "delivery": "1–3 days",
-     "eta_days": [
-      1,
-      3
-     ],
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "note": "C001 identified by the manufacturer number on the product page (seen again 7 Nov 2026)",
-     "flag": "check_label",
-     "flag_reason": "The product page names STS3215-C001 (manufacturer number) but no gear ratio: check 1/345 on the box or label.",
-     "flag_reason_cs": "Stránka produktu uvádí STS3215-C001 (číslo výrobce), ale ne převod: ověřte 1/345 na krabičce nebo štítku.",
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://eckstein-shop.de/Feetech-STS3215-74V-19kgcm-plastic-case-metal-gear-magnetic-code-dual-shaft-TTL-serial-servo"
-     },
-     "note_cs": "C001 podle čísla výrobce na stránce produktu (znovu ověřeno 7. 11. 2026)"
-    },
-    {
-     "id": "openelab",
-     "supplier": "openelab",
-     "label": "OpenELAB",
-     "country": "DE/CN",
-     "url": "https://openelab.io/cs/collections/feetech-motor",
-     "price": 24.1,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Out of stock",
-     "delivery": "Pre-order (China warehouse); time not stated",
-     "eta_days": null,
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": false,
-     "note": "Listing text says 1/191 – contradicts C001 spec",
-     "flag": "mislabeled",
-     "flag_reason": "Listing title shows C001 as 1/191 (C001 is 1/345; the description says 1/345). Seen again 2026-11-07.",
-     "flag_reason_cs": "Nadpis inzerátu uvádí C001 jako 1/191 (C001 má 1/345; popis uvádí 1/345). Znovu ověřeno 7. 11. 2026.",
-     "reviews": {
-      "rating": null,
-      "count": null,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://openelab.io/cs/products/feetech-sts3215-c001-servo"
-     }
-    },
-    {
-     "id": "sigmanortec",
-     "supplier": "sigmanortec",
-     "label": "Sigmanortec",
-     "country": "RO",
-     "url": "https://sigmanortec.ro/en/servo-smart-serial-sts3215-360-degrees-19kg-12-bit-encoder-74v",
-     "price": 197.29,
-     "currency": "RON",
-     "per": 1,
-     "stock": "In stock (page)",
-     "delivery": "1–2 days RO; CZ unverified",
-     "eta_days": [
-      1,
-      2
-     ],
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "note": "≈39 € – expensive; page date stamp looked stale",
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://sigmanortec.ro/en/servo-smart-serial-sts3215-360-degrees-19kg-12-bit-encoder-74v"
-     }
-    },
-    {
-     "id": "aliexpress",
-     "supplier": "aliexpress",
-     "label": "AliExpress (choose variant per piece)",
-     "country": "CN",
-     "url": "https://www.aliexpress.com/item/1005009355550327.html",
-     "price": 614.26,
-     "currency": "CZK",
-     "per": 1,
-     "stock": "77 sold",
-     "delivery": "2–3 weeks",
-     "eta_days": [
-      14,
-      21
-     ],
-     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
-     "checked": "2026-10-27",
-     "status": "carried",
-     "recommend": true,
-     "flag": "check_label",
-     "flag_reason": "Variant selector: choose the exact code per piece.",
-     "flag_reason_cs": "Výběr varianty: zvolte přesný kód pro každý kus.",
-     "reviews": {
-      "rating": null,
-      "count": null,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.aliexpress.com/item/1005009355550327.html"
-     }
-    }
-   ]
+   "role_cs": "Leader, kloub 2 (rameno); ve verzi 7,4 V follower, klouby 1–6"
   },
   {
    "id": "so101.servo.c044",
+   "part": "feetech-sts3215-c044",
    "group": "SO-101",
    "code": "C044",
-   "name": "Feetech STS3215-C044, 7.4 V, 1/191",
-   "name_cs": "Servo Feetech STS3215-C044, 7,4 V, 1/191",
    "role": "Leader joints 1 (base) and 3 (elbow)",
-   "role_cs": "Leader, klouby 1 (základna) a 3 (loket)",
-   "specs": {
-    "voltage": "7.4 V",
-    "gear_ratio": "1/191"
-   },
-   "constraints": [
-    "Per LeRobot docs: J1 1/191, J2 1/345, J3 1/191, J4–J6 1/147. Wrong ratio = leader too stiff or sags."
-   ],
-   "substitutes": [
-    "C001 (stiffer to move by hand – works but worse feel; unverified in practice)"
-   ],
-   "sources": [
-    {
-     "id": "openelab",
-     "supplier": "openelab",
-     "label": "OpenELAB",
-     "country": "DE/CN",
-     "url": "https://openelab.io/cs/collections/feetech-motor",
-     "price": 24.1,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Out of stock",
-     "delivery": "Pre-order (China warehouse); time not stated",
-     "eta_days": null,
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "note": "Eckstein also lists C044 (found 7 Nov 2026)",
-     "flag": "check_label",
-     "flag_reason": "Same shop mislabels C001; check that the ratio on the listing and the label matches.",
-     "flag_reason_cs": "Stejný obchod má chybný popis u C001; zkontrolujte převod v inzerátu i na štítku.",
-     "reviews": {
-      "rating": null,
-      "count": null,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://openelab.io/cs/products/feetech-sts3215-c044-servo-7"
-     }
-    },
-    {
-     "id": "eckstein",
-     "supplier": "eckstein",
-     "label": "Eckstein – Feetech STS3215 7.4 V 1/191 (HAN ST-3215-C044)",
-     "country": "DE",
-     "url": "https://eckstein-shop.de/feetech-sts3215-so-arm101-servomotor-7v4-14kgcm-360grad-magnetencoder_1",
-     "price": 24.35,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Available",
-     "delivery": "1–3 days",
-     "eta_days": [
-      1,
-      3
-     ],
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "note": "Found 7 Nov 2026: the product page names HAN ST-3215-C044 and a 1/191 gear ratio.",
-     "note_cs": "Nalezeno 7. 11. 2026: stránka produktu uvádí HAN ST-3215-C044 a převod 1/191.",
-     "reviews": {
-      "rating": null,
-      "count": null,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://eckstein-shop.de/feetech-sts3215-so-arm101-servomotor-7v4-14kgcm-360grad-magnetencoder_1"
-     }
-    },
-    {
-     "id": "aliexpress",
-     "supplier": "aliexpress",
-     "label": "AliExpress (variant selector)",
-     "country": "CN",
-     "url": "https://www.aliexpress.com/item/1005009355550327.html",
-     "price": 614.26,
-     "currency": "CZK",
-     "per": 1,
-     "stock": "77 sold",
-     "delivery": "2–3 weeks",
-     "eta_days": [
-      14,
-      21
-     ],
-     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
-     "checked": "2026-10-27",
-     "status": "carried",
-     "recommend": true,
-     "flag": "check_label",
-     "flag_reason": "Variant selector: choose the exact code per piece.",
-     "flag_reason_cs": "Výběr varianty: zvolte přesný kód pro každý kus.",
-     "reviews": {
-      "rating": null,
-      "count": null,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.aliexpress.com/item/1005009355550327.html"
-     }
-    }
-   ]
+   "role_cs": "Leader, klouby 1 (základna) a 3 (loket)"
   },
   {
    "id": "so101.servo.c046",
+   "part": "feetech-sts3215-c046",
    "group": "SO-101",
    "code": "C046",
-   "name": "Feetech STS3215-C046, 7.4 V, 1/147",
-   "name_cs": "Servo Feetech STS3215-C046, 7,4 V, 1/147",
    "role": "Leader joints 4–6 (wrist flex, wrist roll, gripper)",
-   "role_cs": "Leader, klouby 4–6 (zápěstí, rotace, chapadlo)",
-   "specs": {
-    "voltage": "7.4 V",
-    "gear_ratio": "1/147"
-   },
-   "constraints": [],
-   "substitutes": [],
-   "sources": [
-    {
-     "id": "eckstein",
-     "supplier": "eckstein",
-     "label": "Eckstein",
-     "country": "DE",
-     "url": "https://eckstein-shop.de/feetech/servo-sts3215-C046-7-4v-19kg-0-360-magnetencoder_1",
-     "price": 22.35,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Backorder: 38 expected 2026-11-04",
-     "delivery": "9–11 days",
-     "eta_days": [
-      9,
-      11
-     ],
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://eckstein-shop.de/feetech/servo-sts3215-C046-7-4v-19kg-0-360-magnetencoder_1"
-     },
-     "note": "On 7 Nov 2026 the shop still showed “38 expected on 04.11.2026”, a date already past: ask the shop for the current date.",
-     "note_cs": "Obchod 7. 11. 2026 stále uváděl „38 ks očekáváno 04.11.2026“, tedy datum, které už uplynulo: aktuální termín ověřte u obchodu."
-    },
-    {
-     "id": "openelab",
-     "supplier": "openelab",
-     "label": "OpenELAB",
-     "country": "DE/CN",
-     "url": "https://openelab.io/cs/collections/feetech-motor",
-     "price": 24.1,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Out of stock",
-     "delivery": "Pre-order (China warehouse); time not stated",
-     "eta_days": null,
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "flag": "check_label",
-     "flag_reason": "Same shop mislabels C001; check that the ratio on the listing and the label matches.",
-     "flag_reason_cs": "Stejný obchod má chybný popis u C001; zkontrolujte převod v inzerátu i na štítku.",
-     "reviews": {
-      "rating": null,
-      "count": null,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://openelab.io/cs/products/feetech-sts3215-c046-servo"
-     }
-    },
-    {
-     "id": "aliexpress",
-     "supplier": "aliexpress",
-     "label": "AliExpress (variant selector)",
-     "country": "CN",
-     "url": "https://www.aliexpress.com/item/1005009355550327.html",
-     "price": 614.26,
-     "currency": "CZK",
-     "per": 1,
-     "stock": "77 sold",
-     "delivery": "2–3 weeks",
-     "eta_days": [
-      14,
-      21
-     ],
-     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
-     "checked": "2026-10-27",
-     "status": "carried",
-     "recommend": true,
-     "flag": "check_label",
-     "flag_reason": "Variant selector: choose the exact code per piece.",
-     "flag_reason_cs": "Výběr varianty: zvolte přesný kód pro každý kus.",
-     "reviews": {
-      "rating": null,
-      "count": null,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.aliexpress.com/item/1005009355550327.html"
-     }
-    }
-   ]
+   "role_cs": "Leader, klouby 4–6 (zápěstí, rotace, chapadlo)"
   },
   {
    "id": "so101.bus_board",
+   "part": "bus-servo-driver-board",
    "group": "SO-101",
-   "name": "Bus servo controller (Waveshare Serial Bus Servo Driver Board / Bus Servo Adapter (A), or Feetech FE-URT-1)",
-   "name_cs": "Řídicí deska sběrnice serv (Waveshare Bus Servo Adapter (A) nebo Feetech FE-URT-1)",
    "role": "USB-C ↔ TTL servo bus + power distribution; one per arm",
-   "role_cs": "USB-C ↔ sběrnice serv, jedna na ruku",
-   "specs": {
-    "interface": "USB-C (CH343/CH9102-class USB-UART; chip unverified)",
-    "jumpers": "Waveshare: both jumpers on 'B' (USB) per LeRobot docs",
-    "power_in": "DC 5.5 × 2.1 mm jack + screw terminals; maker: 9–12.6 V matching the servos (the SO-101 BOM still uses 5 V for 7.4 V servos)"
-   },
-   "constraints": [
-    "Board must be rated for the servo voltage used (12 V follower) – Waveshare board is sold for ST/SC servos incl. 12 V (rating unverified).",
-    "Jumpers on B, otherwise lerobot-find-port finds nothing."
-   ],
-   "substitutes": [
-    "Feetech FE-URT-1",
-    "Seeed 'driver board for LeRobot' (in Seeed kits)"
-   ],
-   "sources": [
-    {
-     "id": "eckstein",
-     "supplier": "eckstein",
-     "label": "Eckstein",
-     "country": "DE",
-     "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN",
-     "price": 5.95,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Backorder: 96 expected 2026-10-30",
-     "delivery": "4–6 days",
-     "eta_days": [
-      4,
-      6
-     ],
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN"
-     },
-     "note": "On 7 Nov 2026 the shop showed “96 pcs expected on 30.10.2026”, a date already past: ask the shop for the current date.",
-     "note_cs": "Obchod 7. 11. 2026 uváděl „96 ks očekáváno 30.10.2026“, tedy datum, které už uplynulo: aktuální termín ověřte u obchodu."
-    },
-    {
-     "id": "aliexpress",
-     "supplier": "aliexpress",
-     "label": "AliExpress (FireChip) – Waveshare Bus Servo Adapter (A)",
-     "country": "CN",
-     "url": "https://www.aliexpress.com/item/1005012794471621.html",
-     "price": 206.62,
-     "currency": "CZK",
-     "per": 1,
-     "stock": "147 sold",
-     "delivery": "9–14 Nov",
-     "eta_days": [
-      11,
-      16
-     ],
-     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
-     "checked": "2026-10-27",
-     "status": "carried",
-     "recommend": true,
-     "reviews": {
-      "rating": null,
-      "count": null,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.aliexpress.com/item/1005012794471621.html"
-     }
-    },
-    {
-     "id": "readme",
-     "supplier": "readme",
-     "kind": "reference",
-     "label": "SO-ARM100 README on GitHub (EU list price, not a shop)",
-     "country": "FR",
-     "url": "https://github.com/TheRobotStudio/SO-ARM100",
-     "price": 11.4,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "unverified",
-     "delivery": "unverified",
-     "eta_days": null,
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-10-30",
-     "status": "carried",
-     "recommend": true,
-     "note": "README list price, not checked on Amazon",
-     "reviews": null
-    }
-   ]
+   "role_cs": "USB-C ↔ sběrnice serv, jedna na ruku"
   },
   {
    "id": "so101.psu_12v",
+   "part": "psu-12v-5a-dc5521",
    "group": "SO-101",
    "short": "12 V",
-   "name": "Power supply 12 V ≥5 A, DC 5.5 × 2.1 mm, EU plug, CE",
-   "name_cs": "Zdroj 12 V ≥5 A, DC 5,5 × 2,1 mm, EU zástrčka, CE",
    "role": "Follower (12 V servos)",
-   "role_cs": "Napájení followeru (12V serva)",
-   "specs": {
-    "output": "12 V DC ≥5 A",
-    "plug": "EU (Type C/F)",
-    "connector": "5.5×2.1 mm barrel (check board)",
-    "marking": "CE required for EU sale"
-   },
-   "constraints": [
-    "Buy CE/GS-marked EU-stock PSUs – uncertified mains adapters are the main electrical-safety risk in the kit."
-   ],
-   "substitutes": [],
-   "sources": [
-    {
-     "id": "eckstein",
-     "supplier": "eckstein",
-     "label": "Eckstein – SENGOOG SG-1205000B68",
-     "country": "DE",
-     "url": "https://eckstein-shop.de/sengoog-12v5a-wandnetzteil-eu-stecker-ce_1",
-     "price": 11.99,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Available",
-     "delivery": "1–3 days",
-     "eta_days": [
-      1,
-      3
-     ],
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://eckstein-shop.de/sengoog-12v5a-wandnetzteil-eu-stecker-ce_1"
-     },
-     "note": "Plug size not stated on the page: the board needs DC 5.5 × 2.1 mm. Ask the shop or use the board’s screw terminals.",
-     "note_cs": "Velikost konektoru stránka neuvádí: deska potřebuje DC 5,5 × 2,1 mm. Ověřte u obchodu, nebo použijte šroubovací svorky desky."
-    },
-    {
-     "id": "eckstein_gaofande",
-     "supplier": "eckstein",
-     "label": "Eckstein – Gaofande 12 V 5 A",
-     "country": "DE",
-     "url": "https://eckstein-shop.de/gaofande-12v5a-eu-wandnetzteil-gfd-a9-ce_1",
-     "price": 13.99,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Available",
-     "delivery": "1–3 days",
-     "eta_days": [
-      1,
-      3
-     ],
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://eckstein-shop.de/gaofande-12v5a-eu-wandnetzteil-gfd-a9-ce_1"
-     },
-     "note": "Plug size not stated on the page (board: DC 5.5 × 2.1 mm).",
-     "note_cs": "Velikost konektoru stránka neuvádí (deska: DC 5,5 × 2,1 mm)."
-    }
-   ]
+   "role_cs": "Napájení followeru (12V serva)"
   },
   {
    "id": "so101.psu_5v",
+   "part": "psu-5v-4a-dc5521",
    "group": "SO-101",
    "short": "5 V",
-   "name": "Power supply 5 V ≥4 A, DC 5.5 × 2.1 mm, EU plug, CE",
-   "name_cs": "Zdroj 5 V ≥4 A, DC 5,5 × 2,1 mm, EU zástrčka, CE",
    "role": "Leader (and 7.4 V follower)",
-   "role_cs": "Napájení leaderu (7,4V serva)",
-   "specs": {
-    "output": "5 V DC ≥4 A",
-    "plug": "EU"
-   },
-   "constraints": [],
-   "substitutes": [],
-   "sources": [
-    {
-     "id": "eckstein_waveshare",
-     "supplier": "eckstein",
-     "label": "Eckstein – Waveshare 5 V 4 A, DC 5.5 × 2.1 mm",
-     "country": "DE",
-     "url": "https://eckstein-shop.de/WaveShare-Power-Supply-5V-4A-for-Jetson-Nano-55x21mm-DC-Jack-EN",
-     "price": 9.65,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Backorder: 10 expected 2026-11-13",
-     "delivery": "ca. 3 weeks",
-     "eta_days": [
-      21,
-      21
-     ],
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://eckstein-shop.de/WaveShare-Power-Supply-5V-4A-for-Jetson-Nano-55x21mm-DC-Jack-EN"
-     },
-     "note": "Plug 5.5 × 2.1 mm stated on the page",
-     "note_cs": "Konektor 5,5 × 2,1 mm uveden na stránce"
-    },
-    {
-     "id": "eckstein",
-     "supplier": "eckstein",
-     "label": "Eckstein – BOYAXUAN 5 V 4 A EU (CP07075)",
-     "country": "DE",
-     "url": "https://eckstein-shop.de/boyaxuan-5v4a-eu-wandnetzteil-usb-hub-gs_1",
-     "price": 9.99,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Available",
-     "delivery": "1–3 days",
-     "eta_days": [
-      1,
-      3
-     ],
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": false,
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://eckstein-shop.de/boyaxuan-5v4a-eu-wandnetzteil-usb-hub-gs_1"
-     },
-     "note": "Product page found (7 Nov 2026): 5 V 4 A, 20 W, GS/CE. Plug size not stated on the page.",
-     "note_cs": "Stránka produktu nalezena (7. 11. 2026): 5 V 4 A, 20 W, GS/CE. Velikost konektoru stránka neuvádí."
-    }
-   ]
+   "role_cs": "Napájení leaderu (7,4V serva)"
   },
   {
    "id": "so101.usb_c",
+   "part": "usb-c-data-cable-1m",
    "group": "SO-101",
-   "name": "USB-C data cable, ~1 m (C–C; A–C if your computer has no USB-C)",
-   "name_cs": "Datový kabel USB-C, ~1 m (C–C; počítač bez USB-C: A–C)",
    "role": "PC ↔ bus board",
-   "role_cs": "Počítač ↔ řídicí deska",
-   "specs": {},
-   "constraints": [
-    "Must be a DATA cable – charge-only cables are the #1 'port not found' cause."
-   ],
-   "substitutes": [],
-   "sources": [
-    {
-     "id": "alza",
-     "supplier": "alza",
-     "label": "Alza – AlzaPower Core USB-C ↔ USB-C 3.2 Gen1, 1 m",
-     "country": "CZ",
-     "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm",
-     "price": 199,
-     "currency": "CZK",
-     "per": 1,
-     "stock": ">10 pcs",
-     "delivery": "1–2 days",
-     "eta_days": [
-      1,
-      2
-     ],
-     "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "note": "Original /EN/ link unavailable as of 30 Oct; replaced with the Czech page of the same product (title now: USB-A to USB-C 3.2 Gen 1, 1 m).",
-     "note_cs": "Původní odkaz /EN/ nedostupné k 30.10.; nahrazen českou stránkou téhož produktu (nadpis nyní: USB-A na USB-C 3.2 Gen 1, 1 m).",
-     "reviews": {
-      "rating": 4.7,
-      "count": 2096,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm"
-     }
-    },
-    {
-     "id": "aliexpress",
-     "supplier": "aliexpress",
-     "label": "AliExpress USB-C cable",
-     "country": "CN",
-     "url": "https://www.aliexpress.com/item/1005009819673094.html",
-     "price": 73.99,
-     "currency": "CZK",
-     "per": 1,
-     "stock": "unverified",
-     "delivery": "2–3 weeks",
-     "eta_days": [
-      14,
-      21
-     ],
-     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
-     "checked": "2026-10-27",
-     "status": "carried",
-     "recommend": true,
-     "note": "Check data-capable variant",
-     "reviews": {
-      "rating": null,
-      "count": null,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.aliexpress.com/item/1005009819673094.html"
-     }
-    }
-   ]
+   "role_cs": "Počítač ↔ řídicí deska"
   },
   {
    "id": "so101.clamps",
+   "part": "table-clamps",
    "group": "SO-101",
-   "name": "Table clamps (G/F clamps, 50–200 mm)",
-   "name_cs": "Svěrky ke stolu (50–200 mm)",
    "role": "Clamp each arm base to the desk",
-   "role_cs": "Přichycení základny ruky ke stolu",
-   "specs": {},
-   "constraints": [],
-   "substitutes": [],
-   "sources": [
-    {
-     "id": "hornbach",
-     "supplier": "hornbach",
-     "label": "Hornbach CZ – set of 2, 50–200 mm",
-     "country": "CZ",
-     "url": "https://www.hornbach.cz/p/kutilske-sverky-sada-50-200-mm-2dilna/7472832/",
-     "price": 179,
-     "currency": "CZK",
-     "per": 2,
-     "stock": "In store / 1–2 days",
-     "delivery": "1–2 days",
-     "eta_days": [
-      1,
-      2
-     ],
-     "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "reviews": {
-      "rating": 3.9,
-      "count": 14,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.hornbach.cz/p/kutilske-sverky-sada-50-200-mm-2dilna/7472832/"
-     }
-    }
-   ],
-   "other_options": [
-    "Any local hardware store (unverified, 2026-10-29)"
-   ]
+   "role_cs": "Přichycení základny ruky ke stolu"
   },
   {
    "id": "so101.fasteners",
+   "part": "so101-fasteners",
    "group": "SO-101",
-   "name": "Screws M2×6 and M3×6 (see the screw table) and servo horns",
-   "name_cs": "Šrouby M2×6 a M3×6 (viz tabulka šroubů) a horny serv",
    "role": "Assembly",
-   "role_cs": "Montáž",
-   "specs": {
-    "note": "The official bill of materials lists no screws; counts per arm in data.screws (from the official assembly guide). Horns come with each STS3215. Seeed kit lists 8 screws + 8 pins."
-   },
-   "constraints": [
-    "No bearings in the official SO-101 BOM (the servos carry the joints)."
-   ],
-   "substitutes": [],
-   "sources": [
-    {
-     "id": "none",
-     "supplier": "none",
-     "label": "Included with the servos? Not confirmed",
-     "country": "—",
-     "url": "https://github.com/TheRobotStudio/SO-ARM100",
-     "price": 0,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "—",
-     "delivery": "—",
-     "eta_days": null,
-     "vat_customs": "—",
-     "checked": "2026-10-30",
-     "status": "unverified",
-     "recommend": true,
-     "reviews": null,
-     "note": "Not confirmed: check the servo boxes; otherwise buy an M2/M3 assortment (see tools)",
-     "note_cs": "Neověřeno: zkontrolujte krabičky serv; jinak kupte sortiment M2/M3 (viz nářadí)"
-    }
-   ]
+   "role_cs": "Montáž"
   },
   {
    "id": "so101.tool.screwdriver",
+   "part": "phillips-screwdrivers-0-1",
    "group": "SO-101",
-   "name": "Phillips screwdrivers #0 and #1",
-   "name_cs": "Křížové šroubováky #0 a #1",
    "role": "Tool (README: 'highly recommended')",
-   "role_cs": "Nářadí",
-   "specs": {},
-   "constraints": [],
-   "substitutes": [],
-   "sources": [
-    {
-     "id": "readme",
-     "supplier": "readme",
-     "kind": "reference",
-     "label": "SO-ARM100 README on GitHub (EU list price, not a shop)",
-     "country": "FR",
-     "url": "https://github.com/TheRobotStudio/SO-ARM100",
-     "price": 9,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "unverified",
-     "delivery": "unverified",
-     "eta_days": null,
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-10-30",
-     "status": "carried",
-     "recommend": true,
-     "note": "README list price",
-     "reviews": null
-    }
-   ]
+   "role_cs": "Nářadí"
   },
   {
    "id": "so101.printed.follower",
+   "part": "so101-printed-follower",
    "group": "SO-101 printed",
-   "name": "SO-101 follower printed parts (base, motor holders, upper/under arm, wrist, jaws, board plate; optional camera mount)",
-   "name_cs": "Tištěné díly followeru",
    "role": "Structure",
-   "role_cs": "Konstrukce",
-   "specs": {
-    "stl_source": "https://github.com/TheRobotStudio/SO-ARM100 (STL/STEP)",
-    "license": "Apache-2.0 (repo-level licence; no separate hardware licence stated)",
-    "filament": "PLA+ (README); PETG acceptable (estimate)",
-    "settings": "0.4 mm nozzle @0.2 mm or 0.6 mm @0.4 mm, 15 % infill, supports except slopes >45° and horizontal screw holes (README)",
-    "print_time": "≈16.5 h per pair (our data.js; source unverified) → ≈8 h follower (estimate)",
-    "grams": "≈350 g follower incl. supports (estimate: pricing sheet assumes 700 g per pair)",
-    "parts_count": "11 printed bodies + optional camera mount (sim/so101 explode.js)"
-   },
-   "constraints": [],
-   "substitutes": [],
-   "sources": [
-    {
-     "id": "aliexpress_seeed_printed",
-     "supplier": "aliexpress",
-     "label": "Seeed printed parts (AliExpress kit variant)",
-     "country": "CN",
-     "url": "https://www.aliexpress.com/item/1005008883199466.html",
-     "price": 931.28,
-     "currency": "CZK",
-     "per": 2,
-     "stock": "—",
-     "delivery": "with kit",
-     "eta_days": null,
-     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
-     "checked": "2026-10-27",
-     "status": "carried",
-     "recommend": true,
-     "reviews": {
-      "rating": null,
-      "count": null,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.aliexpress.com/item/1005008883199466.html"
-     }
-    },
-    {
-     "id": "openelab_printed",
-     "supplier": "openelab",
-     "label": "OpenELAB 3D printed skeleton (pair)",
-     "country": "DE/CN",
-     "url": "https://openelab.io/pl/products/seeed-studio-so-101-pro-servo-motor-kit-lerobot",
-     "price": 38.8,
-     "currency": "EUR",
-     "per": 2,
-     "stock": "unverified",
-     "delivery": "unverified",
-     "eta_days": null,
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "reviews": {
-      "rating": null,
-      "count": null,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://openelab.io/pl/products/seeed-studio-so-101-pro-servo-motor-kit-lerobot"
-     }
-    },
-    {
-     "id": "prusa",
-     "supplier": "prusa",
-     "label": "Prusa Center (Praha) – upload STL/3MF, quote via calculator",
-     "country": "CZ",
-     "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
-     "price": null,
-     "currency": "CZK",
-     "per": 1,
-     "stock": "—",
-     "delivery": "unverified",
-     "eta_days": null,
-     "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "note": "Price not published for this part set; CZ shipping 99 Kč",
-     "reviews": null
-    },
-    {
-     "id": "craftcloud",
-     "supplier": "craftcloud",
-     "label": "Craftcloud (All3DP) – instant quotes from 150+ services",
-     "country": "DE (marketplace)",
-     "url": "https://craftcloud3d.com",
-     "price": null,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "—",
-     "delivery": "per vendor",
-     "eta_days": null,
-     "vat_customs": "Depends on chosen vendor (EU vendor = EU VAT; non-EU = import)",
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "note": "No minimum order; quote needs upload",
-     "reviews": null
-    },
-    {
-     "id": "eckstein",
-     "supplier": "eckstein",
-     "label": "Eckstein – SO-ARM 101 follower printed parts (ED-SO014)",
-     "country": "DE",
-     "url": "https://eckstein-shop.de/the-robot-studio-so-arm-101-follower-3d-print-structural-parts_3",
-     "price": 29.99,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Available (rarely stocked)",
-     "delivery": "1–3 days",
-     "eta_days": [
-      1,
-      3
-     ],
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "note": "From 29.99 € (PLA) to 34.99 € (PETG-CF); no screws",
-     "note_cs": "Od 29,99 € (PLA) do 34,99 € (PETG-CF); bez šroubů"
-    }
-   ]
+   "role_cs": "Konstrukce"
   },
   {
    "id": "so101.printed.leader",
+   "part": "so101-printed-leader",
    "group": "SO-101 printed",
-   "name": "SO-101 leader printed parts (incl. handle/trigger)",
-   "name_cs": "Tištěné díly leaderu (vč. rukojeti)",
    "role": "Structure",
-   "role_cs": "Konstrukce",
-   "specs": {
-    "stl_source": "https://github.com/TheRobotStudio/SO-ARM100",
-    "license": "Apache-2.0",
-    "filament": "PLA+",
-    "print_time": "≈8 h (estimate)",
-    "grams": "≈350 g (estimate)"
-   },
-   "constraints": [],
-   "substitutes": [],
-   "sources": [
-    {
-     "id": "prusa",
-     "supplier": "prusa",
-     "label": "Prusa Center (Praha) – upload STL/3MF, quote via calculator",
-     "country": "CZ",
-     "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
-     "price": null,
-     "currency": "CZK",
-     "per": 1,
-     "stock": "—",
-     "delivery": "unverified",
-     "eta_days": null,
-     "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "note": "Price not published for this part set; CZ shipping 99 Kč",
-     "reviews": null
-    },
-    {
-     "id": "craftcloud",
-     "supplier": "craftcloud",
-     "label": "Craftcloud (All3DP) – instant quotes from 150+ services",
-     "country": "DE (marketplace)",
-     "url": "https://craftcloud3d.com",
-     "price": null,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "—",
-     "delivery": "per vendor",
-     "eta_days": null,
-     "vat_customs": "Depends on chosen vendor (EU vendor = EU VAT; non-EU = import)",
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "note": "No minimum order; quote needs upload",
-     "reviews": null
-    },
-    {
-     "id": "eckstein",
-     "supplier": "eckstein",
-     "label": "Eckstein – SO-ARM 101 leader printed parts (ED-SO013)",
-     "country": "DE",
-     "url": "https://eckstein-shop.de/the-robot-studio-so-arm-101-leader-3d-print-structural-parts_3",
-     "price": 29.99,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Available (rarely stocked)",
-     "delivery": "1–3 days",
-     "eta_days": [
-      1,
-      3
-     ],
-     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "note": "From 29.99 € (PLA) to 34.99 €; no screws",
-     "note_cs": "Od 29,99 € (PLA) do 34,99 €; bez šroubů"
-    }
-   ],
-   "other_options": [
-    "Same as follower (Seeed/OpenELAB pair sets, Prusa Center, Craftcloud) (unverified, 2026-10-29)"
-   ]
+   "role_cs": "Konstrukce"
   }
  ],
  "screws": {
@@ -2985,5 +1848,213 @@
     }
    ]
   }
- ]
+ ],
+ "page": {
+  "name": "SO-101",
+  "form_columns": 2,
+  "cs": {
+   "meta": {
+    "title": "SO-101: díly, cena a kde koupit | printedrobotics.cz",
+    "description": "Plán nákupu dílů SO-101: pár rukou za {px:pair} s dopravou (díly tisknete sami), dodavatelé, počty kusů, termíny dodání a kontrola variant serv.",
+    "ogTitle": "Plán nákupu dílů SO-101",
+    "ogDesc": "Díly koupíte sami přímo u dodavatelů. My vám řekneme co, kde, za kolik a jak poznat správnou variantu serv.",
+    "imageAlt": "Robotická ruka SO-101"
+   },
+   "eyebrow": "Plán nákupu · SO-101",
+   "h1": "Plán nákupu dílů SO-101",
+   "lead": "Díly koupíte sami přímo u dodavatelů. My vám řekneme, co koupit, kde, za kolik s dopravou, kdy to dorazí a jak poznat správnou variantu serv. Nic neprodáváme a za vás neobjednáváme.",
+   "stamp": "Nejstarší ověření ceny v plánu:",
+   "form": [
+    {
+     "legend": "Co stavíte",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "pair",
+       "label": "Pár: leader + follower",
+       "small": "Vyberte, pokud chcete ruku ovládat a učit. Ovládací rukou (leader) hýbete vy a výkonná ruka (follower) ji kopíruje. Podle toho postupuje návod."
+      },
+      {
+       "value": "follower",
+       "label": "Jen follower",
+       "small": "Levnější začátek, ale ruku nebudete ovládat. Po kalibraci ji rozhýbete jen přehráním nahraného pohybu. Leader můžete dokoupit později."
+      }
+     ]
+    },
+    {
+     "legend": "Serva followeru",
+     "name": "fv",
+     "choices": [
+      {
+       "value": "74v",
+       "label": "7,4 V (standard)",
+       "small": "Standard, stačí na první pohyb i učení (podle kusovníku SO-ARM100). 6× C001 (1/345), zdroj 5 V, stejný jako u leaderu."
+      },
+      {
+       "value": "12v",
+       "label": "12 V (silnější)",
+       "small": "30 kg·cm místo ~19 u C001. 6× C018 (1/345), zdroj 12 V ≥5 A. Leader zůstává 7,4 V se zdrojem 5 V: zdroje nezaměňte."
+      }
+     ]
+    },
+    {
+     "legend": "Tištěné díly",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "Vytisknu si sám",
+       "small": "Nejlevnější, pokud máte 3D tiskárnu. Soubory STL jsou volně k dispozici, PLA+."
+      },
+      {
+       "value": "service",
+       "label": "Tiskový servis",
+       "small": "Bez vlastní tiskárny. Nahrajete STL a necháte si udělat nabídku. Hotové vytištěné díly k objednání najdete pod nákupním seznamem."
+      }
+     ]
+    }
+   ],
+   "check_label": "Varianta serv",
+   "warn_h": "Než objednáte serva: zkontrolujte variantu",
+   "warn_p": "Serva STS3215 vypadají stejně, ale liší se napětím a převodem. Špatná varianta se pozná až při sestavení: leader jde ztuha nebo se propadá, 12V zdroj zničí 7,4V servo. Převod je jen na štítku a v inzerátu a inzeráty bývají chybné.",
+   "check_summary": "Tabulka variant, jak je ověřit a kontrola inzerátu",
+   "how_h": "Jak variantu ověřit",
+   "chk_for": "Pro který kloub",
+   "chk_placeholder": "Např. Feetech STS3215 C001 7.4V 1/345",
+   "chk_btn": "Zkontrolovat inzerát",
+   "arr_p": "Odškrtávejte, co přišlo. Čísla zásilek si můžete poznamenat k jednotlivým obchodům. Ukládají se jen ve vašem prohlížeči; zásilky nesledujeme a k vašim účtům u obchodů nemáme přístup.",
+   "next": {
+    "title": "Serva, deska, zdroj a kabel USB jsou doma. Další krok:",
+    "links": [
+     {
+      "href": "{root}navody/so101-sestaveni/#e2",
+      "label": "1. ID serv v LeRobotu",
+      "small": "Instalace a <code>lerobot-setup-motors</code>, každé servo zvlášť, ještě před montáží (návod, etapa 2)"
+     },
+     {
+      "href": "{root}sim/so101/nastaveni/",
+      "label": "Nácvik nanečisto (volitelné)",
+      "small": "Průvodce ID a kalibrací na virtuální ruce; skutečná serva nastavuje LeRobot"
+     },
+     {
+      "href": "{root}navody/so101-lerobot-prvni-kroky/",
+      "label": "2. Návod SO-101 a LeRobot",
+      "small": "Port, kalibrace a teleoperace"
+     }
+    ]
+   },
+   "wait": "Až dorazí serva, řídicí deska, zdroj a kabel USB, ukážeme vám tady další krok: zápis ID serv. Mezitím si celý postup s LeRobotem vyzkoušejte na virtuální ruce: <a href=\"{root}navody/so101-lerobot-simulace/\">Než dorazí díly: LeRobot proti virtuální ruce</a>.",
+   "disclaimers": [
+    "Díly kupujete přímo u dodavatelů. Prodávajícím je vždy daný obchod: u něj platíte, od něj máte záruku a právo na vrácení. My neobjednáváme, neplatíme a nevidíme vaše objednávky.",
+    "Ceny a dostupnost se mění každý týden. U každé položky uvádíme datum ověření a stav zdroje (ověřeno, převzato ze zdroje, neověřeno, odhad). Před objednáním cenu zkontrolujte u obchodu.",
+    "Cena s dopravou je rozpětí: zboží s DPH, u obchodů z EU možné navýšení DPH na českých 21 % (až +1,7 %) a doprava podle našeho odhadu. Kurz je pevný předpoklad <span id=\"fx\"></span> Kč/€.",
+    "Variantu serv vždy ověřte v inzerátu i na štítku. Za chybu v inzerátu obchodu neručíme, ale rádi ji opravíme v plánu.",
+    "Odkazy nejsou affiliate. Kdyby se to někdy změnilo, napíšeme to přímo u odkazu."
+   ],
+   "credit": " · soubory SO-101: <a href=\"https://github.com/TheRobotStudio/SO-ARM100\">TheRobotStudio/SO-ARM100</a> (Apache-2.0).",
+   "after": "Hotové sady od obchodů porovnáváme <a href=\"#plan-kits\">nahoře u konfigurace</a>."
+  },
+  "en": {
+   "meta": {
+    "title": "SO-101 parts and prices: where to buy | printedrobotics.cz",
+    "description": "SO-101 parts plan: a pair of arms for {px:pair} with shipping (parts printed yourself), suppliers, quantities, delivery times and a servo variant check.",
+    "ogTitle": "SO-101 parts buying plan",
+    "ogDesc": "You buy the parts directly from suppliers. We tell you what, where, for how much and how to spot the right servo variant.",
+    "imageAlt": "The SO-101 robot arm"
+   },
+   "eyebrow": "Buying plan · SO-101",
+   "h1": "SO-101 parts buying plan",
+   "lead": "You buy the parts yourself, directly from suppliers. We tell you what to buy, where, what it costs with shipping, when it arrives and how to spot the right servo variant. We sell nothing and never order for you.",
+   "stamp": "Oldest price check in this plan:",
+   "form": [
+    {
+     "legend": "What are you building",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "pair",
+       "label": "Pair: leader + follower",
+       "small": "Choose this to control the arm and teach it. You move the control arm (leader) and the working arm (follower) copies it. This is what the guide follows."
+      },
+      {
+       "value": "follower",
+       "label": "Follower only",
+       "small": "A cheaper start, but you can’t steer the arm. After calibration it only moves by replaying recorded motion. You can add a leader later."
+      }
+     ]
+    },
+    {
+     "legend": "Follower servos",
+     "name": "fv",
+     "choices": [
+      {
+       "value": "74v",
+       "label": "7.4 V (standard)",
+       "small": "Standard, enough for the first motion and for learning (per the SO-ARM100 bill of materials). 6× C001 (1/345), 5 V supply, the same as the leader’s."
+      },
+      {
+       "value": "12v",
+       "label": "12 V (stronger)",
+       "small": "30 kg·cm instead of ~19 for the C001. 6× C018 (1/345), 12 V ≥5 A supply. The leader stays 7.4 V on 5 V: don’t swap the supplies."
+      }
+     ]
+    },
+    {
+     "legend": "Printed parts",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "I’ll print them myself",
+       "small": "Cheapest if you have a 3D printer. The STL files are free to download. PLA+."
+      },
+      {
+       "value": "service",
+       "label": "Print service",
+       "small": "No printer of your own. Upload the STLs and get a quote. Ready-printed parts you can order are listed below the shopping list."
+      }
+     ]
+    }
+   ],
+   "check_label": "Servo variant",
+   "warn_h": "Before you order servos: check the variant",
+   "warn_p": "STS3215 servos look the same but differ in voltage and gear ratio. A wrong variant only shows during assembly: the leader is stiff or sags, and a 12 V supply destroys a 7.4 V servo. The gear ratio is only on the label and the listing, and listings can be wrong.",
+   "check_summary": "Variant table, how to check it, and a listing checker",
+   "how_h": "How to check the variant",
+   "chk_for": "For which joint",
+   "chk_placeholder": "e.g. Feetech STS3215 C001 7.4V 1/345",
+   "chk_btn": "Check the listing",
+   "arr_p": "Tick what has arrived. You can note tracking numbers next to each shop. They are stored only in your browser; we don’t track parcels and have no access to your shop accounts.",
+   "next": {
+    "title": "Servos, board, power supply and USB cable are here. Next step:",
+    "links": [
+     {
+      "href": "{root}en/guides/so101-assembly/#e2",
+      "label": "1. Servo IDs in LeRobot",
+      "small": "Install and <code>lerobot-setup-motors</code>, one servo at a time, before assembly (guide, stage 2)"
+     },
+     {
+      "href": "{root}sim/so101/nastaveni/?lang=en",
+      "label": "Practice run (optional)",
+      "small": "IDs and calibration wizard on the virtual arm; LeRobot sets up the real servos"
+     },
+     {
+      "href": "{root}en/guides/so101-lerobot-first-steps/",
+      "label": "2. SO-101 and LeRobot guide",
+      "small": "Port, calibration and teleoperation"
+     }
+    ]
+   },
+   "wait": "Once the servos, the board, the power supply and the USB cable arrive, the next step appears here: writing the servo IDs. Meanwhile, try the whole LeRobot workflow on a virtual arm: <a href=\"{root}en/guides/so101-lerobot-simulation/\">Before the parts arrive: LeRobot against a virtual arm</a>.",
+   "disclaimers": [
+    "You buy the parts directly from the suppliers. The seller is always the shop: you pay it, and it owes you the warranty and the right of withdrawal. We don’t order, don’t pay and can’t see your orders.",
+    "Prices and stock change every week. Each line shows the date it was checked and the source status (verified, copied from source, unverified, estimate). Check the price at the shop before you order.",
+    "The landed cost is a range: goods incl. VAT, a possible switch to Czech 21 % VAT at EU shops (up to +1.7 %) and our shipping estimate. The exchange rate is a fixed assumption of <span id=\"fx\"></span> CZK/€.",
+    "Always check the servo variant on the listing and on the label. We can’t vouch for a shop’s listing, but we’ll gladly fix an error in the plan.",
+    "No link is an affiliate link. If that ever changes, we’ll say so right next to the link."
+   ],
+   "credit": " · SO-101 files: <a href=\"https://github.com/TheRobotStudio/SO-ARM100\">TheRobotStudio/SO-ARM100</a> (Apache-2.0).",
+   "after": "We compare ready-made kits from shops <a href=\"#plan-kits\">at the top, next to the configuration</a>."
+  }
+ }
 }

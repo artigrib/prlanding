@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "phillips-screwdrivers-0-1",
+ "name": "Phillips screwdrivers #0 and #1",
+ "name_cs": "Křížové šroubováky #0 a #1",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "readme",
+   "supplier": "readme",
+   "kind": "reference",
+   "label": "SO-ARM100 README on GitHub (EU list price, not a shop)",
+   "country": "FR",
+   "url": "https://github.com/TheRobotStudio/SO-ARM100",
+   "price": 9,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "unverified",
+   "delivery": "unverified",
+   "eta_days": null,
+   "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+   "checked": "2026-10-30",
+   "status": "carried",
+   "recommend": true,
+   "note": "README list price",
+   "reviews": null
+  }
+ ]
+}

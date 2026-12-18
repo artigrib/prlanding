@@ -1,0 +1,25 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "svrn-fasteners",
+ "name": "Screws M2/M1.6, heat-set inserts, motor mounts (set, estimate)",
+ "name_cs": "Šrouby M2/M1,6, zalisovací matice, držáky motorů (sada, odhad)",
+ "sources": [
+  {
+   "id": "fls",
+   "supplier": "fls",
+   "label": "FLS Battlebots (5-packs, motor mounts)",
+   "url": "https://www.flsbattlebots.cz/en/kategorie-produktu/components/fasteners",
+   "price": 3.2,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "",
+   "eta_days": [
+    2,
+    4
+   ],
+   "checked": "2026-10-29",
+   "status": "estimate",
+   "recommend": true
+  }
+ ]
+}

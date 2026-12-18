@@ -1,5 +1,5 @@
 // Read-only purchase-plan tools for the SO-101 and Project SVRN (no session, no tab). Data: src/plan/so101.json and
-// src/plan/svrn.json, copies of data/components/*.json written by tools/build.mjs together with src/plan/plan-core.mjs.
+// src/plan/svrn.json, copies of plan/<robot>/data.json (data/components/<robot>.json resolved with data/parts/) written by tools/build.mjs together with src/plan/plan-core.mjs.
 // These tools never order, pay, open shops or read user accounts: they only return the plan as data.
 
 import { readFileSync } from 'node:fs';
