@@ -6,6 +6,7 @@ All jobs run in parallel; npm downloads and the Playwright Chromium build are ca
 | Job | Checks |
 | --- | --- |
 | `build-check` | `node tools/build.mjs` leaves the tree unchanged (no forgotten regenerated `sada/*` pages or sitemap). |
+| `pipeline` | `node tools/pipeline.mjs --check`: no catalogue robot below `data/pipeline/baseline.json`, a new robot needs a component map, `status.json` is current; then `tests/pipeline*.test.mjs` (see `docs/pipeline/status.md`). |
 | `arena` | `npm ci && npm run build && npm run vendor-three` in `sim/arena` reproduces the committed `sim/arena/build/` and the site's shared `vendor/three/` (three.js for the product pages, the SO-101 sim and the arena); then `node --test sim/arena/tests/*.test.mjs` (replay codec). |
 | `hf-space` | `node tools/hf/build-space.mjs` then `node tools/hf/check-imports.mjs`: every import, script and preload reachable from the Space pages resolves inside `dist-hf/<space>/`. |
 | `so101-unit` | Runs `node --test` on tests under `sim/so101/test*/` (skipped if none exist). |
@@ -35,7 +36,7 @@ node sim/arena/tests/replay-e2e.cjs http://127.0.0.1:8123
 Settings → Branches → add a branch protection rule (or ruleset) for `main`:
 
 1. Enable "Require a pull request before merging".
-2. Enable "Require status checks to pass before merging" and add: `build-check`, `arena`, `so101-unit`, `smoke`,
+2. Enable "Require status checks to pass before merging" and add: `build-check`, `pipeline`, `arena`, `so101-unit`, `smoke`,
    `backend-api`, `backend-bridge`, `e2e-so101`, `e2e-arena-replay`, `e2e-bridge`
    (a check appears in the search box only after it has run once).
 3. Optionally enable "Require branches to be up to date before merging", then save.
