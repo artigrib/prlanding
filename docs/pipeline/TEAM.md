@@ -34,3 +34,5 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
 - `tests/plan-core`, `plan-kits`, `plan-svrn`: values pinned to today's prices (totals, ETAs, oldest check) now read a
   frozen copy of the so101 and svrn data in `tests/fixtures/plan-frozen/` (made by
   `node tools/track/freeze-plan-fixture.mjs`). Checks against generated pages and the schema keep the live data.
+- `assets/plan/plan-core.mjs` `stockText`: Czech form for the plain `Backorder` the tracker writes when a shop shows a
+  backorder without a date (`na objednávku`). The build copies it to `backend/bridge/src/plan/plan-core.mjs`.
