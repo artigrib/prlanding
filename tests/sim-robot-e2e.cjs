@@ -53,25 +53,45 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
         ok(await page.evaluate((l) => document.documentElement.lang === l && !!document.querySelector('#kit[href*="' + (l === 'en' ? 'en/kit/' : 'sada/') + '"]'), lang), `${id} ${lang}: page language and kit link`);
         if (lang === 'en') { await page.close(); continue; }
 
-        // slider -> target -> joint moves
-        const s0 = st.joints[0];
-        const goal = s0.lo + 0.7 * (s0.hi - s0.lo);
-        await page.locator('.jrow input').first().evaluate((el, v) => { el.value = String(v); el.dispatchEvent(new Event('input', { bubbles: true })); }, goal);
-        await page.evaluate(() => window.__sim.advance(2));
-        let s = await page.evaluate(() => window.__sim.state());
-        ok(Math.abs(s.joints[0].q - goal) < 0.08 * (s0.hi - s0.lo), `${id}: slider moves ${s0.name} to ${goal.toFixed(2)} (got ${s.joints[0].q.toFixed(2)})`);
-        ok(!st.physics || s.time > st.time, `${id}: physics clock runs at ${st.level}`);
+        let s = st;
+        if (st.joints.length) {
+          // slider -> target -> joint moves
+          const s0 = st.joints[0];
+          const goal = s0.lo + 0.7 * (s0.hi - s0.lo);
+          await page.locator('.jrow input').first().evaluate((el, v) => { el.value = String(v); el.dispatchEvent(new Event('input', { bubbles: true })); }, goal);
+          await page.evaluate(() => window.__sim.advance(2));
+          s = await page.evaluate(() => window.__sim.state());
+          ok(Math.abs(s.joints[0].q - goal) < 0.08 * (s0.hi - s0.lo), `${id}: slider moves ${s0.name} to ${goal.toFixed(2)} (got ${s.joints[0].q.toFixed(2)})`);
+          ok(!st.physics || s.time > st.time, `${id}: physics clock runs at ${st.level}`);
 
-        // keyboard: ↓ selects joint 2, → held moves it
-        await page.locator('#c').click({ position: { x: 20, y: 20 } });
-        await page.keyboard.press('ArrowDown');
-        const t1 = s.joints[1].target;
-        await page.keyboard.down('ArrowRight');
-        await page.evaluate(() => window.__sim.advance(0.5));
-        await page.keyboard.up('ArrowRight');
-        s = await page.evaluate(() => window.__sim.state());
-        ok(s.joints[1].target > t1 || s.joints[1].target === s.joints[1].hi, `${id}: arrow keys move joint 2 (${t1.toFixed(2)} -> ${s.joints[1].target.toFixed(2)})`);
-        ok(await page.locator('.jrow').nth(1).evaluate((el) => el.classList.contains('sel')), `${id}: selected joint is highlighted`);
+          // keyboard: ↓ selects joint 2 (a one-joint model keeps joint 1), → held moves it
+          const k = s.joints.length > 1 ? 1 : 0;
+          await page.locator('#c').click({ position: { x: 20, y: 20 } });
+          if (k) await page.keyboard.press('ArrowDown');
+          const t1 = s.joints[k].target;
+          await page.keyboard.down('ArrowRight');
+          await page.evaluate(() => window.__sim.advance(0.5));
+          await page.keyboard.up('ArrowRight');
+          s = await page.evaluate(() => window.__sim.state());
+          ok(s.joints[k].target > t1 || s.joints[k].target === s.joints[k].hi, `${id}: arrow keys move joint ${k + 1} (${t1.toFixed(2)} -> ${s.joints[k].target.toFixed(2)})`);
+          ok(await page.locator('.jrow').nth(k).evaluate((el) => el.classList.contains('sel')), `${id}: selected joint is highlighted`);
+        }
+
+        // a mobile robot: W drives it, the camera follows (orbit target moves with the root body)
+        if (s.drive && s.root) {
+          const r0 = s.root, c0 = s.camTarget;
+          await page.locator('#c').click({ position: { x: 20, y: 20 } });
+          await page.keyboard.down('w');
+          await page.evaluate(() => window.__sim.advance(2));
+          await page.keyboard.up('w');
+          await page.evaluate(() => window.__sim.advance(0.05));
+          s = await page.evaluate(() => window.__sim.state());
+          const moved = Math.hypot(s.root[0] - r0[0], s.root[1] - r0[1]);
+          ok(moved > 0.05, `${id}: W drives the robot (${moved.toFixed(3)} m)`);
+          const cam = Math.hypot(s.camTarget[0] - c0[0], s.camTarget[2] - c0[2]);
+          ok(Math.abs(cam - moved) < 0.02, `${id}: camera follows (${cam.toFixed(3)} m)`);
+          ok(s.drive.fwd === 0, `${id}: releasing W stops the drive command`);
+        }
 
         // demo motion stays in range and stable; home stops it
         await page.click('#b-play');

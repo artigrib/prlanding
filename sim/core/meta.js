@@ -6,10 +6,11 @@ export const CONTRACT_VERSION = 1;
 export const LEVELS = ['S1', 'S2', 'S3'];
 export const ID_RE = /^[a-z0-9][a-z0-9_-]*$/;
 
-const TOP = ['id', 'version', 'level', 'name', 'page', 'model', 'files', 'keyframe', 'joints', 'groups', 'view', 'render', 'source'];
+const TOP = ['id', 'version', 'level', 'name', 'page', 'model', 'files', 'keyframe', 'joints', 'groups', 'view', 'render', 'drive', 'source'];
 const JOINT = ['name', 'actuator', 'label', 'group', 'grip'];
 const RENDER = ['materials', 'hideBodies', 'floor'];
-const VIEW = ['target', 'distance', 'azimuth', 'elevation'];
+const VIEW = ['target', 'distance', 'azimuth', 'elevation', 'follow'];
+const DRIVE = ['left', 'right', 'speed', 'steer'];
 const SOURCE = ['cad', 'authors', 'license', 'notice', 'joints'];
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -59,7 +60,7 @@ export function validateMeta(meta, folder) {
     });
   }
 
-  if (!Array.isArray(meta.joints) || !meta.joints.length) err.push('joints: at least one');
+  if (!Array.isArray(meta.joints) || (!meta.joints.length && !meta.drive)) err.push('joints: at least one (none allowed only with drive)');
   else {
     const seen = new Set();
     meta.joints.forEach((j, i) => {
@@ -84,6 +85,7 @@ export function validateMeta(meta, folder) {
       if (v.target !== undefined && !(Array.isArray(v.target) && v.target.length === 3 && v.target.every(isNum))) err.push('view.target: [x, y, z]');
       if (v.distance !== undefined && !(isNum(v.distance) && v.distance > 0)) err.push('view.distance: > 0');
       for (const k of ['azimuth', 'elevation']) if (v[k] !== undefined && !isNum(v[k])) err.push(`view.${k}: number (degrees)`);
+      if (v.follow !== undefined && !isStr(v.follow)) err.push('view.follow: body name');
     }
   }
   if (meta.render !== undefined) {
@@ -97,6 +99,26 @@ export function validateMeta(meta, folder) {
       }
       if (r.hideBodies !== undefined && !(Array.isArray(r.hideBodies) && r.hideBodies.every(isStr))) err.push('render.hideBodies: list of body names');
       if (r.floor !== undefined && typeof r.floor !== 'boolean') err.push('render.floor: boolean');
+    }
+  }
+  if (meta.drive !== undefined) {
+    const dr = meta.drive, list = (a) => Array.isArray(a) && a.length > 0 && a.every(isStr);
+    if (!isObj(dr)) err.push('drive: object');
+    else {
+      extra(dr, DRIVE, 'drive');
+      if (meta.level === 'S1') err.push('drive needs physics (level S2 or S3)');
+      if (!list(dr.left) || !list(dr.right)) err.push('drive.left / drive.right: non-empty lists of velocity actuators');
+      if (!(isNum(dr.speed) && dr.speed > 0)) err.push('drive.speed: max wheel speed > 0 (rad/s)');
+      if (dr.steer !== undefined) {
+        if (!isObj(dr.steer)) err.push('drive.steer: object');
+        else {
+          extra(dr.steer, ['actuators', 'max'], 'drive.steer');
+          if (!list(dr.steer.actuators)) err.push('drive.steer.actuators: non-empty list of position actuators');
+          if (!(isNum(dr.steer.max) && dr.steer.max > 0)) err.push('drive.steer.max: > 0 (rad)');
+        }
+      }
+      const panel = new Set((meta.joints || []).map((j) => j && j.actuator).filter(Boolean));
+      for (const a of [...(dr.left || []), ...(dr.right || []), ...((dr.steer && dr.steer.actuators) || [])]) if (panel.has(a)) err.push(`drive: actuator "${a}" is also a panel joint's actuator`);
     }
   }
   if (!isObj(meta.source)) err.push('source: {cad, authors, license, notice}');
@@ -128,6 +150,23 @@ export function checkModel(meta, mj, m) {
       const ai = id('mjOBJ_ACTUATOR', j.actuator);
       if (ai < 0) err.push(`actuator "${j.actuator}" is not in the MJCF`);
       else if (m.actuator_trntype[ai] !== TRN_JOINT || m.actuator_trnid[2 * ai] !== ji) err.push(`actuator "${j.actuator}" does not drive joint "${j.name}"`);
+    }
+  }
+  // a panel joint must not be driven by a joint equality (S1 overwrites it with the follow rule)
+  const EQ_JOINT = en('mjtEq', 'mjEQ_JOINT', 2);
+  for (let e = 0; e < m.neq; e++) {
+    if (m.eq_type[e] !== EQ_JOINT) continue;
+    const j = (meta.joints || []).find((x) => id('mjOBJ_JOINT', x.name) === m.eq_obj1id[e]);
+    if (j) err.push(`joint "${j.name}" is joint1 of a joint equality (a follower): list the joint it follows instead`);
+  }
+  if (meta.view && meta.view.follow && id('mjOBJ_BODY', meta.view.follow) < 0) err.push(`view.follow: body "${meta.view.follow}" is not in the MJCF`);
+  if (meta.drive) {
+    const dr = meta.drive;
+    const acts = [...(dr.left || []), ...(dr.right || []), ...((dr.steer && dr.steer.actuators) || [])];
+    for (const a of acts) {
+      const ai = id('mjOBJ_ACTUATOR', a);
+      if (ai < 0) err.push(`drive: actuator "${a}" is not in the MJCF`);
+      else if (m.actuator_trntype[ai] !== TRN_JOINT) err.push(`drive: actuator "${a}" must drive a joint`);
     }
   }
   if (meta.keyframe && id('mjOBJ_KEY', meta.keyframe) < 0) err.push(`keyframe "${meta.keyframe}" is not in the MJCF`);
