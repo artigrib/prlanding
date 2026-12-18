@@ -1,0 +1,13 @@
+SO-101 simulation model (sim/models/so101) — printedrobotics.cz
+================================================================
+
+The arm model is the one of the SO-101 simulation page and is loaded from there (meta.json "files"):
+  sim/so101/model/so101.xml and sim/so101/model/assets/*.msh
+
+Source:  MuJoCo Menagerie, robotstudio_so101
+         https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101
+Origin:  The Robot Studio SO-ARM100 / SO-101 (https://github.com/TheRobotStudio/SO-ARM100)
+Licence: Apache License 2.0 (sim/so101/model/LICENSE)
+Changes made by printedrobotics.cz: see sim/so101/NOTICE.txt, section 1.
+
+robot.xml in this folder is new (floor, light, home keyframe) and wraps so101.xml unchanged.

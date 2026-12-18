@@ -1,0 +1,13 @@
+<!-- printedrobotics.cz: SO-101 alone on the floor for the shared engine (sim/robot/?id=so101).
+     The arm itself (so101.xml, meshes) is shared with sim/so101/model/: see meta.json files and NOTICE.txt. -->
+<mujoco model="so101_robot">
+  <include file="so101.xml"/>
+  <option timestep="0.004"/>
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="1 1 0.05" group="3"/>
+  </worldbody>
+  <keyframe>
+    <key name="home" qpos="0 -1.0 0.6 1.2 0 0.3" ctrl="0 -1.0 0.6 1.2 0 0.3"/>
+  </keyframe>
+</mujoco>
