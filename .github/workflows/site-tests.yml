@@ -237,7 +237,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [so101, arena-replay, bridge, analytics]
+        suite: [so101, arena-replay, bridge, analytics, sim-robot]
     name: e2e-${{ matrix.suite }}
     steps:
       - uses: actions/checkout@v4
@@ -252,6 +252,9 @@ jobs:
       - name: so101 sim e2e (software GL; time is advanced through the ?test=1 hooks)
         if: matrix.suite == 'so101'
         run: node sim/so101/tests/e2e.cjs "$RUNNER_TEMP/so101-e2e"
+      - name: shared sim engine smoke (/sim/robot/?id= for every model of sim/models/)
+        if: matrix.suite == 'sim-robot'
+        run: node tests/sim-robot-e2e.cjs "$RUNNER_TEMP/sim-robot"
       - name: arena replay e2e
         if: matrix.suite == 'arena-replay'
         run: |
@@ -269,6 +272,12 @@ jobs:
           npm run test:e2e
       # on failure: screenshots + e2e.log (full output) + fail-NN.txt/.png (the failed check, page URL,
       # window.__sim.ux() state and the page's last console lines) – the run log itself is often not downloadable
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.suite == 'sim-robot'
+        with:
+          name: sim-robot-screenshots
+          path: ${{ runner.temp }}/sim-robot
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: failure() && matrix.suite == 'so101'
         with:
