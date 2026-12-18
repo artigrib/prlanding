@@ -42,7 +42,7 @@
     <geom name="floor" type="plane" size="2 2 0.05" group="3" contype="1" conaffinity="1"/>
     <body name="chassis" pos="0 0 0.005">
       <freejoint name="root"/>
-      <inertial pos="-0.004654956 0.05253941 0.06665213" mass="2.340461" fullinertia="0.029767 0.0062532 0.032543 0.0003275 -0.00010391 -0.00051292"/>
+      <inertial pos="-0.002905848 0.05122668 0.06760326" mass="3.035851" fullinertia="0.042322 0.0087917 0.046649 0.00030526 -7.5675e-05 -0.00057735"/>
       <geom class="visual" mesh="chassis_accent" material="accent"/>
       <geom class="collision" mesh="chassis_accent"/>
       <geom class="visual" mesh="chassis_copper" material="copper"/>
@@ -58,7 +58,7 @@
       <geom class="visual" mesh="chassis_steel" material="steel"/>
       <geom class="collision" mesh="chassis_steel"/>
       <body name="wheel_rl" pos="0.1345 0.1769551 0.05549966">
-        <inertial pos="0.0001330019 -3.216899e-07 3.196149e-07" mass="0.1311648" fullinertia="0.00019877 0.00011939 0.00011939 -1.4146e-12 3.8735e-12 -5.7674e-11"/>
+        <inertial pos="0.0002525353 -3.219947e-07 3.201594e-07" mass="0.1322202" fullinertia="0.00019886 0.00011967 0.00011967 0 2.9314e-12 -5.7555e-11"/>
         <joint name="wheel_rl_spin" type="hinge" axis="1 0 0" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="wheel_rl_print" material="print"/>
         <geom class="collision" mesh="wheel_rl_print"/>
@@ -66,7 +66,7 @@
         <geom class="collision" mesh="wheel_rl_rubber"/>
       </body>
       <body name="wheel_rr" pos="-0.1345 0.1769551 0.05549966">
-        <inertial pos="-0.0001329877 -3.189509e-07 3.208189e-07" mass="0.1311648" fullinertia="0.00019877 0.00011939 0.00011939 3.7115e-12 -3.153e-12 -6.6155e-11"/>
+        <inertial pos="-0.0002525211 -3.188144e-07 3.213538e-07" mass="0.1322202" fullinertia="0.00019886 0.00011967 0.00011967 3.8958e-12 -2.2298e-12 -6.6274e-11"/>
         <joint name="wheel_rr_spin" type="hinge" axis="1 0 0" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="wheel_rr_print" material="print"/>
         <geom class="collision" mesh="wheel_rr_print"/>
@@ -74,14 +74,14 @@
         <geom class="collision" mesh="wheel_rr_rubber"/>
       </body>
       <body name="knuckle_l" pos="0.1132 -0.1230449 0.05549966">
-        <inertial pos="0.009184787 0.00180259 0.003789697" mass="0.03419955" fullinertia="9.114e-06 9.5099e-06 7.8932e-06 7.1034e-07 1.7582e-06 -3.5219e-07"/>
+        <inertial pos="0.008809444 0.002567463 0.003878977" mass="0.04559059" fullinertia="1.2472e-05 1.3196e-05 1.1139e-05 1.2963e-06 2.5045e-06 -4.8298e-07"/>
         <joint name="steer" type="hinge" axis="0 0 1" range="-0.4363323 0.4363323" damping="0.6" armature="0.028" frictionloss="0.052"/>
         <geom class="visual" mesh="knuckle_l_print" material="print"/>
         <geom class="collision" mesh="knuckle_l_print"/>
         <geom class="visual" mesh="knuckle_l_rubber" material="rubber"/>
         <geom class="collision" mesh="knuckle_l_rubber"/>
         <body name="wheel_fl" pos="0.0213 0 0">
-          <inertial pos="0.0001329992 8.731373e-09 -1.774352e-09" mass="0.1311648" fullinertia="0.00019877 0.00011939 0.00011939 -5.9658e-12 -6.4057e-12 -1.6974e-11"/>
+          <inertial pos="0.0002525325 1.147823e-08 2.224823e-09" mass="0.1322202" fullinertia="0.00019886 0.00011967 0.00011967 -1.1422e-11 -1.4121e-11 -1.6893e-11"/>
           <joint name="wheel_fl_spin" type="hinge" axis="1 0 0" range="-628.3185 628.3185" damping="0.0005" armature="0.001" frictionloss="0.0005"/>
           <geom class="visual" mesh="wheel_fl_print" material="print"/>
           <geom class="collision" mesh="wheel_fl_print"/>
@@ -90,14 +90,14 @@
         </body>
       </body>
       <body name="knuckle_r" pos="-0.1132 -0.1230449 0.05549966">
-        <inertial pos="-0.009184526 0.001801952 0.003790164" mass="0.03419955" fullinertia="9.114e-06 9.5101e-06 7.8935e-06 -7.1074e-07 -1.7581e-06 -3.5225e-07"/>
+        <inertial pos="-0.008809015 0.002567142 0.003879442" mass="0.04559059" fullinertia="1.2472e-05 1.3197e-05 1.114e-05 -1.2967e-06 -2.5042e-06 -4.83e-07"/>
         <joint name="steer_r" type="hinge" axis="0 0 1" range="-0.4363323 0.4363323" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="knuckle_r_print" material="print"/>
         <geom class="collision" mesh="knuckle_r_print"/>
         <geom class="visual" mesh="knuckle_r_rubber" material="rubber"/>
         <geom class="collision" mesh="knuckle_r_rubber"/>
         <body name="wheel_fr" pos="-0.0213 0 0">
-          <inertial pos="-0.0001329908 -2.64324e-09 -1.774358e-09" mass="0.1311648" fullinertia="0.00019877 0.00011939 0.00011939 -6.072e-12 6.4057e-12 1.6974e-11"/>
+          <inertial pos="-0.0002525242 -5.438698e-09 2.224816e-09" mass="0.1322202" fullinertia="0.00019886 0.00011967 0.00011967 -1.1623e-11 1.4121e-11 1.6893e-11"/>
           <joint name="wheel_fr_spin" type="hinge" axis="1 0 0" range="-628.3185 628.3185" damping="0.0005" armature="0.001" frictionloss="0.0005"/>
           <geom class="visual" mesh="wheel_fr_print" material="print"/>
           <geom class="collision" mesh="wheel_fr_print"/>

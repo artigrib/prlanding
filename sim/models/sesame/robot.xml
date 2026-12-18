@@ -38,7 +38,7 @@
     <geom name="floor" type="plane" size="2 2 0.05" group="3" contype="1" conaffinity="1"/>
     <body name="body" pos="0 0 0.003">
       <freejoint name="root"/>
-      <inertial pos="-0.0004680793 3.518052e-05 0.05640212" mass="0.1463599" fullinertia="7.1131e-05 0.00010284 0.00010944 -1.2083e-07 2.6823e-07 5.1575e-08"/>
+      <inertial pos="-9.42188e-05 5.671729e-05 0.05497591" mass="0.1821383" fullinertia="8.8454e-05 0.00013692 0.00014245 -2.3617e-07 -9.1259e-07 8.4974e-08"/>
       <geom class="visual" mesh="body_accent" material="accent"/>
       <geom class="collision" mesh="body_accent"/>
       <geom class="visual" mesh="body_pcb" material="pcb"/>
@@ -48,42 +48,42 @@
       <geom class="visual" mesh="body_servo" material="servo"/>
       <geom class="collision" mesh="body_servo"/>
       <body name="hip_fl" pos="-0.02939179 -0.02964677 0.06675224">
-        <inertial pos="-0.01923117 -0.01634957 -0.01914076" mass="0.01231724" fullinertia="2.4694e-06 3.384e-06 2.4481e-06 -3.5769e-07 -1.1574e-06 -5.2427e-07"/>
+        <inertial pos="-0.01572324 -0.01550801 -0.01624237" mass="0.0158596" fullinertia="3.5925e-06 5.0298e-06 3.6679e-06 -6.6215e-07 -1.8333e-06 -8.7939e-07"/>
         <joint name="hip_fl" type="hinge" axis="0 0 1" range="-1.047198 1.047198" damping="0.02" armature="0.0008" frictionloss="0.004"/>
         <geom class="visual" mesh="hip_fl_print" material="print"/>
         <geom class="collision" mesh="hip_fl_print"/>
         <geom class="visual" mesh="hip_fl_servo" material="servo"/>
         <geom class="collision" mesh="hip_fl_servo"/>
         <body name="foot_fl" pos="-0.00978 -0.02576 -0.01969">
-          <inertial pos="-0.01691093 0.009422788 -0.01698557" mass="0.00262713" fullinertia="8.2853e-07 8.2828e-07 1.1328e-07 -3.695e-08 2.5347e-09 2.3078e-09"/>
+          <inertial pos="-0.01691093 0.009422788 -0.01698557" mass="0.005817217" fullinertia="1.8334e-06 1.8328e-06 2.4963e-07 -8.1819e-08 5.6126e-09 5.11e-09"/>
           <joint name="knee_fl" type="hinge" axis="-0.6 0.8 0" range="-1.396263 1.396263" damping="0.02" armature="0.0008" frictionloss="0.004"/>
           <geom class="visual" mesh="foot_fl_print" material="print"/>
           <geom class="collision" mesh="foot_fl_print"/>
         </body>
       </body>
       <body name="hip_fr" pos="-0.02939179 0.02964323 0.06675224">
-        <inertial pos="-0.01932568 0.01626588 -0.01914483" mass="0.0123153" fullinertia="2.4633e-06 3.3942e-06 2.4545e-06 3.5218e-07 -1.1615e-06 5.178e-07"/>
+        <inertial pos="-0.01580049 0.01544625 -0.01624859" mass="0.01585531" fullinertia="3.583e-06 5.0456e-06 3.6784e-06 6.5277e-07 -1.8396e-06 8.6895e-07"/>
         <joint name="hip_fr" type="hinge" axis="0 0 1" range="-1.047198 1.047198" damping="0.02" armature="0.0008" frictionloss="0.004"/>
         <geom class="visual" mesh="hip_fr_print" material="print"/>
         <geom class="collision" mesh="hip_fr_print"/>
         <geom class="visual" mesh="hip_fr_servo" material="servo"/>
         <geom class="collision" mesh="hip_fr_servo"/>
         <body name="foot_fr" pos="-0.00978 0.02577 -0.01969">
-          <inertial pos="-0.01707315 -0.009517365 -0.01695834" mass="0.002637717" fullinertia="8.2936e-07 8.2935e-07 1.1465e-07 3.7579e-08 3.3791e-09 -3.0623e-09"/>
+          <inertial pos="-0.01707315 -0.009517365 -0.01695834" mass="0.00584066" fullinertia="1.8352e-06 1.8352e-06 2.5265e-07 8.321e-08 7.4824e-09 -6.7809e-09"/>
           <joint name="knee_fr" type="hinge" axis="0.6 0.8 0" range="-1.396263 1.396263" damping="0.02" armature="0.0008" frictionloss="0.004"/>
           <geom class="visual" mesh="foot_fr_print" material="print"/>
           <geom class="collision" mesh="foot_fr_print"/>
         </body>
       </body>
       <body name="hip_rr" pos="0.02749821 0.02964323 0.06675224">
-        <inertial pos="0.01908975 0.0165253 -0.01930051" mass="0.0123054" fullinertia="2.4866e-06 3.3627e-06 2.4225e-06 -3.62e-07 1.1502e-06 5.3494e-07"/>
+        <inertial pos="0.01563005 0.01565358 -0.01638291" mass="0.01583338" fullinertia="3.6168e-06 4.9945e-06 3.6248e-06 -6.689e-07 1.8214e-06 8.9498e-07"/>
         <joint name="hip_rr" type="hinge" axis="0 0 1" range="-1.047198 1.047198" damping="0.02" armature="0.0008" frictionloss="0.004"/>
         <geom class="visual" mesh="hip_rr_print" material="print"/>
         <geom class="collision" mesh="hip_rr_print"/>
         <geom class="visual" mesh="hip_rr_servo" material="servo"/>
         <geom class="collision" mesh="hip_rr_servo"/>
         <body name="foot_rr" pos="0.00977 0.02577 -0.01969">
-          <inertial pos="0.01465991 -0.007827597 -0.01490806" mass="0.003029653" fullinertia="9.7353e-07 1.0224e-06 2.4685e-07 1.3234e-08 8.9919e-08 -6.4217e-08"/>
+          <inertial pos="0.01571431 -0.008528619 -0.01607156" mass="0.006222804" fullinertia="1.9885e-06 2.041e-06 3.934e-07 -2.7599e-08 9.3669e-08 -7.2092e-08"/>
           <joint name="knee_rr" type="hinge" axis="-0.6 0.8 0" range="-1.396263 1.396263" damping="0.02" armature="0.0008" frictionloss="0.004"/>
           <geom class="visual" mesh="foot_rr_print" material="print"/>
           <geom class="collision" mesh="foot_rr_print"/>
@@ -92,14 +92,14 @@
         </body>
       </body>
       <body name="hip_rl" pos="0.02749821 -0.02964677 0.06675224">
-        <inertial pos="0.01906906 -0.01651295 -0.01928038" mass="0.01231616" fullinertia="2.4938e-06 3.3753e-06 2.4307e-06 3.6497e-07 1.1562e-06 -5.3752e-07"/>
+        <inertial pos="0.01559934 -0.01563592 -0.01635267" mass="0.01585722" fullinertia="3.6292e-06 5.0155e-06 3.6386e-06 6.7416e-07 1.8315e-06 -8.9957e-07"/>
         <joint name="hip_rl" type="hinge" axis="0 0 1" range="-1.047198 1.047198" damping="0.02" armature="0.0008" frictionloss="0.004"/>
         <geom class="visual" mesh="hip_rl_print" material="print"/>
         <geom class="collision" mesh="hip_rl_print"/>
         <geom class="visual" mesh="hip_rl_servo" material="servo"/>
         <geom class="collision" mesh="hip_rl_servo"/>
         <body name="foot_rl" pos="0.00977 -0.02576 -0.01969">
-          <inertial pos="0.01467673 0.007819412 -0.01488091" mass="0.003037763" fullinertia="9.7539e-07 1.0247e-06 2.4733e-07 -1.3109e-08 8.9414e-08 6.4313e-08"/>
+          <inertial pos="0.01572941 0.008518282 -0.01603887" mass="0.00624076" fullinertia="1.9931e-06 2.0463e-06 3.9428e-07 2.7929e-08 9.2637e-08 7.2466e-08"/>
           <joint name="knee_rl" type="hinge" axis="0.6 0.8 0" range="-1.396263 1.396263" damping="0.02" armature="0.0008" frictionloss="0.004"/>
           <geom class="visual" mesh="foot_rl_print" material="print"/>
           <geom class="collision" mesh="foot_rl_print"/>
