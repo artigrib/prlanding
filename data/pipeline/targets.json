@@ -1,5 +1,5 @@
 {
-  "$comment": "Target simulation level per robot class (docs/pipeline/PLAN.md 3.3) and the freshness threshold. by_cat applies unless robots names the robot. S3 for the arms with LeRobot is the plan's reading, still an open question to the owner.",
+  "$comment": "Target simulation level per robot class (docs/pipeline/PLAN.md 3.3) and the freshness threshold. by_cat applies unless robots names the robot. Owner's answer 2026-12-18: S3 (missions, LeRobot) for all robots, but as a later stage; these are the first-stage targets, raise them here when that stage starts.",
   "stale_days": 30,
   "by_cat": {
     "arm": "S2",
