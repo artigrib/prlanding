@@ -1,0 +1,410 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "parol6",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_usd_per_eur": 1.087,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
+  "source": "PAROL6 BOM/README.md (read 2026-12-18; its marketplace links are affiliate links, which we do not use); shop pages opened 2026-12-17 and 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "GPL-3.0",
+   "sw": "GPL-3.0",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/PCrnjak/PAROL6-Desktop-robot-arm"
+   ]
+  },
+  "project": {
+   "name": "PAROL6",
+   "author": "Source Robotics (Petar Crnjak)",
+   "url": "https://github.com/PCrnjak/PAROL6-Desktop-robot-arm"
+  }
+ },
+ "suppliers": [
+  "stepperonline",
+  "source_robotics",
+  "loziska_policka",
+  "botland",
+  "prusa",
+  "craftcloud"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [
+   "Motors: 1× 20 mm (J6), 3× 40 mm, 2× 60 mm; gearboxes 2× 20:1 and 1× 10:1, as in the BOM.",
+   "TMC5160 drivers from the BOM links are the tested ones; the board with drivers avoids the choice."
+  ],
+  "rules_cs": [
+   "Motory: 1× 20 mm (J6), 3× 40 mm, 2× 60 mm; převodovky 2× 20:1 a 1× 10:1 podle BOM.",
+   "Drivery TMC5160 z odkazů BOM jsou ověřené; deska s drivery tuto volbu řeší za vás."
+  ],
+  "how_to_verify": [
+   "Check motor length and part number (17HS08, 17HS16, 17HS24) against the BOM."
+  ],
+  "how_to_verify_cs": [
+   "Zkontrolujte délku a číslo motoru (17HS08, 17HS16, 17HS24) podle BOM."
+  ]
+ },
+ "configs": {
+  "arm": {
+   "name": "Arm (no gripper)",
+   "name_cs": "Ruka (bez chapadla)",
+   "print_units": 1,
+   "print_grams": 1500,
+   "lines": [
+    {
+     "component": "parol6.motor.s",
+     "qty": 1,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.motor.m",
+     "qty": 3,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.motor.l",
+     "qty": 2,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.gear20",
+     "qty": 2,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.gear10",
+     "qty": 1,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.board",
+     "qty": 1,
+     "source": "source_robotics"
+    },
+    {
+     "component": "parol6.psu",
+     "qty": 1,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.mechanics",
+     "qty": 1,
+     "source": "loziska_policka"
+    },
+    {
+     "component": "parol6.electrics",
+     "qty": 1,
+     "source": "botland"
+    }
+   ]
+  },
+  "pneumatic": {
+   "name": "Arm + pneumatic gripper",
+   "name_cs": "Ruka + pneumatické chapadlo",
+   "print_units": 1,
+   "print_grams": 1550,
+   "lines": [
+    {
+     "component": "parol6.motor.s",
+     "qty": 1,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.motor.m",
+     "qty": 3,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.motor.l",
+     "qty": 2,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.gear20",
+     "qty": 2,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.gear10",
+     "qty": 1,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.board",
+     "qty": 1,
+     "source": "source_robotics"
+    },
+    {
+     "component": "parol6.psu",
+     "qty": 1,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.mechanics",
+     "qty": 1,
+     "source": "loziska_policka"
+    },
+    {
+     "component": "parol6.electrics",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "parol6.pneumatic",
+     "qty": 1,
+     "source": "botland"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 500,
+   "material": "PLA / PETG",
+   "status": "estimate",
+   "stl_url": "https://github.com/PCrnjak/PAROL6-Desktop-robot-arm",
+   "note": "Grams are our estimate; the project has a print table with settings per part.",
+   "note_cs": "Gramáž je náš odhad; projekt má tabulku tisku s nastavením pro každý díl."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    80,
+    180
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, whole arm (estimate)",
+   "line_name_cs": "Tištěné díly, celá ruka (odhad)",
+   "note": "No published price: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "hex",
+   "name": "Hex keys M2–M4, screwdrivers",
+   "name_cs": "Imbusy M2–M4, šroubováky",
+   "required": true
+  },
+  {
+   "id": "solder",
+   "name": "Soldering iron and crimping tool",
+   "name_cs": "Páječka a krimpovací kleště",
+   "required": true
+  },
+  {
+   "id": "stlink",
+   "name": "ST-Link programming adapter (for firmware)",
+   "name_cs": "Programátor ST-Link (pro firmware)",
+   "required": false
+  },
+  {
+   "id": "pc",
+   "name": "Computer for PAROL Commander",
+   "name_cs": "Počítač pro PAROL Commander",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer (PLA/PETG)",
+   "name_cs": "3D tiskárna (PLA/PETG)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates, not measurements; stages follow the project's build guide.",
+  "guide": {
+   "cs": "https://docs.source-robotics.com/PAROL-docs/latest/build/",
+   "en": "https://docs.source-robotics.com/PAROL-docs/latest/build/"
+  },
+  "guide_label": "PAROL6 build guide (Source Robotics)",
+  "printer_h_per_unit": 60,
+  "printer_status": "estimate",
+  "printer_note": "Our estimate; see the project's print table.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Before you build: parts check",
+    "name_cs": "Před stavbou: kontrola dílů",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     2,
+     3
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Joints 1–3: bearings, belts, gearboxes",
+    "name_cs": "Klouby 1–3: ložiska, řemeny, převodovky",
+    "h": [
+     6,
+     10
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Joints 4–6 and wrist",
+    "name_cs": "Klouby 4–6 a zápěstí",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Wiring, homing sensors, first motion",
+    "name_cs": "Zapojení, snímače nulování, první pohyb",
+    "h": [
+     3,
+     6
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "motors",
+   "name": "Motors and gearboxes",
+   "name_cs": "Motory a převodovky",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/PCrnjak/PAROL6-Desktop-robot-arm/tree/main/BOM",
+    "label": "PAROL6 BOM",
+    "label_cs": "BOM PAROL6"
+   }
+  },
+  {
+   "id": "board",
+   "name": "Control board and 24 V supply",
+   "name_cs": "Řídicí deska a zdroj 24 V",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://docs.source-robotics.com/PAROL-docs/latest/build/",
+    "label": "build guide",
+    "label_cs": "návod ke stavbě"
+   }
+  },
+  {
+   "id": "mech",
+   "name": "Bearings, belts, sensors, screws",
+   "name_cs": "Ložiska, řemeny, snímače, šrouby",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://github.com/PCrnjak/PAROL6-Desktop-robot-arm/tree/main/BOM",
+    "label": "PAROL6 BOM",
+    "label_cs": "BOM PAROL6"
+   }
+  }
+ ],
+ "safety": [
+  {
+   "id": "estop",
+   "title": "Wire the e-stop first",
+   "title_cs": "Nejdřív zapojte nouzové tlačítko",
+   "text": "PAROL6 is a stepper arm strong enough to pinch fingers. Wire the NC e-stop before the first motion and keep hands out of its reach while it moves.",
+   "text_cs": "PAROL6 je ruka s krokovými motory, která dokáže přiskřípnout prsty. Nouzové tlačítko NC zapojte před prvním pohybem a při pohybu držte ruce mimo její dosah."
+  }
+ ],
+ "components": [
+  {
+   "id": "parol6.motor.s",
+   "part": "nema17-17hs08-1004s",
+   "group": "Motors",
+   "role": "J6 (short motor)",
+   "role_cs": "J6 (krátký motor)"
+  },
+  {
+   "id": "parol6.motor.m",
+   "part": "nema17-17hs16-2004s1",
+   "group": "Motors",
+   "role": "Three 40 mm motors",
+   "role_cs": "Tři motory 40 mm"
+  },
+  {
+   "id": "parol6.motor.l",
+   "part": "nema17-17hs24-2104s",
+   "group": "Motors",
+   "role": "Two 60 mm motors",
+   "role_cs": "Dva motory 60 mm"
+  },
+  {
+   "id": "parol6.gear20",
+   "part": "gearbox-eg17-g20",
+   "group": "Motors",
+   "role": "Two 20:1 gearboxes",
+   "role_cs": "Dvě převodovky 20:1"
+  },
+  {
+   "id": "parol6.gear10",
+   "part": "gearbox-eg17-g10",
+   "group": "Motors",
+   "role": "One 10:1 gearbox",
+   "role_cs": "Jedna převodovka 10:1"
+  },
+  {
+   "id": "parol6.board",
+   "part": "parol6-control-board",
+   "group": "Electronics",
+   "role": "Controller with drivers",
+   "role_cs": "Řídicí deska s drivery"
+  },
+  {
+   "id": "parol6.psu",
+   "part": "psu-meanwell-edr-120-24",
+   "group": "Electronics",
+   "role": "24 V supply",
+   "role_cs": "Zdroj 24 V"
+  },
+  {
+   "id": "parol6.mechanics",
+   "part": "parol6-mechanics",
+   "group": "Mechanics",
+   "role": "Bearings, belts, pulleys, couplers, screws",
+   "role_cs": "Ložiska, řemeny, řemenice, spojky, šrouby"
+  },
+  {
+   "id": "parol6.electrics",
+   "part": "parol6-electrics",
+   "group": "Electronics",
+   "role": "Sensors, e-stop, connectors",
+   "role_cs": "Snímače, nouzové tlačítko, konektory"
+  },
+  {
+   "id": "parol6.pneumatic",
+   "part": "parol6-pneumatic",
+   "group": "Gripper",
+   "role": "Pneumatic gripper",
+   "role_cs": "Pneumatické chapadlo"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "parol6-electrics",
+ "name": "PAROL6 wiring: 3 limit switches, 3 inductive sensors, NC e-stop + gland, GX16 power connector, XT30, 40 mm fan, power button, USB-B cable, M3 inserts",
+ "name_cs": "Zapojení PAROL6: 3 koncové spínače, 3 indukční snímače, nouzové tlačítko NC + vývodka, konektor GX16, XT30, ventilátor 40 mm, tlačítko, kabel USB-B, vložky M3",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "botland",
+   "supplier": "botland",
+   "label": "Sensors, switches and connectors, estimate",
+   "url": "https://botland.store/",
+   "price": 60,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    3,
+    7
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true
+  }
+ ]
+}

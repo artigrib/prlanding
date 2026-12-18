@@ -366,6 +366,40 @@
    ],
    "shipping_note": "Product pages state 11–13 working days abroad; prices incl. 19 % VAT plus shipping.",
    "shipping_note_cs": "Stránky produktů uvádějí 11–13 pracovních dní do zahraničí; ceny vč. 19 % DPH plus doprava."
+  },
+  "stepperonline": {
+   "name": "StepperOnline",
+   "country": "DE/CN",
+   "url": "https://www.omc-stepperonline.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    5,
+    15
+   ],
+   "shipping_status": "unverified",
+   "eta_days_estimate": [
+    3,
+    10
+   ],
+   "shipping_note": "Prices in USD. Choose the Germany warehouse (small surcharge per item, shown on the page) for EU delivery without customs; whether VAT is included is shown at checkout. In-stock items leave within 24 h.",
+   "shipping_note_cs": "Ceny v USD. Zvolte sklad v Německu (malý příplatek za kus, uvedený na stránce) pro doručení v EU bez cla; zda je v ceně DPH, ukáže pokladna. Zboží skladem odchází do 24 h."
+  },
+  "source_robotics": {
+   "name": "Source Robotics",
+   "country": "HR",
+   "url": "https://source-robotics.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    10,
+    30
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    5,
+    12
+   ],
+   "shipping_note": "The project's own shop (Zagreb). Shipping calculated at checkout.",
+   "shipping_note_cs": "Vlastní obchod projektu (Záhřeb). Doprava se počítá v pokladně."
   }
  }
 }

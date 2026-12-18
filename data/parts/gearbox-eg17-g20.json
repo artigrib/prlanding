@@ -1,0 +1,33 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "gearbox-eg17-g20",
+ "name": "EG planetary gearbox 20:1 for Nema 17 (EG17-G20)",
+ "name_cs": "Planetová převodovka EG 20:1 pro Nema 17 (EG17-G20)",
+ "specs": {
+  "backlash": "20 arcmin"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "stepperonline",
+   "supplier": "stepperonline",
+   "label": "StepperOnline – EG planetary gearbox 20:1 for Nema 17 (EG17-G20)",
+   "url": "https://www.omc-stepperonline.com/eg-series-planetary-gearbox-gear-ratio-20-1-backlash-20-arc-min-for-nema-17-stepper-motor-eg17-g20",
+   "price": 42.43,
+   "currency": "USD",
+   "per": 1,
+   "stock": "DE: in stock, 61",
+   "eta_days": [
+    3,
+    10
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Germany warehouse price (base price + the surcharge shown for DE).",
+   "note_cs": "Cena ze skladu v Německu (základní cena + příplatek uvedený pro DE)."
+  }
+ ]
+}
