@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lizard-mechanics-misc",
+ "name": "Lizard springs, magnets, steel rods 3 and 4 mm",
+ "name_cs": "Pružiny, magnety, ocelové tyče 3 a 4 mm pro Lizard",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 29,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate from the author BOM (6 springs, 8 magnets, 2 m rod).",
+   "note_cs": "Náš odhad podle autorova kusovníku (6 pružin, 8 magnetů, 2 m tyče)."
+  }
+ ]
+}

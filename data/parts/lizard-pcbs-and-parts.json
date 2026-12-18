@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lizard-pcbs-and-parts",
+ "name": "Lizard car and transmitter PCBs with their components",
+ "name_cs": "Desky plošných spojů auta a vysílače Lizard se součástkami",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 95,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate from the author BOM: two PCB orders (€53) plus DC-DC converters, MOSFETs, PCA9685, current sensor, capacitors, terminals, fuse (≈ €42).",
+   "note_cs": "Náš odhad podle autorova kusovníku: dvě objednávky DPS (53 €) a měniče DC-DC, MOSFETy, PCA9685, proudový senzor, kondenzátory, svorky, pojistka (≈ 42 €)."
+  }
+ ]
+}

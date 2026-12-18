@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "cytron-md20a",
+ "name": "Cytron MD20A motor driver, 20 A, 6–30 V, single channel",
+ "name_cs": "Řadič motoru Cytron MD20A, 20 A, 6–30 V, jednokanálový",
+ "sources": [
+  {
+   "id": "robotshop_eu",
+   "supplier": "robotshop_eu",
+   "label": "RobotShop EU",
+   "url": "https://eu.robotshop.com/products/cytron-20a-6-30v-single-dc-motor-controller",
+   "price": 21.32,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Re-stocking soon",
+   "eta_days": [
+    4,
+    10
+   ],
+   "checked": "2026-12-16",
+   "status": "verified",
+   "recommend": true,
+   "note": "Seen in a stored copy of the page dated 2026-12-16.",
+   "note_cs": "Viděno v uložené kopii stránky z 16. 12. 2026."
+  }
+ ]
+}

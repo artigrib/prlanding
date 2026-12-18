@@ -1,0 +1,25 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "tamiya-hi-torque-servo-saver",
+ "name": "Tamiya Hi-Torque servo saver (50473)",
+ "name_cs": "Servo saver Tamiya Hi-Torque (50473)",
+ "sources": [
+  {
+   "id": "lindinger",
+   "supplier": "lindinger",
+   "label": "Modellbau Lindinger",
+   "url": "https://lindinger.at/en/CARS-BOATS/CAR-SPARE-PARTS-AND-TUNING/TAMIYA-Hi-Torque-Servosaver-Set-white/39882",
+   "price": 11.99,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock, ships within 1 business day",
+   "eta_days": [
+    3,
+    6
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

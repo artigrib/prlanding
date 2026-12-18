@@ -381,6 +381,27 @@
    ],
    "shipping_note": "Shipping calculated at checkout; free over 250 € (seen 2026-12-18). Czechia is in the shop's country list.",
    "shipping_note_cs": "Doprava se počítá v pokladně; nad 250 € zdarma (ověřeno 18. 12. 2026). Česko je v seznamu zemí obchodu."
+  },
+  "lindinger": {
+   "name": "Modellbau Lindinger",
+   "country": "AT",
+   "url": "https://www.lindinger.at/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    0,
+    12.99
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Czechia: €12.99 by GLS or Austrian Post under €299, free from €299; +€9.99 for items over 1 m, +€3 for dangerous goods (LiPo).",
+   "shipping_note_cs": "Česko: 12,99 € přes GLS nebo rakouskou poštu do 299 €, od 299 € zdarma; +9,99 € za zboží delší než 1 m, +3 € za nebezpečné zboží (LiPo).",
+   "shipping_source": {
+    "url": "https://www.lindinger.at/en/Modellbau-Lindinger/Shipping-Costs/",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    3,
+    7
+   ]
   }
  }
 }

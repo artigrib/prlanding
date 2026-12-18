@@ -1,0 +1,912 @@
+{
+ "meta": {
+  "robot": "lizard",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "source": "Parts from the author's BOM Lizard.xlsx (≈ €954 with whole packs, German prices). Shop pages opened 2026-11-02 to 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CC-BY-4.0",
+   "sw": "CC-BY-4.0",
+   "status": "verified",
+   "checked": "2026-11-01",
+   "sources": [
+    "https://github.com/TRD-B/Lizard/blob/main/License.md"
+   ]
+  },
+  "project": {
+   "name": "Lizard",
+   "author": "TRD-B",
+   "url": "https://github.com/TRD-B/Lizard",
+   "licence": "CC BY 4.0"
+  }
+ },
+ "suppliers": {
+  "robotshop_eu": {
+   "name": "RobotShop EU",
+   "country": "EU",
+   "url": "https://eu.robotshop.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    10,
+    20
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    4,
+    10
+   ],
+   "shipping_note": "Shipping calculated at checkout; free over 250 € (seen 2026-12-18). Czechia is in the shop's country list.",
+   "shipping_note_cs": "Doprava se počítá v pokladně; nad 250 € zdarma (ověřeno 18. 12. 2026). Česko je v seznamu zemí obchodu."
+  },
+  "lindinger": {
+   "name": "Modellbau Lindinger",
+   "country": "AT",
+   "url": "https://www.lindinger.at/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    0,
+    12.99
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Czechia: €12.99 by GLS or Austrian Post under €299, free from €299; +€9.99 for items over 1 m, +€3 for dangerous goods (LiPo).",
+   "shipping_note_cs": "Česko: 12,99 € přes GLS nebo rakouskou poštu do 299 €, od 299 € zdarma; +9,99 € za zboží delší než 1 m, +3 € za nebezpečné zboží (LiPo).",
+   "shipping_source": {
+    "url": "https://www.lindinger.at/en/Modellbau-Lindinger/Shipping-Costs/",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    3,
+    7
+   ]
+  },
+  "gensace_de": {
+   "name": "Gens ace DE",
+   "country": "DE",
+   "url": "https://www.gensace.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    5,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "laskakit": {
+   "name": "LaskaKit",
+   "country": "CZ",
+   "url": "https://www.laskakit.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.8
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Published CZ rates: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD to the door 103–115 Kč; pickup points free from 1,000 Kč, door delivery free from 2,000 Kč. Order by 11:00 on a working day for same-day dispatch from Rychnov nad Kněžnou.",
+   "shipping_note_cs": "Zveřejněné sazby v ČR: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD na adresu 103–115 Kč; na výdejní místo zdarma od 1 000 Kč, na adresu zdarma od 2 000 Kč. Objednávky do 11:00 v pracovní den odcházejí z Rychnova nad Kněžnou týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.laskakit.cz/en/shipping-and-payment/",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "rotorama": {
+   "name": "Rotorama",
+   "country": "CZ",
+   "url": "https://www.rotorama.com/",
+   "vat": "cz",
+   "shipping_eur": [
+    3,
+    5
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "car": {
+   "name": "Car + transmitter",
+   "name_cs": "Auto + vysílač",
+   "print_units": 1,
+   "print_grams": 3750,
+   "lines": [
+    {
+     "component": "lizard.driver",
+     "qty": 1,
+     "source": "robotshop_eu"
+    },
+    {
+     "component": "lizard.servo",
+     "qty": 1,
+     "source": "lindinger"
+    },
+    {
+     "component": "lizard.saver",
+     "qty": 1,
+     "source": "lindinger"
+    },
+    {
+     "component": "lizard.wheels",
+     "qty": 1,
+     "source": "lindinger"
+    },
+    {
+     "component": "lizard.lipo",
+     "qty": 1,
+     "source": "gensace_de"
+    },
+    {
+     "component": "lizard.oled",
+     "qty": 2,
+     "source": "laskakit"
+    },
+    {
+     "component": "lizard.adc",
+     "qty": 2,
+     "source": "laskakit"
+    },
+    {
+     "component": "lizard.screws",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "lizard.inserts",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "lizard.xt60",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "lizard.esp32",
+     "qty": 2,
+     "source": "estimate"
+    },
+    {
+     "component": "lizard.motor",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "lizard.bearings",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "lizard.pcbs",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "lizard.elec",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "lizard.mech",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 500,
+   "material": "PETG + TPU",
+   "status": "estimate",
+   "stl_url": "https://github.com/TRD-B/Lizard",
+   "note": "About 3 kg PETG and 0.75 kg TPU (author BOM).",
+   "note_cs": "Asi 3 kg PETG a 0,75 kg TPU (autorův kusovník)."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    250,
+    500
+   ],
+   "status": "estimate",
+   "eta_days": [
+    7,
+    21
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, car + transmitter (estimate)",
+   "line_name_cs": "Tištěné díly, auto + vysílač (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering station for SMD parts, crimp tool for Molex SL",
+   "name_cs": "Pájecí stanice na SMD, krimpovací kleště na Molex SL",
+   "required": true
+  },
+  {
+   "id": "hex",
+   "name": "Hex keys, soldering tip for heat-set inserts",
+   "name_cs": "Imbusy, hrot na zalisování vložek",
+   "required": true
+  },
+  {
+   "id": "charger",
+   "name": "LiPo balance charger and fireproof bag",
+   "name_cs": "Balanční nabíječka LiPo a ohnivzdorný vak",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PETG and TPU",
+   "name_cs": "3D tiskárna na PETG a TPU",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://www.instructables.com/Lizard-3D-Printed-RC-Race-Car/",
+   "en": "https://www.instructables.com/Lizard-3D-Printed-RC-Race-Car/"
+  },
+  "guide_label": "Lizard on Instructables",
+  "printer_h_per_unit": 150,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up, inserts",
+    "name_cs": "Začištění výtisků, vložky",
+    "h_per_unit": [
+     4,
+     8
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Solder the car and transmitter PCBs",
+    "name_cs": "Osazení desek auta a vysílače",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Drivetrain, suspension, steering",
+    "name_cs": "Pohon, odpružení, řízení",
+    "h": [
+     6,
+     12
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Transmitter assembly",
+    "name_cs": "Sestavení vysílače",
+    "h": [
+     3,
+     6
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "Firmware, pairing, first drive",
+    "name_cs": "Firmware, spárování, první jízda",
+    "h": [
+     2,
+     4
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "lipo",
+   "name": "LiPo 3S: undamaged, not puffed",
+   "name_cs": "LiPo 3S: nepoškozená, nenafouklá",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://www.instructables.com/Lizard-3D-Printed-RC-Race-Car/",
+    "label": "Lizard guide",
+    "label_cs": "návod Lizard"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "est",
+   "level": "info",
+   "title": "About a third of the lines are our estimate",
+   "title_cs": "Asi třetina řádků je náš odhad",
+   "text": "Motor set, bearings, ESP32 boards, PCBs and small electronics are priced from the author's BOM (Amazon/Reichelt/Mouser DE), not from a shop page we opened.",
+   "text_cs": "Motor s příslušenstvím, ložiska, desky ESP32, DPS a drobná elektronika jsou oceněny podle autorova kusovníku (Amazon/Reichelt/Mouser DE), ne podle stránky obchodu."
+  },
+  {
+   "id": "servo",
+   "level": "changed",
+   "title": "Absima S150MH instead of the Graupner DES 708",
+   "title_cs": "Absima S150MH místo Graupner DES 708",
+   "text": "Lindinger lists the DES 708 as no longer available; the S150MH is a standard-size 15 kg·cm metal-gear servo. Check the servo saver fits its 25T spline.",
+   "text_cs": "Lindinger uvádí DES 708 jako nedostupné; S150MH je servo standardní velikosti 15 kg·cm s kovovými převody. Ověřte, že servo saver sedí na drážkování 25T."
+  }
+ ],
+ "safety": [
+  {
+   "id": "fast",
+   "title": "Fast and heavy car",
+   "title_cs": "Rychlé a těžké auto",
+   "text": "A 150 W motor and a 3S LiPo: drive away from people, charge in a fireproof bag.",
+   "text_cs": "Motor 150 W a LiPo 3S: jezděte mimo lidi, nabíjejte v ohnivzdorném vaku."
+  }
+ ],
+ "components": [
+  {
+   "id": "lizard.driver",
+   "name": "Cytron MD20A motor driver, 20 A, 6–30 V, single channel",
+   "name_cs": "Řadič motoru Cytron MD20A, 20 A, 6–30 V, jednokanálový",
+   "sources": [
+    {
+     "id": "robotshop_eu",
+     "supplier": "robotshop_eu",
+     "label": "RobotShop EU",
+     "url": "https://eu.robotshop.com/products/cytron-20a-6-30v-single-dc-motor-controller",
+     "price": 21.32,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Re-stocking soon",
+     "eta_days": [
+      4,
+      10
+     ],
+     "checked": "2026-12-16",
+     "status": "verified",
+     "recommend": true,
+     "note": "Seen in a stored copy of the page dated 2026-12-16.",
+     "note_cs": "Viděno v uložené kopii stránky z 16. 12. 2026."
+    }
+   ],
+   "group": "Drive",
+   "role": "Motor driver",
+   "role_cs": "Řadič motoru",
+   "part": "cytron-md20a"
+  },
+  {
+   "id": "lizard.servo",
+   "name": "Absima S150MH standard servo, 15 kg·cm, metal gears, 25T",
+   "name_cs": "Standardní servo Absima S150MH, 15 kg·cm, kovové převody, 25T",
+   "specs": {
+    "size": "40.6 × 20.5 × 40.8 mm",
+    "spline": "25T"
+   },
+   "sources": [
+    {
+     "id": "lindinger",
+     "supplier": "lindinger",
+     "label": "Modellbau Lindinger",
+     "url": "https://www.lindinger.at/en/RC-Electronics/RC-Systems/Servos/ABSIMA-SERVO-S150MH-15-KG-25Z-JR-METAL-GEARBOX/9774644",
+     "price": 21.95,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock, ships within 1 business day",
+     "eta_days": [
+      3,
+      6
+     ],
+     "checked": "2026-11-02",
+     "status": "verified",
+     "recommend": true,
+     "note": "Seen in a stored copy of the page dated 2026-11-02.",
+     "note_cs": "Viděno v uložené kopii stránky z 2. 11. 2026."
+    }
+   ],
+   "group": "Drive",
+   "role": "Steering",
+   "role_cs": "Řízení",
+   "part": "absima-s150mh-servo"
+  },
+  {
+   "id": "lizard.saver",
+   "name": "Tamiya Hi-Torque servo saver (50473)",
+   "name_cs": "Servo saver Tamiya Hi-Torque (50473)",
+   "sources": [
+    {
+     "id": "lindinger",
+     "supplier": "lindinger",
+     "label": "Modellbau Lindinger",
+     "url": "https://lindinger.at/en/CARS-BOATS/CAR-SPARE-PARTS-AND-TUNING/TAMIYA-Hi-Torque-Servosaver-Set-white/39882",
+     "price": 11.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock, ships within 1 business day",
+     "eta_days": [
+      3,
+      6
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Drive",
+   "role": "Protects the steering servo",
+   "role_cs": "Chrání servo řízení",
+   "part": "tamiya-hi-torque-servo-saver"
+  },
+  {
+   "id": "lizard.wheels",
+   "name": "Carson 1:8 buggy wheels, set of 4, 17 mm hex",
+   "name_cs": "Kola Carson 1:8 buggy, sada 4 ks, šestihran 17 mm",
+   "specs": {
+    "mfr": "500900138"
+   },
+   "sources": [
+    {
+     "id": "lindinger",
+     "supplier": "lindinger",
+     "label": "Modellbau Lindinger",
+     "url": "https://lindinger.at/en/CARS-BOATS/CAR-SPARE-PARTS-AND-TUNING/CARSON-1-8-Raeder-4-Virus-Race-Beat-Warrior/9801636",
+     "price": 45.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Special order, about 7–21 business days",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Drive",
+   "role": "Wheels",
+   "role_cs": "Kola",
+   "part": "carson-1-8-wheels-4"
+  },
+  {
+   "id": "lizard.lipo",
+   "name": "LiPo 3S 11.1 V 5000 mAh, XT60 (Gens ace, car)",
+   "name_cs": "LiPo 3S 11,1 V 5000 mAh, XT60 (Gens ace, auto)",
+   "specs": {
+    "size": "154 × 43 × 25 mm",
+    "weight": "359 g"
+   },
+   "sources": [
+    {
+     "id": "gensace_de",
+     "supplier": "gensace_de",
+     "label": "Gens ace DE",
+     "url": "https://gensace.de/products/gens-ace-g-tech-5000mah-11-1v-60c-3s1p-lipo-with-xt60-plug",
+     "price": 63.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (100+)",
+     "eta_days": [
+      3,
+      7
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Power",
+   "role": "Car battery",
+   "role_cs": "Baterie auta",
+   "part": "lipo-3s-5000-xt60"
+  },
+  {
+   "id": "lizard.oled",
+   "name": "OLED display 0.96″ 128×64, I²C (SSD1306 compatible)",
+   "name_cs": "Displej OLED 0,96″ 128×64, I²C (kompatibilní s SSD1306)",
+   "specs": {
+    "controller": "SSD1315 (SSD1306 compatible)",
+    "bus": "I²C",
+    "code": "LA141102"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/laskakit-oled-displej-128x64-0-96-i2c/",
+     "price": 5.23,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (25–233 pcs per colour)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "SSD1315 controller, SSD1306 compatible. Pins for the 2.54 mm header may need soldering.",
+     "note_cs": "Řadič SSD1315 kompatibilní s SSD1306. Kolíkovou lištu 2,54 mm může být nutné připájet."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Displays on car and transmitter",
+   "role_cs": "Displeje auta a vysílače",
+   "part": "oled-096-i2c-128x64"
+  },
+  {
+   "id": "lizard.adc",
+   "name": "ADS1115 4-channel 16-bit I²C ADC module",
+   "name_cs": "Modul ADS1115, 4kanálový 16bit I²C převodník",
+   "specs": {
+    "code": "LA161049"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/4-kanalovy-i2c-adc-prevodnik--ads1115/",
+     "price": 6.04,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Sold out, restock about 29 Dec",
+     "eta_days": [
+      10,
+      14
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "ADCs",
+   "role_cs": "A/D převodníky",
+   "part": "ads1115-adc-module"
+  },
+  {
+   "id": "lizard.screws",
+   "name": "LaskaKit M3 hex screw, nut and washer set, 1290 pcs",
+   "name_cs": "LaskaKit sada imbus šroubů, matic a podložek M3, 1290 ks",
+   "specs": {
+    "code": "LA180065B"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/laskakit-sada-imbus-sroubu--matic-a-podlozek-m3-1290ks/",
+     "price": 19.1,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (15 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "430 screws M3×4–40 (40× M3×8), 430 nuts, 430 washers.",
+     "note_cs": "430 šroubů M3×4–40 (40× M3×8), 430 matic, 430 podložek."
+    }
+   ],
+   "group": "Hardware",
+   "role": "M3 screws, nuts, washers",
+   "role_cs": "Šrouby, matice, podložky M3",
+   "part": "m3-hex-screw-set-1290"
+  },
+  {
+   "id": "lizard.inserts",
+   "name": "LaskaKit threaded inserts M2/M2.5/M3, 500 pcs, brass",
+   "name_cs": "LaskaKit závitové vložky M2/M2,5/M3, 500 ks, mosaz",
+   "specs": {
+    "code": "LA180015"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/laskakit-zavitove-vlozky--sada-m2-m2-5-m3-500ks--mosaz/",
+     "price": 18.29,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (71 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "200 of them are M3.",
+     "note_cs": "Z toho 200 ks M3."
+    }
+   ],
+   "group": "Hardware",
+   "role": "M3 inserts (157 needed)",
+   "role_cs": "Vložky M3 (potřeba 157)",
+   "part": "threaded-insert-set-m2-m3-500"
+  },
+  {
+   "id": "lizard.xt60",
+   "name": "XT60 connector pair (Amass)",
+   "name_cs": "Konektory XT60, pár (Amass)",
+   "sources": [
+    {
+     "id": "rotorama",
+     "supplier": "rotorama",
+     "label": "Rotorama",
+     "url": "https://www.rotorama.com/product/xt60-konektory-10-paru",
+     "price": 1.39,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "On the way (1 Jan 2027)",
+     "eta_days": [
+      7,
+      14
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Power",
+   "role": "Battery connector",
+   "role_cs": "Konektor baterie",
+   "part": "xt60-pair"
+  },
+  {
+   "id": "lizard.esp32",
+   "name": "ESP32-WROOM-32U DevKit with external 2.4 GHz antenna",
+   "name_cs": "ESP32-WROOM-32U DevKit s externí anténou 2,4 GHz",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 11,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the author BOM (€16 board + €7 antenna, pair of each, Amazon DE).",
+     "note_cs": "Náš odhad podle autorova kusovníku (16 € deska + 7 € anténa, vždy po dvou, Amazon DE)."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Car and transmitter controllers",
+   "role_cs": "Řídicí desky auta a vysílače",
+   "part": "esp32-wroom-32u-devkit"
+  },
+  {
+   "id": "lizard.motor",
+   "name": "775 motor 12 V 150 W with 40–45 mm cooler and 5 mm shaft coupler",
+   "name_cs": "Motor 775 12 V 150 W s chladičem 40–45 mm a spojkou hřídele 5 mm",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 41,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the author BOM (motor €14, cooler €16, coupler €11).",
+     "note_cs": "Náš odhad podle autorova kusovníku (motor 14 €, chladič 16 €, spojka 11 €)."
+    }
+   ],
+   "group": "Drive",
+   "role": "Drive motor",
+   "role_cs": "Hnací motor",
+   "part": "lizard-drive-motor-set"
+  },
+  {
+   "id": "lizard.bearings",
+   "name": "Lizard bearing set (683ZZ, 6802ZZ, 6804ZZ, 608ZZ, 605ZZ, MR85ZZ, sleeves)",
+   "name_cs": "Sada ložisek Lizard (683ZZ, 6802ZZ, 6804ZZ, 608ZZ, 605ZZ, MR85ZZ, kluzná)",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 91,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the author BOM (whole packs, Amazon DE).",
+     "note_cs": "Náš odhad podle autorova kusovníku (celá balení, Amazon DE)."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Bearings",
+   "role_cs": "Ložiska",
+   "part": "lizard-bearings"
+  },
+  {
+   "id": "lizard.pcbs",
+   "name": "Lizard car and transmitter PCBs with their components",
+   "name_cs": "Desky plošných spojů auta a vysílače Lizard se součástkami",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 95,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the author BOM: two PCB orders (€53) plus DC-DC converters, MOSFETs, PCA9685, current sensor, capacitors, terminals, fuse (≈ €42).",
+     "note_cs": "Náš odhad podle autorova kusovníku: dvě objednávky DPS (53 €) a měniče DC-DC, MOSFETy, PCA9685, proudový senzor, kondenzátory, svorky, pojistka (≈ 42 €)."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Car and transmitter boards",
+   "role_cs": "Desky auta a vysílače",
+   "part": "lizard-pcbs-and-parts"
+  },
+  {
+   "id": "lizard.elec",
+   "name": "Lizard switches, buttons, pots, fans, sensors, LEDs, Molex connectors",
+   "name_cs": "Vypínače, tlačítka, potenciometry, ventilátory, senzory, LED a konektory Molex pro Lizard",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 165,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the author BOM: switches, 4 vandal buttons, 3 pots, 2 fans 50 mm 12 V, 2 NTC, encoder, LED strip, 2 flashlights, 6×AA holder, 6 NiMH AA, Molex SL connectors (≈ €39).",
+     "note_cs": "Náš odhad podle autorova kusovníku: vypínače, 4 antivandal tlačítka, 3 potenciometry, 2 ventilátory 50 mm 12 V, 2 NTC, enkodér, LED pásek, 2 svítilny, držák 6×AA, 6 NiMH AA, konektory Molex SL (≈ 39 €)."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Controls, fans, sensors, lights",
+   "role_cs": "Ovládání, ventilátory, senzory, světla",
+   "part": "lizard-electronics-misc"
+  },
+  {
+   "id": "lizard.mech",
+   "name": "Lizard springs, magnets, steel rods 3 and 4 mm",
+   "name_cs": "Pružiny, magnety, ocelové tyče 3 a 4 mm pro Lizard",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 29,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the author BOM (6 springs, 8 magnets, 2 m rod).",
+     "note_cs": "Náš odhad podle autorova kusovníku (6 pružin, 8 magnetů, 2 m tyče)."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Springs, magnets, rods",
+   "role_cs": "Pružiny, magnety, tyče",
+   "part": "lizard-mechanics-misc"
+  }
+ ]
+}

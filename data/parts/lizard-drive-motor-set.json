@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lizard-drive-motor-set",
+ "name": "775 motor 12 V 150 W with 40–45 mm cooler and 5 mm shaft coupler",
+ "name_cs": "Motor 775 12 V 150 W s chladičem 40–45 mm a spojkou hřídele 5 mm",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 41,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate from the author BOM (motor €14, cooler €16, coupler €11).",
+   "note_cs": "Náš odhad podle autorova kusovníku (motor 14 €, chladič 16 €, spojka 11 €)."
+  }
+ ]
+}
