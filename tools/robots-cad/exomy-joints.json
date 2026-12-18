@@ -1,0 +1,726 @@
+{
+ "id": "exomy",
+ "level": "S2",
+ "name": {
+  "cs": "ExoMy",
+  "en": "ExoMy"
+ },
+ "source": {
+  "url": "https://github.com/esa-prl/ExoMy/releases/download/v1.0.2/ExoMy.Release.v1.0.2.zip",
+  "commit": "v1.0.2",
+  "title": "ExoMy, release v1.0.2 (Parts/STEP/A01_ExoMy_Default.step)",
+  "authors": "ESA Planetary Robotics Laboratory (Miro Voellmy, Maximilian Ehrhardt and contributors)",
+  "license": "GPL-3.0",
+  "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "license_file": "LICENSE",
+  "modified": "2026-12-18",
+  "files": [
+   "ExoMy Release v1.0.2/Parts/STEP/A01_ExoMy_Default.step"
+  ],
+  "up": "y",
+  "units": "mm",
+  "yaw": 90,
+  "changes": "screws, cables, cable ties and shrink tubes left out; the three bogies hinge freely as in the original; licence text from the repository at tag v1.0.2"
+ },
+ "drop": [
+  "Screw|Head M|Cable|Cabel|Shrink_Tube|Zip_Tie|/M3(#|$)|/M2\\.5x"
+ ],
+ "materials": [
+  [
+   "Parallax-Servo_|Servo-Horn",
+   "servo"
+  ],
+  [
+   "P30_Wheel",
+   "rubber"
+  ],
+  [
+   "1344138|DC_DC|HAT|Pins|Alarm|Switch|Plug|USB-Dongle|/B(#|$)",
+   "accent"
+  ],
+  [
+   "Solar_Panel",
+   "accent"
+  ]
+ ],
+ "masses": [
+  [
+   "Parallax-Servo_",
+   0.043
+  ],
+  [
+   "1344138",
+   0.19
+  ]
+ ],
+ "links": [
+  {
+   "name": "wheel_fl",
+   "parts": [
+    {
+     "part": "A04_Wheel_Assembly.*(P30_Wheel|Servo-ASM_Continuous/Parallax-Servo-Horn)",
+     "box": [
+      [
+       60,
+       -999,
+       90
+      ],
+      [
+       999,
+       999,
+       999
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wheel_fr",
+   "parts": [
+    {
+     "part": "A04_Wheel_Assembly.*(P30_Wheel|Servo-ASM_Continuous/Parallax-Servo-Horn)",
+     "box": [
+      [
+       -999,
+       -999,
+       90
+      ],
+      [
+       -60,
+       999,
+       999
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wheel_ml",
+   "parts": [
+    {
+     "part": "A04_Wheel_Assembly.*(P30_Wheel|Servo-ASM_Continuous/Parallax-Servo-Horn)",
+     "box": [
+      [
+       60,
+       -999,
+       -80
+      ],
+      [
+       999,
+       999,
+       30
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wheel_mr",
+   "parts": [
+    {
+     "part": "A04_Wheel_Assembly.*(P30_Wheel|Servo-ASM_Continuous/Parallax-Servo-Horn)",
+     "box": [
+      [
+       -999,
+       -999,
+       -80
+      ],
+      [
+       -60,
+       999,
+       30
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wheel_rl",
+   "parts": [
+    {
+     "part": "A04_Wheel_Assembly.*(P30_Wheel|Servo-ASM_Continuous/Parallax-Servo-Horn)",
+     "box": [
+      [
+       60,
+       -999,
+       -999
+      ],
+      [
+       999,
+       999,
+       -120
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wheel_rr",
+   "parts": [
+    {
+     "part": "A04_Wheel_Assembly.*(P30_Wheel|Servo-ASM_Continuous/Parallax-Servo-Horn)",
+     "box": [
+      [
+       -999,
+       -999,
+       -999
+      ],
+      [
+       -60,
+       999,
+       -120
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "knuckle_fl",
+   "parts": [
+    {
+     "part": "A04_Wheel_Assembly|Steering Modded/Parallax-Servo-Horn",
+     "box": [
+      [
+       60,
+       -999,
+       90
+      ],
+      [
+       999,
+       999,
+       999
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "knuckle_fr",
+   "parts": [
+    {
+     "part": "A04_Wheel_Assembly|Steering Modded/Parallax-Servo-Horn",
+     "box": [
+      [
+       -999,
+       -999,
+       90
+      ],
+      [
+       -60,
+       999,
+       999
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "knuckle_ml",
+   "parts": [
+    {
+     "part": "A04_Wheel_Assembly|Steering Modded/Parallax-Servo-Horn",
+     "box": [
+      [
+       60,
+       -999,
+       -80
+      ],
+      [
+       999,
+       999,
+       30
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "knuckle_mr",
+   "parts": [
+    {
+     "part": "A04_Wheel_Assembly|Steering Modded/Parallax-Servo-Horn",
+     "box": [
+      [
+       -999,
+       -999,
+       -80
+      ],
+      [
+       -60,
+       999,
+       30
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "knuckle_rl",
+   "parts": [
+    {
+     "part": "A04_Wheel_Assembly|Steering Modded/Parallax-Servo-Horn",
+     "box": [
+      [
+       60,
+       -999,
+       -999
+      ],
+      [
+       999,
+       999,
+       -120
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "knuckle_rr",
+   "parts": [
+    {
+     "part": "A04_Wheel_Assembly|Steering Modded/Parallax-Servo-Horn",
+     "box": [
+      [
+       -999,
+       -999,
+       -999
+      ],
+      [
+       -60,
+       999,
+       -120
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bogie_rear",
+   "parts": [
+    "A05_Bogie_Rear"
+   ]
+  },
+  {
+   "name": "bogie_l",
+   "parts": [
+    {
+     "part": "A05_Bogie_Side",
+     "box": [
+      [
+       0,
+       -999,
+       -999
+      ],
+      [
+       999,
+       999,
+       999
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bogie_r",
+   "parts": [
+    {
+     "part": "A05_Bogie_Side",
+     "box": [
+      [
+       -999,
+       -999,
+       -999
+      ],
+      [
+       0,
+       999,
+       999
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "chassis",
+   "parts": [
+    "."
+   ],
+   "faces": 6000
+  }
+ ],
+ "joints": [
+  {
+   "name": "bogie_l",
+   "parent": "chassis",
+   "child": "bogie_l",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    58,
+    23,
+    55
+   ],
+   "range": [
+    -25,
+    25
+   ],
+   "passive": true,
+   "damping": 0.02
+  },
+  {
+   "name": "bogie_r",
+   "parent": "chassis",
+   "child": "bogie_r",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    -58,
+    23,
+    55
+   ],
+   "range": [
+    -25,
+    25
+   ],
+   "passive": true,
+   "damping": 0.02
+  },
+  {
+   "name": "bogie_rear",
+   "parent": "chassis",
+   "child": "bogie_rear",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "pos": [
+    0,
+    23,
+    -78
+   ],
+   "range": [
+    -25,
+    25
+   ],
+   "passive": true,
+   "damping": 0.02
+  },
+  {
+   "name": "steer_fl",
+   "parent": "bogie_l",
+   "child": "knuckle_fl",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pos": [
+    103.8,
+    0,
+    135
+   ],
+   "range": [
+    -45,
+    45
+   ],
+   "servo": {
+    "torque": 0.27,
+    "kp": 3,
+    "kv": 0.05,
+    "damping": 0.03,
+    "armature": 0.002,
+    "frictionloss": 0.01
+   },
+   "steer": true
+  },
+  {
+   "name": "wheel_fl",
+   "parent": "knuckle_fl",
+   "child": "wheel_fl",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    101.4,
+    -55.66,
+    135
+   ],
+   "wheel": "left",
+   "torque": 0.27
+  },
+  {
+   "name": "steer_fr",
+   "parent": "bogie_r",
+   "child": "knuckle_fr",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pos": [
+    -103.8,
+    0,
+    135
+   ],
+   "range": [
+    -45,
+    45
+   ],
+   "servo": {
+    "torque": 0.27,
+    "kp": 3,
+    "kv": 0.05,
+    "damping": 0.03,
+    "armature": 0.002,
+    "frictionloss": 0.01
+   },
+   "steer": true
+  },
+  {
+   "name": "wheel_fr",
+   "parent": "knuckle_fr",
+   "child": "wheel_fr",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    -101.4,
+    -55.66,
+    135
+   ],
+   "wheel": "right",
+   "torque": 0.27
+  },
+  {
+   "name": "steer_ml",
+   "parent": "bogie_l",
+   "child": "knuckle_ml",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pos": [
+    103.8,
+    0,
+    -25
+   ],
+   "range": [
+    -45,
+    45
+   ],
+   "servo": {
+    "torque": 0.27,
+    "kp": 3,
+    "kv": 0.05,
+    "damping": 0.03,
+    "armature": 0.002,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Natočení levého středního kola",
+    "en": "Middle left wheel steering"
+   },
+   "group": "steer"
+  },
+  {
+   "name": "wheel_ml",
+   "parent": "knuckle_ml",
+   "child": "wheel_ml",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    101.4,
+    -55.66,
+    -25
+   ],
+   "wheel": "left",
+   "torque": 0.27
+  },
+  {
+   "name": "steer_mr",
+   "parent": "bogie_r",
+   "child": "knuckle_mr",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pos": [
+    -103.8,
+    0,
+    -25
+   ],
+   "range": [
+    -45,
+    45
+   ],
+   "servo": {
+    "torque": 0.27,
+    "kp": 3,
+    "kv": 0.05,
+    "damping": 0.03,
+    "armature": 0.002,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Natočení pravého středního kola",
+    "en": "Middle right wheel steering"
+   },
+   "group": "steer"
+  },
+  {
+   "name": "wheel_mr",
+   "parent": "knuckle_mr",
+   "child": "wheel_mr",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    -101.4,
+    -55.66,
+    -25
+   ],
+   "wheel": "right",
+   "torque": 0.27
+  },
+  {
+   "name": "steer_rl",
+   "parent": "bogie_rear",
+   "child": "knuckle_rl",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pos": [
+    103.8,
+    0,
+    -162.8
+   ],
+   "range": [
+    -45,
+    45
+   ],
+   "servo": {
+    "torque": 0.27,
+    "kp": 3,
+    "kv": 0.05,
+    "damping": 0.03,
+    "armature": 0.002,
+    "frictionloss": 0.01
+   },
+   "steer": -1
+  },
+  {
+   "name": "wheel_rl",
+   "parent": "knuckle_rl",
+   "child": "wheel_rl",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    101.4,
+    -55.66,
+    -162.8
+   ],
+   "wheel": "left",
+   "torque": 0.27
+  },
+  {
+   "name": "steer_rr",
+   "parent": "bogie_rear",
+   "child": "knuckle_rr",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pos": [
+    -103.8,
+    0,
+    -162.8
+   ],
+   "range": [
+    -45,
+    45
+   ],
+   "servo": {
+    "torque": 0.27,
+    "kp": 3,
+    "kv": 0.05,
+    "damping": 0.03,
+    "armature": 0.002,
+    "frictionloss": 0.01
+   },
+   "steer": -1
+  },
+  {
+   "name": "wheel_rr",
+   "parent": "knuckle_rr",
+   "child": "wheel_rr",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    -101.4,
+    -55.66,
+    -162.8
+   ],
+   "wheel": "right",
+   "torque": 0.27
+  }
+ ],
+ "groups": [
+  {
+   "id": "steer",
+   "label": {
+    "cs": "Střední kola",
+    "en": "Middle wheels"
+   }
+  }
+ ],
+ "drive": {
+  "speed": 5,
+  "steer_max": 35
+ },
+ "view": {
+  "target": [
+   0,
+   0,
+   0.12
+  ],
+  "distance": 1.1,
+  "azimuth": 35,
+  "elevation": 20,
+  "follow": "chassis"
+ },
+ "mesh": {
+  "faces": 2000,
+  "tol": 0.3,
+  "ang": 0.4
+ },
+ "free": {
+  "height": 0.005
+ }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "exomy",
+  "version": 1,
+  "level": "S2",
+  "name": {
+    "cs": "ExoMy",
+    "en": "ExoMy"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/wheel_fl_rubber.msh": "meshes/wheel_fl_rubber.msh",
+    "meshes/wheel_fl_servo.msh": "meshes/wheel_fl_servo.msh",
+    "meshes/wheel_fr_rubber.msh": "meshes/wheel_fr_rubber.msh",
+    "meshes/wheel_fr_servo.msh": "meshes/wheel_fr_servo.msh",
+    "meshes/wheel_ml_rubber.msh": "meshes/wheel_ml_rubber.msh",
+    "meshes/wheel_ml_servo.msh": "meshes/wheel_ml_servo.msh",
+    "meshes/wheel_mr_rubber.msh": "meshes/wheel_mr_rubber.msh",
+    "meshes/wheel_mr_servo.msh": "meshes/wheel_mr_servo.msh",
+    "meshes/wheel_rl_rubber.msh": "meshes/wheel_rl_rubber.msh",
+    "meshes/wheel_rl_servo.msh": "meshes/wheel_rl_servo.msh",
+    "meshes/wheel_rr_rubber.msh": "meshes/wheel_rr_rubber.msh",
+    "meshes/wheel_rr_servo.msh": "meshes/wheel_rr_servo.msh",
+    "meshes/knuckle_fl_print.msh": "meshes/knuckle_fl_print.msh",
+    "meshes/knuckle_fl_servo.msh": "meshes/knuckle_fl_servo.msh",
+    "meshes/knuckle_fr_print.msh": "meshes/knuckle_fr_print.msh",
+    "meshes/knuckle_fr_servo.msh": "meshes/knuckle_fr_servo.msh",
+    "meshes/knuckle_ml_print.msh": "meshes/knuckle_ml_print.msh",
+    "meshes/knuckle_ml_servo.msh": "meshes/knuckle_ml_servo.msh",
+    "meshes/knuckle_mr_print.msh": "meshes/knuckle_mr_print.msh",
+    "meshes/knuckle_mr_servo.msh": "meshes/knuckle_mr_servo.msh",
+    "meshes/knuckle_rl_print.msh": "meshes/knuckle_rl_print.msh",
+    "meshes/knuckle_rl_servo.msh": "meshes/knuckle_rl_servo.msh",
+    "meshes/knuckle_rr_print.msh": "meshes/knuckle_rr_print.msh",
+    "meshes/knuckle_rr_servo.msh": "meshes/knuckle_rr_servo.msh",
+    "meshes/bogie_rear_print.msh": "meshes/bogie_rear_print.msh",
+    "meshes/bogie_rear_servo.msh": "meshes/bogie_rear_servo.msh",
+    "meshes/bogie_l_print.msh": "meshes/bogie_l_print.msh",
+    "meshes/bogie_l_servo.msh": "meshes/bogie_l_servo.msh",
+    "meshes/bogie_r_print.msh": "meshes/bogie_r_print.msh",
+    "meshes/bogie_r_servo.msh": "meshes/bogie_r_servo.msh",
+    "meshes/chassis_accent.msh": "meshes/chassis_accent.msh",
+    "meshes/chassis_print.msh": "meshes/chassis_print.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "steer_ml",
+      "actuator": "steer_ml",
+      "label": {
+        "cs": "Natočení levého středního kola",
+        "en": "Middle left wheel steering"
+      },
+      "group": "steer"
+    },
+    {
+      "name": "steer_mr",
+      "actuator": "steer_mr",
+      "label": {
+        "cs": "Natočení pravého středního kola",
+        "en": "Middle right wheel steering"
+      },
+      "group": "steer"
+    }
+  ],
+  "groups": [
+    {
+      "id": "steer",
+      "label": {
+        "cs": "Střední kola",
+        "en": "Middle wheels"
+      }
+    }
+  ],
+  "drive": {
+    "left": [
+      "wheel_rl",
+      "wheel_fl",
+      "wheel_ml"
+    ],
+    "right": [
+      "wheel_rr",
+      "wheel_fr",
+      "wheel_mr"
+    ],
+    "speed": 5.0,
+    "steer": {
+      "actuators": [
+        "steer_rl",
+        "steer_rr",
+        "steer_fl",
+        "steer_fr"
+      ],
+      "max": 0.610865
+    }
+  },
+  "view": {
+    "target": [
+      0,
+      0,
+      0.12
+    ],
+    "distance": 1.1,
+    "azimuth": 35,
+    "elevation": 20,
+    "follow": "chassis"
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/esa-prl/ExoMy/releases/download/v1.0.2/ExoMy.Release.v1.0.2.zip",
+    "authors": "ESA Planetary Robotics Laboratory (Miro Voellmy, Maximilian Ehrhardt and contributors)",
+    "license": "GPL-3.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/exomy-joints.json"
+  }
+}
