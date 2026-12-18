@@ -1,0 +1,162 @@
+// sim/core — three.js view of any MuJoCo model: draws its visual geoms (meshes, boxes, spheres, capsules,
+// cylinders, ellipsoids) with MJCF colours or meta.render.materials, follows geom_xpos / geom_xmat every frame.
+// MuJoCo is z-up, three is y-up: everything physics-driven lives in `world`, rotated -90° about x.
+
+import { creasedGeometry } from './geometry.js';
+
+const G = { PLANE: 0, HFIELD: 1, SPHERE: 2, CAPSULE: 3, ELLIPSOID: 4, CYLINDER: 5, BOX: 6, MESH: 7 };
+const VISUAL_MAX_GROUP = 2;    // Menagerie convention: groups 0–2 visual, 3+ collision only
+
+export class Viewer {
+  /** T: three module, OrbitControls: class, canvas: element, mj/model/data: MuJoCo, meta: model contract. */
+  constructor({ T, OrbitControls, canvas, mj, model, data, meta, onInteract, onContextLost, onContextRestored }) {
+    Object.assign(this, { T, mj, m: model, d: data, meta });
+    const r = this.renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(max-width:860px)').matches ? 1.75 : 2));
+    r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
+    r.outputColorSpace = T.SRGBColorSpace;
+    r.setClearColor(0x000000, 0);
+    const s = this.scene = new T.Scene();
+    this.world = new T.Group(); this.world.rotation.x = -Math.PI / 2; s.add(this.world);
+    this.camera = new T.PerspectiveCamera(40, 1, 0.01, 50);
+    this.controls = new OrbitControls(this.camera, canvas);
+    this.controls.enableDamping = true;
+    this.controls.addEventListener('start', () => onInteract && onInteract());
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.lost = true; onContextLost && onContextLost(); });
+    canvas.addEventListener('webglcontextrestored', () => { this.lost = false; onContextRestored && onContextRestored(); });
+    this.build();
+    this.frame();
+    this.lights();
+    this.resetView();
+    this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(canvas.parentElement); this.ro.observe(canvas);
+    this.resize();
+  }
+
+  dispose() { this.ro.disconnect(); this.controls.dispose(); this.renderer.dispose(); }
+
+  build() {
+    const { T, mj, m, meta } = this;
+    const id = (type, name) => mj.mj_name2id(m, mj.mjtObj[type].value, name);
+    const render = meta.render || {};
+    const hidden = new Set((render.hideBodies || []).map((b) => id('mjOBJ_BODY', b)));
+    // a hidden body hides its subtree
+    const hiddenBody = (b) => { for (let x = b; x > 0; x = m.body_parentid[x]) if (hidden.has(x)) return true; return false; };
+    const recolor = new Map(Object.entries(render.materials || {}).map(([k, c]) => [id('mjOBJ_MATERIAL', k), c]));
+    const mats = new Map();
+    const material = (key, make) => { if (!mats.has(key)) mats.set(key, make()); return mats.get(key); };
+    const srgb = (r, g, b) => new T.Color().setRGB(r, g, b, T.SRGBColorSpace);
+    const meshCache = new Map();
+    const { geom_type: types, geom_group: groups, geom_dataid: dataid, geom_size: size, geom_matid: matid,
+      mat_rgba: matRgba, geom_rgba: rgba, geom_bodyid: bodyOf, mesh_vert: vert, mesh_face: face,
+      mesh_vertadr: vadr, mesh_vertnum: vnum, mesh_faceadr: fadr, mesh_facenum: fnum } = m;
+    this.geoms = [];
+    this.box = new T.Box3();
+    for (let g = 0; g < m.ngeom; g++) {
+      if (groups[g] > VISUAL_MAX_GROUP || hiddenBody(bodyOf[g])) continue;
+      const type = types[g], mi = matid[g];
+      const c = mi >= 0 ? [matRgba[4 * mi], matRgba[4 * mi + 1], matRgba[4 * mi + 2], matRgba[4 * mi + 3]]
+                        : [rgba[4 * g], rgba[4 * g + 1], rgba[4 * g + 2], rgba[4 * g + 3]];
+      if (c[3] <= 0.01) continue;                               // invisible helpers
+      const sx = size[3 * g], sy = size[3 * g + 1], sz = size[3 * g + 2];
+      let geo;
+      if (type === G.MESH) {
+        const k = dataid[g];
+        if (!meshCache.has(k)) meshCache.set(k, creasedGeometry(T, vert.subarray(3 * vadr[k], 3 * (vadr[k] + vnum[k])), face.subarray(3 * fadr[k], 3 * (fadr[k] + fnum[k])), 0.6));
+        geo = meshCache.get(k);
+      } else if (type === G.BOX) geo = new T.BoxGeometry(2 * sx, 2 * sy, 2 * sz);
+      else if (type === G.SPHERE) geo = new T.SphereGeometry(sx, 24, 16);
+      else if (type === G.ELLIPSOID) { geo = new T.SphereGeometry(1, 24, 16); geo.scale(sx, sy, sz); }
+      else if (type === G.CAPSULE) { geo = new T.CapsuleGeometry(sx, 2 * sy, 8, 16); geo.rotateX(Math.PI / 2); }
+      else if (type === G.CYLINDER) { geo = new T.CylinderGeometry(sx, sx, 2 * sy, 24); geo.rotateX(Math.PI / 2); }
+      else continue;                                            // planes: the floor grid stands in; height fields: not yet
+      const hex = recolor.get(mi);
+      const mat = hex ? material('#' + hex, () => new T.MeshStandardMaterial({ color: hex, roughness: 0.55, metalness: 0 }))
+        : material(c.join(','), () => new T.MeshStandardMaterial({ color: srgb(c[0], c[1], c[2]), roughness: 0.55, metalness: 0.05,
+          transparent: c[3] < 1, opacity: c[3] }));
+      const mesh = new T.Mesh(geo, mat);
+      mesh.matrixAutoUpdate = false; mesh.castShadow = true; mesh.receiveShadow = true;
+      this.world.add(mesh);
+      this.geoms.push([g, mesh]);
+    }
+    this.materials = mats;
+    if (render.floor !== false) {
+      const grid = this.grid = new T.GridHelper(2, 40, 0xcfcfca, 0xe2e2de);
+      grid.rotation.x = Math.PI / 2; grid.material.transparent = true; grid.material.opacity = 0.9;
+      this.world.add(grid);
+      const floor = new T.Mesh(new T.CircleGeometry(1, 48), new T.ShadowMaterial({ opacity: 0.1 }));
+      floor.position.z = -0.0005; floor.receiveShadow = true; this.floor = floor;
+      this.world.add(floor);
+    }
+    this.sync();
+  }
+
+  /** Bounding sphere of the drawn robot in its start pose (MuJoCo coords): centre + radius. Sizes the camera and the grid. */
+  frame() {
+    const T = this.T, box = new T.Box3();
+    this.world.updateMatrixWorld(true);
+    for (const [, mesh] of this.geoms) {
+      if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+      box.union(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrix));   // matrix = MuJoCo frame
+    }
+    if (box.isEmpty()) box.set(new T.Vector3(-0.1, -0.1, 0), new T.Vector3(0.1, 0.1, 0.2));
+    const c = box.getCenter(new T.Vector3()), r = Math.max(0.05, box.getSize(new T.Vector3()).length() / 2);
+    this.bounds = { center: [c.x, c.y, c.z], radius: r };
+    const g = Math.max(0.5, Math.ceil(r * 6 * 10) / 10);         // grid ~3 robot sizes wide, 5 cm cells for small robots
+    if (this.grid) { this.grid.scale.setScalar(g / 2); this.grid.position.set(c.x, c.y, 0.0004); this.floor.scale.setScalar(g); this.floor.position.x = c.x; this.floor.position.y = c.y; }
+  }
+
+  lights() {
+    const { T, scene } = this, { center: c, radius: r } = this.bounds;
+    scene.add(new T.HemisphereLight(0xffffff, 0xd8d8d2, 1.6));
+    const sun = new T.DirectionalLight(0xffffff, 2.2);
+    // three coords: (x, z_mj, -y_mj)
+    sun.position.set(c[0] + 1.2 * r, c[2] + 3 * r, -c[1] + 1.5 * r); sun.target.position.set(c[0], 0, -c[1]);
+    sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+    const e = 2.5 * r;
+    Object.assign(sun.shadow.camera, { left: -e, right: e, top: e, bottom: -e, near: 0.01, far: 10 * r + 2 });
+    sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.002;
+    scene.add(sun, sun.target);
+    const fill = new T.DirectionalLight(0xffffff, 0.6); fill.position.set(c[0] - 2 * r, c[2] + r, -c[1] - 1.5 * r); scene.add(fill);
+  }
+
+  /** meta.view if given, else a three-quarter view that fits the bounding sphere. */
+  resetView() {
+    const v = this.meta.view || {}, b = this.bounds;
+    const t = v.target || b.center;
+    const dist = v.distance || b.radius * 3.2;
+    const az = ((v.azimuth != null ? v.azimuth : -135) * Math.PI) / 180, el = ((v.elevation != null ? v.elevation : 25) * Math.PI) / 180;
+    // MuJoCo direction from target to camera: azimuth around z (0 = camera on -y looking along +y)
+    const dx = Math.sin(az) * Math.cos(el), dy = -Math.cos(az) * Math.cos(el), dz = Math.sin(el);
+    const p = [t[0] + dist * dx, t[1] + dist * dy, t[2] + dist * dz];
+    this.controls.target.set(t[0], t[2], -t[1]);
+    this.camera.position.set(p[0], p[2], -p[1]);
+    this.controls.minDistance = dist * 0.25; this.controls.maxDistance = dist * 3;
+    this.camera.near = dist / 100; this.camera.far = dist * 20; this.camera.updateProjectionMatrix();
+    this.controls.update();
+  }
+
+  resize() {
+    const cv = this.renderer.domElement, el = cv.parentElement;
+    const w = cv.clientWidth || el.clientWidth, h = cv.clientHeight || el.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.fov = w / h < 1 ? 52 : 40;
+    this.camera.updateProjectionMatrix();
+  }
+
+  /** Copy MuJoCo geom poses into the three meshes. */
+  sync() {
+    const xp = this.d.geom_xpos, xm = this.d.geom_xmat;
+    for (const [g, mesh] of this.geoms) {
+      const p = 3 * g, r = 9 * g, e = mesh.matrix.elements;
+      e[0] = xm[r]; e[4] = xm[r + 1]; e[8] = xm[r + 2]; e[12] = xp[p];
+      e[1] = xm[r + 3]; e[5] = xm[r + 4]; e[9] = xm[r + 5]; e[13] = xp[p + 1];
+      e[2] = xm[r + 6]; e[6] = xm[r + 7]; e[10] = xm[r + 8]; e[14] = xp[p + 2];
+      e[3] = 0; e[7] = 0; e[11] = 0; e[15] = 1;
+      mesh.matrixWorldNeedsUpdate = true;
+    }
+  }
+
+  render() { if (this.lost) return; this.controls.update(); this.renderer.render(this.scene, this.camera); }
+}
