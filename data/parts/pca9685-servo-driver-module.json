@@ -1,0 +1,45 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "pca9685-servo-driver-module",
+ "name": "PCA9685 16-channel I²C servo driver module",
+ "name_cs": "Modul PCA9685, 16kanálový I²C driver serv",
+ "specs": {
+  "code": "TIB255"
+ },
+ "sources": [
+  {
+   "id": "rpishop",
+   "supplier": "rpishop",
+   "label": "RPishop.cz",
+   "url": "https://rpishop.cz/moduly/1326-i2c-modulovy-driver-servomotoru-pca9685.html",
+   "price": 192,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (5+ pcs)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  },
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/16-kanalovy-12-bit-pwm-servo-mini-shield-i2c-pca9685/",
+   "price": 5.23,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Sold out",
+   "eta_days": null,
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": false,
+   "flag": "out_of_stock",
+   "flag_reason": "Sold out on LaskaKit on 2026-12-18.",
+   "flag_reason_cs": "Na LaskaKitu 18. 12. 2026 vyprodáno."
+  }
+ ]
+}

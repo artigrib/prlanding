@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "bearing-f625zz",
+ "name": "Flanged ball bearing F625ZZ (5 × 16 × 5 mm)",
+ "name_cs": "Přírubové kuličkové ložisko F625ZZ (5 × 16 × 5 mm)",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 0.6,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate per piece. LaskaKit sells the 625 without a flange (€0.98).",
+   "note_cs": "Náš odhad za kus. LaskaKit prodává 625 bez příruby (0,98 €)."
+  }
+ ]
+}
