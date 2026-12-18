@@ -349,6 +349,23 @@
     1,
     5
    ]
+  },
+  "leeco": {
+   "name": "The Lee Company (quote)",
+   "country": "US/EU distributors",
+   "url": "https://www.theleeco.com/",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    30
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Lee pumps are sold on request through Lee's sales offices and distributors; price, shipping and VAT come with the quote. Range is our estimate.",
+   "shipping_note_cs": "Pumpy Lee se prodávají na poptávku přes obchodní zastoupení a distributory Lee; cenu, dopravu a DPH uvede nabídka. Rozpětí je náš odhad.",
+   "eta_days_estimate": [
+    10,
+    40
+   ]
   }
  }
 }

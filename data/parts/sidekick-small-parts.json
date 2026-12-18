@@ -1,0 +1,26 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "sidekick-small-parts",
+ "name": "Sidekick small parts (estimate): ULN2803A, push button, 3× bearing 623-2Z, PTFE tubing 1/16″ and 1/8″",
+ "name_cs": "Drobné díly Sidekick (odhad): ULN2803A, tlačítko, 3× ložisko 623-2Z, PTFE hadičky 1/16″ a 1/8″",
+ "sources": [
+  {
+   "id": "aliexpress",
+   "supplier": "aliexpress",
+   "label": "AliExpress (search, estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 15,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate for the set; the tubing is most of it. Any electronics shop has the ULN2803A, button and 623 bearings.",
+   "note_cs": "Náš odhad pro sadu; většinu tvoří hadičky. ULN2803A, tlačítko a ložiska 623 má každý obchod s elektronikou."
+  }
+ ]
+}
