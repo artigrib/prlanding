@@ -93,13 +93,19 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
           ok(s.drive.fwd === 0, `${id}: releasing W stops the drive command`);
         }
 
-        // demo motion stays in range and stable; home stops it
-        await page.click('#b-play');
-        await page.evaluate(() => window.__sim.advance(4));
-        s = await page.evaluate(() => window.__sim.state());
-        ok(s.resets === 0 && s.joints.every((j) => j.q >= j.lo - 0.05 && j.q <= j.hi + 0.05), `${id}: demo motion stable and within limits`);
-        await page.click('#b-home');
-        ok((await page.getAttribute('#b-play', 'aria-pressed')) === 'false', `${id}: home stops the demo`);
+        // demo motion stays in range and stable; home stops it (no panel joints: the demo button is hidden)
+        if (st.joints.length) {
+          await page.click('#b-play');
+          await page.evaluate(() => window.__sim.advance(4));
+          s = await page.evaluate(() => window.__sim.state());
+          ok(s.resets === 0 && s.joints.every((j) => j.q >= j.lo - 0.05 && j.q <= j.hi + 0.05), `${id}: demo motion stable and within limits`);
+          await page.click('#b-home');
+          ok((await page.getAttribute('#b-play', 'aria-pressed')) === 'false', `${id}: home stops the demo`);
+        } else {
+          ok(await page.locator('#b-play').isHidden() && await page.locator('#joints-h').isHidden(), `${id}: no panel joints: demo button and joint heading hidden`);
+          s = await page.evaluate(() => window.__sim.state());
+          ok(s.resets === 0, `${id}: stable while driving`);
+        }
         await page.evaluate(() => window.__sim.advance(2));
         await page.evaluate(() => document.querySelector('.panel').scrollTop = 0);
         await page.screenshot({ path: path.join(OUT, `${id}.png`) });
