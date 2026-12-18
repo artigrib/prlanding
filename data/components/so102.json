@@ -4,7 +4,8 @@
   "robot": "so102",
   "generated": "2026-12-18",
   "fx_czk_per_eur": 24.2,
-  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD prices converted at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026) and marked estimate.",
+  "fx_usd_per_eur": 1.087,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
   "source": "SO-ARM 102 BOM (docs/bom.md, read 2026-12-18); shop pages opened 2026-12-18. We are not a seller: users buy directly from suppliers.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
@@ -368,10 +369,10 @@
   {
    "id": "usd",
    "level": "info",
-   "title": "Waveshare prices are converted from USD",
-   "title_cs": "Ceny Waveshare jsou přepočtené z USD",
-   "text": "Waveshare shows prices in USD and ships from China; the plan converts them and marks them estimate. Import VAT and the 3 € per line duty may apply.",
-   "text_cs": "Waveshare uvádí ceny v USD a posílá z Číny; plán je přepočítává a značí jako odhad. Může přibýt DPH při dovozu a clo 3 € za položku."
+   "title": "Waveshare prices are in USD",
+   "title_cs": "Ceny Waveshare jsou v USD",
+   "text": "Waveshare shows prices in USD and ships from China; the plan converts them to EUR. Import VAT and the 3 € per line duty may apply.",
+   "text_cs": "Waveshare uvádí ceny v USD a posílá z Číny; plán je přepočítává na EUR. Může přibýt DPH při dovozu a clo 3 € za položku."
   }
  ],
  "components": [

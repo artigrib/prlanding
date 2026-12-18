@@ -262,8 +262,8 @@
     7,
     21
    ],
-   "shipping_note": "Prices on the shop page are in USD; we convert them and mark them estimate. Shipping and import VAT are shown at checkout.",
-   "shipping_note_cs": "Ceny na stránce obchodu jsou v USD; přepočítáváme je a značíme jako odhad. Dopravu a DPH při dovozu ukáže pokladna."
+   "shipping_note": "Prices on the shop page are in USD; the plan converts them to EUR. Shipping and import VAT are shown at checkout.",
+   "shipping_note_cs": "Ceny na stránce obchodu jsou v USD; plán je přepočítává na EUR. Dopravu a DPH při dovozu ukáže pokladna."
   },
   "loziska_policka": {
    "name": "Ložiska Polička",

@@ -4,7 +4,8 @@
   "robot": "lekiwi",
   "generated": "2026-12-18",
   "fx_czk_per_eur": 24.2,
-  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD prices converted at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026) and marked estimate.",
+  "fx_usd_per_eur": 1.087,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
   "source": "LeKiwi BOM.md (12 V version, read 2026-12-18); SO-101 servos and electronics shared with our SO-101 plan; shop pages opened 2026-12-15 to 2026-12-18. We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",

@@ -3,7 +3,8 @@
   "robot": "xle",
   "generated": "2026-12-18",
   "fx_czk_per_eur": 24.2,
-  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD prices converted at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026) and marked estimate.",
+  "fx_usd_per_eur": 1.087,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
   "source": "XLeRobot bill of materials (docs, read 2026-12-18); shop pages opened 2026-10-11 to 2026-12-18 (each source keeps its date). We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
@@ -116,8 +117,8 @@
     7,
     21
    ],
-   "shipping_note": "Prices on the shop page are in USD; we convert them and mark them estimate. Shipping and import VAT are shown at checkout.",
-   "shipping_note_cs": "Ceny na stránce obchodu jsou v USD; přepočítáváme je a značíme jako odhad. Dopravu a DPH při dovozu ukáže pokladna."
+   "shipping_note": "Prices on the shop page are in USD; the plan converts them to EUR. Shipping and import VAT are shown at checkout.",
+   "shipping_note_cs": "Ceny na stránce obchodu jsou v USD; plán je přepočítává na EUR. Dopravu a DPH při dovozu ukáže pokladna."
   },
   "botland": {
    "name": "Botland",
@@ -859,21 +860,19 @@
      "id": "waveshare",
      "supplier": "waveshare",
      "label": "Waveshare.com – OV2735 2MP USB Camera (A), SKU 33122",
-     "url": "https://www.waveshare.com/OV2735-2MP-USB-Camera-A.htm",
-     "price": 13.79,
-     "currency": "EUR",
+     "url": "https://www.waveshare.com/product/ai/cameras/ai-usb-cameras/ov2735-2mp-usb-camera-a.htm",
+     "price": 14.99,
+     "currency": "USD",
      "per": 1,
-     "stock": "Not stated",
+     "stock": "Not stated (Add to Cart shown)",
      "eta_days": [
       7,
       21
      ],
      "vat_customs": "Non-EU (China) seller: under 150 € VAT is due on import (IOSS at checkout if the shop uses it, otherwise collected by the carrier) plus the EU 3 € per tariff line duty (from 1 Jul 2026). Over 150 €: import duty + VAT + carrier fee.",
      "checked": "2026-12-18",
-     "status": "estimate",
-     "recommend": true,
-     "note": "Page price $14.99 (USD) seen 2026-12-18, converted at 1.087 USD/EUR.",
-     "note_cs": "Cena na stránce 14,99 USD (18. 12. 2026), přepočteno kurzem 1,087 USD/EUR."
+     "status": "verified",
+     "recommend": true
     }
    ],
    "group": "Electronics",

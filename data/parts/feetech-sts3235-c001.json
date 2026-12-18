@@ -18,8 +18,8 @@
    "supplier": "waveshare",
    "label": "Waveshare.com – ST3235 Serial Bus Servo (SKU 27166)",
    "url": "https://waveshare.com/ST3235-Servo.htm",
-   "price": 38.63,
-   "currency": "EUR",
+   "price": 41.99,
+   "currency": "USD",
    "per": 1,
    "stock": "Not stated (Add to Cart shown)",
    "eta_days": [
@@ -28,10 +28,10 @@
    ],
    "vat_customs": "Non-EU (China) seller: under 150 € VAT is due on import (IOSS at checkout if the shop uses it, otherwise collected by the carrier) plus the EU 3 € per tariff line duty (from 1 Jul 2026). Over 150 €: import duty + VAT + carrier fee.",
    "checked": "2026-12-18",
-   "status": "estimate",
+   "status": "verified",
    "recommend": true,
-   "note": "Page price $41.99 (USD) seen 2026-12-18, converted at 1.087 USD/EUR.",
-   "note_cs": "Cena na stránce 41,99 USD (18. 12. 2026), přepočteno kurzem 1,087 USD/EUR."
+   "note": "Volume price from $40.99 each for 2. Price in USD; shipping and import VAT at checkout.",
+   "note_cs": "Množstevní cena od 40,99 USD/ks při 2 ks. Cena v USD; doprava a DPH při dovozu v pokladně."
   }
  ]
 }

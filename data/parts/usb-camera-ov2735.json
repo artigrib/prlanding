@@ -16,21 +16,19 @@
    "id": "waveshare",
    "supplier": "waveshare",
    "label": "Waveshare.com – OV2735 2MP USB Camera (A), SKU 33122",
-   "url": "https://www.waveshare.com/OV2735-2MP-USB-Camera-A.htm",
-   "price": 13.79,
-   "currency": "EUR",
+   "url": "https://www.waveshare.com/product/ai/cameras/ai-usb-cameras/ov2735-2mp-usb-camera-a.htm",
+   "price": 14.99,
+   "currency": "USD",
    "per": 1,
-   "stock": "Not stated",
+   "stock": "Not stated (Add to Cart shown)",
    "eta_days": [
     7,
     21
    ],
    "vat_customs": "Non-EU (China) seller: under 150 € VAT is due on import (IOSS at checkout if the shop uses it, otherwise collected by the carrier) plus the EU 3 € per tariff line duty (from 1 Jul 2026). Over 150 €: import duty + VAT + carrier fee.",
    "checked": "2026-12-18",
-   "status": "estimate",
-   "recommend": true,
-   "note": "Page price $14.99 (USD) seen 2026-12-18, converted at 1.087 USD/EUR.",
-   "note_cs": "Cena na stránce 14,99 USD (18. 12. 2026), přepočteno kurzem 1,087 USD/EUR."
+   "status": "verified",
+   "recommend": true
   }
  ]
 }
