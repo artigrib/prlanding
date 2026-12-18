@@ -224,3 +224,37 @@ test('Drive with steer: wheels get speed*fwd, the steering joint turns by turn*m
   assert.ok(!c.J.unstable());
   c.model.delete(); c.data.delete();
 });
+
+test('Drive omni (kiwi, three wheels at 120°): wheel speeds for forward, strafe, turn; scaled to speed', async () => {
+  const mj = await mujoco();
+  const ang = [90, 210, 330].map((d) => (d * Math.PI) / 180), R = 0.1;
+  const xml = `<mujoco><worldbody><body name="base"><freejoint/><geom size=".1"/>${ang.map((a, i) =>
+    `<body><joint name="w${i}" type="hinge" axis="${Math.cos(a)} ${Math.sin(a)} 0"/><geom size=".02"/></body>`).join('')}</body></worldbody>
+    <actuator>${ang.map((a, i) => `<velocity name="v${i}" joint="w${i}" kv=".01"/>`).join('')}</actuator></mujoco>`;
+  mj.FS.writeFile('/kiwi.xml', xml);
+  const model = mj.MjModel.from_xml_path('/kiwi.xml'), data = new mj.MjData(model);
+  const drive = { speed: 10, omni: ang.map((a, i) => ({ actuator: 'v' + i, dir: [-Math.sin(a), Math.cos(a)], pos: [R * Math.cos(a), R * Math.sin(a)] })) };
+  const meta = { id: 'kiwi', version: 1, level: 'S2', name: { cs: 'K', en: 'K' }, model: 'k.xml', files: { 'k.xml': 'k.xml' }, joints: [], drive,
+    source: { cad: 'x', authors: 'x', license: 'MIT', notice: 'N' } };
+  assert.deepEqual(validateMeta(meta, 'kiwi'), []);
+  assert.deepEqual(checkModel(meta, mj, model), []);
+  const bad = (edit, re) => { const m = JSON.parse(JSON.stringify(meta)); edit(m); const e = validateMeta(m, 'kiwi'); assert.ok(e.some((x) => re.test(x)), `${re} not in ${JSON.stringify(e)}`); };
+  bad((m) => { m.drive.left = ['v0']; }, /omni replaces/);
+  bad((m) => { m.drive.omni.pop(); }, /at least three/);
+  bad((m) => { m.drive.omni[0].dir = [0, 0]; }, /dir: \[x, y\], not zero/);
+  bad((m) => { m.drive.omni[1].pos = [0, 0]; }, /not the centre/);
+  bad((m) => { m.drive.omni[2].radius = 0.03; }, /unknown key "radius"/);
+  const { Drive } = await import('../sim/core/drive.js');
+  const D = new Drive(mj, model, data, drive);
+  assert.equal(D.holonomic, true);
+  const ctrl = () => [0, 1, 2].map((i) => +data.ctrl[i].toFixed(6));
+  const near = (a, b) => a.forEach((v, i) => assert.ok(Math.abs(v - b[i]) < 1e-6, `${a} vs ${b}`));
+  D.set(1, 0, 0); near(ctrl(), [-10, 5, 5]);                    // forward: rolling dir · (1, 0) = -sin θ
+  D.set(0, 0, 1); near(ctrl(), [0, -8.660254, 8.660254]);       // strafe left: rolling dir · (0, 1) = cos θ
+  D.set(0, 1, 0); near(ctrl(), [10, 10, 10]);                   // turn left: every wheel rolls tangentially
+  D.set(1, 1, 0);                                               // forward + turn: [0, 1.5, 1.5] scaled to max 1
+  near(ctrl(), [0, 10, 10]);
+  D.set(0, 0, 3); assert.equal(D.strafe, 1, 'strafe is clamped');
+  D.stop(); near(ctrl(), [0, 0, 0]);
+  model.delete(); data.delete();
+});

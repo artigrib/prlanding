@@ -91,6 +91,16 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
           const cam = Math.hypot(s.camTarget[0] - c0[0], s.camTarget[2] - c0[2]);
           ok(Math.abs(cam - moved) < 0.02, `${id}: camera follows (${cam.toFixed(3)} m)`);
           ok(s.drive.fwd === 0, `${id}: releasing W stops the drive command`);
+          if (s.drive.omni) {                  // a holonomic base: Q strafes
+            const r1 = s.root;
+            await page.keyboard.down('q');
+            await page.evaluate(() => window.__sim.advance(2));
+            await page.keyboard.up('q');
+            await page.evaluate(() => window.__sim.advance(0.05));
+            s = await page.evaluate(() => window.__sim.state());
+            const side = Math.hypot(s.root[0] - r1[0], s.root[1] - r1[1]);
+            ok(side > 0.05 && s.drive.strafe === 0, `${id}: Q strafes the base (${side.toFixed(3)} m)`);
+          }
         }
 
         // demo motion stays in range and stable; home stops it (no panel joints: the demo button is hidden)
