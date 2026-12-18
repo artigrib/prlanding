@@ -1,0 +1,29 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lipo-3s-2800-xt60",
+ "name": "LiPo 3S 11.1 V 2800 mAh, XT60 (GNB)",
+ "name_cs": "LiPo 3S 11,1 V 2800 mAh, XT60 (GNB)",
+ "specs": {
+  "weight": "207 g",
+  "size": "29 × 34 × 107 mm"
+ },
+ "sources": [
+  {
+   "id": "rotorama",
+   "supplier": "rotorama",
+   "label": "Rotorama",
+   "url": "https://www.rotorama.com/product/gnb-2800mah-3s-100c",
+   "price": 30.79,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

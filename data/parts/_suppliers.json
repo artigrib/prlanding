@@ -322,6 +322,65 @@
     3,
     8
    ]
+  },
+  "rpishop": {
+   "name": "RPishop.cz",
+   "country": "CZ",
+   "url": "https://rpishop.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.1
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Balíkovna 69 Kč, PPL pickup 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD to the door 99 Kč; free from 2,000 Kč. Most carriers deliver in 1–2 business days.",
+   "shipping_note_cs": "Balíkovna 69 Kč, PPL výdejní místo 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD na adresu 99 Kč; zdarma od 2 000 Kč. Většina dopravců doručí za 1–2 pracovní dny.",
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.rpishop.cz/doprava-a-platba",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "digikey": {
+   "name": "DigiKey",
+   "country": "US",
+   "url": "https://www.digikey.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    20
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Prices on digikey.cz are shown in CZK with and without Czech VAT. Shipping cost depends on order value and is shown at checkout; range is our estimate.",
+   "shipping_note_cs": "Ceny na digikey.cz jsou v Kč s DPH i bez DPH. Cena dopravy závisí na hodnotě objednávky a ukáže ji pokladna; rozpětí je náš odhad.",
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "robotshop": {
+   "name": "RobotShop EU",
+   "country": "FR",
+   "url": "https://eu.robotshop.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    20
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Shipping is calculated at checkout; free over €250 (product page).",
+   "shipping_note_cs": "Doprava se počítá v pokladně; nad 250 € zdarma (stránka produktu).",
+   "eta_days_estimate": [
+    3,
+    8
+   ]
   }
  }
 }

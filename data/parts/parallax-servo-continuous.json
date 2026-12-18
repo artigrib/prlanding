@@ -1,0 +1,47 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "parallax-servo-continuous",
+ "name": "Parallax continuous rotation servo (900-00008)",
+ "name_cs": "Servo Parallax s plynulou rotací (900-00008)",
+ "specs": {
+  "mpn": "900-00008",
+  "voltage": "4–6 V",
+  "speed": "50 rpm"
+ },
+ "sources": [
+  {
+   "id": "digikey",
+   "supplier": "digikey",
+   "label": "DigiKey",
+   "url": "https://www.digikey.cz/en/products/detail/parallax-inc/900-00008/1774454",
+   "price": 572.14,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (59 pcs)",
+   "eta_days": [
+    2,
+    5
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  },
+  {
+   "id": "robotshop",
+   "supplier": "robotshop",
+   "label": "RobotShop EU",
+   "url": "https://eu.robotshop.com/products/parallax-futaba-continuous-rotation-servo",
+   "price": 22.56,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Only 1 left",
+   "eta_days": [
+    3,
+    8
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": false
+  }
+ ]
+}
