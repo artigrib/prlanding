@@ -201,7 +201,7 @@ jobs:
         run: cat "$RUNNER_TEMP/runner.log" "$RUNNER_TEMP/runner-cam.log" || true
 
   smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.56 has no Chromium build for ubuntu-latest = 26.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -249,7 +249,7 @@ jobs:
       - run: ${{ matrix.test }}
 
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.56 has no Chromium build for ubuntu-latest = 26.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
