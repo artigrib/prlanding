@@ -941,6 +941,8 @@ def build(rules, parts, out, presets=None, inertials=None):
             raise RulesError(f'joint {j["name"]}: "wheel" is "left", "right" or another group id, without servo/follow/passive')
         if j.get('omni', False) is not False and not j.get('wheel'):
             raise RulesError(f'joint {j["name"]}: "omni" is for drive wheels ("wheel")')
+        if j.get('wheel') and j['wheel'] not in ('left', 'right') and j.get('omni', False) is False:
+            raise RulesError(f'joint {j["name"]}: a wheel that is not "left" or "right" must be "omni"')
         if j.get('steer') and not j.get('servo'):
             raise RulesError(f'joint {j["name"]}: a steering joint needs a servo')
         if 'range' not in j and not j.get('wheel'):
@@ -1126,17 +1128,21 @@ def build(rules, parts, out, presets=None, inertials=None):
         drive = {'left': [joint_of[l]['name'] for l in wheels if joint_of[l]['wheel'] == 'left'],
                  'right': [joint_of[l]['name'] for l in wheels if joint_of[l]['wheel'] == 'right'],
                  'speed': float(rules.get('drive', {}).get('speed', 10))}
-        other = {}
-        for l in wheels:
-            if joint_of[l]['wheel'] not in ('left', 'right'):
-                other.setdefault(joint_of[l]['wheel'], []).append(joint_of[l]['name'])
         for k in ('left', 'right'):
-            if not drive[k] and other:
+            if not drive[k] and omni:
                 del drive[k]
-        if other:
-            drive['wheels'] = other        # other wheel groups by id, e.g. the three wheels of a kiwi base
         if omni:
-            drive['omni'] = [joint_of[l]['name'] for l in order if l in omni]
+            # engine contract: per omni wheel its velocity actuator, rolling direction for positive speed
+            # (axle x up, body frame at the start pose) and contact point (x, y) from the root body origin
+            drive['omni'] = []
+            for l in order:
+                if l in omni:
+                    a = np.asarray(axis[l], float) / np.linalg.norm(axis[l])
+                    d = np.cross(a, [0, 0, 1.0])[:2]
+                    d = d / np.linalg.norm(d)
+                    pos = (anchor[l] - anchor[root])[:2]
+                    drive['omni'].append({'actuator': joint_of[l]['name'], 'dir': [round(float(x), 6) for x in d],
+                                          'pos': [round(float(x), 6) for x in pos]})
         steer = [l for l in acts if joint_of[l].get('steer')]
         if steer:
             mx = rules.get('drive', {}).get('steer_max')

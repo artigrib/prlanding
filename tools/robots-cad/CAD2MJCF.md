@@ -85,9 +85,10 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
     "label": { "cs": "Otočení základny", "en": "Base rotation" }, "group": "arm", "grip": false
     // "follow": { "joint": "gripper", "ratio": -1, "offset": 0 }  — без привода, повторяет другой сустав
     // "passive": true, "damping": 0.01, "frictionloss": 0.001        — без привода (колесо, балансир)
-    // "wheel": "left" | "right" | "<id>", "torque": 1, "kv": 1                 — ведущее колесо: velocity-привод, в meta.drive
+    // "wheel": "left" | "right" | "<id>" (не left/right — только с omni), "torque": 1, "kv": 1                 — ведущее колесо: velocity-привод, в meta.drive
     // "omni": true | {"radius": мм}                                  — омни-колесо: ось ведущая, ролики — сфера радиуса
-    //                                                                колеса на двух свободных шарнирах (meta.drive.omni)
+    //                                                                колеса на двух свободных шарнирах; в meta.drive.omni:
+    //                                                                {actuator, dir: [x, y] (ось × верх), pos: [x, y] от корня}
     // "steer": true (+ "servo")                                         — рулевой сустав: в meta.drive.steer, не на панели
   }],
   "groups": [{ "id": "arm", "label": { "cs": "Ruka", "en": "Arm" } }],

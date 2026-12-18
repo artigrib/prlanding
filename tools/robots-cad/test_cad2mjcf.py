@@ -229,8 +229,11 @@ END-ISO-10303-21;
         c2m.build(rules, c2m.assign(rules, c2m.load_parts(rules, src)), out)
         with open(os.path.join(out, 'meta.json')) as f:
             drive = json.load(f)['drive']
-        self.assertEqual((drive['wheels'], drive['right'], drive['omni']), ({'front': ['left']}, ['right'], ['left']))
+        # engine contract: actuator, rolling direction (axle x up: +y axle rolls along +x), contact point from the root
+        self.assertEqual(drive['omni'], [{'actuator': 'left', 'dir': [1.0, 0.0], 'pos': [0.0, 0.045]}])
+        self.assertEqual(drive['right'], ['right'])
         self.assertNotIn('left', drive)
+        self.assertNotIn('wheels', drive)
         m = mujoco.MjModel.from_xml_path(os.path.join(out, 'robot.xml'))
         g = [i for i in range(m.ngeom) if m.geom_bodyid[i] == m.body('wheel_l_rollers').id]
         self.assertEqual(m.geom_type[g[0]], mujoco.mjtGeom.mjGEOM_SPHERE)
