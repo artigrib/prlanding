@@ -223,6 +223,26 @@ END-ISO-10303-21;
             mujoco.mj_step(m, d)
         self.assertGreater(abs(d.qpos[0]), 0.02)       # the car rolled along x
 
+        # omni wheels: the left wheel as an omni wheel in group "front"; the axle is driven, the sphere rolls sideways
+        rules['joints'][0].update(wheel='front', omni={})
+        out = os.path.join(self.tmp, 'kiwi-out')
+        c2m.build(rules, c2m.assign(rules, c2m.load_parts(rules, src)), out)
+        with open(os.path.join(out, 'meta.json')) as f:
+            drive = json.load(f)['drive']
+        self.assertEqual((drive['wheels'], drive['right'], drive['omni']), ({'front': ['left']}, ['right'], ['left']))
+        self.assertNotIn('left', drive)
+        m = mujoco.MjModel.from_xml_path(os.path.join(out, 'robot.xml'))
+        g = [i for i in range(m.ngeom) if m.geom_bodyid[i] == m.body('wheel_l_rollers').id]
+        self.assertEqual(m.geom_type[g[0]], mujoco.mjtGeom.mjGEOM_SPHERE)
+        self.assertAlmostEqual(m.geom_size[g[0]][0], np.hypot(0.030, 0.030), places=6)   # box corner from the axle
+        a1, a2 = m.joint('left_roll1').axis, m.joint('left_roll2').axis
+        self.assertAlmostEqual(abs(a1 @ [0, 1, 0]) + abs(a2 @ [0, 1, 0]) + abs(a1 @ a2), 0, places=9)
+        d = mujoco.MjData(m)
+        mujoco.mj_resetDataKeyframe(m, d, 0)
+        for _ in range(200):
+            mujoco.mj_step(m, d)
+        self.assertFalse(np.isnan(d.qpos).any())
+
     def test_authors_mjcf(self):
         """source.mjcf: the authors' MJCF kept, meshes to .msh, screws left out, model placed, meta and NOTICE."""
         src = tempfile.mkdtemp()
@@ -264,20 +284,27 @@ END-ISO-10303-21;
             shutil.rmtree(out)
 
     def test_urdf_mesh_paths(self):
-        """package:/// (empty package, onshape-to-robot) resolves next to the URDF or under its assets/."""
+        """package:///x (onshape-to-robot), package://../meshes/x, package://name/x: next to the URDF, in its assets/
+        or one folder up; a continuous joint has no range."""
         src = tempfile.mkdtemp()
         try:
             os.makedirs(os.path.join(src, 'r', 'assets'))
             write_stl(os.path.join(src, 'r', 'assets', 'body.stl'), *box([0, 0, 0], [.01, .01, .01]))
             write_stl(os.path.join(src, 'r', 'leg.stl'), *box([0, 0, 0], [.01, .01, .02]))
+            os.makedirs(os.path.join(src, 'meshes'))
+            write_stl(os.path.join(src, 'meshes', 'foot.stl'), *box([0, 0, 0], [.02, .01, .01]))
             with open(os.path.join(src, 'r', 'robot.urdf'), 'w') as f:
                 f.write('<robot name="r"><link name="body"><visual><geometry><mesh filename="package:///body.stl"/>'
                         '</geometry></visual></link><link name="leg"><visual><geometry>'
                         '<mesh filename="package://r/leg.stl"/></geometry></visual></link>'
                         '<joint name="hip" type="revolute"><parent link="body"/><child link="leg"/>'
-                        '<axis xyz="0 0 1"/><limit lower="-1" upper="1" effort="1" velocity="1"/></joint></robot>')
-            parts = c2m.load_urdf({'source': {'urdf': 'r/robot.urdf'}}, src)[0]
-            self.assertEqual(sorted(p.name for p in parts), ['body', 'leg'])
+                        '<axis xyz="0 0 1"/><limit lower="-1" upper="1" effort="1" velocity="1"/></joint>'
+                        '<link name="foot"><visual><geometry><mesh filename="package://../meshes/foot.stl"/></geometry>'
+                        '</visual></link><joint name="wheel" type="continuous"><parent link="leg"/><child link="foot"/>'
+                        '<axis xyz="0 1 0"/></joint></robot>')
+            parts, _, joints, _ = c2m.load_urdf({'source': {'urdf': 'r/robot.urdf'}}, src)
+            self.assertEqual(sorted(p.name for p in parts), ['body', 'foot', 'leg'])
+            self.assertEqual([j['range'] for j in joints if 'range' in j], [[np.degrees(-1), np.degrees(1)]])  # continuous: none
         finally:
             shutil.rmtree(src)
 

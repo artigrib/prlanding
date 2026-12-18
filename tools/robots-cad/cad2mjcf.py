@@ -373,11 +373,18 @@ def load_urdf(rules, src):
             mesh = vis.find('geometry/mesh')
             if mesh is None:
                 continue
-            fn = re.sub(r'^package://[^/]*/', '', mesh.get('filename'))   # also package:/// (empty, onshape-to-robot)
+            fn = mesh.get('filename')
             if fn.startswith('file://'):
                 fn = fn[7:]
+            rels = [fn]
+            if fn.startswith('package://'):
+                # package://name/meshes/x.stl (ROS), package:///x.stl (empty name, onshape-to-robot),
+                # package://../meshes/x.stl: with and without the package name, against the folders below
+                rest = fn[len('package://'):].lstrip('/')
+                rels = [rest] + ([rest.split('/', 1)[1]] if '/' in rest and not rest.startswith('..') else [])
             # next to the URDF; its assets/ (onshape-to-robot); ROS packages: urdf/ and meshes/ under the package root
-            tries = [fn] if os.path.isabs(fn) else [os.path.join(base, fn), os.path.join(base, 'assets', fn), os.path.join(base, '..', fn)]
+            tries = [r for r in rels if os.path.isabs(r)] + [os.path.join(d, r) for r in rels if not os.path.isabs(r)
+                                                            for d in (base, os.path.join(base, 'assets'), os.path.join(base, '..'))]
             f = next((t for t in tries if os.path.exists(t)), tries[0])
             if not os.path.exists(f):
                 raise RulesError(f'mesh {mesh.get("filename")} of link {name}: not found (tried {", ".join(tries)})')
@@ -406,14 +413,18 @@ def load_urdf(rules, src):
         ax = j.find('axis')
         a = np.array([float(v) for v in (ax.get('xyz') if ax is not None else '1 0 0').split()])
         lim = j.find('limit')
-        if typ == 'continuous' or lim is None:
+        if typ == 'continuous':
+            rng = None      # a wheel spins freely; any other continuous joint takes its range from the rules
+        elif lim is None:
             rng = [-180, 180]
         else:
             lo, hi = float(lim.get('lower', 0)), float(lim.get('upper', 0))
             rng = [math.degrees(lo), math.degrees(hi)] if typ == 'revolute' else [lo, hi]
         e = {'name': j.get('name'), 'urdf': j.get('name'), 'parent': own(j.find('parent').get('link')), 'child': child,
              'type': 'slide' if typ == 'prismatic' else 'hinge', 'axis': (M[:3, :3] @ a).tolist(),
-             'pos': M[:3, 3].tolist(), 'range': rng}
+             'pos': M[:3, 3].tolist()}
+        if rng is not None:
+            e['range'] = rng
         if lim is not None and lim.get('effort'):
             e['effort'] = float(lim.get('effort'))
         mim = j.find('mimic')
@@ -869,8 +880,10 @@ def build(rules, parts, out, presets=None, inertials=None):
     for j in joints:
         if j.get('passive') and (j.get('servo') or j.get('follow')):
             raise RulesError(f'joint {j["name"]}: passive joints have no servo and follow nothing')
-        if j.get('wheel') and (j.get('wheel') not in ('left', 'right') or j.get('servo') or j.get('follow') or j.get('passive')):
-            raise RulesError(f'joint {j["name"]}: "wheel" is "left" or "right", without servo/follow/passive')
+        if j.get('wheel') and (not isinstance(j['wheel'], str) or j.get('servo') or j.get('follow') or j.get('passive')):
+            raise RulesError(f'joint {j["name"]}: "wheel" is "left", "right" or another group id, without servo/follow/passive')
+        if j.get('omni', False) is not False and not j.get('wheel'):
+            raise RulesError(f'joint {j["name"]}: "omni" is for drive wheels ("wheel")')
         if j.get('steer') and not j.get('servo'):
             raise RulesError(f'joint {j["name"]}: a steering joint needs a servo')
         if 'range' not in j and not j.get('wheel'):
@@ -880,6 +893,22 @@ def build(rules, parts, out, presets=None, inertials=None):
         if 'label' not in j and not (j.get('passive') or j.get('follow') or j.get('wheel') or j.get('steer')):
             raise RulesError(f'joint {j["name"]}: needs a label {{cs, en}}')
     servo = {l: (None if j.get('passive') else servo_of(j, presets)) for l, j in joint_of.items()}
+    # omni wheels: the axle is driven, a child body with two free hinges in the wheel plane carries a collision
+    # sphere of the wheel radius (the usual MuJoCo stand-in for the rollers, which are not modelled)
+    omni = {}
+    for l, j in joint_of.items():
+        if j.get('omni', False) is not False:      # true or {"radius": mm, "damping": …}
+            o = j['omni'] if isinstance(j['omni'], dict) else {}
+            a = np.asarray(axis[l], float)
+            a = a / np.linalg.norm(a)
+            if 'radius' in o:
+                r = float(o['radius']) * scale
+            else:
+                V = np.concatenate([p.V for p in parts if p.link == l]) - anchor[l]
+                r = float(np.max(np.linalg.norm(V - np.outer(V @ a, a), axis=1)))
+            e1 = np.cross(a, [1, 0, 0] if abs(a[0]) < 0.9 else [0, 1, 0])
+            e1 /= np.linalg.norm(e1)
+            omni[l] = (r, e1, np.cross(a, e1), float(o.get('damping', 0.0005)))
     ts = rules.get('timestep', 0.002)
     for l, s in servo.items():
         # once forcerange clips the actuator force, its kv acts explicitly: kv * dt must stay well below the
@@ -940,8 +969,17 @@ def build(rules, parts, out, presets=None, inertials=None):
             xml.append(f'{pad}  <joint {attrs}/>')
         for name, mat, coll in geoms[l]:
             xml.append(f'{pad}  <geom class="visual" mesh="{name}" material="{mat}"/>')
-            if coll and not rules.get('nocollide', {}).get(l):
+            if coll and not rules.get('nocollide', {}).get(l) and l not in omni:
                 xml.append(f'{pad}  <geom class="collision" mesh="{name}"/>')
+        if l in omni:
+            r, e1, e2, dmp = omni[l]
+            n = joint_of[l]['name']
+            xml.append(f'{pad}  <body name="{l}_rollers">')
+            xml.append(f'{pad}    <inertial pos="0 0 0" mass="0.001" diaginertia="1e-7 1e-7 1e-7"/>')
+            xml.append(f'{pad}    <joint name="{n}_roll1" type="hinge" axis="{fmt(e1)}" damping="{fmt(dmp)}" armature="0.0001"/>')
+            xml.append(f'{pad}    <joint name="{n}_roll2" type="hinge" axis="{fmt(e2)}" damping="{fmt(dmp)}" armature="0.0001"/>')
+            xml.append(f'{pad}    <geom class="collision" type="sphere" size="{fmt(r)}"/>')
+            xml.append(f'{pad}  </body>')
         for c in children[l]:
             body(c, depth + 1, anchor[l])
         xml.append(f'{pad}</body>')
@@ -990,7 +1028,8 @@ def build(rules, parts, out, presets=None, inertials=None):
     qpos = []
     if rules.get('free'):
         qpos += [0, 0, float(rules['free'].get('height', 0)), 1, 0, 0, 0]
-    qpos += [home(joint_of[l]) for l in order]
+    for l in order:
+        qpos += [home(joint_of[l])] + ([0.0, 0.0] if l in omni else [])
     ctrl = [home(joint_of[l]) for l in acts] + [0.0] * len(wheels)
     xml.append('  <keyframe>')
     xml.append(f'    <key name="home" qpos="{fmt(qpos)}"' + (f' ctrl="{fmt(ctrl)}"' if ctrl else '') + '/>')
@@ -1030,6 +1069,17 @@ def build(rules, parts, out, presets=None, inertials=None):
         drive = {'left': [joint_of[l]['name'] for l in wheels if joint_of[l]['wheel'] == 'left'],
                  'right': [joint_of[l]['name'] for l in wheels if joint_of[l]['wheel'] == 'right'],
                  'speed': float(rules.get('drive', {}).get('speed', 10))}
+        other = {}
+        for l in wheels:
+            if joint_of[l]['wheel'] not in ('left', 'right'):
+                other.setdefault(joint_of[l]['wheel'], []).append(joint_of[l]['name'])
+        for k in ('left', 'right'):
+            if not drive[k] and other:
+                del drive[k]
+        if other:
+            drive['wheels'] = other        # other wheel groups by id, e.g. the three wheels of a kiwi base
+        if omni:
+            drive['omni'] = [joint_of[l]['name'] for l in order if l in omni]
         steer = [l for l in acts if joint_of[l].get('steer')]
         if steer:
             mx = rules.get('drive', {}).get('steer_max')
