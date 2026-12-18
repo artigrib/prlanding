@@ -1,0 +1,19 @@
+{
+  "$comment": "Target simulation level per robot class (docs/pipeline/PLAN.md 3.3) and the freshness threshold. by_cat applies unless robots names the robot. S3 for the arms with LeRobot is the plan's reading, still an open question to the owner.",
+  "stale_days": 30,
+  "by_cat": {
+    "arm": "S2",
+    "mobile": "S2",
+    "legged": "S2",
+    "desk": "S1",
+    "lab": "S1",
+    "combat": "arena"
+  },
+  "robots": {
+    "so101": "S3",
+    "so102": "S3",
+    "koch": "S3",
+    "lekiwi": "S3",
+    "xle": "S3"
+  }
+}

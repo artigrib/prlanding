@@ -13,6 +13,7 @@ import { checkComponents } from './check-components.mjs';
 import { buildTime, screwTable, kitsFromEur, buildPlan } from '../assets/plan/plan-core.mjs';
 import { loadRegistry, checkRegistry, renderRegistry, renderGaps, checkedDate } from './registry.mjs';
 import { generateData, OUT_CS, OUT_EN } from './catalogue.mjs';
+import { writePipeline } from './pipeline.mjs';
 
 // component data (purchase plans): fail the build on a source without URL/date/status
 {
@@ -766,4 +767,6 @@ for (const [cs, en] of pairs) { urls.push(loc(cs, en && [cs, en])); if (en) urls
 fs.writeFileSync('404.html', withNav('404.html', read('404.html'), '/'));
 fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
   urls.join('\n') + '\n</urlset>\n');
+// pipeline status of every robot (data/pipeline/status.json + the /stav/ board), read from the files written above
+writePipeline();
 console.log('built', R.length, 'kits × 2 languages,', CONTENT.length, 'content pages × 2, en/quiz, en/licence (draft, noindex)');
