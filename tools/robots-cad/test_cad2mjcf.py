@@ -263,6 +263,24 @@ END-ISO-10303-21;
             shutil.rmtree(src)
             shutil.rmtree(out)
 
+    def test_urdf_mesh_paths(self):
+        """package:/// (empty package, onshape-to-robot) resolves next to the URDF or under its assets/."""
+        src = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(src, 'r', 'assets'))
+            write_stl(os.path.join(src, 'r', 'assets', 'body.stl'), *box([0, 0, 0], [.01, .01, .01]))
+            write_stl(os.path.join(src, 'r', 'leg.stl'), *box([0, 0, 0], [.01, .01, .02]))
+            with open(os.path.join(src, 'r', 'robot.urdf'), 'w') as f:
+                f.write('<robot name="r"><link name="body"><visual><geometry><mesh filename="package:///body.stl"/>'
+                        '</geometry></visual></link><link name="leg"><visual><geometry>'
+                        '<mesh filename="package://r/leg.stl"/></geometry></visual></link>'
+                        '<joint name="hip" type="revolute"><parent link="body"/><child link="leg"/>'
+                        '<axis xyz="0 0 1"/><limit lower="-1" upper="1" effort="1" velocity="1"/></joint></robot>')
+            parts = c2m.load_urdf({'source': {'urdf': 'r/robot.urdf'}}, src)[0]
+            self.assertEqual(sorted(p.name for p in parts), ['body', 'leg'])
+        finally:
+            shutil.rmtree(src)
+
     def test_box_moments(self):
         V, F = box([0, 0, 0], [2, 4, 6])
         vol, first, C = c2m.moments(V * 1.0, F)

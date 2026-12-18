@@ -373,12 +373,14 @@ def load_urdf(rules, src):
             mesh = vis.find('geometry/mesh')
             if mesh is None:
                 continue
-            fn = re.sub(r'^package://[^/]+/', '', mesh.get('filename'))
-            f = os.path.join(base, fn)
-            if not os.path.exists(f) and fn.startswith('file://'):
-                f = fn[7:]
-            if not os.path.exists(f):      # ROS packages: urdf/ and meshes/ side by side under the package root
-                f = os.path.join(base, '..', fn)
+            fn = re.sub(r'^package://[^/]*/', '', mesh.get('filename'))   # also package:/// (empty, onshape-to-robot)
+            if fn.startswith('file://'):
+                fn = fn[7:]
+            # next to the URDF; its assets/ (onshape-to-robot); ROS packages: urdf/ and meshes/ under the package root
+            tries = [fn] if os.path.isabs(fn) else [os.path.join(base, fn), os.path.join(base, 'assets', fn), os.path.join(base, '..', fn)]
+            f = next((t for t in tries if os.path.exists(t)), tries[0])
+            if not os.path.exists(f):
+                raise RulesError(f'mesh {mesh.get("filename")} of link {name}: not found (tried {", ".join(tries)})')
             if f.lower().endswith('.stl'):
                 V, F = read_stl(f)
             else:          # Collada, OBJ, ...: through trimesh (pip install trimesh pycollada)
