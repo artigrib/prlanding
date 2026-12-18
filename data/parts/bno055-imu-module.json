@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "bno055-imu-module",
+ "name": "BNO055 9-axis IMU module",
+ "name_cs": "Modul IMU BNO055, 9 os",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 25,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate. OpenELAB had the Boardoza BNO055 sold out at €21.87 on 2026-12-18; the project BOM says €40.",
+   "note_cs": "Náš odhad. OpenELAB měl 18. 12. 2026 Boardoza BNO055 vyprodaný za 21,87 €; BOM projektu uvádí 40 €."
+  }
+ ]
+}

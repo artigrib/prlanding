@@ -1,0 +1,976 @@
+{
+ "meta": {
+  "robot": "duck",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "fx_ron_per_eur": 5.09,
+  "source": "Parts from the project BOM 'BOM Open Duck Mini V2' (Google Sheet, base €398 without the expression package). Shop pages opened 2026-11-07 to 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "Apache-2.0",
+   "sw": "Apache-2.0",
+   "status": "verified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/apirrone/Open_Duck_Mini/blob/main/LICENSE"
+   ]
+  },
+  "project": {
+   "name": "Open Duck Mini v2",
+   "author": "Antoine Pirrone and contributors",
+   "url": "https://github.com/apirrone/Open_Duck_Mini",
+   "licence": "Apache-2.0",
+   "bom": "https://docs.google.com/spreadsheets/d/1gq4iWWHEJVgAA_eemkTEsshXqrYlFxXAPwO515KpCJc/edit?usp=sharing"
+  }
+ },
+ "suppliers": {
+  "eckstein": {
+   "name": "Eckstein",
+   "country": "DE",
+   "url": "https://eckstein-shop.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "openelab": {
+   "name": "OpenELAB",
+   "country": "DE/CN",
+   "url": "https://openelab.io/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    0,
+    7.95
+   ],
+   "shipping_status": "unverified",
+   "shipping_note": "Shop's published rate for “selected EU countries” (FedEx Regional Economy): €7.95 for orders €0–100, free over €100. Czechia is not named; destinations are shown at checkout.",
+   "shipping_note_cs": "Sazba zveřejněná obchodem pro „vybrané země EU“ (FedEx Regional Economy): 7,95 € u objednávek do 100 €, nad 100 € zdarma. Česko není jmenováno; cíle doručení ukáže pokladna.",
+   "dispatch_days": [
+    1,
+    1
+   ],
+   "dispatch_note": "Dispatch (order processing): in-stock orders “usually dispatched within 1 business day after order confirmation”.",
+   "transit_days": [
+    3,
+    5
+   ],
+   "transit_note": "Transit (FedEx Regional Economy): 3–5 business days, counted after dispatch.",
+   "shipping_source": {
+    "url": "https://openelab.io/pages/shipping-order",
+    "checked": "2026-11-12"
+   },
+   "eta_days_estimate": [
+    5,
+    21
+   ],
+   "eta_note": "Our estimate. The shop publishes dispatch within 1 business day plus 3–5 business days FedEx transit for in-stock orders only; warehouse not stated: China warehouse if EU stock is out."
+  },
+  "sigmanortec": {
+   "name": "Sigmanortec",
+   "country": "RO",
+   "url": "https://sigmanortec.ro/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "readme": {
+   "name": "SO-ARM100 README (reference price, not a shop)",
+   "name_cs": "SO-ARM100 README (orientační cena, není obchod)",
+   "country": "—",
+   "url": "https://github.com/TheRobotStudio/SO-ARM100",
+   "vat": "none",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "shipping_status": "unverified"
+  },
+  "rpishop": {
+   "name": "RPishop.cz",
+   "country": "CZ",
+   "url": "https://rpishop.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.1
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Balíkovna 69 Kč, PPL pickup 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD to the door 99 Kč; free from 2,000 Kč. Most carriers deliver in 1–2 business days.",
+   "shipping_note_cs": "Balíkovna 69 Kč, PPL výdejní místo 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD na adresu 99 Kč; zdarma od 2 000 Kč. Většina dopravců doručí za 1–2 pracovní dny.",
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.rpishop.cz/doprava-a-platba",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "laskakit": {
+   "name": "LaskaKit",
+   "country": "CZ",
+   "url": "https://www.laskakit.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.8
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Published CZ rates: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD to the door 103–115 Kč; pickup points free from 1,000 Kč, door delivery free from 2,000 Kč. Order by 11:00 on a working day for same-day dispatch from Rychnov nad Kněžnou.",
+   "shipping_note_cs": "Zveřejněné sazby v ČR: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD na adresu 103–115 Kč; na výdejní místo zdarma od 1 000 Kč, na adresu zdarma od 2 000 Kč. Objednávky do 11:00 v pracovní den odcházejí z Rychnova nad Kněžnou týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.laskakit.cz/en/shipping-and-payment/",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "robot": {
+   "name": "Open Duck Mini v2 (base, no expression package)",
+   "name_cs": "Open Duck Mini v2 (základ, bez balíčku výrazů)",
+   "print_units": 1,
+   "print_grams": 500,
+   "lines": [
+    {
+     "component": "duck.servo",
+     "qty": 14,
+     "source": "eckstein"
+    },
+    {
+     "component": "duck.adapter",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "duck.pi",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "duck.imu",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "duck.cell",
+     "qty": 2,
+     "source": "estimate"
+    },
+    {
+     "component": "duck.holder",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "duck.bms",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "duck.ubec",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "duck.switch",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "duck.neck",
+     "qty": 2,
+     "source": "laskakit"
+    },
+    {
+     "component": "duck.inserts",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "duck.small",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA + TPU (feet)",
+   "status": "estimate",
+   "stl_url": "https://github.com/apirrone/Open_Duck_Mini/tree/main/print",
+   "note": "About 500 g of PLA (project BOM), feet in TPU.",
+   "note_cs": "Asi 500 g PLA (BOM projektu), chodidla z TPU."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    50,
+    120
+   ],
+   "status": "estimate",
+   "eta_days": [
+    7,
+    21
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 robot (estimate)",
+   "line_name_cs": "Tištěné díly, 1 robot (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering iron, heat-shrink, soldering tip for inserts",
+   "name_cs": "Páječka, bužírky, hrot na zalisování vložek",
+   "required": true
+  },
+  {
+   "id": "drivers",
+   "name": "Small hex keys and screwdrivers; M2/M3 screws per the assembly guide",
+   "name_cs": "Malé imbusy a šroubováky; šrouby M2/M3 podle návodu",
+   "required": true
+  },
+  {
+   "id": "pc",
+   "name": "A PC to set servo IDs and run the policy",
+   "name_cs": "Počítač na nastavení ID serv a spuštění řízení",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PLA and TPU",
+   "name_cs": "3D tiskárna na PLA a TPU",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://tnkr.ai/explore/docs/open-duck-mini/open-duck-mini-v2#home",
+   "en": "https://tnkr.ai/explore/docs/open-duck-mini/open-duck-mini-v2#home"
+  },
+  "guide_label": "Open Duck Mini v2 guide (Tnkr)",
+  "printer_h_per_unit": 30,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up, inserts",
+    "name_cs": "Začištění výtisků, vložky",
+    "h_per_unit": [
+     1,
+     2
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Configure the 14 servos (IDs, offsets)",
+    "name_cs": "Nastavení 14 serv (ID, offsety)",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Legs, hips, body, head",
+    "name_cs": "Nohy, kyčle, tělo, hlava",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Battery pack, wiring, Raspberry Pi setup",
+    "name_cs": "Baterie, kabeláž, nastavení Raspberry Pi",
+    "h": [
+     2,
+     4
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "First walk with the trained policy",
+    "name_cs": "První chůze s natrénovaným řízením",
+    "h": [
+     1,
+     3
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "14× STS3215, all the same 7.4 V variant",
+   "name_cs": "14× STS3215, všechna ve stejné variantě 7,4 V",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/apirrone/Open_Duck_Mini/blob/main/docs/configure_motors.md",
+    "label": "Configure motors",
+    "label_cs": "nastavení motorů"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "est",
+   "level": "info",
+   "title": "Some lines are our estimate",
+   "title_cs": "Některé řádky jsou náš odhad",
+   "text": "The IMU, high-drain cells, UBEC and small parts are priced from the project BOM; we found them sold out or found no shop page we could open. Buy genuine 30 A cells: 14 servos draw far more than common 3 A cells give.",
+   "text_cs": "IMU, vysokoproudé články, UBEC a drobné díly jsou oceněny podle BOM projektu; byly vyprodané nebo jsme nenašli stránku obchodu. Kupujte originální články 30 A: 14 serv odebírá mnohem víc, než dají běžné články 3 A."
+  }
+ ],
+ "safety": [
+  {
+   "id": "li",
+   "title": "Li-ion pack",
+   "title_cs": "Li-ion akumulátor",
+   "text": "Use the BMS, never short the cells, charge under supervision.",
+   "text_cs": "Používejte BMS, články nikdy nezkratujte, nabíjejte pod dohledem."
+  }
+ ],
+ "components": [
+  {
+   "id": "duck.servo",
+   "name": "Feetech STS3215-C001, 7.4 V, 1/345, ~19 kg·cm",
+   "name_cs": "Servo Feetech STS3215-C001, 7,4 V, 1/345, ~19 kg·cm",
+   "specs": {
+    "voltage": "7.4 V nominal (run from 5 V PSU in SO-101)",
+    "gear_ratio": "1/345",
+    "stall_torque": "16.5 kg·cm at 6 V (README)"
+   },
+   "constraints": [
+    "Gear ratio is printed only on the label/listing – OpenELAB's listing shows C001 as '1/191' (data error seen 2026-10-29); confirm C001 = 1/345 on the label before assembly."
+   ],
+   "substitutes": [
+    "Seeed SO-ARM101 kit bundles (contain the right mix)"
+   ],
+   "sources": [
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein – Feetech STS3215 7.4 V 19 kg (HAN STS3215-C001)",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/Feetech-STS3215-74V-19kgcm-plastic-case-metal-gear-magnetic-code-dual-shaft-TTL-serial-servo",
+     "price": 24.35,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "note": "C001 identified by the manufacturer number on the product page (seen again 7 Nov 2026)",
+     "flag": "check_label",
+     "flag_reason": "The product page names STS3215-C001 (manufacturer number) but no gear ratio: check 1/345 on the box or label.",
+     "flag_reason_cs": "Stránka produktu uvádí STS3215-C001 (číslo výrobce), ale ne převod: ověřte 1/345 na krabičce nebo štítku.",
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/Feetech-STS3215-74V-19kgcm-plastic-case-metal-gear-magnetic-code-dual-shaft-TTL-serial-servo"
+     },
+     "note_cs": "C001 podle čísla výrobce na stránce produktu (znovu ověřeno 7. 11. 2026)"
+    },
+    {
+     "id": "openelab",
+     "supplier": "openelab",
+     "label": "OpenELAB",
+     "country": "DE/CN",
+     "url": "https://openelab.io/cs/collections/feetech-motor",
+     "price": 24.1,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Out of stock",
+     "delivery": "Pre-order (China warehouse); time not stated",
+     "eta_days": null,
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": false,
+     "note": "Listing text says 1/191 – contradicts C001 spec",
+     "flag": "mislabeled",
+     "flag_reason": "Listing title shows C001 as 1/191 (C001 is 1/345; the description says 1/345). Seen again 2026-11-07.",
+     "flag_reason_cs": "Nadpis inzerátu uvádí C001 jako 1/191 (C001 má 1/345; popis uvádí 1/345). Znovu ověřeno 7. 11. 2026.",
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://openelab.io/cs/products/feetech-sts3215-c001-servo"
+     }
+    },
+    {
+     "id": "sigmanortec",
+     "supplier": "sigmanortec",
+     "label": "Sigmanortec",
+     "country": "RO",
+     "url": "https://sigmanortec.ro/en/servo-smart-serial-sts3215-360-degrees-19kg-12-bit-encoder-74v",
+     "price": 197.29,
+     "currency": "RON",
+     "per": 1,
+     "stock": "In stock (page)",
+     "delivery": "1–2 days RO; CZ unverified",
+     "eta_days": [
+      1,
+      2
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "note": "≈39 € – expensive; page date stamp looked stale",
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://sigmanortec.ro/en/servo-smart-serial-sts3215-360-degrees-19kg-12-bit-encoder-74v"
+     }
+    },
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (choose variant per piece)",
+     "country": "CN",
+     "url": "https://www.aliexpress.com/item/1005009355550327.html",
+     "price": 614.26,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "77 sold",
+     "delivery": "2–3 weeks",
+     "eta_days": [
+      14,
+      21
+     ],
+     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+     "checked": "2026-10-27",
+     "status": "carried",
+     "recommend": true,
+     "flag": "check_label",
+     "flag_reason": "Variant selector: choose the exact code per piece.",
+     "flag_reason_cs": "Výběr varianty: zvolte přesný kód pro každý kus.",
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.aliexpress.com/item/1005009355550327.html"
+     }
+    }
+   ],
+   "group": "Motion",
+   "role": "Legs (10) and neck/head (4)",
+   "role_cs": "Nohy (10) a krk/hlava (4)",
+   "part": "feetech-sts3215-c001"
+  },
+  {
+   "id": "duck.adapter",
+   "name": "Bus servo controller (Waveshare Serial Bus Servo Driver Board / Bus Servo Adapter (A), or Feetech FE-URT-1)",
+   "name_cs": "Řídicí deska sběrnice serv (Waveshare Bus Servo Adapter (A) nebo Feetech FE-URT-1)",
+   "specs": {
+    "interface": "USB-C (CH343/CH9102-class USB-UART; chip unverified)",
+    "jumpers": "Waveshare: both jumpers on 'B' (USB) per LeRobot docs",
+    "power_in": "DC 5.5 × 2.1 mm jack + screw terminals; maker: 9–12.6 V matching the servos (the SO-101 BOM still uses 5 V for 7.4 V servos)"
+   },
+   "constraints": [
+    "Board must be rated for the servo voltage used (12 V follower) – Waveshare board is sold for ST/SC servos incl. 12 V (rating unverified).",
+    "Jumpers on B, otherwise lerobot-find-port finds nothing."
+   ],
+   "substitutes": [
+    "Feetech FE-URT-1",
+    "Seeed 'driver board for LeRobot' (in Seeed kits)"
+   ],
+   "sources": [
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN",
+     "price": 5.95,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Backorder: 96 expected 2026-10-30",
+     "delivery": "4–6 days",
+     "eta_days": [
+      4,
+      6
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN"
+     },
+     "note": "On 7 Nov 2026 the shop showed “96 pcs expected on 30.10.2026”, a date already past: ask the shop for the current date.",
+     "note_cs": "Obchod 7. 11. 2026 uváděl „96 ks očekáváno 30.10.2026“, tedy datum, které už uplynulo: aktuální termín ověřte u obchodu."
+    },
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (FireChip) – Waveshare Bus Servo Adapter (A)",
+     "country": "CN",
+     "url": "https://www.aliexpress.com/item/1005012794471621.html",
+     "price": 206.62,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "147 sold",
+     "delivery": "9–14 Nov",
+     "eta_days": [
+      11,
+      16
+     ],
+     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+     "checked": "2026-10-27",
+     "status": "carried",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.aliexpress.com/item/1005012794471621.html"
+     }
+    },
+    {
+     "id": "readme",
+     "supplier": "readme",
+     "kind": "reference",
+     "label": "SO-ARM100 README on GitHub (EU list price, not a shop)",
+     "country": "FR",
+     "url": "https://github.com/TheRobotStudio/SO-ARM100",
+     "price": 11.4,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "unverified",
+     "delivery": "unverified",
+     "eta_days": null,
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-10-30",
+     "status": "carried",
+     "recommend": true,
+     "note": "README list price, not checked on Amazon",
+     "reviews": null
+    }
+   ],
+   "group": "Electronics",
+   "role": "Servo bus to the Pi",
+   "role_cs": "Sběrnice serv k Pi",
+   "part": "bus-servo-driver-board"
+  },
+  {
+   "id": "duck.pi",
+   "name": "Raspberry Pi Zero 2 W",
+   "name_cs": "Raspberry Pi Zero 2 W",
+   "specs": {
+    "code": "RPI004"
+   },
+   "sources": [
+    {
+     "id": "rpishop",
+     "supplier": "rpishop",
+     "label": "RPishop.cz",
+     "url": "https://rpishop.cz/raspberry-pi-zero/4311-raspberry-pi-zero-2-w.html",
+     "price": 509,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (5+ pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Seen in a stored copy of the page from 2026-12-18. A version with a soldered header is sold separately.",
+     "note_cs": "Viděno v uložené kopii stránky z 18. 12. 2026. Verze s připájenou lištou se prodává zvlášť."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Onboard computer",
+   "role_cs": "Palubní počítač",
+   "part": "raspberry-pi-zero-2w"
+  },
+  {
+   "id": "duck.imu",
+   "name": "BNO055 9-axis IMU module",
+   "name_cs": "Modul IMU BNO055, 9 os",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 25,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate. OpenELAB had the Boardoza BNO055 sold out at €21.87 on 2026-12-18; the project BOM says €40.",
+     "note_cs": "Náš odhad. OpenELAB měl 18. 12. 2026 Boardoza BNO055 vyprodaný za 21,87 €; BOM projektu uvádí 40 €."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Balance (IMU)",
+   "role_cs": "Rovnováha (IMU)",
+   "part": "bno055-imu-module"
+  },
+  {
+   "id": "duck.cell",
+   "name": "Molicel INR18650-P30B cell, 3000 mAh, 30 A",
+   "name_cs": "Článek Molicel INR18650-P30B, 3000 mAh, 30 A",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 5,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate (project BOM €5 each). NKON listed it at €3.99 but out of stock in a stored copy of unknown date. Buy genuine high-drain cells from a battery shop.",
+     "note_cs": "Náš odhad (BOM projektu 5 € za kus). NKON jej uváděl za 3,99 €, ale vyprodaný, v uložené kopii neznámého data. Kupujte originální vysokoproudé články u prodejce baterií."
+    }
+   ],
+   "group": "Power",
+   "role": "2S battery cells",
+   "role_cs": "Články baterie 2S",
+   "part": "molicel-p30b-18650"
+  },
+  {
+   "id": "duck.holder",
+   "name": "Battery box 2× 18650 in series (2S), wire leads",
+   "name_cs": "Bateriový box 2× 18650 do série (2S), drátové vývody",
+   "specs": {
+    "code": "LA123058"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/bateriovy-box-2x18650-dratove-vyvody/",
+     "price": 0.65,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (28 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Power",
+   "role": "Cell holder",
+   "role_cs": "Držák článků",
+   "part": "battery-box-2x18650-2s"
+  },
+  {
+   "id": "duck.bms",
+   "name": "Li-ion protection and balancer board 2S, 20 A",
+   "name_cs": "Ochrana a balancer Li-ion 2S, 20 A",
+   "specs": {
+    "code": "LA123112"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/ochrana-li-ion-baterie-2s-20a/",
+     "price": 1.55,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (153 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Power",
+   "role": "Battery protection",
+   "role_cs": "Ochrana baterie",
+   "part": "bms-2s-20a"
+  },
+  {
+   "id": "duck.ubec",
+   "name": "UBEC 5 V, 4 A or more",
+   "name_cs": "UBEC 5 V, 4 A a víc",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 4,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate (project BOM: HENGE UBEC €4).",
+     "note_cs": "Náš odhad (BOM projektu: HENGE UBEC 4 €)."
+    }
+   ],
+   "group": "Power",
+   "role": "5 V for the Pi",
+   "role_cs": "5 V pro Pi",
+   "part": "ubec-5v-4a"
+  },
+  {
+   "id": "duck.switch",
+   "name": "Small rocker switch ON-OFF, 3 A",
+   "name_cs": "Malý kolébkový vypínač ON-OFF, 3 A",
+   "specs": {
+    "code": "LA215005",
+    "contacts": "2, ON-OFF"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/prepinac-kolebkovy-3a-250vac/",
+     "price": 0.2,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (638 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Check the size against the cover cutout (KCD1 type).",
+     "note_cs": "Velikost ověřte podle výřezu ve víku (typ KCD1)."
+    }
+   ],
+   "group": "Power",
+   "role": "Power switch",
+   "role_cs": "Vypínač",
+   "part": "rocker-switch-3a-small"
+  },
+  {
+   "id": "duck.neck",
+   "name": "MG90S micro servo 180°, plastic gears (SG90 size)",
+   "name_cs": "Mikroservo MG90S 180°, plastové převody (velikost SG90)",
+   "specs": {
+    "rotation": "180°",
+    "gears": "plastic",
+    "size": "SG90 / 9 g class",
+    "code": "LA143001B"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/mini-servo-mg90s-plastove-prevody/",
+     "price": 3.18,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (184 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Includes horns and screws. Same mounting size as the SG90.",
+     "note_cs": "S páčkami a šroubky. Stejné uchycení jako SG90."
+    }
+   ],
+   "group": "Motion",
+   "role": "Antennas (9 g servos)",
+   "role_cs": "Anténky (serva 9 g)",
+   "part": "mg90s-servo-180-plastic"
+  },
+  {
+   "id": "duck.inserts",
+   "name": "LaskaKit threaded inserts M2/M2.5/M3, 500 pcs, brass",
+   "name_cs": "LaskaKit závitové vložky M2/M2,5/M3, 500 ks, mosaz",
+   "specs": {
+    "code": "LA180015"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/laskakit-zavitove-vlozky--sada-m2-m2-5-m3-500ks--mosaz/",
+     "price": 18.29,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (71 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "200 of them are M3.",
+     "note_cs": "Z toho 200 ks M3."
+    }
+   ],
+   "group": "Hardware",
+   "role": "M3 heat-set inserts",
+   "role_cs": "Závitové vložky M3",
+   "part": "threaded-insert-set-m2-m3-500"
+  },
+  {
+   "id": "duck.small",
+   "name": "Open Duck Mini small parts: 4 SS-10 foot switches, 3 bearings, microSD, 2 short USB cables, cable sleeve, 2S USB-C charger, barrel jacks, XT30 pair",
+   "name_cs": "Drobné díly Open Duck Mini: 4 spínače SS-10 do chodidel, 3 ložiska, microSD, 2 krátké USB kabely, oplet kabelů, nabíječka 2S z USB-C, konektory, pár XT30",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 66,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the project BOM (€4 + €10.50 + €10 + €13 + €9 + €9.99 + €2 + €8).",
+     "note_cs": "Náš odhad podle BOM projektu (4 € + 10,50 € + 10 € + 13 € + 9 € + 9,99 € + 2 € + 8 €)."
+    }
+   ],
+   "group": "Hardware",
+   "role": "Foot switches, bearings, cables, charger",
+   "role_cs": "Spínače chodidel, ložiska, kabely, nabíječka",
+   "part": "duck-small-parts"
+  }
+ ]
+}

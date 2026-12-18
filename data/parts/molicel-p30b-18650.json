@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "molicel-p30b-18650",
+ "name": "Molicel INR18650-P30B cell, 3000 mAh, 30 A",
+ "name_cs": "Článek Molicel INR18650-P30B, 3000 mAh, 30 A",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 5,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate (project BOM €5 each). NKON listed it at €3.99 but out of stock in a stored copy of unknown date. Buy genuine high-drain cells from a battery shop.",
+   "note_cs": "Náš odhad (BOM projektu 5 € za kus). NKON jej uváděl za 3,99 €, ale vyprodaný, v uložené kopii neznámého data. Kupujte originální vysokoproudé články u prodejce baterií."
+  }
+ ]
+}
