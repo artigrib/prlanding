@@ -1,0 +1,2060 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "so101",
+  "generated": "2026-11-12",
+  "fx_czk_per_eur": 24.2,
+  "fx_ron_per_eur": 5.09,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "source": "Component map 2026-10-29 (sources with check date and status). We are not a seller: users buy directly from suppliers.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from our 27 Oct BOM sheet, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "Apache-2.0",
+   "sw": "Apache-2.0",
+   "status": "verified",
+   "checked": "2026-10-30",
+   "sources": [
+    "https://github.com/TheRobotStudio/SO-ARM100/blob/main/LICENSE",
+    "https://github.com/huggingface/lerobot/blob/main/LICENSE"
+   ]
+  }
+ },
+ "suppliers": [
+  "eckstein",
+  "openelab",
+  "alza",
+  "hornbach",
+  "aliexpress",
+  "sigmanortec",
+  "readme",
+  "prusa",
+  "craftcloud",
+  "none",
+  "botland"
+ ],
+ "variants": {
+  "codes": {
+   "C001": {
+    "voltage_v": 7.4,
+    "gear_ratio": "1/345",
+    "status": "verified"
+   },
+   "C044": {
+    "voltage_v": 7.4,
+    "gear_ratio": "1/191",
+    "status": "verified"
+   },
+   "C046": {
+    "voltage_v": 7.4,
+    "gear_ratio": "1/147",
+    "status": "verified"
+   },
+   "C018": {
+    "voltage_v": 12,
+    "gear_ratio": "1/345",
+    "status": "verified"
+   },
+   "C047": {
+    "voltage_v": 12,
+    "gear_ratio": "1/345",
+    "status": "unverified"
+   }
+  },
+  "arms": {
+   "follower_74v": {
+    "voltage_v": 7.4,
+    "screws": "follower",
+    "joints": [
+     {
+      "joint": 1,
+      "name": "shoulder_pan",
+      "codes": [
+       "C001"
+      ]
+     },
+     {
+      "joint": 2,
+      "name": "shoulder_lift",
+      "codes": [
+       "C001"
+      ]
+     },
+     {
+      "joint": 3,
+      "name": "elbow_flex",
+      "codes": [
+       "C001"
+      ]
+     },
+     {
+      "joint": 4,
+      "name": "wrist_flex",
+      "codes": [
+       "C001"
+      ]
+     },
+     {
+      "joint": 5,
+      "name": "wrist_roll",
+      "codes": [
+       "C001"
+      ]
+     },
+     {
+      "joint": 6,
+      "name": "gripper",
+      "codes": [
+       "C001"
+      ]
+     }
+    ]
+   },
+   "follower_12v": {
+    "voltage_v": 12,
+    "joints": [
+     {
+      "joint": 1,
+      "name": "shoulder_pan",
+      "codes": [
+       "C018",
+       "C047"
+      ]
+     },
+     {
+      "joint": 2,
+      "name": "shoulder_lift",
+      "codes": [
+       "C018",
+       "C047"
+      ]
+     },
+     {
+      "joint": 3,
+      "name": "elbow_flex",
+      "codes": [
+       "C018",
+       "C047"
+      ]
+     },
+     {
+      "joint": 4,
+      "name": "wrist_flex",
+      "codes": [
+       "C018",
+       "C047"
+      ]
+     },
+     {
+      "joint": 5,
+      "name": "wrist_roll",
+      "codes": [
+       "C018",
+       "C047"
+      ]
+     },
+     {
+      "joint": 6,
+      "name": "gripper",
+      "codes": [
+       "C018",
+       "C047"
+      ]
+     }
+    ],
+    "screws": "follower"
+   },
+   "leader": {
+    "voltage_v": 7.4,
+    "joints": [
+     {
+      "joint": 1,
+      "name": "shoulder_pan",
+      "codes": [
+       "C044"
+      ]
+     },
+     {
+      "joint": 2,
+      "name": "shoulder_lift",
+      "codes": [
+       "C001"
+      ]
+     },
+     {
+      "joint": 3,
+      "name": "elbow_flex",
+      "codes": [
+       "C044"
+      ]
+     },
+     {
+      "joint": 4,
+      "name": "wrist_flex",
+      "codes": [
+       "C046"
+      ]
+     },
+     {
+      "joint": 5,
+      "name": "wrist_roll",
+      "codes": [
+       "C046"
+      ]
+     },
+     {
+      "joint": 6,
+      "name": "gripper",
+      "codes": [
+       "C046"
+      ]
+     }
+    ],
+    "screws": "leader"
+   }
+  },
+  "rules": [
+   "Never mix 12 V and 7.4 V servos on one bus or power supply.",
+   "The gear ratio is printed only on the label and listing; listings can be wrong (OpenELAB shows C001 as 1/191)."
+  ],
+  "rules_cs": [
+   "Nikdy nemíchejte 12V a 7,4V serva na jedné sběrnici ani jednom zdroji.",
+   "Převod je jen na štítku a v inzerátu; inzeráty bývají chybné (OpenELAB uvádí C001 jako 1/191)."
+  ],
+  "how_to_verify": [
+   "On the listing, find the exact code (C018, C001, C044, C046) together with voltage and gear ratio; with a variant selector, check the selected option, not the title.",
+   "Keep every parcel of servos separate and label each servo (code from the listing or box, L/F, joint) as soon as it arrives. We have not yet confirmed on real servos that the code or gear ratio is printed on the servo itself; if it is, check it too.",
+   "LeRobot (lerobot-setup-motors) only checks that it talks to an STS3215 before writing an ID; it cannot tell the voltage or gear ratio. Our servo wizard shows that check only as practice on virtual servos."
+  ],
+  "how_to_verify_cs": [
+   "V inzerátu najděte přesný kód (C018, C001, C044, C046) spolu s napětím a převodem; u výběru variant kontrolujte zvolenou možnost, ne nadpis.",
+   "Každý balík serv držte zvlášť a hned po doručení každé servo popište (kód z inzerátu nebo krabičky, L/F, kloub). Zda je kód nebo převod vytištěný přímo na servu, jsme na skutečných kusech zatím neověřili; pokud ano, zkontrolujte i ten.",
+   "LeRobot (lerobot-setup-motors) před zápisem ID ověří jen to, že mluví se servem STS3215; napětí ani převod nepozná. Náš průvodce nastavením serv tuto kontrolu ukazuje jen nanečisto na virtuálních servech."
+  ]
+ },
+ "configs": {
+  "pair_74v": {
+   "name": "Pair: leader + follower, 7.4 V follower (standard)",
+   "name_cs": "Pár: leader + follower, follower 7,4 V (standard)",
+   "arms": [
+    "follower_74v",
+    "leader"
+   ],
+   "lines": [
+    {
+     "component": "so101.servo.c001",
+     "qty": 6,
+     "source": "eckstein",
+     "arm": "follower_74v"
+    },
+    {
+     "component": "so101.servo.c001",
+     "qty": 1,
+     "source": "eckstein",
+     "arm": "leader"
+    },
+    {
+     "component": "so101.servo.c044",
+     "qty": 2,
+     "source": "eckstein",
+     "arm": "leader"
+    },
+    {
+     "component": "so101.servo.c046",
+     "qty": 3,
+     "source": "eckstein",
+     "arm": "leader"
+    },
+    {
+     "component": "so101.bus_board",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "so101.psu_5v",
+     "qty": 2,
+     "source": "eckstein_waveshare"
+    },
+    {
+     "component": "so101.usb_c",
+     "qty": 2,
+     "source": "alza"
+    },
+    {
+     "component": "so101.clamps",
+     "qty": 4,
+     "source": "hornbach"
+    },
+    {
+     "component": "so101.fasteners",
+     "qty": 1,
+     "source": "none"
+    }
+   ],
+   "print_grams": 700,
+   "alternatives": [
+    {
+     "component": "so101.printed.follower",
+     "source": "eckstein",
+     "note": "Printed parts only: follower set from 29.99 €, leader set 29.99 € (PLA; PETG-CF up to 34.99 €). Buy the servos and electronics from this plan.",
+     "note_cs": "Jen tištěné díly: sada followeru od 29,99 €, leaderu 29,99 € (PLA; PETG-CF až 34,99 €). Serva a elektroniku kupte podle tohoto plánu.",
+     "still_needed": [],
+     "still_needed_cs": []
+    }
+   ]
+  },
+  "pair": {
+   "name": "Pair: leader + follower, 12 V follower",
+   "name_cs": "Pár: leader + follower, follower 12 V",
+   "arms": [
+    "follower_12v",
+    "leader"
+   ],
+   "lines": [
+    {
+     "component": "so101.servo.c018",
+     "qty": 6,
+     "source": "eckstein",
+     "arm": "follower_12v"
+    },
+    {
+     "component": "so101.servo.c001",
+     "qty": 1,
+     "source": "eckstein",
+     "arm": "leader"
+    },
+    {
+     "component": "so101.servo.c044",
+     "qty": 2,
+     "source": "eckstein",
+     "arm": "leader"
+    },
+    {
+     "component": "so101.servo.c046",
+     "qty": 3,
+     "source": "eckstein",
+     "arm": "leader"
+    },
+    {
+     "component": "so101.bus_board",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "so101.psu_12v",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "so101.psu_5v",
+     "qty": 1,
+     "source": "eckstein_waveshare"
+    },
+    {
+     "component": "so101.usb_c",
+     "qty": 2,
+     "source": "alza"
+    },
+    {
+     "component": "so101.clamps",
+     "qty": 4,
+     "source": "hornbach"
+    },
+    {
+     "component": "so101.fasteners",
+     "qty": 1,
+     "source": "none"
+    }
+   ],
+   "print_grams": 700,
+   "alternatives": [
+    {
+     "component": "so101.printed.follower",
+     "source": "eckstein",
+     "note": "Printed parts only: follower set from 29.99 €, leader set 29.99 € (PLA; PETG-CF up to 34.99 €). Buy the servos and electronics from this plan.",
+     "note_cs": "Jen tištěné díly: sada followeru od 29,99 €, leaderu 29,99 € (PLA; PETG-CF až 34,99 €). Serva a elektroniku kupte podle tohoto plánu.",
+     "still_needed": [],
+     "still_needed_cs": []
+    }
+   ]
+  },
+  "follower_74v": {
+   "name": "Follower only, 7.4 V (standard)",
+   "name_cs": "Jen follower, 7,4 V (standard)",
+   "arms": [
+    "follower_74v"
+   ],
+   "lines": [
+    {
+     "component": "so101.servo.c001",
+     "qty": 6,
+     "source": "eckstein",
+     "arm": "follower_74v"
+    },
+    {
+     "component": "so101.bus_board",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "so101.psu_5v",
+     "qty": 1,
+     "source": "eckstein_waveshare"
+    },
+    {
+     "component": "so101.usb_c",
+     "qty": 1,
+     "source": "alza"
+    },
+    {
+     "component": "so101.clamps",
+     "qty": 2,
+     "source": "hornbach"
+    },
+    {
+     "component": "so101.fasteners",
+     "qty": 1,
+     "source": "none"
+    }
+   ],
+   "print_grams": 350
+  },
+  "follower_12v": {
+   "name": "Follower only, 12 V",
+   "name_cs": "Jen follower, 12 V",
+   "arms": [
+    "follower_12v"
+   ],
+   "lines": [
+    {
+     "component": "so101.servo.c018",
+     "qty": 6,
+     "source": "eckstein",
+     "arm": "follower_12v"
+    },
+    {
+     "component": "so101.bus_board",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "so101.psu_12v",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "so101.usb_c",
+     "qty": 1,
+     "source": "alza"
+    },
+    {
+     "component": "so101.clamps",
+     "qty": 2,
+     "source": "hornbach"
+    },
+    {
+     "component": "so101.fasteners",
+     "qty": 1,
+     "source": "none"
+    }
+   ],
+   "print_grams": 350
+  }
+ },
+ "kits_note": "Ready-made kits for the comparison at the top of the plan. landed_eur_cz is checked against plan-core kitLanded() by the data check. We pick the cheapest landed total among verified, in-stock kits with the right servo mix; no affiliate links.",
+ "kits": [
+  {
+   "id": "eckstein_standard_pair",
+   "name": "Eckstein SO-ARM101 Standard dual-arm kit 7.4 V (ER01050)",
+   "name_cs": "Eckstein SO-ARM101 Standard, sada pro pár 7,4 V (ER01050)",
+   "seller": "eckstein",
+   "url": "https://eckstein-shop.de/lerobot-soarm101-standard-dual-arm-7-4v_1",
+   "configs": [
+    "pair_74v"
+   ],
+   "price": [
+    422.99,
+    422.99
+   ],
+   "currency": "EUR",
+   "price_note": "Configurator: leader PLA 223.99 € + follower PLA 199 € (the follower alone, ER01050-F, is also 199 €). The page headline says “from 228 €”, which does not buy both arms: check the cart total.",
+   "price_note_cs": "Konfigurátor: leader PLA 223,99 € + follower PLA 199 € (samotný follower ER01050-F stojí také 199 €). Stránka uvádí „od 228 €“, za to ale obě ruce nekoupíte: konečnou cenu ověřte v košíku.",
+   "servos": {
+    "leader": {
+     "voltage_v": 7.4,
+     "ratios": {
+      "1/345": 1,
+      "1/191": 2,
+      "1/147": 3
+     }
+    },
+    "follower_74v": {
+     "voltage_v": 7.4,
+     "ratios": {
+      "1/345": 6
+     }
+    }
+   },
+   "includes": [
+    {
+     "component": "so101.servo.c001",
+     "qty": 7
+    },
+    {
+     "component": "so101.servo.c044",
+     "qty": 2
+    },
+    {
+     "component": "so101.servo.c046",
+     "qty": 3
+    },
+    {
+     "component": "so101.bus_board",
+     "qty": 2
+    },
+    {
+     "component": "so101.psu_5v",
+     "qty": 2
+    },
+    {
+     "component": "so101.usb_c",
+     "qty": 2
+    },
+    {
+     "component": "so101.clamps",
+     "qty": 4
+    },
+    {
+     "component": "so101.printed.follower",
+     "qty": 1
+    },
+    {
+     "component": "so101.printed.leader",
+     "qty": 1
+    }
+   ],
+   "missing": [],
+   "missing_print": false,
+   "assembled": "unknown",
+   "printed": "included",
+   "ships_cz": "unverified",
+   "buyers": "consumers",
+   "in_stock": true,
+   "stock": "Available (rarely stocked)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "landed_eur_cz": [
+    430,
+    446
+   ],
+   "checked": "2026-11-07",
+   "status": "verified",
+   "note": "EU shop (DE). Servo mix per the page: leader 1× 1:345, 2× 1:191, 3× 1:147; follower 6× 1:345 (7.4 V platform). Codes are not named. Camera optional (+14.25 €).",
+   "note_cs": "Obchod v EU (DE). Serva podle stránky: leader 1× 1:345, 2× 1:191, 3× 1:147; follower 6× 1:345 (7,4 V). Kódy neuvádí. Kamera za příplatek (+14,25 €).",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://eckstein-shop.de/lerobot-soarm101-standard-dual-arm-7-4v_1"
+   },
+   "missing_other": [
+    "Screws are not in the contents list (the servos usually come with theirs: check against the screw table)",
+    "Phillips screwdrivers #0 and #1",
+    "Whether the arms arrive assembled is not stated: plan for assembly"
+   ],
+   "missing_other_cs": [
+    "Šrouby v obsahu sady nejsou (serva je obvykle mají v balení: porovnejte s tabulkou šroubů)",
+    "Křížové šroubováky PH0 a PH1",
+    "Zda ruce přijdou smontované, stránka neuvádí: počítejte se stavbou"
+   ],
+   "import": null
+  },
+  {
+   "id": "eckstein_pro_pair",
+   "name": "Eckstein SO-ARM101 Pro dual-arm kit, 12 V follower (ER01060)",
+   "name_cs": "Eckstein SO-ARM101 Pro, sada pro pár s followerem 12 V (ER01060)",
+   "seller": "eckstein",
+   "url": "https://eckstein-shop.de/lerobot-soarm101-pro-dual-arm-12v_1",
+   "configs": [
+    "pair"
+   ],
+   "price": [
+    462.99,
+    462.99
+   ],
+   "currency": "EUR",
+   "price_note": "Configurator: leader PLA 223.99 € + follower PETG-CF 12 V 239 € (the follower alone, ER01060-01, is also 239 €). The page shows a placeholder “from 0.01 €”: check the cart total.",
+   "price_note_cs": "Konfigurátor: leader PLA 223,99 € + follower PETG-CF 12 V 239 € (samotný follower ER01060-01 stojí také 239 €). Stránka ukazuje zástupné „od 0,01 €“: konečnou cenu ověřte v košíku.",
+   "servos": {
+    "leader": {
+     "voltage_v": 7.4,
+     "ratios": {
+      "1/345": 1,
+      "1/191": 2,
+      "1/147": 3
+     }
+    },
+    "follower_12v": {
+     "voltage_v": 12,
+     "ratios": {
+      "1/345": 6
+     }
+    }
+   },
+   "includes": [
+    {
+     "component": "so101.servo.c018",
+     "qty": 6
+    },
+    {
+     "component": "so101.servo.c001",
+     "qty": 1
+    },
+    {
+     "component": "so101.servo.c044",
+     "qty": 2
+    },
+    {
+     "component": "so101.servo.c046",
+     "qty": 3
+    },
+    {
+     "component": "so101.bus_board",
+     "qty": 2
+    },
+    {
+     "component": "so101.psu_5v",
+     "qty": 1
+    },
+    {
+     "component": "so101.psu_12v",
+     "qty": 1
+    },
+    {
+     "component": "so101.usb_c",
+     "qty": 2
+    },
+    {
+     "component": "so101.clamps",
+     "qty": 4
+    },
+    {
+     "component": "so101.printed.follower",
+     "qty": 1
+    },
+    {
+     "component": "so101.printed.leader",
+     "qty": 1
+    }
+   ],
+   "missing": [],
+   "missing_print": false,
+   "assembled": "unknown",
+   "printed": "included",
+   "ships_cz": "unverified",
+   "buyers": "consumers",
+   "in_stock": true,
+   "stock": "Available",
+   "eta_days": [
+    1,
+    3
+   ],
+   "landed_eur_cz": [
+    470,
+    486
+   ],
+   "checked": "2026-11-07",
+   "status": "verified",
+   "note": "EU shop (DE). Leader 7.4 V: 1× 1:345, 2× 1:191, 3× 1:147; follower 6× STS3215 Pro 12 V 1:345 (30 kg·cm), 5 V 4 A and 12 V 5 A supplies. Codes are not named.",
+   "note_cs": "Obchod v EU (DE). Leader 7,4 V: 1× 1:345, 2× 1:191, 3× 1:147; follower 6× STS3215 Pro 12 V 1:345 (30 kg·cm), zdroje 5 V 4 A a 12 V 5 A. Kódy neuvádí.",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://eckstein-shop.de/lerobot-soarm101-pro-dual-arm-12v_1"
+   },
+   "missing_other": [
+    "Screws are not in the contents list (the servos usually come with theirs: check against the screw table)",
+    "Phillips screwdrivers #0 and #1",
+    "Whether the arms arrive assembled is not stated: plan for assembly"
+   ],
+   "missing_other_cs": [
+    "Šrouby v obsahu sady nejsou (serva je obvykle mají v balení: porovnejte s tabulkou šroubů)",
+    "Křížové šroubováky PH0 a PH1",
+    "Zda ruce přijdou smontované, stránka neuvádí: počítejte se stavbou"
+   ],
+   "import": null
+  },
+  {
+   "id": "eckstein_standard_follower",
+   "name": "Eckstein SO-ARM101 Standard follower arm 7.4 V (ER01050-F)",
+   "name_cs": "Eckstein SO-ARM101 Standard, follower 7,4 V (ER01050-F)",
+   "seller": "eckstein",
+   "url": "https://eckstein-shop.de/SOARM101-LeRobot-OpenSource-6Axis-Robotic-Arm-Follower-Arm-Standard-Edition-74-V-Motor",
+   "configs": [
+    "follower_74v"
+   ],
+   "price": [
+    199,
+    199
+   ],
+   "currency": "EUR",
+   "price_note": "PLA black 199 €; other colours and PETG-CF up to 229 €.",
+   "price_note_cs": "PLA černá 199 €; jiné barvy a PETG-CF až 229 €.",
+   "servos": {
+    "follower_74v": {
+     "voltage_v": 7.4,
+     "ratios": {
+      "1/345": 6
+     }
+    }
+   },
+   "includes": [
+    {
+     "component": "so101.servo.c001",
+     "qty": 6
+    },
+    {
+     "component": "so101.bus_board",
+     "qty": 1
+    },
+    {
+     "component": "so101.psu_5v",
+     "qty": 1
+    },
+    {
+     "component": "so101.usb_c",
+     "qty": 1
+    },
+    {
+     "component": "so101.clamps",
+     "qty": 2
+    },
+    {
+     "component": "so101.printed.follower",
+     "qty": 1
+    }
+   ],
+   "missing": [],
+   "missing_print": false,
+   "assembled": "unknown",
+   "printed": "included",
+   "ships_cz": "unverified",
+   "buyers": "consumers",
+   "in_stock": true,
+   "stock": "Available",
+   "eta_days": [
+    1,
+    3
+   ],
+   "landed_eur_cz": [
+    207,
+    218
+   ],
+   "checked": "2026-11-07",
+   "status": "verified",
+   "note": "EU shop (DE). 6× STS3215 1:345 on the 7.4 V platform, Waveshare board, 5 V 4 A supply, USB-C cable, 2 clamps. Codes are not named.",
+   "note_cs": "Obchod v EU (DE). 6× STS3215 1:345 (7,4 V), deska Waveshare, zdroj 5 V 4 A, kabel USB-C, 2 svěrky. Kódy neuvádí.",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://eckstein-shop.de/SOARM101-LeRobot-OpenSource-6Axis-Robotic-Arm-Follower-Arm-Standard-Edition-74-V-Motor"
+   },
+   "missing_other": [
+    "Screws are not in the contents list (the servos usually come with theirs: check against the screw table)",
+    "Phillips screwdrivers #0 and #1",
+    "Whether the arms arrive assembled is not stated: plan for assembly"
+   ],
+   "missing_other_cs": [
+    "Šrouby v obsahu sady nejsou (serva je obvykle mají v balení: porovnejte s tabulkou šroubů)",
+    "Křížové šroubováky PH0 a PH1",
+    "Zda ruce přijdou smontované, stránka neuvádí: počítejte se stavbou"
+   ],
+   "import": null
+  },
+  {
+   "id": "eckstein_pro_follower",
+   "name": "Eckstein SO-ARM101 Pro follower arm 12 V (ER01060-F)",
+   "name_cs": "Eckstein SO-ARM101 Pro, follower 12 V (ER01060-F)",
+   "seller": "eckstein",
+   "url": "https://eckstein-shop.de/lerobot-soarm101-follower-arm-pro-12v_1",
+   "configs": [
+    "follower_12v"
+   ],
+   "price": [
+    239,
+    239
+   ],
+   "currency": "EUR",
+   "price_note": "From 239 € (PETG-CF); PA6-GF up to 279 €.",
+   "price_note_cs": "Od 239 € (PETG-CF); PA6-GF až 279 €.",
+   "servos": {
+    "follower_12v": {
+     "voltage_v": 12,
+     "ratios": {
+      "1/345": 6
+     }
+    }
+   },
+   "includes": [
+    {
+     "component": "so101.servo.c018",
+     "qty": 6
+    },
+    {
+     "component": "so101.bus_board",
+     "qty": 1
+    },
+    {
+     "component": "so101.psu_12v",
+     "qty": 1
+    },
+    {
+     "component": "so101.usb_c",
+     "qty": 1
+    },
+    {
+     "component": "so101.clamps",
+     "qty": 2
+    },
+    {
+     "component": "so101.printed.follower",
+     "qty": 1
+    }
+   ],
+   "missing": [],
+   "missing_print": false,
+   "assembled": "unknown",
+   "printed": "included",
+   "ships_cz": "unverified",
+   "buyers": "consumers",
+   "in_stock": true,
+   "stock": "Available",
+   "eta_days": [
+    1,
+    3
+   ],
+   "landed_eur_cz": [
+    247,
+    259
+   ],
+   "checked": "2026-11-07",
+   "status": "verified",
+   "note": "EU shop (DE). 6× STS3215 Pro 12 V 30 kg·cm, 1:345 (stated on the page since 7 Nov), 12 V 5 A supply, board, USB-C, 2 clamps. The grey PETG-CF variant page states “ca. 3 weeks” delivery.",
+   "note_cs": "Obchod v EU (DE). 6× STS3215 Pro 12 V 30 kg·cm, převod 1:345 (stránka ho uvádí od 7. 11.), zdroj 12 V 5 A, deska, USB-C, 2 svěrky. Stránka šedé varianty z PETG-CF uvádí dodání „cca 3 týdny“.",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://eckstein-shop.de/lerobot-soarm101-follower-arm-pro-12v_1"
+   },
+   "missing_other": [
+    "Screws are not in the contents list (the servos usually come with theirs: check against the screw table)",
+    "Phillips screwdrivers #0 and #1",
+    "Whether the arms arrive assembled is not stated: plan for assembly"
+   ],
+   "missing_other_cs": [
+    "Šrouby v obsahu sady nejsou (serva je obvykle mají v balení: porovnejte s tabulkou šroubů)",
+    "Křížové šroubováky PH0 a PH1",
+    "Zda ruce přijdou smontované, stránka neuvádí: počítejte se stavbou"
+   ],
+   "import": null
+  },
+  {
+   "id": "seeed_pro_openelab",
+   "name": "Seeed Studio SO-ARM101 Pro servo motor kit (OpenELAB)",
+   "name_cs": "Seeed Studio SO-ARM101 Pro, sada serv (OpenELAB)",
+   "seller": "openelab",
+   "url": "https://openelab.io/de/products/seeed-studio-so-101-pro-servo-motor-kit-lerobot",
+   "configs": [
+    "pair"
+   ],
+   "price": [
+    325.45,
+    325.45
+   ],
+   "currency": "EUR",
+   "price_note": "Sale price (regular 345.35 €); printed skeleton +38.80 €.",
+   "price_note_cs": "Akční cena (běžně 345,35 €); tištěná kostra +38,80 €.",
+   "servos": {
+    "leader": {
+     "voltage_v": 7.4,
+     "ratios": {
+      "1/345": 1,
+      "1/191": 2,
+      "1/147": 3
+     },
+     "codes": {
+      "C001": 1,
+      "C044": 2,
+      "C046": 3
+     }
+    },
+    "follower_12v": {
+     "voltage_v": 12,
+     "ratios": {
+      "1/345": 6
+     }
+    }
+   },
+   "includes": [
+    {
+     "component": "so101.servo.c018",
+     "qty": 6
+    },
+    {
+     "component": "so101.servo.c001",
+     "qty": 1
+    },
+    {
+     "component": "so101.servo.c044",
+     "qty": 2
+    },
+    {
+     "component": "so101.servo.c046",
+     "qty": 3
+    },
+    {
+     "component": "so101.bus_board",
+     "qty": 2
+    },
+    {
+     "component": "so101.usb_c",
+     "qty": 2
+    },
+    {
+     "component": "so101.clamps",
+     "qty": 4
+    }
+   ],
+   "missing": [
+    {
+     "component": "so101.psu_12v",
+     "qty": 1
+    },
+    {
+     "component": "so101.psu_5v",
+     "qty": 1
+    }
+   ],
+   "missing_print": true,
+   "assembled": "no",
+   "printed": "not_included",
+   "ships_cz": "yes",
+   "buyers": "consumers",
+   "in_stock": false,
+   "stock": "Sold out",
+   "landed_eur_cz": [
+    325,
+    339
+   ],
+   "checked": "2026-11-07",
+   "status": "verified",
+   "note": "EU seller (warehouses DE/US/CN). Leader codes per joint on the page: C044 joints 1 and 3, C001 joint 2, C046 joints 4–6; follower 6× 12 V 1:345 (no code named). Out-of-stock items ship from China.",
+   "note_cs": "Prodejce v EU (sklady DE/US/CN). Kódy leaderu po kloubech: C044 klouby 1 a 3, C001 kloub 2, C046 klouby 4–6; follower 6× 12 V 1:345 (kód neuvádí). Vyprodané zboží se posílá z Číny.",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://openelab.io/de/products/seeed-studio-so-101-pro-servo-motor-kit-lerobot"
+   },
+   "missing_other": [
+    "Power supplies: the packing list names only power cables (the FAQ mentions 2 supplies), so we count them as missing",
+    "Phillips screwdrivers #0 and #1"
+   ],
+   "missing_other_cs": [
+    "Zdroje: seznam balení uvádí jen napájecí kabely (FAQ zmiňuje 2 zdroje), proto je počítáme jako chybějící",
+    "Křížové šroubováky PH0 a PH1"
+   ],
+   "import": null
+  },
+  {
+   "id": "seeed_pro_aliexpress",
+   "name": "Seeed Studio SO-ARM101 Pro servo motor kit (AliExpress, Seeed store)",
+   "name_cs": "Seeed Studio SO-ARM101 Pro, sada serv (AliExpress, obchod Seeed)",
+   "seller": "aliexpress",
+   "url": "https://www.aliexpress.com/item/1005008883199466.html",
+   "configs": [
+    "pair"
+   ],
+   "price": [
+    6918.4,
+    6918.4
+   ],
+   "currency": "CZK",
+   "price_note": "From our 27 Oct sheet; the page could not be re-opened on 30 Oct. Seeed printed-parts variant +931.28 CZK.",
+   "price_note_cs": "Z našeho přehledu z 27. 10.; 30. 10. se stránku nepodařilo znovu otevřít. Varianta s tištěnými díly Seeed +931,28 Kč.",
+   "servos": {
+    "leader": {
+     "voltage_v": 7.4,
+     "ratios": {
+      "1/345": 1,
+      "1/191": 2,
+      "1/147": 3
+     },
+     "codes": {
+      "C001": 1,
+      "C044": 2,
+      "C046": 3
+     }
+    },
+    "follower_12v": {
+     "voltage_v": 12,
+     "ratios": {
+      "1/345": 6
+     }
+    }
+   },
+   "includes": [
+    {
+     "component": "so101.servo.c018",
+     "qty": 6
+    },
+    {
+     "component": "so101.servo.c001",
+     "qty": 1
+    },
+    {
+     "component": "so101.servo.c044",
+     "qty": 2
+    },
+    {
+     "component": "so101.servo.c046",
+     "qty": 3
+    },
+    {
+     "component": "so101.bus_board",
+     "qty": 2
+    },
+    {
+     "component": "so101.usb_c",
+     "qty": 2
+    },
+    {
+     "component": "so101.clamps",
+     "qty": 4
+    }
+   ],
+   "missing": [
+    {
+     "component": "so101.psu_12v",
+     "qty": 1
+    },
+    {
+     "component": "so101.psu_5v",
+     "qty": 1
+    }
+   ],
+   "missing_print": true,
+   "assembled": "no",
+   "printed": "not_included",
+   "ships_cz": "yes",
+   "buyers": "consumers",
+   "in_stock": null,
+   "stock": "356 sold",
+   "eta_days": [
+    13,
+    25
+   ],
+   "landed_eur_cz": [
+    285,
+    381
+   ],
+   "checked": "2026-10-27",
+   "status": "carried",
+   "note": "Ships from China (2–4 weeks). Over 150 €: import VAT, duty and a clearance fee may be due on delivery.",
+   "note_cs": "Posílá se z Číny (2–4 týdny). Nad 150 € se při doručení může platit DPH z dovozu, clo a poplatek za proclení.",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.aliexpress.com/item/1005008883199466.html"
+   },
+   "missing_other": [
+    "Power supplies: the packing list names only power cables (the FAQ mentions 2 supplies), so we count them as missing",
+    "Phillips screwdrivers #0 and #1"
+   ],
+   "missing_other_cs": [
+    "Zdroje: seznam balení uvádí jen napájecí kabely (FAQ zmiňuje 2 zdroje), proto je počítáme jako chybějící",
+    "Křížové šroubováky PH0 a PH1"
+   ],
+   "import": {
+    "vat_rate": 0.21,
+    "duty_rate": [
+     0,
+     0.027
+    ],
+    "clearance_eur": [
+     0,
+     25
+    ],
+    "price_includes_vat": null,
+    "status": "estimate",
+    "note": "Over 150 €: no IOSS. Unless the checkout already charges VAT, you pay 21 % import VAT on goods + shipping + duty, the duty (servo motors 8501 ≈ 2.7 %, our assumption) and the carrier’s clearance fee on delivery.",
+    "note_cs": "Nad 150 € neplatí IOSS. Pokud pokladna DPH už neúčtuje, zaplatíte při doručení 21 % DPH z dovozu ze zboží, dopravy a cla, clo (servomotory 8501 ≈ 2,7 %, náš předpoklad) a poplatek dopravce za proclení."
+   }
+  },
+  {
+   "id": "seeed_pro_botland",
+   "name": "Seeed Studio SO-ARM101 Pro servo motor kit (Botland, PL)",
+   "name_cs": "Seeed Studio SO-ARM101 Pro, sada serv (Botland, PL)",
+   "seller": "botland",
+   "url": "https://botland.store/robot-arms/29177-so-arm101-pro-servo-motor-kit-a-set-of-servo-motors-for-building-the-lerobot-arm-seeedstudio-114993667.html",
+   "configs": [
+    "pair"
+   ],
+   "price": [
+    321.5,
+    321.5
+   ],
+   "currency": "EUR",
+   "price_note": "321.50 € (270.17 € before VAT). The store sells to registered businesses only.",
+   "price_note_cs": "321,50 € (270,17 € bez DPH). Obchod prodává jen registrovaným firmám.",
+   "servos": {
+    "leader": {
+     "voltage_v": 7.4,
+     "ratios": {
+      "1/345": 1,
+      "1/191": 2,
+      "1/147": 3
+     }
+    },
+    "follower_12v": {
+     "voltage_v": 12,
+     "ratios": {
+      "1/345": 6
+     }
+    }
+   },
+   "includes": [
+    {
+     "component": "so101.servo.c018",
+     "qty": 6
+    },
+    {
+     "component": "so101.servo.c001",
+     "qty": 1
+    },
+    {
+     "component": "so101.servo.c044",
+     "qty": 2
+    },
+    {
+     "component": "so101.servo.c046",
+     "qty": 3
+    },
+    {
+     "component": "so101.bus_board",
+     "qty": 2
+    },
+    {
+     "component": "so101.usb_c",
+     "qty": 2
+    },
+    {
+     "component": "so101.clamps",
+     "qty": 4
+    }
+   ],
+   "missing": [
+    {
+     "component": "so101.psu_12v",
+     "qty": 1
+    },
+    {
+     "component": "so101.psu_5v",
+     "qty": 1
+    }
+   ],
+   "missing_print": true,
+   "assembled": "no",
+   "printed": "not_included",
+   "ships_cz": "unverified",
+   "buyers": "business_only",
+   "in_stock": true,
+   "stock": "In stock",
+   "landed_eur_cz": [
+    329,
+    342
+   ],
+   "checked": "2026-11-07",
+   "status": "verified",
+   "note": "EU shop (PL). Business customers only: the page says “This store sells to registered businesses only” and “Ordering on botland.store requires a verified business account with a VAT ID” (seen 12 Nov 2026). Ratios per joint on the page match the leader; follower 6× 12 V 1:345. No printed parts, no camera.",
+   "note_cs": "Obchod v EU (PL). Jen pro firmy: stránka uvádí „This store sells to registered businesses only“ (prodává jen registrovaným firmám) a že objednávka na botland.store vyžaduje ověřený firemní účet s DIČ (viděno 12. 11. 2026). Převody po kloubech odpovídají leaderu; follower 6× 12 V 1:345. Bez tištěných dílů a kamery.",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://botland.store/robot-arms/29177-so-arm101-pro-servo-motor-kit-a-set-of-servo-motors-for-building-the-lerobot-arm-seeedstudio-114993667.html"
+   },
+   "missing_other": [
+    "Power supplies are not in the contents list",
+    "Phillips screwdrivers #0 and #1"
+   ],
+   "missing_other_cs": [
+    "Zdroje v obsahu sady nejsou",
+    "Křížové šroubováky PH0 a PH1"
+   ],
+   "import": null
+  },
+  {
+   "id": "wowrobo_diy_openelab",
+   "name": "WowRobo SO-ARM101 DIY kit, unassembled (OpenELAB)",
+   "name_cs": "WowRobo SO-ARM101, stavebnice k sestavení (OpenELAB)",
+   "seller": "openelab",
+   "url": "https://openelab.io/pl/products/wowrobo-robotics-so-arm101-diy",
+   "configs": [
+    "pair"
+   ],
+   "price": [
+    503.95,
+    503.95
+   ],
+   "currency": "EUR",
+   "price_note": "Unassembled kit with camera 503.95 €; printed parts + 12 servos only 409.45 €; assembled 577.45 €.",
+   "price_note_cs": "Stavebnice s kamerou 503,95 €; jen tištěné díly + 12 serv 409,45 €; smontovaná 577,45 €.",
+   "servos": {
+    "leader": {
+     "voltage_v": 7.4,
+     "ratios": {
+      "1/345": 1,
+      "1/191": 2,
+      "1/147": 3
+     },
+     "codes": {
+      "C001": 1,
+      "C044": 2,
+      "C046": 3
+     }
+    },
+    "follower_12v": {
+     "voltage_v": 12,
+     "ratios": {
+      "1/345": 6
+     },
+     "codes": {
+      "C018": 6
+     }
+    }
+   },
+   "includes": [
+    {
+     "component": "so101.servo.c018",
+     "qty": 6
+    },
+    {
+     "component": "so101.servo.c001",
+     "qty": 1
+    },
+    {
+     "component": "so101.servo.c044",
+     "qty": 2
+    },
+    {
+     "component": "so101.servo.c046",
+     "qty": 3
+    },
+    {
+     "component": "so101.bus_board",
+     "qty": 2
+    },
+    {
+     "component": "so101.psu_12v",
+     "qty": 1
+    },
+    {
+     "component": "so101.psu_5v",
+     "qty": 1
+    },
+    {
+     "component": "so101.usb_c",
+     "qty": 2
+    },
+    {
+     "component": "so101.clamps",
+     "qty": 4
+    },
+    {
+     "component": "so101.printed.follower",
+     "qty": 1
+    },
+    {
+     "component": "so101.printed.leader",
+     "qty": 1
+    }
+   ],
+   "missing": [],
+   "missing_print": false,
+   "assembled": "no",
+   "printed": "included",
+   "ships_cz": "yes",
+   "buyers": "consumers",
+   "in_stock": false,
+   "stock": "Sold out",
+   "landed_eur_cz": [
+    503,
+    521
+   ],
+   "checked": "2026-11-07",
+   "status": "verified",
+   "note": "EU seller (warehouses DE/US/CN). Codes seen on 30 Oct: leader C001 ×1, C044 ×2, C046 ×3; follower C018 ×6 (not shown on the 7 Nov page). 12 V 8 A and 5 V 6 A supplies, 2 boards, USB cables, 4 clamps, camera, PLA+ parts. All three variants sold out on 7 Nov.",
+   "note_cs": "Prodejce v EU (sklady DE/US/CN). Kódy viděné 30. 10.: leader C001 ×1, C044 ×2, C046 ×3; follower C018 ×6 (stránka 7. 11. je neuvádí). Zdroje 12 V 8 A a 5 V 6 A, 2 desky, kabely USB, 4 svěrky, kamera, díly z PLA+. Všechny tři varianty 7. 11. vyprodané.",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://openelab.io/pl/products/wowrobo-robotics-so-arm101-diy"
+   },
+   "missing_other": [
+    "Screws are not specified",
+    "Phillips screwdrivers #0 and #1"
+   ],
+   "missing_other_cs": [
+    "Šrouby nejsou uvedeny",
+    "Křížové šroubováky PH0 a PH1"
+   ],
+   "import": null
+  }
+ ],
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "status": "estimate",
+   "note": "PLA+ (README); 0.4 mm nozzle at 0.2 mm layers, 15 % infill, supports.",
+   "note_cs": "PLA+ (README); tryska 0,4 mm, vrstva 0,2 mm, výplň 15 %, podpory.",
+   "stl_url": "https://github.com/TheRobotStudio/SO-ARM100"
+  },
+  "service": {
+   "price_eur_per_arm": [
+    30,
+    75
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "note": "Price not published for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "screwdrivers",
+   "name": "Phillips screwdrivers #0 and #1 (README: highly recommended)",
+   "name_cs": "Křížové šroubováky #0 a #1 (README: velmi doporučeno)",
+   "required": true
+  },
+  {
+   "id": "pc",
+   "name": "Computer with USB and Python 3.12 (LeRobot 0.6.1 requires ≥ 3.12)",
+   "name_cs": "Počítač s USB a Pythonem 3.12 (LeRobot 0.6.1 vyžaduje ≥ 3.12)",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer, ≥ 220 × 220 mm bed, PLA+",
+   "name_cs": "3D tiskárna s podložkou ≥ 220 × 220 mm, PLA+",
+   "required": true,
+   "only_print": "self"
+  },
+  {
+   "id": "cutters",
+   "name": "Flush cutters and a deburring tool for support removal",
+   "name_cs": "Štípací kleště a odjehlovač na odstranění podpor",
+   "required": false,
+   "only_print": "self"
+  },
+  {
+   "id": "caliper",
+   "name": "Calliper (optional, for checking fits)",
+   "name_cs": "Posuvné měřítko (volitelné, na kontrolu lícování)",
+   "required": false
+  },
+  {
+   "id": "screws_kit",
+   "name": "Assortment of M2×6 and M3×6 Phillips screws (backup if the servo boxes have too few; counts in the screw table)",
+   "name_cs": "Sortiment křížových šroubů M2×6 a M3×6 (záloha, kdyby jich v krabičkách serv bylo málo; počty v tabulce šroubů)",
+   "required": false
+  },
+  {
+   "id": "camera",
+   "name": "USB camera (only for recording demonstrations and training later; first motion needs none)",
+   "name_cs": "USB kamera (jen pro pozdější nahrávání ukázek a učení; k prvnímu pohybu není potřeba)",
+   "required": false
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Single source for the plan page and the assembly guide (navody/so101-sestaveni): stage estimates, not measurements.",
+  "guide": {
+   "cs": "navody/so101-sestaveni/",
+   "en": "en/guides/so101-assembly/"
+  },
+  "printer_h_per_arm": 8.25,
+  "printer_status": "unverified",
+  "printer_note": "≈ 16.5 h per pair from our catalogue (assets/data.js); official sources give no print time.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Before you build",
+    "name_cs": "Před stavbou",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_arm": [
+     0.75,
+     1.5
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Servo IDs",
+    "name_cs": "ID serv",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Mechanics",
+    "name_cs": "Mechanika",
+    "h_per_arm": [
+     2,
+     4
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Electronics",
+    "name_cs": "Elektronika",
+    "h": [
+     0.5,
+     1
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "First motion",
+    "name_cs": "První pohyb",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e6",
+    "name": "Simulation and reality",
+    "name_cs": "Simulace a realita",
+    "h": [
+     0.5,
+     1
+    ],
+    "optional": true
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "Servos (each parcel kept separate and labelled)",
+   "name_cs": "Serva (každý balík zvlášť a popsaný)",
+   "needed_for_wizard": true,
+   "guide_stage": "e0",
+   "components": [
+    "so101.servo.c001",
+    "so101.servo.c018",
+    "so101.servo.c044",
+    "so101.servo.c046"
+   ]
+  },
+  {
+   "id": "board",
+   "name": "Bus servo board(s)",
+   "name_cs": "Řídicí deska (desky) serv",
+   "needed_for_wizard": true,
+   "guide_stage": "e4",
+   "components": [
+    "so101.bus_board"
+   ]
+  },
+  {
+   "id": "psu",
+   "name": "Power supply(ies)",
+   "name_cs": "Napájecí zdroj(e)",
+   "needed_for_wizard": true,
+   "guide_stage": "e4",
+   "components": [
+    "so101.psu_12v",
+    "so101.psu_5v"
+   ]
+  },
+  {
+   "id": "usb",
+   "name": "USB-C data cable(s)",
+   "name_cs": "Datový kabel (kabely) USB-C",
+   "needed_for_wizard": true,
+   "guide_stage": "e2",
+   "components": [
+    "so101.usb_c"
+   ]
+  },
+  {
+   "id": "clamps",
+   "name": "Clamps",
+   "name_cs": "Svěrky",
+   "needed_for_wizard": false,
+   "guide_stage": "e5",
+   "components": [
+    "so101.clamps"
+   ]
+  },
+  {
+   "id": "printed",
+   "name": "Printed parts",
+   "name_cs": "Tištěné díly",
+   "needed_for_wizard": false,
+   "guide_stage": "e3",
+   "components": [
+    "printed"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "so101.servo.c018",
+   "part": "feetech-sts3215-c018",
+   "group": "SO-101",
+   "code": "C018",
+   "role": "Follower joints 1–6 (recommended high-torque follower)",
+   "role_cs": "Follower, klouby 1–6"
+  },
+  {
+   "id": "so101.servo.c001",
+   "part": "feetech-sts3215-c001",
+   "group": "SO-101",
+   "code": "C001",
+   "role": "Leader joint 2 (shoulder lift); follower joints 1–6 in the 7.4 V build",
+   "role_cs": "Leader, kloub 2 (rameno); ve verzi 7,4 V follower, klouby 1–6"
+  },
+  {
+   "id": "so101.servo.c044",
+   "part": "feetech-sts3215-c044",
+   "group": "SO-101",
+   "code": "C044",
+   "role": "Leader joints 1 (base) and 3 (elbow)",
+   "role_cs": "Leader, klouby 1 (základna) a 3 (loket)"
+  },
+  {
+   "id": "so101.servo.c046",
+   "part": "feetech-sts3215-c046",
+   "group": "SO-101",
+   "code": "C046",
+   "role": "Leader joints 4–6 (wrist flex, wrist roll, gripper)",
+   "role_cs": "Leader, klouby 4–6 (zápěstí, rotace, chapadlo)"
+  },
+  {
+   "id": "so101.bus_board",
+   "part": "bus-servo-driver-board",
+   "group": "SO-101",
+   "role": "USB-C ↔ TTL servo bus + power distribution; one per arm",
+   "role_cs": "USB-C ↔ sběrnice serv, jedna na ruku"
+  },
+  {
+   "id": "so101.psu_12v",
+   "part": "psu-12v-5a-dc5521",
+   "group": "SO-101",
+   "short": "12 V",
+   "role": "Follower (12 V servos)",
+   "role_cs": "Napájení followeru (12V serva)"
+  },
+  {
+   "id": "so101.psu_5v",
+   "part": "psu-5v-4a-dc5521",
+   "group": "SO-101",
+   "short": "5 V",
+   "role": "Leader (and 7.4 V follower)",
+   "role_cs": "Napájení leaderu (7,4V serva)"
+  },
+  {
+   "id": "so101.usb_c",
+   "part": "usb-c-data-cable-1m",
+   "group": "SO-101",
+   "role": "PC ↔ bus board",
+   "role_cs": "Počítač ↔ řídicí deska"
+  },
+  {
+   "id": "so101.clamps",
+   "part": "table-clamps",
+   "group": "SO-101",
+   "role": "Clamp each arm base to the desk",
+   "role_cs": "Přichycení základny ruky ke stolu"
+  },
+  {
+   "id": "so101.fasteners",
+   "part": "so101-fasteners",
+   "group": "SO-101",
+   "role": "Assembly",
+   "role_cs": "Montáž"
+  },
+  {
+   "id": "so101.tool.screwdriver",
+   "part": "phillips-screwdrivers-0-1",
+   "group": "SO-101",
+   "role": "Tool (README: 'highly recommended')",
+   "role_cs": "Nářadí"
+  },
+  {
+   "id": "so101.printed.follower",
+   "part": "so101-printed-follower",
+   "group": "SO-101 printed",
+   "role": "Structure",
+   "role_cs": "Konstrukce"
+  },
+  {
+   "id": "so101.printed.leader",
+   "part": "so101-printed-leader",
+   "group": "SO-101 printed",
+   "role": "Structure",
+   "role_cs": "Konstrukce"
+  }
+ ],
+ "screws": {
+  "sizes": [
+   "M2×6",
+   "M3×6"
+  ],
+  "status": "verified",
+  "checked": "2026-10-30",
+  "source": {
+   "label": "Hugging Face: LeRobot – SO-101 (Step-by-Step Assembly)",
+   "url": "https://huggingface.co/docs/lerobot/so101"
+  },
+  "counting": "Our count from the official text. \"4 M3x6mm screws on each side / on both sides\" is counted as 4 per side (8); if your parts take only 4 in total, you need 16 fewer M3×6 per arm.",
+  "counting_cs": "Náš součet z oficiálního textu. „4 M3x6mm screws on each side / on both sides“ počítáme jako 4 z každé strany (8); kdyby díly braly jen 4 celkem, potřebujete o 16 šroubů M3×6 na ruku méně.",
+  "included": "unverified",
+  "included_note": "Whether the screws come with the servos is not confirmed: the official bill of materials lists no screws. Check each servo box when it arrives.",
+  "included_note_cs": "Zda jsou šrouby v balení serv, není ověřené: oficiální kusovník šrouby neuvádí. Po doručení zkontrolujte krabičky serv.",
+  "arms": {
+   "follower": [
+    {
+     "id": "j1",
+     "joint": 1,
+     "name": "Joint 1 · base",
+     "name_cs": "Kloub 1 · základna",
+     "m2": 6,
+     "m3": 9,
+     "detail": "servo 4× M2 (2 top, 2 bottom), motor holder 2× M2; horn 1× M3, shoulder part 4× M3 top + 4× M3 bottom",
+     "detail_cs": "servo 4× M2 (2 shora, 2 zespodu), držák serva 2× M2; horn 1× M3, díl ramene 4× M3 shora + 4× M3 zespodu"
+    },
+    {
+     "id": "j2",
+     "joint": 2,
+     "name": "Joint 2 · shoulder",
+     "name_cs": "Kloub 2 · rameno",
+     "m2": 4,
+     "m3": 9,
+     "detail": "servo 4× M2; horn 1× M3, upper arm 4× M3 on each side",
+     "detail_cs": "servo 4× M2; horn 1× M3, horní rameno 4× M3 z každé strany"
+    },
+    {
+     "id": "j3",
+     "joint": 3,
+     "name": "Joint 3 · elbow",
+     "name_cs": "Kloub 3 · loket",
+     "m2": 4,
+     "m3": 9,
+     "detail": "servo 4× M2; horn 1× M3, forearm 4× M3 on each side",
+     "detail_cs": "servo 4× M2; horn 1× M3, předloktí 4× M3 z každé strany"
+    },
+    {
+     "id": "j4",
+     "joint": 4,
+     "name": "Joint 4 · wrist flex",
+     "name_cs": "Kloub 4 · náklon zápěstí",
+     "m2": 4,
+     "m3": 1,
+     "detail": "servo 4× M2; horn 1× M3",
+     "detail_cs": "servo 4× M2; horn 1× M3"
+    },
+    {
+     "id": "j5",
+     "joint": 5,
+     "name": "Joint 5 · wrist roll",
+     "name_cs": "Kloub 5 · rotace zápěstí",
+     "m2": 2,
+     "m3": 9,
+     "detail": "servo 2× M2 (front); single horn 1× M3, wrist to servo 4: 4× M3 on each side",
+     "detail_cs": "servo 2× M2 (zepředu); jediný horn 1× M3, zápěstí k servu 4: 4× M3 z každé strany"
+    },
+    {
+     "id": "gripper",
+     "joint": 6,
+     "name": "Gripper (follower)",
+     "name_cs": "Chapadlo (follower)",
+     "m2": 4,
+     "m3": 13,
+     "detail": "fixed jaw to the wrist horn 4× M3; servo 2× M2 on each side; horn 1× M3; moving jaw 4× M3 on each side",
+     "detail_cs": "pevná čelist na horn zápěstí 4× M3; servo 2× M2 z každé strany; horn 1× M3; pohyblivá čelist 4× M3 z každé strany"
+    }
+   ],
+   "leader": [
+    {
+     "id": "j1",
+     "joint": 1,
+     "name": "Joint 1 · base",
+     "name_cs": "Kloub 1 · základna",
+     "m2": 6,
+     "m3": 9,
+     "detail": "servo 4× M2 (2 top, 2 bottom), motor holder 2× M2; horn 1× M3, shoulder part 4× M3 top + 4× M3 bottom",
+     "detail_cs": "servo 4× M2 (2 shora, 2 zespodu), držák serva 2× M2; horn 1× M3, díl ramene 4× M3 shora + 4× M3 zespodu"
+    },
+    {
+     "id": "j2",
+     "joint": 2,
+     "name": "Joint 2 · shoulder",
+     "name_cs": "Kloub 2 · rameno",
+     "m2": 4,
+     "m3": 9,
+     "detail": "servo 4× M2; horn 1× M3, upper arm 4× M3 on each side",
+     "detail_cs": "servo 4× M2; horn 1× M3, horní rameno 4× M3 z každé strany"
+    },
+    {
+     "id": "j3",
+     "joint": 3,
+     "name": "Joint 3 · elbow",
+     "name_cs": "Kloub 3 · loket",
+     "m2": 4,
+     "m3": 9,
+     "detail": "servo 4× M2; horn 1× M3, forearm 4× M3 on each side",
+     "detail_cs": "servo 4× M2; horn 1× M3, předloktí 4× M3 z každé strany"
+    },
+    {
+     "id": "j4",
+     "joint": 4,
+     "name": "Joint 4 · wrist flex",
+     "name_cs": "Kloub 4 · náklon zápěstí",
+     "m2": 4,
+     "m3": 1,
+     "detail": "servo 4× M2; horn 1× M3",
+     "detail_cs": "servo 4× M2; horn 1× M3"
+    },
+    {
+     "id": "j5",
+     "joint": 5,
+     "name": "Joint 5 · wrist roll",
+     "name_cs": "Kloub 5 · rotace zápěstí",
+     "m2": 2,
+     "m3": 9,
+     "detail": "servo 2× M2 (front); single horn 1× M3, wrist to servo 4: 4× M3 on each side",
+     "detail_cs": "servo 2× M2 (zepředu); jediný horn 1× M3, zápěstí k servu 4: 4× M3 z každé strany"
+    },
+    {
+     "id": "handle",
+     "joint": 6,
+     "name": "Handle and trigger (leader)",
+     "name_cs": "Rukojeť a spoušť (leader)",
+     "m2": 5,
+     "m3": 9,
+     "detail": "leader holder to the wrist 4× M3; handle 1× M2; servo 2× M2 on each side; horn 1× M3; trigger 4× M3",
+     "detail_cs": "držák leaderu na zápěstí 4× M3; rukojeť 1× M2; servo 2× M2 z každé strany; horn 1× M3; spoušť 4× M3"
+    }
+   ]
+  }
+ },
+ "tools_note": "Screws: whether they come with the servos is not confirmed. See the screw table for counts per arm.",
+ "tools_note_cs": "Šrouby: zda jsou v balení serv, není ověřené. Počty na ruku jsou v tabulce šroubů.",
+ "notes": [
+  {
+   "id": "scope",
+   "level": "info",
+   "title": "What this plan covers",
+   "title_cs": "Co plán pokrývá",
+   "text": "Everything up to the first motion (calibration and teleoperation). Recording demonstrations and training later needs a USB camera, which is listed under tools as optional.",
+   "text_cs": "Vše po první pohyb (kalibrace a teleoperace). Pro pozdější nahrávání ukázek a učení potřebujete USB kameru; je mezi nářadím jako volitelná."
+  },
+  {
+   "id": "power_plug",
+   "level": "verify",
+   "title": "Power supply and board: voltage and plug",
+   "title_cs": "Zdroj a deska: napětí a konektor",
+   "text": "The Waveshare board takes a DC 5.5 × 2.1 mm plug (or wires in its screw terminals). Waveshare states 9–12.6 V “matching the servo voltage”; the official SO-101 bill of materials still powers the 7.4 V servos from 5 V. A 12 V 5 A supply fits the 12 V follower. Two of our 12 V supply pages do not state the plug size: check it before ordering.",
+   "text_cs": "Deska Waveshare má vstup DC 5,5 × 2,1 mm (nebo šroubovací svorky). Waveshare uvádí 9–12,6 V „podle napětí serv“; oficiální kusovník SO-101 přesto napájí 7,4V serva zdrojem 5 V. Zdroj 12 V 5 A odpovídá followeru 12 V. U dvou 12V zdrojů stránka obchodu velikost konektoru neuvádí: před objednáním ji ověřte.",
+   "sources": [
+    {
+     "label": "Eckstein: Waveshare Serial Bus Servo Driver Board",
+     "label_cs": "Eckstein: Waveshare Serial Bus Servo Driver Board",
+     "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN",
+     "checked": "2026-10-30"
+    },
+    {
+     "label": "Waveshare wiki: Bus Servo Adapter (A)",
+     "label_cs": "Waveshare wiki: Bus Servo Adapter (A)",
+     "kind": "docs",
+     "url": "https://www.waveshare.com/wiki/Bus_Servo_Adapter_(A)",
+     "checked": "2026-11-12"
+    },
+    {
+     "label": "SO-ARM100 README (bill of materials)",
+     "label_cs": "SO-ARM100 README (kusovník)",
+     "url": "https://github.com/TheRobotStudio/SO-ARM100",
+     "checked": "2026-10-30"
+    }
+   ]
+  },
+  {
+   "id": "screws",
+   "level": "verify",
+   "title": "Screws: counts known, source not confirmed",
+   "title_cs": "Šrouby: počty známe, původ neověřen",
+   "text": "Per arm the official assembly steps use {f_m2}× M2×6 and up to {f_m3}× M3×6 on the follower and {l_m2}× M2×6 and up to {l_m3}× M3×6 on the leader (screw table in the assembly guide). The bill of materials lists no screws and we have not confirmed that they come with the servos.",
+   "text_cs": "Podle oficiálního postupu potřebuje follower {f_m2}× M2×6 a až {f_m3}× M3×6, leader {l_m2}× M2×6 a až {l_m3}× M3×6 (tabulka šroubů v návodu na sestavení). Kusovník šrouby neuvádí a že jsou v balení serv, jsme neověřili.",
+   "sources": [
+    {
+     "label": "LeRobot – SO-101 assembly",
+     "label_cs": "LeRobot – SO-101, sestavení",
+     "url": "https://huggingface.co/docs/lerobot/so101",
+     "checked": "2026-10-30"
+    }
+   ]
+  }
+ ],
+ "page": {
+  "name": "SO-101",
+  "form_columns": 2,
+  "cs": {
+   "meta": {
+    "title": "SO-101: díly, cena a kde koupit | printedrobotics.cz",
+    "description": "Plán nákupu dílů SO-101: pár rukou za {px:pair} s dopravou (díly tisknete sami), dodavatelé, počty kusů, termíny dodání a kontrola variant serv.",
+    "ogTitle": "Plán nákupu dílů SO-101",
+    "ogDesc": "Díly koupíte sami přímo u dodavatelů. My vám řekneme co, kde, za kolik a jak poznat správnou variantu serv.",
+    "imageAlt": "Robotická ruka SO-101"
+   },
+   "eyebrow": "Plán nákupu · SO-101",
+   "h1": "Plán nákupu dílů SO-101",
+   "lead": "Díly koupíte sami přímo u dodavatelů. My vám řekneme, co koupit, kde, za kolik s dopravou, kdy to dorazí a jak poznat správnou variantu serv. Nic neprodáváme a za vás neobjednáváme.",
+   "stamp": "Nejstarší ověření ceny v plánu:",
+   "form": [
+    {
+     "legend": "Co stavíte",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "pair",
+       "label": "Pár: leader + follower",
+       "small": "Vyberte, pokud chcete ruku ovládat a učit. Ovládací rukou (leader) hýbete vy a výkonná ruka (follower) ji kopíruje. Podle toho postupuje návod."
+      },
+      {
+       "value": "follower",
+       "label": "Jen follower",
+       "small": "Levnější začátek, ale ruku nebudete ovládat. Po kalibraci ji rozhýbete jen přehráním nahraného pohybu. Leader můžete dokoupit později."
+      }
+     ]
+    },
+    {
+     "legend": "Serva followeru",
+     "name": "fv",
+     "choices": [
+      {
+       "value": "74v",
+       "label": "7,4 V (standard)",
+       "small": "Standard, stačí na první pohyb i učení (podle kusovníku SO-ARM100). 6× C001 (1/345), zdroj 5 V, stejný jako u leaderu."
+      },
+      {
+       "value": "12v",
+       "label": "12 V (silnější)",
+       "small": "30 kg·cm místo ~19 u C001. 6× C018 (1/345), zdroj 12 V ≥5 A. Leader zůstává 7,4 V se zdrojem 5 V: zdroje nezaměňte."
+      }
+     ]
+    },
+    {
+     "legend": "Tištěné díly",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "Vytisknu si sám",
+       "small": "Nejlevnější, pokud máte 3D tiskárnu. Soubory STL jsou volně k dispozici, PLA+."
+      },
+      {
+       "value": "service",
+       "label": "Tiskový servis",
+       "small": "Bez vlastní tiskárny. Nahrajete STL a necháte si udělat nabídku. Hotové vytištěné díly k objednání najdete pod nákupním seznamem."
+      }
+     ]
+    }
+   ],
+   "check_label": "Varianta serv",
+   "warn_h": "Než objednáte serva: zkontrolujte variantu",
+   "warn_p": "Serva STS3215 vypadají stejně, ale liší se napětím a převodem. Špatná varianta se pozná až při sestavení: leader jde ztuha nebo se propadá, 12V zdroj zničí 7,4V servo. Převod je jen na štítku a v inzerátu a inzeráty bývají chybné.",
+   "check_summary": "Tabulka variant, jak je ověřit a kontrola inzerátu",
+   "how_h": "Jak variantu ověřit",
+   "chk_for": "Pro který kloub",
+   "chk_placeholder": "Např. Feetech STS3215 C001 7.4V 1/345",
+   "chk_btn": "Zkontrolovat inzerát",
+   "arr_p": "Odškrtávejte, co přišlo. Čísla zásilek si můžete poznamenat k jednotlivým obchodům. Ukládají se jen ve vašem prohlížeči; zásilky nesledujeme a k vašim účtům u obchodů nemáme přístup.",
+   "next": {
+    "title": "Serva, deska, zdroj a kabel USB jsou doma. Další krok:",
+    "links": [
+     {
+      "href": "{root}navody/so101-sestaveni/#e2",
+      "label": "1. ID serv v LeRobotu",
+      "small": "Instalace a <code>lerobot-setup-motors</code>, každé servo zvlášť, ještě před montáží (návod, etapa 2)"
+     },
+     {
+      "href": "{root}sim/so101/nastaveni/",
+      "label": "Nácvik nanečisto (volitelné)",
+      "small": "Průvodce ID a kalibrací na virtuální ruce; skutečná serva nastavuje LeRobot"
+     },
+     {
+      "href": "{root}navody/so101-lerobot-prvni-kroky/",
+      "label": "2. Návod SO-101 a LeRobot",
+      "small": "Port, kalibrace a teleoperace"
+     }
+    ]
+   },
+   "wait": "Až dorazí serva, řídicí deska, zdroj a kabel USB, ukážeme vám tady další krok: zápis ID serv. Mezitím si celý postup s LeRobotem vyzkoušejte na virtuální ruce: <a href=\"{root}navody/so101-lerobot-simulace/\">Než dorazí díly: LeRobot proti virtuální ruce</a>.",
+   "disclaimers": [
+    "Díly kupujete přímo u dodavatelů. Prodávajícím je vždy daný obchod: u něj platíte, od něj máte záruku a právo na vrácení. My neobjednáváme, neplatíme a nevidíme vaše objednávky.",
+    "Ceny a dostupnost se mění každý týden. U každé položky uvádíme datum ověření a stav zdroje (ověřeno, převzato ze zdroje, neověřeno, odhad). Před objednáním cenu zkontrolujte u obchodu.",
+    "Cena s dopravou je rozpětí: zboží s DPH, u obchodů z EU možné navýšení DPH na českých 21 % (až +1,7 %) a doprava podle našeho odhadu. Kurz je pevný předpoklad <span id=\"fx\"></span> Kč/€.",
+    "Variantu serv vždy ověřte v inzerátu i na štítku. Za chybu v inzerátu obchodu neručíme, ale rádi ji opravíme v plánu.",
+    "Odkazy nejsou affiliate. Kdyby se to někdy změnilo, napíšeme to přímo u odkazu."
+   ],
+   "credit": " · soubory SO-101: <a href=\"https://github.com/TheRobotStudio/SO-ARM100\">TheRobotStudio/SO-ARM100</a> (Apache-2.0).",
+   "after": "Hotové sady od obchodů porovnáváme <a href=\"#plan-kits\">nahoře u konfigurace</a>."
+  },
+  "en": {
+   "meta": {
+    "title": "SO-101 parts and prices: where to buy | printedrobotics.cz",
+    "description": "SO-101 parts plan: a pair of arms for {px:pair} with shipping (parts printed yourself), suppliers, quantities, delivery times and a servo variant check.",
+    "ogTitle": "SO-101 parts buying plan",
+    "ogDesc": "You buy the parts directly from suppliers. We tell you what, where, for how much and how to spot the right servo variant.",
+    "imageAlt": "The SO-101 robot arm"
+   },
+   "eyebrow": "Buying plan · SO-101",
+   "h1": "SO-101 parts buying plan",
+   "lead": "You buy the parts yourself, directly from suppliers. We tell you what to buy, where, what it costs with shipping, when it arrives and how to spot the right servo variant. We sell nothing and never order for you.",
+   "stamp": "Oldest price check in this plan:",
+   "form": [
+    {
+     "legend": "What are you building",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "pair",
+       "label": "Pair: leader + follower",
+       "small": "Choose this to control the arm and teach it. You move the control arm (leader) and the working arm (follower) copies it. This is what the guide follows."
+      },
+      {
+       "value": "follower",
+       "label": "Follower only",
+       "small": "A cheaper start, but you can’t steer the arm. After calibration it only moves by replaying recorded motion. You can add a leader later."
+      }
+     ]
+    },
+    {
+     "legend": "Follower servos",
+     "name": "fv",
+     "choices": [
+      {
+       "value": "74v",
+       "label": "7.4 V (standard)",
+       "small": "Standard, enough for the first motion and for learning (per the SO-ARM100 bill of materials). 6× C001 (1/345), 5 V supply, the same as the leader’s."
+      },
+      {
+       "value": "12v",
+       "label": "12 V (stronger)",
+       "small": "30 kg·cm instead of ~19 for the C001. 6× C018 (1/345), 12 V ≥5 A supply. The leader stays 7.4 V on 5 V: don’t swap the supplies."
+      }
+     ]
+    },
+    {
+     "legend": "Printed parts",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "I’ll print them myself",
+       "small": "Cheapest if you have a 3D printer. The STL files are free to download. PLA+."
+      },
+      {
+       "value": "service",
+       "label": "Print service",
+       "small": "No printer of your own. Upload the STLs and get a quote. Ready-printed parts you can order are listed below the shopping list."
+      }
+     ]
+    }
+   ],
+   "check_label": "Servo variant",
+   "warn_h": "Before you order servos: check the variant",
+   "warn_p": "STS3215 servos look the same but differ in voltage and gear ratio. A wrong variant only shows during assembly: the leader is stiff or sags, and a 12 V supply destroys a 7.4 V servo. The gear ratio is only on the label and the listing, and listings can be wrong.",
+   "check_summary": "Variant table, how to check it, and a listing checker",
+   "how_h": "How to check the variant",
+   "chk_for": "For which joint",
+   "chk_placeholder": "e.g. Feetech STS3215 C001 7.4V 1/345",
+   "chk_btn": "Check the listing",
+   "arr_p": "Tick what has arrived. You can note tracking numbers next to each shop. They are stored only in your browser; we don’t track parcels and have no access to your shop accounts.",
+   "next": {
+    "title": "Servos, board, power supply and USB cable are here. Next step:",
+    "links": [
+     {
+      "href": "{root}en/guides/so101-assembly/#e2",
+      "label": "1. Servo IDs in LeRobot",
+      "small": "Install and <code>lerobot-setup-motors</code>, one servo at a time, before assembly (guide, stage 2)"
+     },
+     {
+      "href": "{root}sim/so101/nastaveni/?lang=en",
+      "label": "Practice run (optional)",
+      "small": "IDs and calibration wizard on the virtual arm; LeRobot sets up the real servos"
+     },
+     {
+      "href": "{root}en/guides/so101-lerobot-first-steps/",
+      "label": "2. SO-101 and LeRobot guide",
+      "small": "Port, calibration and teleoperation"
+     }
+    ]
+   },
+   "wait": "Once the servos, the board, the power supply and the USB cable arrive, the next step appears here: writing the servo IDs. Meanwhile, try the whole LeRobot workflow on a virtual arm: <a href=\"{root}en/guides/so101-lerobot-simulation/\">Before the parts arrive: LeRobot against a virtual arm</a>.",
+   "disclaimers": [
+    "You buy the parts directly from the suppliers. The seller is always the shop: you pay it, and it owes you the warranty and the right of withdrawal. We don’t order, don’t pay and can’t see your orders.",
+    "Prices and stock change every week. Each line shows the date it was checked and the source status (verified, copied from source, unverified, estimate). Check the price at the shop before you order.",
+    "The landed cost is a range: goods incl. VAT, a possible switch to Czech 21 % VAT at EU shops (up to +1.7 %) and our shipping estimate. The exchange rate is a fixed assumption of <span id=\"fx\"></span> CZK/€.",
+    "Always check the servo variant on the listing and on the label. We can’t vouch for a shop’s listing, but we’ll gladly fix an error in the plan.",
+    "No link is an affiliate link. If that ever changes, we’ll say so right next to the link."
+   ],
+   "credit": " · SO-101 files: <a href=\"https://github.com/TheRobotStudio/SO-ARM100\">TheRobotStudio/SO-ARM100</a> (Apache-2.0).",
+   "after": "We compare ready-made kits from shops <a href=\"#plan-kits\">at the top, next to the configuration</a>."
+  }
+ }
+}

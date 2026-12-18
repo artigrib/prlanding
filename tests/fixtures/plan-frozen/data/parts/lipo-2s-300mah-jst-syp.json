@@ -1,0 +1,53 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lipo-2s-300mah-jst-syp",
+ "name": "LiPo 2S 7.4 V 300 mAh, JST-SYP (Gens ace)",
+ "name_cs": "LiPo 2S 7,4 V 300 mAh, JST-SYP (Gens ace)",
+ "specs": {
+  "capacity": "300 mAh",
+  "size": "≈ 42 × 16 × 12 mm",
+  "connector": "JST-SYP + balance lead"
+ },
+ "sources": [
+  {
+   "id": "airsoftshop",
+   "supplier": "airsoftshop",
+   "label": "AirsoftShop.cz",
+   "url": "https://airsoftshop.cz/en/gens-ace-battery-li-pol-7-4v-300mah-35c-jst",
+   "price": 259,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (9 pcs)",
+   "eta_days": [
+    2,
+    5
+   ],
+   "checked": "2026-11-07",
+   "status": "verified",
+   "recommend": true,
+   "note": "The title says 35C, the parameters 25C; either is plenty for 4× N10.",
+   "note_cs": "Název uvádí 35C, parametry 25C; pro 4× N10 stačí obojí.",
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://airsoftshop.cz/en/gens-ace-battery-li-pol-7-4v-300mah-35c-jst"
+   }
+  },
+  {
+   "id": "gensace_de",
+   "supplier": "gensace_de",
+   "label": "Gens ace DE (300 mAh 45C JST-SYP)",
+   "url": "https://www.gensace.de/gens-ace-300mah-7-4v-45c-2s1p-lipo-battery-pack-with-jst-syp-plug.html",
+   "price": null,
+   "currency": null,
+   "per": 1,
+   "stock": "",
+   "eta_days": null,
+   "checked": "2026-10-29",
+   "status": "carried",
+   "recommend": true
+  }
+ ]
+}

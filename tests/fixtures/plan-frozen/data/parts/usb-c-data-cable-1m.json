@@ -1,0 +1,70 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "usb-c-data-cable-1m",
+ "name": "USB-C data cable, ~1 m (C–C; A–C if your computer has no USB-C)",
+ "name_cs": "Datový kabel USB-C, ~1 m (C–C; počítač bez USB-C: A–C)",
+ "specs": {},
+ "constraints": [
+  "Must be a DATA cable – charge-only cables are the #1 'port not found' cause."
+ ],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "alza",
+   "supplier": "alza",
+   "label": "Alza – AlzaPower Core USB-C ↔ USB-C 3.2 Gen1, 1 m",
+   "country": "CZ",
+   "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm",
+   "price": 199,
+   "currency": "CZK",
+   "per": 1,
+   "stock": ">10 pcs",
+   "delivery": "1–2 days",
+   "eta_days": [
+    1,
+    2
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
+   "checked": "2026-10-30",
+   "status": "verified",
+   "recommend": true,
+   "note": "Original /EN/ link unavailable as of 30 Oct; replaced with the Czech page of the same product (title now: USB-A to USB-C 3.2 Gen 1, 1 m).",
+   "note_cs": "Původní odkaz /EN/ nedostupné k 30.10.; nahrazen českou stránkou téhož produktu (nadpis nyní: USB-A na USB-C 3.2 Gen 1, 1 m).",
+   "reviews": {
+    "rating": 4.7,
+    "count": 2096,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm"
+   }
+  },
+  {
+   "id": "aliexpress",
+   "supplier": "aliexpress",
+   "label": "AliExpress USB-C cable",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/item/1005009819673094.html",
+   "price": 73.99,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "unverified",
+   "delivery": "2–3 weeks",
+   "eta_days": [
+    14,
+    21
+   ],
+   "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+   "checked": "2026-10-27",
+   "status": "carried",
+   "recommend": true,
+   "note": "Check data-capable variant",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.aliexpress.com/item/1005009819673094.html"
+   }
+  }
+ ]
+}

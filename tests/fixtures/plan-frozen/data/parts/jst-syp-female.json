@@ -1,0 +1,25 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "jst-syp-female",
+ "name": "JST-SYP connector, female",
+ "name_cs": "Konektor JST-SYP, samice",
+ "sources": [
+  {
+   "id": "fls",
+   "supplier": "fls",
+   "label": "FLS Battlebots",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/jst-syp-connector-female",
+   "price": 0.21,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "",
+   "eta_days": [
+    2,
+    4
+   ],
+   "checked": "2026-10-30",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

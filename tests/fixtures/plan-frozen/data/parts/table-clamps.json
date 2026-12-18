@@ -1,0 +1,41 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "table-clamps",
+ "name": "Table clamps (G/F clamps, 50–200 mm)",
+ "name_cs": "Svěrky ke stolu (50–200 mm)",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "hornbach",
+   "supplier": "hornbach",
+   "label": "Hornbach CZ – set of 2, 50–200 mm",
+   "country": "CZ",
+   "url": "https://www.hornbach.cz/p/kutilske-sverky-sada-50-200-mm-2dilna/7472832/",
+   "price": 179,
+   "currency": "CZK",
+   "per": 2,
+   "stock": "In store / 1–2 days",
+   "delivery": "1–2 days",
+   "eta_days": [
+    1,
+    2
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
+   "checked": "2026-10-30",
+   "status": "verified",
+   "recommend": true,
+   "reviews": {
+    "rating": 3.9,
+    "count": 14,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.hornbach.cz/p/kutilske-sverky-sada-50-200-mm-2dilna/7472832/"
+   }
+  }
+ ],
+ "other_options": [
+  "Any local hardware store (unverified, 2026-10-29)"
+ ]
+}

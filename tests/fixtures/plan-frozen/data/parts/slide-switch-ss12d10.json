@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "slide-switch-ss12d10",
+ "name": "Slide switch SS12D10 (main power)",
+ "name_cs": "Posuvný vypínač SS12D10 (hlavní vypínač)",
+ "sources": [
+  {
+   "id": "fls",
+   "supplier": "fls",
+   "label": "FLS Battlebots",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/slide-switch-ss12d10",
+   "price": 0.49,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (6 pcs)",
+   "eta_days": [
+    2,
+    4
+   ],
+   "checked": "2026-10-30",
+   "status": "verified",
+   "recommend": true,
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/slide-switch-ss12d10"
+   }
+  }
+ ]
+}
