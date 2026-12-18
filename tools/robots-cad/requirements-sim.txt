@@ -1,0 +1,6 @@
+# cad2mjcf.py (CAD -> MuJoCo models in sim/models/) and its self-test. cadquery-ocp only for STEP input.
+numpy==2.5.3
+scipy==1.18.1
+fast-simplification==0.2.0
+mujoco==4.2.0
+cadquery-ocp==8.0.1.1.0

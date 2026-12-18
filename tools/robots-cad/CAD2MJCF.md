@@ -1,0 +1,95 @@
+# CAD → MJCF: модель с суставами для общего движка
+
+Общий инструмент областей F1–F3 (`docs/pipeline/PLAN.md`, раздел 6). Из CAD автора и файла правил
+`tools/robots-cad/<id>-joints.json` конвертер `cad2mjcf.py` собирает папку `sim/models/<id>/` по контракту
+`docs/pipeline/sim-models.md`. Модель не правится руками: всё, что отличает робота, лежит в файле правил.
+
+```
+pip install -r tools/robots-cad/requirements-sim.txt
+git clone <репозиторий автора> /tmp/src && git -C /tmp/src checkout <commit из правил>
+
+# 1. посмотреть детали: материал, звено, габариты в координатах CAD
+python3 tools/robots-cad/cad2mjcf.py tools/robots-cad/<id>-joints.json --src /tmp/src --inspect
+
+# 2. собрать sim/models/<id>/ (robot.xml, meshes/*.msh, meta.json, NOTICE.txt, LICENSE)
+python3 tools/robots-cad/cad2mjcf.py tools/robots-cad/<id>-joints.json --src /tmp/src
+
+# 3. проверить браузерной сборкой MuJoCo: контракт, поза, суставы, демонстрация с контактами
+node tools/robots-cad/check-model.mjs sim/models/<id>
+```
+
+Потом `<id>` в `sim/models/index.json`, `node --test tests/sim-models.test.mjs` и `node tests/sim-robot-e2e.cjs`.
+
+## Что делает конвертер
+
+1. Читает каждый файл из `source.files` (STEP-сборка или деталь через cadquery-ocp, STL) в его мировом
+   положении. Путь детали — `<имя файла>/<сборка>/.../<деталь>`; по нему работают все регулярные выражения правил.
+2. Убирает детали из `drop` и с материалом `drop`, назначает материал и звено (первое совпадение по порядку).
+   Деталь без звена — ошибка (или `rest`: звено для всех остальных).
+3. Переводит координаты: `up` (ось «вверх» в CAD) → z MuJoCo, `units` → метры, `yaw` — поворот вокруг вертикали.
+   Начало координат — на полу под центром корневого звена (или `origin`).
+4. Звено = тело MJCF. Система тела — в точке сустава, оси параллельны мировым в позе CAD: поза CAD — это `qpos = 0`.
+5. Масса и инерция каждого звена — из объёма деталей (замкнутая сетка, иначе её выпуклая оболочка) и плотности
+   материала, или из явной массы в `masses`. Плотности печати — PLA с эффективным заполнением ~45 %.
+6. Сетки: одна на звено и материал, упрощённая до бюджета `mesh.faces` (или `faces` у звена), формат `.msh`.
+   Видимые геомы — группа 2 без контактов; те же сетки группой 3 — столкновения (выпуклые оболочки) с полом и
+   предметами, звенья между собой не сталкиваются (как у SO-101; исключения — `exclude`).
+7. Приводы: position-актуатор на каждый сустав с `servo` из `servos.json` (момент → `forcerange`, `kp`;
+   `kv`, `damping`, `armature`, `frictionloss` → сустав). Сустав с `follow` повторяет другой через equality
+   (вторая губка, связанные фаланги) и не показывается на панели.
+8. Пишет keyframe `home` (поза `home` суставов), `meta.json` (подписи, группы, вид, цвет печати), `NOTICE.txt`
+   и копирует `LICENSE` из источника.
+
+## Файл правил `<id>-joints.json`
+
+```jsonc
+{
+  "id": "koch", "level": "S2",
+  "name": { "cs": "Koch v1.1", "en": "Koch v1.1" },
+  "source": {
+    "url": "https://github.com/jess-moss/koch-v1-1", "commit": "…",
+    "authors": "Jess Moss, Hugging Face (after Alexander Koch)", "license": "Apache-2.0",
+    "license_file": "LICENSE", "modified": "2026-12-18",
+    "files": ["hardware/follower/STEP/Follower_Arm.STEP",            // путь от корня checkout
+              { "file": "x.zip", "member": "Base.step" },             // файл внутри архива
+              { "file": "part.stl", "translate": [0, 0, 10], "rotate": [[0, 0, 1], 90] }],
+    "up": "z", "units": "mm", "yaw": 0,
+    "notice": ["строки NOTICE от автора, если лицензия их требует"], "changes": "что ещё изменено"
+  },
+  "drop": ["screw|nut|washer"],                         // детали, которых нет в модели
+  "materials": [["XL430|XL330|servo", "servo"], ["TPU", "rubber"]], "default": "print",
+  "masses": [["XL430_W250", 0.0577]],                   // кг на экземпляр детали
+  "links": [                                            // порядок важен: первое совпадение
+    { "name": "base", "parts": ["Base", "Servo_1"] },
+    { "name": "shoulder", "parts": ["Shoulder_Rotation"], "faces": 4000 }
+  ],
+  "joints": [{
+    "name": "shoulder_pan", "parent": "base", "child": "shoulder",
+    "type": "hinge",                                    // или slide
+    "axis": [0, 0, 1],                                  // в координатах CAD
+    "pos": [0, 0, 52.5],                                // точка на оси, CAD; или по детали:
+    // "pos": { "part": "XL430.*#1/Horn", "at": "center" | "min" | "max" | ["center", "max", "center"], "offset": [0, 0, 0] },
+    "range": [-150, 150],                               // градусы (slide: единицы CAD)
+    "home": 0, "servo": "xl430",                        // пресет из servos.json; "torque", "kp", … переопределяют
+    "label": { "cs": "Otočení základny", "en": "Base rotation" }, "group": "arm", "grip": false
+    // "follow": { "joint": "gripper", "ratio": -1, "offset": 0 }  — без привода, повторяет другой сустав
+  }],
+  "groups": [{ "id": "arm", "label": { "cs": "Ruka", "en": "Arm" } }],
+  "view": { "target": [0, 0, 0.12], "distance": 0.8, "azimuth": 140, "elevation": 25 },
+  "mesh": { "faces": 3000, "tol": 0.2, "ang": 0.4 },  // бюджет граней на звено, точность тесселяции (CAD)
+  "exclude": [["link_a", "link_b"]],                    // не нужен по умолчанию: звенья не сталкиваются
+  "free": null                                          // { "height": 0.05 } — свободное тело (мобильные, F2)
+}
+```
+
+Как найти ось и точку сустава: `--inspect` печатает центр и размер каждой детали. Ось сустава — ось выходного
+вала сервы: у серв в сборке есть отдельные детали вала/качалки (`Horn`, `Main Wheel`), их центр — хорошая точка
+`pos` (`{"part": …, "at": "center"}`), а ось — та, вдоль которой деталь тоньше всего. Пределы — из документации
+автора или по упорам в CAD; источник пределов пишется в описании PR модели.
+
+## Проверки
+
+- `tools/robots-cad/test_cad2mjcf.py` — синтетическая рука из STL и STEP: правила, массы и инерция против формул,
+  кадры и суставы в MuJoCo (python), контракт в браузерной сборке. CI: `.github/workflows/robots-cad.yml`.
+- `tools/robots-cad/check-model.mjs <папка>` — проверки `tests/sim-models.test.mjs` плюс 8 с демонстрации с
+  контактами, без NaN; печатает массу, число тел и точность выхода каждого сустава на 25/75 % диапазона.

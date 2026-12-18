@@ -1,0 +1,192 @@
+"""Self-test of cad2mjcf.py on a synthetic three-link arm (STL boxes; a STEP box too when cadquery-ocp is installed).
+
+  python3 -I tools/robots-cad/test_cad2mjcf.py      (needs numpy; mujoco and node make the test stronger)
+
+Checks the rules (links, materials, drop, masses, follow), the mass properties against closed-form values,
+the MJCF frames and joints in MuJoCo (python), and the contract with the browser's MuJoCo build
+(tools/robots-cad/check-model.mjs) when node is available.
+"""
+import json
+import os
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import cad2mjcf as c2m  # noqa: E402
+
+
+def box(lo, hi):
+    lo, hi = np.asarray(lo, float), np.asarray(hi, float)
+    V = np.array([[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])
+    F = np.array([[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1],
+                  [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]])
+    return V, F
+
+
+def write_stl(path, V, F):
+    with open(path, 'wb') as f:
+        f.write(b'\0' * 80 + struct.pack('<I', len(F)))
+        for t in F:
+            f.write(struct.pack('<3f', 0, 0, 0) + V[t].astype('<f4').tobytes() + b'\0\0')
+
+
+# CAD frame of the synthetic arm: millimetres, Y up (like many SolidWorks exports)
+PARTS = {
+    'base_plate': ([-40, 0, -40], [40, 20, 40]),          # base, 80 x 20 x 80
+    'servo_base': ([-12, 20, -20], [12, 60, 20]),         # base servo, explicit mass
+    'upper_arm': ([-10, 60, -10], [10, 160, 10]),         # link 1, rotates about Y (vertical) at y = 60
+    'fore_arm': ([-8, 160, -8], [8, 240, 8]),             # link 2, pitches about X at y = 160
+    'finger_l': ([-8, 240, -2], [-2, 270, 2]),
+    'finger_r': ([2, 240, -2], [8, 270, 2]),
+    'screw_m3': ([0, 0, 0], [3, 3, 10]),                  # dropped
+}
+
+RULES = {
+    'id': 'testarm', 'level': 'S2', 'name': {'cs': 'Testovací ruka', 'en': 'Test arm'},
+    'source': {'url': 'https://example.org/testarm', 'authors': 'Tests', 'license': 'CC0-1.0', 'modified': '2026-12-18',
+               'up': 'y', 'units': 'mm', 'files': [f'{n}.stl' for n in PARTS]},
+    'drop': ['screw'],
+    'materials': [['servo', 'servo']],
+    'masses': [['servo_base', 0.055]],
+    'links': [
+        {'name': 'base', 'parts': ['base_plate', 'servo_base']},
+        {'name': 'upper', 'parts': ['upper_arm']},
+        {'name': 'fore', 'parts': ['fore_arm']},
+        {'name': 'jaw_l', 'parts': ['finger_l']},
+        {'name': 'jaw_r', 'parts': ['finger_r']},
+    ],
+    'joints': [
+        {'name': 'pan', 'parent': 'base', 'child': 'upper', 'axis': [0, 1, 0], 'pos': [0, 60, 0], 'range': [-150, 150],
+         'servo': 'sts3215', 'label': {'cs': 'Otočení', 'en': 'Pan'}, 'group': 'arm'},
+        {'name': 'lift', 'parent': 'upper', 'child': 'fore', 'axis': [1, 0, 0],
+         'pos': {'part': 'fore_arm', 'at': ['center', 'min', 'center']}, 'range': [-90, 90], 'home': 10,
+         'servo': 'sts3215', 'label': {'cs': 'Rameno', 'en': 'Lift'}, 'group': 'arm'},
+        {'name': 'grip', 'parent': 'fore', 'child': 'jaw_l', 'type': 'slide', 'axis': [1, 0, 0], 'pos': [-5, 240, 0],
+         'range': [-6, 0], 'servo': 'linear', 'torque': 5, 'label': {'cs': 'Chapadlo', 'en': 'Gripper'}, 'grip': True},
+        {'name': 'grip_r', 'parent': 'fore', 'child': 'jaw_r', 'type': 'slide', 'axis': [1, 0, 0], 'pos': [5, 240, 0],
+         'range': [0, 6], 'follow': {'joint': 'grip', 'ratio': -1}, 'label': {'cs': 'Prst', 'en': 'Finger'}},
+    ],
+    'groups': [{'id': 'arm', 'label': {'cs': 'Ruka', 'en': 'Arm'}}],
+    'mesh': {'faces': 500},
+}
+
+
+class Cad2Mjcf(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp(prefix='cad2mjcf-test-')
+        cls.src = os.path.join(cls.tmp, 'src')
+        cls.out = os.path.join(cls.tmp, 'testarm')
+        os.makedirs(cls.src)
+        for n, (lo, hi) in PARTS.items():
+            write_stl(os.path.join(cls.src, n + '.stl'), *box(lo, hi))
+        parts = c2m.assign(RULES, c2m.load_parts(RULES, cls.src))
+        cls.parts = parts
+        cls.summary = c2m.build(json.loads(json.dumps(RULES)), parts, cls.out)
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_rules(self):
+        names = {p.path: (p.link, p.material) for p in self.parts}
+        self.assertNotIn('screw_m3', names)
+        self.assertEqual(names['servo_base'], ('base', 'servo'))
+        self.assertEqual(names['upper_arm'], ('upper', 'print'))
+
+    def test_unmatched_part_is_an_error(self):
+        rules = dict(RULES, links=RULES['links'][:-1])
+        with self.assertRaises(c2m.RulesError):
+            c2m.assign(rules, c2m.load_parts(rules, self.src))
+
+    def test_box_moments(self):
+        V, F = box([0, 0, 0], [2, 4, 6])
+        vol, first, C = c2m.moments(V * 1.0, F)
+        self.assertAlmostEqual(vol, 48)
+        np.testing.assert_allclose(first / vol, [1, 2, 3])
+        com = first / vol
+        Cc = C - vol * np.outer(com, com)
+        I = np.trace(Cc) * np.eye(3) - Cc
+        np.testing.assert_allclose(np.diag(I), [vol * (16 + 36) / 12, vol * (4 + 36) / 12, vol * (4 + 16) / 12], rtol=1e-9)
+        # an open mesh (one face missing) falls back to its hull and still gives the box
+        vol2, _, _ = c2m.moments(V, F[:-1])
+        self.assertAlmostEqual(vol2, 48)
+
+    def test_files(self):
+        with open(os.path.join(self.out, 'meta.json')) as f:
+            meta = json.load(f)
+        self.assertEqual(meta['id'], 'testarm')
+        self.assertEqual([j['name'] for j in meta['joints']], ['pan', 'lift', 'grip'])   # follower is not a control
+        self.assertTrue(meta['joints'][2]['grip'])
+        for p in meta['files']:
+            self.assertTrue(os.path.exists(os.path.join(self.out, p)), p)
+        with open(os.path.join(self.out, 'NOTICE.txt')) as f:
+            notice = f.read()
+        self.assertIn('Licence: CC0-1.0', notice)
+        self.assertIn('testarm-joints.json', notice)
+
+    def test_mujoco(self):
+        try:
+            import mujoco
+        except ImportError:
+            self.skipTest('mujoco not installed')
+        m = mujoco.MjModel.from_xml_path(os.path.join(self.out, 'robot.xml'))
+        d = mujoco.MjData(m)
+        # CAD Y up -> MuJoCo Z up; origin on the floor under the base centre
+        b = lambda n: mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, n)
+        j = lambda n: mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, n)
+        mujoco.mj_forward(m, d)
+        np.testing.assert_allclose(d.xpos[b('upper')], [0, 0, 0.060], atol=1e-9)
+        np.testing.assert_allclose(d.xpos[b('fore')], [0, 0, 0.160], atol=1e-9)
+        np.testing.assert_allclose(m.jnt_axis[j('pan')], [0, 0, 1], atol=1e-9)
+        np.testing.assert_allclose(m.jnt_axis[j('lift')], [1, 0, 0], atol=1e-9)
+        np.testing.assert_allclose(m.jnt_range[j("lift")], np.radians([-90, 90]), rtol=1e-6)
+        np.testing.assert_allclose(m.jnt_range[j('grip')], [-0.006, 0])
+        # masses: printed box 20 x 100 x 20 mm at 560 kg/m3; servo as given
+        self.assertAlmostEqual(m.body_mass[b('upper')], 0.04 * 0.001 * 560, places=6)
+        base_plate = 80 * 20 * 80 * 1e-9 * 560
+        self.assertAlmostEqual(m.body_mass[b('base')], base_plate + 0.055, places=6)
+        np.testing.assert_allclose(m.body_ipos[b('upper')], [0, 0, 0.050], atol=1e-9)   # COM 50 mm above the joint
+        # keyframe: lift home 10 deg; follower obeys the equality
+        mujoco.mj_resetDataKeyframe(m, d, 0)
+        self.assertAlmostEqual(d.qpos[m.jnt_qposadr[j('lift')]], np.radians(10))
+        d.ctrl[2] = -0.005
+        for _ in range(1500):
+            mujoco.mj_step(m, d)
+        self.assertAlmostEqual(d.qpos[m.jnt_qposadr[j('grip')]], -0.005, delta=0.001)
+        self.assertAlmostEqual(d.qpos[m.jnt_qposadr[j('grip_r')]], 0.005, delta=0.001)
+
+    def test_browser_mujoco(self):
+        if not shutil.which('node'):
+            self.skipTest('node not installed')
+        r = subprocess.run(['node', os.path.join(HERE, 'check-model.mjs'), self.out], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_step(self):
+        try:
+            from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
+            from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
+            from OCP.gp import gp_Pnt
+        except ImportError:
+            self.skipTest('cadquery-ocp not installed')
+        path = os.path.join(self.tmp, 'box.step')
+        w = STEPControl_Writer()
+        w.Transfer(BRepPrimAPI_MakeBox(gp_Pnt(10, 20, 30), 10, 20, 30).Shape(), STEPControl_AsIs)
+        w.Write(path)
+        rows = c2m.read_step(path, 0.1, 0.3)
+        self.assertEqual(len(rows), 1)
+        _, _, V, F = rows[0]
+        np.testing.assert_allclose(V.min(0), [10, 20, 30], atol=1e-6)
+        np.testing.assert_allclose(V.max(0), [20, 40, 60], atol=1e-6)
+        self.assertAlmostEqual(c2m.moments(V, F)[0], 6000, places=3)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
