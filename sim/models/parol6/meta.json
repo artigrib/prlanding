@@ -1,0 +1,105 @@
+{
+  "id": "parol6",
+  "version": 1,
+  "level": "S2",
+  "name": {
+    "cs": "PAROL6",
+    "en": "PAROL6"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/base_print.msh": "meshes/base_print.msh",
+    "meshes/L1_print.msh": "meshes/L1_print.msh",
+    "meshes/L2_print.msh": "meshes/L2_print.msh",
+    "meshes/L3_print.msh": "meshes/L3_print.msh",
+    "meshes/L4_print.msh": "meshes/L4_print.msh",
+    "meshes/L5_print.msh": "meshes/L5_print.msh",
+    "meshes/L6_print.msh": "meshes/L6_print.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "joint1",
+      "actuator": "joint1",
+      "label": {
+        "cs": "Otočení základny",
+        "en": "Base rotation"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "joint2",
+      "actuator": "joint2",
+      "label": {
+        "cs": "Rameno",
+        "en": "Shoulder"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "joint3",
+      "actuator": "joint3",
+      "label": {
+        "cs": "Loket",
+        "en": "Elbow"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "joint4",
+      "actuator": "joint4",
+      "label": {
+        "cs": "Rotace předloktí",
+        "en": "Forearm roll"
+      },
+      "group": "wrist"
+    },
+    {
+      "name": "joint5",
+      "actuator": "joint5",
+      "label": {
+        "cs": "Náklon zápěstí",
+        "en": "Wrist pitch"
+      },
+      "group": "wrist"
+    },
+    {
+      "name": "joint6",
+      "actuator": "joint6",
+      "label": {
+        "cs": "Rotace příruby",
+        "en": "Flange roll"
+      },
+      "group": "wrist"
+    }
+  ],
+  "groups": [
+    {
+      "id": "arm",
+      "label": {
+        "cs": "Ruka",
+        "en": "Arm"
+      }
+    },
+    {
+      "id": "wrist",
+      "label": {
+        "cs": "Zápěstí",
+        "en": "Wrist"
+      }
+    }
+  ],
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/PCrnjak/PAROL6-ROS2-MOVEIT",
+    "authors": "Petar Crnjak, Source Robotics",
+    "license": "MIT",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/parol6-joints.json"
+  }
+}

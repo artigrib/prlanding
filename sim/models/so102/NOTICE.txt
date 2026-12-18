@@ -1,0 +1,14 @@
+SO-ARM 102 simulation model (sim/models/so102/)
+
+Source: SO-ARM 102 (follower, simulation export simulation/urdf/) by Robonine
+        https://github.com/roboninecom/SO-ARM-102 @ c5acaa513d1543d25c241ab6d157e25309b7f916
+Licence: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+Copyright (c) 2026 Robonine. The authors' simulation assets (URDF exported from their Fusion CAD, link
+meshes, inertials and joint limits) are licensed CC-BY-4.0 (LICENSING.md of the source repository);
+the hardware CAD itself is CERN-OHL-P-2.0. Design lineage: TheRobotStudio SO-ARM100/101 (Apache-2.0).
+
+Changes: converted from the authors' CAD (simulation/urdf/so_arm_102.urdf) by tools/robots-cad/cad2mjcf.py
+with tools/robots-cad/so102-joints.json: tessellated, simplified, parts grouped into links with joints
+and actuators, masses and inertias estimated from volumes, recoloured, joint limits, masses and inertias are the authors' URDF values; servo gains from the authors' MJCF (simulation/mjcf/so_arm_102.xml).
+Modified 2026-12-18 by printedrobotics.cz. This derivative is shared under the same licence, CC-BY-4.0.

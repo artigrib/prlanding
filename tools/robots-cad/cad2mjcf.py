@@ -36,8 +36,9 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 
-# MJCF colours (linear-ish sRGB like the catalogue GLBs) and effective densities [kg/m3]
-# (printed parts: PLA 1240 kg/m3 at ~45 % effective fill with walls; servo cases: measured mass / volume).
+# MJCF colours (linear-ish sRGB like the catalogue GLBs) and densities [kg/m3]. Printed materials (PRINTED) are
+# weighed as printed: solid walls of WALL thickness over the surface, the rest at FILL infill (printed_mass);
+# the others as solid at the given density (servo cases: measured mass / volume).
 MATERIALS = {
     'print': ((0.89, 0.89, 0.86), 560),
     'accent': ((0.17, 0.17, 0.16), 560),
@@ -49,6 +50,8 @@ MATERIALS = {
     'copper': ((0.72, 0.42, 0.22), 8900),
     'pcb': ((0.05, 0.22, 0.12), 1850),
 }
+PRINTED = {'print': 1240, 'accent': 1240, 'rubber': 1200}   # PLA/PETG, TPU solid densities
+WALL, FILL = 0.0016, 0.2                                      # 4 perimeters of 0.4 mm, 20 % infill
 PRINT_COLOUR = '#F2F2EE'   # the site's filament colour, as for SO-101 (meta.render.materials)
 UNITS = {'mm': 0.001, 'cm': 0.01, 'm': 1.0, 'in': 0.0254}
 SERVOS = os.path.join(HERE, 'servos.json')
@@ -328,7 +331,24 @@ def load_urdf(rules, src):
     path = os.path.join(src, rules['source']['urdf'])
     if not os.path.exists(path):
         raise RulesError(f'URDF missing: {path}')
-    root = ET.parse(path).getroot()
+    with open(path) as f:
+        text = f.read()
+    if path.endswith('.xacro'):   # enough xacro for exported descriptions: properties and ${expressions}
+        props = {'pi': math.pi}
+        for m in re.finditer(r'<xacro:property\s+name="([^"]+)"\s+value="([^"]*)"', text):
+            try:
+                props[m.group(1)] = float(eval(m.group(2), {'__builtins__': {}}, dict(props)))
+            except Exception:
+                props[m.group(1)] = m.group(2)
+        text = re.sub(r'<xacro:macro\b.*?</xacro:macro>', '', text, flags=re.S)   # macros (inertial helpers) left out
+
+        def expr(m):
+            try:
+                return repr(eval(m.group(1), {'__builtins__': {}, **vars(math)}, dict(props)))
+            except Exception:
+                return m.group(0)
+        text = re.sub(r'\$\{([^}]*)\}', expr, text)
+    root = ET.fromstring(text)
     links = {l.get('name'): l for l in root.findall('link')}
     joints = root.findall('joint')
     parent_joint = {j.find('child').get('link'): j for j in joints}
@@ -357,9 +377,14 @@ def load_urdf(rules, src):
             f = os.path.join(base, fn)
             if not os.path.exists(f) and fn.startswith('file://'):
                 f = fn[7:]
-            if not f.lower().endswith('.stl'):
-                raise RulesError(f'{name}: only STL meshes are supported in URDF input ({fn})')
-            V, F = read_stl(f)
+            if not os.path.exists(f):      # ROS packages: urdf/ and meshes/ side by side under the package root
+                f = os.path.join(base, '..', fn)
+            if f.lower().endswith('.stl'):
+                V, F = read_stl(f)
+            else:          # Collada, OBJ, ...: through trimesh (pip install trimesh pycollada)
+                import trimesh
+                mesh_ = trimesh.load(f, force='mesh')
+                V, F = np.asarray(mesh_.vertices, float), np.asarray(mesh_.faces, np.int64)
             V = V * np.array([float(x) for x in mesh.get('scale', '1 1 1').split()])
             M = pose(name) @ origin_of(vis)
             part = Part(os.path.splitext(os.path.basename(fn))[0], f'{own(name)}/{name}/{os.path.basename(fn)}', V @ M[:3, :3].T + M[:3, 3], F)
@@ -616,6 +641,16 @@ def solid_moments(V, F):
     return vol, first, C
 
 
+def area(V, F):
+    return float(np.linalg.norm(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]), axis=1).sum() / 2)
+
+
+def printed_mass(vol, surface, density, scale_m=1.0):
+    """Mass of a printed part [kg] from its volume and surface (metres): walls solid, the inside at FILL."""
+    walls = min(vol, surface * WALL / scale_m)
+    return density * (walls + FILL * (vol - walls))
+
+
 def moments(V, F):
     """Mass moments of a part (unit density): its own volume if closed, else its convex hull, else its box."""
     V, F = weld(V, F, 1e-7 * max(1e-9, float(np.ptp(V, 0).max())) + 1e-9)
@@ -785,8 +820,12 @@ def build(rules, parts, out, presets=None, inertials=None):
         m_tot, first_tot, C_tot = 0.0, np.zeros(3), np.zeros((3, 3))
         for p in mine:
             vol, first, C = moments(p.V, p.F)
-            dens = MATERIALS[p.material][1]
-            m = p.mass if p.mass is not None else dens * vol
+            if p.mass is not None:
+                m = p.mass
+            elif p.material in PRINTED:
+                m = printed_mass(vol, area(p.V, p.F), PRINTED[p.material], scale_m=1.0)
+            else:
+                m = MATERIALS[p.material][1] * vol
             k = m / vol if vol > 0 else 0
             m_tot += m
             first_tot += k * first
@@ -1050,7 +1089,8 @@ def main(argv=None):
         inertials = None
         if rules['source'].get('urdf'):
             parts, links, joints, inertials = load_urdf(rules, a.src)
-            rename = rules.get('rename', {})
+            rename = dict({'world': 'base'}, **rules.get('rename', {}))   # "world" is MuJoCo's own body
+            rules = dict(rules, rename=rename)
             for p in parts:
                 p.link = rename.get(p.link, p.link)
             inertials = {rename.get(k, k): v for k, v in inertials.items()} if rules.get('inertia', 'urdf') == 'urdf' else None

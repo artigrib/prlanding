@@ -1,0 +1,124 @@
+{
+  "id": "parol6",
+  "level": "S2",
+  "name": {
+    "cs": "PAROL6",
+    "en": "PAROL6"
+  },
+  "source": {
+    "url": "https://github.com/PCrnjak/PAROL6-ROS2-MOVEIT",
+    "commit": "e64e5a7e385f76f1717c4249023da7d553f87d3b",
+    "title": "PAROL6 description (ros_parol/src/parol6/urdf/parol6.urdf, exported from the authors' CAD)",
+    "authors": "Petar Crnjak, Source Robotics",
+    "license": "MIT",
+    "license_url": "https://opensource.org/license/mit",
+    "license_file": "LICENSE",
+    "modified": "2026-12-18",
+    "urdf": "ros_parol/src/parol6/urdf/parol6.urdf",
+    "notice": [
+      "Copyright (c) 2025 Source Robotics. The URDF, link meshes, inertials and joint limits come from the",
+      "authors' ROS 2 description (MIT). The arm's hardware CAD is published separately under CERN-OHL-S-2.0",
+      "(https://github.com/PCrnjak/PAROL6-Desktop-robot-arm); this model uses only the MIT description."
+    ],
+    "changes": "joint torques estimated by us from NEMA 17 holding torque times each joint's gear ratio with a 50 % margin (the URDF's effort 300 is a placeholder); no gripper (the description's tools are separate xacro files)"
+  },
+  "joints": [
+    {
+      "urdf": "L1",
+      "name": "joint1",
+      "servo": "stepper",
+      "torque": 3.8,
+      "kp": 80,
+      "label": {
+        "cs": "Otočení základny",
+        "en": "Base rotation"
+      },
+      "group": "arm"
+    },
+    {
+      "urdf": "L2",
+      "name": "joint2",
+      "servo": "stepper",
+      "torque": 12,
+      "kp": 250,
+      "home": -90,
+      "label": {
+        "cs": "Rameno",
+        "en": "Shoulder"
+      },
+      "group": "arm"
+    },
+    {
+      "urdf": "L3",
+      "name": "joint3",
+      "servo": "stepper",
+      "torque": 10,
+      "kp": 200,
+      "home": 180,
+      "label": {
+        "cs": "Loket",
+        "en": "Elbow"
+      },
+      "group": "arm"
+    },
+    {
+      "urdf": "L4",
+      "name": "joint4",
+      "servo": "stepper",
+      "torque": 1.6,
+      "kp": 30,
+      "armature": 0.02,
+      "label": {
+        "cs": "Rotace předloktí",
+        "en": "Forearm roll"
+      },
+      "group": "wrist"
+    },
+    {
+      "urdf": "L5",
+      "name": "joint5",
+      "servo": "stepper",
+      "torque": 1.6,
+      "kp": 30,
+      "armature": 0.02,
+      "label": {
+        "cs": "Náklon zápěstí",
+        "en": "Wrist pitch"
+      },
+      "group": "wrist"
+    },
+    {
+      "urdf": "L6",
+      "name": "joint6",
+      "servo": "stepper",
+      "torque": 4,
+      "kp": 60,
+      "home": 180,
+      "armature": 0.02,
+      "label": {
+        "cs": "Rotace příruby",
+        "en": "Flange roll"
+      },
+      "group": "wrist"
+    }
+  ],
+  "groups": [
+    {
+      "id": "arm",
+      "label": {
+        "cs": "Ruka",
+        "en": "Arm"
+      }
+    },
+    {
+      "id": "wrist",
+      "label": {
+        "cs": "Zápěstí",
+        "en": "Wrist"
+      }
+    }
+  ],
+  "mesh": {
+    "faces": 6000
+  }
+}
