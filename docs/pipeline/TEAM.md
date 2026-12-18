@@ -30,3 +30,12 @@ Owners of these paths: no area of the pipeline plan; the changes keep behaviour 
 - `.github/workflows/robots-cad.yml` (new file, A's `site-tests.yml` untouched): the converter self-test, only on
   changes in `tools/robots-cad/**` and `sim/core/**`.
 - `docs/pipeline/sim-models.md` (E): one paragraph linking the converter doc. No change to the contract.
+
+## 2026-12-18 · F3 (lab and desk models) · UC2 part export
+
+- `tools/lab-cad/uc2_glb.py` (catalogue model build script, no owner area): new optional `--stl <dir>` that also writes
+  each placed part as an STL in the assembly frame. It is the input of `tools/robots-cad/uc2-joints.json`, so the sim
+  model and the catalogue GLB share one assembly. Without the flag the GLB output is unchanged.
+- `tools/lab-cad/openflexure/ofm_assembly.scad`: two new PART values, `main_body_stage` and `main_body_frame`, that
+  cut the one-piece main body by a box around the XY stage so the sim model can move the stage. Existing PART values
+  and the catalogue GLB are unchanged.
