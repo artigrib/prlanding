@@ -1,0 +1,261 @@
+{
+ "id": "osr",
+ "level": "S2",
+ "name": {
+  "cs": "Open Source Rover",
+  "en": "Open Source Rover"
+ },
+ "source": {
+  "url": "https://github.com/nasa-jpl/osr-rover-code",
+  "commit": "faa36b9",
+  "title": "JPL Open Source Rover (Gazebo description, ROS/osr_gazebo)",
+  "authors": "NASA Jet Propulsion Laboratory / California Institute of Technology and OSR contributors",
+  "license": "Apache-2.0",
+  "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "license_file": "LICENSE.txt",
+  "modified": "2026-12-18",
+  "notice": [
+   "Copyright 2018 California Institute of Technology. Government Sponsorship Acknowledged."
+  ],
+  "urdf": "ROS/osr_gazebo/urdf/osr.urdf.xacro",
+  "xacro": {
+   "args": {
+    "collision": "simple"
+   },
+   "packages": {
+    "osr_gazebo": "ROS/osr_gazebo"
+   }
+  },
+  "changes": "expanded with xacro (collision:=simple); the rocker pivots, fixed in the Gazebo description, are free hinges again, coupled left to right as by the rover's differential bar; corner steering and six wheel drives as velocity and position actuators; masses are our estimates per part (about 14 kg in total, body with batteries and electronics 4.5 kg, each wheel with its motor 0.55 kg) because the Gazebo description's inertials add up to 42 kg"
+ },
+ "joints": [
+  {
+   "urdf": "rocker_bogie_joint_L_1",
+   "name": "rocker_l",
+   "type": "hinge",
+   "urdf_axis": [
+    0,
+    1,
+    0
+   ],
+   "range": [
+    -30,
+    30
+   ],
+   "passive": true,
+   "damping": 0.2
+  },
+  {
+   "urdf": "rocker_bogie_joint_R_1",
+   "name": "rocker_r",
+   "type": "hinge",
+   "urdf_axis": [
+    0,
+    1,
+    0
+   ],
+   "range": [
+    -30,
+    30
+   ],
+   "follow": {
+    "joint": "rocker_l",
+    "ratio": -1
+   }
+  },
+  {
+   "urdf": "rocker_bogie_joint_L_2",
+   "name": "bogie_l",
+   "passive": true,
+   "damping": 0.1
+  },
+  {
+   "urdf": "rocker_bogie_joint_R_2",
+   "name": "bogie_r",
+   "passive": true,
+   "damping": 0.1
+  },
+  {
+   "urdf": "front_wheel_joint_L",
+   "name": "steer_fl",
+   "servo": {
+    "torque": 3.0,
+    "kp": 40,
+    "kv": 1.0,
+    "damping": 0.5,
+    "armature": 0.01,
+    "frictionloss": 0.05
+   },
+   "steer": true,
+   "range": [
+    -40,
+    40
+   ]
+  },
+  {
+   "urdf": "front_wheel_joint_R",
+   "name": "steer_fr",
+   "servo": {
+    "torque": 3.0,
+    "kp": 40,
+    "kv": 1.0,
+    "damping": 0.5,
+    "armature": 0.01,
+    "frictionloss": 0.05
+   },
+   "steer": true,
+   "range": [
+    -40,
+    40
+   ]
+  },
+  {
+   "urdf": "rear_wheel_joint_L",
+   "name": "steer_rl",
+   "servo": {
+    "torque": 3.0,
+    "kp": 40,
+    "kv": 1.0,
+    "damping": 0.5,
+    "armature": 0.01,
+    "frictionloss": 0.05
+   },
+   "steer": -1,
+   "range": [
+    -40,
+    40
+   ]
+  },
+  {
+   "urdf": "rear_wheel_joint_R",
+   "name": "steer_rr",
+   "servo": {
+    "torque": 3.0,
+    "kp": 40,
+    "kv": 1.0,
+    "damping": 0.5,
+    "armature": 0.01,
+    "frictionloss": 0.05
+   },
+   "steer": -1,
+   "range": [
+    -40,
+    40
+   ]
+  },
+  {
+   "urdf": "front_wheel_joint_left",
+   "name": "wheel_front_left",
+   "wheel": "left",
+   "torque": 2.5
+  },
+  {
+   "urdf": "front_wheel_joint_right",
+   "name": "wheel_front_right",
+   "wheel": "right",
+   "torque": 2.5
+  },
+  {
+   "urdf": "middle_wheel_joint_left",
+   "name": "wheel_middle_left",
+   "wheel": "left",
+   "torque": 2.5
+  },
+  {
+   "urdf": "middle_wheel_joint_right",
+   "name": "wheel_middle_right",
+   "wheel": "right",
+   "torque": 2.5
+  },
+  {
+   "urdf": "rear_wheel_joint_left",
+   "name": "wheel_rear_left",
+   "wheel": "left",
+   "torque": 2.5
+  },
+  {
+   "urdf": "rear_wheel_joint_right",
+   "name": "wheel_rear_right",
+   "wheel": "right",
+   "torque": 2.5
+  }
+ ],
+ "materials": [
+  [
+   "/wheel\\.stl",
+   "rubber"
+  ],
+  [
+   "wheel_link_left_2|wheel_middle_left",
+   "accent"
+  ],
+  [
+   "body\\.stl|box_link|arm\\.stl|rockerbogie|body_axis|turn_",
+   "metal"
+  ]
+ ],
+ "drive": {
+  "speed": 6,
+  "steer_max": 35
+ },
+ "view": {
+  "target": [
+   0,
+   0,
+   0.15
+  ],
+  "distance": 1.6,
+  "azimuth": 35,
+  "elevation": 20,
+  "follow": "base_footprint"
+ },
+ "mesh": {
+  "faces": 2500
+ },
+ "free": {
+  "height": 0.005
+ },
+ "inertia": "cad",
+ "masses": [
+  [
+   "body\\.stl",
+   4.5
+  ],
+  [
+   "box_link",
+   0.3
+  ],
+  [
+   "arm\\.stl",
+   0.2
+  ],
+  [
+   "turn_",
+   0.2
+  ],
+  [
+   "body_axis",
+   0.3
+  ],
+  [
+   "rockerbogie_middle",
+   1.0
+  ],
+  [
+   "rockerbogie_front",
+   0.6
+  ],
+  [
+   "wheel_link_left_2",
+   0.35
+  ],
+  [
+   "wheel_middle_left",
+   0.2
+  ],
+  [
+   "/wheel\\.stl",
+   0.55
+  ]
+ ]
+}

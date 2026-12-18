@@ -10,6 +10,7 @@ import { load, modelIds } from './sim-node.mjs';
 // robots with meta.drive: the forward direction in model coordinates at the start pose
 const DRIVEN = {
   lizard: { forward: [0, -1] },
+  osr: { forward: [1, 0], min: 0.4 },
   lekiwi: { forward: [1, 0], strafe: true, min: 0.3 },   // omni base: STS3215 wheels, about 0.2 m/s
   xle: { forward: [1, 0], skid: true },   // two wheels; the authors' URDF lets the cart rest on its base box
 };
