@@ -168,12 +168,7 @@
     "drive": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "left",
-        "right",
-        "speed"
-      ],
-      "description": "Driving with W/S/A/D or the left stick (S2/S3 only). Differential: left = speed*(fwd-turn), right = speed*(fwd+turn). With steer: wheels get speed*fwd, steer actuators turn*max.",
+      "description": "Driving with W/S/A/D (Q/E strafe on omni bases) or the gamepad (S2/S3 only). Either left+right (differential; with steer: steered) or omni (holonomic). Differential: left = speed*(fwd-turn), right = speed*(fwd+turn). With steer: wheels get speed*fwd, steer actuators turn*max. Omni: wheel = speed*(dir.(fwd, strafe) + turn*(pos x dir)_z/|pos|), scaled so no wheel exceeds speed.",
       "properties": {
         "left": {
           "type": "array",
@@ -218,8 +213,85 @@
               "description": "Max steering angle, rad."
             }
           }
+        },
+        "omni": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "actuator",
+              "dir",
+              "pos"
+            ],
+            "properties": {
+              "actuator": {
+                "type": "string",
+                "description": "Velocity actuator of the wheel."
+              },
+              "dir": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Rolling direction in the body frame (start pose) for a positive wheel speed."
+              },
+              "pos": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Wheel contact point in the body frame, m."
+              }
+            }
+          },
+          "description": "Omni wheels of a holonomic base, instead of left/right."
         }
-      }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "left",
+            "right",
+            "speed"
+          ],
+          "not": {
+            "required": [
+              "omni"
+            ]
+          }
+        },
+        {
+          "required": [
+            "omni",
+            "speed"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "left"
+                ]
+              },
+              {
+                "required": [
+                  "right"
+                ]
+              },
+              {
+                "required": [
+                  "steer"
+                ]
+              }
+            ]
+          }
+        }
+      ]
     },
     "source": {
       "type": "object",

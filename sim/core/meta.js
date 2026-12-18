@@ -10,12 +10,16 @@ const TOP = ['id', 'version', 'level', 'name', 'page', 'model', 'files', 'keyfra
 const JOINT = ['name', 'actuator', 'label', 'group', 'grip'];
 const RENDER = ['materials', 'hideBodies', 'floor'];
 const VIEW = ['target', 'distance', 'azimuth', 'elevation', 'follow'];
-const DRIVE = ['left', 'right', 'speed', 'steer'];
+const DRIVE = ['left', 'right', 'omni', 'speed', 'steer'];
 const SOURCE = ['cad', 'authors', 'license', 'notice', 'joints'];
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 const isStr = (v) => typeof v === 'string' && v.length > 0;
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+
+/** Every actuator a drive block names. */
+export const driveActuators = (dr) => [...(dr.left || []), ...(dr.right || []), ...((dr.steer && dr.steer.actuators) || []),
+  ...(Array.isArray(dr.omni) ? dr.omni.map((w) => w && w.actuator).filter(Boolean) : [])];
 
 /** Pick the language of a {cs, en} text. */
 export const tr = (t, lang) => (t && (t[lang] || t.cs)) || '';
@@ -107,7 +111,18 @@ export function validateMeta(meta, folder) {
     else {
       extra(dr, DRIVE, 'drive');
       if (meta.level === 'S1') err.push('drive needs physics (level S2 or S3)');
-      if (!list(dr.left) || !list(dr.right)) err.push('drive.left / drive.right: non-empty lists of velocity actuators');
+      const vec2 = (v) => Array.isArray(v) && v.length === 2 && v.every(isNum);
+      if (dr.omni !== undefined) {
+        if (dr.left !== undefined || dr.right !== undefined || dr.steer !== undefined) err.push('drive: omni replaces left/right/steer');
+        if (!Array.isArray(dr.omni) || dr.omni.length < 3) err.push('drive.omni: at least three wheels');
+        else dr.omni.forEach((w, i) => {
+          if (!isObj(w)) { err.push(`drive.omni[${i}]: object`); return; }
+          extra(w, ['actuator', 'dir', 'pos'], `drive.omni[${i}]`);
+          if (!isStr(w.actuator)) err.push(`drive.omni[${i}].actuator: velocity actuator`);
+          if (!vec2(w.dir) || !Math.hypot(...w.dir)) err.push(`drive.omni[${i}].dir: [x, y], not zero`);
+          if (!vec2(w.pos) || !Math.hypot(...w.pos)) err.push(`drive.omni[${i}].pos: [x, y] in m, not the centre`);
+        });
+      } else if (!list(dr.left) || !list(dr.right)) err.push('drive.left / drive.right: non-empty lists of velocity actuators (or drive.omni)');
       if (!(isNum(dr.speed) && dr.speed > 0)) err.push('drive.speed: max wheel speed > 0 (rad/s)');
       if (dr.steer !== undefined) {
         if (!isObj(dr.steer)) err.push('drive.steer: object');
@@ -118,7 +133,7 @@ export function validateMeta(meta, folder) {
         }
       }
       const panel = new Set((meta.joints || []).map((j) => j && j.actuator).filter(Boolean));
-      for (const a of [...(dr.left || []), ...(dr.right || []), ...((dr.steer && dr.steer.actuators) || [])]) if (panel.has(a)) err.push(`drive: actuator "${a}" is also a panel joint's actuator`);
+      for (const a of driveActuators(dr)) if (panel.has(a)) err.push(`drive: actuator "${a}" is also a panel joint's actuator`);
     }
   }
   if (!isObj(meta.source)) err.push('source: {cad, authors, license, notice}');
@@ -162,7 +177,7 @@ export function checkModel(meta, mj, m) {
   if (meta.view && meta.view.follow && id('mjOBJ_BODY', meta.view.follow) < 0) err.push(`view.follow: body "${meta.view.follow}" is not in the MJCF`);
   if (meta.drive) {
     const dr = meta.drive;
-    const acts = [...(dr.left || []), ...(dr.right || []), ...((dr.steer && dr.steer.actuators) || [])];
+    const acts = driveActuators(dr);
     for (const a of acts) {
       const ai = id('mjOBJ_ACTUATOR', a);
       if (ai < 0) err.push(`drive: actuator "${a}" is not in the MJCF`);
