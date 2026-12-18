@@ -1,0 +1,141 @@
+{
+  "id": "so101",
+  "version": 1,
+  "level": "S3",
+  "name": {
+    "cs": "SO-101",
+    "en": "SO-101"
+  },
+  "page": "/sim/so101/",
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "so101.xml": "../../so101/model/so101.xml",
+    "assets/base_motor_holder_so101_v1.msh": "../../so101/model/assets/base_motor_holder_so101_v1.msh",
+    "assets/base_so101_v2.msh": "../../so101/model/assets/base_so101_v2.msh",
+    "assets/motor_holder_so101_base_v1.msh": "../../so101/model/assets/motor_holder_so101_base_v1.msh",
+    "assets/motor_holder_so101_wrist_v1.msh": "../../so101/model/assets/motor_holder_so101_wrist_v1.msh",
+    "assets/moving_jaw_so101_gripper_part0_v1.msh": "../../so101/model/assets/moving_jaw_so101_gripper_part0_v1.msh",
+    "assets/moving_jaw_so101_gripper_part1_v1.msh": "../../so101/model/assets/moving_jaw_so101_gripper_part1_v1.msh",
+    "assets/moving_jaw_so101_v1.msh": "../../so101/model/assets/moving_jaw_so101_v1.msh",
+    "assets/rotation_pitch_so101_v1.msh": "../../so101/model/assets/rotation_pitch_so101_v1.msh",
+    "assets/sts3215_03a_no_horn_v1.msh": "../../so101/model/assets/sts3215_03a_no_horn_v1.msh",
+    "assets/sts3215_03a_v1.msh": "../../so101/model/assets/sts3215_03a_v1.msh",
+    "assets/under_arm_so101_v1.msh": "../../so101/model/assets/under_arm_so101_v1.msh",
+    "assets/upper_arm_so101_v1.msh": "../../so101/model/assets/upper_arm_so101_v1.msh",
+    "assets/waveshare_mounting_plate_so101_v2.msh": "../../so101/model/assets/waveshare_mounting_plate_so101_v2.msh",
+    "assets/wrist_roll_follower_so101_camera_mount.msh": "../../so101/model/assets/wrist_roll_follower_so101_camera_mount.msh",
+    "assets/wrist_roll_follower_so101_gripper_part0_v1.msh": "../../so101/model/assets/wrist_roll_follower_so101_gripper_part0_v1.msh",
+    "assets/wrist_roll_follower_so101_v1.msh": "../../so101/model/assets/wrist_roll_follower_so101_v1.msh",
+    "assets/wrist_roll_pitch_so101_v2.msh": "../../so101/model/assets/wrist_roll_pitch_so101_v2.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "shoulder_pan",
+      "actuator": "shoulder_pan",
+      "label": {
+        "cs": "Otočení základny",
+        "en": "Base rotation"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "shoulder_lift",
+      "actuator": "shoulder_lift",
+      "label": {
+        "cs": "Rameno",
+        "en": "Shoulder"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "elbow_flex",
+      "actuator": "elbow_flex",
+      "label": {
+        "cs": "Loket",
+        "en": "Elbow"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "wrist_flex",
+      "actuator": "wrist_flex",
+      "label": {
+        "cs": "Zápěstí – náklon",
+        "en": "Wrist pitch"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "wrist_roll",
+      "actuator": "wrist_roll",
+      "label": {
+        "cs": "Zápěstí – rotace",
+        "en": "Wrist roll"
+      },
+      "group": "hand"
+    },
+    {
+      "name": "gripper",
+      "actuator": "gripper",
+      "label": {
+        "cs": "Chapadlo",
+        "en": "Gripper"
+      },
+      "group": "hand",
+      "grip": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "arm",
+      "label": {
+        "cs": "Ruka",
+        "en": "Arm"
+      }
+    },
+    {
+      "id": "hand",
+      "label": {
+        "cs": "Zápěstí a chapadlo",
+        "en": "Wrist and gripper"
+      }
+    }
+  ],
+  "view": {
+    "target": [
+      0.15,
+      0.0,
+      0.1
+    ],
+    "distance": 0.75,
+    "azimuth": -140,
+    "elevation": 30
+  },
+  "render": {
+    "materials": {
+      "base_motor_holder_so101_v1_material": "#F2F2EE",
+      "base_so101_v2_material": "#F2F2EE",
+      "waveshare_mounting_plate_so101_v2_material": "#F2F2EE",
+      "motor_holder_so101_base_v1_material": "#F2F2EE",
+      "rotation_pitch_so101_v1_material": "#F2F2EE",
+      "upper_arm_so101_v1_material": "#F2F2EE",
+      "under_arm_so101_v1_material": "#F2F2EE",
+      "motor_holder_so101_wrist_v1_material": "#F2F2EE",
+      "wrist_roll_pitch_so101_v2_material": "#F2F2EE",
+      "wrist_roll_follower_so101_v1_material": "#F2F2EE",
+      "moving_jaw_so101_v1_material": "#F2F2EE"
+    },
+    "hideBodies": [
+      "camera_mount"
+    ],
+    "floor": true
+  },
+  "source": {
+    "cad": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101",
+    "authors": "The Robot Studio (SO-ARM100/SO-101), MuJoCo Menagerie contributors",
+    "license": "Apache-2.0",
+    "notice": "NOTICE.txt"
+  }
+}
