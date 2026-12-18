@@ -269,9 +269,10 @@ END-ISO-10303-21;
         np.testing.assert_allclose(m.jnt_range[j("lift")], np.radians([-90, 90]), rtol=1e-6)
         np.testing.assert_allclose(m.jnt_range[j('grip')], [-0.006, 0])
         # masses: printed box 20 x 100 x 20 mm at 560 kg/m3; servo as given
-        self.assertAlmostEqual(m.body_mass[b('upper')], 0.04 * 0.001 * 560, places=6)
-        self.assertAlmostEqual(m.body_mass[b('fore')], 16 * 16 * 80 * 1e-9 * 560 + 0.01, places=6)   # + camera stand-in
-        base_plate = 80 * 20 * 80 * 1e-9 * 560
+        pm = lambda x, y, z: 1240 * (min(1, 2 * (x * y + y * z + x * z) * 1.6 / (x * y * z)) * (1 - 0.2) + 0.2) * x * y * z * 1e-9
+        self.assertAlmostEqual(m.body_mass[b('upper')], pm(20, 100, 20), places=6)                # walls + 20 % infill
+        self.assertAlmostEqual(m.body_mass[b('fore')], pm(16, 80, 16) + 0.01, places=6)          # + camera stand-in
+        base_plate = pm(80, 20, 80)
         self.assertAlmostEqual(m.body_mass[b('base')], base_plate + 0.055, places=6)
         np.testing.assert_allclose(m.body_ipos[b('upper')], [0, 0, 0.050], atol=1e-9)   # COM 50 mm above the joint
         # keyframe: lift home 10 deg; follower obeys the equality
