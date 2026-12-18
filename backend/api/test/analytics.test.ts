@@ -210,7 +210,9 @@ const rec = (over: Partial<EventRecord> = {}): EventRecord => ({
 test('NdjsonSink appends one file per UTC day and prunes old files', async () => {
   const d = join(dir, 'events');
   const old = join(d, 'events-2020-01-01.ndjson');
-  const sink = new NdjsonSink({ dir: d, flushMs: 0, retentionDays: 30, log: () => {} });
+  // retention counts from the real clock: keep the fixed NOW days, prune the 2020 file
+  const retentionDays = Math.ceil((Date.now() - NOW) / 86_400_000) + 30;
+  const sink = new NdjsonSink({ dir: d, flushMs: 0, retentionDays, log: () => {} });
   sink.write([rec(), rec({ received_at: NOW + 86_400_000, seq: 2 })]);
   await sink.flush();
   writeFileSync(old, '{}\n');

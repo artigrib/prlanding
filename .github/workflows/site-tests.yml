@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build-check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +31,7 @@ jobs:
         run: git diff --exit-code && test -z "$(git status --porcelain)"
 
   arena:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     defaults:
       run:
@@ -52,7 +52,7 @@ jobs:
         run: node --test tests/*.test.mjs
 
   mujoco-vendor:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     defaults:
       run:
@@ -69,7 +69,7 @@ jobs:
         run: npm run check
 
   hf-space:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -82,7 +82,7 @@ jobs:
         run: node tools/hf/check-imports.mjs dist-hf
 
   so101-unit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -108,7 +108,7 @@ jobs:
     # the measurement depends on, so the re-measurement runs only when one of those files changes: the modules that
     # tools/profiles.mjs and tests/profiles.test.mjs import (transitively), the scene, model and MuJoCo files they
     # load, and the profiles. tests/profiles.test.mjs checks that this list covers the import closure.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -137,7 +137,7 @@ jobs:
 
   bench-mock:
     # PR-Bench CONTROL harness with mock models only: no network, no keys (CI refuses real models)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -154,7 +154,7 @@ jobs:
   sil-smoke:
     # SO-101 software in the loop: start the headless virtual arm (MuJoCo WASM + emulated STS3215 bus on a pty)
     # and drive it with the Feetech Python SDK that LeRobot uses. Full LeRobot runs are documented, not run in CI.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -184,7 +184,7 @@ jobs:
         run: cat "$RUNNER_TEMP/runner.log" "$RUNNER_TEMP/runner-cam.log" || true
 
   smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -206,7 +206,7 @@ jobs:
         run: node tools/hf/build-space.mjs && node tests/smoke-space.mjs
 
   backend:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -232,7 +232,7 @@ jobs:
       - run: ${{ matrix.test }}
 
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
