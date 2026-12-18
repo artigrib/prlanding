@@ -1,0 +1,392 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "bhl",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD prices in estimates converted at 1 EUR = 1.17 USD (assumption).",
+  "source": "Parts from the paper 'Demonstrating Berkeley Humanoid Lite' (Table III, US prices, total $4,312) and the project's actuator BOM sheet. Shop pages opened 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CC-BY-SA-4.0",
+   "sw": "MIT",
+   "status": "verified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/HybridRobotics/berkeley-humanoid-lite/blob/main/README.md"
+   ]
+  },
+  "project": {
+   "name": "Berkeley Humanoid Lite",
+   "author": "Hybrid Robotics, UC Berkeley",
+   "url": "https://github.com/HybridRobotics/berkeley-humanoid-lite",
+   "licence": "MIT (code), CC BY-SA 4.0 (other assets)",
+   "bom": "https://docs.google.com/spreadsheets/d/1AQEHcH_nPkXYfor2-h7bwNIUMmsePtAm53epnsWgZXc/edit?usp=sharing"
+  }
+ },
+ "suppliers": [
+  "digikey",
+  "tinytronics",
+  "rotorama",
+  "aliexpress",
+  "bambulab",
+  "prusa",
+  "craftcloud"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "robot": {
+   "name": "Berkeley Humanoid Lite (22 actuators, 2 grippers)",
+   "name_cs": "Berkeley Humanoid Lite (22 pohonů, 2 chapadla)",
+   "print_units": 1,
+   "print_grams": 7000,
+   "lines": [
+    {
+     "component": "bhl.m6512",
+     "qty": 10,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.m5010",
+     "qty": 12,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.esc",
+     "qty": 22,
+     "source": "digikey"
+    },
+    {
+     "component": "bhl.enc",
+     "qty": 22,
+     "source": "tinytronics"
+    },
+    {
+     "component": "bhl.acthw",
+     "qty": 22,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.pc",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.can",
+     "qty": 4,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.hub",
+     "qty": 2,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.imu",
+     "qty": 1,
+     "source": "digikey"
+    },
+    {
+     "component": "bhl.bat",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "bhl.checker",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "bhl.grip",
+     "qty": 2,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.extr",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.misc",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://berkeley-humanoid-lite.gitbook.io/docs/releases",
+   "note": "Gearboxes and body in PLA; the paper budgets $200 for printed parts. About 7 kg is our estimate.",
+   "note_cs": "Převodovky i tělo z PLA; článek počítá s 200 USD za tištěné díly. Asi 7 kg je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    400,
+    900
+   ],
+   "status": "estimate",
+   "eta_days": [
+    10,
+    25
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 robot (estimate)",
+   "line_name_cs": "Tištěné díly, 1 robot (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering iron, heat-set insert tip, crimping tool",
+   "name_cs": "Páječka, hrot na zalisování vložek, krimpovací kleště",
+   "required": true
+  },
+  {
+   "id": "drivers",
+   "name": "Hex keys, screwdrivers, bearing press or vice",
+   "name_cs": "Imbusy, šroubováky, lis na ložiska nebo svěrák",
+   "required": true
+  },
+  {
+   "id": "stlink",
+   "name": "ST-Link (on the ESC board) and a PC with Ubuntu to flash and calibrate the drivers",
+   "name_cs": "ST-Link (na desce ESC) a PC s Ubuntu na nahrání a kalibraci driverů",
+   "required": true
+  },
+  {
+   "id": "psu",
+   "name": "Bench power supply 24 V with current limit",
+   "name_cs": "Laboratorní zdroj 24 V s omezením proudu",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PLA (the paper used a Bambu Lab printer)",
+   "name_cs": "3D tiskárna na PLA (v článku Bambu Lab)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://berkeley-humanoid-lite.gitbook.io/docs",
+   "en": "https://berkeley-humanoid-lite.gitbook.io/docs"
+  },
+  "guide_label": "Berkeley Humanoid Lite documentation",
+  "printer_h_per_unit": 250,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Print clean-up, inserts",
+    "name_cs": "Začištění výtisků, vložky",
+    "h_per_unit": [
+     6,
+     10
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Build 22 actuators (gearbox, motor, encoder, driver)",
+    "name_cs": "Stavba 22 pohonů (převodovka, motor, enkodér, driver)",
+    "h": [
+     25,
+     45
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Flash and calibrate the drivers, CAN wiring",
+    "name_cs": "Nahrání a kalibrace driverů, kabeláž CAN",
+    "h": [
+     6,
+     12
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Legs, arms, torso, grippers",
+    "name_cs": "Nohy, ruce, trup, chapadla",
+    "h": [
+     10,
+     20
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "Mini PC set-up, first standing and walking",
+    "name_cs": "Nastavení mini PC, první stání a chůze",
+    "h": [
+     6,
+     15
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "esc",
+   "name": "22× B-G431B-ESC1 driver boards",
+   "name_cs": "22× desky driverů B-G431B-ESC1",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://berkeley-humanoid-lite.gitbook.io/docs",
+    "label": "Documentation",
+    "label_cs": "dokumentace"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "est",
+   "level": "info",
+   "title": "Many lines are our estimate",
+   "title_cs": "Mnoho řádků je náš odhad",
+   "text": "Motors, mini PC, CAN adapters, hubs, grippers, extrusions and small parts are priced from the paper's US prices (total $4,312) or the actuator BOM sheet, which link Amazon and Taobao. We found no EU shop page we could open for them.",
+   "text_cs": "Motory, mini PC, adaptéry CAN, huby, chapadla, profily a drobné díly jsou oceněny podle amerických cen z článku (celkem 4 312 USD) nebo tabulky BOM pohonu, která odkazuje na Amazon a Taobao. Stránku obchodu v EU, kterou bychom otevřeli, jsme pro ně nenašli."
+  },
+  {
+   "id": "esc",
+   "level": "verify",
+   "title": "Driver price is far above the BOM",
+   "title_cs": "Cena driveru je výrazně nad BOM",
+   "text": "DigiKey shows the B-G431B-ESC1 at about 1,077 CZK with VAT, while the project BOM lists $18.97. Check other distributors before buying 22.",
+   "text_cs": "DigiKey uvádí B-G431B-ESC1 asi za 1 077 Kč s DPH, BOM projektu 18,97 USD. Před nákupem 22 kusů porovnejte jiné distributory."
+  }
+ ],
+ "safety": [
+  {
+   "id": "lipo",
+   "title": "6S LiPo and strong motors",
+   "title_cs": "LiPo 6S a silné motory",
+   "text": "Charge under supervision, keep a power cut-off within reach, and test actuators with a current-limited supply before the battery.",
+   "text_cs": "Nabíjejte pod dohledem, mějte vypínač napájení na dosah a pohony testujte nejdřív ze zdroje s omezením proudu, až potom z baterie."
+  }
+ ],
+ "components": [
+  {
+   "id": "bhl.m6512",
+   "part": "mad-m6c12-150kv",
+   "group": "Actuators",
+   "role": "Motors of the 10 large (6512) actuators",
+   "role_cs": "Motory 10 velkých pohonů (6512)"
+  },
+  {
+   "id": "bhl.m5010",
+   "part": "bldc-5010-drone-motor",
+   "group": "Actuators",
+   "role": "Motors of the 12 small (5010) actuators",
+   "role_cs": "Motory 12 malých pohonů (5010)"
+  },
+  {
+   "id": "bhl.esc",
+   "part": "b-g431b-esc1",
+   "group": "Actuators",
+   "role": "One driver per actuator",
+   "role_cs": "Jeden driver na pohon"
+  },
+  {
+   "id": "bhl.enc",
+   "part": "as5600-encoder-module",
+   "group": "Actuators",
+   "role": "One encoder per actuator",
+   "role_cs": "Jeden enkodér na pohon"
+  },
+  {
+   "id": "bhl.acthw",
+   "part": "bhl-actuator-hardware",
+   "group": "Actuators",
+   "role": "Bearings and hardware per actuator",
+   "role_cs": "Ložiska a drobné díly na pohon"
+  },
+  {
+   "id": "bhl.pc",
+   "part": "mini-pc-intel-n95",
+   "group": "Electronics",
+   "role": "Onboard computer",
+   "role_cs": "Palubní počítač"
+  },
+  {
+   "id": "bhl.can",
+   "part": "usb-can-adapter",
+   "group": "Electronics",
+   "role": "One CAN bus per limb",
+   "role_cs": "Jedna sběrnice CAN na končetinu"
+  },
+  {
+   "id": "bhl.hub",
+   "part": "usb-hub-4-port",
+   "group": "Electronics",
+   "role": "USB hubs",
+   "role_cs": "USB huby"
+  },
+  {
+   "id": "bhl.imu",
+   "part": "adafruit-bno085-imu",
+   "group": "Electronics",
+   "role": "Balance (IMU)",
+   "role_cs": "Rovnováha (IMU)"
+  },
+  {
+   "id": "bhl.bat",
+   "part": "lipo-6s-4500-xt90",
+   "group": "Power",
+   "role": "Battery",
+   "role_cs": "Baterie"
+  },
+  {
+   "id": "bhl.checker",
+   "part": "lipo-checker-1-8s",
+   "group": "Power",
+   "role": "Cell voltage checker",
+   "role_cs": "Kontrola napětí článků"
+  },
+  {
+   "id": "bhl.grip",
+   "part": "bhl-gripper-parts",
+   "group": "Hardware",
+   "role": "Grippers",
+   "role_cs": "Chapadla"
+  },
+  {
+   "id": "bhl.extr",
+   "part": "bhl-aluminium-extrusions",
+   "group": "Hardware",
+   "role": "Leg and torso profiles",
+   "role_cs": "Profily nohou a trupu"
+  },
+  {
+   "id": "bhl.misc",
+   "part": "bhl-misc-parts",
+   "group": "Hardware",
+   "role": "Wiring, power distribution, screws",
+   "role_cs": "Kabeláž, rozvod napájení, šrouby"
+  }
+ ]
+}

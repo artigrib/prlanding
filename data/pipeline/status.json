@@ -5,11 +5,11 @@
     "robots": 28,
     "card": 28,
     "model": 28,
-    "components": 11,
-    "plan": 11,
+    "components": 12,
+    "plan": 12,
     "guide": 1,
     "sim_at_target": 3,
-    "components_base_schema": 11,
+    "components_base_schema": 12,
     "done": 2
   },
   "robots": [
@@ -447,12 +447,29 @@
       "card": true,
       "licence": null,
       "model": true,
-      "components": false,
-      "component_map": null,
-      "plan": false,
+      "components": true,
+      "component_map": {
+        "file": "data/components/bhl.json",
+        "schema": "base",
+        "rows": 14,
+        "buyable_rows": 14,
+        "verified_rows": 5,
+        "verified_share": 0.36,
+        "sources": {
+          "total": 14,
+          "verified": 5,
+          "carried": 0,
+          "unverified": 0,
+          "estimate": 9,
+          "other": 0
+        },
+        "oldest_checked": "2026-12-18",
+        "newest_checked": "2026-12-18"
+      },
+      "plan": true,
       "plan_pages": {
-        "cs": false,
-        "en": false
+        "cs": true,
+        "en": true
       },
       "sim": "S0",
       "sim_target": "S2",
@@ -460,8 +477,8 @@
       "guide": false,
       "device": false,
       "done": {
-        "components": false,
-        "plan": false,
+        "components": true,
+        "plan": true,
         "sim": false
       }
     },

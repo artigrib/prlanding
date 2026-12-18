@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "adafruit-bno085-imu",
+ "name": "Adafruit BNO085 9-DOF IMU breakout (4754)",
+ "name_cs": "Modul IMU Adafruit BNO085, 9 os (4754)",
+ "specs": {
+  "mpn": "4754",
+  "chip": "BNO085"
+ },
+ "sources": [
+  {
+   "id": "digikey",
+   "supplier": "digikey",
+   "label": "DigiKey",
+   "url": "https://www.digikey.cz/en/products/detail/adafruit-industries-llc/4754/13426653",
+   "price": 796.14,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (7,187 pcs)",
+   "eta_days": [
+    2,
+    5
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price with Czech VAT (657.97 CZK without VAT).",
+   "note_cs": "Cena s DPH (657,97 Kč bez DPH)."
+  }
+ ]
+}
