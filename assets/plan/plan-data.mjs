@@ -40,7 +40,8 @@ export function resolveRobot(map, parts, suppliers) {
   for (const k of (map.kits || [])) used.add(k.seller);
   for (const k of ((map.printing || {}).service || {}).sources || []) used.add(k);
   for (const k of used) if (k && !(map.suppliers || []).includes(k)) errors.push(`suppliers: "${k}" is used by ${R} but not listed in its "suppliers"`);
-  const { $schema, ...rest } = map;   // eslint-disable-line no-unused-vars
+  // page copy (map.page) is for the page generator (assets/plan/plan-page.mjs), not part of the plan data
+  const { $schema, page, ...rest } = map;   // eslint-disable-line no-unused-vars
   return { data: { ...rest, suppliers: sup, components }, errors };
 }
 

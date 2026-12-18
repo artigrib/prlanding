@@ -15,3 +15,10 @@ The robot maps now point to a shared parts library, so everything that read sour
 - `tools/build.mjs`: besides the plan block, `SO101` (build-time and screw tokens, home hero) now comes from the resolved data.
 
 Owners of these paths: no area of the pipeline plan; the changes keep behaviour and tests as they were.
+
+## 2026-12-18 · B · plan pages generated from data
+
+- `tools/content/plan.{cs,en}.html` and `tools/content/plan-svrn.{cs,en}.html` are removed: their copy moved to the
+  `page` block of `data/components/so101.json` / `svrn.json`, and `assets/plan/plan-page.mjs` generates the page for
+  every map. In `tools/build.mjs` the CONTENT list gets one plan entry per map and `contentPage()` accepts a generated
+  source (`gen`, `from`) besides a tools/content file. Output of both pages is unchanged except `data-robot="so101"`.

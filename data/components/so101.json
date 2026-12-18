@@ -1848,5 +1848,213 @@
     }
    ]
   }
- ]
+ ],
+ "page": {
+  "name": "SO-101",
+  "form_columns": 2,
+  "cs": {
+   "meta": {
+    "title": "SO-101: díly, cena a kde koupit | printedrobotics.cz",
+    "description": "Plán nákupu dílů SO-101: pár rukou za {px:pair} s dopravou (díly tisknete sami), dodavatelé, počty kusů, termíny dodání a kontrola variant serv.",
+    "ogTitle": "Plán nákupu dílů SO-101",
+    "ogDesc": "Díly koupíte sami přímo u dodavatelů. My vám řekneme co, kde, za kolik a jak poznat správnou variantu serv.",
+    "imageAlt": "Robotická ruka SO-101"
+   },
+   "eyebrow": "Plán nákupu · SO-101",
+   "h1": "Plán nákupu dílů SO-101",
+   "lead": "Díly koupíte sami přímo u dodavatelů. My vám řekneme, co koupit, kde, za kolik s dopravou, kdy to dorazí a jak poznat správnou variantu serv. Nic neprodáváme a za vás neobjednáváme.",
+   "stamp": "Nejstarší ověření ceny v plánu:",
+   "form": [
+    {
+     "legend": "Co stavíte",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "pair",
+       "label": "Pár: leader + follower",
+       "small": "Vyberte, pokud chcete ruku ovládat a učit. Ovládací rukou (leader) hýbete vy a výkonná ruka (follower) ji kopíruje. Podle toho postupuje návod."
+      },
+      {
+       "value": "follower",
+       "label": "Jen follower",
+       "small": "Levnější začátek, ale ruku nebudete ovládat. Po kalibraci ji rozhýbete jen přehráním nahraného pohybu. Leader můžete dokoupit později."
+      }
+     ]
+    },
+    {
+     "legend": "Serva followeru",
+     "name": "fv",
+     "choices": [
+      {
+       "value": "74v",
+       "label": "7,4 V (standard)",
+       "small": "Standard, stačí na první pohyb i učení (podle kusovníku SO-ARM100). 6× C001 (1/345), zdroj 5 V, stejný jako u leaderu."
+      },
+      {
+       "value": "12v",
+       "label": "12 V (silnější)",
+       "small": "30 kg·cm místo ~19 u C001. 6× C018 (1/345), zdroj 12 V ≥5 A. Leader zůstává 7,4 V se zdrojem 5 V: zdroje nezaměňte."
+      }
+     ]
+    },
+    {
+     "legend": "Tištěné díly",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "Vytisknu si sám",
+       "small": "Nejlevnější, pokud máte 3D tiskárnu. Soubory STL jsou volně k dispozici, PLA+."
+      },
+      {
+       "value": "service",
+       "label": "Tiskový servis",
+       "small": "Bez vlastní tiskárny. Nahrajete STL a necháte si udělat nabídku. Hotové vytištěné díly k objednání najdete pod nákupním seznamem."
+      }
+     ]
+    }
+   ],
+   "check_label": "Varianta serv",
+   "warn_h": "Než objednáte serva: zkontrolujte variantu",
+   "warn_p": "Serva STS3215 vypadají stejně, ale liší se napětím a převodem. Špatná varianta se pozná až při sestavení: leader jde ztuha nebo se propadá, 12V zdroj zničí 7,4V servo. Převod je jen na štítku a v inzerátu a inzeráty bývají chybné.",
+   "check_summary": "Tabulka variant, jak je ověřit a kontrola inzerátu",
+   "how_h": "Jak variantu ověřit",
+   "chk_for": "Pro který kloub",
+   "chk_placeholder": "Např. Feetech STS3215 C001 7.4V 1/345",
+   "chk_btn": "Zkontrolovat inzerát",
+   "arr_p": "Odškrtávejte, co přišlo. Čísla zásilek si můžete poznamenat k jednotlivým obchodům. Ukládají se jen ve vašem prohlížeči; zásilky nesledujeme a k vašim účtům u obchodů nemáme přístup.",
+   "next": {
+    "title": "Serva, deska, zdroj a kabel USB jsou doma. Další krok:",
+    "links": [
+     {
+      "href": "{root}navody/so101-sestaveni/#e2",
+      "label": "1. ID serv v LeRobotu",
+      "small": "Instalace a <code>lerobot-setup-motors</code>, každé servo zvlášť, ještě před montáží (návod, etapa 2)"
+     },
+     {
+      "href": "{root}sim/so101/nastaveni/",
+      "label": "Nácvik nanečisto (volitelné)",
+      "small": "Průvodce ID a kalibrací na virtuální ruce; skutečná serva nastavuje LeRobot"
+     },
+     {
+      "href": "{root}navody/so101-lerobot-prvni-kroky/",
+      "label": "2. Návod SO-101 a LeRobot",
+      "small": "Port, kalibrace a teleoperace"
+     }
+    ]
+   },
+   "wait": "Až dorazí serva, řídicí deska, zdroj a kabel USB, ukážeme vám tady další krok: zápis ID serv. Mezitím si celý postup s LeRobotem vyzkoušejte na virtuální ruce: <a href=\"{root}navody/so101-lerobot-simulace/\">Než dorazí díly: LeRobot proti virtuální ruce</a>.",
+   "disclaimers": [
+    "Díly kupujete přímo u dodavatelů. Prodávajícím je vždy daný obchod: u něj platíte, od něj máte záruku a právo na vrácení. My neobjednáváme, neplatíme a nevidíme vaše objednávky.",
+    "Ceny a dostupnost se mění každý týden. U každé položky uvádíme datum ověření a stav zdroje (ověřeno, převzato ze zdroje, neověřeno, odhad). Před objednáním cenu zkontrolujte u obchodu.",
+    "Cena s dopravou je rozpětí: zboží s DPH, u obchodů z EU možné navýšení DPH na českých 21 % (až +1,7 %) a doprava podle našeho odhadu. Kurz je pevný předpoklad <span id=\"fx\"></span> Kč/€.",
+    "Variantu serv vždy ověřte v inzerátu i na štítku. Za chybu v inzerátu obchodu neručíme, ale rádi ji opravíme v plánu.",
+    "Odkazy nejsou affiliate. Kdyby se to někdy změnilo, napíšeme to přímo u odkazu."
+   ],
+   "credit": " · soubory SO-101: <a href=\"https://github.com/TheRobotStudio/SO-ARM100\">TheRobotStudio/SO-ARM100</a> (Apache-2.0).",
+   "after": "Hotové sady od obchodů porovnáváme <a href=\"#plan-kits\">nahoře u konfigurace</a>."
+  },
+  "en": {
+   "meta": {
+    "title": "SO-101 parts and prices: where to buy | printedrobotics.cz",
+    "description": "SO-101 parts plan: a pair of arms for {px:pair} with shipping (parts printed yourself), suppliers, quantities, delivery times and a servo variant check.",
+    "ogTitle": "SO-101 parts buying plan",
+    "ogDesc": "You buy the parts directly from suppliers. We tell you what, where, for how much and how to spot the right servo variant.",
+    "imageAlt": "The SO-101 robot arm"
+   },
+   "eyebrow": "Buying plan · SO-101",
+   "h1": "SO-101 parts buying plan",
+   "lead": "You buy the parts yourself, directly from suppliers. We tell you what to buy, where, what it costs with shipping, when it arrives and how to spot the right servo variant. We sell nothing and never order for you.",
+   "stamp": "Oldest price check in this plan:",
+   "form": [
+    {
+     "legend": "What are you building",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "pair",
+       "label": "Pair: leader + follower",
+       "small": "Choose this to control the arm and teach it. You move the control arm (leader) and the working arm (follower) copies it. This is what the guide follows."
+      },
+      {
+       "value": "follower",
+       "label": "Follower only",
+       "small": "A cheaper start, but you can’t steer the arm. After calibration it only moves by replaying recorded motion. You can add a leader later."
+      }
+     ]
+    },
+    {
+     "legend": "Follower servos",
+     "name": "fv",
+     "choices": [
+      {
+       "value": "74v",
+       "label": "7.4 V (standard)",
+       "small": "Standard, enough for the first motion and for learning (per the SO-ARM100 bill of materials). 6× C001 (1/345), 5 V supply, the same as the leader’s."
+      },
+      {
+       "value": "12v",
+       "label": "12 V (stronger)",
+       "small": "30 kg·cm instead of ~19 for the C001. 6× C018 (1/345), 12 V ≥5 A supply. The leader stays 7.4 V on 5 V: don’t swap the supplies."
+      }
+     ]
+    },
+    {
+     "legend": "Printed parts",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "I’ll print them myself",
+       "small": "Cheapest if you have a 3D printer. The STL files are free to download. PLA+."
+      },
+      {
+       "value": "service",
+       "label": "Print service",
+       "small": "No printer of your own. Upload the STLs and get a quote. Ready-printed parts you can order are listed below the shopping list."
+      }
+     ]
+    }
+   ],
+   "check_label": "Servo variant",
+   "warn_h": "Before you order servos: check the variant",
+   "warn_p": "STS3215 servos look the same but differ in voltage and gear ratio. A wrong variant only shows during assembly: the leader is stiff or sags, and a 12 V supply destroys a 7.4 V servo. The gear ratio is only on the label and the listing, and listings can be wrong.",
+   "check_summary": "Variant table, how to check it, and a listing checker",
+   "how_h": "How to check the variant",
+   "chk_for": "For which joint",
+   "chk_placeholder": "e.g. Feetech STS3215 C001 7.4V 1/345",
+   "chk_btn": "Check the listing",
+   "arr_p": "Tick what has arrived. You can note tracking numbers next to each shop. They are stored only in your browser; we don’t track parcels and have no access to your shop accounts.",
+   "next": {
+    "title": "Servos, board, power supply and USB cable are here. Next step:",
+    "links": [
+     {
+      "href": "{root}en/guides/so101-assembly/#e2",
+      "label": "1. Servo IDs in LeRobot",
+      "small": "Install and <code>lerobot-setup-motors</code>, one servo at a time, before assembly (guide, stage 2)"
+     },
+     {
+      "href": "{root}sim/so101/nastaveni/?lang=en",
+      "label": "Practice run (optional)",
+      "small": "IDs and calibration wizard on the virtual arm; LeRobot sets up the real servos"
+     },
+     {
+      "href": "{root}en/guides/so101-lerobot-first-steps/",
+      "label": "2. SO-101 and LeRobot guide",
+      "small": "Port, calibration and teleoperation"
+     }
+    ]
+   },
+   "wait": "Once the servos, the board, the power supply and the USB cable arrive, the next step appears here: writing the servo IDs. Meanwhile, try the whole LeRobot workflow on a virtual arm: <a href=\"{root}en/guides/so101-lerobot-simulation/\">Before the parts arrive: LeRobot against a virtual arm</a>.",
+   "disclaimers": [
+    "You buy the parts directly from the suppliers. The seller is always the shop: you pay it, and it owes you the warranty and the right of withdrawal. We don’t order, don’t pay and can’t see your orders.",
+    "Prices and stock change every week. Each line shows the date it was checked and the source status (verified, copied from source, unverified, estimate). Check the price at the shop before you order.",
+    "The landed cost is a range: goods incl. VAT, a possible switch to Czech 21 % VAT at EU shops (up to +1.7 %) and our shipping estimate. The exchange rate is a fixed assumption of <span id=\"fx\"></span> CZK/€.",
+    "Always check the servo variant on the listing and on the label. We can’t vouch for a shop’s listing, but we’ll gladly fix an error in the plan.",
+    "No link is an affiliate link. If that ever changes, we’ll say so right next to the link."
+   ],
+   "credit": " · SO-101 files: <a href=\"https://github.com/TheRobotStudio/SO-ARM100\">TheRobotStudio/SO-ARM100</a> (Apache-2.0).",
+   "after": "We compare ready-made kits from shops <a href=\"#plan-kits\">at the top, next to the configuration</a>."
+  }
+ }
 }

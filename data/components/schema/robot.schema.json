@@ -961,7 +961,31 @@
   },
   "page": {
    "type": "object",
-   "description": "Optional page copy for /plan/<id>/ and /en/plan/<id>/ (see docs/pipeline/components.md). Without it the page uses generic text built from the data."
+   "additionalProperties": false,
+   "description": "Optional copy for /plan/<id>/ and /en/plan/<id>/ (assets/plan/plan-page.mjs, docs/pipeline/components.md). Every text has a generic default built from the data; set only what should differ. Texts are trusted HTML; {root} = path to the site root.",
+   "properties": {
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "description": "display name, e.g. SO-101"
+    },
+    "draft": {
+     "type": "boolean",
+     "description": "noindex and left out of the sitemap"
+    },
+    "form_columns": {
+     "enum": [
+      2,
+      3
+     ]
+    },
+    "cs": {
+     "$ref": "#/$defs/page_lang"
+    },
+    "en": {
+     "$ref": "#/$defs/page_lang"
+    }
+   }
   },
   "x": {
    "type": "object",
@@ -1102,6 +1126,274 @@
     },
     "arm": {
      "type": "string"
+    }
+   }
+  },
+  "page_lang": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "eyebrow": {
+     "type": "string"
+    },
+    "h1": {
+     "type": "string"
+    },
+    "lead": {
+     "type": "string"
+    },
+    "stamp": {
+     "type": "string"
+    },
+    "noscript": {
+     "type": "string"
+    },
+    "safety_label": {
+     "type": "string"
+    },
+    "safety_h": {
+     "type": "string"
+    },
+    "cfg_label": {
+     "type": "string"
+    },
+    "robot_legend": {
+     "type": "string"
+    },
+    "print_legend": {
+     "type": "string"
+    },
+    "print_self": {
+     "type": "string"
+    },
+    "print_self_small": {
+     "type": "string"
+    },
+    "print_service": {
+     "type": "string"
+    },
+    "print_service_small": {
+     "type": "string"
+    },
+    "check_label": {
+     "type": "string"
+    },
+    "warn_h": {
+     "type": "string"
+    },
+    "warn_p": {
+     "type": "string"
+    },
+    "check_summary": {
+     "type": "string"
+    },
+    "how_h": {
+     "type": "string"
+    },
+    "chk_h": {
+     "type": "string"
+    },
+    "chk_p": {
+     "type": "string"
+    },
+    "chk_for": {
+     "type": "string"
+    },
+    "chk_text": {
+     "type": "string"
+    },
+    "chk_placeholder": {
+     "type": "string"
+    },
+    "chk_btn": {
+     "type": "string"
+    },
+    "buy_label": {
+     "type": "string"
+    },
+    "print_btn": {
+     "type": "string"
+    },
+    "ticks": {
+     "type": "string"
+    },
+    "no_affiliate": {
+     "type": "string"
+    },
+    "tools_label": {
+     "type": "string"
+    },
+    "tools_h": {
+     "type": "string"
+    },
+    "time_h": {
+     "type": "string"
+    },
+    "arr_label": {
+     "type": "string"
+    },
+    "arr_p": {
+     "type": "string"
+    },
+    "next_h": {
+     "type": "string"
+    },
+    "next_guide": {
+     "type": "string"
+    },
+    "next_guide_small": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "string"
+    },
+    "disc_label": {
+     "type": "string"
+    },
+    "disc_h": {
+     "type": "string"
+    },
+    "data_label": {
+     "type": "string"
+    },
+    "credit": {
+     "type": "string",
+     "description": "HTML after the data link, e.g. the original project and its licence"
+    },
+    "after": {
+     "type": "string",
+     "description": "HTML of a closing paragraph"
+    },
+    "meta": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": {
+       "type": "string",
+       "minLength": 1
+      },
+      "ogTitle": {
+       "type": "string",
+       "minLength": 1
+      },
+      "ogDesc": {
+       "type": "string",
+       "minLength": 1
+      },
+      "h": {
+       "type": "string",
+       "minLength": 1
+      },
+      "image": {
+       "type": "string",
+       "minLength": 1
+      },
+      "imageAlt": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "form": {
+     "type": "array",
+     "minItems": 1,
+     "description": "Radio groups of the configuration form; name robot = config id, print = self|service, any other = a key of options",
+     "items": {
+      "type": "object",
+      "required": [
+       "legend",
+       "name",
+       "choices"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "legend": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+       },
+       "choices": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "required": [
+          "value",
+          "label"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "value": {
+           "type": "string",
+           "minLength": 1
+          },
+          "label": {
+           "type": "string",
+           "minLength": 1
+          },
+          "small": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "next": {
+     "type": "object",
+     "required": [
+      "title",
+      "links"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "links": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "required": [
+         "href",
+         "label",
+         "small"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "href": {
+          "type": "string",
+          "minLength": 1
+         },
+         "label": {
+          "type": "string"
+         },
+         "small": {
+          "type": "string"
+         },
+         "external": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    },
+    "disclaimers": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
     }
    }
   }

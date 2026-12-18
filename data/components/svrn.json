@@ -896,5 +896,229 @@
    "role": "Charging (one per household or club)",
    "role_cs": "Nabíjení (jedna na domácnost nebo kroužek)"
   }
- ]
+ ],
+ "page": {
+  "name": "Project SVRN",
+  "cs": {
+   "meta": {
+    "title": "Plán nákupu dílů Project SVRN (bojový robot 150 g)",
+    "description": "Plán nákupu dílů pro bojového robota Project SVRN (150 g): dodavatelé, ceny s DPH a dopravou, kontrola desky, motorů, serva a LiPo, bezpečnost LiPo.",
+    "ogTitle": "Plán nákupu dílů Project SVRN",
+    "ogDesc": "Díly koupíte sami přímo u dodavatelů. My vám řekneme co, kde, za kolik a na co si dát pozor u desky, serva a LiPo.",
+    "imageAlt": "Malý bojový robot Project SVRN s klínem"
+   },
+   "eyebrow": "Plán nákupu · Project SVRN",
+   "h1": "Plán nákupu dílů Project SVRN",
+   "lead": "Díly koupíte sami přímo u dodavatelů. My vám řekneme, co koupit, kde, za kolik s dopravou, kdy to dorazí a na co si dát pozor u řídicí desky, serva a baterie LiPo. Nic neprodáváme a za vás neobjednáváme.",
+   "stamp": "Ceny ověřeny k",
+   "safety_h": "Bezpečnost: není to hračka",
+   "safety_label": "Bezpečnost",
+   "form": [
+    {
+     "legend": "Co kupujete",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "robot_only",
+       "label": "Jen robot",
+       "small": "Vysílač a nabíječku už máte (např. z jiného robota)."
+      },
+      {
+       "value": "starter",
+       "label": "Robot + vysílač + nabíječka",
+       "small": "Vše pro první robota. Vysílač i nabíječka poslouží i dalším."
+      }
+     ]
+    },
+    {
+     "legend": "Přední modul",
+     "name": "module",
+     "choices": [
+      {
+       "value": "flipper",
+       "label": "Flipper",
+       "small": "Překlápí soupeře; potřebuje servo."
+      },
+      {
+       "value": "wedge",
+       "label": "Klín",
+       "small": "Nejjednodušší, bez serva."
+      },
+      {
+       "value": "grabber",
+       "label": "Chapadlo",
+       "small": "Drží soupeře; potřebuje servo."
+      }
+     ]
+    },
+    {
+     "legend": "Tištěné díly",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "Vytisknu si sám",
+       "small": "STL jsou volně k dispozici; PLA a TPU."
+      },
+      {
+       "value": "service",
+       "label": "Tiskový servis",
+       "small": "Nahrajete STL a necháte si udělat nabídku."
+      }
+     ]
+    }
+   ],
+   "check_label": "Kontrola dílů",
+   "warn_h": "Pozor na desku, serva a LiPo",
+   "warn_p": "Čtyři motory N10 potřebují verzi Malenki HV. Deska nemá BEC, takže servo dostane plné napětí baterie. A baterie musí být 2S se správným konektorem. Chyby se poznají až při první jízdě, případně kouřem.",
+   "how_h": "Jak díly ověřit",
+   "chk_for": "Který díl",
+   "chk_placeholder": "Např. Malenki Nano HV 2-4S, 3 A na kanál",
+   "chk_btn": "Zkontrolovat",
+   "arr_p": "Odškrtávejte, co přišlo. Čísla zásilek si můžete poznamenat k jednotlivým obchodům. Ukládají se jen ve vašem prohlížeči; zásilky nesledujeme a k vašim účtům u obchodů nemáme přístup. Vlastní návod na SVRN zatím nemáme: odkazujeme na původní návod autora.",
+   "next": {
+    "title": "Deska, motory a baterie jsou doma. Další krok:",
+    "links": [
+     {
+      "href": "https://www.printables.com/model/1272536-project-svrn-combat-robot-150g-uk-antweight-us-fai",
+      "label": "1. Návod Project SVRN (Printables)",
+      "small": "Původní PDF návod a soubory od Shoverobotics; spárujte Malenki s vysílačem a vyzkoušejte failsafe",
+      "external": true
+     },
+     {
+      "href": "{root}navody/bojovi-roboti-150-g/",
+      "label": "2. Jak začít s bojovými roboty 150 g",
+      "small": "Pravidla, bezpečnost a první turnaj"
+     },
+     {
+      "href": "{root}sim/arena/?robot=svrn",
+      "label": "3. Aréna v prohlížeči",
+      "small": "Než bude robot hotový, vyzkoušejte si řízení"
+     }
+    ]
+   },
+   "wait": "Až dorazí řídicí deska, motory a baterie, ukážeme vám tady další krok.",
+   "disclaimers": [
+    "Díly kupujete přímo u dodavatelů. Prodávajícím je vždy daný obchod: u něj platíte, od něj máte záruku a právo na vrácení. My neobjednáváme, neplatíme a nevidíme vaše objednávky.",
+    "Ceny a dostupnost se mění každý týden. U každé položky uvádíme datum ověření a stav zdroje (ověřeno, převzato, neověřeno, odhad). Před objednáním cenu zkontrolujte u obchodu.",
+    "Cena s dopravou je rozpětí: zboží s DPH (FLS Battlebots není plátce DPH, jeho cena je konečná) a doprava podle našeho odhadu, u FLS ověřená. Kurz je pevný předpoklad <span id=\"fx\"></span> Kč/€.",
+    "Recenze u inzerátů shrnujeme vlastními slovy a s datem; nic z nich necitujeme.",
+    "Odkazy nejsou affiliate. Kdyby se to někdy změnilo, napíšeme to přímo u odkazu."
+   ],
+   "credit": " · Project SVRN: <a href=\"https://www.printables.com/model/1272536-project-svrn-combat-robot-150g-uk-antweight-us-fai\">Shoverobotics (Jordan Gell) na Printables</a>, licence CC BY 4.0 podle našeho katalogu (na stránce Printables jsme ji 30. 10. 2026 neviděli). Autor s námi není spojen.",
+   "after": "Chcete raději hotovou sadu? <a href=\"{root}sada/svrn/\">Sada Project SVRN</a>: nechte nám e-mail a dáme vědět."
+  },
+  "en": {
+   "meta": {
+    "title": "Project SVRN parts plan: 150 g combat robot",
+    "description": "Parts plan for the Project SVRN 150 g combat robot: suppliers, prices with VAT and shipping, checks for controller, motors, servo and LiPo, LiPo safety.",
+    "ogTitle": "Project SVRN parts buying plan",
+    "ogDesc": "You buy the parts directly from suppliers. We tell you what, where, for how much and what to watch for with the controller, servo and LiPo.",
+    "imageAlt": "The small Project SVRN combat robot with a wedge"
+   },
+   "eyebrow": "Buying plan · Project SVRN",
+   "h1": "Project SVRN parts buying plan",
+   "lead": "You buy the parts yourself, directly from suppliers. We tell you what to buy, where, what it costs with shipping, when it arrives and what to watch for with the controller, the servo and the LiPo battery. We sell nothing and never order for you.",
+   "stamp": "Prices checked as of",
+   "safety_h": "Safety: not a toy",
+   "safety_label": "Safety",
+   "form": [
+    {
+     "legend": "What you are buying",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "robot_only",
+       "label": "Robot only",
+       "small": "You already have a transmitter and a charger (e.g. from another robot)."
+      },
+      {
+       "value": "starter",
+       "label": "Robot + transmitter + charger",
+       "small": "Everything for a first robot. The transmitter and charger serve the next ones too."
+      }
+     ]
+    },
+    {
+     "legend": "Front module",
+     "name": "module",
+     "choices": [
+      {
+       "value": "flipper",
+       "label": "Flipper",
+       "small": "Flips the opponent; needs a servo."
+      },
+      {
+       "value": "wedge",
+       "label": "Wedge",
+       "small": "The simplest, no servo."
+      },
+      {
+       "value": "grabber",
+       "label": "Grabber",
+       "small": "Holds the opponent; needs a servo."
+      }
+     ]
+    },
+    {
+     "legend": "Printed parts",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "I print them myself",
+       "small": "The STLs are free; PLA and TPU."
+      },
+      {
+       "value": "service",
+       "label": "Print service",
+       "small": "Upload the STLs and get a quote."
+      }
+     ]
+    }
+   ],
+   "check_label": "Part check",
+   "warn_h": "Watch the controller, servo and LiPo",
+   "warn_p": "Four N10 motors need the Malenki HV. The board has no BEC, so the servo gets the full battery voltage. And the battery must be 2S with the right plug. Mistakes show up only on the first drive, or as smoke.",
+   "how_h": "How to check the parts",
+   "chk_for": "Which part",
+   "chk_placeholder": "E.g. Malenki Nano HV 2-4S, 3 A per channel",
+   "chk_btn": "Check",
+   "arr_p": "Tick what has arrived. You can note tracking numbers next to each shop. They are stored only in your browser; we don’t track parcels and have no access to your shop accounts. We have no SVRN guide of our own yet: we link to the author’s original guide.",
+   "next": {
+    "title": "Controller, motors and battery are here. Next step:",
+    "links": [
+     {
+      "href": "https://www.printables.com/model/1272536-project-svrn-combat-robot-150g-uk-antweight-us-fai",
+      "label": "1. Project SVRN guide (Printables)",
+      "small": "The original PDF guide and files by Shoverobotics; bind the Malenki to the transmitter and test the failsafe",
+      "external": true
+     },
+     {
+      "href": "{root}en/guides/combat-robots-150-g/",
+      "label": "2. Getting started with 150 g combat robots",
+      "small": "Rules, safety and a first tournament"
+     },
+     {
+      "href": "{root}sim/arena/?robot=svrn&lang=en",
+      "label": "3. The arena in your browser",
+      "small": "Practise driving before the robot is finished"
+     }
+    ]
+   },
+   "wait": "Once the controller, the motors and the battery arrive, the next step appears here.",
+   "disclaimers": [
+    "You buy the parts directly from the suppliers. The seller is always the shop: you pay it, and it owes you the warranty and the right of withdrawal. We don’t order, don’t pay and can’t see your orders.",
+    "Prices and stock change every week. Each line shows the date it was checked and the source status (verified, carried, unverified, estimate). Check the price at the shop before you order.",
+    "The landed cost is a range: goods incl. VAT (FLS Battlebots is not a VAT payer, its price is final) and our shipping estimate, verified for FLS. The exchange rate is a fixed assumption of <span id=\"fx\"></span> CZK/€.",
+    "We summarise listing reviews in our own words, with a date; we quote nothing from them.",
+    "No link is an affiliate link. If that ever changes, we’ll say so right next to the link."
+   ],
+   "credit": " · Project SVRN: <a href=\"https://www.printables.com/model/1272536-project-svrn-combat-robot-150g-uk-antweight-us-fai\">Shoverobotics (Jordan Gell) on Printables</a>, licence CC BY 4.0 per our catalogue (we did not see it on the Printables page on 30 Oct 2026). The author is not affiliated with us.",
+   "after": "Prefer a ready kit? <a href=\"{root}en/kit/svrn/\">Project SVRN kit</a>: leave your email and we’ll let you know.",
+   "chk_p": "Paste the listing title or description. The check runs only in your browser; nothing is sent anywhere.",
+   "ticks": "Ticks are stored only in your browser.",
+   "no_affiliate": "All links are plain links to the shops. None is an affiliate link and we get nothing for recommending them."
+  }
+ }
 }
