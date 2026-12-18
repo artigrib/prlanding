@@ -281,6 +281,23 @@
    ],
    "shipping_note": "Delivery date shown on the product page; holiday orders ship from 4 Jan 2027 (seen 2026-12-18).",
    "shipping_note_cs": "Datum doručení ukazuje stránka produktu; objednávky přes svátky odcházejí od 4. 1. 2027 (ověřeno 18. 12. 2026)."
+  },
+  "generationrobots": {
+   "name": "Generation Robots",
+   "country": "FR",
+   "url": "https://www.generationrobots.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    20
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    8
+   ],
+   "shipping_note": "In-stock items show 'Get it in 24/48h' (dispatch); shipping to CZ is shown at checkout.",
+   "shipping_note_cs": "U zboží skladem stránka uvádí „Get it in 24/48h“ (odeslání); dopravu do ČR ukáže pokladna."
   }
  }
 }

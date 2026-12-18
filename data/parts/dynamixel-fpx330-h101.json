@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "dynamixel-fpx330-h101",
+ "name": "FPX330-H101 hinge frame and idler set for XL330 (4 pcs)",
+ "name_cs": "Sada rámečků a volnoběžek FPX330-H101 pro XL330 (4 ks)",
+ "specs": {
+  "contents": "4 hinge frames, 4 idlers, 4 caps, M2 screws and nuts"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "generationrobots",
+   "supplier": "generationrobots",
+   "label": "Generation Robots – FPX330-H101 hinge frame and idler set for XL330 (4 pcs)",
+   "url": "https://www.generationrobots.com/en/403860-FPX330-H101-hinge-frame-and-idler-set-dynamixel-xl330.html",
+   "price": 12.03,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Resupply in progress (monthly)",
+   "eta_days": null,
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-10-26",
+   "status": "verified",
+   "recommend": true,
+   "flag": "out_of_stock",
+   "flag_reason": "Being restocked when seen (stored copy 2026-10-26); the shop restocks monthly.",
+   "flag_reason_cs": "Při kontrole se doplňovalo (uložená kopie 26. 10. 2026); obchod doplňuje měsíčně."
+  }
+ ]
+}

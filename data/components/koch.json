@@ -1,0 +1,445 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "koch",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD prices converted at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026) and marked estimate.",
+  "source": "Koch v1.1 README BOM (read 2026-12-18); Generation Robots pages opened 2026-12-18, some served as stored copies from 25–26 Oct 2026 (their own dates). We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "Apache-2.0",
+   "sw": "Apache-2.0",
+   "status": "verified",
+   "checked": "2026-11-01",
+   "sources": [
+    "https://github.com/jess-moss/koch-v1-1/blob/main/LICENSE",
+    "https://github.com/huggingface/lerobot/blob/main/LICENSE"
+   ]
+  },
+  "project": {
+   "name": "Koch v1.1",
+   "author": "Jess Moss, Hugging Face (after Alexander Koch)",
+   "url": "https://github.com/jess-moss/koch-v1-1"
+  }
+ },
+ "suppliers": [
+  "generationrobots",
+  "eckstein",
+  "botland",
+  "alza",
+  "hornbach",
+  "prusa",
+  "craftcloud",
+  "aliexpress",
+  "readme"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [
+   "Follower: 2× XL430-W250-T (12 V) on joints 1–2, 4× XL330-M288-T (5 V) on the rest; the XL330s get 5 V from the step-down converter. Never put 12 V on an XL330.",
+   "Leader: 6× XL330-M077-T, 5 V only."
+  ],
+  "rules_cs": [
+   "Follower: 2× XL430-W250-T (12 V) na kloubech 1–2, 4× XL330-M288-T (5 V) na ostatních; XL330 dostávají 5 V z měniče. Na XL330 nikdy nepouštějte 12 V.",
+   "Leader: 6× XL330-M077-T, jen 5 V."
+  ],
+  "how_to_verify": [
+   "Check the full model on each box: XL330-M288-T (follower) and XL330-M077-T (leader) look the same."
+  ],
+  "how_to_verify_cs": [
+   "Zkontrolujte celé označení na krabičce: XL330-M288-T (follower) a XL330-M077-T (leader) vypadají stejně."
+  ]
+ },
+ "configs": {
+  "pair": {
+   "name": "Pair: leader + follower",
+   "name_cs": "Pár: leader + follower",
+   "print_units": 2,
+   "print_grams": 500,
+   "lines": [
+    {
+     "component": "koch.servo.xl430",
+     "qty": 2,
+     "source": "generationrobots"
+    },
+    {
+     "component": "koch.servo.xl330_m288",
+     "qty": 4,
+     "source": "generationrobots"
+    },
+    {
+     "component": "koch.frames",
+     "qty": 2,
+     "source": "generationrobots"
+    },
+    {
+     "component": "koch.idler_xl430",
+     "qty": 1,
+     "source": "generationrobots"
+    },
+    {
+     "component": "koch.bus_board",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "koch.wiring",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "koch.psu_12v",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "koch.usb_c",
+     "qty": 2,
+     "source": "alza"
+    },
+    {
+     "component": "koch.clamps",
+     "qty": 2,
+     "source": "hornbach"
+    },
+    {
+     "component": "koch.servo.xl330_m077",
+     "qty": 6,
+     "source": "generationrobots"
+    },
+    {
+     "component": "koch.psu_5v",
+     "qty": 1,
+     "source": "eckstein_waveshare"
+    }
+   ]
+  },
+  "follower": {
+   "name": "Follower only",
+   "name_cs": "Jen follower",
+   "print_units": 1,
+   "print_grams": 300,
+   "lines": [
+    {
+     "component": "koch.servo.xl430",
+     "qty": 2,
+     "source": "generationrobots"
+    },
+    {
+     "component": "koch.servo.xl330_m288",
+     "qty": 4,
+     "source": "generationrobots"
+    },
+    {
+     "component": "koch.frames",
+     "qty": 1,
+     "source": "generationrobots"
+    },
+    {
+     "component": "koch.idler_xl430",
+     "qty": 1,
+     "source": "generationrobots"
+    },
+    {
+     "component": "koch.bus_board",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "koch.wiring",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "koch.psu_12v",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "koch.usb_c",
+     "qty": 1,
+     "source": "alza"
+    },
+    {
+     "component": "koch.clamps",
+     "qty": 1,
+     "source": "hornbach"
+    }
+   ]
+  },
+  "leader": {
+   "name": "Leader only",
+   "name_cs": "Jen leader",
+   "print_units": 1,
+   "print_grams": 200,
+   "lines": [
+    {
+     "component": "koch.servo.xl330_m077",
+     "qty": 6,
+     "source": "generationrobots"
+    },
+    {
+     "component": "koch.frames",
+     "qty": 1,
+     "source": "generationrobots"
+    },
+    {
+     "component": "koch.bus_board",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "koch.psu_5v",
+     "qty": 1,
+     "source": "eckstein_waveshare"
+    },
+    {
+     "component": "koch.usb_c",
+     "qty": 1,
+     "source": "alza"
+    },
+    {
+     "component": "koch.clamps",
+     "qty": 1,
+     "source": "hornbach"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://github.com/jess-moss/koch-v1-1",
+   "note": "The project gives no filament weight; grams are our estimate.",
+   "note_cs": "Projekt neuvádí hmotnost filamentu; gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    20,
+    50
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts per arm (estimate)",
+   "line_name_cs": "Tištěné díly na jednu ruku (odhad)",
+   "note": "No published price: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "screwdriver",
+   "name": "1.5 mm Phillips screwdriver",
+   "name_cs": "Křížový šroubovák 1,5 mm",
+   "required": true
+  },
+  {
+   "id": "pc",
+   "name": "Computer with USB and Python for LeRobot",
+   "name_cs": "Počítač s USB a Pythonem pro LeRobot",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer (PLA)",
+   "name_cs": "3D tiskárna (PLA)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "tools_note": "No soldering: Koch v1.1 assembles with jumper wires and screws.",
+ "tools_note_cs": "Bez pájení: Koch v1.1 se skládá jen s propojovacími kabely a šrouby.",
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements; stages follow the project's assembly video and README.",
+  "guide": {
+   "cs": "https://github.com/jess-moss/koch-v1-1#assembly-instructions",
+   "en": "https://github.com/jess-moss/koch-v1-1#assembly-instructions"
+  },
+  "guide_label": "Koch v1.1 (GitHub)",
+  "printer_h_per_unit": 8,
+  "printer_status": "estimate",
+  "printer_note": "The project gives no print time.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Before you build: servo models and IDs",
+    "name_cs": "Před stavbou: modely a ID serv",
+    "h": [
+     0.5,
+     1
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     0.5,
+     1
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Mechanics: follower and leader",
+    "name_cs": "Mechanika: follower a leader",
+    "h": [
+     3,
+     5
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Wiring and calibration in LeRobot",
+    "name_cs": "Zapojení a kalibrace v LeRobot",
+    "h": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "Dynamixel servos (follower and leader apart)",
+   "name_cs": "Serva Dynamixel (follower a leader zvlášť)",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/jess-moss/koch-v1-1",
+    "label": "Koch v1.1 BOM",
+    "label_cs": "BOM Koch v1.1"
+   }
+  },
+  {
+   "id": "electronics",
+   "name": "Driver boards, power supplies, step-down converter, cables",
+   "name_cs": "Řídicí desky, zdroje, měnič, kabely",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/jess-moss/koch-v1-1",
+    "label": "Koch v1.1 BOM",
+    "label_cs": "BOM Koch v1.1"
+   }
+  },
+  {
+   "id": "frames",
+   "name": "Frames, idlers, clamps",
+   "name_cs": "Rámečky, volnoběžky, svěrky",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://github.com/jess-moss/koch-v1-1",
+    "label": "Koch v1.1 BOM",
+    "label_cs": "BOM Koch v1.1"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "stored",
+   "level": "verify",
+   "title": "Some prices are from October",
+   "title_cs": "Některé ceny jsou z října",
+   "text": "Three Generation Robots pages were served from stored copies of 25–26 Oct 2026; their check dates say so. Open the shop before ordering.",
+   "text_cs": "Tři stránky Generation Robots se načetly z uložených kopií z 25.–26. 10. 2026; data kontroly to uvádějí. Před objednávkou otevřete obchod."
+  }
+ ],
+ "components": [
+  {
+   "id": "koch.servo.xl430",
+   "part": "dynamixel-xl430-w250-t",
+   "group": "Follower",
+   "role": "Follower joints 1–2 (12 V)",
+   "role_cs": "Follower, klouby 1–2 (12 V)"
+  },
+  {
+   "id": "koch.servo.xl330_m288",
+   "part": "dynamixel-xl330-m288-t",
+   "group": "Follower",
+   "role": "Follower joints 3–6 (5 V)",
+   "role_cs": "Follower, klouby 3–6 (5 V)"
+  },
+  {
+   "id": "koch.servo.xl330_m077",
+   "part": "dynamixel-xl330-m077-t",
+   "group": "Leader",
+   "role": "Leader joints 1–6",
+   "role_cs": "Leader, klouby 1–6"
+  },
+  {
+   "id": "koch.frames",
+   "part": "dynamixel-fpx330-h101",
+   "group": "Mechanics",
+   "role": "XL330 frames and idlers, one set per arm",
+   "role_cs": "Rámečky a volnoběžky XL330, jedna sada na ruku"
+  },
+  {
+   "id": "koch.idler_xl430",
+   "part": "dynamixel-hn11-i101",
+   "group": "Mechanics",
+   "role": "XL430 idler (follower)",
+   "role_cs": "Volnoběžka XL430 (follower)"
+  },
+  {
+   "id": "koch.bus_board",
+   "part": "bus-servo-driver-board",
+   "group": "Electronics",
+   "role": "Waveshare driver board, one per arm",
+   "role_cs": "Deska Waveshare, jedna na ruku"
+  },
+  {
+   "id": "koch.wiring",
+   "part": "koch-wiring-kit",
+   "group": "Electronics",
+   "role": "5 V for the follower's XL330s; jumper wires",
+   "role_cs": "5 V pro XL330 followeru; propojovací kabely"
+  },
+  {
+   "id": "koch.psu_12v",
+   "part": "psu-12v-5a-dc5521",
+   "group": "Electronics",
+   "role": "Follower power",
+   "role_cs": "Napájení followeru"
+  },
+  {
+   "id": "koch.psu_5v",
+   "part": "psu-5v-4a-dc5521",
+   "group": "Electronics",
+   "role": "Leader power",
+   "role_cs": "Napájení leaderu"
+  },
+  {
+   "id": "koch.usb_c",
+   "part": "usb-c-data-cable-1m",
+   "group": "Electronics",
+   "role": "One data cable per board",
+   "role_cs": "Jeden datový kabel na desku"
+  },
+  {
+   "id": "koch.clamps",
+   "part": "table-clamps",
+   "group": "Mechanics",
+   "role": "One clamp per arm",
+   "role_cs": "Jedna svěrka na ruku"
+  }
+ ]
+}
