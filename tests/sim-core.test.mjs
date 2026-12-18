@@ -141,3 +141,86 @@ test('S1 kinematics applies joint equalities (follow rules): linear, polynomial,
   assert.ok(Number.isFinite(data.xpos[3 * 3]));
   model.delete(); data.delete();
 });
+
+// a small differential-drive car: free root, two driven wheels, a ball caster; optionally front steering
+const carXml = (steer) => `<mujoco><compiler angle="radian"/><option timestep="0.002"/>
+  <worldbody><geom name="floor" type="plane" size="5 5 .1" friction="1 .01 .001"/>
+    <body name="chassis" pos="0 0 .05"><freejoint/><geom type="box" size=".1 .06 .02" mass="1"/>
+      <body pos="-.05 .08 -.02"><joint name="wl" type="hinge" axis="0 1 0"/><geom type="cylinder" size=".03 .01" euler="1.5708 0 0" mass=".05" friction="1.5 .01 .001"/></body>
+      <body pos="-.05 -.08 -.02"><joint name="wr" type="hinge" axis="0 1 0"/><geom type="cylinder" size=".03 .01" euler="1.5708 0 0" mass=".05" friction="1.5 .01 .001"/></body>
+      ${steer ? `<body pos=".08 0 -.02"><joint name="st" type="hinge" axis="0 0 1" range="-.6 .6"/><geom type="sphere" size=".008" mass=".01"/>
+        <body pos="0 0 -.022"><joint name="wf" type="hinge" axis="0 1 0"/><geom type="cylinder" size=".03 .01" euler="1.5708 0 0" mass=".05" friction="1.5 .01 .001"/></body></body>`
+      : `<geom type="sphere" size=".03" pos=".08 0 -.02" friction="0 0 0" mass=".01"/>`}
+    </body></worldbody>
+  <actuator><velocity name="vl" joint="wl" kv=".02" forcerange="-.3 .3"/><velocity name="vr" joint="wr" kv=".02" forcerange="-.3 .3"/>
+    ${steer ? '<velocity name="vf" joint="wf" kv=".02" forcerange="-.3 .3"/><position name="steer" joint="st" kp="5" ctrlrange="-.6 .6"/>' : ''}</actuator></mujoco>`;
+
+test('validateMeta: drive block and view.follow', () => {
+  const car = { id: 'car', version: 1, level: 'S2', name: { cs: 'Auto', en: 'Car' }, model: 'r.xml', files: { 'r.xml': 'r.xml' },
+    joints: [], drive: { left: ['vl'], right: ['vr'], speed: 20 }, view: { follow: 'chassis' },
+    source: { cad: 'x', authors: 'x', license: 'MIT', notice: 'N' } };
+  assert.deepEqual(validateMeta(car, 'car'), []);
+  const cases = [
+    [(m) => { delete m.drive; }, /joints: at least one/],
+    [(m) => { m.level = 'S1'; }, /drive needs physics/],
+    [(m) => { m.drive.left = []; }, /drive.left/],
+    [(m) => { m.drive.speed = 0; }, /drive.speed/],
+    [(m) => { m.drive.steer = { actuators: ['steer'] }; }, /drive.steer.max/],
+    [(m) => { m.drive.gear = 2; }, /unknown key "gear"/],
+    [(m) => { m.joints = [{ name: 'wl', actuator: 'vl', label: { cs: 'k', en: 'w' } }]; }, /"vl" is also a panel joint's actuator/],
+    [(m) => { m.view.follow = 3; }, /view.follow/]
+  ];
+  for (const [edit, re] of cases) {
+    const m = JSON.parse(JSON.stringify(car)); edit(m);
+    const errs = validateMeta(m, 'car');
+    assert.ok(errs.some((e) => re.test(e)), `${re} not in ${JSON.stringify(errs)}`);
+  }
+});
+
+async function car(steer) {
+  const mj = await mujoco();
+  const f = `/car${steer ? 's' : ''}.xml`;
+  mj.FS.writeFile(f, carXml(steer));
+  const model = mj.MjModel.from_xml_path(f), data = new mj.MjData(model);
+  mj.mj_forward(model, data);
+  const drive = steer ? { left: ['vl'], right: ['vr', 'vf'], speed: 15, steer: { actuators: ['steer'], max: 0.5 } } : { left: ['vl'], right: ['vr'], speed: 15 };
+  const meta = { level: 'S2', joints: [], drive, view: { follow: 'chassis' } };
+  const { Drive } = await import('../sim/core/drive.js');
+  const J = new Joints(mj, model, data, meta), D = new Drive(mj, model, data, drive);
+  const b = mj.mj_name2id(model, mj.mjtObj.mjOBJ_BODY.value, 'chassis');
+  const pose = () => { const q = data.xquat; return { x: data.xpos[3 * b], y: data.xpos[3 * b + 1], yaw: Math.atan2(2 * (q[4 * b] * q[4 * b + 3] + q[4 * b + 1] * q[4 * b + 2]), 1 - 2 * (q[4 * b + 2] ** 2 + q[4 * b + 3] ** 2)) }; };
+  const run = (sec) => { for (let k = 0; k < sec * 60; k++) J.step(1 / 60); };
+  return { mj, model, data, J, D, pose, run, meta };
+}
+
+test('Drive: differential car goes forward on W and turns left on A', async () => {
+  const c = await car(false);
+  assert.deepEqual(checkModel(c.meta, c.mj, c.model), []);
+  c.run(0.3);
+  const p0 = c.pose();
+  c.D.set(1, 0); c.run(1.5);
+  const p1 = c.pose();
+  assert.ok(p1.x - p0.x > 0.15, `forward: x ${p0.x.toFixed(3)} -> ${p1.x.toFixed(3)}`);
+  assert.ok(Math.abs(p1.yaw - p0.yaw) < 0.2, 'straight line');
+  c.D.set(0, 1); c.run(1);
+  const p2 = c.pose();
+  assert.ok(p2.yaw - p1.yaw > 0.3, `turn left: yaw ${p1.yaw.toFixed(2)} -> ${p2.yaw.toFixed(2)}`);
+  c.D.set(5, -5);
+  assert.deepEqual([c.D.fwd, c.D.turn], [1, -1], 'commands are clamped');
+  c.D.stop();
+  assert.ok(!c.J.unstable());
+  c.model.delete(); c.data.delete();
+});
+
+test('Drive with steer: wheels get speed*fwd, the steering joint turns by turn*max', async () => {
+  const c = await car(true);
+  c.D.set(0.5, 1);
+  const a = (n) => c.mj.mj_name2id(c.model, c.mj.mjtObj.mjOBJ_ACTUATOR.value, n);
+  assert.equal(c.data.ctrl[a('vl')], 7.5); assert.equal(c.data.ctrl[a('vr')], 7.5); assert.equal(c.data.ctrl[a('vf')], 7.5);
+  assert.equal(c.data.ctrl[a('steer')], 0.5);
+  c.run(1);
+  const st = c.data.qpos[c.model.jnt_qposadr[c.mj.mj_name2id(c.model, c.mj.mjtObj.mjOBJ_JOINT.value, 'st')]];
+  assert.ok(Math.abs(st - 0.5) < 0.1, `steering angle ${st}`);
+  assert.ok(!c.J.unstable());
+  c.model.delete(); c.data.delete();
+});

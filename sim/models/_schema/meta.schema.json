@@ -5,44 +5,108 @@
   "description": "Contract between a robot model (area F) and the shared engine sim/core (area E). Checked by sim/core/meta.js validateMeta() and tests/sim-models.test.mjs. Human description: docs/pipeline/sim-models.md.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "version", "level", "name", "model", "files", "joints", "source"],
+  "required": [
+    "id",
+    "version",
+    "level",
+    "name",
+    "model",
+    "files",
+    "joints",
+    "source"
+  ],
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$", "description": "Robot id from data/robots/_order.json; equals the folder name." },
-    "version": { "const": 1, "description": "Contract version." },
-    "level": { "enum": ["S1", "S2", "S3"], "description": "S1 kinematics (joints, limits, no physics); S2 physics with actuators; S3 tasks on a dedicated page (see page)." },
-    "name": { "$ref": "#/$defs/text" },
-    "page": { "type": "string", "description": "Site-relative URL of a dedicated simulation page (required for S3), e.g. /sim/so101/." },
-    "model": { "type": "string", "description": "Entry MJCF file: a key of files." },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Robot id from data/robots/_order.json; equals the folder name."
+    },
+    "version": {
+      "const": 1,
+      "description": "Contract version."
+    },
+    "level": {
+      "enum": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "description": "S1 kinematics (joints, limits, no physics); S2 physics with actuators; S3 tasks on a dedicated page (see page)."
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "page": {
+      "type": "string",
+      "description": "Site-relative URL of a dedicated simulation page (required for S3), e.g. /sim/so101/."
+    },
+    "model": {
+      "type": "string",
+      "description": "Entry MJCF file: a key of files."
+    },
     "files": {
       "type": "object",
       "description": "Virtual file system for MuJoCo: path inside the model (as the MJCF refers to it) -> URL relative to meta.json. The URL may point outside the folder (shared sources) but must stay inside sim/.",
       "minProperties": 1,
-      "additionalProperties": { "type": "string" }
+      "additionalProperties": {
+        "type": "string"
+      }
     },
-    "keyframe": { "type": "string", "description": "Name of the MJCF keyframe that is the start pose. Default: none (qpos0)." },
+    "keyframe": {
+      "type": "string",
+      "description": "Name of the MJCF keyframe that is the start pose. Default: none (qpos0)."
+    },
     "joints": {
       "type": "array",
-      "minItems": 1,
+      "minItems": 0,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name", "label"],
+        "required": [
+          "name",
+          "label"
+        ],
         "properties": {
-          "name": { "type": "string", "description": "MJCF joint name (hinge or slide)." },
-          "actuator": { "type": "string", "description": "MJCF position actuator driving the joint. Required at S2 and S3." },
-          "label": { "$ref": "#/$defs/text" },
-          "group": { "type": "string", "description": "Id from groups." },
-          "grip": { "type": "boolean", "description": "Gripper joint (shown last, own key binding)." }
+          "name": {
+            "type": "string",
+            "description": "MJCF joint name (hinge or slide)."
+          },
+          "actuator": {
+            "type": "string",
+            "description": "MJCF position actuator driving the joint. Required at S2 and S3."
+          },
+          "label": {
+            "$ref": "#/$defs/text"
+          },
+          "group": {
+            "type": "string",
+            "description": "Id from groups."
+          },
+          "grip": {
+            "type": "boolean",
+            "description": "Gripper joint (shown last, own key binding)."
+          }
         }
-      }
+      },
+      "description": "Panel joints. At least one, except a model with drive may have none."
     },
     "groups": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "label"],
-        "properties": { "id": { "type": "string" }, "label": { "$ref": "#/$defs/text" } }
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "$ref": "#/$defs/text"
+          }
+        }
       }
     },
     "view": {
@@ -50,31 +114,142 @@
       "additionalProperties": false,
       "description": "Start camera in MuJoCo coordinates (z up). Default: framed from the model's bounding box.",
       "properties": {
-        "target": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
-        "distance": { "type": "number", "exclusiveMinimum": 0 },
-        "azimuth": { "type": "number", "description": "Degrees around z, 0 = looking along +y." },
-        "elevation": { "type": "number", "description": "Degrees above the horizon." }
+        "target": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "distance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "azimuth": {
+          "type": "number",
+          "description": "Degrees around z, 0 = looking along +y."
+        },
+        "elevation": {
+          "type": "number",
+          "description": "Degrees above the horizon."
+        },
+        "follow": {
+          "type": "string",
+          "description": "Body the camera follows (keeps angle and distance). Default: the root body with a free joint, if any."
+        }
       }
     },
     "render": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "materials": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }, "description": "MJCF material name -> colour drawn instead of its rgba (printed parts in the site's filament colour)." },
-        "hideBodies": { "type": "array", "items": { "type": "string" }, "description": "Bodies whose geoms are not drawn (optional accessories)." },
-        "floor": { "type": "boolean", "description": "Draw a grid floor at z = 0. Default true." }
+        "materials": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "description": "MJCF material name -> colour drawn instead of its rgba (printed parts in the site's filament colour)."
+        },
+        "hideBodies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Bodies whose geoms are not drawn (optional accessories)."
+        },
+        "floor": {
+          "type": "boolean",
+          "description": "Draw a grid floor at z = 0. Default true."
+        }
+      }
+    },
+    "drive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "left",
+        "right",
+        "speed"
+      ],
+      "description": "Driving with W/S/A/D or the left stick (S2/S3 only). Differential: left = speed*(fwd-turn), right = speed*(fwd+turn). With steer: wheels get speed*fwd, steer actuators turn*max.",
+      "properties": {
+        "left": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "Velocity actuators of the left wheels."
+        },
+        "right": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "Velocity actuators of the right wheels."
+        },
+        "speed": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Max wheel speed, rad/s."
+        },
+        "steer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "actuators",
+            "max"
+          ],
+          "properties": {
+            "actuators": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "description": "Position actuators of the steering joints (same sign; flip with gear)."
+            },
+            "max": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Max steering angle, rad."
+            }
+          }
+        }
       }
     },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["cad", "authors", "license", "notice"],
+      "required": [
+        "cad",
+        "authors",
+        "license",
+        "notice"
+      ],
       "properties": {
-        "cad": { "type": "string", "description": "URL of the CAD or model the MJCF was built from." },
-        "authors": { "type": "string" },
-        "license": { "type": "string", "description": "SPDX id of the model's licence." },
-        "notice": { "type": "string", "description": "NOTICE file, relative to meta.json." },
-        "joints": { "type": "string", "description": "Joint rules the converter used (tools/robots-cad/<id>-joints.json), if any." }
+        "cad": {
+          "type": "string",
+          "description": "URL of the CAD or model the MJCF was built from."
+        },
+        "authors": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string",
+          "description": "SPDX id of the model's licence."
+        },
+        "notice": {
+          "type": "string",
+          "description": "NOTICE file, relative to meta.json."
+        },
+        "joints": {
+          "type": "string",
+          "description": "Joint rules the converter used (tools/robots-cad/<id>-joints.json), if any."
+        }
       }
     }
   },
@@ -82,8 +257,20 @@
     "text": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["cs", "en"],
-      "properties": { "cs": { "type": "string", "minLength": 1 }, "en": { "type": "string", "minLength": 1 } }
+      "required": [
+        "cs",
+        "en"
+      ],
+      "properties": {
+        "cs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }

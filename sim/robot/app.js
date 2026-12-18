@@ -76,6 +76,8 @@ async function start() {
   $('level-hint').textContent = S.levelHint[meta.level];
   if (meta.page) { $('tasks').href = new URL('../..' + meta.page + (lang === 'en' ? '?lang=en' : ''), location.href).href; $('tasks-p').hidden = false; }
   const kit = $('kit'); kit.href = lang === 'en' ? `../../en/kit/${meta.id}/` : `../../sada/${meta.id}/`; kit.hidden = false;
+  if (meta.drive && meta.level !== 'S1') $('keys').textContent = meta.joints.length ? S.keys + ' ' + S.driveKeys : S.driveKeys;
+  if (!meta.joints.length) { $('joints-h').hidden = true; $('b-play').hidden = true; }
   const src = $('source'); src.textContent = '';
   const a = document.createElement('a'); a.href = meta.source.cad; a.rel = 'noopener'; a.textContent = S.source;
   src.append(a, ` · ${meta.source.authors} · ${S.licence} ${meta.source.license}`);
@@ -89,7 +91,7 @@ async function start() {
   });
   const J = sim.joints;
   const panel = new JointPanel($('joints'), J, meta, lang, { onSelect: (i) => input.select(i) });
-  input = new Input(J, { onSelect: (i) => panel.select(i), onAction: () => syncPlay() });
+  input = new Input(J, { drive: sim.drive, onSelect: (i) => panel.select(i), onAction: () => syncPlay() });
   input.select(0);
   const play = $('b-play');
   const syncPlay = () => { play.setAttribute('aria-pressed', String(J.playing)); play.textContent = J.playing ? S.stop : S.play; };
@@ -104,6 +106,9 @@ async function start() {
     sim, meta, joints: J, input,
     advance: (sec) => { sim.advance(sec); panel.update(); },
     state: () => ({ id: meta.id, level: meta.level, physics: J.physics, time: sim.d.time, resets: sim.resets,
+      drive: sim.drive ? { fwd: sim.drive.fwd, turn: sim.drive.turn } : null,
+      root: sim.view.followBody >= 0 ? Array.from(sim.d.xpos.subarray(3 * sim.view.followBody, 3 * sim.view.followBody + 3)) : null,
+      camTarget: sim.view.controls.target.toArray(),
       joints: J.list.map((j, i) => ({ name: j.name, q: J.q(i), target: J.target(i), lo: j.lo, hi: j.hi })), geoms: sim.view.geoms.length })
   });
   $('loader').hidden = true;
