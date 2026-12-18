@@ -285,7 +285,8 @@ END-ISO-10303-21;
 
     def test_urdf_mesh_paths(self):
         """package:///x (onshape-to-robot), package://../meshes/x, package://name/x: next to the URDF, in its assets/
-        or one folder up; a continuous joint has no range; a floating joint from the root is dropped."""
+        or one folder up; a continuous joint has no range; a floating joint from the root is dropped; collision primitives
+        stand for a link with no visual."""
         src = tempfile.mkdtemp()
         try:
             os.makedirs(os.path.join(src, 'r', 'assets'))
@@ -302,10 +303,18 @@ END-ISO-10303-21;
                         '<axis xyz="0 0 1"/><limit lower="-1" upper="1" effort="1" velocity="1"/></joint>'
                         '<link name="foot"><visual><geometry><mesh filename="package://../meshes/foot.stl"/></geometry>'
                         '</visual></link><joint name="wheel" type="continuous"><parent link="leg"/><child link="foot"/>'
-                        '<axis xyz="0 1 0"/></joint></robot>')
+                        '<axis xyz="0 1 0"/></joint>'
+                        '<link name="tyre"><collision><origin xyz="0 0 0.1"/><geometry><cylinder radius="0.05" length="0.04"/>'
+                        '</geometry></collision></link><joint name="spin" type="continuous"><parent link="leg"/>'
+                        '<child link="tyre"/><axis xyz="0 0 1"/><limit effort="2" velocity="5"/></joint></robot>')
             parts, links, joints, _ = c2m.load_urdf({'source': {'urdf': 'r/robot.urdf'}}, src)
-            self.assertEqual(sorted(p.name for p in parts), ['body', 'foot', 'leg'])
-            self.assertEqual(sorted(links), ['body', 'foot', 'leg'])          # floating joint and world dropped
+            self.assertEqual(sorted(p.name for p in parts), ['body', 'foot', 'leg', 'tyre_collision0'])
+            self.assertEqual(sorted(links), ['body', 'foot', 'leg', 'tyre'])
+            tyre = [p for p in parts if p.link == 'tyre'][0]           # collision cylinder stands for a link with no visual
+            np.testing.assert_allclose(np.ptp(tyre.V, 0), [0.1, 0.1, 0.04], atol=1e-3)
+            r = c2m.urdf_rules({'source': {'urdf': 'r/robot.urdf'}, 'joints': [{'urdf': 'spin', 'name': 'spin', 'wheel': 'left'}]},
+                               links, joints)
+            self.assertNotIn('servo', [j for j in r['joints'] if j['name'] == 'spin'][0])   # a wheel gets no default servo          # floating joint and world dropped
             self.assertAlmostEqual(min(p.V[:, 2].min() for p in parts), 0)     # the chassis is the root, at the origin
             self.assertEqual([j['range'] for j in joints if 'range' in j], [[np.degrees(-1), np.degrees(1)]])  # continuous: none
         finally:

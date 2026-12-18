@@ -108,7 +108,8 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
 `{"urdf": "link1_to_link2", "name": "shoulder_lift", "servo": "sts3215", "torque": 4.9, "home": -21, "label": {…}}`.
 Пределы и `home` у slide-суставов URDF — в метрах.
 Сустав URDF `continuous` приходит без предела: колесу он не нужен, остальным — `range` из правил. Сустав `floating`/`planar` от корня
-(`world` → шасси) отбрасывается: корнем становится его дочернее звено, а `free` в правилах даёт freejoint. Пути мешей:
+(`world` → шасси) отбрасывается: корнем становится его дочернее звено, а `free` в правилах даёт freejoint. Примитивы URDF (`box`, `cylinder`, `sphere`) в `<visual>` становятся
+деталями; у звена без `<visual>` деталями становятся примитивы его `<collision>` (колёса, коробки шасси). Пути мешей:
 `package://имя/…`, `package:///…` и `package://../…` ищутся рядом с URDF, в его `assets/` и на папку выше.
 
 Источник MJCF авторов (пример — `hand-joints.json`, AmazingHand): `"source": {"mjcf": "…/robot.xml", …}`. Модель
