@@ -1,0 +1,1293 @@
+{
+ "meta": {
+  "robot": "so102",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD prices converted at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026) and marked estimate.",
+  "source": "SO-ARM 102 BOM (docs/bom.md, read 2026-12-18); shop pages opened 2026-12-18. We are not a seller: users buy directly from suppliers.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CERN-OHL-P-2.0",
+   "sw": "Apache-2.0",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/roboninecom/SO-ARM-102"
+   ]
+  },
+  "project": {
+   "name": "SO-ARM 102",
+   "author": "Robonine",
+   "url": "https://github.com/roboninecom/SO-ARM-102"
+  }
+ },
+ "suppliers": {
+  "eckstein": {
+   "name": "Eckstein",
+   "country": "DE",
+   "url": "https://eckstein-shop.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "openelab": {
+   "name": "OpenELAB",
+   "country": "DE/CN",
+   "url": "https://openelab.io/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    0,
+    7.95
+   ],
+   "shipping_status": "unverified",
+   "shipping_note": "Shop's published rate for “selected EU countries” (FedEx Regional Economy): €7.95 for orders €0–100, free over €100. Czechia is not named; destinations are shown at checkout.",
+   "shipping_note_cs": "Sazba zveřejněná obchodem pro „vybrané země EU“ (FedEx Regional Economy): 7,95 € u objednávek do 100 €, nad 100 € zdarma. Česko není jmenováno; cíle doručení ukáže pokladna.",
+   "dispatch_days": [
+    1,
+    1
+   ],
+   "dispatch_note": "Dispatch (order processing): in-stock orders “usually dispatched within 1 business day after order confirmation”.",
+   "transit_days": [
+    3,
+    5
+   ],
+   "transit_note": "Transit (FedEx Regional Economy): 3–5 business days, counted after dispatch.",
+   "shipping_source": {
+    "url": "https://openelab.io/pages/shipping-order",
+    "checked": "2026-11-12"
+   },
+   "eta_days_estimate": [
+    5,
+    21
+   ],
+   "eta_note": "Our estimate. The shop publishes dispatch within 1 business day plus 3–5 business days FedEx transit for in-stock orders only; warehouse not stated: China warehouse if EU stock is out."
+  },
+  "waveshare": {
+   "name": "Waveshare.com (official shop)",
+   "country": "CN",
+   "url": "https://www.waveshare.com/",
+   "vat": "non_eu",
+   "shipping_eur": [
+    10,
+    25
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    7,
+    21
+   ],
+   "shipping_note": "Prices on the shop page are in USD; we convert them and mark them estimate. Shipping and import VAT are shown at checkout.",
+   "shipping_note_cs": "Ceny na stránce obchodu jsou v USD; přepočítáváme je a značíme jako odhad. Dopravu a DPH při dovozu ukáže pokladna."
+  },
+  "alza": {
+   "name": "Alza",
+   "country": "CZ",
+   "url": "https://www.alza.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    3
+   ],
+   "shipping_status": "estimate"
+  },
+  "loziska_policka": {
+   "name": "Ložiska Polička",
+   "country": "CZ",
+   "url": "https://www.loziska-policka.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    8
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    2,
+    5
+   ],
+   "shipping_note": "Delivery date shown on the product page; holiday orders ship from 4 Jan 2027 (seen 2026-12-18).",
+   "shipping_note_cs": "Datum doručení ukazuje stránka produktu; objednávky přes svátky odcházejí od 4. 1. 2027 (ověřeno 18. 12. 2026)."
+  },
+  "hornbach": {
+   "name": "Hornbach CZ",
+   "country": "CZ",
+   "url": "https://www.hornbach.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4
+   ],
+   "shipping_status": "estimate"
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "readme": {
+   "name": "SO-ARM100 README (reference price, not a shop)",
+   "name_cs": "SO-ARM100 README (orientační cena, není obchod)",
+   "country": "—",
+   "url": "https://github.com/TheRobotStudio/SO-ARM100",
+   "vat": "none",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "shipping_status": "unverified"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [
+   "Follower runs on 12 V, leader on 5 V: never swap the power supplies or mix 12 V and 7.4 V servos on one bus.",
+   "Follower: joints 1 and 4 STS3235, joints 2 and 3 STS3250, joints 5 and 6 STS3215 12 V. Leader: six STS3215 7.4 V, 1/191.",
+   "The STS3250 has 22 cm cables, the STS3215 17 cm: you need two extra servo cables ≥ 22 cm (ID1–ID2 and ID3–ID4)."
+  ],
+  "rules_cs": [
+   "Follower jede na 12 V, leader na 5 V: zdroje nikdy nezaměňujte a nemíchejte serva 12 V a 7,4 V na jedné sběrnici.",
+   "Follower: klouby 1 a 4 STS3235, klouby 2 a 3 STS3250, klouby 5 a 6 STS3215 12 V. Leader: šest STS3215 7,4 V, 1/191.",
+   "STS3250 má kabely 22 cm, STS3215 17 cm: potřebujete dva další kabely serva ≥ 22 cm (ID1–ID2 a ID3–ID4)."
+  ],
+  "how_to_verify": [
+   "Check the code and voltage on each servo label before assembly: 12 V on the follower, 7.4 V on the leader."
+  ],
+  "how_to_verify_cs": [
+   "Před montáží zkontrolujte kód a napětí na štítku každého serva: 12 V u followeru, 7,4 V u leaderu."
+  ]
+ },
+ "configs": {
+  "pair": {
+   "name": "Pair: leader + follower",
+   "name_cs": "Pár: leader + follower",
+   "print_units": 2,
+   "print_grams": 1150,
+   "lines": [
+    {
+     "component": "so102.servo.sts3250",
+     "qty": 2,
+     "source": "openelab"
+    },
+    {
+     "component": "so102.servo.sts3235",
+     "qty": 2,
+     "source": "waveshare"
+    },
+    {
+     "component": "so102.servo.sts3215_12v",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "so102.servo.leader",
+     "qty": 6,
+     "source": "eckstein"
+    },
+    {
+     "component": "so102.bus_board",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "so102.psu_12v",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "so102.psu_5v",
+     "qty": 1,
+     "source": "eckstein_waveshare"
+    },
+    {
+     "component": "so102.usb_c",
+     "qty": 2,
+     "source": "alza"
+    },
+    {
+     "component": "so102.camera",
+     "qty": 1,
+     "source": "waveshare"
+    },
+    {
+     "component": "so102.bearing",
+     "qty": 2,
+     "source": "loziska_policka"
+    },
+    {
+     "component": "so102.hardware",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "so102.clamps",
+     "qty": 4,
+     "source": "hornbach"
+    }
+   ]
+  },
+  "follower": {
+   "name": "Follower only (you already have an SO-101 leader)",
+   "name_cs": "Jen follower (leader SO-101 už máte)",
+   "print_units": 1,
+   "print_grams": 700,
+   "desc": "The SO-ARM 102 follower works with the standard so101_leader in LeRobot.",
+   "desc_cs": "Follower SO-ARM 102 funguje v LeRobot se standardním so101_leader.",
+   "lines": [
+    {
+     "component": "so102.servo.sts3250",
+     "qty": 2,
+     "source": "openelab"
+    },
+    {
+     "component": "so102.servo.sts3235",
+     "qty": 2,
+     "source": "waveshare"
+    },
+    {
+     "component": "so102.servo.sts3215_12v",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "so102.bus_board",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "so102.psu_12v",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "so102.usb_c",
+     "qty": 1,
+     "source": "alza"
+    },
+    {
+     "component": "so102.camera",
+     "qty": 1,
+     "source": "waveshare"
+    },
+    {
+     "component": "so102.bearing",
+     "qty": 1,
+     "source": "loziska_policka"
+    },
+    {
+     "component": "so102.hardware",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "so102.clamps",
+     "qty": 2,
+     "source": "hornbach"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 900,
+   "material": "PET-CF17 + PETG-CF (follower), PLA+ (leader)",
+   "status": "estimate",
+   "stl_url": "https://github.com/roboninecom/SO-ARM-102",
+   "note": "BOM budget: 0.4 kg PET-CF17 + 0.3 kg PETG-CF + 0.5 kg PLA+. Composite filament needs a hardened nozzle. Price per kg is our blended estimate.",
+   "note_cs": "Rozpočet z BOM: 0,4 kg PET-CF17 + 0,3 kg PETG-CF + 0,5 kg PLA+. Kompozitní filament potřebuje kalenou trysku. Cena za kg je náš průměrný odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    40,
+    100
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts per arm (estimate)",
+   "line_name_cs": "Tištěné díly na jednu ruku (odhad)",
+   "note": "No published price for this part set: upload the 3MF/STL files for a quote. Range is our estimate (PET-CF costs more than PLA).",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte soubory 3MF/STL a nechte si udělat nabídku. Rozpětí je náš odhad (PET-CF je dražší než PLA)."
+  }
+ },
+ "tools": [
+  {
+   "id": "hex",
+   "name": "Hex keys 1.5 mm (M2) and 2 mm (M3), Phillips PH1",
+   "name_cs": "Imbusy 1,5 mm (M2) a 2 mm (M3), křížový šroubovák PH1",
+   "required": true
+  },
+  {
+   "id": "pc",
+   "name": "Computer with USB and Python for LeRobot",
+   "name_cs": "Počítač s USB a Pythonem pro LeRobot",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer with a hardened nozzle (PET-CF, PETG-CF)",
+   "name_cs": "3D tiskárna s kalenou tryskou (PET-CF, PETG-CF)",
+   "required": true,
+   "only_print": "self"
+  },
+  {
+   "id": "threadlock",
+   "name": "Plastic-safe removable threadlocker (e.g. Vibra-Tite VC-3)",
+   "name_cs": "Odnímatelné zajištění závitů bezpečné pro plast (např. Vibra-Tite VC-3)",
+   "required": false
+  },
+  {
+   "id": "cables",
+   "name": "Two servo cables ≥ 22 cm (5264 3-pin)",
+   "name_cs": "Dva kabely serva ≥ 22 cm (5264, 3 piny)",
+   "required": true
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements. We have no guide of our own: stages follow the project's booklet v0.9.",
+  "guide": {
+   "cs": "https://github.com/roboninecom/SO-ARM-102",
+   "en": "https://github.com/roboninecom/SO-ARM-102"
+  },
+  "guide_label": "SO-ARM 102 (Robonine, GitHub)",
+  "printer_h_per_unit": 26,
+  "printer_status": "unverified",
+  "printer_note": "≈ 52 h per pair from our catalogue card.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Before you build: servo labels, IDs",
+    "name_cs": "Před stavbou: štítky a ID serv",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing (supports, cleanup)",
+    "name_cs": "Tisk (podpory, začištění)",
+    "h_per_unit": [
+     1,
+     2
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Mechanics: follower with parallel gripper",
+    "name_cs": "Mechanika: follower s paralelním chapadlem",
+    "h": [
+     4,
+     7
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Mechanics: leader with handle",
+    "name_cs": "Mechanika: leader s rukojetí",
+    "h": [
+     2,
+     4
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Wiring, calibration and first teleoperation in LeRobot",
+    "name_cs": "Zapojení, kalibrace a první teleoperace v LeRobot",
+    "h": [
+     1,
+     3
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "Servos (keep 12 V and 7.4 V parcels apart)",
+   "name_cs": "Serva (balíky 12 V a 7,4 V držte zvlášť)",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#servos",
+    "label": "servo table",
+    "label_cs": "tabulka serv"
+   }
+  },
+  {
+   "id": "electronics",
+   "name": "Bus servo adapters, power supplies, USB cables",
+   "name_cs": "Adaptéry sběrnice serv, zdroje, kabely USB",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#electronics",
+    "label": "electronics",
+    "label_cs": "elektronika"
+   }
+  },
+  {
+   "id": "mech",
+   "name": "Bearings, rods, screws, clamps",
+   "name_cs": "Ložiska, tyče, šrouby, svěrky",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#mechanical-parts",
+    "label": "mechanical parts",
+    "label_cs": "mechanické díly"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "variants",
+   "level": "verify",
+   "title": "Servo codes differ from the project's table",
+   "title_cs": "Kódy serv se liší od tabulky projektu",
+   "text": "The project lists ST-3215-C066 (7.4 V, 1:191) for the leader and ST-3215-C049 (12 V) for follower joints 5–6. EU shops sell C044 (7.4 V, 1/191) and C018 (12 V, 1/345); the plan uses those. The leader is only read, so C044 works the same; C018 at 1/345 is slower on the wrist and gripper than the project's choice.",
+   "text_cs": "Projekt uvádí ST-3215-C066 (7,4 V, 1:191) pro leader a ST-3215-C049 (12 V) pro klouby 5–6 followeru. Obchody v EU prodávají C044 (7,4 V, 1/191) a C018 (12 V, 1/345); plán počítá s nimi. Leader se jen čte, C044 tedy funguje stejně; C018 s převodem 1/345 je na zápěstí a chapadle pomalejší než volba projektu.",
+   "sources": [
+    {
+     "label": "SO-ARM 102 BOM",
+     "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md",
+     "checked": "2026-12-18",
+     "kind": "docs"
+    }
+   ]
+  },
+  {
+   "id": "usd",
+   "level": "info",
+   "title": "Waveshare prices are converted from USD",
+   "title_cs": "Ceny Waveshare jsou přepočtené z USD",
+   "text": "Waveshare shows prices in USD and ships from China; the plan converts them and marks them estimate. Import VAT and the 3 € per line duty may apply.",
+   "text_cs": "Waveshare uvádí ceny v USD a posílá z Číny; plán je přepočítává a značí jako odhad. Může přibýt DPH při dovozu a clo 3 € za položku."
+  }
+ ],
+ "components": [
+  {
+   "id": "so102.servo.sts3250",
+   "name": "Feetech STS3250-C002, 12 V, 1/345, 50 kg·cm (brushless)",
+   "name_cs": "Servo Feetech STS3250-C002, 12 V, 1/345, 50 kg·cm (bezkartáčové)",
+   "specs": {
+    "voltage": "12 V",
+    "gear_ratio": "1/345",
+    "stall_torque": "50 kg·cm",
+    "cable": "22 cm (SO-ARM 102 BOM)"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "openelab",
+     "supplier": "openelab",
+     "label": "OpenELAB – Feetech STS3250-C002",
+     "url": "https://openelab.io/products/feetech-sts3250-c002-servo-12v",
+     "price": 93.45,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Variant sold out; pre-order",
+     "delivery": "Pre-order, time not stated",
+     "eta_days": null,
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "flag": "out_of_stock",
+     "flag_reason": "Sold out on 2026-12-18, pre-order only. An older copy of the same page (2026-10-20) showed 72.40 €.",
+     "flag_reason_cs": "18. 12. 2026 vyprodáno, jen předobjednávka. Starší kopie téže stránky (20. 10. 2026) ukazovala 72,40 €."
+    }
+   ],
+   "group": "Follower",
+   "role": "Follower joints 2 (shoulder) and 3 (elbow)",
+   "role_cs": "Follower, klouby 2 (rameno) a 3 (loket)",
+   "part": "feetech-sts3250-c002"
+  },
+  {
+   "id": "so102.servo.sts3235",
+   "name": "Feetech STS3235 (ST3235), 12 V, 1/345, 30 kg·cm, metal case",
+   "name_cs": "Servo Feetech STS3235 (ST3235), 12 V, 1/345, 30 kg·cm, kovové pouzdro",
+   "specs": {
+    "voltage": "6–12 V (typ. 12 V)",
+    "gear_ratio": "1/345",
+    "stall_torque": "30 kg·cm at 12 V"
+   },
+   "constraints": [
+    "Waveshare sells the Feetech STS3235 as 'ST3235'; same servo."
+   ],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "waveshare",
+     "supplier": "waveshare",
+     "label": "Waveshare.com – ST3235 Serial Bus Servo (SKU 27166)",
+     "url": "https://waveshare.com/ST3235-Servo.htm",
+     "price": 38.63,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Not stated (Add to Cart shown)",
+     "eta_days": [
+      7,
+      21
+     ],
+     "vat_customs": "Non-EU (China) seller: under 150 € VAT is due on import (IOSS at checkout if the shop uses it, otherwise collected by the carrier) plus the EU 3 € per tariff line duty (from 1 Jul 2026). Over 150 €: import duty + VAT + carrier fee.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Page price $41.99 (USD) seen 2026-12-18, converted at 1.087 USD/EUR.",
+     "note_cs": "Cena na stránce 41,99 USD (18. 12. 2026), přepočteno kurzem 1,087 USD/EUR."
+    }
+   ],
+   "group": "Follower",
+   "role": "Follower joints 1 (base) and 4 (wrist flex)",
+   "role_cs": "Follower, klouby 1 (základna) a 4 (ohyb zápěstí)",
+   "part": "feetech-sts3235-c001"
+  },
+  {
+   "id": "so102.servo.sts3215_12v",
+   "name": "Feetech STS3215-C018, 12 V, 1/345, 30 kg·cm",
+   "name_cs": "Servo Feetech STS3215-C018, 12 V, 1/345, 30 kg·cm",
+   "specs": {
+    "voltage": "12 V nominal",
+    "gear_ratio": "1/345",
+    "stall_torque": "30 kg·cm (README)",
+    "bus": "TTL half-duplex serial bus, 3-pin, daisy-chain",
+    "encoder": "12-bit magnetic, 360°",
+    "default_id": 1
+   },
+   "constraints": [
+    "Never mix 12 V and 7.4 V servos on one bus/PSU: the 12 V PSU would overdrive 7.4 V servos.",
+    "Needs 12 V ≥5 A PSU (README: '12V 5A+').",
+    "C047 is also sold as a 12 V 1/345 variant; treat C018/C047 as interchangeable only after checking the datasheet (unverified).",
+    "Leader is always 7.4 V (README) – a 12 V set alone cannot build a leader."
+   ],
+   "substitutes": [
+    "so101.servo.c001 ×6 (7.4 V follower, 16.5 kg·cm at 6 V; README calls it sufficient) with a 5 V PSU"
+   ],
+   "sources": [
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein – Feetech STS3215 12 V 30 kg (HAN ST-3215-C018)",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/feetech-st-3215-c018-servo-en",
+     "price": 26.45,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/feetech-st-3215-c018-servo-en"
+     }
+    },
+    {
+     "id": "openelab",
+     "supplier": "openelab",
+     "label": "OpenELAB (EU tag; China warehouse if out of stock)",
+     "country": "DE/CN",
+     "url": "https://openelab.io/cs/collections/feetech-motor",
+     "price": 27.25,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Out of stock",
+     "delivery": "Pre-order (China warehouse); time not stated",
+     "eta_days": null,
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "note": "Warehouse not stated on listing",
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://openelab.io/cs/products/feetech-sts3215-c018-servo-12v"
+     }
+    },
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (6-pc 12 V set, check listing is C018/C047 1/345)",
+     "country": "CN",
+     "url": "https://www.aliexpress.com/item/1005009214017320.html",
+     "price": 2845.99,
+     "currency": "CZK",
+     "per": 6,
+     "stock": "115 sold",
+     "delivery": "2–3 weeks",
+     "eta_days": [
+      14,
+      21
+     ],
+     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+     "checked": "2026-10-27",
+     "status": "carried",
+     "recommend": true,
+     "flag": "check_label",
+     "flag_reason": "Multi-variant listing: pick 12 V, 1/345 (C018/C047).",
+     "flag_reason_cs": "Inzerát s více variantami: vyberte 12 V, 1/345 (C018/C047).",
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.aliexpress.com/item/1005009214017320.html"
+     }
+    }
+   ],
+   "group": "Follower",
+   "role": "Follower joints 5 (wrist roll) and 6 (gripper)",
+   "role_cs": "Follower, klouby 5 (rotace zápěstí) a 6 (chapadlo)",
+   "part": "feetech-sts3215-c018"
+  },
+  {
+   "id": "so102.servo.leader",
+   "name": "Feetech STS3215-C044, 7.4 V, 1/191",
+   "name_cs": "Servo Feetech STS3215-C044, 7,4 V, 1/191",
+   "specs": {
+    "voltage": "7.4 V",
+    "gear_ratio": "1/191"
+   },
+   "constraints": [
+    "Per LeRobot docs: J1 1/191, J2 1/345, J3 1/191, J4–J6 1/147. Wrong ratio = leader too stiff or sags."
+   ],
+   "substitutes": [
+    "C001 (stiffer to move by hand – works but worse feel; unverified in practice)"
+   ],
+   "sources": [
+    {
+     "id": "openelab",
+     "supplier": "openelab",
+     "label": "OpenELAB",
+     "country": "DE/CN",
+     "url": "https://openelab.io/cs/collections/feetech-motor",
+     "price": 24.1,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Out of stock",
+     "delivery": "Pre-order (China warehouse); time not stated",
+     "eta_days": null,
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "note": "Eckstein also lists C044 (found 7 Nov 2026)",
+     "flag": "check_label",
+     "flag_reason": "Same shop mislabels C001; check that the ratio on the listing and the label matches.",
+     "flag_reason_cs": "Stejný obchod má chybný popis u C001; zkontrolujte převod v inzerátu i na štítku.",
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://openelab.io/cs/products/feetech-sts3215-c044-servo-7"
+     }
+    },
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein – Feetech STS3215 7.4 V 1/191 (HAN ST-3215-C044)",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/feetech-sts3215-so-arm101-servomotor-7v4-14kgcm-360grad-magnetencoder_1",
+     "price": 24.35,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "note": "Found 7 Nov 2026: the product page names HAN ST-3215-C044 and a 1/191 gear ratio.",
+     "note_cs": "Nalezeno 7. 11. 2026: stránka produktu uvádí HAN ST-3215-C044 a převod 1/191.",
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/feetech-sts3215-so-arm101-servomotor-7v4-14kgcm-360grad-magnetencoder_1"
+     }
+    },
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (variant selector)",
+     "country": "CN",
+     "url": "https://www.aliexpress.com/item/1005009355550327.html",
+     "price": 614.26,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "77 sold",
+     "delivery": "2–3 weeks",
+     "eta_days": [
+      14,
+      21
+     ],
+     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+     "checked": "2026-10-27",
+     "status": "carried",
+     "recommend": true,
+     "flag": "check_label",
+     "flag_reason": "Variant selector: choose the exact code per piece.",
+     "flag_reason_cs": "Výběr varianty: zvolte přesný kód pro každý kus.",
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.aliexpress.com/item/1005009355550327.html"
+     }
+    }
+   ],
+   "group": "Leader",
+   "role": "Leader joints 1–6 (7.4 V, 1/191)",
+   "role_cs": "Leader, klouby 1–6 (7,4 V, 1/191)",
+   "part": "feetech-sts3215-c044"
+  },
+  {
+   "id": "so102.bus_board",
+   "name": "Bus servo controller (Waveshare Serial Bus Servo Driver Board / Bus Servo Adapter (A), or Feetech FE-URT-1)",
+   "name_cs": "Řídicí deska sběrnice serv (Waveshare Bus Servo Adapter (A) nebo Feetech FE-URT-1)",
+   "specs": {
+    "interface": "USB-C (CH343/CH9102-class USB-UART; chip unverified)",
+    "jumpers": "Waveshare: both jumpers on 'B' (USB) per LeRobot docs",
+    "power_in": "DC 5.5 × 2.1 mm jack + screw terminals; maker: 9–12.6 V matching the servos (the SO-101 BOM still uses 5 V for 7.4 V servos)"
+   },
+   "constraints": [
+    "Board must be rated for the servo voltage used (12 V follower) – Waveshare board is sold for ST/SC servos incl. 12 V (rating unverified).",
+    "Jumpers on B, otherwise lerobot-find-port finds nothing."
+   ],
+   "substitutes": [
+    "Feetech FE-URT-1",
+    "Seeed 'driver board for LeRobot' (in Seeed kits)"
+   ],
+   "sources": [
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN",
+     "price": 5.95,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Backorder: 96 expected 2026-10-30",
+     "delivery": "4–6 days",
+     "eta_days": [
+      4,
+      6
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN"
+     },
+     "note": "On 7 Nov 2026 the shop showed “96 pcs expected on 30.10.2026”, a date already past: ask the shop for the current date.",
+     "note_cs": "Obchod 7. 11. 2026 uváděl „96 ks očekáváno 30.10.2026“, tedy datum, které už uplynulo: aktuální termín ověřte u obchodu."
+    },
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (FireChip) – Waveshare Bus Servo Adapter (A)",
+     "country": "CN",
+     "url": "https://www.aliexpress.com/item/1005012794471621.html",
+     "price": 206.62,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "147 sold",
+     "delivery": "9–14 Nov",
+     "eta_days": [
+      11,
+      16
+     ],
+     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+     "checked": "2026-10-27",
+     "status": "carried",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.aliexpress.com/item/1005012794471621.html"
+     }
+    },
+    {
+     "id": "readme",
+     "supplier": "readme",
+     "kind": "reference",
+     "label": "SO-ARM100 README on GitHub (EU list price, not a shop)",
+     "country": "FR",
+     "url": "https://github.com/TheRobotStudio/SO-ARM100",
+     "price": 11.4,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "unverified",
+     "delivery": "unverified",
+     "eta_days": null,
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-10-30",
+     "status": "carried",
+     "recommend": true,
+     "note": "README list price, not checked on Amazon",
+     "reviews": null
+    }
+   ],
+   "group": "Electronics",
+   "role": "Bus Servo Adapter, one per arm",
+   "role_cs": "Bus Servo Adapter, jeden na ruku",
+   "part": "bus-servo-driver-board"
+  },
+  {
+   "id": "so102.psu_12v",
+   "name": "Power supply 12 V ≥5 A, DC 5.5 × 2.1 mm, EU plug, CE",
+   "name_cs": "Zdroj 12 V ≥5 A, DC 5,5 × 2,1 mm, EU zástrčka, CE",
+   "specs": {
+    "output": "12 V DC ≥5 A",
+    "plug": "EU (Type C/F)",
+    "connector": "5.5×2.1 mm barrel (check board)",
+    "marking": "CE required for EU sale"
+   },
+   "constraints": [
+    "Buy CE/GS-marked EU-stock PSUs – uncertified mains adapters are the main electrical-safety risk in the kit."
+   ],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein – SENGOOG SG-1205000B68",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/sengoog-12v5a-wandnetzteil-eu-stecker-ce_1",
+     "price": 11.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/sengoog-12v5a-wandnetzteil-eu-stecker-ce_1"
+     },
+     "note": "Plug size not stated on the page: the board needs DC 5.5 × 2.1 mm. Ask the shop or use the board’s screw terminals.",
+     "note_cs": "Velikost konektoru stránka neuvádí: deska potřebuje DC 5,5 × 2,1 mm. Ověřte u obchodu, nebo použijte šroubovací svorky desky."
+    },
+    {
+     "id": "eckstein_gaofande",
+     "supplier": "eckstein",
+     "label": "Eckstein – Gaofande 12 V 5 A",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/gaofande-12v5a-eu-wandnetzteil-gfd-a9-ce_1",
+     "price": 13.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/gaofande-12v5a-eu-wandnetzteil-gfd-a9-ce_1"
+     },
+     "note": "Plug size not stated on the page (board: DC 5.5 × 2.1 mm).",
+     "note_cs": "Velikost konektoru stránka neuvádí (deska: DC 5,5 × 2,1 mm)."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Follower power (12 V, ≥ 5 A; peak 3.3 A at 300 g)",
+   "role_cs": "Napájení followeru (12 V, ≥ 5 A; špička 3,3 A při 300 g)",
+   "part": "psu-12v-5a-dc5521"
+  },
+  {
+   "id": "so102.psu_5v",
+   "name": "Power supply 5 V ≥4 A, DC 5.5 × 2.1 mm, EU plug, CE",
+   "name_cs": "Zdroj 5 V ≥4 A, DC 5,5 × 2,1 mm, EU zástrčka, CE",
+   "specs": {
+    "output": "5 V DC ≥4 A",
+    "plug": "EU"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "eckstein_waveshare",
+     "supplier": "eckstein",
+     "label": "Eckstein – Waveshare 5 V 4 A, DC 5.5 × 2.1 mm",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/WaveShare-Power-Supply-5V-4A-for-Jetson-Nano-55x21mm-DC-Jack-EN",
+     "price": 9.65,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Backorder: 10 expected 2026-11-13",
+     "delivery": "ca. 3 weeks",
+     "eta_days": [
+      21,
+      21
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/WaveShare-Power-Supply-5V-4A-for-Jetson-Nano-55x21mm-DC-Jack-EN"
+     },
+     "note": "Plug 5.5 × 2.1 mm stated on the page",
+     "note_cs": "Konektor 5,5 × 2,1 mm uveden na stránce"
+    },
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein – BOYAXUAN 5 V 4 A EU (CP07075)",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/boyaxuan-5v4a-eu-wandnetzteil-usb-hub-gs_1",
+     "price": 9.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": false,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/boyaxuan-5v4a-eu-wandnetzteil-usb-hub-gs_1"
+     },
+     "note": "Product page found (7 Nov 2026): 5 V 4 A, 20 W, GS/CE. Plug size not stated on the page.",
+     "note_cs": "Stránka produktu nalezena (7. 11. 2026): 5 V 4 A, 20 W, GS/CE. Velikost konektoru stránka neuvádí."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Leader power (5 V, ≥ 2 A)",
+   "role_cs": "Napájení leaderu (5 V, ≥ 2 A)",
+   "part": "psu-5v-4a-dc5521"
+  },
+  {
+   "id": "so102.usb_c",
+   "name": "USB-C data cable, ~1 m (C–C; A–C if your computer has no USB-C)",
+   "name_cs": "Datový kabel USB-C, ~1 m (C–C; počítač bez USB-C: A–C)",
+   "specs": {},
+   "constraints": [
+    "Must be a DATA cable – charge-only cables are the #1 'port not found' cause."
+   ],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "alza",
+     "supplier": "alza",
+     "label": "Alza – AlzaPower Core USB-C ↔ USB-C 3.2 Gen1, 1 m",
+     "country": "CZ",
+     "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm",
+     "price": 199,
+     "currency": "CZK",
+     "per": 1,
+     "stock": ">10 pcs",
+     "delivery": "1–2 days",
+     "eta_days": [
+      1,
+      2
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
+     "checked": "2026-10-30",
+     "status": "verified",
+     "recommend": true,
+     "note": "Original /EN/ link unavailable as of 30 Oct; replaced with the Czech page of the same product (title now: USB-A to USB-C 3.2 Gen 1, 1 m).",
+     "note_cs": "Původní odkaz /EN/ nedostupné k 30.10.; nahrazen českou stránkou téhož produktu (nadpis nyní: USB-A na USB-C 3.2 Gen 1, 1 m).",
+     "reviews": {
+      "rating": 4.7,
+      "count": 2096,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm"
+     }
+    },
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress USB-C cable",
+     "country": "CN",
+     "url": "https://www.aliexpress.com/item/1005009819673094.html",
+     "price": 73.99,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "unverified",
+     "delivery": "2–3 weeks",
+     "eta_days": [
+      14,
+      21
+     ],
+     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+     "checked": "2026-10-27",
+     "status": "carried",
+     "recommend": true,
+     "note": "Check data-capable variant",
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.aliexpress.com/item/1005009819673094.html"
+     }
+    }
+   ],
+   "group": "Electronics",
+   "role": "One data cable per adapter",
+   "role_cs": "Jeden datový kabel na adaptér",
+   "part": "usb-c-data-cable-1m"
+  },
+  {
+   "id": "so102.camera",
+   "name": "USB camera module OV2735, 2 MP 1080p UVC, 96°, USB-C (Waveshare 33122)",
+   "name_cs": "USB kamera OV2735, 2 MP 1080p UVC, 96°, USB-C (Waveshare 33122)",
+   "specs": {
+    "sensor": "OV2735, 1920 × 1080",
+    "fov": "96°",
+    "board": "25 × 25 mm",
+    "interface": "USB 2.0 Type-C, UVC"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "waveshare",
+     "supplier": "waveshare",
+     "label": "Waveshare.com – OV2735 2MP USB Camera (A), SKU 33122",
+     "url": "https://www.waveshare.com/OV2735-2MP-USB-Camera-A.htm",
+     "price": 13.79,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Not stated",
+     "eta_days": [
+      7,
+      21
+     ],
+     "vat_customs": "Non-EU (China) seller: under 150 € VAT is due on import (IOSS at checkout if the shop uses it, otherwise collected by the carrier) plus the EU 3 € per tariff line duty (from 1 Jul 2026). Over 150 €: import duty + VAT + carrier fee.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Page price $14.99 (USD) seen 2026-12-18, converted at 1.087 USD/EUR.",
+     "note_cs": "Cena na stránce 14,99 USD (18. 12. 2026), přepočteno kurzem 1,087 USD/EUR."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Wrist camera on the follower gripper",
+   "role_cs": "Kamera na zápěstí followeru",
+   "part": "usb-camera-ov2735"
+  },
+  {
+   "id": "so102.bearing",
+   "name": "Ball bearing 6812 / 61812, 60 × 78 × 10 mm",
+   "name_cs": "Kuličkové ložisko 6812 / 61812, 60 × 78 × 10 mm",
+   "specs": {
+    "d": "60 mm",
+    "D": "78 mm",
+    "B": "10 mm"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "loziska_policka",
+     "supplier": "loziska_policka",
+     "label": "Ložiska Polička – FAG 61812 (F 565684), open",
+     "url": "https://www.loziska-policka.cz/en/bearings/bearing-f-565684-61812-fag/",
+     "price": 24.46,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "256 pcs in stock",
+     "delivery": "Shown 22 Dec 2026; holiday orders ship from 4 Jan 2027",
+     "eta_days": [
+      2,
+      5
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Open bearing (no seals). Branded FAG; no-name 6812-2RS from marketplaces cost a fraction (not checked).",
+     "note_cs": "Otevřené ložisko (bez těsnění). Značkové FAG; neznačková 6812-2RS z tržišť stojí zlomek (neověřeno)."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Base rotation, one per arm",
+   "role_cs": "Otoč základny, jedno na ruku",
+   "part": "bearing-6812"
+  },
+  {
+   "id": "so102.hardware",
+   "name": "SO-ARM 102 small hardware: screws M2/M3 (DIN 912/7991/913), nuts, 2× MF106ZZ, 2× rod Ø6 × 125 mm, 10× O-ring 8 × 2 mm",
+   "name_cs": "Drobný materiál SO-ARM 102: šrouby M2/M3 (DIN 912/7991/913), matice, 2× MF106ZZ, 2× tyč Ø6 × 125 mm, 10× O-kroužek 8 × 2 mm",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "hornbach",
+     "supplier": "hornbach",
+     "label": "Hardware store (screw and bearing assortment), estimate",
+     "country": "CZ",
+     "url": "https://www.hornbach.cz/",
+     "price": 16,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "BOM totals: fasteners $11.2, MF106ZZ $1.2, rods $4.8, O-rings $2.3 (US prices). Buy in any hardware/bearing shop.",
+     "note_cs": "Součty z BOM: spojovací materiál 11,2 $, MF106ZZ 1,2 $, tyče 4,8 $, O-kroužky 2,3 $ (ceny v USA). Koupíte v železářství či obchodě s ložisky."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Screws, nuts, gripper bearings and rods, leader O-rings",
+   "role_cs": "Šrouby, matice, ložiska a tyče chapadla, O-kroužky leaderu",
+   "part": "so102-small-hardware"
+  },
+  {
+   "id": "so102.clamps",
+   "name": "Table clamps (G/F clamps, 50–200 mm)",
+   "name_cs": "Svěrky ke stolu (50–200 mm)",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "hornbach",
+     "supplier": "hornbach",
+     "label": "Hornbach CZ – set of 2, 50–200 mm",
+     "country": "CZ",
+     "url": "https://www.hornbach.cz/p/kutilske-sverky-sada-50-200-mm-2dilna/7472832/",
+     "price": 179,
+     "currency": "CZK",
+     "per": 2,
+     "stock": "In store / 1–2 days",
+     "delivery": "1–2 days",
+     "eta_days": [
+      1,
+      2
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
+     "checked": "2026-10-30",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": 3.9,
+      "count": 14,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.hornbach.cz/p/kutilske-sverky-sada-50-200-mm-2dilna/7472832/"
+     }
+    }
+   ],
+   "other_options": [
+    "Any local hardware store (unverified, 2026-10-29)"
+   ],
+   "group": "Mechanics",
+   "role": "Two per arm, base to table",
+   "role_cs": "Dvě na ruku, základna ke stolu",
+   "part": "table-clamps"
+  }
+ ]
+}

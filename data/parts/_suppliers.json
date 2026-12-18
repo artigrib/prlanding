@@ -247,6 +247,40 @@
     25
    ],
    "shipping_status": "estimate"
+  },
+  "waveshare": {
+   "name": "Waveshare.com (official shop)",
+   "country": "CN",
+   "url": "https://www.waveshare.com/",
+   "vat": "non_eu",
+   "shipping_eur": [
+    10,
+    25
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    7,
+    21
+   ],
+   "shipping_note": "Prices on the shop page are in USD; we convert them and mark them estimate. Shipping and import VAT are shown at checkout.",
+   "shipping_note_cs": "Ceny na stránce obchodu jsou v USD; přepočítáváme je a značíme jako odhad. Dopravu a DPH při dovozu ukáže pokladna."
+  },
+  "loziska_policka": {
+   "name": "Ložiska Polička",
+   "country": "CZ",
+   "url": "https://www.loziska-policka.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    8
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    2,
+    5
+   ],
+   "shipping_note": "Delivery date shown on the product page; holiday orders ship from 4 Jan 2027 (seen 2026-12-18).",
+   "shipping_note_cs": "Datum doručení ukazuje stránka produktu; objednávky přes svátky odcházejí od 4. 1. 2027 (ověřeno 18. 12. 2026)."
   }
  }
 }

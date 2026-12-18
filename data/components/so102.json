@@ -1,0 +1,463 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "so102",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD prices converted at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026) and marked estimate.",
+  "source": "SO-ARM 102 BOM (docs/bom.md, read 2026-12-18); shop pages opened 2026-12-18. We are not a seller: users buy directly from suppliers.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CERN-OHL-P-2.0",
+   "sw": "Apache-2.0",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/roboninecom/SO-ARM-102"
+   ]
+  },
+  "project": {
+   "name": "SO-ARM 102",
+   "author": "Robonine",
+   "url": "https://github.com/roboninecom/SO-ARM-102"
+  }
+ },
+ "suppliers": [
+  "eckstein",
+  "openelab",
+  "waveshare",
+  "alza",
+  "loziska_policka",
+  "hornbach",
+  "prusa",
+  "craftcloud",
+  "aliexpress",
+  "readme"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [
+   "Follower runs on 12 V, leader on 5 V: never swap the power supplies or mix 12 V and 7.4 V servos on one bus.",
+   "Follower: joints 1 and 4 STS3235, joints 2 and 3 STS3250, joints 5 and 6 STS3215 12 V. Leader: six STS3215 7.4 V, 1/191.",
+   "The STS3250 has 22 cm cables, the STS3215 17 cm: you need two extra servo cables ≥ 22 cm (ID1–ID2 and ID3–ID4)."
+  ],
+  "rules_cs": [
+   "Follower jede na 12 V, leader na 5 V: zdroje nikdy nezaměňujte a nemíchejte serva 12 V a 7,4 V na jedné sběrnici.",
+   "Follower: klouby 1 a 4 STS3235, klouby 2 a 3 STS3250, klouby 5 a 6 STS3215 12 V. Leader: šest STS3215 7,4 V, 1/191.",
+   "STS3250 má kabely 22 cm, STS3215 17 cm: potřebujete dva další kabely serva ≥ 22 cm (ID1–ID2 a ID3–ID4)."
+  ],
+  "how_to_verify": [
+   "Check the code and voltage on each servo label before assembly: 12 V on the follower, 7.4 V on the leader."
+  ],
+  "how_to_verify_cs": [
+   "Před montáží zkontrolujte kód a napětí na štítku každého serva: 12 V u followeru, 7,4 V u leaderu."
+  ]
+ },
+ "configs": {
+  "pair": {
+   "name": "Pair: leader + follower",
+   "name_cs": "Pár: leader + follower",
+   "print_units": 2,
+   "print_grams": 1150,
+   "lines": [
+    {
+     "component": "so102.servo.sts3250",
+     "qty": 2,
+     "source": "openelab"
+    },
+    {
+     "component": "so102.servo.sts3235",
+     "qty": 2,
+     "source": "waveshare"
+    },
+    {
+     "component": "so102.servo.sts3215_12v",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "so102.servo.leader",
+     "qty": 6,
+     "source": "eckstein"
+    },
+    {
+     "component": "so102.bus_board",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "so102.psu_12v",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "so102.psu_5v",
+     "qty": 1,
+     "source": "eckstein_waveshare"
+    },
+    {
+     "component": "so102.usb_c",
+     "qty": 2,
+     "source": "alza"
+    },
+    {
+     "component": "so102.camera",
+     "qty": 1,
+     "source": "waveshare"
+    },
+    {
+     "component": "so102.bearing",
+     "qty": 2,
+     "source": "loziska_policka"
+    },
+    {
+     "component": "so102.hardware",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "so102.clamps",
+     "qty": 4,
+     "source": "hornbach"
+    }
+   ]
+  },
+  "follower": {
+   "name": "Follower only (you already have an SO-101 leader)",
+   "name_cs": "Jen follower (leader SO-101 už máte)",
+   "print_units": 1,
+   "print_grams": 700,
+   "desc": "The SO-ARM 102 follower works with the standard so101_leader in LeRobot.",
+   "desc_cs": "Follower SO-ARM 102 funguje v LeRobot se standardním so101_leader.",
+   "lines": [
+    {
+     "component": "so102.servo.sts3250",
+     "qty": 2,
+     "source": "openelab"
+    },
+    {
+     "component": "so102.servo.sts3235",
+     "qty": 2,
+     "source": "waveshare"
+    },
+    {
+     "component": "so102.servo.sts3215_12v",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "so102.bus_board",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "so102.psu_12v",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "so102.usb_c",
+     "qty": 1,
+     "source": "alza"
+    },
+    {
+     "component": "so102.camera",
+     "qty": 1,
+     "source": "waveshare"
+    },
+    {
+     "component": "so102.bearing",
+     "qty": 1,
+     "source": "loziska_policka"
+    },
+    {
+     "component": "so102.hardware",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "so102.clamps",
+     "qty": 2,
+     "source": "hornbach"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 900,
+   "material": "PET-CF17 + PETG-CF (follower), PLA+ (leader)",
+   "status": "estimate",
+   "stl_url": "https://github.com/roboninecom/SO-ARM-102",
+   "note": "BOM budget: 0.4 kg PET-CF17 + 0.3 kg PETG-CF + 0.5 kg PLA+. Composite filament needs a hardened nozzle. Price per kg is our blended estimate.",
+   "note_cs": "Rozpočet z BOM: 0,4 kg PET-CF17 + 0,3 kg PETG-CF + 0,5 kg PLA+. Kompozitní filament potřebuje kalenou trysku. Cena za kg je náš průměrný odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    40,
+    100
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts per arm (estimate)",
+   "line_name_cs": "Tištěné díly na jednu ruku (odhad)",
+   "note": "No published price for this part set: upload the 3MF/STL files for a quote. Range is our estimate (PET-CF costs more than PLA).",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte soubory 3MF/STL a nechte si udělat nabídku. Rozpětí je náš odhad (PET-CF je dražší než PLA)."
+  }
+ },
+ "tools": [
+  {
+   "id": "hex",
+   "name": "Hex keys 1.5 mm (M2) and 2 mm (M3), Phillips PH1",
+   "name_cs": "Imbusy 1,5 mm (M2) a 2 mm (M3), křížový šroubovák PH1",
+   "required": true
+  },
+  {
+   "id": "pc",
+   "name": "Computer with USB and Python for LeRobot",
+   "name_cs": "Počítač s USB a Pythonem pro LeRobot",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer with a hardened nozzle (PET-CF, PETG-CF)",
+   "name_cs": "3D tiskárna s kalenou tryskou (PET-CF, PETG-CF)",
+   "required": true,
+   "only_print": "self"
+  },
+  {
+   "id": "threadlock",
+   "name": "Plastic-safe removable threadlocker (e.g. Vibra-Tite VC-3)",
+   "name_cs": "Odnímatelné zajištění závitů bezpečné pro plast (např. Vibra-Tite VC-3)",
+   "required": false
+  },
+  {
+   "id": "cables",
+   "name": "Two servo cables ≥ 22 cm (5264 3-pin)",
+   "name_cs": "Dva kabely serva ≥ 22 cm (5264, 3 piny)",
+   "required": true
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements. We have no guide of our own: stages follow the project's booklet v0.9.",
+  "guide": {
+   "cs": "https://github.com/roboninecom/SO-ARM-102",
+   "en": "https://github.com/roboninecom/SO-ARM-102"
+  },
+  "guide_label": "SO-ARM 102 (Robonine, GitHub)",
+  "printer_h_per_unit": 26,
+  "printer_status": "unverified",
+  "printer_note": "≈ 52 h per pair from our catalogue card.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Before you build: servo labels, IDs",
+    "name_cs": "Před stavbou: štítky a ID serv",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing (supports, cleanup)",
+    "name_cs": "Tisk (podpory, začištění)",
+    "h_per_unit": [
+     1,
+     2
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Mechanics: follower with parallel gripper",
+    "name_cs": "Mechanika: follower s paralelním chapadlem",
+    "h": [
+     4,
+     7
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Mechanics: leader with handle",
+    "name_cs": "Mechanika: leader s rukojetí",
+    "h": [
+     2,
+     4
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Wiring, calibration and first teleoperation in LeRobot",
+    "name_cs": "Zapojení, kalibrace a první teleoperace v LeRobot",
+    "h": [
+     1,
+     3
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "Servos (keep 12 V and 7.4 V parcels apart)",
+   "name_cs": "Serva (balíky 12 V a 7,4 V držte zvlášť)",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#servos",
+    "label": "servo table",
+    "label_cs": "tabulka serv"
+   }
+  },
+  {
+   "id": "electronics",
+   "name": "Bus servo adapters, power supplies, USB cables",
+   "name_cs": "Adaptéry sběrnice serv, zdroje, kabely USB",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#electronics",
+    "label": "electronics",
+    "label_cs": "elektronika"
+   }
+  },
+  {
+   "id": "mech",
+   "name": "Bearings, rods, screws, clamps",
+   "name_cs": "Ložiska, tyče, šrouby, svěrky",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#mechanical-parts",
+    "label": "mechanical parts",
+    "label_cs": "mechanické díly"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "variants",
+   "level": "verify",
+   "title": "Servo codes differ from the project's table",
+   "title_cs": "Kódy serv se liší od tabulky projektu",
+   "text": "The project lists ST-3215-C066 (7.4 V, 1:191) for the leader and ST-3215-C049 (12 V) for follower joints 5–6. EU shops sell C044 (7.4 V, 1/191) and C018 (12 V, 1/345); the plan uses those. The leader is only read, so C044 works the same; C018 at 1/345 is slower on the wrist and gripper than the project's choice.",
+   "text_cs": "Projekt uvádí ST-3215-C066 (7,4 V, 1:191) pro leader a ST-3215-C049 (12 V) pro klouby 5–6 followeru. Obchody v EU prodávají C044 (7,4 V, 1/191) a C018 (12 V, 1/345); plán počítá s nimi. Leader se jen čte, C044 tedy funguje stejně; C018 s převodem 1/345 je na zápěstí a chapadle pomalejší než volba projektu.",
+   "sources": [
+    {
+     "label": "SO-ARM 102 BOM",
+     "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md",
+     "checked": "2026-12-18",
+     "kind": "docs"
+    }
+   ]
+  },
+  {
+   "id": "usd",
+   "level": "info",
+   "title": "Waveshare prices are converted from USD",
+   "title_cs": "Ceny Waveshare jsou přepočtené z USD",
+   "text": "Waveshare shows prices in USD and ships from China; the plan converts them and marks them estimate. Import VAT and the 3 € per line duty may apply.",
+   "text_cs": "Waveshare uvádí ceny v USD a posílá z Číny; plán je přepočítává a značí jako odhad. Může přibýt DPH při dovozu a clo 3 € za položku."
+  }
+ ],
+ "components": [
+  {
+   "id": "so102.servo.sts3250",
+   "part": "feetech-sts3250-c002",
+   "group": "Follower",
+   "role": "Follower joints 2 (shoulder) and 3 (elbow)",
+   "role_cs": "Follower, klouby 2 (rameno) a 3 (loket)"
+  },
+  {
+   "id": "so102.servo.sts3235",
+   "part": "feetech-sts3235-c001",
+   "group": "Follower",
+   "role": "Follower joints 1 (base) and 4 (wrist flex)",
+   "role_cs": "Follower, klouby 1 (základna) a 4 (ohyb zápěstí)"
+  },
+  {
+   "id": "so102.servo.sts3215_12v",
+   "part": "feetech-sts3215-c018",
+   "group": "Follower",
+   "role": "Follower joints 5 (wrist roll) and 6 (gripper)",
+   "role_cs": "Follower, klouby 5 (rotace zápěstí) a 6 (chapadlo)"
+  },
+  {
+   "id": "so102.servo.leader",
+   "part": "feetech-sts3215-c044",
+   "group": "Leader",
+   "role": "Leader joints 1–6 (7.4 V, 1/191)",
+   "role_cs": "Leader, klouby 1–6 (7,4 V, 1/191)"
+  },
+  {
+   "id": "so102.bus_board",
+   "part": "bus-servo-driver-board",
+   "group": "Electronics",
+   "role": "Bus Servo Adapter, one per arm",
+   "role_cs": "Bus Servo Adapter, jeden na ruku"
+  },
+  {
+   "id": "so102.psu_12v",
+   "part": "psu-12v-5a-dc5521",
+   "group": "Electronics",
+   "role": "Follower power (12 V, ≥ 5 A; peak 3.3 A at 300 g)",
+   "role_cs": "Napájení followeru (12 V, ≥ 5 A; špička 3,3 A při 300 g)"
+  },
+  {
+   "id": "so102.psu_5v",
+   "part": "psu-5v-4a-dc5521",
+   "group": "Electronics",
+   "role": "Leader power (5 V, ≥ 2 A)",
+   "role_cs": "Napájení leaderu (5 V, ≥ 2 A)"
+  },
+  {
+   "id": "so102.usb_c",
+   "part": "usb-c-data-cable-1m",
+   "group": "Electronics",
+   "role": "One data cable per adapter",
+   "role_cs": "Jeden datový kabel na adaptér"
+  },
+  {
+   "id": "so102.camera",
+   "part": "usb-camera-ov2735",
+   "group": "Electronics",
+   "role": "Wrist camera on the follower gripper",
+   "role_cs": "Kamera na zápěstí followeru"
+  },
+  {
+   "id": "so102.bearing",
+   "part": "bearing-6812",
+   "group": "Mechanics",
+   "role": "Base rotation, one per arm",
+   "role_cs": "Otoč základny, jedno na ruku"
+  },
+  {
+   "id": "so102.hardware",
+   "part": "so102-small-hardware",
+   "group": "Mechanics",
+   "role": "Screws, nuts, gripper bearings and rods, leader O-rings",
+   "role_cs": "Šrouby, matice, ložiska a tyče chapadla, O-kroužky leaderu"
+  },
+  {
+   "id": "so102.clamps",
+   "part": "table-clamps",
+   "group": "Mechanics",
+   "role": "Two per arm, base to table",
+   "role_cs": "Dvě na ruku, základna ke stolu"
+  }
+ ]
+}
