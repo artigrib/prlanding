@@ -289,6 +289,13 @@
    "text_cs": "Nabíjejte pod dohledem, mějte vypínač napájení na dosah a pohony testujte nejdřív ze zdroje s omezením proudu, až potom z baterie."
   }
  ],
+ "page": {
+  "en": {
+   "meta": {
+    "title": "Berkeley Humanoid Lite parts plan | printedrobotics.cz"
+   }
+  }
+ },
  "components": [
   {
    "id": "bhl.m6512",
