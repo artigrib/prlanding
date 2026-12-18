@@ -223,6 +223,46 @@ END-ISO-10303-21;
             mujoco.mj_step(m, d)
         self.assertGreater(abs(d.qpos[0]), 0.02)       # the car rolled along x
 
+    def test_authors_mjcf(self):
+        """source.mjcf: the authors' MJCF kept, meshes to .msh, screws left out, model placed, meta and NOTICE."""
+        src = tempfile.mkdtemp()
+        out = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(src, 'm', 'assets'))
+            write_stl(os.path.join(src, 'm', 'assets', 'plate.stl'), *box([-.02, -.02, 0], [.02, .02, .01]))
+            write_stl(os.path.join(src, 'm', 'assets', 'm2_screw.stl'), *box([0, 0, 0], [.002, .002, .01]))
+            with open(os.path.join(src, 'm', 'robot.xml'), 'w') as f:
+                f.write('<mujoco><compiler angle="radian" meshdir="assets"/><asset><mesh file="plate.stl"/>'
+                        '<mesh file="m2_screw.stl"/></asset><worldbody><body name="base"><geom type="mesh" mesh="plate"/>'
+                        '<geom type="mesh" mesh="m2_screw"/><body name="lid" pos="0 0 .01"><joint name="hinge" range="-1 1"/>'
+                        '<geom type="mesh" mesh="plate"/></body></body></worldbody>'
+                        '<actuator><position name="hinge" joint="hinge" kp="2"/></actuator></mujoco>')
+            rules = {'id': 'mj', 'level': 'S2', 'name': {'cs': 'MJ', 'en': 'MJ'}, 'drop': ['screw'],
+                     'place': {'pos': [0, 0, 0.05], 'euler': [90, 0, 0]},
+                     'source': {'url': 'https://example.org/mj', 'authors': 'Test', 'license': 'CC0-1.0', 'mjcf': 'm/robot.xml'},
+                     'joints': [{'name': 'hinge', 'label': {'cs': 'Víko', 'en': 'Lid'}}]}
+            r = c2m.build_mjcf(rules, src, out)
+            self.assertEqual(r['dropped'], ['m2_screw'])
+            with open(os.path.join(out, 'meta.json')) as f:
+                meta = json.load(f)
+            self.assertEqual(meta['joints'], [{'name': 'hinge', 'actuator': 'hinge', 'label': {'cs': 'Víko', 'en': 'Lid'}}])
+            self.assertEqual(sorted(meta['files']), ['meshes/plate.msh', 'robot.xml'])
+            with open(os.path.join(out, 'NOTICE.txt')) as f:
+                self.assertIn('left out: m2_screw', f.read())
+            try:
+                import mujoco
+            except ImportError:
+                return
+            m = mujoco.MjModel.from_xml_path(os.path.join(out, 'robot.xml'))
+            d = mujoco.MjData(m)
+            mujoco.mj_forward(m, d)
+            b = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, 'lid')
+            np.testing.assert_allclose(d.xpos[b], [0, -0.01, 0.05], atol=1e-9)   # 90 deg about x: local z -> world -y
+            self.assertEqual(m.nmesh, 1)
+        finally:
+            shutil.rmtree(src)
+            shutil.rmtree(out)
+
     def test_box_moments(self):
         V, F = box([0, 0, 0], [2, 4, 6])
         vol, first, C = c2m.moments(V * 1.0, F)
