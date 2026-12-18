@@ -425,5 +425,8 @@
    "role": "Lead screws, nuts, washers, O-rings",
    "role_cs": "Posuvové šrouby, matice, podložky, kroužky"
   }
- ]
+ ],
+ "page": {
+  "name": "OpenFlexure"
+ }
 }

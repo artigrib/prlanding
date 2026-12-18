@@ -363,5 +363,8 @@
    "role": "12 V supply for the CNC Shield",
    "role_cs": "Zdroj 12 V pro CNC Shield"
   }
- ]
+ ],
+ "page": {
+  "name": "Poseidon"
+ }
 }

@@ -298,5 +298,8 @@
    "role": "Cube and Z-stage screws",
    "role_cs": "Šrouby kostek a zaostřovací kostky"
   }
- ]
+ ],
+ "page": {
+  "name": "UC2"
+ }
 }

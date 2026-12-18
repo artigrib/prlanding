@@ -358,5 +358,8 @@
    "role": "Board and case screws",
    "role_cs": "Šrouby desky a pouzdra"
   }
- ]
+ ],
+ "page": {
+  "name": "Stack-chan"
+ }
 }

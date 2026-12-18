@@ -388,5 +388,8 @@
    "role": "Screws M2–M3 (M4 from a hardware store)",
    "role_cs": "Šrouby M2–M3 (M4 z železářství)"
   }
- ]
+ ],
+ "page": {
+  "name": "Sidekick"
+ }
 }

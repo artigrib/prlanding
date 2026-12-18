@@ -562,5 +562,8 @@
    "role": "LiPo balance charger",
    "role_cs": "Balanční nabíječka LiPo"
   }
- ]
+ ],
+ "page": {
+  "name": "Vert 150 g"
+ }
 }
