@@ -166,13 +166,13 @@
       "component_map": {
         "file": "data/components/otto.json",
         "schema": "base",
-        "rows": 8,
-        "buyable_rows": 8,
-        "verified_rows": 8,
+        "rows": 7,
+        "buyable_rows": 7,
+        "verified_rows": 7,
         "verified_share": 1,
         "sources": {
-          "total": 8,
-          "verified": 8,
+          "total": 7,
+          "verified": 7,
           "carried": 0,
           "unverified": 0,
           "estimate": 0,

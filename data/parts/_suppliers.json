@@ -365,22 +365,22 @@
     5
    ]
   },
-  "robotshop": {
+  "robotshop_eu": {
    "name": "RobotShop EU",
-   "country": "FR",
+   "country": "EU",
    "url": "https://eu.robotshop.com/",
    "vat": "eu_oss",
    "shipping_eur": [
-    8,
+    10,
     20
    ],
    "shipping_status": "estimate",
-   "shipping_note": "Shipping is calculated at checkout; free over €250 (product page).",
-   "shipping_note_cs": "Doprava se počítá v pokladně; nad 250 € zdarma (stránka produktu).",
    "eta_days_estimate": [
-    3,
-    8
-   ]
+    4,
+    10
+   ],
+   "shipping_note": "Shipping calculated at checkout; free over 250 € (seen 2026-12-18). Czechia is in the shop's country list.",
+   "shipping_note_cs": "Doprava se počítá v pokladně; nad 250 € zdarma (ověřeno 18. 12. 2026). Česko je v seznamu zemí obchodu."
   }
  }
 }

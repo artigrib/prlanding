@@ -27,8 +27,8 @@
    "recommend": true
   },
   {
-   "id": "robotshop",
-   "supplier": "robotshop",
+   "id": "robotshop_eu",
+   "supplier": "robotshop_eu",
    "label": "RobotShop EU",
    "url": "https://eu.robotshop.com/products/parallax-futaba-continuous-rotation-servo",
    "price": 22.56,

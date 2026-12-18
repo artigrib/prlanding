@@ -258,13 +258,6 @@
    "role_cs": "Kyčle a kotníky, dvě na nohu"
   },
   {
-   "id": "otto.servo_sg90",
-   "part": "sg90-servo-180",
-   "group": "Motion",
-   "role": "The original servo (sold out when checked)",
-   "role_cs": "Původní servo (při kontrole vyprodané)"
-  },
-  {
    "id": "otto.nano",
    "part": "arduino-nano-r3-clone",
    "group": "Electronics",
