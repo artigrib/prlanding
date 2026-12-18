@@ -2,23 +2,11 @@
 // One vendored MuJoCo build for the whole site: sim/so101/vendor/mujoco (tools/wasm keeps it reproducible),
 // so the 5 MB wasm is shared by the browser cache between /sim/so101/ and /sim/robot/.
 
+import { fetchBytes } from './fetch.js';
+export { fetchBytes };
+
 export const MUJOCO_DIR = new URL('../so101/vendor/mujoco/', import.meta.url);
 export const MODELS_DIR = new URL('../models/', import.meta.url);
-
-/** fetch() a URL into a Uint8Array, reporting onProgress(got, total). */
-export async function fetchBytes(url, onProgress) {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + url);
-  const total = +r.headers.get('content-length') || 0;
-  if (!r.body || !total) { const b = new Uint8Array(await r.arrayBuffer()); onProgress && onProgress(b.length, b.length); return b; }
-  const reader = r.body.getReader(); const parts = []; let got = 0;
-  for (;;) {
-    const { done, value } = await reader.read(); if (done) break;
-    parts.push(value); got += value.length; onProgress && onProgress(got, total);
-  }
-  const out = new Uint8Array(got); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
-  return out;
-}
 
 /** Start MuJoCo. opts.read(url, onProgress) -> bytes (default fetchBytes); opts.onProgress(0..1) for the wasm. */
 export async function loadMujoco(opts = {}) {

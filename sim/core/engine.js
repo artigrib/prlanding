@@ -5,16 +5,8 @@ import { validateMeta } from './meta.js';
 import { loadMujoco, mountModel, metaUrl, resetPose, fetchBytes } from './mujoco.js';
 import { Joints } from './joints.js';
 import { Viewer } from './render.js';
+export { hasWebGL } from './webgl.js';
 
-export function hasWebGL() {
-  try {
-    const c = document.createElement('canvas');
-    const gl = c.getContext('webgl2') || c.getContext('webgl');
-    if (!gl) return false;
-    const ext = gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext();
-    return true;
-  } catch (e) { return false; }
-}
 
 /** Fetch and check meta.json of a model id. Throws with the contract errors. */
 export async function loadMeta(id) {
