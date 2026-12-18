@@ -130,6 +130,13 @@ export function checkModel(meta, mj, m) {
       else if (m.actuator_trntype[ai] !== TRN_JOINT || m.actuator_trnid[2 * ai] !== ji) err.push(`actuator "${j.actuator}" does not drive joint "${j.name}"`);
     }
   }
+  // a panel joint must not be driven by a joint equality (S1 overwrites it with the follow rule)
+  const EQ_JOINT = en('mjtEq', 'mjEQ_JOINT', 2);
+  for (let e = 0; e < m.neq; e++) {
+    if (m.eq_type[e] !== EQ_JOINT) continue;
+    const j = (meta.joints || []).find((x) => id('mjOBJ_JOINT', x.name) === m.eq_obj1id[e]);
+    if (j) err.push(`joint "${j.name}" is joint1 of a joint equality (a follower): list the joint it follows instead`);
+  }
   if (meta.keyframe && id('mjOBJ_KEY', meta.keyframe) < 0) err.push(`keyframe "${meta.keyframe}" is not in the MJCF`);
   for (const b of (meta.render && meta.render.hideBodies) || []) if (id('mjOBJ_BODY', b) < 0) err.push(`render.hideBodies: body "${b}" is not in the MJCF`);
   for (const mat of Object.keys((meta.render && meta.render.materials) || {})) if (id('mjOBJ_MATERIAL', mat) < 0) err.push(`render.materials: material "${mat}" is not in the MJCF`);
