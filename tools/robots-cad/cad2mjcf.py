@@ -357,6 +357,8 @@ def load_urdf(rules, src):
             f = os.path.join(base, fn)
             if not os.path.exists(f) and fn.startswith('file://'):
                 f = fn[7:]
+            if not os.path.exists(f):      # ROS packages: urdf/ and meshes/ side by side under the package root
+                f = os.path.join(base, '..', fn)
             if not f.lower().endswith('.stl'):
                 raise RulesError(f'{name}: only STL meshes are supported in URDF input ({fn})')
             V, F = read_stl(f)
@@ -1050,7 +1052,8 @@ def main(argv=None):
         inertials = None
         if rules['source'].get('urdf'):
             parts, links, joints, inertials = load_urdf(rules, a.src)
-            rename = rules.get('rename', {})
+            rename = dict({'world': 'base'}, **rules.get('rename', {}))   # "world" is MuJoCo's own body
+            rules = dict(rules, rename=rename)
             for p in parts:
                 p.link = rename.get(p.link, p.link)
             inertials = {rename.get(k, k): v for k, v in inertials.items()} if rules.get('inertia', 'urdf') == 'urdf' else None
