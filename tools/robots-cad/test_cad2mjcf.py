@@ -223,14 +223,31 @@ END-ISO-10303-21;
             mujoco.mj_step(m, d)
         self.assertGreater(abs(d.qpos[0]), 0.02)       # the car rolled along x
 
+        # "steer": -1: the actuator turns the joint opposite to the command (gear -1, mirrored ctrlrange)
+        rules['joints'][2]['steer'] = -1
+        c2m.build(rules, c2m.assign(rules, c2m.load_parts(rules, src)), out)
+        m = mujoco.MjModel.from_xml_path(os.path.join(out, 'robot.xml'))
+        a = m.actuator('steer')
+        self.assertEqual(a.gear[0], -1)
+        d = mujoco.MjData(m)
+        mujoco.mj_resetDataKeyframe(m, d, 0)
+        d.ctrl[a.id] = 0.3
+        for _ in range(500):
+            mujoco.mj_step(m, d)
+        self.assertAlmostEqual(d.qpos[m.jnt_qposadr[m.joint('steer').id]], -0.3, delta=0.03)
+        rules['joints'][2]['steer'] = True
+
         # omni wheels: the left wheel as an omni wheel in group "front"; the axle is driven, the sphere rolls sideways
         rules['joints'][0].update(wheel='front', omni={})
         out = os.path.join(self.tmp, 'kiwi-out')
         c2m.build(rules, c2m.assign(rules, c2m.load_parts(rules, src)), out)
         with open(os.path.join(out, 'meta.json')) as f:
             drive = json.load(f)['drive']
-        self.assertEqual((drive['wheels'], drive['right'], drive['omni']), ({'front': ['left']}, ['right'], ['left']))
+        # engine contract: actuator, rolling direction (axle x up: +y axle rolls along +x), contact point from the root
+        self.assertEqual(drive['omni'], [{'actuator': 'left', 'dir': [1.0, 0.0], 'pos': [0.0, 0.045]}])
+        self.assertEqual(drive['right'], ['right'])
         self.assertNotIn('left', drive)
+        self.assertNotIn('wheels', drive)
         m = mujoco.MjModel.from_xml_path(os.path.join(out, 'robot.xml'))
         g = [i for i in range(m.ngeom) if m.geom_bodyid[i] == m.body('wheel_l_rollers').id]
         self.assertEqual(m.geom_type[g[0]], mujoco.mjtGeom.mjGEOM_SPHERE)
@@ -350,6 +367,37 @@ END-ISO-10303-21;
         finally:
             shutil.rmtree(src)
             shutil.rmtree(out)
+
+    def test_urdf_xacro_and_fixed_to_hinge(self):
+        """source.xacro runs the real xacro with args and $(find pkg); a fixed joint the rules make a hinge moves."""
+        try:
+            import xacro  # noqa: F401
+        except ImportError:
+            self.skipTest('xacro not installed')
+        src = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(src, 'pkg', 'urdf'))
+            os.makedirs(os.path.join(src, 'pkg', 'meshes'))
+            write_stl(os.path.join(src, 'pkg', 'meshes', 'b.stl'), *box([0, 0, 0], [.01, .01, .01]))
+            with open(os.path.join(src, 'pkg', 'urdf', 'parts.xacro'), 'w') as f:
+                f.write('<robot xmlns:xacro="http://www.ros.org/wiki/xacro"><xacro:macro name="part" params="n x">'
+                        '<link name="${n}"><visual><origin xyz="${x * 2} 0 0"/><geometry>'
+                        '<mesh filename="file://$(find mypkg)/meshes/b.stl"/></geometry></visual></link></xacro:macro></robot>')
+            with open(os.path.join(src, 'pkg', 'urdf', 'r.urdf.xacro'), 'w') as f:
+                f.write('<robot name="r" xmlns:xacro="http://www.ros.org/wiki/xacro"><xacro:arg name="big" default="false"/>'
+                        '<xacro:include filename="$(find mypkg)/urdf/parts.xacro"/>'
+                        '<xacro:part n="base" x="0"/><xacro:if value="$(arg big)"><xacro:part n="rocker" x="0.05"/></xacro:if>'
+                        '<joint name="pivot" type="fixed"><parent link="base"/><child link="rocker"/></joint></robot>')
+            rules = {'source': {'urdf': 'pkg/urdf/r.urdf.xacro',
+                                'xacro': {'args': {'big': 'true'}, 'packages': {'mypkg': 'pkg'}}},
+                     'joints': [{'urdf': 'pivot', 'name': 'pivot', 'type': 'hinge', 'urdf_axis': [0, 1, 0],
+                                 'range': [-20, 20], 'passive': True}]}
+            parts, links, joints, _ = c2m.load_urdf(rules, src)
+            self.assertEqual(sorted(links), ['base', 'rocker'])
+            self.assertEqual([(j['name'], j['axis']) for j in joints], [('pivot', [0, 1, 0])])
+            self.assertAlmostEqual([p for p in parts if p.link == 'rocker'][0].V[:, 0].min(), 0.1)
+        finally:
+            shutil.rmtree(src)
 
     def test_box_moments(self):
         V, F = box([0, 0, 0], [2, 4, 6])

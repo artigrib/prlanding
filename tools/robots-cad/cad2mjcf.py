@@ -333,7 +333,19 @@ def load_urdf(rules, src):
         raise RulesError(f'URDF missing: {path}')
     with open(path) as f:
         text = f.read()
-    if path.endswith('.xacro'):   # enough xacro for exported descriptions: properties and ${expressions}
+    xa = rules['source'].get('xacro')
+    if xa:   # full xacro (pip install xacro): {"args": {name: value}, "packages": {ros_package: folder in the source}}
+        import xacro
+        import xacro.substitution_args as xsa
+        pk = {k: os.path.join(src, v) for k, v in xa.get('packages', {}).items()}
+
+        def find(pkg):
+            if pkg not in pk:
+                raise RulesError(f'xacro: $(find {pkg}): add it to source.xacro.packages')
+            return pk[pkg]
+        xsa._eval_find = find
+        text = xacro.process_file(path, mappings={k: str(v) for k, v in xa.get('args', {}).items()}).toxml()
+    elif path.endswith('.xacro'):   # enough xacro for exported descriptions: properties and ${expressions}
         props = {'pi': math.pi}
         for m in re.finditer(r'<xacro:property\s+name="([^"]+)"\s+value="([^"]*)"', text):
             try:
@@ -349,6 +361,13 @@ def load_urdf(rules, src):
                 return m.group(0)
         text = re.sub(r'\$\{([^}]*)\}', expr, text)
     root = ET.fromstring(text)
+    # a fixed URDF joint the rules make a hinge or slide (a rocker pivot exported as fixed): its axis in the joint
+    # frame from "urdf_axis" (default x), its range from the rules
+    for j in root.findall('joint'):
+        o = next((x for x in rules.get('joints', []) if x.get('urdf', x.get('name')) == j.get('name')), None)
+        if j.get('type') == 'fixed' and o and o.get('type') in ('hinge', 'slide'):
+            j.set('type', 'revolute' if o['type'] == 'hinge' else 'prismatic')
+            ET.SubElement(j, 'axis', {'xyz': ' '.join(str(float(v)) for v in o.get('urdf_axis', [1, 0, 0]))})
     links = {l.get('name'): l for l in root.findall('link')}
     joints = root.findall('joint')
     # a floating/planar joint from the root ("world" -> chassis): dropped, its child becomes the root and
@@ -941,6 +960,8 @@ def build(rules, parts, out, presets=None, inertials=None):
             raise RulesError(f'joint {j["name"]}: "wheel" is "left", "right" or another group id, without servo/follow/passive')
         if j.get('omni', False) is not False and not j.get('wheel'):
             raise RulesError(f'joint {j["name"]}: "omni" is for drive wheels ("wheel")')
+        if j.get('wheel') and j['wheel'] not in ('left', 'right') and j.get('omni', False) is False:
+            raise RulesError(f'joint {j["name"]}: a wheel that is not "left" or "right" must be "omni"')
         if j.get('steer') and not j.get('servo'):
             raise RulesError(f'joint {j["name"]}: a steering joint needs a servo')
         if 'range' not in j and not j.get('wheel'):
@@ -1062,14 +1083,21 @@ def build(rules, parts, out, presets=None, inertials=None):
             xml.append(f'    <exclude body1="{a}" body2="{b}"/>')
         xml.append('  </contact>')
     wheels = [l for l in order if joint_of[l].get('wheel')]
+
+    def gear(j):
+        st = j.get('steer')
+        return -1 if (not isinstance(st, bool) and isinstance(st, (int, float)) and st < 0) else 1
     if acts or wheels:
         xml.append('  <actuator>')
         for l in acts:
             j, s = joint_of[l], servo[l]
             lo, hi = j['range']
             k = math.pi / 180 if j.get('type', 'hinge') == 'hinge' else scale
+            g = gear(j)       # "steer": -1: a steering joint that turns opposite to the steering command
+            lo, hi = sorted([lo * g, hi * g])
             xml.append(f'    <position name="{j["name"]}" joint="{j["name"]}" kp="{fmt(s["kp"])}" kv="{fmt(s.get("kv", 0))}" '
-                       f'forcerange="{fmt(-s["torque"])} {fmt(s["torque"])}" ctrlrange="{fmt(lo * k)} {fmt(hi * k)}"/>')
+                       f'forcerange="{fmt(-s["torque"])} {fmt(s["torque"])}" ctrlrange="{fmt(lo * k)} {fmt(hi * k)}"'
+                       + (' gear="-1"' if g < 0 else '') + '/>')
         speed = float(rules.get('drive', {}).get('speed', 10))
         for l in wheels:      # drive wheels: velocity actuators (meta.drive), ctrl = wheel speed in rad/s
             j = joint_of[l]
@@ -1087,7 +1115,7 @@ def build(rules, parts, out, presets=None, inertials=None):
         qpos += [0, 0, float(rules['free'].get('height', 0)), 1, 0, 0, 0]
     for l in order:
         qpos += [home(joint_of[l])] + ([0.0, 0.0] if l in omni else [])
-    ctrl = [home(joint_of[l]) for l in acts] + [0.0] * len(wheels)
+    ctrl = [home(joint_of[l]) * gear(joint_of[l]) for l in acts] + [0.0] * len(wheels)
     xml.append('  <keyframe>')
     xml.append(f'    <key name="home" qpos="{fmt(qpos)}"' + (f' ctrl="{fmt(ctrl)}"' if ctrl else '') + '/>')
     xml.append('  </keyframe>')
@@ -1126,17 +1154,21 @@ def build(rules, parts, out, presets=None, inertials=None):
         drive = {'left': [joint_of[l]['name'] for l in wheels if joint_of[l]['wheel'] == 'left'],
                  'right': [joint_of[l]['name'] for l in wheels if joint_of[l]['wheel'] == 'right'],
                  'speed': float(rules.get('drive', {}).get('speed', 10))}
-        other = {}
-        for l in wheels:
-            if joint_of[l]['wheel'] not in ('left', 'right'):
-                other.setdefault(joint_of[l]['wheel'], []).append(joint_of[l]['name'])
         for k in ('left', 'right'):
-            if not drive[k] and other:
+            if not drive[k] and omni:
                 del drive[k]
-        if other:
-            drive['wheels'] = other        # other wheel groups by id, e.g. the three wheels of a kiwi base
         if omni:
-            drive['omni'] = [joint_of[l]['name'] for l in order if l in omni]
+            # engine contract: per omni wheel its velocity actuator, rolling direction for positive speed
+            # (axle x up, body frame at the start pose) and contact point (x, y) from the root body origin
+            drive['omni'] = []
+            for l in order:
+                if l in omni:
+                    a = np.asarray(axis[l], float) / np.linalg.norm(axis[l])
+                    d = np.cross(a, [0, 0, 1.0])[:2]
+                    d = d / np.linalg.norm(d)
+                    pos = (anchor[l] - anchor[root])[:2]
+                    drive['omni'].append({'actuator': joint_of[l]['name'], 'dir': [round(float(x), 6) for x in d],
+                                          'pos': [round(float(x), 6) for x in pos]})
         steer = [l for l in acts if joint_of[l].get('steer')]
         if steer:
             mx = rules.get('drive', {}).get('steer_max')
