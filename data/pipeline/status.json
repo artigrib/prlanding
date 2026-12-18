@@ -5,11 +5,11 @@
     "robots": 28,
     "card": 28,
     "model": 28,
-    "components": 5,
-    "plan": 5,
+    "components": 6,
+    "plan": 6,
     "guide": 1,
     "sim_at_target": 3,
-    "components_base_schema": 5,
+    "components_base_schema": 6,
     "done": 2
   },
   "robots": [
@@ -104,12 +104,29 @@
       "card": true,
       "licence": null,
       "model": true,
-      "components": false,
-      "component_map": null,
-      "plan": false,
+      "components": true,
+      "component_map": {
+        "file": "data/components/xle.json",
+        "schema": "base",
+        "rows": 12,
+        "buyable_rows": 12,
+        "verified_rows": 8,
+        "verified_share": 0.67,
+        "sources": {
+          "total": 17,
+          "verified": 9,
+          "carried": 4,
+          "unverified": 0,
+          "estimate": 4,
+          "other": 0
+        },
+        "oldest_checked": "2026-10-11",
+        "newest_checked": "2026-12-18"
+      },
+      "plan": true,
       "plan_pages": {
-        "cs": false,
-        "en": false
+        "cs": true,
+        "en": true
       },
       "sim": "S0",
       "sim_target": "S3",
@@ -117,8 +134,8 @@
       "guide": false,
       "device": false,
       "done": {
-        "components": false,
-        "plan": false,
+        "components": true,
+        "plan": true,
         "sim": false
       }
     },

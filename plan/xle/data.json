@@ -1,0 +1,1137 @@
+{
+ "meta": {
+  "robot": "xle",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD prices converted at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026) and marked estimate.",
+  "source": "XLeRobot bill of materials (docs, read 2026-12-18); shop pages opened 2026-10-11 to 2026-12-18 (each source keeps its date). We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "Apache-2.0",
+   "sw": "Apache-2.0",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/Vector-Wangel/XLeRobot"
+   ]
+  },
+  "project": {
+   "name": "XLeRobot",
+   "author": "Gaotian Wang et al.",
+   "url": "https://github.com/Vector-Wangel/XLeRobot"
+  }
+ },
+ "suppliers": {
+  "eckstein": {
+   "name": "Eckstein",
+   "country": "DE",
+   "url": "https://eckstein-shop.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "ikea_cz": {
+   "name": "IKEA CZ",
+   "country": "CZ",
+   "url": "https://www.ikea.com/cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    8
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    1,
+    7
+   ],
+   "shipping_note": "Store pick-up or home delivery; price shown incl. tax.",
+   "shipping_note_cs": "Odběr v obchodě nebo doručení; cena vč. DPH."
+  },
+  "alza": {
+   "name": "Alza",
+   "country": "CZ",
+   "url": "https://www.alza.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    3
+   ],
+   "shipping_status": "estimate"
+  },
+  "robotshop_eu": {
+   "name": "RobotShop EU",
+   "country": "EU",
+   "url": "https://eu.robotshop.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    10,
+    20
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    4,
+    10
+   ],
+   "shipping_note": "Shipping calculated at checkout; free over 250 € (seen 2026-12-18). Czechia is in the shop's country list.",
+   "shipping_note_cs": "Doprava se počítá v pokladně; nad 250 € zdarma (ověřeno 18. 12. 2026). Česko je v seznamu zemí obchodu."
+  },
+  "berrybase": {
+   "name": "BerryBase",
+   "country": "DE",
+   "url": "https://www.berrybase.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    6,
+    15
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    7
+   ],
+   "shipping_note": "Product pages say 'Prices incl. VAT plus shipping costs', free shipping from 200 €.",
+   "shipping_note_cs": "Stránky produktů uvádějí „ceny vč. DPH plus doprava“, doprava zdarma od 200 €."
+  },
+  "waveshare": {
+   "name": "Waveshare.com (official shop)",
+   "country": "CN",
+   "url": "https://www.waveshare.com/",
+   "vat": "non_eu",
+   "shipping_eur": [
+    10,
+    25
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    7,
+    21
+   ],
+   "shipping_note": "Prices on the shop page are in USD; we convert them and mark them estimate. Shipping and import VAT are shown at checkout.",
+   "shipping_note_cs": "Ceny na stránce obchodu jsou v USD; přepočítáváme je a značíme jako odhad. Dopravu a DPH při dovozu ukáže pokladna."
+  },
+  "botland": {
+   "name": "Botland",
+   "country": "PL",
+   "url": "https://botland.store/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "GLS from 8.07 € (seen 2026-10-30)"
+  },
+  "hornbach": {
+   "name": "Hornbach CZ",
+   "country": "CZ",
+   "url": "https://www.hornbach.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4
+   ],
+   "shipping_status": "estimate"
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "openelab": {
+   "name": "OpenELAB",
+   "country": "DE/CN",
+   "url": "https://openelab.io/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    0,
+    7.95
+   ],
+   "shipping_status": "unverified",
+   "shipping_note": "Shop's published rate for “selected EU countries” (FedEx Regional Economy): €7.95 for orders €0–100, free over €100. Czechia is not named; destinations are shown at checkout.",
+   "shipping_note_cs": "Sazba zveřejněná obchodem pro „vybrané země EU“ (FedEx Regional Economy): 7,95 € u objednávek do 100 €, nad 100 € zdarma. Česko není jmenováno; cíle doručení ukáže pokladna.",
+   "dispatch_days": [
+    1,
+    1
+   ],
+   "dispatch_note": "Dispatch (order processing): in-stock orders “usually dispatched within 1 business day after order confirmation”.",
+   "transit_days": [
+    3,
+    5
+   ],
+   "transit_note": "Transit (FedEx Regional Economy): 3–5 business days, counted after dispatch.",
+   "shipping_source": {
+    "url": "https://openelab.io/pages/shipping-order",
+    "checked": "2026-11-12"
+   },
+   "eta_days_estimate": [
+    5,
+    21
+   ],
+   "eta_note": "Our estimate. The shop publishes dispatch within 1 business day plus 3–5 business days FedEx transit for in-stock orders only; warehouse not stated: China warehouse if EU stock is out."
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "readme": {
+   "name": "SO-ARM100 README (reference price, not a shop)",
+   "name_cs": "SO-ARM100 README (orientační cena, není obchod)",
+   "country": "—",
+   "url": "https://github.com/TheRobotStudio/SO-ARM100",
+   "vat": "none",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "shipping_status": "unverified"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [
+   "All 17 servos are 12 V STS3215 (C018): 2 × 6 for the arms, 3 for the wheels, 2 for the head.",
+   "The arms run from the power station through USB-C → DC cables that must request 12 V."
+  ],
+  "rules_cs": [
+   "Všech 17 serv je STS3215 12 V (C018): 2 × 6 pro ruce, 3 pro kola, 2 pro hlavu.",
+   "Ruce jedou z nabíjecí stanice přes kabely USB-C → DC, které musí vyžádat 12 V."
+  ],
+  "how_to_verify": [
+   "Check C018 / 12 V on every servo label before assembly."
+  ],
+  "how_to_verify_cs": [
+   "Před montáží zkontrolujte na štítku každého serva C018 / 12 V."
+  ]
+ },
+ "configs": {
+  "basic": {
+   "name": "Basic (runs from your laptop)",
+   "name_cs": "Základ (řídí ho váš notebook)",
+   "print_units": 1,
+   "print_grams": 1500,
+   "lines": [
+    {
+     "component": "xle.servo",
+     "qty": 17,
+     "source": "eckstein"
+    },
+    {
+     "component": "xle.cart",
+     "qty": 1,
+     "source": "ikea_cz"
+    },
+    {
+     "component": "xle.power",
+     "qty": 1,
+     "source": "alza"
+    },
+    {
+     "component": "xle.wheel",
+     "qty": 3,
+     "source": "robotshop_eu"
+    },
+    {
+     "component": "xle.bus_board",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "xle.camera",
+     "qty": 3,
+     "source": "waveshare"
+    },
+    {
+     "component": "xle.wiring",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "xle.usb_c",
+     "qty": 2,
+     "source": "alza"
+    },
+    {
+     "component": "xle.clamps",
+     "qty": 4,
+     "source": "hornbach"
+    },
+    {
+     "component": "xle.screws",
+     "qty": 1,
+     "source": "hornbach"
+    }
+   ]
+  },
+  "pi": {
+   "name": "Basic + Raspberry Pi 5 on board",
+   "name_cs": "Základ + Raspberry Pi 5 na palubě",
+   "print_units": 1,
+   "print_grams": 1500,
+   "lines": [
+    {
+     "component": "xle.servo",
+     "qty": 17,
+     "source": "eckstein"
+    },
+    {
+     "component": "xle.cart",
+     "qty": 1,
+     "source": "ikea_cz"
+    },
+    {
+     "component": "xle.power",
+     "qty": 1,
+     "source": "alza"
+    },
+    {
+     "component": "xle.wheel",
+     "qty": 3,
+     "source": "robotshop_eu"
+    },
+    {
+     "component": "xle.bus_board",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "xle.camera",
+     "qty": 3,
+     "source": "waveshare"
+    },
+    {
+     "component": "xle.wiring",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "xle.usb_c",
+     "qty": 2,
+     "source": "alza"
+    },
+    {
+     "component": "xle.clamps",
+     "qty": 4,
+     "source": "hornbach"
+    },
+    {
+     "component": "xle.screws",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "xle.pi",
+     "qty": 1,
+     "source": "berrybase"
+    },
+    {
+     "component": "xle.sd",
+     "qty": 1,
+     "source": "berrybase"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://github.com/Vector-Wangel/XLeRobot",
+   "note": "Two SO-101 arms, base and head parts; grams are our estimate.",
+   "note_cs": "Dvě ruce SO-101, díly základny a hlavy; gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    90,
+    180
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, whole robot (estimate)",
+   "line_name_cs": "Tištěné díly, celý robot (odhad)",
+   "note": "No published price: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "screwdrivers",
+   "name": "Screwdriver set, hex keys, flush cutter",
+   "name_cs": "Sada šroubováků, imbusy, štípací kleště",
+   "required": true
+  },
+  {
+   "id": "pc",
+   "name": "Laptop with Python (LeRobot / XLeRobot code); a gamepad, Joy-Con or VR headset for teleoperation",
+   "name_cs": "Notebook s Pythonem (LeRobot / kód XLeRobot); gamepad, Joy-Con nebo VR brýle pro teleoperaci",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer, ≥ 220 × 220 mm bed (PLA)",
+   "name_cs": "3D tiskárna s podložkou ≥ 220 × 220 mm (PLA)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements; stages follow the XLeRobot docs.",
+  "guide": {
+   "cs": "https://xlerobot.readthedocs.io",
+   "en": "https://xlerobot.readthedocs.io"
+  },
+  "guide_label": "XLeRobot docs",
+  "printer_h_per_unit": 40,
+  "printer_status": "estimate",
+  "printer_note": "Our estimate; the project gives no total print time.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Before you build: servo labels and IDs",
+    "name_cs": "Před stavbou: štítky a ID serv",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     2,
+     3
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Two SO-101 arms",
+    "name_cs": "Dvě ruce SO-101",
+    "h": [
+     6,
+     10
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Cart, wheels, head, power",
+    "name_cs": "Vozík, kola, hlava, napájení",
+    "h": [
+     3,
+     5
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Software, calibration, teleoperation",
+    "name_cs": "Software, kalibrace, teleoperace",
+    "h": [
+     2,
+     4
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "17 servos 12 V",
+   "name_cs": "17 serv 12 V",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://xlerobot.readthedocs.io",
+    "label": "XLeRobot docs",
+    "label_cs": "dokumentace XLeRobot"
+   }
+  },
+  {
+   "id": "power",
+   "name": "Power station and cables",
+   "name_cs": "Nabíjecí stanice a kabely",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://xlerobot.readthedocs.io",
+    "label": "XLeRobot docs",
+    "label_cs": "dokumentace XLeRobot"
+   }
+  },
+  {
+   "id": "cart",
+   "name": "Cart, omni wheels, clamps",
+   "name_cs": "Vozík, omni kola, svěrky",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://xlerobot.readthedocs.io",
+    "label": "XLeRobot docs",
+    "label_cs": "dokumentace XLeRobot"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "no_leader",
+   "level": "info",
+   "title": "No leader arms",
+   "title_cs": "Bez leader rukou",
+   "text": "XLeRobot is driven with a keyboard, gamepad, Joy-Con or VR headset, so the BOM has no leader arms. Add two SO-101 leaders from our SO-101 plan if you want arm-to-arm teleoperation.",
+   "text_cs": "XLeRobot se ovládá klávesnicí, gamepadem, Joy-Conem nebo VR brýlemi, proto BOM nemá leader ruce. Pro teleoperaci rukou přidejte dva leadery z našeho plánu SO-101."
+  }
+ ],
+ "components": [
+  {
+   "id": "xle.servo",
+   "name": "Feetech STS3215-C018, 12 V, 1/345, 30 kg·cm",
+   "name_cs": "Servo Feetech STS3215-C018, 12 V, 1/345, 30 kg·cm",
+   "specs": {
+    "voltage": "12 V nominal",
+    "gear_ratio": "1/345",
+    "stall_torque": "30 kg·cm (README)",
+    "bus": "TTL half-duplex serial bus, 3-pin, daisy-chain",
+    "encoder": "12-bit magnetic, 360°",
+    "default_id": 1
+   },
+   "constraints": [
+    "Never mix 12 V and 7.4 V servos on one bus/PSU: the 12 V PSU would overdrive 7.4 V servos.",
+    "Needs 12 V ≥5 A PSU (README: '12V 5A+').",
+    "C047 is also sold as a 12 V 1/345 variant; treat C018/C047 as interchangeable only after checking the datasheet (unverified).",
+    "Leader is always 7.4 V (README) – a 12 V set alone cannot build a leader."
+   ],
+   "substitutes": [
+    "so101.servo.c001 ×6 (7.4 V follower, 16.5 kg·cm at 6 V; README calls it sufficient) with a 5 V PSU"
+   ],
+   "sources": [
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein – Feetech STS3215 12 V 30 kg (HAN ST-3215-C018)",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/feetech-st-3215-c018-servo-en",
+     "price": 26.45,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/feetech-st-3215-c018-servo-en"
+     }
+    },
+    {
+     "id": "openelab",
+     "supplier": "openelab",
+     "label": "OpenELAB (EU tag; China warehouse if out of stock)",
+     "country": "DE/CN",
+     "url": "https://openelab.io/cs/collections/feetech-motor",
+     "price": 27.25,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Out of stock",
+     "delivery": "Pre-order (China warehouse); time not stated",
+     "eta_days": null,
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "note": "Warehouse not stated on listing",
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://openelab.io/cs/products/feetech-sts3215-c018-servo-12v"
+     }
+    },
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (6-pc 12 V set, check listing is C018/C047 1/345)",
+     "country": "CN",
+     "url": "https://www.aliexpress.com/item/1005009214017320.html",
+     "price": 2845.99,
+     "currency": "CZK",
+     "per": 6,
+     "stock": "115 sold",
+     "delivery": "2–3 weeks",
+     "eta_days": [
+      14,
+      21
+     ],
+     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+     "checked": "2026-10-27",
+     "status": "carried",
+     "recommend": true,
+     "flag": "check_label",
+     "flag_reason": "Multi-variant listing: pick 12 V, 1/345 (C018/C047).",
+     "flag_reason_cs": "Inzerát s více variantami: vyberte 12 V, 1/345 (C018/C047).",
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.aliexpress.com/item/1005009214017320.html"
+     }
+    }
+   ],
+   "group": "Servos",
+   "role": "Arms (2 × 6), wheels (3), head (2), all 12 V",
+   "role_cs": "Ruce (2 × 6), kola (3), hlava (2), vše 12 V",
+   "part": "feetech-sts3215-c018"
+  },
+  {
+   "id": "xle.cart",
+   "name": "IKEA RÅSKOG trolley, 35 × 45 × 77 cm",
+   "name_cs": "Vozík IKEA RÅSKOG, 35 × 45 × 77 cm",
+   "specs": {
+    "size": "35 × 45 × 77 cm"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "ikea_cz",
+     "supplier": "ikea_cz",
+     "label": "IKEA CZ – RÅSKOG Trolley, white, 35x45x77 cm",
+     "country": "CZ",
+     "url": "https://www.ikea.com/cz/en/p/raskog-trolley-white-30586783/",
+     "price": 799,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "Not shown (needs JavaScript)",
+     "eta_days": [
+      1,
+      7
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-10-11",
+     "status": "verified",
+     "recommend": true,
+     "note": "Stored copy of the page dated 2026-10-11. Take the large 35 × 45 × 77 cm trolley, not the 28 × 38 × 61 cm one.",
+     "note_cs": "Uložená kopie stránky z 11. 10. 2026. Vezměte velký vozík 35 × 45 × 77 cm, ne menší 28 × 38 × 61 cm."
+    }
+   ],
+   "group": "Base",
+   "role": "Body of the robot",
+   "role_cs": "Tělo robota",
+   "part": "ikea-raskog-trolley"
+  },
+  {
+   "id": "xle.power",
+   "name": "Anker SOLIX C300(X) DC power station, 288 Wh, 300 W",
+   "name_cs": "Nabíjecí stanice Anker SOLIX C300(X) DC, 288 Wh, 300 W",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "alza",
+     "supplier": "alza",
+     "label": "Alza – Anker SOLIX C300X DC 288Wh, estimate",
+     "country": "CZ",
+     "url": "https://www.alza.cz/EN/anker-solix-c300x-dc-288wh-levne-d13083979.htm",
+     "price": 190,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Alza lists the C300X DC; we could not read its price. Galaxus DE showed 189.20 € on 2026-12-18 (no CZ delivery stated). XLeRobot BOM: 169.99 €.",
+     "note_cs": "Alza C300X DC nabízí, cenu jsme nepřečetli. Galaxus DE ukazoval 18. 12. 2026 189,20 € (doručení do ČR neuvádí). BOM XLeRobot: 169,99 €."
+    }
+   ],
+   "group": "Base",
+   "role": "Battery for servos and laptop",
+   "role_cs": "Baterie pro serva a notebook",
+   "part": "anker-solix-c300-dc"
+  },
+  {
+   "id": "xle.wheel",
+   "name": "Omni wheel 100 mm, double plate, brass roller bearings",
+   "name_cs": "Omni kolo 100 mm, dvojitá deska, mosazná ložiska válečků",
+   "specs": {
+    "diameter": "100 mm (4\")",
+    "roller": "19 mm"
+   },
+   "constraints": [
+    "Hub bore is not listed; LeKiwi prints its own hub for the STS3215 horn."
+   ],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "robotshop_eu",
+     "supplier": "robotshop_eu",
+     "label": "RobotShop EU – 100mm Omnidirectional Wheel (Brass Bearing for Rollers)",
+     "url": "https://eu.robotshop.com/products/100mm-omnidirectional-wheel-brass-bearing-rollers",
+     "price": 23.48,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock, 20 units",
+     "eta_days": [
+      4,
+      10
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Base",
+   "role": "Three omni wheels",
+   "role_cs": "Tři omni kola",
+   "part": "omni-wheel-100mm"
+  },
+  {
+   "id": "xle.bus_board",
+   "name": "Bus servo controller (Waveshare Serial Bus Servo Driver Board / Bus Servo Adapter (A), or Feetech FE-URT-1)",
+   "name_cs": "Řídicí deska sběrnice serv (Waveshare Bus Servo Adapter (A) nebo Feetech FE-URT-1)",
+   "specs": {
+    "interface": "USB-C (CH343/CH9102-class USB-UART; chip unverified)",
+    "jumpers": "Waveshare: both jumpers on 'B' (USB) per LeRobot docs",
+    "power_in": "DC 5.5 × 2.1 mm jack + screw terminals; maker: 9–12.6 V matching the servos (the SO-101 BOM still uses 5 V for 7.4 V servos)"
+   },
+   "constraints": [
+    "Board must be rated for the servo voltage used (12 V follower) – Waveshare board is sold for ST/SC servos incl. 12 V (rating unverified).",
+    "Jumpers on B, otherwise lerobot-find-port finds nothing."
+   ],
+   "substitutes": [
+    "Feetech FE-URT-1",
+    "Seeed 'driver board for LeRobot' (in Seeed kits)"
+   ],
+   "sources": [
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN",
+     "price": 5.95,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Backorder: 96 expected 2026-10-30",
+     "delivery": "4–6 days",
+     "eta_days": [
+      4,
+      6
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN"
+     },
+     "note": "On 7 Nov 2026 the shop showed “96 pcs expected on 30.10.2026”, a date already past: ask the shop for the current date.",
+     "note_cs": "Obchod 7. 11. 2026 uváděl „96 ks očekáváno 30.10.2026“, tedy datum, které už uplynulo: aktuální termín ověřte u obchodu."
+    },
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (FireChip) – Waveshare Bus Servo Adapter (A)",
+     "country": "CN",
+     "url": "https://www.aliexpress.com/item/1005012794471621.html",
+     "price": 206.62,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "147 sold",
+     "delivery": "9–14 Nov",
+     "eta_days": [
+      11,
+      16
+     ],
+     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+     "checked": "2026-10-27",
+     "status": "carried",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.aliexpress.com/item/1005012794471621.html"
+     }
+    },
+    {
+     "id": "readme",
+     "supplier": "readme",
+     "kind": "reference",
+     "label": "SO-ARM100 README on GitHub (EU list price, not a shop)",
+     "country": "FR",
+     "url": "https://github.com/TheRobotStudio/SO-ARM100",
+     "price": 11.4,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "unverified",
+     "delivery": "unverified",
+     "eta_days": null,
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-10-30",
+     "status": "carried",
+     "recommend": true,
+     "note": "README list price, not checked on Amazon",
+     "reviews": null
+    }
+   ],
+   "group": "Electronics",
+   "role": "Two boards (left and right side)",
+   "role_cs": "Dvě desky (levá a pravá strana)",
+   "part": "bus-servo-driver-board"
+  },
+  {
+   "id": "xle.camera",
+   "name": "USB camera module OV2735, 2 MP 1080p UVC, 96°, USB-C (Waveshare 33122)",
+   "name_cs": "USB kamera OV2735, 2 MP 1080p UVC, 96°, USB-C (Waveshare 33122)",
+   "specs": {
+    "sensor": "OV2735, 1920 × 1080",
+    "fov": "96°",
+    "board": "25 × 25 mm",
+    "interface": "USB 2.0 Type-C, UVC"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "waveshare",
+     "supplier": "waveshare",
+     "label": "Waveshare.com – OV2735 2MP USB Camera (A), SKU 33122",
+     "url": "https://www.waveshare.com/OV2735-2MP-USB-Camera-A.htm",
+     "price": 13.79,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Not stated",
+     "eta_days": [
+      7,
+      21
+     ],
+     "vat_customs": "Non-EU (China) seller: under 150 € VAT is due on import (IOSS at checkout if the shop uses it, otherwise collected by the carrier) plus the EU 3 € per tariff line duty (from 1 Jul 2026). Over 150 €: import duty + VAT + carrier fee.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Page price $14.99 (USD) seen 2026-12-18, converted at 1.087 USD/EUR.",
+     "note_cs": "Cena na stránce 14,99 USD (18. 12. 2026), přepočteno kurzem 1,087 USD/EUR."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Two wrist cameras and a head camera (the project uses a Logitech C920 on the head)",
+   "role_cs": "Dvě kamery na zápěstí a kamera v hlavě (projekt používá v hlavě Logitech C920)",
+   "part": "usb-camera-ov2735"
+  },
+  {
+   "id": "xle.wiring",
+   "name": "XLeRobot cables: 5264 3-pin servo wires (1 m), 2× USB-C → DC 12 V cable, USB hub",
+   "name_cs": "Kabely XLeRobot: kabely serv 5264 3 piny (1 m), 2× kabel USB-C → DC 12 V, USB hub",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "botland",
+     "supplier": "botland",
+     "label": "Servo wires, USB-C to DC cables and hub, estimate",
+     "url": "https://botland.store/",
+     "price": 45,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      3,
+      7
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "XLeRobot BOM: 5264 wires ~20 €, 2× USB-C→DC 12 V ~8 €, USB hub ~16 $. The USB-C→DC cables must request 12 V (PD trigger).",
+     "note_cs": "BOM XLeRobot: kabely 5264 ~20 €, 2× USB-C→DC 12 V ~8 €, USB hub ~16 $. Kabely USB-C→DC musí vyžádat 12 V (PD trigger)."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Servo wires, 12 V cables, USB hub",
+   "role_cs": "Kabely serv, kabely 12 V, USB hub",
+   "part": "xle-wiring"
+  },
+  {
+   "id": "xle.usb_c",
+   "name": "USB-C data cable, ~1 m (C–C; A–C if your computer has no USB-C)",
+   "name_cs": "Datový kabel USB-C, ~1 m (C–C; počítač bez USB-C: A–C)",
+   "specs": {},
+   "constraints": [
+    "Must be a DATA cable – charge-only cables are the #1 'port not found' cause."
+   ],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "alza",
+     "supplier": "alza",
+     "label": "Alza – AlzaPower Core USB-C ↔ USB-C 3.2 Gen1, 1 m",
+     "country": "CZ",
+     "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm",
+     "price": 199,
+     "currency": "CZK",
+     "per": 1,
+     "stock": ">10 pcs",
+     "delivery": "1–2 days",
+     "eta_days": [
+      1,
+      2
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
+     "checked": "2026-10-30",
+     "status": "verified",
+     "recommend": true,
+     "note": "Original /EN/ link unavailable as of 30 Oct; replaced with the Czech page of the same product (title now: USB-A to USB-C 3.2 Gen 1, 1 m).",
+     "note_cs": "Původní odkaz /EN/ nedostupné k 30.10.; nahrazen českou stránkou téhož produktu (nadpis nyní: USB-A na USB-C 3.2 Gen 1, 1 m).",
+     "reviews": {
+      "rating": 4.7,
+      "count": 2096,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm"
+     }
+    },
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress USB-C cable",
+     "country": "CN",
+     "url": "https://www.aliexpress.com/item/1005009819673094.html",
+     "price": 73.99,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "unverified",
+     "delivery": "2–3 weeks",
+     "eta_days": [
+      14,
+      21
+     ],
+     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+     "checked": "2026-10-27",
+     "status": "carried",
+     "recommend": true,
+     "note": "Check data-capable variant",
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.aliexpress.com/item/1005009819673094.html"
+     }
+    }
+   ],
+   "group": "Electronics",
+   "role": "Boards to the computer",
+   "role_cs": "Desky k počítači",
+   "part": "usb-c-data-cable-1m"
+  },
+  {
+   "id": "xle.clamps",
+   "name": "Table clamps (G/F clamps, 50–200 mm)",
+   "name_cs": "Svěrky ke stolu (50–200 mm)",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "hornbach",
+     "supplier": "hornbach",
+     "label": "Hornbach CZ – set of 2, 50–200 mm",
+     "country": "CZ",
+     "url": "https://www.hornbach.cz/p/kutilske-sverky-sada-50-200-mm-2dilna/7472832/",
+     "price": 179,
+     "currency": "CZK",
+     "per": 2,
+     "stock": "In store / 1–2 days",
+     "delivery": "1–2 days",
+     "eta_days": [
+      1,
+      2
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
+     "checked": "2026-10-30",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": 3.9,
+      "count": 14,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.hornbach.cz/p/kutilske-sverky-sada-50-200-mm-2dilna/7472832/"
+     }
+    }
+   ],
+   "other_options": [
+    "Any local hardware store (unverified, 2026-10-29)"
+   ],
+   "group": "Base",
+   "role": "Arm bases to the cart",
+   "role_cs": "Základny rukou k vozíku",
+   "part": "table-clamps"
+  },
+  {
+   "id": "xle.screws",
+   "name": "Screw assortment M2/M3/M4 (socket head, with nuts)",
+   "name_cs": "Sortiment šroubů M2/M3/M4 (imbus, s maticemi)",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "hornbach",
+     "supplier": "hornbach",
+     "label": "Screw assortment, estimate",
+     "country": "CZ",
+     "url": "https://www.hornbach.cz/",
+     "price": 20,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Any M2/M3/M4 socket-head assortment; LeKiwi BOM lists one at 23.5 € (Amazon FR).",
+     "note_cs": "Libovolný sortiment imbusových šroubů M2/M3/M4; BOM LeKiwi uvádí 23,5 € (Amazon FR)."
+    }
+   ],
+   "group": "Base",
+   "role": "Screws and nuts",
+   "role_cs": "Šrouby a matice",
+   "part": "screw-assortment-m2-m3-m4"
+  },
+  {
+   "id": "xle.pi",
+   "name": "Raspberry Pi 5, 4 GB RAM",
+   "name_cs": "Raspberry Pi 5, 4 GB RAM",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "berrybase",
+     "supplier": "berrybase",
+     "label": "BerryBase – Raspberry Pi 5, 4GB RAM",
+     "url": "https://www.berrybase.de/en/raspberry-pi-5-4gb-ram",
+     "price": 127.9,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available, 100+ pcs, 1–3 days",
+     "eta_days": [
+      3,
+      7
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "LeKiwi BOM (2025) lists €57; RAM prices rose since.",
+     "note_cs": "BOM LeKiwi (2025) uvádí 57 €; ceny pamětí od té doby vzrostly."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Optional on-board computer",
+   "role_cs": "Volitelný palubní počítač",
+   "part": "raspberry-pi-5-4gb"
+  },
+  {
+   "id": "xle.sd",
+   "name": "microSD card 32 GB, A1 / Class 10 (SanDisk Ultra)",
+   "name_cs": "Karta microSD 32 GB, A1 / Class 10 (SanDisk Ultra)",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "berrybase",
+     "supplier": "berrybase",
+     "label": "BerryBase – SanDisk Ultra microSDHC A1 32GB",
+     "url": "https://www.berrybase.de/en/sandisk-ultra-microsdhc-a1-120mb-s-class-10-memory-card-adapter-32gb",
+     "price": 17.9,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available, 100+ pcs, 1–3 days",
+     "eta_days": [
+      3,
+      7
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-15",
+     "status": "verified",
+     "recommend": true,
+     "note": "Stored copy of the page dated 2026-12-15.",
+     "note_cs": "Uložená kopie stránky z 15. 12. 2026."
+    }
+   ],
+   "group": "Electronics",
+   "role": "System card for the Pi",
+   "role_cs": "Systémová karta pro Pi",
+   "part": "microsd-32gb"
+  }
+ ]
+}

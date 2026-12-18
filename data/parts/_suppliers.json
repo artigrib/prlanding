@@ -332,6 +332,23 @@
    ],
    "shipping_note": "Product pages say 'Prices incl. VAT plus shipping costs', free shipping from 200 €.",
    "shipping_note_cs": "Stránky produktů uvádějí „ceny vč. DPH plus doprava“, doprava zdarma od 200 €."
+  },
+  "ikea_cz": {
+   "name": "IKEA CZ",
+   "country": "CZ",
+   "url": "https://www.ikea.com/cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    8
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    1,
+    7
+   ],
+   "shipping_note": "Store pick-up or home delivery; price shown incl. tax.",
+   "shipping_note_cs": "Odběr v obchodě nebo doručení; cena vč. DPH."
   }
  }
 }
