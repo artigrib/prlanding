@@ -276,6 +276,52 @@
     1,
     3
    ]
+  },
+  "tinytronics": {
+   "name": "TinyTronics",
+   "country": "NL",
+   "url": "https://www.tinytronics.nl/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    18.21,
+    18.21
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Parcel to Czechia: €15.05 excl. VAT per 23 kg / 100 dm³ (≈ €18.21 with 21 % VAT), usually DPD; remote postcodes may cost more. Orders paid before 17:00 on a working day ship the same day.",
+   "shipping_note_cs": "Balík do Česka: 15,05 € bez DPH za každých 23 kg / 100 dm³ (≈ 18,21 € s 21 % DPH), obvykle DPD; odlehlé PSČ mohou stát víc. Objednávky zaplacené do 17:00 v pracovní den odcházejí týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "shipping_source": {
+    "url": "https://www.tinytronics.nl/en/delivery-information",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "bambulab": {
+   "name": "Bambu Lab EU store",
+   "country": "DE",
+   "url": "https://eu.store.bambulab.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    0,
+    10
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Ships from the DE warehouse within 1–3 business days (product page). Shipping cost to Czechia is shown only at checkout; range is our estimate.",
+   "shipping_note_cs": "Odesílá se ze skladu v Německu do 1–3 pracovních dnů (stránka produktu). Cenu dopravy do Česka ukáže až pokladna; rozpětí je náš odhad.",
+   "dispatch_days": [
+    1,
+    3
+   ],
+   "eta_days_estimate": [
+    3,
+    8
+   ]
   }
  }
 }
