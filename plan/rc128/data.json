@@ -1,0 +1,636 @@
+{
+ "meta": {
+  "robot": "rc128",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "source": "Parts from the project documentation. Shop pages opened 2026-11-07 to 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CC-BY-4.0",
+   "sw": "MIT",
+   "status": "verified",
+   "checked": "2026-11-01",
+   "sources": [
+    "https://github.com/zortness/open_128_rc_car/blob/main/LICENSE.md"
+   ]
+  },
+  "project": {
+   "name": "Open 1:28 RC car",
+   "url": "https://github.com/zortness/open_128_rc_car"
+  }
+ },
+ "suppliers": {
+  "airsoftshop": {
+   "name": "AirsoftShop.cz",
+   "country": "CZ",
+   "url": "https://airsoftshop.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    3,
+    5
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    2,
+    5
+   ],
+   "shipping_note": "Ask which carrier ships the LiPo: carriers restrict standalone lithium batteries."
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "gensace_de": {
+   "name": "Gens ace DE",
+   "country": "DE",
+   "url": "https://www.gensace.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    5,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "laskakit": {
+   "name": "LaskaKit",
+   "country": "CZ",
+   "url": "https://www.laskakit.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.8
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Published CZ rates: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD to the door 103–115 Kč; pickup points free from 1,000 Kč, door delivery free from 2,000 Kč. Order by 11:00 on a working day for same-day dispatch from Rychnov nad Kněžnou.",
+   "shipping_note_cs": "Zveřejněné sazby v ČR: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD na adresu 103–115 Kč; na výdejní místo zdarma od 1 000 Kč, na adresu zdarma od 2 000 Kč. Objednávky do 11:00 v pracovní den odcházejí z Rychnova nad Kněžnou týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.laskakit.cz/en/shipping-and-payment/",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "sigmanortec": {
+   "name": "Sigmanortec",
+   "country": "RO",
+   "url": "https://sigmanortec.ro/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "car": {
+   "name": "Open 1:28 RC car",
+   "name_cs": "Open 1:28 RC auto",
+   "print_units": 1,
+   "print_grams": 50,
+   "lines": [
+    {
+     "component": "rc128.motor",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "rc128.esc",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "rc128.servo",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "rc128.radio",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "rc128.lipo",
+     "qty": 1,
+     "source": "airsoftshop"
+    },
+    {
+     "component": "rc128.bearing",
+     "qty": 6,
+     "source": "estimate"
+    },
+    {
+     "component": "rc128.m2",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "rc128.m3",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "rc128.small",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA + TPU",
+   "status": "estimate",
+   "stl_url": "https://github.com/zortness/open_128_rc_car",
+   "note": "Grams are our estimate.",
+   "note_cs": "Gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    10,
+    30
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 car (estimate)",
+   "line_name_cs": "Tištěné díly, 1 auto (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering iron",
+   "name_cs": "Páječka",
+   "required": true
+  },
+  {
+   "id": "drivers",
+   "name": "Small hex keys and screwdrivers",
+   "name_cs": "Malé imbusy a šroubováky",
+   "required": true
+  },
+  {
+   "id": "charger",
+   "name": "LiPo balance charger (2S) and fireproof bag",
+   "name_cs": "Balanční nabíječka LiPo (2S) a ohnivzdorný vak",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PLA and TPU",
+   "name_cs": "3D tiskárna na PLA a TPU",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://github.com/zortness/open_128_rc_car/blob/main/doc/gettingstarted.md",
+   "en": "https://github.com/zortness/open_128_rc_car/blob/main/doc/gettingstarted.md"
+  },
+  "guide_label": "Open 1:28 RC car docs",
+  "printer_h_per_unit": 6,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up",
+    "name_cs": "Začištění výtisků",
+    "h_per_unit": [
+     0.3,
+     0.5
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Chassis, steering, rear axle, gears",
+    "name_cs": "Šasi, řízení, zadní náprava, převody",
+    "h": [
+     1.5,
+     3
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Electronics, binding, first drive",
+    "name_cs": "Elektronika, spárování, první jízda",
+    "h": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "lipo",
+   "name": "LiPo 2S: undamaged, not puffed",
+   "name_cs": "LiPo 2S: nepoškozená, nenafouklá",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/zortness/open_128_rc_car/blob/main/doc/gettingstarted.md",
+    "label": "Open 1:28 RC car docs",
+    "label_cs": "dokumentace Open 1:28 RC car"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "est",
+   "level": "info",
+   "title": "Most electronics are our estimate",
+   "title_cs": "Většina elektroniky je náš odhad",
+   "text": "The project uses generic parts usually bought on AliExpress or Amazon; we found no Czech or EU shop page for them, so motor, ESC, radio, bearings and the small parts are priced as our estimate.",
+   "text_cs": "Projekt používá běžné díly, které se obvykle kupují na AliExpressu nebo Amazonu; českou ani evropskou stránku obchodu jsme pro ně nenašli, proto jsou motor, ESC, radio, bearings and the small parts oceněny naším odhadem."
+  }
+ ],
+ "safety": [
+  {
+   "id": "lipo",
+   "title": "LiPo battery",
+   "title_cs": "Akumulátor LiPo",
+   "text": "Charge in a fireproof bag under supervision.",
+   "text_cs": "Nabíjejte v ohnivzdorném vaku pod dohledem."
+  }
+ ],
+ "components": [
+  {
+   "id": "rc128.motor",
+   "name": "130-size brushed motor, rated for 2S (7.4 V)",
+   "name_cs": "Kartáčový motor velikosti 130 pro 2S (7,4 V)",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 3,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate; the projects use generic 130 motors (about $1–8 each).",
+     "note_cs": "Náš odhad; projekty používají běžné motory 130 (asi 1–8 $ za kus)."
+    }
+   ],
+   "group": "Drive",
+   "role": "Drive motor",
+   "role_cs": "Hnací motor",
+   "part": "motor-130-brushed-2s"
+  },
+  {
+   "id": "rc128.esc",
+   "name": "Mini brushed ESC for 2S, about 10 A, with BEC",
+   "name_cs": "Mini regulátor pro kartáčový motor 2S, asi 10 A, s BEC",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 6,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate for a generic mini brushed car ESC.",
+     "note_cs": "Náš odhad za běžný mini regulátor pro auta."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Speed controller",
+   "role_cs": "Regulátor",
+   "part": "esc-brushed-mini-2s"
+  },
+  {
+   "id": "rc128.servo",
+   "name": "MG90S micro servo 180°, plastic gears (SG90 size)",
+   "name_cs": "Mikroservo MG90S 180°, plastové převody (velikost SG90)",
+   "specs": {
+    "rotation": "180°",
+    "gears": "plastic",
+    "size": "SG90 / 9 g class",
+    "code": "LA143001B"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/mini-servo-mg90s-plastove-prevody/",
+     "price": 3.18,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (184 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Includes horns and screws. Same mounting size as the SG90.",
+     "note_cs": "S páčkami a šroubky. Stejné uchycení jako SG90."
+    }
+   ],
+   "group": "Drive",
+   "role": "Steering (micro servo)",
+   "role_cs": "Řízení (mikroservo)",
+   "part": "mg90s-servo-180-plastic"
+  },
+  {
+   "id": "rc128.radio",
+   "name": "2.4 GHz pistol transmitter with a small 2–3 ch receiver (e.g. FlySky GT3B + GR3E)",
+   "name_cs": "Pistolový vysílač 2,4 GHz s malým přijímačem 2–3 kanály (např. FlySky GT3B + GR3E)",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 30,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate. zcar2 uses a FlySky GR3E with its case removed.",
+     "note_cs": "Náš odhad. zcar2 používá FlySky GR3E bez krabičky."
+    }
+   ],
+   "group": "Control",
+   "role": "Transmitter and receiver",
+   "role_cs": "Vysílač a přijímač",
+   "part": "rc-pistol-tx-rx-2ch"
+  },
+  {
+   "id": "rc128.lipo",
+   "name": "LiPo 2S 7.4 V 300 mAh, JST-SYP (Gens ace)",
+   "name_cs": "LiPo 2S 7,4 V 300 mAh, JST-SYP (Gens ace)",
+   "specs": {
+    "capacity": "300 mAh",
+    "size": "≈ 42 × 16 × 12 mm",
+    "connector": "JST-SYP + balance lead"
+   },
+   "sources": [
+    {
+     "id": "airsoftshop",
+     "supplier": "airsoftshop",
+     "label": "AirsoftShop.cz",
+     "url": "https://airsoftshop.cz/en/gens-ace-battery-li-pol-7-4v-300mah-35c-jst",
+     "price": 259,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (9 pcs)",
+     "eta_days": [
+      2,
+      5
+     ],
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "note": "The title says 35C, the parameters 25C; either is plenty for 4× N10.",
+     "note_cs": "Název uvádí 35C, parametry 25C; pro 4× N10 stačí obojí.",
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://airsoftshop.cz/en/gens-ace-battery-li-pol-7-4v-300mah-35c-jst"
+     }
+    },
+    {
+     "id": "gensace_de",
+     "supplier": "gensace_de",
+     "label": "Gens ace DE (300 mAh 45C JST-SYP)",
+     "url": "https://www.gensace.de/gens-ace-300mah-7-4v-45c-2s1p-lipo-battery-pack-with-jst-syp-plug.html",
+     "price": null,
+     "currency": null,
+     "per": 1,
+     "stock": "",
+     "eta_days": null,
+     "checked": "2026-10-29",
+     "status": "carried",
+     "recommend": true
+    }
+   ],
+   "group": "Power",
+   "role": "Battery (2S; or 2× LiFePO4 14500)",
+   "role_cs": "Baterie (2S; nebo 2× LiFePO4 14500)",
+   "part": "lipo-2s-300mah-jst-syp"
+  },
+  {
+   "id": "rc128.bearing",
+   "name": "Ball bearing MR63ZZ (3 × 6 × 2.5 mm)",
+   "name_cs": "Kuličkové ložisko MR63ZZ (3 × 6 × 2,5 mm)",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 0.5,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate per piece.",
+     "note_cs": "Náš odhad za kus."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Wheel bearings",
+   "role_cs": "Ložiska kol",
+   "part": "bearing-mr63"
+  },
+  {
+   "id": "rc128.m2",
+   "name": "LaskaKit M2 hex screw, nut and washer set, 660 pcs",
+   "name_cs": "LaskaKit sada imbus šroubů, matic a podložek M2, 660 ks",
+   "specs": {
+    "code": "LA180065A"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/laskakit-sada-imbus-sroubu--matic-a-podlozek-m2-660ks/",
+     "price": 9.31,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Sold out",
+     "eta_days": [
+      7,
+      21
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "240 screws M2×4–16, 220 nuts, 220 washers.",
+     "note_cs": "240 šroubů M2×4–16, 220 matic, 220 podložek."
+    }
+   ],
+   "group": "Hardware",
+   "role": "M2 screws and nuts",
+   "role_cs": "Šrouby a matice M2",
+   "part": "m2-hex-screw-set-660"
+  },
+  {
+   "id": "rc128.m3",
+   "name": "LaskaKit M3 hex screw, nut and washer set, 1290 pcs",
+   "name_cs": "LaskaKit sada imbus šroubů, matic a podložek M3, 1290 ks",
+   "specs": {
+    "code": "LA180065B"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/laskakit-sada-imbus-sroubu--matic-a-podlozek-m3-1290ks/",
+     "price": 19.1,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (15 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "430 screws M3×4–40 (40× M3×8), 430 nuts, 430 washers.",
+     "note_cs": "430 šroubů M3×4–40 (40× M3×8), 430 matic, 430 podložek."
+    }
+   ],
+   "group": "Hardware",
+   "role": "M3 screws and nuts",
+   "role_cs": "Šrouby a matice M3",
+   "part": "m3-hex-screw-set-1290"
+  },
+  {
+   "id": "rc128.small",
+   "name": "Open 1:28 RC car small parts: M3 threaded rod 70–75 mm, tires (2 narrow, 2 wide)",
+   "name_cs": "Drobné díly Open 1:28 RC car: závitová tyč M3 70–75 mm, pneumatiky (2 úzké, 2 široké)",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 8,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate.",
+     "note_cs": "Náš odhad."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Rear axle rod, tyres",
+   "role_cs": "Zadní náprava, pneumatiky",
+   "part": "rc128-small-parts"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "motor-130-brushed-2s",
+ "name": "130-size brushed motor, rated for 2S (7.4 V)",
+ "name_cs": "Kartáčový motor velikosti 130 pro 2S (7,4 V)",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 3,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate; the projects use generic 130 motors (about $1–8 each).",
+   "note_cs": "Náš odhad; projekty používají běžné motory 130 (asi 1–8 $ za kus)."
+  }
+ ]
+}

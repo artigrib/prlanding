@@ -1,0 +1,290 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "zcar2",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "source": "Parts from the project documentation. Shop pages opened 2026-11-07 to 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "GPL-3.0",
+   "status": "verified",
+   "checked": "2026-11-01",
+   "sources": [
+    "https://github.com/alexyu132/zcar2/blob/master/LICENSE"
+   ]
+  },
+  "project": {
+   "name": "zcar2 drift car",
+   "url": "https://github.com/alexyu132/zcar2"
+  }
+ },
+ "suppliers": [
+  "airsoftshop",
+  "aliexpress",
+  "craftcloud",
+  "gensace_de",
+  "laskakit",
+  "lindinger",
+  "prusa"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "car": {
+   "name": "zcar2 drift car",
+   "name_cs": "Driftovací auto zcar2",
+   "print_units": 1,
+   "print_grams": 60,
+   "lines": [
+    {
+     "component": "zcar2.motor",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "zcar2.servo",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "zcar2.esc",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "zcar2.radio",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "zcar2.lipo",
+     "qty": 1,
+     "source": "airsoftshop"
+    },
+    {
+     "component": "zcar2.bearing",
+     "qty": 4,
+     "source": "lindinger"
+    },
+    {
+     "component": "zcar2.screws",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "zcar2.body",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA + TPU",
+   "status": "estimate",
+   "stl_url": "https://github.com/alexyu132/zcar2",
+   "note": "Grams are our estimate.",
+   "note_cs": "Gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    10,
+    30
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 car (estimate)",
+   "line_name_cs": "Tištěné díly, 1 auto (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering iron",
+   "name_cs": "Páječka",
+   "required": true
+  },
+  {
+   "id": "drivers",
+   "name": "Small hex keys and screwdrivers",
+   "name_cs": "Malé imbusy a šroubováky",
+   "required": true
+  },
+  {
+   "id": "charger",
+   "name": "LiPo balance charger (2S) and fireproof bag",
+   "name_cs": "Balanční nabíječka LiPo (2S) a ohnivzdorný vak",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PLA and TPU",
+   "name_cs": "3D tiskárna na PLA a TPU",
+   "required": true,
+   "only_print": "self"
+  },
+  {
+   "id": "springs",
+   "name": "4 soft compression springs ≈ 4 × 4 mm (from multicolour pens)",
+   "name_cs": "4 měkké tlačné pružinky ≈ 4 × 4 mm (z vícebarevných propisek)",
+   "required": true
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://github.com/alexyu132/zcar2#readme",
+   "en": "https://github.com/alexyu132/zcar2#readme"
+  },
+  "guide_label": "zcar2 drift car docs",
+  "printer_h_per_unit": 6,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up, TPU tyres",
+    "name_cs": "Začištění výtisků, pneumatiky z TPU",
+    "h_per_unit": [
+     0.5,
+     1
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Chassis, U-joints, suspension",
+    "name_cs": "Šasi, kardany, odpružení",
+    "h": [
+     2,
+     4
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Electronics, binding, first drive",
+    "name_cs": "Elektronika, spárování, první jízda",
+    "h": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "lipo",
+   "name": "LiPo 2S: undamaged, not puffed",
+   "name_cs": "LiPo 2S: nepoškozená, nenafouklá",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/alexyu132/zcar2#readme",
+    "label": "zcar2 drift car docs",
+    "label_cs": "dokumentace zcar2 drift car"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "est",
+   "level": "info",
+   "title": "Most electronics are our estimate",
+   "title_cs": "Většina elektroniky je náš odhad",
+   "text": "The project uses generic parts usually bought on AliExpress or Amazon; we found no Czech or EU shop page for them, so motor, servo, ESC, radio and the Mini-Z body are priced as our estimate.",
+   "text_cs": "Projekt používá běžné díly, které se obvykle kupují na AliExpressu nebo Amazonu; českou ani evropskou stránku obchodu jsme pro ně nenašli, proto jsou motor, servo, ESC, radio and the Mini-Z body oceněny naším odhadem."
+  }
+ ],
+ "safety": [
+  {
+   "id": "lipo",
+   "title": "LiPo battery",
+   "title_cs": "Akumulátor LiPo",
+   "text": "Charge in a fireproof bag under supervision.",
+   "text_cs": "Nabíjejte v ohnivzdorném vaku pod dohledem."
+  }
+ ],
+ "components": [
+  {
+   "id": "zcar2.motor",
+   "part": "motor-130-brushed-2s",
+   "group": "Drive",
+   "role": "Drive motor",
+   "role_cs": "Hnací motor"
+  },
+  {
+   "id": "zcar2.servo",
+   "part": "servo-gh-s37d",
+   "group": "Drive",
+   "role": "Steering",
+   "role_cs": "Řízení"
+  },
+  {
+   "id": "zcar2.esc",
+   "part": "esc-brushed-mini-2s",
+   "group": "Electronics",
+   "role": "Speed controller",
+   "role_cs": "Regulátor"
+  },
+  {
+   "id": "zcar2.radio",
+   "part": "rc-pistol-tx-rx-2ch",
+   "group": "Control",
+   "role": "Transmitter and receiver",
+   "role_cs": "Vysílač a přijímač"
+  },
+  {
+   "id": "zcar2.lipo",
+   "part": "lipo-2s-300mah-jst-syp",
+   "group": "Power",
+   "role": "Battery (project: Venom Fly 2S 300 mAh)",
+   "role_cs": "Baterie (projekt: Venom Fly 2S 300 mAh)"
+  },
+  {
+   "id": "zcar2.bearing",
+   "part": "bearing-mr105-traxxas-2",
+   "group": "Mechanics",
+   "role": "8× MR105 (4 packs of 2)",
+   "role_cs": "8× MR105 (4 balení po 2)"
+  },
+  {
+   "id": "zcar2.screws",
+   "part": "m3-hex-screw-set-1290",
+   "group": "Hardware",
+   "role": "17 M3 screws 8–18 mm (buy 17 M3 locknuts too)",
+   "role_cs": "17 šroubů M3 8–18 mm (dokupte 17 pojistných matic M3)"
+  },
+  {
+   "id": "zcar2.body",
+   "part": "mini-z-body-m",
+   "group": "Body",
+   "role": "Body shell",
+   "role_cs": "Karoserie"
+  }
+ ]
+}

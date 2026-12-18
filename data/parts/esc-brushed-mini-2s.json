@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "esc-brushed-mini-2s",
+ "name": "Mini brushed ESC for 2S, about 10 A, with BEC",
+ "name_cs": "Mini regulátor pro kartáčový motor 2S, asi 10 A, s BEC",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 6,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate for a generic mini brushed car ESC.",
+   "note_cs": "Náš odhad za běžný mini regulátor pro auta."
+  }
+ ]
+}
