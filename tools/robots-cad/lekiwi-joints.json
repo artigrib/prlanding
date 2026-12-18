@@ -1,0 +1,192 @@
+{
+ "id": "lekiwi",
+ "level": "S2",
+ "name": {
+  "cs": "LeKiwi",
+  "en": "LeKiwi"
+ },
+ "source": {
+  "url": "https://github.com/SIGRobotics-UIUC/LeKiwi",
+  "commit": "efa608d",
+  "title": "LeKiwi (URDF exported from the authors' Onshape CAD, URDF/LeKiwi.urdf)",
+  "authors": "SIGRobotics UIUC and contributors; SO-ARM100 arm by TheRobotStudio",
+  "license": "Apache-2.0",
+  "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "license_file": "LICENSE.txt",
+  "modified": "2026-12-18",
+  "urdf": "URDF/LeKiwi.urdf",
+  "changes": "masses and inertias estimated from the part volumes (the URDF export carries solid-density masses, 17 kg in total); arm limits from the SO-101 MuJoCo model (MuJoCo Menagerie) because the URDF leaves them unlimited; omni wheels as a driven hub with a free-rolling sphere (rollers not modelled)"
+ },
+ "joints": [
+  {
+   "urdf": "arm_shoulder_pan",
+   "name": "arm_shoulder_pan",
+   "servo": "sts3215",
+   "range": [
+    -110,
+    110
+   ],
+   "label": {
+    "cs": "Otočení základny",
+    "en": "Base rotation"
+   },
+   "group": "arm"
+  },
+  {
+   "urdf": "arm_shoulder_lift",
+   "name": "arm_shoulder_lift",
+   "servo": "sts3215",
+   "range": [
+    -100,
+    100
+   ],
+   "label": {
+    "cs": "Rameno",
+    "en": "Shoulder"
+   },
+   "group": "arm"
+  },
+  {
+   "urdf": "arm_elbow_flex",
+   "name": "arm_elbow_flex",
+   "servo": "sts3215",
+   "range": [
+    -97,
+    97
+   ],
+   "label": {
+    "cs": "Loket",
+    "en": "Elbow"
+   },
+   "group": "arm"
+  },
+  {
+   "urdf": "arm_wrist_flex",
+   "name": "arm_wrist_flex",
+   "servo": "sts3215",
+   "range": [
+    -95,
+    95
+   ],
+   "label": {
+    "cs": "Zápěstí – náklon",
+    "en": "Wrist pitch"
+   },
+   "group": "arm"
+  },
+  {
+   "urdf": "arm_wrist_roll",
+   "name": "arm_wrist_roll",
+   "servo": "sts3215",
+   "range": [
+    -157,
+    163
+   ],
+   "label": {
+    "cs": "Zápěstí – rotace",
+    "en": "Wrist roll"
+   },
+   "group": "arm"
+  },
+  {
+   "urdf": "arm_gripper",
+   "name": "arm_gripper",
+   "servo": "sts3215",
+   "range": [
+    -10,
+    100
+   ],
+   "label": {
+    "cs": "Chapadlo",
+    "en": "Gripper"
+   },
+   "group": "arm",
+   "grip": true
+  },
+  {
+   "urdf": "base_left_wheel",
+   "name": "base_left_wheel",
+   "servo": null,
+   "wheel": "base",
+   "omni": true,
+   "torque": 2.9
+  },
+  {
+   "urdf": "base_back_wheel",
+   "name": "base_back_wheel",
+   "servo": null,
+   "wheel": "base",
+   "omni": true,
+   "torque": 2.9
+  },
+  {
+   "urdf": "base_right_wheel",
+   "name": "base_right_wheel",
+   "servo": null,
+   "wheel": "base",
+   "omni": true,
+   "torque": 2.9
+  }
+ ],
+ "groups": [
+  {
+   "id": "arm",
+   "label": {
+    "cs": "Ruka",
+    "en": "Arm"
+   }
+  }
+ ],
+ "drive": {
+  "speed": 6
+ },
+ "view": {
+  "target": [
+   0,
+   0,
+   0.15
+  ],
+  "distance": 1.0,
+  "azimuth": 30,
+  "elevation": 20
+ },
+ "mesh": {
+  "faces": 2500
+ },
+ "free": {
+  "height": 0.005
+ },
+ "inertia": "cad",
+ "materials": [
+  [
+   "ST3215|STS3215",
+   "servo"
+  ],
+  [
+   "Battery",
+   "accent"
+  ],
+  [
+   "Omni-Directional",
+   "rubber"
+  ],
+  [
+   "Hex-Standoff",
+   "metal"
+  ],
+  [
+   "Camera-Model",
+   "accent"
+  ]
+ ],
+ "masses": [
+  [
+   "ST3215|STS3215",
+   0.055
+  ],
+  [
+   "Battery",
+   0.2
+  ]
+ ]
+}

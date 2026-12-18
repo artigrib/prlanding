@@ -10,6 +10,7 @@ import { load, modelIds } from './sim-node.mjs';
 // robots with meta.drive: the forward direction in model coordinates at the start pose
 const DRIVEN = {
   lizard: { forward: [0, -1] },
+  xle: { forward: [1, 0], skid: true },   // two wheels; the authors' URDF lets the cart rest on its base box
 };
 // legged and other free-standing robots without a drive block: only the resting check
 const STANDING = ['sesame', 'duck', 'bhl'];
@@ -18,7 +19,7 @@ const ids = new Set(modelIds());
 const pos = (d) => [d.qpos[0], d.qpos[1], d.qpos[2]];
 const upright = (d) => 1 - 2 * (d.qpos[4] ** 2 + d.qpos[5] ** 2);   // z of the body's up axis
 
-for (const id of [...Object.keys(DRIVEN), ...STANDING]) {
+for (const id of [...Object.keys(DRIVEN).filter((k) => !DRIVEN[k].skid), ...STANDING]) {
   test(`${id}: rests on the floor in the start pose`, { skip: !ids.has(id) && 'no model yet' }, async () => {
     const { mj, meta, model, data } = await load(id);
     const J = new Joints(mj, model, data, meta);

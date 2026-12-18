@@ -164,15 +164,13 @@
    "urdf": "left_wheel_joint",
    "name": "wheel_left",
    "wheel": "left",
-   "torque": 3.0,
-   "servo": null
+   "torque": 3.0
   },
   {
    "urdf": "right_wheel_joint",
    "name": "wheel_right",
    "wheel": "right",
-   "torque": 3.0,
-   "servo": null
+   "torque": 3.0
   }
  ],
  "groups": [
@@ -205,16 +203,34 @@
   "target": [
    0,
    0,
-   0.5
+   0.55
   ],
-  "distance": 2.0,
-  "azimuth": 30,
-  "elevation": 18
+  "distance": 2.6,
+  "azimuth": 35,
+  "elevation": 15
  },
  "mesh": {
   "faces": 2500
  },
  "free": {
   "height": 0.005
- }
+ },
+ "materials": [
+  [
+   "_Motor",
+   "servo"
+  ],
+  [
+   "raskogbody",
+   "metal"
+  ],
+  [
+   "raskogwheel|cylinder",
+   "rubber"
+  ],
+  [
+   "camera",
+   "accent"
+  ]
+ ]
 }
