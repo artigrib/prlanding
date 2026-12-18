@@ -351,6 +351,20 @@ def load_urdf(rules, src):
     root = ET.fromstring(text)
     links = {l.get('name'): l for l in root.findall('link')}
     joints = root.findall('joint')
+    # a floating/planar joint from the root ("world" -> chassis): dropped, its child becomes the root and
+    # rules "free" makes it the freejoint ("free.height" puts the robot on the floor)
+    children_of = {}
+    for j in joints:
+        children_of.setdefault(j.find('parent').get('link'), []).append(j)
+    has_parent = {j.find('child').get('link') for j in joints}
+    for j in list(joints):
+        if j.get('type') in ('floating', 'planar'):
+            par = j.find('parent').get('link')
+            if par in has_parent:
+                raise RulesError(f'joint {j.get("name")}: a {j.get("type")} joint is supported only from the root link')
+            joints.remove(j)
+            if len(children_of[par]) == 1 and links[par].find('visual') is None:
+                del links[par]
     parent_joint = {j.find('child').get('link'): j for j in joints}
     world, owner = {}, {}
 

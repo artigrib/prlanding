@@ -285,7 +285,7 @@ END-ISO-10303-21;
 
     def test_urdf_mesh_paths(self):
         """package:///x (onshape-to-robot), package://../meshes/x, package://name/x: next to the URDF, in its assets/
-        or one folder up; a continuous joint has no range."""
+        or one folder up; a continuous joint has no range; a floating joint from the root is dropped."""
         src = tempfile.mkdtemp()
         try:
             os.makedirs(os.path.join(src, 'r', 'assets'))
@@ -294,7 +294,8 @@ END-ISO-10303-21;
             os.makedirs(os.path.join(src, 'meshes'))
             write_stl(os.path.join(src, 'meshes', 'foot.stl'), *box([0, 0, 0], [.02, .01, .01]))
             with open(os.path.join(src, 'r', 'robot.urdf'), 'w') as f:
-                f.write('<robot name="r"><link name="body"><visual><geometry><mesh filename="package:///body.stl"/>'
+                f.write('<robot name="r"><link name="world"/><joint name="j0" type="floating"><parent link="world"/>'
+                        '<child link="body"/><origin xyz="0 0 0.38"/></joint><link name="body"><visual><geometry><mesh filename="package:///body.stl"/>'
                         '</geometry></visual></link><link name="leg"><visual><geometry>'
                         '<mesh filename="package://r/leg.stl"/></geometry></visual></link>'
                         '<joint name="hip" type="revolute"><parent link="body"/><child link="leg"/>'
@@ -302,8 +303,10 @@ END-ISO-10303-21;
                         '<link name="foot"><visual><geometry><mesh filename="package://../meshes/foot.stl"/></geometry>'
                         '</visual></link><joint name="wheel" type="continuous"><parent link="leg"/><child link="foot"/>'
                         '<axis xyz="0 1 0"/></joint></robot>')
-            parts, _, joints, _ = c2m.load_urdf({'source': {'urdf': 'r/robot.urdf'}}, src)
+            parts, links, joints, _ = c2m.load_urdf({'source': {'urdf': 'r/robot.urdf'}}, src)
             self.assertEqual(sorted(p.name for p in parts), ['body', 'foot', 'leg'])
+            self.assertEqual(sorted(links), ['body', 'foot', 'leg'])          # floating joint and world dropped
+            self.assertAlmostEqual(min(p.V[:, 2].min() for p in parts), 0)     # the chassis is the root, at the origin
             self.assertEqual([j['range'] for j in joints if 'range' in j], [[np.degrees(-1), np.degrees(1)]])  # continuous: none
         finally:
             shutil.rmtree(src)
