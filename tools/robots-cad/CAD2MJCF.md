@@ -104,6 +104,10 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
 }
 ```
 
+FreeCAD: `{"file": "car/Chassis.FCStd", "object": "Body071"}` (объект из Document.xml, его BREP). Собранный
+одним файлом STL: `{"file": "car.stl", "split": true}` — каждая связная часть становится деталью `car/part_<n>`,
+точные дубликаты берутся один раз.
+
 Источник URDF (пример — `so102-joints.json`): `"source": {"urdf": "simulation/urdf/robot.urdf", …}`,
 `"rename": {"link2_1": "upper_arm"}` переименовывает звенья, а `joints` дополняют суставы URDF по имени:
 `{"urdf": "link1_to_link2", "name": "shoulder_lift", "servo": "sts3215", "torque": 4.9, "home": -21, "label": {…}}`.

@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 
 import numpy as np
 
@@ -396,6 +397,37 @@ END-ISO-10303-21;
             self.assertEqual(sorted(links), ['base', 'rocker'])
             self.assertEqual([(j['name'], j['axis']) for j in joints], [('pivot', [0, 1, 0])])
             self.assertAlmostEqual([p for p in parts if p.link == 'rocker'][0].V[:, 0].min(), 0.1)
+        finally:
+            shutil.rmtree(src)
+
+    def test_split_stl_and_fcstd(self):
+        """"split": one assembled STL -> a part per connected piece, duplicates once; FreeCAD .FCStd objects."""
+        src = tempfile.mkdtemp()
+        try:
+            A, B = box([0, 0, 0], [10, 10, 10]), box([20, 0, 0], [30, 5, 5])
+            V = np.concatenate([A[0], B[0], A[0]])
+            F = np.concatenate([A[1], B[1] + 8, A[1] + 16])                  # the second copy of A is a duplicate
+            write_stl(os.path.join(src, 'car.stl'), V, F)
+            parts = c2m.load_parts({'source': {'files': [{'file': 'car.stl', 'split': True}]}}, src)
+            self.assertEqual(sorted(p.path for p in parts), ['car/part_1', 'car/part_2'])
+            self.assertEqual(sorted(round(float(np.ptp(p.V[:, 0]))) for p in parts), [10, 10])
+            try:
+                from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
+                from OCP.BRepTools import BRepTools
+            except ImportError:
+                return
+            brp = os.path.join(src, 'b.brp')
+            BRepTools.Write_s(BRepPrimAPI_MakeBox(4.0, 5.0, 6.0).Shape(), brp)
+            with zipfile.ZipFile(os.path.join(src, 'chassis.FCStd'), 'w') as z:
+                z.writestr('Document.xml', '<Document><ObjectData><Object name="Body071"><Properties>'
+                           '<Property name="Shape" type="Part::PropertyPartShape"><Part file="Body071.Shape.brp"/>'
+                           '</Property></Properties></Object></ObjectData></Document>')
+                z.write(brp, 'Body071.Shape.brp')
+            parts = c2m.load_parts({'source': {'files': [{'file': 'chassis.FCStd', 'object': 'Body071',
+                                                          'translate': [1, 0, 0]}]}}, src)
+            self.assertEqual(parts[0].path, 'chassis/Body071')
+            np.testing.assert_allclose(parts[0].V.min(0), [1, 0, 0], atol=1e-6)
+            np.testing.assert_allclose(parts[0].V.max(0), [5, 5, 6], atol=1e-6)
         finally:
             shutil.rmtree(src)
 

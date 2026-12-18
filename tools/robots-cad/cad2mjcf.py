@@ -93,10 +93,84 @@ def read_stl(path):
     return V, np.arange(len(V)).reshape(-1, 3)
 
 
-def read_step(path, tol, ang):
-    """Every solid of a STEP file (assembly or single part) in the file's world placement: [(path, name, V, F)]."""
+def mesh_shape(shape, tol, ang):
+    """Triangulate an OpenCASCADE shape: (V, F) in its own placement."""
     from OCP.BRep import BRep_Tool
     from OCP.BRepMesh import BRepMesh_IncrementalMesh
+    from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED
+    from OCP.TopExp import TopExp_Explorer
+    from OCP.TopLoc import TopLoc_Location
+    from OCP.TopoDS import TopoDS
+    BRepMesh_IncrementalMesh(shape, tol, False, ang, True)
+    P, I, base = [], [], 0
+    ex = TopExp_Explorer(shape, TopAbs_FACE)
+    while ex.More():
+        face = TopoDS.Face_s(ex.Current()) if hasattr(TopoDS, 'Face_s') else TopoDS.Face(ex.Current())
+        ex.Next()
+        loc = TopLoc_Location()
+        tri = BRep_Tool.Triangulation_s(face, loc)
+        if tri is None:
+            continue
+        t = loc.Transformation()
+        n = tri.NbNodes()
+        for i in range(1, n + 1):
+            p = tri.Node(i).Transformed(t)
+            P.append((p.X(), p.Y(), p.Z()))
+        rev = face.Orientation() == TopAbs_REVERSED
+        for k in range(1, tri.NbTriangles() + 1):
+            a, b, c = tri.Triangle(k).Get()
+            I.append((base + a - 1, base + c - 1, base + b - 1) if rev else (base + a - 1, base + b - 1, base + c - 1))
+        base += n
+    return np.array(P, float).reshape(-1, 3), np.array(I, np.int64).reshape(-1, 3)
+
+
+def read_fcstd(path, obj, tol, ang):
+    """One object of a FreeCAD document (.FCStd: a zip whose Document.xml names each object's *.brp shape)."""
+    import xml.etree.ElementTree as ET
+    from OCP.BRep import BRep_Builder
+    from OCP.BRepTools import BRepTools
+    from OCP.TopoDS import TopoDS_Shape
+    with zipfile.ZipFile(path) as z:
+        root = ET.fromstring(z.read('Document.xml'))
+        for o in root.find('ObjectData'):
+            if o.get('name') != obj:
+                continue
+            for p in o.iter('Property'):
+                if p.get('name') == 'Shape' and len(p) and p[0].get('file'):
+                    with tempfile.NamedTemporaryFile(suffix='.brp', delete=False) as t:
+                        t.write(z.read(p[0].get('file')))
+                    shape = TopoDS_Shape()
+                    BRepTools.Read_s(shape, t.name, BRep_Builder())
+                    os.unlink(t.name)
+                    return mesh_shape(shape, tol, ang)
+    raise RulesError(f'{path}: no object "{obj}" with a shape')
+
+
+def split_components(V, F):
+    """Connected components of a mesh (welded first); exact duplicates (same vertices) kept once."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    V, F = weld(V, F, 1e-6)
+    n = len(V)
+    e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]]])
+    _, lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)), directed=False)
+    out, seen = [], set()
+    for c in np.unique(lab[F[:, 0]]):
+        Fc = F[lab[F[:, 0]] == c]
+        used = np.unique(Fc)
+        Vc = V[used]
+        key = np.round(Vc[np.lexsort(Vc.T)], 4).tobytes()
+        if key in seen:
+            continue
+        seen.add(key)
+        remap = np.full(n, -1)
+        remap[used] = np.arange(len(used))
+        out.append((Vc, remap[Fc]))
+    return out
+
+
+def read_step(path, tol, ang):
+    """Every solid of a STEP file (assembly or single part) in the file's world placement: [(path, name, V, F)]."""
     from OCP.IFSelect import IFSelect_RetDone
     from OCP.OCP.collections import Sequence_TDF_Label as LabelSeq
     from OCP.STEPCAFControl import STEPCAFControl_Reader
@@ -104,10 +178,6 @@ def read_step(path, tol, ang):
     from OCP.TDataStd import TDataStd_Name
     from OCP.TDF import TDF_Label
     from OCP.TDocStd import TDocStd_Document
-    from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED
-    from OCP.TopExp import TopExp_Explorer
-    from OCP.TopLoc import TopLoc_Location
-    from OCP.TopoDS import TopoDS
     from OCP.XCAFDoc import XCAFDoc_DocumentTool
 
     def name_of(label):
@@ -115,27 +185,7 @@ def read_step(path, tol, ang):
         return attr.Get().ToExtString() if label.FindAttribute(TDataStd_Name.GetID_s(), attr) else ''
 
     def mesh(shape):
-        BRepMesh_IncrementalMesh(shape, tol, False, ang, True)
-        P, I, base = [], [], 0
-        ex = TopExp_Explorer(shape, TopAbs_FACE)
-        while ex.More():
-            face = TopoDS.Face_s(ex.Current()) if hasattr(TopoDS, 'Face_s') else TopoDS.Face(ex.Current())
-            ex.Next()
-            loc = TopLoc_Location()
-            tri = BRep_Tool.Triangulation_s(face, loc)
-            if tri is None:
-                continue
-            t = loc.Transformation()
-            n = tri.NbNodes()
-            for i in range(1, n + 1):
-                p = tri.Node(i).Transformed(t)
-                P.append((p.X(), p.Y(), p.Z()))
-            rev = face.Orientation() == TopAbs_REVERSED
-            for k in range(1, tri.NbTriangles() + 1):
-                a, b, c = tri.Triangle(k).Get()
-                I.append((base + a - 1, base + c - 1, base + b - 1) if rev else (base + a - 1, base + b - 1, base + c - 1))
-            base += n
-        return np.array(P, float).reshape(-1, 3), np.array(I, np.int64).reshape(-1, 3)
+        return mesh_shape(shape, tol, ang)
 
     def matrix(loc):
         t, M = loc.Transformation(), np.eye(4)
@@ -285,9 +335,17 @@ def load_parts(rules, src, tol=None, ang=None):
         ext = path.lower().rsplit('.', 1)[-1]
         if ext in ('step', 'stp'):
             items = read_step(path, tol, ang)
+        elif ext == 'stl' and entry.get('split'):    # one assembled STL: each connected piece a part
+            items = [(f'part_{i}', f'part_{i}', V, F, np.eye(4))
+                     for i, (V, F) in enumerate(split_components(*read_stl(path)), 1)]
         elif ext == 'stl':
             V, F = read_stl(path)
             items = [(stem, stem, V, F, np.eye(4))]
+        elif ext == 'fcstd':
+            if 'object' not in entry:
+                raise RulesError(f'{entry["file"]}: a FreeCAD file needs "object" (the object name in Document.xml)')
+            V, F = read_fcstd(path, entry['object'], tol, ang)
+            items = [(entry['object'], entry['object'], V, F, np.eye(4))]
         else:
             raise RulesError(f'unsupported CAD format: {path}')
         R = rotation(*entry['rotate']) if 'rotate' in entry else np.eye(3)
