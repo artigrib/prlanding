@@ -177,6 +177,71 @@ def read_step(path, tol, ang):
     return out
 
 
+def step_assembly(path):
+    """Placements of an assembly STEP whose parts live in separate STEP files (SolidWorks "external references"):
+    [(product name, 4x4 world matrix)], resolved without OCP from NEXT_ASSEMBLY_USAGE_OCCURRENCE and the
+    ITEM_DEFINED_TRANSFORMATION of each occurrence. Nested sub-assemblies are flattened."""
+    with open(path, 'r', errors='replace') as f:
+        text = f.read()
+    data = text[text.index('DATA;') + 5:]
+    ent = {int(m.group(1)): m.group(2) for m in re.finditer(r'#(\d+)\s*=\s*(.*?);\s*(?=#\d+\s*=|ENDSEC)', data, re.S)}
+    refs = lambda s: [int(x) for x in re.findall(r'#(\d+)', s)]
+    nums = lambda s: [float(x) for x in re.findall(r'[-+]?\d*\.?\d+(?:[Ee][-+]?\d+)?', s.split('(', 2)[-1])]
+
+    def typ(n):
+        m = re.match(r'\(?\s*([A-Z0-9_]+)', ent.get(n, ''))
+        return m.group(1) if m else ''
+
+    def vec(n):
+        return np.array(nums(re.search(r'\(\s*\'[^\']*\'\s*,\s*\(([^)]*)\)', ent[n]).group(1)))
+
+    def axis2(n):
+        r = refs(ent[n])
+        o = vec(r[0])
+        z = vec(r[1]) if len(r) > 1 else np.array([0, 0, 1.0])
+        x = vec(r[2]) if len(r) > 2 else np.array([1.0, 0, 0])
+        z = z / np.linalg.norm(z)
+        x = x - (x @ z) * z
+        x = x / np.linalg.norm(x)
+        M = np.eye(4)
+        M[:3, :3] = np.c_[x, np.cross(z, x), z]
+        M[:3, 3] = o
+        return M
+
+    product_of = {}
+    for n, e in ent.items():
+        if typ(n) == 'PRODUCT_DEFINITION':
+            pdf = refs(e)[0]
+            prod = [r for r in refs(ent[pdf]) if typ(r) == 'PRODUCT'][0]
+            product_of[n] = re.search(r"'([^']*)'", ent[prod]).group(1)
+    # occurrence -> transformation that places the child in the parent
+    xf = {}
+    for n, e in ent.items():
+        if typ(n) == 'CONTEXT_DEPENDENT_SHAPE_REPRESENTATION':
+            rr, pds = refs(e)[:2]
+            idt = [r for r in refs(ent[rr]) if typ(r) == 'ITEM_DEFINED_TRANSFORMATION'][0]
+            a1, a2 = refs(ent[idt])[:2]
+            nauo = refs(ent[pds])[0]
+            xf[nauo] = axis2(a1) @ np.linalg.inv(axis2(a2))
+    children = {}
+    for n, e in ent.items():
+        if typ(n) == 'NEXT_ASSEMBLY_USAGE_OCCURRENCE':
+            parent, child = [r for r in refs(e) if typ(r) == 'PRODUCT_DEFINITION'][:2]
+            children.setdefault(parent, []).append((child, xf.get(n, np.eye(4))))
+    roots = [p for p in children if not any(p == c for v in children.values() for c, _ in v)]
+    out = []
+
+    def walk(pd, M):
+        if pd not in children:
+            out.append((product_of[pd], M))
+            return
+        for c, T in children[pd]:
+            walk(c, M @ T)
+    for r in roots:
+        walk(r, np.eye(4))
+    return out
+
+
 def rotation(axis, deg):
     a = np.asarray(axis, float)
     a = a / np.linalg.norm(a)
@@ -191,8 +256,20 @@ def load_parts(rules, src, tol=None, ang=None):
     tol = tol if tol is not None else mesh.get('tol', 0.2)
     ang = ang if ang is not None else mesh.get('ang', 0.4)
     parts, tmp = [], None
+    entries = []
     for entry in rules['source']['files']:
         entry = {'file': entry} if isinstance(entry, str) else entry
+        if 'assembly' in entry:     # an assembly STEP with external part files in the same folder
+            folder = os.path.dirname(entry['assembly'])
+            files = {os.path.splitext(f)[0].lower(): f for f in os.listdir(os.path.join(src, folder))}
+            for name, M in step_assembly(os.path.join(src, entry['assembly'])):
+                f = files.get(name.lower())
+                if f is None:
+                    raise RulesError(f'{entry["assembly"]}: no file for part "{name}"')
+                entries.append({'file': os.path.join(folder, f), 'matrix': M.tolist()})
+        else:
+            entries.append(entry)
+    for entry in entries:
         path = os.path.join(src, entry['file'])
         if 'member' in entry:
             tmp = tmp or tempfile.mkdtemp(prefix='cad2mjcf-')
@@ -211,6 +288,9 @@ def load_parts(rules, src, tol=None, ang=None):
             raise RulesError(f'unsupported CAD format: {path}')
         R = rotation(*entry['rotate']) if 'rotate' in entry else np.eye(3)
         T = np.asarray(entry.get('translate', [0, 0, 0]), float)
+        if 'matrix' in entry:
+            M = np.asarray(entry['matrix'], float)
+            R, T = M[:3, :3] @ R, M[:3, :3] @ T + M[:3, 3]
         for p, name, V, F in items:
             parts.append(Part(name, stem + '/' + p if p != stem else stem, V @ R.T + T, F))
     if tmp:

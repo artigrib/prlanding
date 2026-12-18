@@ -132,6 +132,43 @@ class Cad2Mjcf(unittest.TestCase):
         self.assertEqual([(p.path, p.link) for p in kept], [('car/wheel', 'left'), ('car/wheel#2', 'right')])
         np.testing.assert_allclose(c2m.point({'part': 'wheel', 'box': [[0, -9, -9], [999, 9, 9]]}, parts, 't'), [100, 0, 0])
 
+    def test_step_external_assembly(self):
+        # a SolidWorks-style assembly STEP: placements only, each part in its own file (here an STL)
+        d = os.path.join(self.tmp, 'asm')
+        os.makedirs(d, exist_ok=True)
+        write_stl(os.path.join(d, 'Cube.stl'), *box([0, 0, 0], [10, 10, 10]))
+        step = '''ISO-10303-21;
+HEADER;
+ENDSEC;
+DATA;
+#1 = PRODUCT ( 'Top', 'Top', '', ( #90 ) ) ;
+#2 = PRODUCT_DEFINITION_FORMATION_WITH_SPECIFIED_SOURCE ( 'ANY', '', #1, .NOT_KNOWN. ) ;
+#3 = PRODUCT_DEFINITION ( 'UNKNOWN', '', #2, #91 ) ;
+#4 = PRODUCT ( 'Cube', 'Cube', '', ( #90 ) ) ;
+#5 = PRODUCT_DEFINITION_FORMATION_WITH_SPECIFIED_SOURCE ( 'ANY', '', #4, .NOT_KNOWN. ) ;
+#6 = PRODUCT_DEFINITION ( 'UNKNOWN', '', #5, #91 ) ;
+#7 = NEXT_ASSEMBLY_USAGE_OCCURRENCE ( 'NAUO1', ' ', 'Cube-1', #3, #6, $ ) ;
+#8 = PRODUCT_DEFINITION_SHAPE ( 'NONE', 'NONE', #7 ) ;
+#9 = CONTEXT_DEPENDENT_SHAPE_REPRESENTATION ( #10, #8 ) ;
+#10 =( REPRESENTATION_RELATIONSHIP ('NONE','NONE', #30, #31 ) REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION ( #11 )SHAPE_REPRESENTATION_RELATIONSHIP( ) );
+#11 = ITEM_DEFINED_TRANSFORMATION ( 'NONE', 'NONE', #12, #13 ) ;
+#12 = AXIS2_PLACEMENT_3D ( 'NONE', #14, #16, #17 ) ;
+#13 = AXIS2_PLACEMENT_3D ( 'NONE', #15, #16, #17 ) ;
+#14 = CARTESIAN_POINT ( 'NONE',  ( 100.0, 0.0, 5.0 ) ) ;
+#15 = CARTESIAN_POINT ( 'NONE',  ( 0.0, 0.0, 0.0 ) ) ;
+#16 = DIRECTION ( 'NONE',  ( 0.0, 0.0, 1.0 ) ) ;
+#17 = DIRECTION ( 'NONE',  ( 1.0, 0.0, 0.0 ) ) ;
+ENDSEC;
+END-ISO-10303-21;
+'''
+        with open(os.path.join(d, 'Top.STEP'), 'w') as f:
+            f.write(step)
+        rows = c2m.step_assembly(os.path.join(d, 'Top.STEP'))
+        self.assertEqual([r[0] for r in rows], ['Cube'])
+        np.testing.assert_allclose(rows[0][1][:3, 3], [100, 0, 5])
+        parts = c2m.load_parts({'source': {'files': [{'assembly': 'asm/Top.STEP'}]}}, self.tmp)
+        np.testing.assert_allclose(parts[0].V.min(0), [100, 0, 5])
+
     def test_box_moments(self):
         V, F = box([0, 0, 0], [2, 4, 6])
         vol, first, C = c2m.moments(V * 1.0, F)
