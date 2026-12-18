@@ -22,3 +22,10 @@ Owners of these paths: no area of the pipeline plan; the changes keep behaviour 
   `page` block of `data/components/so101.json` / `svrn.json`, and `assets/plan/plan-page.mjs` generates the page for
   every map. In `tools/build.mjs` the CONTENT list gets one plan entry per map and `contentPage()` accepts a generated
   source (`gen`, `from`) besides a tools/content file. Output of both pages is unchanged except `data-robot="so101"`.
+
+## 2026-12-18 · D3 (components: desk, combat, lab)
+
+- `tests/pipeline.test.mjs` (area A): two tests used `vert150` as the example of a robot *without* a component map.
+  D3 adds `data/components/vert150.json`, so the status test no longer asserts `vert150.components === false`, and
+  the gate test's `newbot` fixture sets `components: false` itself instead of inheriting it from vert150. What the
+  tests check is unchanged; they no longer break when any D area adds a map. Reported to area A through the coordinator.
