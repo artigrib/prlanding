@@ -46,7 +46,7 @@
       },
       "sim": "S3",
       "sim_target": "S3",
-      "sim_page": "sim/so101/",
+      "sim_page": "sim/robot/?id=so101",
       "guide": true,
       "device": true,
       "done": {
