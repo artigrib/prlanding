@@ -1,0 +1,293 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "orca",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_usd_per_eur": 1.087,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
+  "source": "Parts from our catalogue card (orcahand_hardware); the project publishes no priced BOM. Shop pages opened 2026-10-26 to 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CC-BY-4.0",
+   "sw": "MIT",
+   "status": "verified",
+   "checked": "2026-11-01",
+   "sources": [
+    "https://github.com/orcahand/orcahand_hardware/blob/main/LICENSE",
+    "https://github.com/orcahand/orca_core/blob/main/LICENSE"
+   ]
+  },
+  "project": {
+   "name": "ORCA Hand",
+   "author": "ORCA (ETH Zürich spin-off)",
+   "url": "https://github.com/orcahand/orcahand_hardware"
+  }
+ },
+ "suppliers": [
+  "mybotshop",
+  "generationrobots",
+  "openelab",
+  "hornbach",
+  "prusa",
+  "craftcloud"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [
+   "This plan is the Dynamixel build: 16× XC330-T288-T in the fingers, 1× XC430 in the wrist, U2D2 and a power hub. A Feetech build (HLS3915 / HLS3930) exists but has no EU shop in this plan yet.",
+   "Do not mix Dynamixel and Feetech servos in one hand."
+  ],
+  "rules_cs": [
+   "Plán je verze s Dynamixel: 16× XC330-T288-T v prstech, 1× XC430 v zápěstí, U2D2 a power hub. Verze s Feetech (HLS3915 / HLS3930) existuje, ale v tomto plánu zatím nemá obchod v EU.",
+   "V jedné ruce nemíchejte serva Dynamixel a Feetech."
+  ],
+  "how_to_verify": [
+   "Check the full model on each box: XC330-T288-T (T = 12 V)."
+  ],
+  "how_to_verify_cs": [
+   "Zkontrolujte celé označení na krabičce: XC330-T288-T (T = 12 V)."
+  ]
+ },
+ "configs": {
+  "hand": {
+   "name": "One hand, Dynamixel",
+   "name_cs": "Jedna ruka, Dynamixel",
+   "print_units": 1,
+   "print_grams": 600,
+   "lines": [
+    {
+     "component": "orca.servo.finger",
+     "qty": 16,
+     "source": "mybotshop"
+    },
+    {
+     "component": "orca.servo.wrist",
+     "qty": 1,
+     "source": "generationrobots"
+    },
+    {
+     "component": "orca.u2d2",
+     "qty": 1,
+     "source": "openelab"
+    },
+    {
+     "component": "orca.power",
+     "qty": 1,
+     "source": "generationrobots"
+    },
+    {
+     "component": "orca.mechanics",
+     "qty": 1,
+     "source": "hornbach"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 600,
+   "material": "PLA / PETG, TPU or silicone skin",
+   "status": "estimate",
+   "stl_url": "https://github.com/orcahand/orcahand_hardware",
+   "note": "Grams are our estimate.",
+   "note_cs": "Gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    60,
+    150
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, one hand (estimate)",
+   "line_name_cs": "Tištěné díly, jedna ruka (odhad)",
+   "note": "No published price: upload the print files for a quote. Range is our estimate.",
+   "note_cs": "Cena není zveřejněná: nahrajte soubory k tisku a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "drivers",
+   "name": "Hex keys, small screwdrivers, pliers",
+   "name_cs": "Imbusy, malé šroubováky, kleště",
+   "required": true
+  },
+  {
+   "id": "solder",
+   "name": "Soldering iron (connector boards, fans)",
+   "name_cs": "Páječka (desky konektorů, ventilátory)",
+   "required": true
+  },
+  {
+   "id": "pc",
+   "name": "Computer with Python (orca_core)",
+   "name_cs": "Počítač s Pythonem (orca_core)",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer (PLA/PETG, TPU)",
+   "name_cs": "3D tiskárna (PLA/PETG, TPU)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "ORCA estimates about eight hours of assembly for an experienced builder, plus days of tuning.",
+  "guide": {
+   "cs": "https://github.com/orcahand/orcahand_hardware",
+   "en": "https://github.com/orcahand/orcahand_hardware"
+  },
+  "guide_label": "ORCA Hand (GitHub)",
+  "printer_h_per_unit": 30,
+  "printer_status": "estimate",
+  "printer_note": "Our estimate; the project gives no print time.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Servo IDs",
+    "name_cs": "ID serv",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     1,
+     2
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Tower, servos, tendons",
+    "name_cs": "Věž, serva, šlachy",
+    "h": [
+     5,
+     8
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Fingers, skin, wrist",
+    "name_cs": "Prsty, kůže, zápěstí",
+    "h": [
+     3,
+     6
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Calibration and tuning",
+    "name_cs": "Kalibrace a ladění",
+    "h": [
+     4,
+     16
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "17 Dynamixel servos",
+   "name_cs": "17 serv Dynamixel",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/orcahand/orcahand_hardware",
+    "label": "ORCA hardware",
+    "label_cs": "hardware ORCA"
+   }
+  },
+  {
+   "id": "electronics",
+   "name": "U2D2, power hub, 12 V supply",
+   "name_cs": "U2D2, power hub, zdroj 12 V",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/orcahand/orcahand_hardware",
+    "label": "ORCA hardware",
+    "label_cs": "hardware ORCA"
+   }
+  },
+  {
+   "id": "mech",
+   "name": "Tendons, PTFE, bearings, pins, PCBs",
+   "name_cs": "Šlachy, PTFE, ložiska, kolíky, desky",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://github.com/orcahand/orcahand_hardware",
+    "label": "ORCA hardware",
+    "label_cs": "hardware ORCA"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "nobom",
+   "level": "verify",
+   "title": "No priced BOM from the project",
+   "title_cs": "Projekt nemá BOM s cenami",
+   "text": "ORCA publishes CAD and print files but no priced parts list; the mechanics line is our estimate. Robot shops also sell complete ORCA kits on request.",
+   "text_cs": "ORCA zveřejňuje CAD a soubory k tisku, ale ne seznam dílů s cenami; řádek mechaniky je náš odhad. Kompletní sady ORCA prodávají obchody s roboty na poptávku."
+  }
+ ],
+ "components": [
+  {
+   "id": "orca.servo.finger",
+   "part": "dynamixel-xc330-t288-t",
+   "group": "Servos",
+   "role": "Finger joints (16)",
+   "role_cs": "Klouby prstů (16)"
+  },
+  {
+   "id": "orca.servo.wrist",
+   "part": "dynamixel-xc430-t240bb-t",
+   "group": "Servos",
+   "role": "Wrist",
+   "role_cs": "Zápěstí"
+  },
+  {
+   "id": "orca.u2d2",
+   "part": "robotis-u2d2",
+   "group": "Electronics",
+   "role": "USB interface to the servo bus",
+   "role_cs": "Převodník USB na sběrnici serv"
+  },
+  {
+   "id": "orca.power",
+   "part": "orca-power-hub",
+   "group": "Electronics",
+   "role": "Power distribution, 12 V",
+   "role_cs": "Rozvod napájení 12 V"
+  },
+  {
+   "id": "orca.mechanics",
+   "part": "orca-mechanics",
+   "group": "Mechanics",
+   "role": "Tendons, bearings, pins, PCBs, skin",
+   "role_cs": "Šlachy, ložiska, kolíky, desky, kůže"
+  }
+ ]
+}

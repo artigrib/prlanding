@@ -349,6 +349,23 @@
    ],
    "shipping_note": "Store pick-up or home delivery; price shown incl. tax.",
    "shipping_note_cs": "Odběr v obchodě nebo doručení; cena vč. DPH."
+  },
+  "mybotshop": {
+   "name": "MYBOTSHOP",
+   "country": "DE",
+   "url": "https://www.mybotshop.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    20
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    11,
+    20
+   ],
+   "shipping_note": "Product pages state 11–13 working days abroad; prices incl. 19 % VAT plus shipping.",
+   "shipping_note_cs": "Stránky produktů uvádějí 11–13 pracovních dní do zahraničí; ceny vč. 19 % DPH plus doprava."
   }
  }
 }
