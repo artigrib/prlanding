@@ -382,10 +382,28 @@ def load_urdf(rules, src):
 
     parts = []
     base = os.path.dirname(path)
+
+    def primitive(name, el, k, kind):     # URDF box / cylinder / sphere as a part (a mesh in URDF world)
+        g = el.find('geometry')
+        for typ in ('box', 'cylinder', 'sphere'):
+            q = g.find(typ) if g is not None else None
+            if q is not None:
+                V, F = primitive_mesh(typ, [float(x) for x in q.get('size', '0 0 0').split()],
+                                      q.get('radius'), q.get('length'))
+                M = pose(name) @ origin_of(el)
+                part = Part(f'{name}_{kind}{k}', f'{own(name)}/{name}/{kind}{k}_{typ}', V @ M[:3, :3].T + M[:3, 3], F)
+                part.link = own(name)
+                parts.append(part)
+
     for name, el in links.items():
-        for k, vis in enumerate(el.findall('visual')):
+        visuals = el.findall('visual')
+        if not visuals:      # no visual: the collision primitives stand for the link (wheels, chassis boxes)
+            for k, col in enumerate(el.findall('collision')):
+                primitive(name, col, k, 'collision')
+        for k, vis in enumerate(visuals):
             mesh = vis.find('geometry/mesh')
             if mesh is None:
+                primitive(name, vis, k, 'visual')
                 continue
             fn = mesh.get('filename')
             if fn.startswith('file://'):
@@ -491,7 +509,7 @@ def urdf_rules(rules, links, joints):
         e['child'] = rename.get(e['child'], e['child'])
         if e.get('follow'):
             e['follow'] = dict(e['follow'], joint=names.get(e['follow']['joint'], e['follow']['joint']))
-        if 'servo' not in e and not e.get('follow') and not e.get('passive') and 'effort' in e:
+        if 'servo' not in e and not e.get('follow') and not e.get('passive') and not e.get('wheel') and 'effort' in e:
             e['servo'] = 'stepper' if e['type'] == 'hinge' else 'linear'
             e['torque'] = e['effort']
         e.pop('effort', None)
@@ -526,6 +544,43 @@ def first_match(rules_list, part):
     return None
 
 
+def primitive_mesh(typ, size=None, radius=None, length=None):
+    """Triangle mesh of a box (full size), a cylinder along z or a sphere, centred on the origin."""
+    if typ == 'box':
+        h = np.asarray(size, float) / 2
+        V = np.array([[x, y, z] for x in (-h[0], h[0]) for y in (-h[1], h[1]) for z in (-h[2], h[2])])
+        F = np.array([[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1],
+                      [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]])
+    elif typ == 'cylinder':
+        n, r, L = 32, float(radius), float(length)
+        t = np.linspace(0, 2 * math.pi, n, endpoint=False)
+        ring = np.c_[r * np.cos(t), r * np.sin(t)]
+        V = np.vstack([np.c_[ring, np.full(n, -L / 2)], np.c_[ring, np.full(n, L / 2)], [[0, 0, -L / 2], [0, 0, L / 2]]])
+        F = []
+        for i in range(n):
+            j = (i + 1) % n
+            F += [[i, n + j, j], [i, n + i, n + j], [2 * n, i, j], [2 * n + 1, n + j, n + i]]
+        F = np.array(F)
+    elif typ == 'sphere':
+        nu, nv, r = 24, 12, float(radius)
+        V = [[0, 0, r], [0, 0, -r]]
+        for i in range(1, nv):
+            th = math.pi * i / nv
+            V += [[r * math.sin(th) * math.cos(2 * math.pi * k / nu), r * math.sin(th) * math.sin(2 * math.pi * k / nu),
+                   r * math.cos(th)] for k in range(nu)]
+        F = []
+        ring = lambda i, k: 2 + (i - 1) * nu + k % nu
+        for k in range(nu):
+            F.append([0, ring(1, k), ring(1, k + 1)])
+            F.append([1, ring(nv - 1, k + 1), ring(nv - 1, k)])
+            for i in range(1, nv - 1):
+                F += [[ring(i, k), ring(i + 1, k), ring(i + 1, k + 1)], [ring(i, k), ring(i + 1, k + 1), ring(i, k + 1)]]
+        V, F = np.array(V, float), np.array(F)
+    else:
+        raise RulesError(f'primitive type {typ}: box, cylinder or sphere')
+    return V, F
+
+
 def primitive_parts(rules):
     """Stand-ins for bought parts missing from the authors' CAD (rules.primitives), as parts in CAD coordinates:
     {"name", "link", "type": "box"|"cylinder", "center": [..], "size": [..] (box) | "radius", "length", "axis": [..]
@@ -533,21 +588,11 @@ def primitive_parts(rules):
     out = []
     for q in rules.get('primitives', []):
         c = np.asarray(q['center'], float)
-        if q.get('type', 'box') == 'box':
-            h = np.asarray(q['size'], float) / 2
-            V = np.array([[x, y, z] for x in (-h[0], h[0]) for y in (-h[1], h[1]) for z in (-h[2], h[2])])
-            F = np.array([[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1],
-                          [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]])
-        elif q['type'] == 'cylinder':
-            n, r, L = 32, float(q['radius']), float(q['length'])
-            t = np.linspace(0, 2 * math.pi, n, endpoint=False)
-            ring = np.c_[r * np.cos(t), r * np.sin(t)]
-            V = np.vstack([np.c_[ring, np.full(n, -L / 2)], np.c_[ring, np.full(n, L / 2)], [[0, 0, -L / 2], [0, 0, L / 2]]])
-            F = []
-            for i in range(n):
-                j = (i + 1) % n
-                F += [[i, n + j, j], [i, n + i, n + j], [2 * n, i, j], [2 * n + 1, n + j, n + i]]
-            F = np.array(F)
+        typ = q.get('type', 'box')
+        if typ not in ('box', 'cylinder'):
+            raise RulesError(f'primitive {q.get("name")}: type must be box or cylinder')
+        V, F = primitive_mesh(typ, q.get('size'), q.get('radius'), q.get('length'))
+        if typ == 'cylinder':
             a = np.asarray(q.get('axis', [0, 0, 1]), float)
             a = a / np.linalg.norm(a)
             z = np.array([0, 0, 1.0])
@@ -555,8 +600,6 @@ def primitive_parts(rules):
             if ang > 1e-9:
                 ax = np.cross(z, a) if np.linalg.norm(np.cross(z, a)) > 1e-12 else np.array([1.0, 0, 0])
                 V = V @ rotation(ax, ang).T
-        else:
-            raise RulesError(f'primitive {q.get("name")}: type must be box or cylinder')
         part = Part(q['name'], f'primitive/{q["name"]}', V + c, F)
         part.link, part.material, part.mass = q['link'], q.get('material', 'accent'), q.get('mass')
         if part.material not in MATERIALS:
@@ -1139,12 +1182,45 @@ def build_mjcf(rules, src, out):
     ({"pos": [..] m, "euler": [..] deg}); meta.json, NOTICE.txt and LICENSE as for CAD input."""
     import xml.etree.ElementTree as ET
     rid, srcd = rules['id'], rules['source']
-    path = os.path.join(src, srcd['mjcf'])
-    root = ET.parse(path).getroot()
+    # source.mjcf: one file, or several merged in order (an options file, then the model); source.body: a file
+    # whose bodies go into the worldbody (models split for include); source.meshdir: mesh paths relative to it
+    paths = [os.path.join(src, x) for x in ([srcd['mjcf']] if isinstance(srcd['mjcf'], str) else srcd['mjcf'])]
+    root = ET.parse(paths[-1]).getroot()
+    paths_rel = [os.path.relpath(x, src) for x in paths] + ([srcd['body']] if srcd.get('body') else [])
+    for p in paths[:-1]:
+        for i, c in enumerate(ET.parse(p).getroot()):
+            if c.tag in ('compiler', 'option', 'size') and root.find(c.tag) is not None:
+                for k, v in c.attrib.items():
+                    root.find(c.tag).attrib.setdefault(k, v)
+            else:
+                root.insert(i, c)
+    if srcd.get('body'):
+        wb = root.find('worldbody')
+        if wb is None:
+            wb = ET.SubElement(root, 'worldbody')
+        for c in ET.parse(os.path.join(src, srcd['body'])).getroot():
+            wb.append(c)
     comp = root.find('compiler')
-    meshdir = os.path.join(os.path.dirname(path), comp.get('meshdir', '') if comp is not None else '')
-    if comp is not None:
-        comp.set('meshdir', 'meshes')
+    if comp is None:
+        comp = ET.Element('compiler')
+        root.insert(0, comp)
+    if srcd.get('meshdir') is not None:
+        meshdir = os.path.join(src, srcd['meshdir'])
+    else:
+        meshdir = os.path.join(os.path.dirname(paths[-1]), comp.get('meshdir', ''))
+    comp.set('meshdir', 'meshes')
+    # a default mesh scale (top-level <default><mesh scale>) goes into the vertices, like a mesh's own scale
+    dscale = np.ones(3)
+    for d in root.findall('default'):
+        for m in d.findall('mesh'):
+            dscale = np.array([float(x) for x in m.get('scale', '1 1 1').split()])
+            d.remove(m)
+    # geom groups to the engine's convention (0-2 visual, 3 collision), e.g. {"1": 3}
+    regroup = {str(k): str(v) for k, v in rules.get('regroup', {}).items()}
+    if regroup:
+        for g in root.iter('geom'):
+            if g.get('group') in regroup:
+                g.set('group', regroup[g.get('group')])
     drop = rules.get('drop', [])
     budget = rules.get('mesh', {}).get('faces', 1500)
     os.makedirs(os.path.join(out, 'meshes'), exist_ok=True)
@@ -1159,12 +1235,13 @@ def build_mjcf(rules, src, out):
                 dropped.add(name)
                 continue
             V, F = read_stl(os.path.join(meshdir, mesh.get('file')))
-            sc = np.array([float(x) for x in mesh.get('scale', '1 1 1').split()])
+            sc = np.array([float(x) for x in mesh.get('scale').split()]) if mesh.get('scale') else dscale
             V, F = weld(V * sc, F, 1e-7)
             V, F = simplify(V, F, budget)
             fn = re.sub(r'[^A-Za-z0-9_.-]+', '_', name)[:60] + '.msh'
             write_msh(os.path.join(out, 'meshes', fn), V, F)
             mesh.set('file', fn)
+            mesh.set('name', name)
             mesh.attrib.pop('scale', None)
             files['meshes/' + fn] = 'meshes/' + fn
             faces += len(F)
@@ -1192,7 +1269,7 @@ def build_mjcf(rules, src, out):
     body = ET.tostring(root, encoding='unicode')
     with open(os.path.join(out, 'robot.xml'), 'w') as f:
         f.write(f'<!-- printedrobotics.cz: {rules["name"]["en"]} for the shared engine (sim/robot/?id={rid}).\n'
-                f'     Generated by tools/robots-cad/cad2mjcf.py from the authors\' MJCF ({srcd["mjcf"]}) with\n'
+                f'     Generated by tools/robots-cad/cad2mjcf.py from the authors\' MJCF with\n'
                 f'     tools/robots-cad/{rid}-joints.json; do not edit by hand. -->\n' + body + '\n')
     mj = []
     for j in rules['joints']:
@@ -1219,7 +1296,7 @@ def build_mjcf(rules, src, out):
               f'        {srcd["url"]}' + (f' @ {srcd["commit"]}' if srcd.get('commit') else ''),
               f'Licence: {srcd["license"]}' + (f' ({srcd["license_url"]})' if srcd.get('license_url') else ''), '']
     notice += srcd.get('notice', [])
-    notice += ['', f'Changes: the authors\' MJCF ({srcd["mjcf"]}) taken over by tools/robots-cad/cad2mjcf.py with',
+    notice += ['', f'Changes: the authors\' MJCF ({", ".join(paths_rel)}) taken over by tools/robots-cad/cad2mjcf.py with',
                f'tools/robots-cad/{rid}-joints.json: meshes simplified and converted to .msh'
                + (', left out: ' + ', '.join(sorted(dropped)) if dropped else '') + ', floor added, model placed'
                + (', ' + srcd['changes'] if srcd.get('changes') else '') + '.',

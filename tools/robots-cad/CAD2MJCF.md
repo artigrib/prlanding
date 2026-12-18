@@ -108,7 +108,8 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
 `{"urdf": "link1_to_link2", "name": "shoulder_lift", "servo": "sts3215", "torque": 4.9, "home": -21, "label": {…}}`.
 Пределы и `home` у slide-суставов URDF — в метрах.
 Сустав URDF `continuous` приходит без предела: колесу он не нужен, остальным — `range` из правил. Сустав `floating`/`planar` от корня
-(`world` → шасси) отбрасывается: корнем становится его дочернее звено, а `free` в правилах даёт freejoint. Пути мешей:
+(`world` → шасси) отбрасывается: корнем становится его дочернее звено, а `free` в правилах даёт freejoint. Примитивы URDF (`box`, `cylinder`, `sphere`) в `<visual>` становятся
+деталями; у звена без `<visual>` деталями становятся примитивы его `<collision>` (колёса, коробки шасси). Пути мешей:
 `package://имя/…`, `package:///…` и `package://../…` ищутся рядом с URDF, в его `assets/` и на папку выше.
 
 Источник MJCF авторов (пример — `hand-joints.json`, AmazingHand): `"source": {"mjcf": "…/robot.xml", …}`. Модель
@@ -116,6 +117,10 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
 переводит меши в `.msh` с бюджетом `mesh.faces`, убирает меши по шаблонам `"drop": ["screw"]`, добавляет пол и
 ставит модель `"place": {"pos": [x, y, z] (м), "euler": [град]}`. `joints` перечисляют управляемые суставы для
 `meta.json` (`name` = имя сустава и привода в MJCF, `label`, `group`, `grip`).
+Модель, разбитая авторами на файлы для `include` (пример — `orca-joints.json`): `"mjcf": ["options.xml", "hand.mjcf"]`
+сливаются по порядку, `"body": "hand_body.xml"` — тела в worldbody, `"meshdir"` — папка, от которой считаются пути
+мешей. Масштаб меша по умолчанию (`<default><mesh scale>`) вносится в вершины; `"regroup": {"1": 3}` переносит
+геометрию столкновений в группу 3 (так её ждёт движок).
 
 Как найти ось и точку сустава: `--inspect` печатает центр и размер каждой детали. Ось сустава — ось выходного
 вала сервы: у серв в сборке есть отдельные детали вала/качалки (`Horn`, `Main Wheel`), их центр — хорошая точка
