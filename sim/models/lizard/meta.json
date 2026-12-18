@@ -30,44 +30,32 @@
     "meshes/chassis_steel.msh": "meshes/chassis_steel.msh"
   },
   "keyframe": "home",
-  "joints": [
-    {
-      "name": "drive",
-      "actuator": "drive",
-      "label": {
-        "cs": "Pohon zadních kol",
-        "en": "Rear wheel drive"
-      },
-      "group": "drive"
-    },
-    {
-      "name": "steer",
-      "actuator": "steer",
-      "label": {
-        "cs": "Řízení",
-        "en": "Steering"
-      },
-      "group": "drive"
+  "joints": [],
+  "drive": {
+    "left": [
+      "wheel_rl_spin"
+    ],
+    "right": [
+      "wheel_rr_spin"
+    ],
+    "speed": 30.0,
+    "steer": {
+      "actuators": [
+        "steer"
+      ],
+      "max": 0.436332
     }
-  ],
-  "groups": [
-    {
-      "id": "drive",
-      "label": {
-        "cs": "Jízda",
-        "en": "Driving"
-      }
-    }
-  ],
+  },
   "view": {
     "target": [
       0,
       -0.05,
       0.05
     ],
-    "distance": 1.6,
+    "distance": 0.9,
     "azimuth": 35,
-    "elevation": 22
+    "elevation": 22,
+    "follow": "chassis"
   },
   "render": {
     "materials": {

@@ -59,7 +59,7 @@
       <geom class="collision" mesh="chassis_steel"/>
       <body name="wheel_rl" pos="0.1345 0.1769551 0.05549966">
         <inertial pos="0.0001330019 -3.216899e-07 3.196149e-07" mass="0.1311648" fullinertia="0.00019877 0.00011939 0.00011939 -1.4146e-12 3.8735e-12 -5.7674e-11"/>
-        <joint name="drive" type="hinge" axis="1 0 0" range="-18.84956 18.84956" damping="0.01" armature="0.002" frictionloss="0.005"/>
+        <joint name="wheel_rl_spin" type="hinge" axis="1 0 0" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="wheel_rl_print" material="print"/>
         <geom class="collision" mesh="wheel_rl_print"/>
         <geom class="visual" mesh="wheel_rl_rubber" material="rubber"/>
@@ -67,7 +67,7 @@
       </body>
       <body name="wheel_rr" pos="-0.1345 0.1769551 0.05549966">
         <inertial pos="-0.0001329877 -3.189509e-07 3.208189e-07" mass="0.1311648" fullinertia="0.00019877 0.00011939 0.00011939 3.7115e-12 -3.153e-12 -6.6155e-11"/>
-        <joint name="wheel_rr_spin" type="hinge" axis="1 0 0" range="-18.84956 18.84956" damping="0.05" armature="0.001"/>
+        <joint name="wheel_rr_spin" type="hinge" axis="1 0 0" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="wheel_rr_print" material="print"/>
         <geom class="collision" mesh="wheel_rr_print"/>
         <geom class="visual" mesh="wheel_rr_rubber" material="rubber"/>
@@ -108,14 +108,14 @@
     </body>
   </worldbody>
   <equality>
-    <joint joint1="wheel_rr_spin" joint2="drive" polycoef="0 1 0 0 0" solref="0.005 1"/>
     <joint joint1="steer_r" joint2="steer" polycoef="0 1 0 0 0" solref="0.005 1"/>
   </equality>
   <actuator>
-    <position name="drive" joint="drive" kp="4" kv="0.06" forcerange="-2 2" ctrlrange="-18.84956 18.84956"/>
     <position name="steer" joint="steer" kp="650" kv="1.8" forcerange="-1.92 1.92" ctrlrange="-0.4363323 0.4363323"/>
+    <velocity name="wheel_rl_spin" joint="wheel_rl_spin" kv="1" forcerange="-1.5 1.5" ctrlrange="-30 30"/>
+    <velocity name="wheel_rr_spin" joint="wheel_rr_spin" kv="1" forcerange="-1.5 1.5" ctrlrange="-30 30"/>
   </actuator>
   <keyframe>
-    <key name="home" qpos="0 0 0.005 1 0 0 0 0 0 0 0 0 0" ctrl="0 0"/>
+    <key name="home" qpos="0 0 0.005 1 0 0 0 0 0 0 0 0 0" ctrl="0 0 0"/>
   </keyframe>
 </mujoco>

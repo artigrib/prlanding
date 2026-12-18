@@ -1,64 +1,385 @@
 {
-  "id": "lizard", "level": "S2",
-  "name": { "cs": "Lizard", "en": "Lizard" },
-  "source": {
-    "url": "https://github.com/TRD-B/Lizard", "commit": "ce1855a4",
-    "title": "Lizard 3D printed RC race car", "authors": "TRD-B", "license": "CC-BY-4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0/", "license_file": "License.md", "modified": "2026-12-18",
-    "files": [{ "file": "Assembly files/Assembly.zip", "member": "Assembly/Assembly.step" }],
-    "up": "z", "units": "mm", "yaw": 0,
-    "changes": "screws, nuts, inserts, bearings and small electronic parts left out, the 3S LiPo battery (not in the CAD) added as a simplified box, the differential locked (both rear wheels turn together), the steering linkage reduced to two parallel knuckles"
+ "id": "lizard",
+ "level": "S2",
+ "name": {
+  "cs": "Lizard",
+  "en": "Lizard"
+ },
+ "source": {
+  "url": "https://github.com/TRD-B/Lizard",
+  "commit": "ce1855a4",
+  "title": "Lizard 3D printed RC race car",
+  "authors": "TRD-B",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_file": "License.md",
+  "modified": "2026-12-18",
+  "files": [
+   {
+    "file": "Assembly files/Assembly.zip",
+    "member": "Assembly/Assembly.step"
+   }
+  ],
+  "up": "z",
+  "units": "mm",
+  "yaw": 0,
+  "changes": "screws, nuts, inserts, bearings and small electronic parts left out, the 3S LiPo battery (not in the CAD) added as a simplified box, the differential replaced by one velocity drive per rear wheel, the steering linkage reduced to two parallel knuckles"
+ },
+ "drop": [
+  "/PCB Component/(?!Board)",
+  "R_Axial|C_Disc|C_Rect|/0303|/0306"
+ ],
+ "materials": [
+  [
+   "screw|countersunk|M3 nut|M3 locknut|threaded insert|/Bearings/|ZZ|Kugellager|2RS|magnet",
+   "drop"
+  ],
+  [
+   "/(Screws and nuts)/|washer",
+   "drop"
+  ],
+  [
+   "Lizard_PCB/(Board|_autosave)|PCB Component/Board",
+   "pcb"
+  ],
+  [
+   "Lizard_PCB|NodeMCU|ESP32|MD20A|LME78|Antenna|On-Off|switch|Flintronic|LED",
+   "accent"
+  ],
+  [
+   "copper wire",
+   "copper"
+  ],
+  [
+   "Carson",
+   "rubber"
+  ],
+  [
+   "TPU",
+   "rubber"
+  ],
+  [
+   "775 motor|40x20 Servo|Sunon|Cooling block|Claw clutch|servo saver",
+   "servo"
+  ],
+  [
+   "/Steel rods/|Spring|0X-DF",
+   "steel"
+  ]
+ ],
+ "default": "print",
+ "masses": [
+  [
+   "Carson",
+   0.13
+  ],
+  [
+   "775 motor",
+   0.35
+  ],
+  [
+   "40x20 Servo",
+   0.06
+  ]
+ ],
+ "links": [
+  {
+   "name": "wheel_rl",
+   "parts": [
+    {
+     "part": "3 - Rear wheels.*(Carson|Left wheel/Wheel carrier/3-2[12])",
+     "box": [
+      [
+       60,
+       -999,
+       -999
+      ],
+      [
+       999,
+       999,
+       999
+      ]
+     ]
+    }
+   ]
   },
-  "drop": ["/PCB Component/(?!Board)", "R_Axial|C_Disc|C_Rect|/0303|/0306"],
-  "materials": [
-    ["screw|countersunk|M3 nut|M3 locknut|threaded insert|/Bearings/|ZZ|Kugellager|2RS|magnet", "drop"],
-    ["/(Screws and nuts)/|washer", "drop"],
-    ["Lizard_PCB/(Board|_autosave)|PCB Component/Board", "pcb"],
-    ["Lizard_PCB|NodeMCU|ESP32|MD20A|LME78|Antenna|On-Off|switch|Flintronic|LED", "accent"],
-    ["copper wire", "copper"],
-    ["Carson", "rubber"],
-    ["TPU", "rubber"],
-    ["775 motor|40x20 Servo|Sunon|Cooling block|Claw clutch|servo saver", "servo"],
-    ["/Steel rods/|Spring|0X-DF", "steel"]
+  {
+   "name": "wheel_rr",
+   "parts": [
+    {
+     "part": "3 - Rear wheels.*(Carson|Right wheel/Wheel carrier/3-2[12])",
+     "box": [
+      [
+       -999,
+       -999,
+       -999
+      ],
+      [
+       -60,
+       999,
+       999
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wheel_fl",
+   "parts": [
+    {
+     "part": "4 - Front wheels.*(Carson|Left wheel/4-2[12]-2)",
+     "box": [
+      [
+       125,
+       -999,
+       -999
+      ],
+      [
+       999,
+       999,
+       999
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wheel_fr",
+   "parts": [
+    {
+     "part": "4 - Front wheels.*(Carson|Right wheel/4-2[12]-2)",
+     "box": [
+      [
+       -999,
+       -999,
+       -999
+      ],
+      [
+       -125,
+       999,
+       999
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "knuckle_l",
+   "parts": [
+    "4 - Front wheels.*/Left wheel/(4-31-1|4-17-2|4-18-2|4-19-2|4-15-4)",
+    "4 - Front wheels.*/Steering assembly/4-4[78]-1",
+    {
+     "part": "4 - Front wheels.*/Steering assembly/4-4[01]-4",
+     "box": [
+      [
+       100,
+       -999,
+       -999
+      ],
+      [
+       999,
+       999,
+       999
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "knuckle_r",
+   "parts": [
+    "4 - Front wheels.*/Right wheel/(4-16-1|4-17-2|4-18-2|4-19-2|4-15-4)",
+    "4 - Front wheels.*/Steering assembly/4-4[34]-1",
+    {
+     "part": "4 - Front wheels.*/Steering assembly/4-4[01]-4",
+     "box": [
+      [
+       -999,
+       -999,
+       -999
+      ],
+      [
+       -100,
+       999,
+       999
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "chassis",
+   "parts": [
+    "."
+   ],
+   "faces": 9000
+  }
+ ],
+ "joints": [
+  {
+   "name": "wheel_rl_spin",
+   "parent": "chassis",
+   "child": "wheel_rl",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    134.5,
+    0,
+    0
+   ],
+   "wheel": "left",
+   "torque": 1.5
+  },
+  {
+   "name": "wheel_rr_spin",
+   "parent": "chassis",
+   "child": "wheel_rr",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    -134.5,
+    0,
+    0
+   ],
+   "wheel": "right",
+   "torque": 1.5
+  },
+  {
+   "name": "steer",
+   "parent": "chassis",
+   "child": "knuckle_l",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "pos": [
+    113.2,
+    -300,
+    0
+   ],
+   "range": [
+    -25,
+    25
+   ],
+   "home": 0,
+   "servo": "sts3215_7v",
+   "steer": true
+  },
+  {
+   "name": "steer_r",
+   "parent": "chassis",
+   "child": "knuckle_r",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "pos": [
+    -113.2,
+    -300,
+    0
+   ],
+   "range": [
+    -25,
+    25
+   ],
+   "follow": {
+    "joint": "steer",
+    "ratio": 1
+   }
+  },
+  {
+   "name": "wheel_fl_spin",
+   "parent": "knuckle_l",
+   "child": "wheel_fl",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    134.5,
+    -300,
+    0
+   ],
+   "range": [
+    -36000,
+    36000
+   ],
+   "passive": true,
+   "damping": 0.0005,
+   "frictionloss": 0.0005
+  },
+  {
+   "name": "wheel_fr_spin",
+   "parent": "knuckle_r",
+   "child": "wheel_fr",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    -134.5,
+    -300,
+    0
+   ],
+   "range": [
+    -36000,
+    36000
+   ],
+   "passive": true,
+   "damping": 0.0005,
+   "frictionloss": 0.0005
+  }
+ ],
+ "primitives": [
+  {
+   "name": "lipo",
+   "link": "chassis",
+   "type": "box",
+   "center": [
+    0,
+    -100,
+    46
+   ],
+   "size": [
+    44,
+    135,
+    24
+   ],
+   "material": "accent",
+   "mass": 0.3
+  }
+ ],
+ "view": {
+  "target": [
+   0,
+   -0.05,
+   0.05
   ],
-  "default": "print",
-  "masses": [["Carson", 0.13], ["775 motor", 0.35], ["40x20 Servo", 0.06]],
-  "links": [
-    { "name": "wheel_rl", "parts": [{ "part": "3 - Rear wheels.*(Carson|Left wheel/Wheel carrier/3-2[12])", "box": [[60, -999, -999], [999, 999, 999]] }] },
-    { "name": "wheel_rr", "parts": [{ "part": "3 - Rear wheels.*(Carson|Right wheel/Wheel carrier/3-2[12])", "box": [[-999, -999, -999], [-60, 999, 999]] }] },
-    { "name": "wheel_fl", "parts": [{ "part": "4 - Front wheels.*(Carson|Left wheel/4-2[12]-2)", "box": [[125, -999, -999], [999, 999, 999]] }] },
-    { "name": "wheel_fr", "parts": [{ "part": "4 - Front wheels.*(Carson|Right wheel/4-2[12]-2)", "box": [[-999, -999, -999], [-125, 999, 999]] }] },
-    { "name": "knuckle_l", "parts": [
-      "4 - Front wheels.*/Left wheel/(4-31-1|4-17-2|4-18-2|4-19-2|4-15-4)",
-      "4 - Front wheels.*/Steering assembly/4-4[78]-1",
-      { "part": "4 - Front wheels.*/Steering assembly/4-4[01]-4", "box": [[100, -999, -999], [999, 999, 999]] }] },
-    { "name": "knuckle_r", "parts": [
-      "4 - Front wheels.*/Right wheel/(4-16-1|4-17-2|4-18-2|4-19-2|4-15-4)",
-      "4 - Front wheels.*/Steering assembly/4-4[34]-1",
-      { "part": "4 - Front wheels.*/Steering assembly/4-4[01]-4", "box": [[-999, -999, -999], [-100, 999, 999]] }] },
-    { "name": "chassis", "parts": ["."], "faces": 9000 }
-  ],
-  "joints": [
-    { "name": "drive", "parent": "chassis", "child": "wheel_rl", "axis": [1, 0, 0], "pos": [134.5, 0, 0],
-      "range": [-1080, 1080], "home": 0,
-      "servo": { "torque": 2.0, "kp": 4, "kv": 0.06, "damping": 0.01, "armature": 0.002, "frictionloss": 0.005 },
-      "label": { "cs": "Pohon zadních kol", "en": "Rear wheel drive" }, "group": "drive" },
-    { "name": "wheel_rr_spin", "parent": "chassis", "child": "wheel_rr", "axis": [1, 0, 0], "pos": [-134.5, 0, 0],
-      "range": [-1080, 1080], "follow": { "joint": "drive", "ratio": 1 } },
-    { "name": "steer", "parent": "chassis", "child": "knuckle_l", "axis": [0, 0, 1], "pos": [113.2, -300, 0],
-      "range": [-25, 25], "home": 0, "servo": "sts3215_7v",
-      "label": { "cs": "Řízení", "en": "Steering" }, "group": "drive" },
-    { "name": "steer_r", "parent": "chassis", "child": "knuckle_r", "axis": [0, 0, 1], "pos": [-113.2, -300, 0],
-      "range": [-25, 25], "follow": { "joint": "steer", "ratio": 1 } },
-    { "name": "wheel_fl_spin", "parent": "knuckle_l", "child": "wheel_fl", "axis": [1, 0, 0], "pos": [134.5, -300, 0],
-      "range": [-36000, 36000], "passive": true, "damping": 0.0005, "frictionloss": 0.0005 },
-    { "name": "wheel_fr_spin", "parent": "knuckle_r", "child": "wheel_fr", "axis": [1, 0, 0], "pos": [-134.5, -300, 0],
-      "range": [-36000, 36000], "passive": true, "damping": 0.0005, "frictionloss": 0.0005 }
-  ],
-  "groups": [{ "id": "drive", "label": { "cs": "Jízda", "en": "Driving" } }],
-  "primitives": [{ "name": "lipo", "link": "chassis", "type": "box", "center": [0, -100, 46], "size": [44, 135, 24],
-                   "material": "accent", "mass": 0.3 }],
-  "view": { "target": [0, -0.05, 0.05], "distance": 1.6, "azimuth": 35, "elevation": 22 },
-  "mesh": { "faces": 2500, "tol": 0.6, "ang": 0.5 },
-  "free": { "height": 0.005 }
+  "distance": 0.9,
+  "azimuth": 35,
+  "elevation": 22,
+  "follow": "chassis"
+ },
+ "mesh": {
+  "faces": 2500,
+  "tol": 0.6,
+  "ang": 0.5
+ },
+ "free": {
+  "height": 0.005
+ },
+ "drive": {
+  "speed": 30,
+  "steer_max": 25
+ }
 }

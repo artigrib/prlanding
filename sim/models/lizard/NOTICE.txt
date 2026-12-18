@@ -9,5 +9,5 @@ Not from the authors' CAD: simplified stand-ins (boxes, cylinders) for bought pa
 
 Changes: converted from the authors' CAD (Assembly/Assembly.step) by tools/robots-cad/cad2mjcf.py
 with tools/robots-cad/lizard-joints.json: tessellated, simplified, parts grouped into links with joints
-and actuators, masses and inertias estimated from volumes, recoloured, screws, nuts, inserts, bearings and small electronic parts left out, the 3S LiPo battery (not in the CAD) added as a simplified box, the differential locked (both rear wheels turn together), the steering linkage reduced to two parallel knuckles.
+and actuators, masses and inertias estimated from volumes, recoloured, screws, nuts, inserts, bearings and small electronic parts left out, the 3S LiPo battery (not in the CAD) added as a simplified box, the differential replaced by one velocity drive per rear wheel, the steering linkage reduced to two parallel knuckles.
 Modified 2026-12-18 by printedrobotics.cz. This derivative is shared under the same licence, CC-BY-4.0.
