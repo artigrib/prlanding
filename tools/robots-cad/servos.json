@@ -1,5 +1,5 @@
 {
-  "_doc": "Actuator presets for cad2mjcf.py. torque: stall torque at the kit's supply voltage [N m] -> forcerange; kp [N m/rad], kv [N m s/rad] (added to the joint damping); damping, armature [kg m2], frictionloss [N m] go on the joint; mass: one servo [kg], used by joint rules that name the servo part. Sources in 'ref'.",
+  "_doc": "Actuator presets for cad2mjcf.py. torque: stall torque at the kit's supply voltage [N m] -> forcerange; kp [N m/rad], kv [N m s/rad] on the actuator (kv * timestep <= armature / 2); damping, armature [kg m2], frictionloss [N m] go on the joint; mass: one servo [kg], used by joint rules that name the servo part. Sources in 'ref'.",
   "sts3215": {
     "torque": 2.94, "kp": 998.22, "kv": 2.731, "damping": 0.6, "armature": 0.028, "frictionloss": 0.052, "mass": 0.055,
     "ref": "MuJoCo Menagerie robotstudio_so101 (sim/so101/model/so101.xml), Feetech STS3215 12 V 30 kg cm"

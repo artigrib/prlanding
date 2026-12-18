@@ -24,6 +24,9 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
 
 1. Читает каждый файл из `source.files` (STEP-сборка или деталь через cadquery-ocp, STL) в его мировом
    положении. Путь детали — `<имя файла>/<сборка>/.../<деталь>`; по нему работают все регулярные выражения правил.
+   Повторяющийся путь (одинаковые экземпляры: колёса, сервы ног) получает `#2`, `#3`… в порядке чтения.
+   Или `source.urdf`: URDF, экспортированный автором из своего CAD (меши STL): звенья, суставы, пределы,
+   `mimic` и массы/инерции берутся из него (`"inertia": "cad"` — оценить по объёмам), правила только дополняют.
 2. Убирает детали из `drop` и с материалом `drop`, назначает материал и звено (первое совпадение по порядку).
    Деталь без звена — ошибка (или `rest`: звено для всех остальных).
 3. Переводит координаты: `up` (ось «вверх» в CAD) → z MuJoCo, `units` → метры, `yaw` — поворот вокруг вертикали.
@@ -36,7 +39,9 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
    предметами, звенья между собой не сталкиваются (как у SO-101; исключения — `exclude`).
 7. Приводы: position-актуатор на каждый сустав с `servo` из `servos.json` (момент → `forcerange`, `kp`;
    `kv`, `damping`, `armature`, `frictionloss` → сустав). Сустав с `follow` повторяет другой через equality
-   (вторая губка, связанные фаланги) и не показывается на панели.
+   (вторая губка, связанные фаланги) и не показывается на панели. Сустав с `"passive": true` (свободное колесо,
+   балансир, ось ровера, поворотный ролик) — без привода и не на панели, с `damping`/`frictionloss` из правил.
+   На S2/S3 у каждого сустава должно быть одно из `servo`, `follow`, `passive`.
 8. Пишет keyframe `home` (поза `home` суставов), `meta.json` (подписи, группы, вид, цвет печати), `NOTICE.txt`
    и копирует `LICENSE` из источника.
 
@@ -57,6 +62,8 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
     "notice": ["строки NOTICE от автора, если лицензия их требует"], "changes": "что ещё изменено"
   },
   "drop": ["screw|nut|washer"],                         // детали, которых нет в модели
+  // Любой шаблон (drop, materials, masses, links.parts, pos.part) — регулярка по пути или область:
+  //   { "part": "Buggy wheel", "box": [[-999, 0, -999], [999, 999, 999]] }  — центр габарита детали внутри box (CAD)
   "materials": [["XL430|XL330|servo", "servo"], ["TPU", "rubber"]], "default": "print",
   "masses": [["XL430_W250", 0.0577]],                   // кг на экземпляр детали
   "links": [                                            // порядок важен: первое совпадение
@@ -73,13 +80,25 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
     "home": 0, "servo": "xl430",                        // пресет из servos.json; "torque", "kp", … переопределяют
     "label": { "cs": "Otočení základny", "en": "Base rotation" }, "group": "arm", "grip": false
     // "follow": { "joint": "gripper", "ratio": -1, "offset": 0 }  — без привода, повторяет другой сустав
+    // "passive": true, "damping": 0.01, "frictionloss": 0.001        — без привода (колесо, балансир)
   }],
   "groups": [{ "id": "arm", "label": { "cs": "Ruka", "en": "Arm" } }],
   "view": { "target": [0, 0, 0.12], "distance": 0.8, "azimuth": 140, "elevation": 25 },
   "mesh": { "faces": 3000, "tol": 0.2, "ang": 0.4 },  // бюджет граней на звено, точность тесселяции (CAD)
+  "primitives": [{ "name": "m5stack", "link": "head", "type": "box", "center": [0, 0, 60], "size": [54, 54, 16],
+                   "material": "accent", "mass": 0.05 }],  // покупная деталь, которой нет в CAD: box или cylinder
+                                                        // ("radius", "length", "axis"); в NOTICE — как упрощённая замена
   "exclude": [["link_a", "link_b"]],                    // не нужен по умолчанию: звенья не сталкиваются
   "free": null                                          // { "height": 0.05 } — свободное тело (мобильные, F2)
 }
+```
+
+Источник URDF (пример — `so102-joints.json`): `"source": {"urdf": "simulation/urdf/robot.urdf", …}`,
+`"rename": {"link2_1": "upper_arm"}` переименовывает звенья, а `joints` дополняют суставы URDF по имени:
+`{"urdf": "link1_to_link2", "name": "shoulder_lift", "servo": "sts3215", "torque": 4.9, "home": -21, "label": {…}}`.
+Пределы и `home` у slide-суставов URDF — в метрах.
+
+```
 ```
 
 Как найти ось и точку сустава: `--inspect` печатает центр и размер каждой детали. Ось сустава — ось выходного

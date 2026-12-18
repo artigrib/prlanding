@@ -215,38 +215,253 @@ def load_parts(rules, src, tol=None, ang=None):
             parts.append(Part(name, stem + '/' + p if p != stem else stem, V @ R.T + T, F))
     if tmp:
         shutil.rmtree(tmp, ignore_errors=True)
+    number_instances(parts)
     return parts
+
+
+def rpy_matrix(rpy):
+    r, p, y = rpy
+    return rotation([0, 0, 1], math.degrees(y)) @ rotation([0, 1, 0], math.degrees(p)) @ rotation([1, 0, 0], math.degrees(r))
+
+
+def origin_of(el):
+    """4x4 transform of a URDF <origin> child (identity if absent)."""
+    M = np.eye(4)
+    o = el.find('origin') if el is not None else None
+    if o is not None:
+        M[:3, :3] = rpy_matrix([float(v) for v in o.get('rpy', '0 0 0').split()])
+        M[:3, 3] = [float(v) for v in o.get('xyz', '0 0 0').split()]
+    return M
+
+
+def load_urdf(rules, src):
+    """The author's URDF (exported from their CAD) at q = 0: visual meshes in world placement, joints, inertials.
+
+    Fixed joints merge the child into its parent link. Returns (parts, links, joints, inertials) where joints are
+    in the rules format (pos/axis in URDF world, metres; range in degrees or metres) and inertials map a link to
+    (mass, com, inertia about com) in URDF world.
+    """
+    import xml.etree.ElementTree as ET
+    path = os.path.join(src, rules['source']['urdf'])
+    if not os.path.exists(path):
+        raise RulesError(f'URDF missing: {path}')
+    root = ET.parse(path).getroot()
+    links = {l.get('name'): l for l in root.findall('link')}
+    joints = root.findall('joint')
+    parent_joint = {j.find('child').get('link'): j for j in joints}
+    world, owner = {}, {}
+
+    def pose(name):
+        if name not in world:
+            j = parent_joint.get(name)
+            world[name] = np.eye(4) if j is None else pose(j.find('parent').get('link')) @ origin_of(j)
+        return world[name]
+
+    def own(name):     # link that carries this link's geometry after merging fixed joints
+        if name not in owner:
+            j = parent_joint.get(name)
+            owner[name] = own(j.find('parent').get('link')) if j is not None and j.get('type') == 'fixed' else name
+        return owner[name]
+
+    parts = []
+    base = os.path.dirname(path)
+    for name, el in links.items():
+        for k, vis in enumerate(el.findall('visual')):
+            mesh = vis.find('geometry/mesh')
+            if mesh is None:
+                continue
+            fn = re.sub(r'^package://[^/]+/', '', mesh.get('filename'))
+            f = os.path.join(base, fn)
+            if not os.path.exists(f) and fn.startswith('file://'):
+                f = fn[7:]
+            if not f.lower().endswith('.stl'):
+                raise RulesError(f'{name}: only STL meshes are supported in URDF input ({fn})')
+            V, F = read_stl(f)
+            V = V * np.array([float(x) for x in mesh.get('scale', '1 1 1').split()])
+            M = pose(name) @ origin_of(vis)
+            part = Part(os.path.splitext(os.path.basename(fn))[0], f'{own(name)}/{name}/{os.path.basename(fn)}', V @ M[:3, :3].T + M[:3, 3], F)
+            part.link = own(name)
+            parts.append(part)
+
+    out_links = [n for n in links if own(n) == n]
+    out_joints = []
+    for j in joints:
+        typ = j.get('type')
+        if typ == 'fixed':
+            continue
+        if typ not in ('revolute', 'continuous', 'prismatic'):
+            raise RulesError(f'joint {j.get("name")}: type {typ} is not supported')
+        child = j.find('child').get('link')
+        M = pose(child)
+        ax = j.find('axis')
+        a = np.array([float(v) for v in (ax.get('xyz') if ax is not None else '1 0 0').split()])
+        lim = j.find('limit')
+        if typ == 'continuous' or lim is None:
+            rng = [-180, 180]
+        else:
+            lo, hi = float(lim.get('lower', 0)), float(lim.get('upper', 0))
+            rng = [math.degrees(lo), math.degrees(hi)] if typ == 'revolute' else [lo, hi]
+        e = {'name': j.get('name'), 'urdf': j.get('name'), 'parent': own(j.find('parent').get('link')), 'child': child,
+             'type': 'slide' if typ == 'prismatic' else 'hinge', 'axis': (M[:3, :3] @ a).tolist(),
+             'pos': M[:3, 3].tolist(), 'range': rng}
+        if lim is not None and lim.get('effort'):
+            e['effort'] = float(lim.get('effort'))
+        mim = j.find('mimic')
+        if mim is not None:
+            e['follow'] = {'joint': mim.get('joint'), 'ratio': float(mim.get('multiplier', 1)), 'offset': float(mim.get('offset', 0))}
+        out_joints.append(e)
+
+    inertials = {}
+    for name, el in links.items():
+        ine = el.find('inertial')
+        if ine is None or ine.find('mass') is None:
+            continue
+        m = float(ine.find('mass').get('value'))
+        i = ine.find('inertia')
+        g = lambda k: float(i.get(k, 0))
+        I = np.array([[g('ixx'), g('ixy'), g('ixz')], [g('ixy'), g('iyy'), g('iyz')], [g('ixz'), g('iyz'), g('izz')]])
+        M = pose(name) @ origin_of(ine)
+        com, Rw = M[:3, 3], M[:3, :3]
+        inertials.setdefault(own(name), []).append((m, com, Rw @ I @ Rw.T))
+    merged = {}
+    for l, items in inertials.items():
+        m = sum(x[0] for x in items)
+        if m <= 0:
+            continue
+        com = sum(x[0] * x[1] for x in items) / m
+        I = sum(x[2] + x[0] * ((x[1] - com) @ (x[1] - com) * np.eye(3) - np.outer(x[1] - com, x[1] - com)) for x in items)
+        merged[l] = (m, com, I)
+    return parts, out_links, out_joints, merged
+
+
+def urdf_rules(rules, links, joints):
+    """Rules for a URDF source: links and joints from the URDF; rules.joints (matched by "urdf" or "name") override
+    names, labels, servos, ranges, home; rules.rename renames links. Joints the rules mark "lock": true are fixed."""
+    r = json.loads(json.dumps(rules))
+    rename = r.get('rename', {})
+    over = {j.get('urdf', j['name']): j for j in r.get('joints', [])}
+    known = {j['urdf'] for j in joints}
+    for k in over:
+        if k not in known:
+            raise RulesError(f'rules.joints: "{k}" is not a joint of the URDF')
+    names = {}
+    out = []
+    for j in joints:
+        e = dict(j)
+        e.update({k: v for k, v in over.get(j['urdf'], {}).items() if k != 'urdf'})
+        names[j['urdf']] = e['name']
+        out.append(e)
+    for e in out:
+        e['parent'] = rename.get(e['parent'], e['parent'])
+        e['child'] = rename.get(e['child'], e['child'])
+        if e.get('follow'):
+            e['follow'] = dict(e['follow'], joint=names.get(e['follow']['joint'], e['follow']['joint']))
+        if 'servo' not in e and not e.get('follow') and not e.get('passive') and 'effort' in e:
+            e['servo'] = 'stepper' if e['type'] == 'hinge' else 'linear'
+            e['torque'] = e['effort']
+        e.pop('effort', None)
+    r['links'] = [{'name': rename.get(l, l), 'parts': [], **r.get('link_options', {}).get(rename.get(l, l), {})} for l in links]
+    r['joints'] = out
+    r['source'] = dict(r['source'], up=r['source'].get('up', 'z'), units=r['source'].get('units', 'm'))
+    return r
 
 
 # ---------------------------------------------------------------- rules
 
-def first_match(rules_list, text):
+def matches(pattern, part):
+    """A rules pattern: a regex on the part path, or {"part": regex, "box": [[x0,y0,z0],[x1,y1,z1]]} which also needs
+    the part's bounding-box centre inside the box (CAD coordinates): tells identical instances apart (left/right
+    wheel, the servos of each leg) and survives re-exports that renumber instances."""
+    if isinstance(pattern, str):
+        return re.search(pattern, part.path, re.I) is not None
+    if 'part' in pattern and not re.search(pattern['part'], part.path, re.I):
+        return False
+    if 'box' in pattern:
+        lo, hi = np.min(pattern['box'], 0), np.max(pattern['box'], 0)
+        c = (part.V.min(0) + part.V.max(0)) / 2
+        if np.any(c < lo) or np.any(c > hi):
+            return False
+    return True
+
+
+def first_match(rules_list, part):
     for pattern, value in rules_list:
-        if re.search(pattern, text, re.I):
+        if matches(pattern, part):
             return value
     return None
 
 
+def primitive_parts(rules):
+    """Stand-ins for bought parts missing from the authors' CAD (rules.primitives), as parts in CAD coordinates:
+    {"name", "link", "type": "box"|"cylinder", "center": [..], "size": [..] (box) | "radius", "length", "axis": [..]
+    (cylinder), "material", optional "mass" [kg]}. Named in NOTICE as simplified stand-ins."""
+    out = []
+    for q in rules.get('primitives', []):
+        c = np.asarray(q['center'], float)
+        if q.get('type', 'box') == 'box':
+            h = np.asarray(q['size'], float) / 2
+            V = np.array([[x, y, z] for x in (-h[0], h[0]) for y in (-h[1], h[1]) for z in (-h[2], h[2])])
+            F = np.array([[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1],
+                          [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]])
+        elif q['type'] == 'cylinder':
+            n, r, L = 32, float(q['radius']), float(q['length'])
+            t = np.linspace(0, 2 * math.pi, n, endpoint=False)
+            ring = np.c_[r * np.cos(t), r * np.sin(t)]
+            V = np.vstack([np.c_[ring, np.full(n, -L / 2)], np.c_[ring, np.full(n, L / 2)], [[0, 0, -L / 2], [0, 0, L / 2]]])
+            F = []
+            for i in range(n):
+                j = (i + 1) % n
+                F += [[i, n + j, j], [i, n + i, n + j], [2 * n, i, j], [2 * n + 1, n + j, n + i]]
+            F = np.array(F)
+            a = np.asarray(q.get('axis', [0, 0, 1]), float)
+            a = a / np.linalg.norm(a)
+            z = np.array([0, 0, 1.0])
+            ang = math.degrees(math.acos(max(-1, min(1, a @ z))))
+            if ang > 1e-9:
+                ax = np.cross(z, a) if np.linalg.norm(np.cross(z, a)) > 1e-12 else np.array([1.0, 0, 0])
+                V = V @ rotation(ax, ang).T
+        else:
+            raise RulesError(f'primitive {q.get("name")}: type must be box or cylinder')
+        part = Part(q['name'], f'primitive/{q["name"]}', V + c, F)
+        part.link, part.material, part.mass = q['link'], q.get('material', 'accent'), q.get('mass')
+        if part.material not in MATERIALS:
+            raise RulesError(f'primitive {q["name"]}: unknown material "{part.material}"')
+        out.append(part)
+    return out
+
+
+def number_instances(parts):
+    """Repeated paths get "#2", "#3", ... in reading order, so an instance can be named in a regex."""
+    seen = {}
+    for p in parts:
+        seen[p.path] = seen.get(p.path, 0) + 1
+        if seen[p.path] > 1:
+            p.path = f'{p.path}#{seen[p.path]}'
+
+
 def assign(rules, parts):
     """Material, link and explicit mass of every part; drops parts the rules leave out. Returns kept parts."""
-    drop = [re.compile(p, re.I) for p in rules.get('drop', [])]
+    drop = rules.get('drop', [])
     mats = [(p, m) for p, m in rules.get('materials', [])]
     links = [(p, l['name']) for l in rules['links'] for p in l['parts']]
     masses = [(p, float(m)) for p, m in rules.get('masses', [])]
     kept, unmatched = [], []
     for part in parts:
-        if any(rx.search(part.path) for rx in drop):
+        if part.path.startswith('primitive/'):
+            kept.append(part)
             continue
-        part.material = first_match(mats, part.path) or rules.get('default', 'print')
+        if any(matches(x, part) for x in drop):
+            continue
+        part.material = first_match(mats, part) or rules.get('default', 'print')
         if part.material == 'drop':
             continue
         if part.material not in MATERIALS:
             raise RulesError(f'{part.path}: unknown material "{part.material}"')
-        part.link = first_match(links, part.path) or rules.get('rest')
+        part.link = first_match(links, part) or part.link or rules.get('rest')
         if part.link is None:
             unmatched.append(part.path)
             continue
-        part.mass = first_match(masses, part.path)
+        part.mass = first_match(masses, part)
         kept.append(part)
     if unmatched:
         raise RulesError('parts without a link (add a pattern to links or set "rest"):\n  ' + '\n  '.join(unmatched[:40]))
@@ -270,8 +485,7 @@ def point(spec, parts, where):
     """A point in CAD coordinates: [x, y, z] or {"part": regex, "at": "center|min|max|<axis spec>", "offset": [..]}."""
     if isinstance(spec, (list, tuple)):
         return np.asarray(spec, float)
-    rx = re.compile(spec['part'], re.I)
-    sel = [p for p in parts if rx.search(p.path)]
+    sel = [p for p in parts if matches({k: v for k, v in spec.items() if k in ('part', 'box')}, p)]
     if not sel:
         raise RulesError(f'{where}: no part matches "{spec["part"]}"')
     V = np.concatenate([p.V for p in sel])
@@ -390,8 +604,9 @@ def servo_of(j, presets):
     return base
 
 
-def build(rules, parts, out, presets=None):
-    """Write robot.xml, meshes, meta.json and NOTICE.txt for the assigned parts. Returns a summary dict."""
+def build(rules, parts, out, presets=None, inertials=None):
+    """Write robot.xml, meshes, meta.json and NOTICE.txt for the assigned parts. Returns a summary dict.
+    inertials: link -> (mass, com, inertia about com) in CAD coordinates (the author's values) instead of estimates."""
     if presets is None:
         with open(SERVOS) as f:
             presets = json.load(f)
@@ -468,7 +683,11 @@ def build(rules, parts, out, presets=None):
             m_tot += m
             first_tot += k * first
             C_tot += k * C
-        if m_tot > 0:
+        if inertials and l in inertials:
+            m_tot, c_cad, I_cad = inertials[l]
+            com = to_model(c_cad) - origin
+            I = R @ I_cad @ R.T * scale ** 2
+        elif m_tot > 0:
             com = first_tot / m_tot
             Cc = C_tot - m_tot * np.outer(com, com)
             I = np.trace(Cc) * np.eye(3) - Cc
@@ -498,7 +717,21 @@ def build(rules, parts, out, presets=None):
         summary['mass'] += m_tot
 
     # MJCF
-    servo = {l: servo_of(j, presets) for l, j in joint_of.items()}
+    for j in joints:
+        if j.get('passive') and (j.get('servo') or j.get('follow')):
+            raise RulesError(f'joint {j["name"]}: passive joints have no servo and follow nothing')
+        if rules.get('level', 'S2') != 'S1' and not (j.get('servo') or j.get('passive') or j.get('follow')):
+            raise RulesError(f'joint {j["name"]}: at {rules.get("level", "S2")} a joint needs "servo", "passive" or "follow"')
+        if 'label' not in j and not (j.get('passive') or j.get('follow')):
+            raise RulesError(f'joint {j["name"]}: needs a label {{cs, en}}')
+    servo = {l: (None if j.get('passive') else servo_of(j, presets)) for l, j in joint_of.items()}
+    ts = rules.get('timestep', 0.002)
+    for l, s in servo.items():
+        # once forcerange clips the actuator force, its kv acts explicitly: kv * dt must stay well below the
+        # armature, or a light joint rings at the step rate (a 10 g jaw with kv 40 did)
+        if s and s.get('kv', 0) * ts > 0.5 * s['armature']:
+            raise RulesError(f'joint {joint_of[l]["name"]}: kv {s["kv"]} too high for armature {s["armature"]} at timestep {ts} '
+                             f'(need kv <= {0.5 * s["armature"] / ts:g}); raise armature or lower kv')
     xml = [f'<!-- printedrobotics.cz: {rules["name"]["en"]} for the shared engine (sim/robot/?id={rid}).',
            f'     Generated by tools/robots-cad/cad2mjcf.py from tools/robots-cad/{rid}-joints.json; do not edit by hand.',
            '     Geometry: the authors\' CAD (see NOTICE.txt). -->',
@@ -542,11 +775,11 @@ def build(rules, parts, out, presets=None):
             k = math.pi / 180 if typ == 'hinge' else scale
             attrs = f'name="{j["name"]}" type="{typ}" axis="{fmt(axis[l])}" range="{fmt(lo * k)} {fmt(hi * k)}"'
             if s:
-                # the servo's velocity gain kv goes into joint damping: integrated implicitly and never clipped by
-                # forcerange (an actuator kv on a light joint goes unstable once the force saturates)
-                attrs += f' damping="{fmt(s["damping"] + s.get("kv", 0))}" armature="{fmt(s["armature"])}" frictionloss="{fmt(s["frictionloss"])}"'
-            else:
+                attrs += f' damping="{fmt(s["damping"])}" armature="{fmt(s["armature"])}" frictionloss="{fmt(s["frictionloss"])}"'
+            else:   # passive (wheel, rocker, caster) or follower joint: no actuator
                 attrs += f' damping="{fmt(j.get("damping", 0.05))}" armature="{fmt(j.get("armature", 0.001))}"'
+                if j.get('frictionloss'):
+                    attrs += f' frictionloss="{fmt(j["frictionloss"])}"'
             xml.append(f'{pad}  <joint {attrs}/>')
         for name, mat, coll in geoms[l]:
             xml.append(f'{pad}  <geom class="visual" mesh="{name}" material="{mat}"/>')
@@ -559,7 +792,9 @@ def build(rules, parts, out, presets=None):
     body(root, 2, np.zeros(3))
     xml.append('  </worldbody>')
 
-    order = [l for l in links if l in joint_of]
+    def dfs(l):      # MJCF joint order = depth-first body order (keyframe qpos follows it)
+        return [l] + [x for c in children[l] for x in dfs(c)]
+    order = [l for l in dfs(root) if l in joint_of]
     acts = [l for l in order if servo[l] and not joint_of[l].get('follow')]
     eq = [l for l in order if joint_of[l].get('follow')]
     if eq:
@@ -580,7 +815,7 @@ def build(rules, parts, out, presets=None):
             j, s = joint_of[l], servo[l]
             lo, hi = j['range']
             k = math.pi / 180 if j.get('type', 'hinge') == 'hinge' else scale
-            xml.append(f'    <position name="{j["name"]}" joint="{j["name"]}" kp="{fmt(s["kp"])}" '
+            xml.append(f'    <position name="{j["name"]}" joint="{j["name"]}" kp="{fmt(s["kp"])}" kv="{fmt(s.get("kv", 0))}" '
                        f'forcerange="{fmt(-s["torque"])} {fmt(s["torque"])}" ctrlrange="{fmt(lo * k)} {fmt(hi * k)}"/>')
         xml.append('  </actuator>')
 
@@ -610,8 +845,8 @@ def build(rules, parts, out, presets=None):
     mj = []
     for l in order:
         j = joint_of[l]
-        if j.get('follow'):
-            continue
+        if j.get('follow') or j.get('passive'):
+            continue      # not a control on the panel
         e = {'name': j['name']}
         if servo[l]:
             e['actuator'] = j['name']
@@ -644,8 +879,11 @@ def build(rules, parts, out, presets=None):
               f'        {src["url"]}' + (f' @ {src["commit"]}' if src.get('commit') else ''),
               f'Licence: {src["license"]}' + (f' ({src["license_url"]})' if src.get('license_url') else ''), '']
     notice += src.get('notice', [])
+    if rules.get('primitives'):
+        notice += ['', 'Not from the authors\' CAD: simplified stand-ins (boxes, cylinders) for bought parts the CAD does not contain: '
+                   + ', '.join(q['name'] for q in rules['primitives']) + '.']
     notice += ['', 'Changes: converted from the authors\' CAD (' + ', '.join(
-        (e if isinstance(e, str) else e.get('member', e['file'])) for e in src['files']) + ') by tools/robots-cad/cad2mjcf.py',
+        (e if isinstance(e, str) else e.get('member', e['file'])) for e in (src.get('files') or [src['urdf']])) + ') by tools/robots-cad/cad2mjcf.py',
                f'with tools/robots-cad/{rid}-joints.json: tessellated, simplified, parts grouped into links with joints',
                'and actuators, masses and inertias estimated from volumes, recoloured' + (', ' + src['changes'] if src.get('changes') else '') + '.',
                f'Modified {src.get("modified", "")} by printedrobotics.cz. This derivative is shared under the same licence, {src["license"]}.']
@@ -675,18 +913,30 @@ def main(argv=None):
     with open(a.rules) as f:
         rules = json.load(f)
     try:
-        parts = load_parts(rules, a.src, a.tol, a.ang)
+        inertials = None
+        if rules['source'].get('urdf'):
+            parts, links, joints, inertials = load_urdf(rules, a.src)
+            rename = rules.get('rename', {})
+            for p in parts:
+                p.link = rename.get(p.link, p.link)
+            inertials = {rename.get(k, k): v for k, v in inertials.items()} if rules.get('inertia', 'urdf') == 'urdf' else None
+            rules = urdf_rules(rules, links, joints)
+        else:
+            parts = load_parts(rules, a.src, a.tol, a.ang)
+        parts += primitive_parts(rules)
         if a.inspect:
             for p in parts:
-                p.material = first_match(rules.get('materials', []), p.path) or rules.get('default', 'print')
-                if any(re.search(x, p.path, re.I) for x in rules.get('drop', [])):
+                if p.path.startswith('primitive/'):
+                    continue
+                p.material = first_match(rules.get('materials', []), p) or rules.get('default', 'print')
+                if any(matches(x, p) for x in rules.get('drop', [])):
                     p.material = 'drop'
-                p.link = first_match([(x, l['name']) for l in rules.get('links', []) for x in l['parts']], p.path) or rules.get('rest')
+                p.link = first_match([(x, l['name']) for l in rules.get('links', []) for x in l['parts']], p) or p.link or rules.get('rest')
             print(inspect(parts))
             return 0
         parts = assign(rules, parts)
         out = a.out or os.path.join(REPO, 'sim', 'models', rules['id'])
-        print(json.dumps(build(rules, parts, out)))
+        print(json.dumps(build(rules, parts, out, inertials=inertials)))
         lic = rules['source'].get('license_file')
         if lic:
             shutil.copyfile(os.path.join(a.src, lic), os.path.join(out, 'LICENSE'))

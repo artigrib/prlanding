@@ -46,6 +46,7 @@ PARTS = {
     'finger_l': ([-8, 240, -2], [-2, 270, 2]),
     'finger_r': ([2, 240, -2], [8, 270, 2]),
     'screw_m3': ([0, 0, 0], [3, 3, 10]),                  # dropped
+    'caster': ([30, 0, 30], [40, 10, 40]),                # passive wheel on the base
 }
 
 RULES = {
@@ -61,6 +62,7 @@ RULES = {
         {'name': 'fore', 'parts': ['fore_arm']},
         {'name': 'jaw_l', 'parts': ['finger_l']},
         {'name': 'jaw_r', 'parts': ['finger_r']},
+        {'name': 'wheel', 'parts': ['caster']},          # listed last, but first child of base in the MJCF tree
     ],
     'joints': [
         {'name': 'pan', 'parent': 'base', 'child': 'upper', 'axis': [0, 1, 0], 'pos': [0, 60, 0], 'range': [-150, 150],
@@ -72,9 +74,13 @@ RULES = {
          'range': [-6, 0], 'servo': 'linear', 'torque': 5, 'label': {'cs': 'Chapadlo', 'en': 'Gripper'}, 'grip': True},
         {'name': 'grip_r', 'parent': 'fore', 'child': 'jaw_r', 'type': 'slide', 'axis': [1, 0, 0], 'pos': [5, 240, 0],
          'range': [0, 6], 'follow': {'joint': 'grip', 'ratio': -1}, 'label': {'cs': 'Prst', 'en': 'Finger'}},
+        {'name': 'caster', 'parent': 'base', 'child': 'wheel', 'axis': [1, 0, 0], 'pos': [35, 5, 35], 'range': [-180, 180],
+         'passive': True, 'frictionloss': 0.001},
     ],
     'groups': [{'id': 'arm', 'label': {'cs': 'Ruka', 'en': 'Arm'}}],
     'mesh': {'faces': 500},
+    'primitives': [{'name': 'camera', 'link': 'fore', 'type': 'cylinder', 'center': [0, 200, 15], 'radius': 5, 'length': 10,
+                    'axis': [0, 0, 1], 'material': 'accent', 'mass': 0.01}],
 }
 
 
@@ -87,7 +93,7 @@ class Cad2Mjcf(unittest.TestCase):
         os.makedirs(cls.src)
         for n, (lo, hi) in PARTS.items():
             write_stl(os.path.join(cls.src, n + '.stl'), *box(lo, hi))
-        parts = c2m.assign(RULES, c2m.load_parts(RULES, cls.src))
+        parts = c2m.assign(RULES, c2m.load_parts(RULES, cls.src) + c2m.primitive_parts(RULES))
         cls.parts = parts
         cls.summary = c2m.build(json.loads(json.dumps(RULES)), parts, cls.out)
 
@@ -106,6 +112,26 @@ class Cad2Mjcf(unittest.TestCase):
         with self.assertRaises(c2m.RulesError):
             c2m.assign(rules, c2m.load_parts(rules, self.src))
 
+    def test_s2_joint_needs_a_drive(self):
+        rules = json.loads(json.dumps(RULES))
+        del rules['joints'][-1]['passive']
+        with self.assertRaises(c2m.RulesError):
+            c2m.build(rules, c2m.assign(rules, c2m.load_parts(rules, self.src)), os.path.join(self.tmp, 'bad'))
+
+    def test_instances_and_regions(self):
+        V, F = box([-5, -5, -5], [5, 5, 5])
+        parts = [c2m.Part('wheel', 'car/wheel', V + [x, 0, 0], F) for x in (-100, 100, -100)]
+        c2m.number_instances(parts)
+        self.assertEqual([p.path for p in parts], ['car/wheel', 'car/wheel#2', 'car/wheel#3'])
+        left = {'part': 'wheel', 'box': [[-1000, -1000, -1000], [0, 1000, 1000]]}
+        self.assertEqual([c2m.matches(left, p) for p in parts], [True, False, True])
+        self.assertTrue(c2m.matches(r'wheel#2$', parts[1]))
+        rules = {'links': [{'name': 'left', 'parts': [left]}, {'name': 'right', 'parts': ['wheel']}],
+                 'drop': [{'box': [[-200, -1, -1], [-50, 1, 1]], 'part': '#3'}]}
+        kept = c2m.assign(rules, parts)
+        self.assertEqual([(p.path, p.link) for p in kept], [('car/wheel', 'left'), ('car/wheel#2', 'right')])
+        np.testing.assert_allclose(c2m.point({'part': 'wheel', 'box': [[0, -9, -9], [999, 9, 9]]}, parts, 't'), [100, 0, 0])
+
     def test_box_moments(self):
         V, F = box([0, 0, 0], [2, 4, 6])
         vol, first, C = c2m.moments(V * 1.0, F)
@@ -123,7 +149,7 @@ class Cad2Mjcf(unittest.TestCase):
         with open(os.path.join(self.out, 'meta.json')) as f:
             meta = json.load(f)
         self.assertEqual(meta['id'], 'testarm')
-        self.assertEqual([j['name'] for j in meta['joints']], ['pan', 'lift', 'grip'])   # follower is not a control
+        self.assertEqual([j['name'] for j in meta['joints']], ['pan', 'lift', 'grip'])   # follower, passive: no control
         self.assertTrue(meta['joints'][2]['grip'])
         for p in meta['files']:
             self.assertTrue(os.path.exists(os.path.join(self.out, p)), p)
@@ -131,6 +157,8 @@ class Cad2Mjcf(unittest.TestCase):
             notice = f.read()
         self.assertIn('Licence: CC0-1.0', notice)
         self.assertIn('testarm-joints.json', notice)
+        self.assertIn('stand-ins', notice)
+        self.assertIn('camera', notice)
 
     def test_mujoco(self):
         try:
@@ -151,12 +179,16 @@ class Cad2Mjcf(unittest.TestCase):
         np.testing.assert_allclose(m.jnt_range[j('grip')], [-0.006, 0])
         # masses: printed box 20 x 100 x 20 mm at 560 kg/m3; servo as given
         self.assertAlmostEqual(m.body_mass[b('upper')], 0.04 * 0.001 * 560, places=6)
+        self.assertAlmostEqual(m.body_mass[b('fore')], 16 * 16 * 80 * 1e-9 * 560 + 0.01, places=6)   # + camera stand-in
         base_plate = 80 * 20 * 80 * 1e-9 * 560
         self.assertAlmostEqual(m.body_mass[b('base')], base_plate + 0.055, places=6)
         np.testing.assert_allclose(m.body_ipos[b('upper')], [0, 0, 0.050], atol=1e-9)   # COM 50 mm above the joint
         # keyframe: lift home 10 deg; follower obeys the equality
         mujoco.mj_resetDataKeyframe(m, d, 0)
         self.assertAlmostEqual(d.qpos[m.jnt_qposadr[j('lift')]], np.radians(10))
+        self.assertAlmostEqual(d.qpos[m.jnt_qposadr[j('caster')]], 0)
+        self.assertEqual(m.nu, 3)                                     # pan, lift, grip; not the caster
+        self.assertGreaterEqual(j('caster'), 0)
         d.ctrl[2] = -0.005
         for _ in range(1500):
             mujoco.mj_step(m, d)
