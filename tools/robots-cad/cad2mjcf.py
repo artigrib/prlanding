@@ -71,11 +71,12 @@ class Shape:
 
 
 class Part:
-    __slots__ = ('name', 'path', 'material', 'link', 'V', 'F', 'mass', 'M')
+    __slots__ = ('name', 'path', 'material', 'link', 'V', 'F', 'mass', 'M', 'role')
 
     def __init__(self, name, path, V, F, M=None):
         self.name, self.path, self.V, self.F = name, path, np.asarray(V, float), np.asarray(F, np.int64)
         self.material = self.link = self.mass = None
+        self.role = 'both'      # 'visual': drawn, no contact; 'collision': contact only, not drawn
         self.M = np.eye(4) if M is None else M     # the part file's own frame -> CAD world (for "local" points)
 
 
@@ -477,6 +478,12 @@ def load_urdf(rules, src):
         if not visuals:      # no visual: the collision primitives stand for the link (wheels, chassis boxes)
             for k, col in enumerate(el.findall('collision')):
                 primitive(name, col, k, 'collision')
+        elif name in rules.get('urdf_collision', []):     # visual meshes drawn, the URDF's collision primitives collide
+            for k, col in enumerate(el.findall('collision')):
+                n0 = len(parts)
+                primitive(name, col, k, 'collision')
+                for part in parts[n0:]:
+                    part.role = 'collision'
         for k, vis in enumerate(visuals):
             mesh = vis.find('geometry/mesh')
             if mesh is None:
@@ -679,6 +686,8 @@ def primitive_parts(rules):
                 V = V @ rotation(ax, ang).T
         part = Part(q['name'], f'primitive/{q["name"]}', V + c, F)
         part.link, part.material, part.mass = q['link'], q.get('material', 'accent'), q.get('mass')
+        if q.get('visual', True) is False:
+            part.role = 'collision'
         if part.material not in MATERIALS:
             raise RulesError(f'primitive {q["name"]}: unknown material "{part.material}"')
         out.append(part)
@@ -991,9 +1000,13 @@ def build(rules, parts, out, presets=None, inertials=None):
         inertial[l] = (m_tot, com - anchor[l], I)
         total = sum(len(p.F) for p in mine) or 1
         by_mat = {}
-        for p in mine:
-            by_mat.setdefault(p.material, []).append(p)
-        for mat, ps in sorted(by_mat.items()):
+        nocol = rules.get('nocollide', {})
+        for k, p in enumerate(mine):
+            if isinstance(nocol, list) and p.role == 'both' and any(matches(x, p) for x in nocol):
+                p.role = 'visual'
+            # collision-only pieces stay separate geoms (MuJoCo collides a mesh as its convex hull)
+            by_mat.setdefault((p.material, p.role, k if p.role == 'collision' else 0), []).append(p)
+        for (mat, role, k), ps in sorted(by_mat.items()):
             nf = sum(len(p.F) for p in ps)
             V = np.concatenate([p.V for p in ps]) - anchor[l]
             off = np.cumsum([0] + [len(p.V) for p in ps[:-1]])
@@ -1003,9 +1016,9 @@ def build(rules, parts, out, presets=None, inertials=None):
             if len(F) < 4:
                 continue
             ext = np.ptp(V, 0)
-            name = f'{l}_{mat}'
+            name = f'{l}_{mat}' + {'both': '', 'visual': '_visual', 'collision': f'_collision{k}'}[role]
             write_msh(os.path.join(out, 'meshes', name + '.msh'), V, F)
-            geoms[l].append((name, mat, bool(ext.min() > 0.0015)))
+            geoms[l].append((name, mat, role != 'visual' and bool(ext.min() > 0.0015), role != 'collision'))
             summary['faces'] += len(F)
         summary['links'][l] = {'parts': len(mine), 'mass_kg': round(m_tot, 4)}
         summary['mass'] += m_tot
@@ -1064,12 +1077,12 @@ def build(rules, parts, out, presets=None, inertials=None):
            '    <default class="collision"><geom type="mesh" contype="2" conaffinity="1" group="3" condim="3" friction="1 0.005 0.0001"/></default>',
            '  </default>',
            '  <asset>']
-    used = sorted({m for gs in geoms.values() for _, m, _ in gs})
+    used = sorted({g[1] for gs in geoms.values() for g in gs if g[3]})
     for m in used:
         c = MATERIALS[m][0]
         xml.append(f'    <material name="{m}" rgba="{fmt(c, 3)} 1"/>')
     for l in links:
-        for name, _, _ in geoms[l]:
+        for name, *_ in geoms[l]:
             xml.append(f'    <mesh name="{name}" file="{name}.msh"/>')
     xml.append('  </asset>')
     xml.append('  <worldbody>')
@@ -1103,9 +1116,11 @@ def build(rules, parts, out, presets=None, inertials=None):
                 if j.get('frictionloss'):
                     attrs += f' frictionloss="{fmt(j["frictionloss"])}"'
             xml.append(f'{pad}  <joint {attrs}/>')
-        for name, mat, coll in geoms[l]:
-            xml.append(f'{pad}  <geom class="visual" mesh="{name}" material="{mat}"/>')
-            if coll and not rules.get('nocollide', {}).get(l) and l not in omni:
+        for name, mat, coll, vis in geoms[l]:
+            if vis:
+                xml.append(f'{pad}  <geom class="visual" mesh="{name}" material="{mat}"/>')
+            nocol = rules.get('nocollide', {})
+            if coll and not (isinstance(nocol, dict) and nocol.get(l)) and l not in omni:
                 xml.append(f'{pad}  <geom class="collision" mesh="{name}"/>')
         if l in omni:
             r, e1, e2, dmp = omni[l]
@@ -1185,7 +1200,7 @@ def build(rules, parts, out, presets=None, inertials=None):
     src = rules['source']
     files = {'robot.xml': 'robot.xml'}
     for l in links:
-        for name, _, _ in geoms[l]:
+        for name, *_ in geoms[l]:
             files[f'meshes/{name}.msh'] = f'meshes/{name}.msh'
     level = rules.get('level', 'S2')
     mj = []
