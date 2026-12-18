@@ -1,0 +1,39 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "n10-gearmotor-6v",
+ "name": "N10 gearmotor 6 V (choose one rpm for all four)",
+ "name_cs": "Převodový motor N10, 6 V (pro všechny čtyři stejné otáčky)",
+ "specs": {
+  "voltage": "6 V nominal; runs on 2S (FLS)",
+  "variants": "1000 rpm 1:30 (stall 1.08 A) or 600 rpm 1:50 (stall 1.11 A) at 6 V",
+  "shaft": "3 × 10 mm D"
+ },
+ "sources": [
+  {
+   "id": "fls",
+   "supplier": "fls",
+   "label": "FLS Battlebots",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/engines/n10-dc-motor-with-gearbox",
+   "price": 7.79,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (8 pcs)",
+   "eta_days": [
+    2,
+    4
+   ],
+   "checked": "2026-10-30",
+   "status": "verified",
+   "recommend": true,
+   "note": "Select 1000 rpm or 600 rpm: the same for all four.",
+   "note_cs": "Vyberte 1000 nebo 600 ot./min, pro všechny čtyři stejně.",
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.flsbattlebots.cz/en/obchod/components/engines/n10-dc-motor-with-gearbox"
+   }
+  }
+ ]
+}

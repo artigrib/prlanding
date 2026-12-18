@@ -1,0 +1,52 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "malenki-nano-hv",
+ "name": "Malenki Nano HV (receiver + 3 brushed ESC channels)",
+ "name_cs": "Malenki Nano HV (přijímač + 3 regulátory)",
+ "specs": {
+  "voltage": "2–4S LiPo (6–18 V)",
+  "current": "1 A continuous / 3 A peak per channel, 3 channels",
+  "bec": "none (servos see battery voltage)",
+  "protocol": "AFHDS 2A"
+ },
+ "sources": [
+  {
+   "id": "fls",
+   "supplier": "fls",
+   "label": "FLS Battlebots",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/controls/malenki-nano-hv",
+   "price": 34.98,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (3 pcs)",
+   "eta_days": [
+    2,
+    4
+   ],
+   "checked": "2026-10-30",
+   "status": "verified",
+   "recommend": true,
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.flsbattlebots.cz/en/obchod/components/controls/malenki-nano-hv"
+   }
+  },
+  {
+   "id": "fingertech",
+   "supplier": "fingertech",
+   "label": "FingerTech Robotics (Canada, import)",
+   "url": "https://www.fingertechrobotics.com/proddetail.php?prod=malenki-nano-hv",
+   "price": 41.64,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "",
+   "eta_days": null,
+   "checked": "2026-10-30",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

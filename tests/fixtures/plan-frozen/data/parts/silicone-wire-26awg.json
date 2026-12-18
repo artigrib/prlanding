@@ -1,0 +1,25 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "silicone-wire-26awg",
+ "name": "Silicone wire 26 AWG, 2 × 15 cm",
+ "name_cs": "Silikonový kabel 26 AWG, 2 × 15 cm",
+ "sources": [
+  {
+   "id": "fls",
+   "supplier": "fls",
+   "label": "FLS Battlebots",
+   "url": "https://www.flsbattlebots.cz/en/obchod",
+   "price": 0.25,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "",
+   "eta_days": [
+    2,
+    4
+   ],
+   "checked": "2026-10-29",
+   "status": "carried",
+   "recommend": true
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "skyrc-b6acneo",
+ "name": "SkyRC B6ACneo balance charger, 230 V, 0.1–10 A",
+ "name_cs": "Balanční nabíječka SkyRC B6ACneo, 230 V, 0,1–10 A",
+ "specs": {
+  "input": "100–240 V AC or 10–30 V DC",
+  "cells": "LiPo 1–6S",
+  "current": "0.1–10 A (set 0.3 A for a 300 mAh pack)",
+  "output": "XT60 + balance port"
+ },
+ "sources": [
+  {
+   "id": "rotorama",
+   "supplier": "rotorama",
+   "label": "Rotorama",
+   "url": "https://www.rotorama.com/product/b6ac-nabijec-lipo-ac-dc-6a-200w",
+   "price": 69.59,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": [
+    2,
+    5
+   ],
+   "checked": "2026-10-30",
+   "status": "verified",
+   "recommend": true,
+   "note": "Set LiPo 2S, 0.3 A (1C). The output is XT60: check the box for a charge lead to JST-SYP, or buy one.",
+   "note_cs": "Nastavte LiPo 2S, 0,3 A (1C). Výstup je XT60: zkontrolujte, zda je v balení nabíjecí kabel na JST-SYP, případně ho dokupte.",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.rotorama.com/product/b6ac-nabijec-lipo-ac-dc-6a-200w"
+   }
+  },
+  {
+   "id": "rotorama_c4",
+   "supplier": "rotorama",
+   "label": "Rotorama: ToolkitRC C4 (from 0.5 A)",
+   "url": "https://www.rotorama.com/product/toolkitrc-c4-compact-ac-charger",
+   "price": 28.69,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Out of stock",
+   "eta_days": null,
+   "checked": "2026-10-30",
+   "status": "verified",
+   "recommend": false,
+   "flag": "check_label",
+   "flag_reason": "Lowest current 0.5 A: about 1.7C for a 300 mAh pack. Only if your battery allows that charge rate.",
+   "flag_reason_cs": "Nejnižší proud 0,5 A: u baterie 300 mAh asi 1,7C. Jen pokud to vaše baterie dovoluje."
+  },
+  {
+   "id": "rotorama_e3",
+   "supplier": "rotorama",
+   "label": "Rotorama: SkyRC e3 (fixed 1.2 A)",
+   "url": "https://www.rotorama.com/nabijeni/skyrc-e3-15w-2-3s",
+   "price": 24.69,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": null,
+   "checked": "2026-11-07",
+   "status": "verified",
+   "recommend": false,
+   "flag": "check_label",
+   "flag_reason": "Charge current 1.2 A max with no setting (SkyRC): about 4C for a 300 mAh pack. Not for this battery.",
+   "flag_reason_cs": "Nabíjecí proud 1,2 A bez nastavení (SkyRC): u baterie 300 mAh asi 4C. Pro tuto baterii ne."
+  }
+ ]
+}
