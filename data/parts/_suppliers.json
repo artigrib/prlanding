@@ -247,6 +247,65 @@
     25
    ],
    "shipping_status": "estimate"
+  },
+  "botland_cz": {
+   "name": "Botland CZ",
+   "country": "PL (CZ shop)",
+   "url": "https://botland.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    3.1,
+    6.7
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "From 75 CZK (Balík Do balíkovny, 2–4 days) to 162 CZK (cash on delivery); free from 2 000 CZK. Prices in CZK with Czech VAT; sells to private customers.",
+   "shipping_note_cs": "Od 75 Kč (Balík Do balíkovny, 2–4 dny) do 162 Kč (dobírka); od 2 000 Kč zdarma. Ceny v Kč s českou DPH; prodává i soukromým zákazníkům.",
+   "shipping_source": {
+    "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    6
+   ]
+  },
+  "ampul": {
+   "name": "AMPUL (Šumperk)",
+   "country": "CZ",
+   "url": "https://ampul.eu/",
+   "vat": "cz",
+   "shipping_eur": [
+    2.05,
+    3.69
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "GLS parcel locker from 2.05 €, home delivery from 3.69 € (prices on the product page, without VAT).",
+   "shipping_note_cs": "GLS do výdejního boxu od 2,05 €, na adresu od 3,69 € (ceny na stránce produktu, bez DPH).",
+   "shipping_source": {
+    "url": "https://ampul.eu/en/battery/3182-li-pol-battery-400mah-37v-582728",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "jlcpcb": {
+   "name": "JLCPCB (PCB fabrication)",
+   "country": "CN",
+   "url": "https://jlcpcb.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    5,
+    25
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    10,
+    25
+   ],
+   "shipping_note": "Our estimate: price depends on the shipping method chosen at checkout.",
+   "shipping_note_cs": "Náš odhad: cena závisí na způsobu dopravy zvoleném v pokladně."
   }
  }
 }
