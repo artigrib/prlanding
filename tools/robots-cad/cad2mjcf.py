@@ -61,18 +61,19 @@ class RulesError(Exception):
 # ---------------------------------------------------------------- reading CAD
 
 class Shape:
-    __slots__ = ('path', 'V')
+    __slots__ = ('path', 'V', 'M')
 
-    def __init__(self, path, V):
-        self.path, self.V = path, V
+    def __init__(self, path, V, M=None):
+        self.path, self.V, self.M = path, V, np.eye(4) if M is None else M
 
 
 class Part:
-    __slots__ = ('name', 'path', 'material', 'link', 'V', 'F', 'mass')
+    __slots__ = ('name', 'path', 'material', 'link', 'V', 'F', 'mass', 'M')
 
-    def __init__(self, name, path, V, F):
+    def __init__(self, name, path, V, F, M=None):
         self.name, self.path, self.V, self.F = name, path, np.asarray(V, float), np.asarray(F, np.int64)
         self.material = self.link = self.mass = None
+        self.M = np.eye(4) if M is None else M     # the part file's own frame -> CAD world (for "local" points)
 
 
 def read_stl(path):
@@ -168,12 +169,77 @@ def read_step(path, tol, ang):
             cache[key] = mesh(st.GetShape_s(ref))
         P, I = cache[key]
         if len(I):
-            out.append(('/'.join(trail + [name]), name, (np.c_[P, np.ones(len(P))] @ M.T)[:, :3], I))
+            out.append(('/'.join(trail + [name]), name, (np.c_[P, np.ones(len(P))] @ M.T)[:, :3], I, M))
 
     free = LabelSeq()
     st.GetFreeShapes(free)
     for i in range(1, free.Length() + 1):
         walk(free.Value(i), np.eye(4), [])
+    return out
+
+
+def step_assembly(path):
+    """Placements of an assembly STEP whose parts live in separate STEP files (SolidWorks "external references"):
+    [(product name, 4x4 world matrix)], resolved without OCP from NEXT_ASSEMBLY_USAGE_OCCURRENCE and the
+    ITEM_DEFINED_TRANSFORMATION of each occurrence. Nested sub-assemblies are flattened."""
+    with open(path, 'r', errors='replace') as f:
+        text = f.read()
+    data = text[text.index('DATA;') + 5:]
+    ent = {int(m.group(1)): m.group(2) for m in re.finditer(r'#(\d+)\s*=\s*(.*?);\s*(?=#\d+\s*=|ENDSEC)', data, re.S)}
+    refs = lambda s: [int(x) for x in re.findall(r'#(\d+)', s)]
+    nums = lambda s: [float(x) for x in re.findall(r'[-+]?\d*\.?\d+(?:[Ee][-+]?\d+)?', s.split('(', 2)[-1])]
+
+    def typ(n):
+        m = re.match(r'\(?\s*([A-Z0-9_]+)', ent.get(n, ''))
+        return m.group(1) if m else ''
+
+    def vec(n):
+        return np.array(nums(re.search(r'\(\s*\'[^\']*\'\s*,\s*\(([^)]*)\)', ent[n]).group(1)))
+
+    def axis2(n):
+        r = refs(ent[n])
+        o = vec(r[0])
+        z = vec(r[1]) if len(r) > 1 else np.array([0, 0, 1.0])
+        x = vec(r[2]) if len(r) > 2 else np.array([1.0, 0, 0])
+        z = z / np.linalg.norm(z)
+        x = x - (x @ z) * z
+        x = x / np.linalg.norm(x)
+        M = np.eye(4)
+        M[:3, :3] = np.c_[x, np.cross(z, x), z]
+        M[:3, 3] = o
+        return M
+
+    product_of = {}
+    for n, e in ent.items():
+        if typ(n) == 'PRODUCT_DEFINITION':
+            pdf = refs(e)[0]
+            prod = [r for r in refs(ent[pdf]) if typ(r) == 'PRODUCT'][0]
+            product_of[n] = re.search(r"'([^']*)'", ent[prod]).group(1)
+    # occurrence -> transformation that places the child in the parent
+    xf = {}
+    for n, e in ent.items():
+        if typ(n) == 'CONTEXT_DEPENDENT_SHAPE_REPRESENTATION':
+            rr, pds = refs(e)[:2]
+            idt = [r for r in refs(ent[rr]) if typ(r) == 'ITEM_DEFINED_TRANSFORMATION'][0]
+            a1, a2 = refs(ent[idt])[:2]
+            nauo = refs(ent[pds])[0]
+            xf[nauo] = axis2(a1) @ np.linalg.inv(axis2(a2))
+    children = {}
+    for n, e in ent.items():
+        if typ(n) == 'NEXT_ASSEMBLY_USAGE_OCCURRENCE':
+            parent, child = [r for r in refs(e) if typ(r) == 'PRODUCT_DEFINITION'][:2]
+            children.setdefault(parent, []).append((child, xf.get(n, np.eye(4))))
+    roots = [p for p in children if not any(p == c for v in children.values() for c, _ in v)]
+    out = []
+
+    def walk(pd, M):
+        if pd not in children:
+            out.append((product_of[pd], M))
+            return
+        for c, T in children[pd]:
+            walk(c, M @ T)
+    for r in roots:
+        walk(r, np.eye(4))
     return out
 
 
@@ -191,8 +257,20 @@ def load_parts(rules, src, tol=None, ang=None):
     tol = tol if tol is not None else mesh.get('tol', 0.2)
     ang = ang if ang is not None else mesh.get('ang', 0.4)
     parts, tmp = [], None
+    entries = []
     for entry in rules['source']['files']:
         entry = {'file': entry} if isinstance(entry, str) else entry
+        if 'assembly' in entry:     # an assembly STEP with external part files in the same folder
+            folder = os.path.dirname(entry['assembly'])
+            files = {os.path.splitext(f)[0].lower(): f for f in os.listdir(os.path.join(src, folder))}
+            for name, M in step_assembly(os.path.join(src, entry['assembly'])):
+                f = files.get(name.lower())
+                if f is None:
+                    raise RulesError(f'{entry["assembly"]}: no file for part "{name}"')
+                entries.append({'file': os.path.join(folder, f), 'matrix': M.tolist()})
+        else:
+            entries.append(entry)
+    for entry in entries:
         path = os.path.join(src, entry['file'])
         if 'member' in entry:
             tmp = tmp or tempfile.mkdtemp(prefix='cad2mjcf-')
@@ -206,13 +284,18 @@ def load_parts(rules, src, tol=None, ang=None):
             items = read_step(path, tol, ang)
         elif ext == 'stl':
             V, F = read_stl(path)
-            items = [(stem, stem, V, F)]
+            items = [(stem, stem, V, F, np.eye(4))]
         else:
             raise RulesError(f'unsupported CAD format: {path}')
         R = rotation(*entry['rotate']) if 'rotate' in entry else np.eye(3)
         T = np.asarray(entry.get('translate', [0, 0, 0]), float)
-        for p, name, V, F in items:
-            parts.append(Part(name, stem + '/' + p if p != stem else stem, V @ R.T + T, F))
+        if 'matrix' in entry:
+            M = np.asarray(entry['matrix'], float)
+            R, T = M[:3, :3] @ R, M[:3, :3] @ T + M[:3, 3]
+        E = np.eye(4)
+        E[:3, :3], E[:3, 3] = R, T
+        for p, name, V, F, M in items:
+            parts.append(Part(name, stem + '/' + p if p != stem else stem, V @ R.T + T, F, E @ M))
     if tmp:
         shutil.rmtree(tmp, ignore_errors=True)
     number_instances(parts)
@@ -488,6 +571,10 @@ def point(spec, parts, where):
     sel = [p for p in parts if matches({k: v for k, v in spec.items() if k in ('part', 'box')}, p)]
     if not sel:
         raise RulesError(f'{where}: no part matches "{spec["part"]}"')
+    if 'local' in spec:   # a point in the part file's own coordinates (e.g. a servo's shaft), placed like the part
+        if len(sel) != 1:
+            raise RulesError(f'{where}: "local" needs exactly one part, "{spec["part"]}" matches {len(sel)}')
+        return sel[0].M[:3, :3] @ np.asarray(spec['local'], float) + sel[0].M[:3, 3]
     V = np.concatenate([p.V for p in sel])
     lo, hi = V.min(0), V.max(0)
     at = spec.get('at', 'center')
@@ -558,14 +645,29 @@ def moments(V, F):
 
 
 def simplify(V, F, target):
+    """Simplify to about target faces: quadric decimation (fast-simplification), then, where that stalls (many small
+    disconnected pieces: screws, connectors, PCB parts), vertex clustering on a growing grid until the budget holds."""
     if len(F) <= target:
         return V, F
     try:
         import fast_simplification
+        V2, F2 = fast_simplification.simplify(V.astype(np.float32), F.astype(np.int32), 1 - target / len(F))
+        V, F = np.asarray(V2, float), np.asarray(F2, np.int64)
     except ImportError:
-        return V, F
-    V2, F2 = fast_simplification.simplify(V.astype(np.float32), F.astype(np.int32), 1 - target / len(F))
-    return np.asarray(V2, float), np.asarray(F2, np.int64)
+        pass
+    if len(F) > 1.25 * target:
+        eps = 1e-4 * float(np.ptp(V, 0).max())
+        while len(F) > 1.25 * target and eps < float(np.ptp(V, 0).max()):
+            V2, F2 = weld(V, F, eps)
+            F2 = F2[np.sort(np.unique(np.sort(F2, 1), axis=0, return_index=True)[1])]   # drop duplicate faces
+            if len(F2) >= 4:
+                V, F = V2, F2
+            eps *= 1.5
+        used = np.unique(F)
+        remap = np.full(len(V), -1)
+        remap[used] = np.arange(len(used))
+        V, F = V[used], remap[F]
+    return V, F
 
 
 def write_msh(path, V, F):
@@ -643,7 +745,7 @@ def build(rules, parts, out, presets=None, inertials=None):
     def to_model(P):
         return (np.asarray(P, float) @ R.T) * scale
 
-    cad = [Shape(p.path, p.V) for p in parts]      # CAD coordinates, for points named in the rules
+    cad = [Shape(p.path, p.V, p.M) for p in parts]      # CAD coordinates, for points named in the rules
     for p in parts:
         p.V = to_model(p.V)
     if 'origin' in rules:
@@ -660,7 +762,13 @@ def build(rules, parts, out, presets=None, inertials=None):
     axis = {}
     for l, j in joint_of.items():
         anchor[l] = to_model(point(j['pos'], cad, f'joint {j["name"]}.pos')) - origin
-        a = np.asarray(j.get('axis', [0, 0, 1]), float) @ R.T
+        a = j.get('axis', [0, 0, 1])
+        if isinstance(a, dict):   # {"part": regex, "local": [dx, dy, dz]}: a direction in the part file's frame
+            sel = [q for q in cad if matches({k: v for k, v in a.items() if k in ('part', 'box')}, q)]
+            if len(sel) != 1:
+                raise RulesError(f'joint {j["name"]}.axis: "{a.get("part")}" matches {len(sel)} parts, needs 1')
+            a = sel[0].M[:3, :3] @ np.asarray(a['local'], float)
+        a = np.asarray(a, float) @ R.T
         axis[l] = a / np.linalg.norm(a)
 
     # meshes and inertia per link
@@ -720,9 +828,15 @@ def build(rules, parts, out, presets=None, inertials=None):
     for j in joints:
         if j.get('passive') and (j.get('servo') or j.get('follow')):
             raise RulesError(f'joint {j["name"]}: passive joints have no servo and follow nothing')
-        if rules.get('level', 'S2') != 'S1' and not (j.get('servo') or j.get('passive') or j.get('follow')):
-            raise RulesError(f'joint {j["name"]}: at {rules.get("level", "S2")} a joint needs "servo", "passive" or "follow"')
-        if 'label' not in j and not (j.get('passive') or j.get('follow')):
+        if j.get('wheel') and (j.get('wheel') not in ('left', 'right') or j.get('servo') or j.get('follow') or j.get('passive')):
+            raise RulesError(f'joint {j["name"]}: "wheel" is "left" or "right", without servo/follow/passive')
+        if j.get('steer') and not j.get('servo'):
+            raise RulesError(f'joint {j["name"]}: a steering joint needs a servo')
+        if 'range' not in j and not j.get('wheel'):
+            raise RulesError(f'joint {j["name"]}: needs a range')
+        if rules.get('level', 'S2') != 'S1' and not (j.get('servo') or j.get('passive') or j.get('follow') or j.get('wheel')):
+            raise RulesError(f'joint {j["name"]}: at {rules.get("level", "S2")} a joint needs "servo", "wheel", "passive" or "follow"')
+        if 'label' not in j and not (j.get('passive') or j.get('follow') or j.get('wheel') or j.get('steer')):
             raise RulesError(f'joint {j["name"]}: needs a label {{cs, en}}')
     servo = {l: (None if j.get('passive') else servo_of(j, presets)) for l, j in joint_of.items()}
     ts = rules.get('timestep', 0.002)
@@ -771,12 +885,14 @@ def build(rules, parts, out, presets=None, inertials=None):
         if l in joint_of:
             j, s = joint_of[l], servo[l]
             typ = j.get('type', 'hinge')
-            lo, hi = j['range']
             k = math.pi / 180 if typ == 'hinge' else scale
-            attrs = f'name="{j["name"]}" type="{typ}" axis="{fmt(axis[l])}" range="{fmt(lo * k)} {fmt(hi * k)}"'
+            attrs = f'name="{j["name"]}" type="{typ}" axis="{fmt(axis[l])}"'
+            if 'range' in j:      # drive wheels may spin freely (no range)
+                lo, hi = j['range']
+                attrs += f' range="{fmt(lo * k)} {fmt(hi * k)}"'
             if s:
                 attrs += f' damping="{fmt(s["damping"])}" armature="{fmt(s["armature"])}" frictionloss="{fmt(s["frictionloss"])}"'
-            else:   # passive (wheel, rocker, caster) or follower joint: no actuator
+            else:   # passive (wheel, rocker, caster), follower or drive-wheel joint: no position servo
                 attrs += f' damping="{fmt(j.get("damping", 0.05))}" armature="{fmt(j.get("armature", 0.001))}"'
                 if j.get('frictionloss'):
                     attrs += f' frictionloss="{fmt(j["frictionloss"])}"'
@@ -809,7 +925,8 @@ def build(rules, parts, out, presets=None, inertials=None):
         for a, b in excl:
             xml.append(f'    <exclude body1="{a}" body2="{b}"/>')
         xml.append('  </contact>')
-    if acts:
+    wheels = [l for l in order if joint_of[l].get('wheel')]
+    if acts or wheels:
         xml.append('  <actuator>')
         for l in acts:
             j, s = joint_of[l], servo[l]
@@ -817,6 +934,12 @@ def build(rules, parts, out, presets=None, inertials=None):
             k = math.pi / 180 if j.get('type', 'hinge') == 'hinge' else scale
             xml.append(f'    <position name="{j["name"]}" joint="{j["name"]}" kp="{fmt(s["kp"])}" kv="{fmt(s.get("kv", 0))}" '
                        f'forcerange="{fmt(-s["torque"])} {fmt(s["torque"])}" ctrlrange="{fmt(lo * k)} {fmt(hi * k)}"/>')
+        speed = float(rules.get('drive', {}).get('speed', 10))
+        for l in wheels:      # drive wheels: velocity actuators (meta.drive), ctrl = wheel speed in rad/s
+            j = joint_of[l]
+            t = float(j.get('torque', 1.0))
+            xml.append(f'    <velocity name="{j["name"]}" joint="{j["name"]}" kv="{fmt(j.get("kv", 1.0))}" '
+                       f'forcerange="{fmt(-t)} {fmt(t)}" ctrlrange="{fmt(-speed)} {fmt(speed)}"/>')
         xml.append('  </actuator>')
 
     def home(j):
@@ -827,7 +950,7 @@ def build(rules, parts, out, presets=None, inertials=None):
     if rules.get('free'):
         qpos += [0, 0, float(rules['free'].get('height', 0)), 1, 0, 0, 0]
     qpos += [home(joint_of[l]) for l in order]
-    ctrl = [home(joint_of[l]) for l in acts]
+    ctrl = [home(joint_of[l]) for l in acts] + [0.0] * len(wheels)
     xml.append('  <keyframe>')
     xml.append(f'    <key name="home" qpos="{fmt(qpos)}"' + (f' ctrl="{fmt(ctrl)}"' if ctrl else '') + '/>')
     xml.append('  </keyframe>')
@@ -845,8 +968,8 @@ def build(rules, parts, out, presets=None, inertials=None):
     mj = []
     for l in order:
         j = joint_of[l]
-        if j.get('follow') or j.get('passive'):
-            continue      # not a control on the panel
+        if j.get('follow') or j.get('passive') or j.get('wheel') or j.get('steer'):
+            continue      # not a control on the panel (wheels and steering are driven through meta.drive)
         e = {'name': j['name']}
         if servo[l]:
             e['actuator'] = j['name']
@@ -862,8 +985,19 @@ def build(rules, parts, out, presets=None, inertials=None):
     meta.update({'model': 'robot.xml', 'files': files, 'keyframe': 'home', 'joints': mj})
     if rules.get('groups'):
         meta['groups'] = rules['groups']
+    if wheels:
+        drive = {'left': [joint_of[l]['name'] for l in wheels if joint_of[l]['wheel'] == 'left'],
+                 'right': [joint_of[l]['name'] for l in wheels if joint_of[l]['wheel'] == 'right'],
+                 'speed': float(rules.get('drive', {}).get('speed', 10))}
+        steer = [l for l in acts if joint_of[l].get('steer')]
+        if steer:
+            mx = rules.get('drive', {}).get('steer_max')
+            if mx is None:
+                mx = min(min(abs(x) for x in joint_of[l]['range']) for l in steer)
+            drive['steer'] = {'actuators': [joint_of[l]['name'] for l in steer], 'max': round(math.radians(mx), 6)}
+        meta['drive'] = drive
     if rules.get('view'):
-        meta['view'] = rules['view']
+        meta['view'] = rules['view']        # may carry "follow": "<body>" for mobile robots
     render = {'materials': {'print': rules.get('colour', PRINT_COLOUR)}} if 'print' in used else {}
     render.update(rules.get('render', {}))
     if render:
@@ -883,7 +1017,7 @@ def build(rules, parts, out, presets=None, inertials=None):
         notice += ['', 'Not from the authors\' CAD: simplified stand-ins (boxes, cylinders) for bought parts the CAD does not contain: '
                    + ', '.join(q['name'] for q in rules['primitives']) + '.']
     notice += ['', 'Changes: converted from the authors\' CAD (' + ', '.join(
-        (e if isinstance(e, str) else e.get('member', e['file'])) for e in (src.get('files') or [src['urdf']])) + ') by tools/robots-cad/cad2mjcf.py',
+        (e if isinstance(e, str) else e.get('member') or e.get('file') or e.get('assembly')) for e in (src.get('files') or [src['urdf']])) + ') by tools/robots-cad/cad2mjcf.py',
                f'with tools/robots-cad/{rid}-joints.json: tessellated, simplified, parts grouped into links with joints',
                'and actuators, masses and inertias estimated from volumes, recoloured' + (', ' + src['changes'] if src.get('changes') else '') + '.',
                f'Modified {src.get("modified", "")} by printedrobotics.cz. This derivative is shared under the same licence, {src["license"]}.']
