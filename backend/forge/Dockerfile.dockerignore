@@ -8,5 +8,6 @@
 !sim/so101/model
 !devices
 !data/components
+!data/parts
 **/__pycache__
 **/*.pyc

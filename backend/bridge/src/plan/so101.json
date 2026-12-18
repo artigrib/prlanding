@@ -1,5 +1,4 @@
 {
- "$schema": "./so101.schema.json",
  "meta": {
   "robot": "so101",
   "generated": "2026-11-12",
@@ -1631,7 +1630,12 @@
    "name_cs": "Serva (každý balík zvlášť a popsaný)",
    "needed_for_wizard": true,
    "guide_stage": "e0",
-   "components": ["so101.servo.c001", "so101.servo.c018", "so101.servo.c044", "so101.servo.c046"]
+   "components": [
+    "so101.servo.c001",
+    "so101.servo.c018",
+    "so101.servo.c044",
+    "so101.servo.c046"
+   ]
   },
   {
    "id": "board",
@@ -1639,7 +1643,9 @@
    "name_cs": "Řídicí deska (desky) serv",
    "needed_for_wizard": true,
    "guide_stage": "e4",
-   "components": ["so101.bus_board"]
+   "components": [
+    "so101.bus_board"
+   ]
   },
   {
    "id": "psu",
@@ -1647,7 +1653,10 @@
    "name_cs": "Napájecí zdroj(e)",
    "needed_for_wizard": true,
    "guide_stage": "e4",
-   "components": ["so101.psu_12v", "so101.psu_5v"]
+   "components": [
+    "so101.psu_12v",
+    "so101.psu_5v"
+   ]
   },
   {
    "id": "usb",
@@ -1655,7 +1664,9 @@
    "name_cs": "Datový kabel (kabely) USB-C",
    "needed_for_wizard": true,
    "guide_stage": "e2",
-   "components": ["so101.usb_c"]
+   "components": [
+    "so101.usb_c"
+   ]
   },
   {
    "id": "clamps",
@@ -1663,7 +1674,9 @@
    "name_cs": "Svěrky",
    "needed_for_wizard": false,
    "guide_stage": "e5",
-   "components": ["so101.clamps"]
+   "components": [
+    "so101.clamps"
+   ]
   },
   {
    "id": "printed",
@@ -1671,18 +1684,16 @@
    "name_cs": "Tištěné díly",
    "needed_for_wizard": false,
    "guide_stage": "e3",
-   "components": ["printed"]
+   "components": [
+    "printed"
+   ]
   }
  ],
  "components": [
   {
    "id": "so101.servo.c018",
-   "group": "SO-101",
-   "code": "C018",
    "name": "Feetech STS3215-C018, 12 V, 1/345, 30 kg·cm",
    "name_cs": "Servo Feetech STS3215-C018, 12 V, 1/345, 30 kg·cm",
-   "role": "Follower joints 1–6 (recommended high-torque follower)",
-   "role_cs": "Follower, klouby 1–6",
    "specs": {
     "voltage": "12 V nominal",
     "gear_ratio": "1/345",
@@ -1783,16 +1794,17 @@
       "url": "https://www.aliexpress.com/item/1005009214017320.html"
      }
     }
-   ]
+   ],
+   "group": "SO-101",
+   "code": "C018",
+   "role": "Follower joints 1–6 (recommended high-torque follower)",
+   "role_cs": "Follower, klouby 1–6",
+   "part": "feetech-sts3215-c018"
   },
   {
    "id": "so101.servo.c001",
-   "group": "SO-101",
-   "code": "C001",
    "name": "Feetech STS3215-C001, 7.4 V, 1/345, ~19 kg·cm",
    "name_cs": "Servo Feetech STS3215-C001, 7,4 V, 1/345, ~19 kg·cm",
-   "role": "Leader joint 2 (shoulder lift); follower joints 1–6 in the 7.4 V build",
-   "role_cs": "Leader, kloub 2 (rameno); ve verzi 7,4 V follower, klouby 1–6",
    "specs": {
     "voltage": "7.4 V nominal (run from 5 V PSU in SO-101)",
     "gear_ratio": "1/345",
@@ -1923,16 +1935,17 @@
       "url": "https://www.aliexpress.com/item/1005009355550327.html"
      }
     }
-   ]
+   ],
+   "group": "SO-101",
+   "code": "C001",
+   "role": "Leader joint 2 (shoulder lift); follower joints 1–6 in the 7.4 V build",
+   "role_cs": "Leader, kloub 2 (rameno); ve verzi 7,4 V follower, klouby 1–6",
+   "part": "feetech-sts3215-c001"
   },
   {
    "id": "so101.servo.c044",
-   "group": "SO-101",
-   "code": "C044",
    "name": "Feetech STS3215-C044, 7.4 V, 1/191",
    "name_cs": "Servo Feetech STS3215-C044, 7,4 V, 1/191",
-   "role": "Leader joints 1 (base) and 3 (elbow)",
-   "role_cs": "Leader, klouby 1 (základna) a 3 (loket)",
    "specs": {
     "voltage": "7.4 V",
     "gear_ratio": "1/191"
@@ -2031,16 +2044,17 @@
       "url": "https://www.aliexpress.com/item/1005009355550327.html"
      }
     }
-   ]
+   ],
+   "group": "SO-101",
+   "code": "C044",
+   "role": "Leader joints 1 (base) and 3 (elbow)",
+   "role_cs": "Leader, klouby 1 (základna) a 3 (loket)",
+   "part": "feetech-sts3215-c044"
   },
   {
    "id": "so101.servo.c046",
-   "group": "SO-101",
-   "code": "C046",
    "name": "Feetech STS3215-C046, 7.4 V, 1/147",
    "name_cs": "Servo Feetech STS3215-C046, 7,4 V, 1/147",
-   "role": "Leader joints 4–6 (wrist flex, wrist roll, gripper)",
-   "role_cs": "Leader, klouby 4–6 (zápěstí, rotace, chapadlo)",
    "specs": {
     "voltage": "7.4 V",
     "gear_ratio": "1/147"
@@ -2134,15 +2148,17 @@
       "url": "https://www.aliexpress.com/item/1005009355550327.html"
      }
     }
-   ]
+   ],
+   "group": "SO-101",
+   "code": "C046",
+   "role": "Leader joints 4–6 (wrist flex, wrist roll, gripper)",
+   "role_cs": "Leader, klouby 4–6 (zápěstí, rotace, chapadlo)",
+   "part": "feetech-sts3215-c046"
   },
   {
    "id": "so101.bus_board",
-   "group": "SO-101",
    "name": "Bus servo controller (Waveshare Serial Bus Servo Driver Board / Bus Servo Adapter (A), or Feetech FE-URT-1)",
    "name_cs": "Řídicí deska sběrnice serv (Waveshare Bus Servo Adapter (A) nebo Feetech FE-URT-1)",
-   "role": "USB-C ↔ TTL servo bus + power distribution; one per arm",
-   "role_cs": "USB-C ↔ sběrnice serv, jedna na ruku",
    "specs": {
     "interface": "USB-C (CH343/CH9102-class USB-UART; chip unverified)",
     "jumpers": "Waveshare: both jumpers on 'B' (USB) per LeRobot docs",
@@ -2233,16 +2249,16 @@
      "note": "README list price, not checked on Amazon",
      "reviews": null
     }
-   ]
+   ],
+   "group": "SO-101",
+   "role": "USB-C ↔ TTL servo bus + power distribution; one per arm",
+   "role_cs": "USB-C ↔ sběrnice serv, jedna na ruku",
+   "part": "bus-servo-driver-board"
   },
   {
    "id": "so101.psu_12v",
-   "group": "SO-101",
-   "short": "12 V",
    "name": "Power supply 12 V ≥5 A, DC 5.5 × 2.1 mm, EU plug, CE",
    "name_cs": "Zdroj 12 V ≥5 A, DC 5,5 × 2,1 mm, EU zástrčka, CE",
-   "role": "Follower (12 V servos)",
-   "role_cs": "Napájení followeru (12V serva)",
    "specs": {
     "output": "12 V DC ≥5 A",
     "plug": "EU (Type C/F)",
@@ -2312,16 +2328,17 @@
      "note": "Plug size not stated on the page (board: DC 5.5 × 2.1 mm).",
      "note_cs": "Velikost konektoru stránka neuvádí (deska: DC 5,5 × 2,1 mm)."
     }
-   ]
+   ],
+   "group": "SO-101",
+   "short": "12 V",
+   "role": "Follower (12 V servos)",
+   "role_cs": "Napájení followeru (12V serva)",
+   "part": "psu-12v-5a-dc5521"
   },
   {
    "id": "so101.psu_5v",
-   "group": "SO-101",
-   "short": "5 V",
    "name": "Power supply 5 V ≥4 A, DC 5.5 × 2.1 mm, EU plug, CE",
    "name_cs": "Zdroj 5 V ≥4 A, DC 5,5 × 2,1 mm, EU zástrčka, CE",
-   "role": "Leader (and 7.4 V follower)",
-   "role_cs": "Napájení leaderu (7,4V serva)",
    "specs": {
     "output": "5 V DC ≥4 A",
     "plug": "EU"
@@ -2387,15 +2404,17 @@
      "note": "Product page found (7 Nov 2026): 5 V 4 A, 20 W, GS/CE. Plug size not stated on the page.",
      "note_cs": "Stránka produktu nalezena (7. 11. 2026): 5 V 4 A, 20 W, GS/CE. Velikost konektoru stránka neuvádí."
     }
-   ]
+   ],
+   "group": "SO-101",
+   "short": "5 V",
+   "role": "Leader (and 7.4 V follower)",
+   "role_cs": "Napájení leaderu (7,4V serva)",
+   "part": "psu-5v-4a-dc5521"
   },
   {
    "id": "so101.usb_c",
-   "group": "SO-101",
    "name": "USB-C data cable, ~1 m (C–C; A–C if your computer has no USB-C)",
    "name_cs": "Datový kabel USB-C, ~1 m (C–C; počítač bez USB-C: A–C)",
-   "role": "PC ↔ bus board",
-   "role_cs": "Počítač ↔ řídicí deska",
    "specs": {},
    "constraints": [
     "Must be a DATA cable – charge-only cables are the #1 'port not found' cause."
@@ -2459,15 +2478,16 @@
       "url": "https://www.aliexpress.com/item/1005009819673094.html"
      }
     }
-   ]
+   ],
+   "group": "SO-101",
+   "role": "PC ↔ bus board",
+   "role_cs": "Počítač ↔ řídicí deska",
+   "part": "usb-c-data-cable-1m"
   },
   {
    "id": "so101.clamps",
-   "group": "SO-101",
    "name": "Table clamps (G/F clamps, 50–200 mm)",
    "name_cs": "Svěrky ke stolu (50–200 mm)",
-   "role": "Clamp each arm base to the desk",
-   "role_cs": "Přichycení základny ruky ke stolu",
    "specs": {},
    "constraints": [],
    "substitutes": [],
@@ -2502,15 +2522,16 @@
    ],
    "other_options": [
     "Any local hardware store (unverified, 2026-10-29)"
-   ]
+   ],
+   "group": "SO-101",
+   "role": "Clamp each arm base to the desk",
+   "role_cs": "Přichycení základny ruky ke stolu",
+   "part": "table-clamps"
   },
   {
    "id": "so101.fasteners",
-   "group": "SO-101",
    "name": "Screws M2×6 and M3×6 (see the screw table) and servo horns",
    "name_cs": "Šrouby M2×6 a M3×6 (viz tabulka šroubů) a horny serv",
-   "role": "Assembly",
-   "role_cs": "Montáž",
    "specs": {
     "note": "The official bill of materials lists no screws; counts per arm in data.screws (from the official assembly guide). Horns come with each STS3215. Seeed kit lists 8 screws + 8 pins."
    },
@@ -2539,15 +2560,16 @@
      "note": "Not confirmed: check the servo boxes; otherwise buy an M2/M3 assortment (see tools)",
      "note_cs": "Neověřeno: zkontrolujte krabičky serv; jinak kupte sortiment M2/M3 (viz nářadí)"
     }
-   ]
+   ],
+   "group": "SO-101",
+   "role": "Assembly",
+   "role_cs": "Montáž",
+   "part": "so101-fasteners"
   },
   {
    "id": "so101.tool.screwdriver",
-   "group": "SO-101",
    "name": "Phillips screwdrivers #0 and #1",
    "name_cs": "Křížové šroubováky #0 a #1",
-   "role": "Tool (README: 'highly recommended')",
-   "role_cs": "Nářadí",
    "specs": {},
    "constraints": [],
    "substitutes": [],
@@ -2572,15 +2594,16 @@
      "note": "README list price",
      "reviews": null
     }
-   ]
+   ],
+   "group": "SO-101",
+   "role": "Tool (README: 'highly recommended')",
+   "role_cs": "Nářadí",
+   "part": "phillips-screwdrivers-0-1"
   },
   {
    "id": "so101.printed.follower",
-   "group": "SO-101 printed",
    "name": "SO-101 follower printed parts (base, motor holders, upper/under arm, wrist, jaws, board plate; optional camera mount)",
    "name_cs": "Tištěné díly followeru",
-   "role": "Structure",
-   "role_cs": "Konstrukce",
    "specs": {
     "stl_source": "https://github.com/TheRobotStudio/SO-ARM100 (STL/STEP)",
     "license": "Apache-2.0 (repo-level licence; no separate hardware licence stated)",
@@ -2701,15 +2724,16 @@
      "note": "From 29.99 € (PLA) to 34.99 € (PETG-CF); no screws",
      "note_cs": "Od 29,99 € (PLA) do 34,99 € (PETG-CF); bez šroubů"
     }
-   ]
+   ],
+   "group": "SO-101 printed",
+   "role": "Structure",
+   "role_cs": "Konstrukce",
+   "part": "so101-printed-follower"
   },
   {
    "id": "so101.printed.leader",
-   "group": "SO-101 printed",
    "name": "SO-101 leader printed parts (incl. handle/trigger)",
    "name_cs": "Tištěné díly leaderu (vč. rukojeti)",
-   "role": "Structure",
-   "role_cs": "Konstrukce",
    "specs": {
     "stl_source": "https://github.com/TheRobotStudio/SO-ARM100",
     "license": "Apache-2.0",
@@ -2783,7 +2807,11 @@
    ],
    "other_options": [
     "Same as follower (Seeed/OpenELAB pair sets, Prusa Center, Craftcloud) (unverified, 2026-10-29)"
-   ]
+   ],
+   "group": "SO-101 printed",
+   "role": "Structure",
+   "role_cs": "Konstrukce",
+   "part": "so101-printed-leader"
   }
  ],
  "screws": {

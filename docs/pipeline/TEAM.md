@@ -1,0 +1,17 @@
+# Pipeline team log
+
+Append only. One entry per change to a path another area owns (plan, section 4): who, what, why, agreed with whom.
+
+## 2026-12-18 · B (component schema and plan generator)
+
+The robot maps now point to a shared parts library, so everything that read sources straight from
+`data/components/<id>.json` reads the resolved file `plan/<id>/data.json` (or resolves `data/parts/` itself):
+
+- `backend/bridge/test/unit-plan.test.ts`, `backend/bridge/src/plan-tools.ts` (comment): the bridge copies are now
+  `plan/<id>/data.json`. Data and plan output unchanged.
+- `backend/forge/forge/tools.py` (`pick_components`), `backend/forge/Dockerfile`, `backend/forge/Dockerfile.dockerignore`,
+  `.github/workflows/forge-tests.yml`: forge merges `data/parts/<part>.json` into a component, the image copies `data/parts`.
+- `docs/mcp.md`: one sentence on where the plan data comes from.
+- `tools/build.mjs`: besides the plan block, `SO101` (build-time and screw tokens, home hero) now comes from the resolved data.
+
+Owners of these paths: no area of the pipeline plan; the changes keep behaviour and tests as they were.

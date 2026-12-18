@@ -1,0 +1,37 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "malenki-nano",
+ "name": "Malenki Nano (standard, 1–2S)",
+ "name_cs": "Malenki Nano (standardní, 1–2S)",
+ "specs": {
+  "voltage": "1–2S LiPo (3.6–10 V)",
+  "current": "1 A continuous / 1.8 A peak per channel",
+  "bec": "none"
+ },
+ "sources": [
+  {
+   "id": "fls",
+   "supplier": "fls",
+   "label": "FLS Battlebots",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/controls/malenki-nano",
+   "price": 30.86,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (8 pcs)",
+   "eta_days": [
+    2,
+    4
+   ],
+   "checked": "2026-10-30",
+   "status": "verified",
+   "recommend": true,
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.flsbattlebots.cz/en/obchod/components/controls/malenki-nano"
+   }
+  }
+ ]
+}

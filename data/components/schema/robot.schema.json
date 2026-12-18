@@ -1,0 +1,1109 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://printedrobotics.cz/data/components/schema/robot.schema.json",
+ "title": "Robot component map (one base schema for every robot)",
+ "description": "data/components/<robot>.json. Lists the robot's parts (data/parts/<part>.json), configurations, printing, tools, build time and arrivals. Checked by tools/check-components.mjs on every build (node tools/build.mjs); the build resolves the map with the parts library into plan/<robot>/data.json for the plan page. We are not a seller: sources are suppliers the user buys from directly.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "meta",
+  "suppliers",
+  "variants",
+  "configs",
+  "printing",
+  "tools",
+  "build_time",
+  "arrivals",
+  "components"
+ ],
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "meta": {
+   "type": "object",
+   "required": [
+    "robot",
+    "generated",
+    "fx_czk_per_eur",
+    "oss_vat_uplift",
+    "affiliate_links",
+    "status_legend"
+   ],
+   "properties": {
+    "robot": {
+     "type": "string"
+    },
+    "generated": {
+     "$ref": "#/$defs/date"
+    },
+    "fx_czk_per_eur": {
+     "type": "number",
+     "minimum": 10,
+     "maximum": 50
+    },
+    "fx_ron_per_eur": {
+     "type": "number"
+    },
+    "oss_vat_uplift": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 0.1
+    },
+    "license": {
+     "description": "Licence of the robot project, same shape as license in assets/data.js; rights are derived from it (PR_DERIVE_RIGHTS).",
+     "type": "object",
+     "required": [
+      "hw",
+      "status",
+      "checked",
+      "sources"
+     ],
+     "properties": {
+      "hw": {
+       "anyOf": [
+        {
+         "type": "string",
+         "minLength": 1
+        },
+        {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "minItems": 1
+        }
+       ]
+      },
+      "sw": {
+       "type": "string"
+      },
+      "status": {
+       "enum": [
+        "verified",
+        "unverified"
+       ]
+      },
+      "checked": {
+       "$ref": "#/$defs/date"
+      },
+      "sources": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "minItems": 1
+      }
+     }
+    },
+    "affiliate_links": {
+     "type": "boolean"
+    },
+    "status_legend": {
+     "type": "object"
+    }
+   }
+  },
+  "suppliers": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   },
+   "description": "supplier ids from data/parts/_suppliers.json that this plan uses (sources, kits, print services), in display order"
+  },
+  "variants": {
+   "description": "Part check before ordering: either servo variants by arm and joint (codes + arms, SO-101) or rule-based listing checks (checks, SVRN).",
+   "anyOf": [
+    {
+     "type": "object",
+     "required": [
+      "codes",
+      "arms",
+      "rules",
+      "rules_cs",
+      "how_to_verify",
+      "how_to_verify_cs"
+     ],
+     "properties": {
+      "codes": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "object",
+        "required": [
+         "voltage_v",
+         "gear_ratio",
+         "status"
+        ],
+        "properties": {
+         "voltage_v": {
+          "type": "number"
+         },
+         "gear_ratio": {
+          "type": "string",
+          "pattern": "^1/[0-9]{3}$"
+         },
+         "status": {
+          "$ref": "#/$defs/status"
+         }
+        }
+       }
+      },
+      "arms": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "object",
+        "required": [
+         "voltage_v",
+         "joints"
+        ],
+        "properties": {
+         "voltage_v": {
+          "type": "number"
+         },
+         "joints": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+           "type": "object",
+           "required": [
+            "joint",
+            "name",
+            "codes"
+           ],
+           "properties": {
+            "joint": {
+             "type": "integer",
+             "minimum": 1,
+             "maximum": 6
+            },
+            "name": {
+             "type": "string"
+            },
+            "codes": {
+             "type": "array",
+             "minItems": 1,
+             "items": {
+              "type": "string"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "checks",
+      "rules",
+      "rules_cs",
+      "how_to_verify",
+      "how_to_verify_cs"
+     ],
+     "properties": {
+      "checks": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "object",
+        "required": [
+         "component",
+         "name",
+         "name_cs",
+         "need",
+         "need_cs",
+         "avoid",
+         "avoid_cs",
+         "identify",
+         "good",
+         "bad",
+         "status"
+        ],
+        "properties": {
+         "status": {
+          "$ref": "#/$defs/status"
+         },
+         "identify": {
+          "type": "string",
+          "minLength": 1
+         },
+         "good": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+           "type": "object",
+           "required": [
+            "re",
+            "what"
+           ],
+           "properties": {
+            "re": {
+             "type": "string",
+             "minLength": 1
+            }
+           }
+          }
+         },
+         "bad": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+           "type": "object",
+           "required": [
+            "re",
+            "reason",
+            "reason_cs"
+           ],
+           "properties": {
+            "re": {
+             "type": "string",
+             "minLength": 1
+            }
+           }
+          }
+         },
+         "warn": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "required": [
+            "re",
+            "reason",
+            "reason_cs"
+           ],
+           "properties": {
+            "re": {
+             "type": "string",
+             "minLength": 1
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "configs": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "name",
+     "name_cs",
+     "lines",
+     "print_grams"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name_cs": {
+      "type": "string",
+      "minLength": 1
+     },
+     "arms": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "servo-variant robots (SO-101): arm ids from variants.arms; one printed set per arm"
+     },
+     "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "$ref": "#/$defs/line"
+      }
+     },
+     "print_grams": {
+      "type": "number",
+      "minimum": 1
+     },
+     "print_units": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "printed sets when the config has no arms (default 1)"
+     }
+    },
+    "description": "One buyable configuration (first = default). Lines pick a component and one of its part's sources."
+   }
+  },
+  "options": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "name",
+     "name_cs",
+     "default",
+     "values"
+    ],
+    "properties": {
+     "values": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "required": [
+        "name",
+        "name_cs",
+        "lines"
+       ],
+       "properties": {
+        "print_grams": {
+         "type": "number",
+         "minimum": 0
+        },
+        "lines": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/line"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "description": "Extra choice groups shown as radio buttons (e.g. the SVRN front module); the chosen value's lines join the config's lines."
+  },
+  "kits_note": {
+   "type": "string"
+  },
+  "kits": {
+   "type": "array",
+   "description": "Ready-made kits compared with buying the parts separately (plan-core compareKits). landed_eur_cz must equal plan-core kitLanded(); servo mix of a verified kit must fit each listed config. No affiliate links.",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "name_cs",
+     "seller",
+     "url",
+     "configs",
+     "price",
+     "currency",
+     "servos",
+     "includes",
+     "missing",
+     "missing_print",
+     "missing_other",
+     "missing_other_cs",
+     "assembled",
+     "printed",
+     "ships_cz",
+     "buyers",
+     "in_stock",
+     "stock",
+     "import",
+     "landed_eur_cz",
+     "checked",
+     "status",
+     "note",
+     "note_cs",
+     "reviews"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name_cs": {
+      "type": "string",
+      "minLength": 1
+     },
+     "seller": {
+      "type": "string",
+      "description": "key of suppliers"
+     },
+     "url": {
+      "$ref": "#/$defs/url"
+     },
+     "configs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string"
+      }
+     },
+     "price": {
+      "$ref": "#/$defs/range"
+     },
+     "currency": {
+      "enum": [
+       "EUR",
+       "CZK",
+       "RON"
+      ]
+     },
+     "price_note": {
+      "type": "string"
+     },
+     "price_note_cs": {
+      "type": "string"
+     },
+     "servos": {
+      "type": "object",
+      "description": "per arm id: voltage, gear-ratio counts, optional code counts (only when the listing names codes)",
+      "additionalProperties": {
+       "type": "object",
+       "required": [
+        "voltage_v",
+        "ratios"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "voltage_v": {
+         "type": "number"
+        },
+        "ratios": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "codes": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "integer",
+          "minimum": 1
+         }
+        }
+       }
+      }
+     },
+     "includes": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/kit_item"
+      }
+     },
+     "missing": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/kit_item"
+      },
+      "description": "components still to buy, priced from the plan's source for that component"
+     },
+     "missing_print": {
+      "type": "boolean",
+      "description": "printed parts not included: add the chosen print option's cost"
+     },
+     "missing_other": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "missing_other_cs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "assembled": {
+      "enum": [
+       "yes",
+       "no",
+       "unknown"
+      ]
+     },
+     "printed": {
+      "enum": [
+       "included",
+       "not_included"
+      ]
+     },
+     "ships_cz": {
+      "enum": [
+       "yes",
+       "no",
+       "unverified"
+      ]
+     },
+     "buyers": {
+      "enum": [
+       "consumers",
+       "business_only"
+      ]
+     },
+     "in_stock": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "stock": {
+      "type": "string"
+     },
+     "eta_days": {
+      "$ref": "#/$defs/range"
+     },
+     "shipping_eur": {
+      "$ref": "#/$defs/range"
+     },
+     "import": {
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "required": [
+         "vat_rate",
+         "duty_rate",
+         "clearance_eur",
+         "price_includes_vat",
+         "note",
+         "note_cs"
+        ],
+        "properties": {
+         "vat_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         },
+         "duty_rate": {
+          "$ref": "#/$defs/range"
+         },
+         "clearance_eur": {
+          "$ref": "#/$defs/range"
+         },
+         "price_includes_vat": {
+          "type": [
+           "boolean",
+           "null"
+          ]
+         },
+         "status": {
+          "$ref": "#/$defs/status"
+         },
+         "note": {
+          "type": "string"
+         },
+         "note_cs": {
+          "type": "string"
+         }
+        }
+       }
+      ]
+     },
+     "landed_eur_cz": {
+      "$ref": "#/$defs/range"
+     },
+     "checked": {
+      "$ref": "#/$defs/date"
+     },
+     "status": {
+      "$ref": "#/$defs/status"
+     },
+     "note": {
+      "type": "string"
+     },
+     "note_cs": {
+      "type": "string"
+     },
+     "reviews": {
+      "$ref": "#/$defs/reviews"
+     }
+    }
+   }
+  },
+  "printing": {
+   "type": "object",
+   "required": [
+    "self",
+    "service"
+   ],
+   "properties": {
+    "self": {
+     "type": "object",
+     "required": [
+      "filament_czk_per_kg",
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "$ref": "#/$defs/status"
+      }
+     }
+    },
+    "service": {
+     "type": "object",
+     "required": [
+      "status",
+      "eta_days",
+      "sources"
+     ],
+     "properties": {
+      "price_eur_per_arm": {
+       "$ref": "#/$defs/range"
+      },
+      "price_eur_per_unit": {
+       "$ref": "#/$defs/range"
+      },
+      "eta_days": {
+       "$ref": "#/$defs/range"
+      },
+      "status": {
+       "$ref": "#/$defs/status"
+      },
+      "sources": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       },
+       "description": "supplier ids from data/parts/_suppliers.json"
+      },
+      "line_name": {
+       "type": "string"
+      },
+      "line_name_cs": {
+       "type": "string"
+      }
+     },
+     "anyOf": [
+      {
+       "required": [
+        "price_eur_per_arm"
+       ]
+      },
+      {
+       "required": [
+        "price_eur_per_unit"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "tools": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "name_cs",
+     "required"
+    ]
+   }
+  },
+  "tools_note": {
+   "type": "string"
+  },
+  "tools_note_cs": {
+   "type": "string"
+  },
+  "build_time": {
+   "type": "object",
+   "required": [
+    "status",
+    "guide",
+    "stages"
+   ],
+   "properties": {
+    "status": {
+     "const": "estimate"
+    },
+    "printer_h_per_arm": {
+     "type": "number",
+     "minimum": 0
+    },
+    "guide": {
+     "type": "object",
+     "required": [
+      "cs",
+      "en"
+     ]
+    },
+    "stages": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "name_cs"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^e[0-9]$"
+       },
+       "h": {
+        "$ref": "#/$defs/range"
+       },
+       "h_per_arm": {
+        "$ref": "#/$defs/range"
+       },
+       "only_print": {
+        "enum": [
+         "self",
+         "service"
+        ]
+       },
+       "optional": {
+        "type": "boolean"
+       },
+       "printer": {
+        "type": "boolean"
+       },
+       "h_per_unit": {
+        "$ref": "#/$defs/range"
+       }
+      }
+     }
+    },
+    "printer_h_per_unit": {
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   "anyOf": [
+    {
+     "required": [
+      "printer_h_per_arm"
+     ]
+    },
+    {
+     "required": [
+      "printer_h_per_unit"
+     ]
+    }
+   ]
+  },
+  "arrivals": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "name_cs",
+     "needed_for_wizard"
+    ],
+    "properties": {
+     "guide_stage": {
+      "type": "string",
+      "pattern": "^e[0-9]$"
+     },
+     "link": {
+      "type": "object",
+      "required": [
+       "label",
+       "label_cs"
+      ],
+      "properties": {
+       "url": {
+        "$ref": "#/$defs/url"
+       }
+      }
+     },
+     "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "components": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "part",
+     "group",
+     "role",
+     "role_cs"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+\\.[a-z0-9_.]+$",
+      "description": "<robot>.<name>: stable id used by configs, kits and arrivals"
+     },
+     "part": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "data/parts/<part>.json: name, specs and sources (shared by every robot that uses the part)"
+     },
+     "group": {
+      "type": "string",
+      "minLength": 1
+     },
+     "role": {
+      "type": "string",
+      "minLength": 1
+     },
+     "role_cs": {
+      "type": "string",
+      "minLength": 1
+     },
+     "code": {
+      "type": "string"
+     },
+     "short": {
+      "type": "string"
+     }
+    },
+    "description": "Any other field overrides the part's field of the same name for this robot only (never sources)."
+   }
+  },
+  "screws": {
+   "type": "object",
+   "description": "Screw table per arm (SO-101); checked by plan-core checkData"
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "title_cs",
+     "text",
+     "text_cs"
+    ],
+    "properties": {
+     "level": {
+      "enum": [
+       "verify",
+       "changed",
+       "info"
+      ]
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "label",
+        "url",
+        "checked"
+       ],
+       "properties": {
+        "url": {
+         "$ref": "#/$defs/url"
+        },
+        "checked": {
+         "$ref": "#/$defs/date"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "safety": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "title_cs",
+     "text",
+     "text_cs"
+    ],
+    "properties": {
+     "level": {
+      "enum": [
+       "verify",
+       "changed",
+       "info"
+      ]
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "label",
+        "url",
+        "checked"
+       ],
+       "properties": {
+        "url": {
+         "$ref": "#/$defs/url"
+        },
+        "checked": {
+         "$ref": "#/$defs/date"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "page": {
+   "type": "object",
+   "description": "Optional page copy for /plan/<id>/ and /en/plan/<id>/ (see docs/pipeline/components.md). Without it the page uses generic text built from the data."
+  },
+  "x": {
+   "type": "object",
+   "description": "Robot-specific extension block: free-form data that the plan does not read. Anything the plan reads belongs in a field above."
+  }
+ },
+ "$defs": {
+  "date": {
+   "type": "string",
+   "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$"
+  },
+  "url": {
+   "type": "string",
+   "pattern": "^https://[^\\s]+$"
+  },
+  "status": {
+   "enum": [
+    "verified",
+    "carried",
+    "unverified",
+    "estimate"
+   ]
+  },
+  "kit_item": {
+   "type": "object",
+   "required": [
+    "component",
+    "qty"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "component": {
+     "type": "string"
+    },
+    "qty": {
+     "type": "integer",
+     "minimum": 1
+    }
+   }
+  },
+  "range": {
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 2,
+   "items": {
+    "type": "number",
+    "minimum": 0
+   }
+  },
+  "reviews": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "required": [
+      "rating",
+      "count",
+      "checked",
+      "signals"
+     ],
+     "properties": {
+      "rating": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 5
+      },
+      "count": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "checked": {
+       "$ref": "#/$defs/date"
+      },
+      "url": {
+       "$ref": "#/$defs/url"
+      },
+      "signals": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "type",
+         "note_cs",
+         "note_en"
+        ],
+        "properties": {
+         "type": {
+          "enum": [
+           "variant_mismatch",
+           "shipping_time",
+           "quality",
+           "missing_parts",
+           "positive"
+          ]
+         },
+         "note_cs": {
+          "type": "string",
+          "minLength": 1
+         },
+         "note_en": {
+          "type": "string",
+          "minLength": 1
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "description": "Buyer reviews on the listing, summarised by us (never copied verbatim). count 0 = the listing has no reviews; null = could not be read."
+  },
+  "line": {
+   "type": "object",
+   "required": [
+    "component",
+    "qty",
+    "source"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "component": {
+     "type": "string"
+    },
+    "qty": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "source": {
+     "type": "string"
+    },
+    "arm": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

@@ -1,13 +1,14 @@
 // The SO-101 arrival checklist ("Co už dorazilo" on /plan/so101/) and the printable build checklist must match the
-// purchase plan in data/components/so101.json for every configuration: same parts, same quantities, same servo codes.
+// purchase plan of data/components/so101.json (resolved with data/parts/) for every configuration: same parts, same quantities, same servo codes.
 // node --test tests/arrivals-sync.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { buildPlan } from '../assets/plan/plan-core.mjs';
+import { loadRobot } from '../tools/check-components.mjs';
 
 const ROOT = new URL('../', import.meta.url);
-const data = JSON.parse(fs.readFileSync(new URL('data/components/so101.json', ROOT), 'utf8'));
+const data = loadRobot('so101', ROOT.pathname);
 const comps = Object.fromEntries(data.components.map((c) => [c.id, c]));
 const CONFIGS = ['pair_74v', 'pair', 'follower_74v', 'follower_12v'];   // pair / follower × 7.4 V / 12 V follower
 const purchasable = (l) => comps[l.component].sources.find((s) => s.id === l.source).supplier !== 'none';

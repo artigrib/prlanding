@@ -1,5 +1,5 @@
 {
- "$schema": "./svrn.schema.json",
+ "$schema": "./schema/robot.schema.json",
  "meta": {
   "robot": "svrn",
   "generated": "2026-11-07",
@@ -18,7 +18,9 @@
    "hw": "CC-BY-4.0",
    "status": "unverified",
    "checked": "2026-10-30",
-   "sources": ["https://www.printables.com/model/1272536-project-svrn-combat-robot-150g-uk-antweight-us-fai"]
+   "sources": [
+    "https://www.printables.com/model/1272536-project-svrn-combat-robot-150g-uk-antweight-us-fai"
+   ]
   },
   "project": {
    "name": "Project SVRN",
@@ -28,127 +30,17 @@
    "forum": "https://forum.bristolbotbuilders.com/t/project-svrn-modular-3d-printed-robot-files/472"
   }
  },
- "suppliers": {
-  "fls": {
-   "name": "FLS Battlebots",
-   "country": "CZ",
-   "url": "https://www.flsbattlebots.cz/en/obchod",
-   "vat": "cz_nonvat",
-   "shipping_eur": [
-    5.33,
-    5.33
-   ],
-   "shipping_status": "verified",
-   "shipping_note": "Home delivery CZ 129 Kč, pickup in Plzeň free, dispatch 1–2 working days after payment (shop page 2026-10-30)",
-   "eta_days_estimate": [
-    2,
-    4
-   ]
-  },
-  "airsoftshop": {
-   "name": "AirsoftShop.cz",
-   "country": "CZ",
-   "url": "https://airsoftshop.cz/",
-   "vat": "cz",
-   "shipping_eur": [
-    3,
-    5
-   ],
-   "shipping_status": "estimate",
-   "eta_days_estimate": [
-    2,
-    5
-   ],
-   "shipping_note": "Ask which carrier ships the LiPo: carriers restrict standalone lithium batteries."
-  },
-  "koptery": {
-   "name": "Koptery.cz",
-   "country": "CZ",
-   "url": "https://www.koptery.cz/",
-   "vat": "cz",
-   "shipping_eur": [
-    3,
-    5
-   ],
-   "shipping_status": "estimate",
-   "eta_days_estimate": [
-    2,
-    5
-   ]
-  },
-  "rotorama": {
-   "name": "Rotorama",
-   "country": "CZ",
-   "url": "https://www.rotorama.com/",
-   "vat": "cz",
-   "shipping_eur": [
-    3,
-    5
-   ],
-   "shipping_status": "estimate",
-   "eta_days_estimate": [
-    2,
-    5
-   ]
-  },
-  "emotors": {
-   "name": "eMotors.cz",
-   "country": "CZ",
-   "url": "https://www.emotors.cz/",
-   "vat": "cz",
-   "shipping_eur": [
-    3,
-    5
-   ],
-   "shipping_status": "estimate"
-  },
-  "gensace_de": {
-   "name": "Gens ace DE",
-   "country": "DE",
-   "url": "https://www.gensace.de/",
-   "vat": "eu_oss",
-   "shipping_eur": [
-    5,
-    15
-   ],
-   "shipping_status": "estimate"
-  },
-  "fingertech": {
-   "name": "FingerTech Robotics",
-   "country": "CA",
-   "url": "https://www.fingertechrobotics.com/",
-   "vat": "non_eu",
-   "duty_eur_per_line": 3,
-   "shipping_eur": [
-    10,
-    25
-   ],
-   "shipping_status": "estimate"
-  },
-  "prusa": {
-   "name": "Prusa Center (Praha)",
-   "country": "CZ",
-   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
-   "vat": "cz",
-   "shipping_eur": [
-    4,
-    4
-   ],
-   "shipping_status": "verified",
-   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
-  },
-  "craftcloud": {
-   "name": "Craftcloud",
-   "country": "DE",
-   "url": "https://craftcloud3d.com",
-   "vat": "per_vendor",
-   "shipping_eur": [
-    0,
-    15
-   ],
-   "shipping_status": "estimate"
-  }
- },
+ "suppliers": [
+  "fls",
+  "airsoftshop",
+  "koptery",
+  "rotorama",
+  "emotors",
+  "gensace_de",
+  "fingertech",
+  "prusa",
+  "craftcloud"
+ ],
  "variants": {
   "rules": [
    "Four N10 motors (two per side) need the Malenki HV (Malenki Nano HV): one channel of the standard Malenki Nano drives one N10 (Bristol Bot Builders, FLS).",
@@ -915,565 +807,94 @@
  "components": [
   {
    "id": "svrn.ctrl.malenki_nano_hv",
+   "part": "malenki-nano-hv",
    "group": "Electronics",
-   "name": "Malenki Nano HV (receiver + 3 brushed ESC channels)",
-   "name_cs": "Malenki Nano HV (přijímač + 3 regulátory)",
    "role": "Drive (2× N10 per side) and weapon channel; AFHDS 2A receiver on board",
-   "role_cs": "Pohon (2× N10 na stranu) a kanál zbraně; přijímač AFHDS 2A na desce",
-   "specs": {
-    "voltage": "2–4S LiPo (6–18 V)",
-    "current": "1 A continuous / 3 A peak per channel, 3 channels",
-    "bec": "none (servos see battery voltage)",
-    "protocol": "AFHDS 2A"
-   },
-   "sources": [
-    {
-     "id": "fls",
-     "supplier": "fls",
-     "label": "FLS Battlebots",
-     "url": "https://www.flsbattlebots.cz/en/obchod/components/controls/malenki-nano-hv",
-     "price": 34.98,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "In stock (3 pcs)",
-     "eta_days": [
-      2,
-      4
-     ],
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.flsbattlebots.cz/en/obchod/components/controls/malenki-nano-hv"
-     }
-    },
-    {
-     "id": "fingertech",
-     "supplier": "fingertech",
-     "label": "FingerTech Robotics (Canada, import)",
-     "url": "https://www.fingertechrobotics.com/proddetail.php?prod=malenki-nano-hv",
-     "price": 41.64,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "",
-     "eta_days": null,
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true
-    }
-   ]
+   "role_cs": "Pohon (2× N10 na stranu) a kanál zbraně; přijímač AFHDS 2A na desce"
   },
   {
    "id": "svrn.ctrl.malenki_nano",
+   "part": "malenki-nano",
    "group": "Electronics",
-   "name": "Malenki Nano (standard, 1–2S)",
-   "name_cs": "Malenki Nano (standardní, 1–2S)",
    "role": "Only for the 2-motor belt variant (one N10 per channel)",
-   "role_cs": "Jen pro dvoumotorovou variantu s řemenem (jeden N10 na kanál)",
-   "specs": {
-    "voltage": "1–2S LiPo (3.6–10 V)",
-    "current": "1 A continuous / 1.8 A peak per channel",
-    "bec": "none"
-   },
-   "sources": [
-    {
-     "id": "fls",
-     "supplier": "fls",
-     "label": "FLS Battlebots",
-     "url": "https://www.flsbattlebots.cz/en/obchod/components/controls/malenki-nano",
-     "price": 30.86,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "In stock (8 pcs)",
-     "eta_days": [
-      2,
-      4
-     ],
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.flsbattlebots.cz/en/obchod/components/controls/malenki-nano"
-     }
-    }
-   ]
+   "role_cs": "Jen pro dvoumotorovou variantu s řemenem (jeden N10 na kanál)"
   },
   {
    "id": "svrn.motor.n10",
+   "part": "n10-gearmotor-6v",
    "group": "Drive",
-   "name": "N10 gearmotor 6 V (choose one rpm for all four)",
-   "name_cs": "Převodový motor N10, 6 V (pro všechny čtyři stejné otáčky)",
    "role": "Drive, two per side",
-   "role_cs": "Pohon, dva na každé straně",
-   "specs": {
-    "voltage": "6 V nominal; runs on 2S (FLS)",
-    "variants": "1000 rpm 1:30 (stall 1.08 A) or 600 rpm 1:50 (stall 1.11 A) at 6 V",
-    "shaft": "3 × 10 mm D"
-   },
-   "sources": [
-    {
-     "id": "fls",
-     "supplier": "fls",
-     "label": "FLS Battlebots",
-     "url": "https://www.flsbattlebots.cz/en/obchod/components/engines/n10-dc-motor-with-gearbox",
-     "price": 7.79,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "In stock (8 pcs)",
-     "eta_days": [
-      2,
-      4
-     ],
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "note": "Select 1000 rpm or 600 rpm: the same for all four.",
-     "note_cs": "Vyberte 1000 nebo 600 ot./min, pro všechny čtyři stejně.",
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.flsbattlebots.cz/en/obchod/components/engines/n10-dc-motor-with-gearbox"
-     }
-    }
-   ]
+   "role_cs": "Pohon, dva na každé straně"
   },
   {
    "id": "svrn.wheels",
+   "part": "rubber-wheel-34mm-n10",
    "group": "Drive",
-   "name": "Rubber wheel for N10/N20, 34 mm (pack of 2)",
-   "name_cs": "Gumové kolo pro N10/N20, 34 mm (balení 2 ks)",
    "role": "Traction",
-   "role_cs": "Pohon",
-   "sources": [
-    {
-     "id": "fls",
-     "supplier": "fls",
-     "label": "FLS Battlebots",
-     "url": "https://www.flsbattlebots.cz/en/obchod/components/wheels/rubber-wheel-for-n10-n20-engines-2pcs",
-     "price": 1.03,
-     "currency": "EUR",
-     "per": 2,
-     "stock": "In stock (44 pcs)",
-     "eta_days": [
-      2,
-      4
-     ],
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "flag": "check_label",
-     "flag_reason": "34 mm diameter: the wheel size of the original STLs is not confirmed. Check the guide.",
-     "flag_reason_cs": "Průměr 34 mm: velikost kol podle původních STL nemáme potvrzenou. Ověřte v návodu.",
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.flsbattlebots.cz/en/obchod/components/wheels/rubber-wheel-for-n10-n20-engines-2pcs"
-     }
-    }
-   ]
+   "role_cs": "Pohon"
   },
   {
    "id": "svrn.switch",
+   "part": "slide-switch-ss12d10",
    "group": "Electronics",
-   "name": "Slide switch SS12D10 (main power)",
-   "name_cs": "Posuvný vypínač SS12D10 (hlavní vypínač)",
    "role": "Rule-required power switch",
-   "role_cs": "Vypínač vyžadovaný pravidly",
-   "sources": [
-    {
-     "id": "fls",
-     "supplier": "fls",
-     "label": "FLS Battlebots",
-     "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/slide-switch-ss12d10",
-     "price": 0.49,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "In stock (6 pcs)",
-     "eta_days": [
-      2,
-      4
-     ],
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/slide-switch-ss12d10"
-     }
-    }
-   ]
+   "role_cs": "Vypínač vyžadovaný pravidly"
   },
   {
    "id": "svrn.conn.jst_syp_f",
+   "part": "jst-syp-female",
    "group": "Electronics",
-   "name": "JST-SYP connector, female",
-   "name_cs": "Konektor JST-SYP, samice",
    "role": "Battery lead",
-   "role_cs": "Kabel baterie",
-   "sources": [
-    {
-     "id": "fls",
-     "supplier": "fls",
-     "label": "FLS Battlebots",
-     "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/jst-syp-connector-female",
-     "price": 0.21,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "",
-     "eta_days": [
-      2,
-      4
-     ],
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true
-    }
-   ]
+   "role_cs": "Kabel baterie"
   },
   {
    "id": "svrn.conn.jst_syp_m",
+   "part": "jst-syp-male",
    "group": "Electronics",
-   "name": "JST-SYP connector, male",
-   "name_cs": "Konektor JST-SYP, samec",
    "role": "Battery lead",
-   "role_cs": "Kabel baterie",
-   "sources": [
-    {
-     "id": "fls",
-     "supplier": "fls",
-     "label": "FLS Battlebots",
-     "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/jst-syp-connector-male",
-     "price": 0.21,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "In stock (90 pcs)",
-     "eta_days": [
-      2,
-      4
-     ],
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/jst-syp-connector-male"
-     }
-    }
-   ]
+   "role_cs": "Kabel baterie"
   },
   {
    "id": "svrn.wire",
+   "part": "silicone-wire-26awg",
    "group": "Electronics",
-   "name": "Silicone wire 26 AWG, 2 × 15 cm",
-   "name_cs": "Silikonový kabel 26 AWG, 2 × 15 cm",
    "role": "Wiring",
-   "role_cs": "Kabeláž",
-   "sources": [
-    {
-     "id": "fls",
-     "supplier": "fls",
-     "label": "FLS Battlebots",
-     "url": "https://www.flsbattlebots.cz/en/obchod",
-     "price": 0.25,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "",
-     "eta_days": [
-      2,
-      4
-     ],
-     "checked": "2026-10-29",
-     "status": "carried",
-     "recommend": true
-    }
-   ]
+   "role_cs": "Kabeláž"
   },
   {
    "id": "svrn.fasteners",
+   "part": "svrn-fasteners",
    "group": "Mechanics",
-   "name": "Screws M2/M1.6, heat-set inserts, motor mounts (set, estimate)",
-   "name_cs": "Šrouby M2/M1,6, zalisovací matice, držáky motorů (sada, odhad)",
    "role": "Assembly",
-   "role_cs": "Montáž",
-   "sources": [
-    {
-     "id": "fls",
-     "supplier": "fls",
-     "label": "FLS Battlebots (5-packs, motor mounts)",
-     "url": "https://www.flsbattlebots.cz/en/kategorie-produktu/components/fasteners",
-     "price": 3.2,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "",
-     "eta_days": [
-      2,
-      4
-     ],
-     "checked": "2026-10-29",
-     "status": "estimate",
-     "recommend": true
-    }
-   ]
+   "role_cs": "Montáž"
   },
   {
    "id": "svrn.servo",
+   "part": "servo-ptk-7462w-mg",
    "group": "Module",
-   "name": "Servo PTK 7462W MG, 4.8–8.4 V",
-   "name_cs": "Servo PTK 7462W MG, 4,8–8,4 V",
    "role": "Flipper or grabber module",
-   "role_cs": "Modul flipper nebo chapadlo",
-   "specs": {
-    "voltage": "4.8–8.4 V (FLS)",
-    "torque": "4.9 kg·cm at 8.4 V",
-    "weight": "13.7 g incl. cable"
-   },
-   "sources": [
-    {
-     "id": "fls_ptk",
-     "supplier": "fls",
-     "label": "FLS Battlebots",
-     "url": "https://www.flsbattlebots.cz/en/obchod/components/serva/powerful-ptk-7462w-mg-servo-for-higher-voltage",
-     "price": 11.08,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "In stock",
-     "eta_days": [
-      2,
-      4
-     ],
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "note": "Select PTK-7462W (not the programmable 7465W) unless you want it.",
-     "note_cs": "Vyberte PTK-7462W (programovatelné 7465W jen pokud ho chcete).",
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.flsbattlebots.cz/en/obchod/components/serva/powerful-ptk-7462w-mg-servo-for-higher-voltage"
-     }
-    },
-    {
-     "id": "fls_mg90s",
-     "supplier": "fls",
-     "label": "FLS Battlebots: MG90S (needs a BEC)",
-     "url": "https://www.flsbattlebots.cz/en/obchod/components/serva/mg90s-servo-with-metal-gears",
-     "price": 3.25,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "",
-     "eta_days": [
-      2,
-      4
-     ],
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": false,
-     "flag": "check_label",
-     "flag_reason": "No voltage on the listing; a 4.8–6 V class servo gets up to 8.4 V on the Malenki. Only with the adjustable BEC (1.19 €).",
-     "flag_reason_cs": "Inzerát neuvádí napětí; servo třídy 4,8–6 V dostane na Malenki až 8,4 V. Jen s nastavitelným BEC (1,19 €)."
-    }
-   ]
+   "role_cs": "Modul flipper nebo chapadlo"
   },
   {
    "id": "svrn.batt.lipo2s",
+   "part": "lipo-2s-300mah-jst-syp",
    "group": "Power",
-   "name": "LiPo 2S 7.4 V 300 mAh, JST-SYP (Gens ace)",
-   "name_cs": "LiPo 2S 7,4 V 300 mAh, JST-SYP (Gens ace)",
    "role": "Power",
-   "role_cs": "Napájení",
-   "specs": {
-    "capacity": "300 mAh",
-    "size": "≈ 42 × 16 × 12 mm",
-    "connector": "JST-SYP + balance lead"
-   },
-   "sources": [
-    {
-     "id": "airsoftshop",
-     "supplier": "airsoftshop",
-     "label": "AirsoftShop.cz",
-     "url": "https://airsoftshop.cz/en/gens-ace-battery-li-pol-7-4v-300mah-35c-jst",
-     "price": 259,
-     "currency": "CZK",
-     "per": 1,
-     "stock": "In stock (9 pcs)",
-     "eta_days": [
-      2,
-      5
-     ],
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": true,
-     "note": "The title says 35C, the parameters 25C; either is plenty for 4× N10.",
-     "note_cs": "Název uvádí 35C, parametry 25C; pro 4× N10 stačí obojí.",
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-11-07",
-      "signals": [],
-      "url": "https://airsoftshop.cz/en/gens-ace-battery-li-pol-7-4v-300mah-35c-jst"
-     }
-    },
-    {
-     "id": "gensace_de",
-     "supplier": "gensace_de",
-     "label": "Gens ace DE (300 mAh 45C JST-SYP)",
-     "url": "https://www.gensace.de/gens-ace-300mah-7-4v-45c-2s1p-lipo-battery-pack-with-jst-syp-plug.html",
-     "price": null,
-     "currency": null,
-     "per": 1,
-     "stock": "",
-     "eta_days": null,
-     "checked": "2026-10-29",
-     "status": "carried",
-     "recommend": true
-    }
-   ]
+   "role_cs": "Napájení"
   },
   {
    "id": "svrn.tx.fsi6x",
+   "part": "flysky-fs-i6x",
    "group": "Control",
-   "name": "FlySky FS-i6X transmitter, Mode 2, AFHDS 2A (TX only)",
-   "name_cs": "Vysílač FlySky FS-i6X, Mode 2, AFHDS 2A (bez přijímače)",
    "role": "Control; reusable for every antweight",
-   "role_cs": "Ovládání; použijete ho pro každého dalšího robota",
-   "sources": [
-    {
-     "id": "koptery",
-     "supplier": "koptery",
-     "label": "Koptery.cz (TX only)",
-     "url": "https://www.koptery.cz/radia/flysky-fs-i6x/",
-     "price": 1499,
-     "currency": "CZK",
-     "per": 1,
-     "stock": "In stock",
-     "eta_days": [
-      2,
-      5
-     ],
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "note": "No receiver needed (it is on the Malenki); 4× AA not included.",
-     "note_cs": "Přijímač nepotřebujete (je na Malenki); 4× AA nejsou v balení.",
-     "reviews": {
-      "rating": null,
-      "count": 0,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.koptery.cz/radia/flysky-fs-i6x/"
-     }
-    },
-    {
-     "id": "emotors",
-     "supplier": "emotors",
-     "label": "eMotors.cz (TX + FS-iA6B receiver you do not need)",
-     "url": "https://www.emotors.cz/p/fly-sky-fs-i6x-2-4ghz-afhds-2a-vysilac-m2-s-fs-ia6b-prijimacem",
-     "price": 1990,
-     "currency": "CZK",
-     "per": 1,
-     "stock": "",
-     "eta_days": null,
-     "checked": "2026-10-29",
-     "status": "carried",
-     "recommend": true
-    }
-   ]
+   "role_cs": "Ovládání; použijete ho pro každého dalšího robota"
   },
   {
    "id": "svrn.charger",
+   "part": "skyrc-b6acneo",
    "group": "Power",
-   "name": "SkyRC B6ACneo balance charger, 230 V, 0.1–10 A",
-   "name_cs": "Balanční nabíječka SkyRC B6ACneo, 230 V, 0,1–10 A",
    "role": "Charging (one per household or club)",
-   "role_cs": "Nabíjení (jedna na domácnost nebo kroužek)",
-   "specs": {
-    "input": "100–240 V AC or 10–30 V DC",
-    "cells": "LiPo 1–6S",
-    "current": "0.1–10 A (set 0.3 A for a 300 mAh pack)",
-    "output": "XT60 + balance port"
-   },
-   "sources": [
-    {
-     "id": "rotorama",
-     "supplier": "rotorama",
-     "label": "Rotorama",
-     "url": "https://www.rotorama.com/product/b6ac-nabijec-lipo-ac-dc-6a-200w",
-     "price": 69.59,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "In stock",
-     "eta_days": [
-      2,
-      5
-     ],
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": true,
-     "note": "Set LiPo 2S, 0.3 A (1C). The output is XT60: check the box for a charge lead to JST-SYP, or buy one.",
-     "note_cs": "Nastavte LiPo 2S, 0,3 A (1C). Výstup je XT60: zkontrolujte, zda je v balení nabíjecí kabel na JST-SYP, případně ho dokupte.",
-     "reviews": {
-      "rating": null,
-      "count": null,
-      "checked": "2026-10-30",
-      "signals": [],
-      "url": "https://www.rotorama.com/product/b6ac-nabijec-lipo-ac-dc-6a-200w"
-     }
-    },
-    {
-     "id": "rotorama_c4",
-     "supplier": "rotorama",
-     "label": "Rotorama: ToolkitRC C4 (from 0.5 A)",
-     "url": "https://www.rotorama.com/product/toolkitrc-c4-compact-ac-charger",
-     "price": 28.69,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "Out of stock",
-     "eta_days": null,
-     "checked": "2026-10-30",
-     "status": "verified",
-     "recommend": false,
-     "flag": "check_label",
-     "flag_reason": "Lowest current 0.5 A: about 1.7C for a 300 mAh pack. Only if your battery allows that charge rate.",
-     "flag_reason_cs": "Nejnižší proud 0,5 A: u baterie 300 mAh asi 1,7C. Jen pokud to vaše baterie dovoluje."
-    },
-    {
-     "id": "rotorama_e3",
-     "supplier": "rotorama",
-     "label": "Rotorama: SkyRC e3 (fixed 1.2 A)",
-     "url": "https://www.rotorama.com/nabijeni/skyrc-e3-15w-2-3s",
-     "price": 24.69,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "In stock",
-     "eta_days": null,
-     "checked": "2026-11-07",
-     "status": "verified",
-     "recommend": false,
-     "flag": "check_label",
-     "flag_reason": "Charge current 1.2 A max with no setting (SkyRC): about 4C for a 300 mAh pack. Not for this battery.",
-     "flag_reason_cs": "Nabíjecí proud 1,2 A bez nastavení (SkyRC): u baterie 300 mAh asi 4C. Pro tuto baterii ne."
-    }
-   ]
+   "role_cs": "Nabíjení (jedna na domácnost nebo kroužek)"
   }
  ]
 }

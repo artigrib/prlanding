@@ -1,4 +1,5 @@
-// /plan/<robot>/ and /en/plan/<robot>/ (so101, svrn): renders the purchase plan from data/components/<robot>.json.
+// /plan/<robot>/ and /en/plan/<robot>/: renders the purchase plan from plan/<robot>/data.json (built by tools/build.mjs
+// from data/components/<robot>.json and the parts library data/parts/).
 // The page says which robot via data-robot on #plan; every radio group in #plan-form is a plan option
 // (robot = config, print, and any data.options group such as the SVRN module).
 // State (configuration, ticks, tracking numbers) lives only in this browser (localStorage, guarded).
@@ -129,7 +130,7 @@ for (const k of ['ordered', 'arrived', 'tracking', 'src']) if (!state[k] || type
 
 let data;
 try {
-  const res = await fetch(ROOT + `data/components/${ROBOT}.json`);
+  const res = await fetch(ROOT + `plan/${ROBOT}/data.json`);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   data = await res.json();
 } catch (e) {
