@@ -311,6 +311,37 @@ END-ISO-10303-21;
         finally:
             shutil.rmtree(src)
 
+    def test_authors_mjcf_split(self):
+        """source.mjcf as several files plus source.body (models split for include), default mesh scale, regroup."""
+        src = tempfile.mkdtemp()
+        out = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(src, 'v', 'parts'))
+            write_stl(os.path.join(src, 'v', 'parts', 'arm.stl'), *box([0, 0, 0], [10, 10, 40]))    # millimetres
+            files = {'opt.xml': '<mujoco><compiler angle="radian"/><default><mesh scale="0.001 0.001 0.001"/></default></mujoco>',
+                     'hand.xml': '<mujoco><asset><mesh name="arm" file="parts/arm.stl"/></asset>'
+                                 '<actuator><position name="a" joint="j" kp="1"/></actuator></mujoco>',
+                     'body.xml': '<mujoco><body name="arm"><joint name="j" range="-1 1"/><geom type="mesh" mesh="arm"/>'
+                                 '<geom type="mesh" mesh="arm" group="1"/></body></mujoco>'}
+            for n, x in files.items():
+                with open(os.path.join(src, 'v', n), 'w') as f:
+                    f.write(x)
+            rules = {'id': 'sp', 'level': 'S2', 'name': {'cs': 'S', 'en': 'S'}, 'regroup': {'1': 3},
+                     'source': {'url': 'https://example.org/s', 'authors': 'T', 'license': 'MIT', 'meshdir': 'v',
+                                'mjcf': ['v/opt.xml', 'v/hand.xml'], 'body': 'v/body.xml'},
+                     'joints': [{'name': 'j', 'actuator': 'a', 'label': {'cs': 'J', 'en': 'J'}}]}
+            c2m.build_mjcf(rules, src, out)
+            try:
+                import mujoco
+            except ImportError:
+                return
+            m = mujoco.MjModel.from_xml_path(os.path.join(out, 'robot.xml'))
+            self.assertAlmostEqual(float(np.ptp(m.mesh_vert[:, 2])), 0.040, places=6)   # mm scaled once, not twice
+            self.assertEqual(sorted(m.geom_group[1:].tolist()), [0, 3])               # floor first; group 1 -> 3
+        finally:
+            shutil.rmtree(src)
+            shutil.rmtree(out)
+
     def test_box_moments(self):
         V, F = box([0, 0, 0], [2, 4, 6])
         vol, first, C = c2m.moments(V * 1.0, F)
