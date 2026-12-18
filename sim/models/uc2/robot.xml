@@ -22,25 +22,25 @@
     <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
     <geom name="floor" type="plane" size="2 2 0.05" group="3" contype="1" conaffinity="1"/>
     <body name="base" pos="0 0 0">
-      <inertial pos="-0.02833059 -0.0008420815 0.06012056" mass="0.2000381" fullinertia="0.00047295 0.0012974 0.00093277 6.0498e-06 7.3416e-05 -5.1161e-08"/>
+      <inertial pos="-0.02707703 -0.0008350568 0.06538161" mass="0.3777016" fullinertia="0.00084963 0.0024393 0.0018038 9.1038e-06 0.00013581 -2.2268e-07"/>
       <geom class="visual" mesh="base_accent" material="accent"/>
       <geom class="collision" mesh="base_accent"/>
       <geom class="visual" mesh="base_print" material="print"/>
       <geom class="collision" mesh="base_print"/>
       <body name="objective_mount" pos="-0.09781729 -0.0008620982 0.1011">
-        <inertial pos="-7.781268e-05 2.973691e-07 0.0008849434" mass="0.0007661183" fullinertia="4.5466e-08 4.8519e-08 8.3394e-08 0 6.4853e-10 0"/>
+        <inertial pos="-7.781268e-05 2.973691e-07 0.0008849434" mass="0.001696405" fullinertia="9.946e-08 1.0622e-07 1.8344e-07 0 1.436e-09 0"/>
         <joint name="focus" type="slide" axis="0 0 1" range="-0.001 0.001" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="objective_mount_accent" material="accent"/>
         <geom class="collision" mesh="objective_mount_accent"/>
       </body>
       <body name="gear" pos="-0.05295 -0.0009292421 0.0886">
-        <inertial pos="5.569595e-10 4.015591e-10 2.0085e-05" mass="0.001688675" fullinertia="9.0545e-08 9.0545e-08 1.7306e-07 0 0 0"/>
+        <inertial pos="5.569595e-10 4.015591e-10 2.0085e-05" mass="0.00373921" fullinertia="1.9928e-07 1.9928e-07 3.8199e-07 0 0 0"/>
         <joint name="focus_gear" type="hinge" axis="0 0 1" range="-13.2645 13.2645" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="gear_accent" material="accent"/>
         <geom class="collision" mesh="gear_accent"/>
       </body>
       <body name="sample" pos="-0.09785 -0.0008827505 0.1236">
-        <inertial pos="0 0 -0.002704574" mass="0.005934252" fullinertia="1.4846e-06 1.1977e-06 2.6173e-06 0 0 0"/>
+        <inertial pos="0 0 -0.002682252" mass="0.01233586" fullinertia="3.0924e-06 2.4807e-06 5.438e-06 0 0 0"/>
         <joint name="sample" type="slide" axis="0 0 1" range="0 0.027" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="sample_accent" material="accent"/>
         <geom class="collision" mesh="sample_accent"/>

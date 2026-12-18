@@ -18,11 +18,11 @@
     <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
     <geom name="floor" type="plane" size="2 2 0.05" group="3" contype="1" conaffinity="1"/>
     <body name="base" pos="0 0 0">
-      <inertial pos="0.03582026 -0.0006457386 0.02111931" mass="0.1713557" fullinertia="0.00014006 0.0013561 0.0013889 7.9066e-06 -6.1042e-05 4.7391e-06"/>
+      <inertial pos="0.03582026 -0.0006457386 0.02111931" mass="0.1866336" fullinertia="0.00015255 0.001477 0.0015128 8.6115e-06 -6.6484e-05 5.1617e-06"/>
       <geom class="visual" mesh="base_print" material="print"/>
       <geom class="collision" mesh="base_print"/>
       <body name="carriage" pos="-0.091 0 0.0425">
-        <inertial pos="0.000566323 -0.0005129451 -0.003088569" mass="0.02699739" fullinertia="1.068e-05 5.41e-06 8.5164e-06 1.6867e-07 -3.3108e-07 1.4564e-07"/>
+        <inertial pos="0.000566323 -0.0005129451 -0.003088569" mass="0.03255608" fullinertia="1.2879e-05 6.5237e-06 1.027e-05 2.034e-07 -3.9924e-07 1.7562e-07"/>
         <joint name="carriage" type="slide" axis="1 0 0" range="0 0.15" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="carriage_print" material="print"/>
         <geom class="collision" mesh="carriage_print"/>

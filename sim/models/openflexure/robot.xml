@@ -33,7 +33,7 @@
     <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
     <geom name="floor" type="plane" size="2 2 0.05" group="3" contype="1" conaffinity="1"/>
     <body name="base" pos="0 0 0">
-      <inertial pos="0.00923081 0.008558437 0.07911162" mass="0.7770583" fullinertia="0.0025476 0.002866 0.0015396 1.6926e-05 0.00044437 -0.00022601"/>
+      <inertial pos="0.008930882 0.00787934 0.07391323" mass="0.8457173" fullinertia="0.0030715 0.0034349 0.0018441 1.6442e-05 0.0004305 -0.00025345"/>
       <geom class="visual" mesh="base_metal" material="metal"/>
       <geom class="collision" mesh="base_metal"/>
       <geom class="visual" mesh="base_pcb" material="pcb"/>
@@ -44,14 +44,14 @@
         <inertial pos="0 0 0" mass="0.001" fullinertia="1.01e-07 1.01e-07 1.01e-07 0 0 0"/>
         <joint name="stage_x" type="slide" axis="0.7071068 0.7071068 0" range="-0.006 0.006" damping="0.05" armature="0.001"/>
         <body name="stage" pos="0 0 0">
-          <inertial pos="-0.000103174 0.0006648328 0.0002167163" mass="0.02734843" fullinertia="7.5101e-06 7.5219e-06 1.3224e-05 -1.8759e-09 3.2066e-08 -2.9571e-07"/>
+          <inertial pos="-0.0002196031 0.001390476 0.001005789" mass="0.02845102" fullinertia="8.2169e-06 8.2706e-06 1.3896e-05 -8.6876e-09 6.6073e-08 -6.28e-07"/>
           <joint name="stage_y" type="slide" axis="-0.7071068 0.7071068 0" range="-0.006 0.006" damping="0.05" armature="0.001"/>
           <geom class="visual" mesh="stage_print" material="print"/>
           <geom class="collision" mesh="stage_print"/>
         </body>
       </body>
       <body name="optics" pos="-0.0017552 -0.01810935 0.0812774">
-        <inertial pos="0.001550743 -0.001103739 0.02811857" mass="0.06190448" fullinertia="4.2223e-05 4.1951e-05 4.5486e-06 -2.3759e-09 -4.4274e-07 1.16e-06"/>
+        <inertial pos="0.00150011 -0.0007176988 0.02363405" mass="0.07187616" fullinertia="5.3492e-05 5.2965e-05 5.6179e-06 5.5673e-10 -6.2379e-07 1.8315e-06"/>
         <joint name="focus" type="slide" axis="0 0 1" range="-0.002 0.002" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="optics_accent" material="accent"/>
         <geom class="collision" mesh="optics_accent"/>
@@ -63,37 +63,37 @@
         <geom class="collision" mesh="optics_print"/>
       </body>
       <body name="large_gear_x" pos="0.0453987 0.02565045 0.111">
-        <inertial pos="1.023389e-08 1.036384e-08 0.0001028808" mass="0.001691618" fullinertia="8.0105e-08 8.0105e-08 1.4951e-07 0 0 0"/>
+        <inertial pos="1.023389e-08 1.036384e-08 0.0001028808" mass="0.003723039" fullinertia="1.751e-07 1.751e-07 3.2785e-07 0 0 0"/>
         <joint name="large_gear_x" type="hinge" axis="0 0 1" range="-125.6637 125.6637" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="large_gear_x_print" material="print"/>
         <geom class="collision" mesh="large_gear_x_print"/>
       </body>
       <body name="small_gear_x" pos="0.05954085 0.0397926 0.1113929">
-        <inertial pos="-3.41296e-09 4.080769e-10 0.0002594721" mass="0.000608289" fullinertia="1.4172e-08 1.4343e-08 1.8214e-08 -1.4807e-10 0 0"/>
+        <inertial pos="-3.41296e-09 4.080769e-10 0.0002594721" mass="0.001346926" fullinertia="3.0167e-08 3.0546e-08 3.9116e-08 -3.2787e-10 0 0"/>
         <joint name="small_gear_x" type="hinge" axis="0 0 1" range="-125.6637 125.6637" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="small_gear_x_print" material="print"/>
         <geom class="collision" mesh="small_gear_x_print"/>
       </body>
       <body name="large_gear_y" pos="-0.045515 0.02565045 0.111">
-        <inertial pos="-1.044932e-08 1.037048e-08 0.0001028808" mass="0.001691618" fullinertia="8.0105e-08 8.0105e-08 1.4951e-07 0 0 0"/>
+        <inertial pos="-1.044932e-08 1.037048e-08 0.0001028808" mass="0.003723039" fullinertia="1.751e-07 1.751e-07 3.2785e-07 0 0 0"/>
         <joint name="large_gear_y" type="hinge" axis="0 0 1" range="-125.6637 125.6637" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="large_gear_y_print" material="print"/>
         <geom class="collision" mesh="large_gear_y_print"/>
       </body>
       <body name="small_gear_y" pos="-0.05965715 0.0397926 0.1113929">
-        <inertial pos="-7.135898e-11 -3.217669e-09 0.0002594721" mass="0.0006082892" fullinertia="1.4343e-08 1.4172e-08 1.8214e-08 1.4807e-10 0 0"/>
+        <inertial pos="-7.135897e-11 -3.217669e-09 0.0002594721" mass="0.001346926" fullinertia="3.0546e-08 3.0167e-08 3.9116e-08 3.2786e-10 0 0"/>
         <joint name="small_gear_y" type="hinge" axis="0 0 1" range="-125.6637 125.6637" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="small_gear_y_print" material="print"/>
         <geom class="collision" mesh="small_gear_y_print"/>
       </body>
       <body name="large_gear_z" pos="-5.815e-05 0.05281355 0.1066448">
-        <inertial pos="5.699587e-10 -0.000595606 -0.000543981" mass="0.001691615" fullinertia="8.0105e-08 9.1786e-08 1.3783e-07 0 0 2.5967e-08"/>
+        <inertial pos="5.699587e-10 -0.000595606 -0.000543981" mass="0.003723035" fullinertia="1.751e-07 2.0081e-07 3.0214e-07 0 0 5.7149e-08"/>
         <joint name="large_gear_z" type="hinge" axis="0 0.4102815 0.9119589" range="-125.6637 125.6637" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="large_gear_z_print" material="print"/>
         <geom class="collision" mesh="large_gear_z_print"/>
       </body>
       <body name="small_gear_z" pos="-5.815e-05 0.03435425 0.1145275">
-        <inertial pos="-1.845011e-09 -0.0002396831 8.088501e-05" mass="0.0006082926" fullinertia="1.4406e-08 1.4801e-08 1.7523e-08 -7.7951e-11 3.5083e-11 1.5355e-09"/>
+        <inertial pos="-1.845011e-09 -0.0002396831 8.088501e-05" mass="0.001346934" fullinertia="3.0685e-08 3.1558e-08 3.7587e-08 -1.7261e-10 7.7683e-11 3.4e-09"/>
         <joint name="small_gear_z" type="hinge" axis="0 0.4102815 0.9119589" range="-125.6637 125.6637" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="small_gear_z_print" material="print"/>
         <geom class="collision" mesh="small_gear_z_print"/>
