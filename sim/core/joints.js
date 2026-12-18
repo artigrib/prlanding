@@ -1,7 +1,5 @@
 // sim/core — joint control for any model of sim/models/. No DOM, no three.js: runs in node tests.
 //   S1 (kinematics): targets move qpos directly at a capped speed, then mj_forward (no physics, nothing falls).
-//        Joint equality constraints (MJCF <equality><joint>, e.g. a converter's "follow" rule for a parallelogram
-//        link or a gear pair) are applied by hand after every move, since nothing integrates them at S1.
 //   S2 / S3 (physics): targets are the position actuators' ctrl, mj_step integrates the dynamics.
 
 const KIN_SPEED = { hinge: 1.5, slide: 0.15 };   // S1 joint speed: rad/s or m/s
@@ -27,8 +25,6 @@ export class Joints {
       return { name: j.name, label: j.label, group: j.group || null, grip: !!j.grip, jid, act,
         qadr: model.jnt_qposadr[jid], dof: model.jnt_dofadr[jid], slide: model.jnt_type[jid] === SLIDE, lo, hi };
     });
-    this.follow = this.followers();
-    if (!this.physics && this.follow.length) { this.applyFollowers(); mj.mj_forward(model, data); }
     this.targets = this.list.map((j, i) => this.q(i));
     this.captureHome();
     this.acc = 0;
@@ -76,7 +72,6 @@ export class Joints {
         const v = (j.slide ? KIN_SPEED.slide : KIN_SPEED.hinge) * dt, q = d.qpos[j.qadr], t = this.targets[i];
         d.qpos[j.qadr] = Math.abs(t - q) <= v ? t : q + Math.sign(t - q) * v;
       });
-      this.applyFollowers();
       mj.mj_forward(m, d);
       return;
     }
@@ -85,33 +80,6 @@ export class Joints {
     let n = 0;
     while (this.acc >= ts && n < MAX_SUBSTEPS) { mj.mj_step(m, d); this.acc -= ts; n++; }
     if (n === MAX_SUBSTEPS) this.acc = 0;            // drop the backlog instead of spiralling
-  }
-
-  /** Active joint equalities as { q1, q2 (-1: none), x0, y0, c[5] }, in MJCF order. */
-  followers() {
-    const { mj, m } = this, out = [];
-    const JOINT = mj.mjtEq && mj.mjtEq.mjEQ_JOINT ? mj.mjtEq.mjEQ_JOINT.value : 2;
-    const N = mj.mjNEQDATA || 11;
-    for (let e = 0; e < m.neq; e++) {
-      if (m.eq_type[e] !== JOINT || !m.eq_active0[e]) continue;
-      const j1 = m.eq_obj1id[e], j2 = m.eq_obj2id[e];
-      const q1 = m.jnt_qposadr[j1], q2 = j2 >= 0 ? m.jnt_qposadr[j2] : -1;
-      out.push({ e, q1, q2, y0: m.qpos0[q1], x0: q2 >= 0 ? m.qpos0[q2] : 0, c: Array.from(m.eq_data.subarray(N * e, N * e + 5)) });
-    }
-    return out;
-  }
-
-  /** MuJoCo's joint equality: y - y0 = c0 + c1 (x - x0) + … + c4 (x - x0)^4; without joint2: y = y0 + c0.
-   *  Two passes so a follower of a follower (declared later or earlier) settles too. */
-  applyFollowers() {
-    const q = this.d.qpos, act = this.d.eq_active;
-    for (let pass = 0; pass < 2; pass++) {
-      for (const f of this.follow) {
-        if (act && !act[f.e]) continue;
-        const x = f.q2 >= 0 ? q[f.q2] - f.x0 : 0;
-        q[f.q1] = f.y0 + f.c[0] + x * (f.c[1] + x * (f.c[2] + x * (f.c[3] + x * f.c[4])));
-      }
-    }
   }
 
   /** True when the state blew up (NaN): the engine resets the pose. */
