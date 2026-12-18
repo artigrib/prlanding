@@ -30,6 +30,23 @@ jobs:
       - name: Tree must be unchanged
         run: git diff --exit-code && test -z "$(git status --porcelain)"
 
+  pipeline:
+    # pipeline gate (docs/pipeline/status.md): no catalogue robot may fall below data/pipeline/baseline.json, a robot
+    # new in data/robots/_order.json needs data/components/<id>.json, and data/pipeline/status.json must match the files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Regenerate pages, status.json and /stav/
+        run: node tools/build.mjs
+      - name: No robot below the baseline
+        run: node tools/pipeline.mjs --check
+      - name: Pipeline tests (status, regression gate)
+        run: node --test tests/pipeline*.test.mjs
+
   arena:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

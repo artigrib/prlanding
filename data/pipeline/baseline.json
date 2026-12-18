@@ -1,0 +1,229 @@
+{
+  "$comment": "Stages each robot has reached and may not lose (tools/pipeline.mjs --check). Raise with node tools/pipeline.mjs --update-baseline; lowering is a hand edit with a reason in docs/pipeline/status.md.",
+  "robots": {
+    "so101": {
+      "card": true,
+      "model": true,
+      "components": true,
+      "plan": true,
+      "guide": true,
+      "sim": "S3"
+    },
+    "lekiwi": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "xle": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "duck": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "hand": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "otto": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "spot": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "sawppy": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "thor": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "exomy": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "so102": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "aira": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "parol6": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "bhl": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "osr": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "stackchan": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "svrn": {
+      "card": true,
+      "model": true,
+      "components": true,
+      "plan": true,
+      "guide": false,
+      "sim": "arena"
+    },
+    "vert150": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "arena"
+    },
+    "orca": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "sesame": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "koch": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "uc2": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "sidekick": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "poseidon": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "rc128": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "zcar2": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "lizard": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    },
+    "openflexure": {
+      "card": true,
+      "model": true,
+      "components": false,
+      "plan": false,
+      "guide": false,
+      "sim": "S0"
+    }
+  }
+}
