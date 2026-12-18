@@ -1,0 +1,35 @@
+{
+  "_doc": "Actuator presets for cad2mjcf.py. torque: stall torque at the kit's supply voltage [N m] -> forcerange; kp [N m/rad], kv [N m s/rad] on the actuator (kv * timestep <= armature / 2); damping, armature [kg m2], frictionloss [N m] go on the joint; mass: one servo [kg], used by joint rules that name the servo part. Sources in 'ref'.",
+  "sts3215": {
+    "torque": 2.94, "kp": 998.22, "kv": 2.731, "damping": 0.6, "armature": 0.028, "frictionloss": 0.052, "mass": 0.055,
+    "ref": "MuJoCo Menagerie robotstudio_so101 (sim/so101/model/so101.xml), Feetech STS3215 12 V 30 kg cm"
+  },
+  "sts3215_7v": {
+    "torque": 1.92, "kp": 650, "kv": 1.8, "damping": 0.6, "armature": 0.028, "frictionloss": 0.052, "mass": 0.055,
+    "ref": "Feetech STS3215 7.4 V 19.5 kg cm, gains scaled from the 12 V preset"
+  },
+  "xl430": {
+    "torque": 1.4, "kp": 30, "kv": 0.6, "damping": 0.4, "armature": 0.012, "frictionloss": 0.04, "mass": 0.0577,
+    "ref": "ROBOTIS XL430-W250-T e-Manual: stall torque 1.4 N m at 11.1 V, 57.2 g"
+  },
+  "xl330_m288": {
+    "torque": 0.52, "kp": 12, "kv": 0.2, "damping": 0.1, "armature": 0.004, "frictionloss": 0.015, "mass": 0.018,
+    "ref": "ROBOTIS XL330-M288-T e-Manual: stall torque 0.52 N m at 5 V, 18 g"
+  },
+  "xl330_m077": {
+    "torque": 0.215, "kp": 5, "kv": 0.08, "damping": 0.05, "armature": 0.002, "frictionloss": 0.01, "mass": 0.018,
+    "ref": "ROBOTIS XL330-M077-T e-Manual: stall torque 0.215 N m at 5 V, 18 g"
+  },
+  "scs0009": {
+    "torque": 0.23, "kp": 4, "kv": 0.05, "damping": 0.03, "armature": 0.0015, "frictionloss": 0.008, "mass": 0.0135,
+    "ref": "Feetech SCS0009: 2.3 kg cm at 6 V, 13.5 g"
+  },
+  "stepper": {
+    "torque": 5.0, "kp": 200, "kv": 4, "damping": 1.0, "armature": 0.05, "frictionloss": 0.1, "mass": 0.35,
+    "ref": "NEMA 17 stepper behind a reduction; set torque per joint (motor holding torque x gear ratio x 0.5 margin)"
+  },
+  "linear": {
+    "torque": 20, "kp": 400, "kv": 4, "damping": 2, "armature": 0.02, "frictionloss": 0.2, "mass": 0.0,
+    "ref": "Generic slide drive (rack, lead screw): torque is force [N]; set per joint"
+  }
+}

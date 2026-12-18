@@ -22,3 +22,11 @@ Owners of these paths: no area of the pipeline plan; the changes keep behaviour 
   `page` block of `data/components/so101.json` / `svrn.json`, and `assets/plan/plan-page.mjs` generates the page for
   every map. In `tools/build.mjs` the CONTENT list gets one plan entry per map and `contentPage()` accepts a generated
   source (`gen`, `from`) besides a tools/content file. Output of both pages is unchanged except `data-robot="so101"`.
+
+## 2026-12-18 · F1 (arm models) · shared CAD → MJCF converter
+
+- New: `tools/robots-cad/cad2mjcf.py`, `servos.json`, `check-model.mjs`, `test_cad2mjcf.py`, `requirements-sim.txt`,
+  `CAD2MJCF.md` (F1 owns the converter per the plan; F2 and F3 use it with their own `<id>-joints.json`).
+- `.github/workflows/robots-cad.yml` (new file, A's `site-tests.yml` untouched): the converter self-test, only on
+  changes in `tools/robots-cad/**` and `sim/core/**`.
+- `docs/pipeline/sim-models.md` (E): one paragraph linking the converter doc. No change to the contract.

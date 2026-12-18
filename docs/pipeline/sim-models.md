@@ -17,6 +17,9 @@
 
 Код движка менять не нужно: всё, что отличает робота, лежит в `meta.json`.
 
+Модели роботов каталога строятся из CAD автора конвертером `tools/robots-cad/cad2mjcf.py` по файлу правил
+`tools/robots-cad/<id>-joints.json`, а не руками: `tools/robots-cad/CAD2MJCF.md`.
+
 ## Контракт `meta.json` (версия 1)
 
 Схема: `sim/models/_schema/meta.schema.json`. Проверка, которую выполняют движок и тесты: `sim/core/meta.js`
