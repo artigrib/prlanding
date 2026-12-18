@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "sawppy-extrusions-15mm",
+ "name": "Aluminium extrusion 15 mm slot 3 (HFS3), Sawppy cut list",
+ "name_cs": "Hliníkový profil 15 mm, drážka 3 (HFS3), řezy pro Sawppy",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 45,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate from the project budget ($45 for Misumi cut-to-length). Cuts: 4× 385, 4× 245, 1× 238, 2× 182, 2× 161, 2× 122, 2× 117 mm.",
+   "note_cs": "Náš odhad podle rozpočtu projektu (45 $ za řezání u Misumi). Řezy: 4× 385, 4× 245, 1× 238, 2× 182, 2× 161, 2× 122, 2× 117 mm."
+  }
+ ]
+}
