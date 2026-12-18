@@ -1,0 +1,473 @@
+{
+ "meta": {
+  "robot": "uc2",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "source": "Parts from the UC2 simple smartphone microscope guide (mechanical/Readme.md). Magnetladen listing opened 2026-12-18; optics and screws are estimates. We are not a seller: users buy directly from suppliers.",
+  "license": {
+   "hw": "CERN-OHL-1.2",
+   "sw": "MIT",
+   "status": "verified",
+   "checked": "2026-11-01",
+   "sources": [
+    "https://github.com/openUC2/UC2-GIT/blob/afc9de36f27d5a387e6b9ef1d85ae0cf33b4d3d6/License.md"
+   ]
+  },
+  "project": {
+   "name": "UC2 simple smartphone microscope",
+   "author": "openUC2 (B. Diederich a kol.)",
+   "url": "https://github.com/openUC2/UC2-GIT",
+   "licence": "CERN-OHL-1.2 (hardware), MIT (software)"
+  }
+ },
+ "suppliers": {
+  "magnetladen": {
+   "name": "Magnetladen",
+   "country": "DE",
+   "url": "https://www.magnetladen.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    5,
+    15
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Prices include German VAT, plus shipping; the shipping rate to Czechia is on a separate page we did not check (range is our estimate).",
+   "shipping_note_cs": "Ceny s německou DPH, plus doprava; sazbu do Česka uvádí samostatná stránka, kterou jsme neověřili (rozpětí je náš odhad).",
+   "eta_days_estimate": [
+    3,
+    8
+   ]
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [
+   "Objective for 160 mm tube length (finite), not infinity-corrected; the authors suggest 10×, NA 0.25.",
+   "32–36 ball magnets 5 mm hold the cubes on the baseplates.",
+   "The M3 × 30 screw and nut near the sample must be non-magnetic."
+  ],
+  "rules_cs": [
+   "Objektiv pro tubus 160 mm (konečná délka), ne korekce na nekonečno; autoři doporučují 10×, NA 0,25.",
+   "32–36 kuličkových magnetů 5 mm drží kostky na základních deskách.",
+   "Šroub M3 × 30 a matice u vzorku musí být nemagnetické."
+  ],
+  "how_to_verify": [
+   "Objective: '160' and '0.25' printed on the barrel.",
+   "Magnets: balls, 5 mm (not discs)."
+  ],
+  "how_to_verify_cs": [
+   "Objektiv: na tubusu je „160“ a „0.25“.",
+   "Magnety: kuličky 5 mm (ne disky)."
+  ]
+ },
+ "configs": {
+  "mechanical": {
+   "name": "Smartphone microscope (mechanical)",
+   "name_cs": "Mikroskop pro telefon (mechanický)",
+   "print_units": 1,
+   "print_grams": 300,
+   "lines": [
+    {
+     "component": "uc2.magnets",
+     "qty": 36,
+     "source": "magnetladen"
+    },
+    {
+     "component": "uc2.objective",
+     "qty": 1,
+     "source": "aliexpress"
+    },
+    {
+     "component": "uc2.eyepiece",
+     "qty": 1,
+     "source": "aliexpress"
+    },
+    {
+     "component": "uc2.mirror",
+     "qty": 1,
+     "source": "aliexpress"
+    },
+    {
+     "component": "uc2.screws",
+     "qty": 1,
+     "source": "aliexpress"
+    }
+   ],
+   "desc": "The authors' simple smartphone microscope: no electronics, your phone is the camera.",
+   "desc_cs": "Jednoduchý mikroskop pro telefon podle autorů: bez elektroniky, kamerou je váš telefon."
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://github.com/openUC2/UC2-GIT/tree/master/APPLICATIONS/APP_SIMPLE-Smartphone_Microscope/mechanical",
+   "note": "8 baseplates, Z-stage, sample holder, 2 mirror cubes, eyepiece cube, 2 empty cubes; the grams are our estimate.",
+   "note_cs": "8 základních desek, Z-stage, držák vzorku, 2 kostky se zrcadly, kostka okuláru, 2 prázdné kostky; gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    25,
+    60
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed cubes and baseplates (estimate)",
+   "line_name_cs": "Tištěné kostky a základní desky (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "hex",
+   "name": "2.5 mm hex key for M3 DIN 912",
+   "name_cs": "Imbus 2,5 mm na M3 DIN 912",
+   "required": true
+  },
+  {
+   "id": "phone",
+   "name": "A smartphone (the camera of the microscope)",
+   "name_cs": "Chytrý telefon (kamera mikroskopu)",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer (PLA)",
+   "name_cs": "3D tiskárna (PLA)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "tools_note": "No software: the phone's own camera app is enough.",
+ "tools_note_cs": "Software není potřeba: stačí aplikace fotoaparátu v telefonu.",
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://github.com/openUC2/UC2-GIT/tree/master/APPLICATIONS/APP_SIMPLE-Smartphone_Microscope/mechanical",
+   "en": "https://github.com/openUC2/UC2-GIT/tree/master/APPLICATIONS/APP_SIMPLE-Smartphone_Microscope/mechanical"
+  },
+  "guide_label": "UC2 simple smartphone microscope (GitHub)",
+  "printer_h_per_unit": 15,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing cubes and baseplates",
+    "name_cs": "Tisk kostek a základních desek",
+    "h_per_unit": [
+     0.5,
+     1
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Magnets and screws into the cubes",
+    "name_cs": "Magnety a šrouby do kostek",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Optics: mirrors, objective, eyepiece; alignment",
+    "name_cs": "Optika: zrcátka, objektiv, okulár; seřízení",
+    "h": [
+     0.5,
+     1.5
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "optics",
+   "name": "Objective and eyepiece",
+   "name_cs": "Objektiv a okulár",
+   "needed_for_wizard": true,
+   "components": [
+    "uc2.objective",
+    "uc2.eyepiece"
+   ],
+   "link": {
+    "url": "https://github.com/openUC2/UC2-GIT/tree/master/APPLICATIONS/APP_SIMPLE-Smartphone_Microscope/mechanical",
+    "label": "UC2 guide",
+    "label_cs": "návod UC2"
+   }
+  },
+  {
+   "id": "magnets",
+   "name": "36 ball magnets",
+   "name_cs": "36 kuličkových magnetů",
+   "needed_for_wizard": true,
+   "components": [
+    "uc2.magnets"
+   ],
+   "link": {
+    "url": "https://github.com/openUC2/UC2-GIT/tree/master/APPLICATIONS/APP_SIMPLE-Smartphone_Microscope/mechanical",
+    "label": "UC2 guide",
+    "label_cs": "návod UC2"
+   }
+  },
+  {
+   "id": "small",
+   "name": "Mirrors and screws",
+   "name_cs": "Zrcátka a šrouby",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://github.com/openUC2/UC2-GIT/tree/master/APPLICATIONS/APP_SIMPLE-Smartphone_Microscope/mechanical",
+    "label": "UC2 guide",
+    "label_cs": "návod UC2"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "estimates",
+   "level": "verify",
+   "title": "Optics and screws are estimates",
+   "title_cs": "Optika a šrouby jsou odhad",
+   "text": "The UC2 guide links AliExpress and Amazon listings that we could not open from our checker. The objective, eyepiece, mirrors and screws are our estimates; the authors give about 65 € for the whole setup.",
+   "text_cs": "Návod UC2 odkazuje na inzeráty na AliExpressu a Amazonu, které se nám otevřít nepodařilo. Objektiv, okulár, zrcátka a šrouby jsou náš odhad; autoři uvádějí zhruba 65 € za celou sestavu.",
+   "sources": [
+    {
+     "label": "UC2 simple smartphone microscope",
+     "url": "https://github.com/openUC2/UC2-GIT/tree/master/APPLICATIONS/APP_SIMPLE-Smartphone_Microscope/mechanical",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "kit",
+   "level": "info",
+   "title": "Ready-made kit",
+   "title_cs": "Hotová stavebnice",
+   "text": "openUC2 GmbH sells injection-moulded cube kits (e.g. the CoreBox) that include a finite objective, eyepiece and smartphone holder. We did not compare them line by line.",
+   "text_cs": "openUC2 GmbH prodává stavebnice se vstřikovanými kostkami (např. CoreBox), které obsahují objektiv, okulár a držák telefonu. Řádek po řádku je neporovnáváme.",
+   "sources": [
+    {
+     "label": "openUC2 CoreBox",
+     "url": "https://openuc2-gmbh.odoo.com/shop/kit-core-cor-25-02-discovery-corebox-1556",
+     "checked": "2026-12-18"
+    }
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "uc2.magnets",
+   "name": "Ball magnet 5 mm, N42, nickel-plated",
+   "name_cs": "Kuličkový magnet 5 mm, N42, niklovaný",
+   "specs": {
+    "diameter": "5 mm",
+    "grade": "N42",
+    "coating": "nickel"
+   },
+   "sources": [
+    {
+     "id": "magnetladen",
+     "supplier": "magnetladen",
+     "label": "Magnetladen",
+     "url": "https://www.magnetladen.de/kugelmagnet-5-mm-n42-nickel/",
+     "price": 0.47,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Not shown on the page",
+     "eta_days": [
+      3,
+      8
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "0.47 € each up to 49 pcs, 0.43 € from 50, 0.39 € from 100 (incl. VAT).",
+     "note_cs": "0,47 € za kus do 49 ks, 0,43 € od 50, 0,39 € od 100 (s DPH)."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Hold the cubes on the baseplates",
+   "role_cs": "Drží kostky na základních deskách",
+   "part": "ball-magnet-5mm-n42"
+  },
+  {
+   "id": "uc2.objective",
+   "name": "Microscope objective 10×, NA 0.25, finite (160 mm), RMS thread",
+   "name_cs": "Objektiv mikroskopu 10×, NA 0,25, pro tubus 160 mm, závit RMS",
+   "specs": {
+    "magnification": "10×",
+    "na": "0.25",
+    "tube_length": "160 mm"
+   },
+   "sources": [
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (search, estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 12,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate; the UC2 guide links an AliExpress listing (about 11 € when the authors wrote it). Check: 10×, NA 0.25, 160 mm tube length.",
+     "note_cs": "Náš odhad; návod UC2 odkazuje na inzerát na AliExpressu (v době psaní zhruba 11 €). Ověřte: 10×, NA 0,25, tubus 160 mm."
+    }
+   ],
+   "group": "Optics",
+   "role": "Objective in the Z-stage",
+   "role_cs": "Objektiv v zaostřovací kostce",
+   "part": "objective-10x-025-din160"
+  },
+  {
+   "id": "uc2.eyepiece",
+   "name": "Microscope eyepiece 20× (23.2 mm barrel)",
+   "name_cs": "Okulár mikroskopu 20× (průměr 23,2 mm)",
+   "specs": {
+    "magnification": "20×"
+   },
+   "sources": [
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (search, estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 15,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate; the UC2 guide links an AliExpress listing (about 23 € when the authors wrote it). Check the barrel diameter against the eyepiece cube.",
+     "note_cs": "Náš odhad; návod UC2 odkazuje na inzerát na AliExpressu (v době psaní zhruba 23 €). Průměr ověřte podle kostky okuláru."
+    }
+   ],
+   "group": "Optics",
+   "role": "Eyepiece under the phone holder",
+   "role_cs": "Okulár pod držákem telefonu",
+   "part": "eyepiece-20x"
+  },
+  {
+   "id": "uc2.mirror",
+   "name": "Small mirror tiles 30 × 30 mm (self-adhesive, pack)",
+   "name_cs": "Malá zrcátka 30 × 30 mm (samolepicí, balení)",
+   "sources": [
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (search, estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 4,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate for a pack; craft-shop mirror mosaic tiles work (the guide uses Rayher mosaic mirrors).",
+     "note_cs": "Náš odhad za balení; poslouží zrcadlová mozaika z hobby obchodu (návod používá mozaiku Rayher)."
+    }
+   ],
+   "group": "Optics",
+   "role": "Two 45° mirrors",
+   "role_cs": "Dvě zrcátka pod 45°",
+   "part": "mirror-30x30-mm"
+  },
+  {
+   "id": "uc2.screws",
+   "name": "UC2 screws (estimate): M3 × 12 DIN 912 ×56, M3 × 8 DIN 912 ×7, M3 × 30 + nut, non-magnetic",
+   "name_cs": "Šrouby UC2 (odhad): M3 × 12 DIN 912 ×56, M3 × 8 DIN 912 ×7, M3 × 30 + matice, nemagnetické",
+   "sources": [
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (search, estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 6,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate; any hardware store has DIN 912 M3 screws. The M3 × 30 and its nut must be non-magnetic (stainless A2 or brass).",
+     "note_cs": "Náš odhad; šrouby M3 DIN 912 má každé železářství. M3 × 30 a matice musí být nemagnetické (nerez A2 nebo mosaz)."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Cube and Z-stage screws",
+   "role_cs": "Šrouby kostek a zaostřovací kostky",
+   "part": "uc2-screws-m3"
+  }
+ ]
+}

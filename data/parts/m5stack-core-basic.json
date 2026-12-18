@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "m5stack-core-basic",
+ "name": "M5Stack Core Basic V2.7 (ESP32)",
+ "name_cs": "M5Stack Core Basic V2.7 (ESP32)",
+ "specs": {
+  "mcu": "ESP32",
+  "display": "2.0″ 320 × 240",
+  "sku": "M5Stack K001-V27"
+ },
+ "sources": [
+  {
+   "id": "botland_cz",
+   "supplier": "botland_cz",
+   "label": "Botland CZ",
+   "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+   "price": 1078,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (from an incoming delivery)",
+   "eta_days": [
+    2,
+    6
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

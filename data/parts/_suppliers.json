@@ -247,6 +247,142 @@
     25
    ],
    "shipping_status": "estimate"
+  },
+  "botland_cz": {
+   "name": "Botland CZ",
+   "country": "PL (CZ shop)",
+   "url": "https://botland.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    3.1,
+    6.7
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "From 75 CZK (Balík Do balíkovny, 2–4 days) to 162 CZK (cash on delivery); free from 2 000 CZK. Prices in CZK with Czech VAT; sells to private customers.",
+   "shipping_note_cs": "Od 75 Kč (Balík Do balíkovny, 2–4 dny) do 162 Kč (dobírka); od 2 000 Kč zdarma. Ceny v Kč s českou DPH; prodává i soukromým zákazníkům.",
+   "shipping_source": {
+    "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    6
+   ]
+  },
+  "ampul": {
+   "name": "AMPUL (Šumperk)",
+   "country": "CZ",
+   "url": "https://ampul.eu/",
+   "vat": "cz",
+   "shipping_eur": [
+    2.05,
+    3.69
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "GLS parcel locker from 2.05 €, home delivery from 3.69 € (prices on the product page, without VAT).",
+   "shipping_note_cs": "GLS do výdejního boxu od 2,05 €, na adresu od 3,69 € (ceny na stránce produktu, bez DPH).",
+   "shipping_source": {
+    "url": "https://ampul.eu/en/battery/3182-li-pol-battery-400mah-37v-582728",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "jlcpcb": {
+   "name": "JLCPCB (PCB fabrication)",
+   "country": "CN",
+   "url": "https://jlcpcb.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    5,
+    25
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    10,
+    25
+   ],
+   "shipping_note": "Our estimate: price depends on the shipping method chosen at checkout.",
+   "shipping_note_cs": "Náš odhad: cena závisí na způsobu dopravy zvoleném v pokladně."
+  },
+  "taulab": {
+   "name": "TauLab (UK)",
+   "country": "UK",
+   "url": "https://taulab.eu/",
+   "vat": "non_eu",
+   "shipping_eur": [
+    10,
+    25
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    5,
+    15
+   ],
+   "dispatch_days": [
+    1,
+    3
+   ],
+   "dispatch_note": "Typically shipped within 3 business days of purchase (shop terms).",
+   "shipping_note": "Ships from the UK. Prices on the site are without tax; for EU orders up to £135 the shop may offer pre-paid VAT at checkout, otherwise the buyer pays Czech import VAT (21 %) and any handling fee on delivery. Shipping cost is shown only at checkout: the range is our estimate.",
+   "shipping_note_cs": "Posílá z Velké Británie. Ceny na webu jsou bez daně; u objednávek do EU do 135 £ může pokladna nabídnout předplacenou DPH, jinak kupující zaplatí při doručení českou dovozní DPH (21 %) a případný poplatek přepravce. Cenu dopravy ukáže až pokladna: rozpětí je náš odhad.",
+   "shipping_source": {
+    "url": "https://taulab.eu/content/3-terms-and-conditions",
+    "checked": "2026-12-18"
+   }
+  },
+  "rs_cz": {
+   "name": "RS Components CZ",
+   "country": "CZ",
+   "url": "https://cz.rs-online.com/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    5
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Free delivery over 1 650 CZK; the cost for smaller orders is not on the product page (range is our estimate).",
+   "shipping_note_cs": "Doprava zdarma nad 1 650 Kč; cenu u menších objednávek stránka produktu neuvádí (rozpětí je náš odhad).",
+   "eta_days_estimate": [
+    1,
+    5
+   ]
+  },
+  "leeco": {
+   "name": "The Lee Company (quote)",
+   "country": "US/EU distributors",
+   "url": "https://www.theleeco.com/",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    30
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Lee pumps are sold on request through Lee's sales offices and distributors; price, shipping and VAT come with the quote. Range is our estimate.",
+   "shipping_note_cs": "Pumpy Lee se prodávají na poptávku přes obchodní zastoupení a distributory Lee; cenu, dopravu a DPH uvede nabídka. Rozpětí je náš odhad.",
+   "eta_days_estimate": [
+    10,
+    40
+   ]
+  },
+  "magnetladen": {
+   "name": "Magnetladen",
+   "country": "DE",
+   "url": "https://www.magnetladen.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    5,
+    15
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Prices include German VAT, plus shipping; the shipping rate to Czechia is on a separate page we did not check (range is our estimate).",
+   "shipping_note_cs": "Ceny s německou DPH, plus doprava; sazbu do Česka uvádí samostatná stránka, kterou jsme neověřili (rozpětí je náš odhad).",
+   "eta_days_estimate": [
+    3,
+    8
+   ]
   }
  }
 }

@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lipo-1s-400mah",
+ "name": "Li-Pol battery 3.7 V 400 mAh, with protection",
+ "name_cs": "Akumulátor Li-Pol 3,7 V 400 mAh s ochranou",
+ "specs": {
+  "voltage": "3.7 V",
+  "capacity": "400 mAh",
+  "size": "28 × 27 × 5.8 mm, 8 g"
+ },
+ "sources": [
+  {
+   "id": "ampul",
+   "supplier": "ampul",
+   "label": "AMPUL",
+   "url": "https://ampul.eu/en/battery/3182-li-pol-battery-400mah-37v-582728",
+   "price": 5.82,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": [
+    2,
+    5
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "The page shows 4.81 € without VAT (5.82 € with 21 % VAT). Its text says JST-2P, its data sheet says no connector: Stack-chan needs a PH 2.0 2-pin plug, so be ready to fit one.",
+   "note_cs": "Stránka uvádí 4,81 € bez DPH (5,82 € s 21% DPH). Text zmiňuje JST-2P, datový list žádný konektor: Stack-chan potřebuje konektor PH 2,0 se 2 piny, počítejte s jeho osazením."
+  }
+ ]
+}

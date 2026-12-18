@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "n20-gearmotor-6v",
+ "name": "N20 gearmotor 6 V (choose one rpm for both)",
+ "name_cs": "Převodový motor N20, 6 V (pro oba stejné otáčky)",
+ "specs": {
+  "voltage": "6 V nominal; the shop says it runs smoothly at 8.4 V (2S)",
+  "variants": "1000 / 600 / 500 / 300 / 200 rpm",
+  "shaft": "3 × 10 mm D"
+ },
+ "sources": [
+  {
+   "id": "fls",
+   "supplier": "fls",
+   "label": "FLS Battlebots",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/engines/n20-dc-motor-with-6-v-gearbox",
+   "price": 4.16,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (1 pcs)",
+   "eta_days": [
+    2,
+    4
+   ],
+   "checked": "2026-12-15",
+   "status": "verified",
+   "recommend": true,
+   "note": "Select the rpm (1000, 600, 500, 300 or 200): the same for both motors. Stock was 1 pc on the checked date: ask the shop or buy the second elsewhere.",
+   "note_cs": "Vyberte otáčky (1000, 600, 500, 300 nebo 200), pro oba motory stejné. V den kontroly byl skladem 1 ks: zeptejte se obchodu, nebo druhý kupte jinde."
+  }
+ ]
+}

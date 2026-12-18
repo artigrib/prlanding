@@ -1,0 +1,26 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "sidekick-pcb",
+ "name": "Sidekick PCB (fabricated from the project files)",
+ "name_cs": "Deska plošných spojů Sidekick (výroba podle souborů projektu)",
+ "sources": [
+  {
+   "id": "jlcpcb",
+   "supplier": "jlcpcb",
+   "label": "JLCPCB (5 bare boards)",
+   "url": "https://jlcpcb.com/",
+   "price": 10,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate for the smallest order of bare boards from the project’s PCB files; you solder the parts yourself.",
+   "note_cs": "Náš odhad pro nejmenší objednávku neosazených desek ze souborů projektu; součástky si osadíte sami."
+  }
+ ]
+}
