@@ -351,6 +351,20 @@ def load_urdf(rules, src):
     root = ET.fromstring(text)
     links = {l.get('name'): l for l in root.findall('link')}
     joints = root.findall('joint')
+    # a floating/planar joint from the root ("world" -> chassis): dropped, its child becomes the root and
+    # rules "free" makes it the freejoint ("free.height" puts the robot on the floor)
+    children_of = {}
+    for j in joints:
+        children_of.setdefault(j.find('parent').get('link'), []).append(j)
+    has_parent = {j.find('child').get('link') for j in joints}
+    for j in list(joints):
+        if j.get('type') in ('floating', 'planar'):
+            par = j.find('parent').get('link')
+            if par in has_parent:
+                raise RulesError(f'joint {j.get("name")}: a {j.get("type")} joint is supported only from the root link')
+            joints.remove(j)
+            if len(children_of[par]) == 1 and links[par].find('visual') is None:
+                del links[par]
     parent_joint = {j.find('child').get('link'): j for j in joints}
     world, owner = {}, {}
 
@@ -373,12 +387,21 @@ def load_urdf(rules, src):
             mesh = vis.find('geometry/mesh')
             if mesh is None:
                 continue
-            fn = re.sub(r'^package://[^/]+/', '', mesh.get('filename'))
-            f = os.path.join(base, fn)
-            if not os.path.exists(f) and fn.startswith('file://'):
-                f = fn[7:]
-            if not os.path.exists(f):      # ROS packages: urdf/ and meshes/ side by side under the package root
-                f = os.path.join(base, '..', fn)
+            fn = mesh.get('filename')
+            if fn.startswith('file://'):
+                fn = fn[7:]
+            rels = [fn]
+            if fn.startswith('package://'):
+                # package://name/meshes/x.stl (ROS), package:///x.stl (empty name, onshape-to-robot),
+                # package://../meshes/x.stl: with and without the package name, against the folders below
+                rest = fn[len('package://'):].lstrip('/')
+                rels = [rest] + ([rest.split('/', 1)[1]] if '/' in rest and not rest.startswith('..') else [])
+            # next to the URDF; its assets/ (onshape-to-robot); ROS packages: urdf/ and meshes/ under the package root
+            tries = [r for r in rels if os.path.isabs(r)] + [os.path.join(d, r) for r in rels if not os.path.isabs(r)
+                                                            for d in (base, os.path.join(base, 'assets'), os.path.join(base, '..'))]
+            f = next((t for t in tries if os.path.exists(t)), tries[0])
+            if not os.path.exists(f):
+                raise RulesError(f'mesh {mesh.get("filename")} of link {name}: not found (tried {", ".join(tries)})')
             if f.lower().endswith('.stl'):
                 V, F = read_stl(f)
             else:          # Collada, OBJ, ...: through trimesh (pip install trimesh pycollada)
@@ -404,14 +427,18 @@ def load_urdf(rules, src):
         ax = j.find('axis')
         a = np.array([float(v) for v in (ax.get('xyz') if ax is not None else '1 0 0').split()])
         lim = j.find('limit')
-        if typ == 'continuous' or lim is None:
+        if typ == 'continuous':
+            rng = None      # a wheel spins freely; any other continuous joint takes its range from the rules
+        elif lim is None:
             rng = [-180, 180]
         else:
             lo, hi = float(lim.get('lower', 0)), float(lim.get('upper', 0))
             rng = [math.degrees(lo), math.degrees(hi)] if typ == 'revolute' else [lo, hi]
         e = {'name': j.get('name'), 'urdf': j.get('name'), 'parent': own(j.find('parent').get('link')), 'child': child,
              'type': 'slide' if typ == 'prismatic' else 'hinge', 'axis': (M[:3, :3] @ a).tolist(),
-             'pos': M[:3, 3].tolist(), 'range': rng}
+             'pos': M[:3, 3].tolist()}
+        if rng is not None:
+            e['range'] = rng
         if lim is not None and lim.get('effort'):
             e['effort'] = float(lim.get('effort'))
         mim = j.find('mimic')
@@ -867,8 +894,10 @@ def build(rules, parts, out, presets=None, inertials=None):
     for j in joints:
         if j.get('passive') and (j.get('servo') or j.get('follow')):
             raise RulesError(f'joint {j["name"]}: passive joints have no servo and follow nothing')
-        if j.get('wheel') and (j.get('wheel') not in ('left', 'right') or j.get('servo') or j.get('follow') or j.get('passive')):
-            raise RulesError(f'joint {j["name"]}: "wheel" is "left" or "right", without servo/follow/passive')
+        if j.get('wheel') and (not isinstance(j['wheel'], str) or j.get('servo') or j.get('follow') or j.get('passive')):
+            raise RulesError(f'joint {j["name"]}: "wheel" is "left", "right" or another group id, without servo/follow/passive')
+        if j.get('omni', False) is not False and not j.get('wheel'):
+            raise RulesError(f'joint {j["name"]}: "omni" is for drive wheels ("wheel")')
         if j.get('steer') and not j.get('servo'):
             raise RulesError(f'joint {j["name"]}: a steering joint needs a servo')
         if 'range' not in j and not j.get('wheel'):
@@ -878,6 +907,22 @@ def build(rules, parts, out, presets=None, inertials=None):
         if 'label' not in j and not (j.get('passive') or j.get('follow') or j.get('wheel') or j.get('steer')):
             raise RulesError(f'joint {j["name"]}: needs a label {{cs, en}}')
     servo = {l: (None if j.get('passive') else servo_of(j, presets)) for l, j in joint_of.items()}
+    # omni wheels: the axle is driven, a child body with two free hinges in the wheel plane carries a collision
+    # sphere of the wheel radius (the usual MuJoCo stand-in for the rollers, which are not modelled)
+    omni = {}
+    for l, j in joint_of.items():
+        if j.get('omni', False) is not False:      # true or {"radius": mm, "damping": …}
+            o = j['omni'] if isinstance(j['omni'], dict) else {}
+            a = np.asarray(axis[l], float)
+            a = a / np.linalg.norm(a)
+            if 'radius' in o:
+                r = float(o['radius']) * scale
+            else:
+                V = np.concatenate([p.V for p in parts if p.link == l]) - anchor[l]
+                r = float(np.max(np.linalg.norm(V - np.outer(V @ a, a), axis=1)))
+            e1 = np.cross(a, [1, 0, 0] if abs(a[0]) < 0.9 else [0, 1, 0])
+            e1 /= np.linalg.norm(e1)
+            omni[l] = (r, e1, np.cross(a, e1), float(o.get('damping', 0.0005)))
     ts = rules.get('timestep', 0.002)
     for l, s in servo.items():
         # once forcerange clips the actuator force, its kv acts explicitly: kv * dt must stay well below the
@@ -938,8 +983,17 @@ def build(rules, parts, out, presets=None, inertials=None):
             xml.append(f'{pad}  <joint {attrs}/>')
         for name, mat, coll in geoms[l]:
             xml.append(f'{pad}  <geom class="visual" mesh="{name}" material="{mat}"/>')
-            if coll and not rules.get('nocollide', {}).get(l):
+            if coll and not rules.get('nocollide', {}).get(l) and l not in omni:
                 xml.append(f'{pad}  <geom class="collision" mesh="{name}"/>')
+        if l in omni:
+            r, e1, e2, dmp = omni[l]
+            n = joint_of[l]['name']
+            xml.append(f'{pad}  <body name="{l}_rollers">')
+            xml.append(f'{pad}    <inertial pos="0 0 0" mass="0.001" diaginertia="1e-7 1e-7 1e-7"/>')
+            xml.append(f'{pad}    <joint name="{n}_roll1" type="hinge" axis="{fmt(e1)}" damping="{fmt(dmp)}" armature="0.0001"/>')
+            xml.append(f'{pad}    <joint name="{n}_roll2" type="hinge" axis="{fmt(e2)}" damping="{fmt(dmp)}" armature="0.0001"/>')
+            xml.append(f'{pad}    <geom class="collision" type="sphere" size="{fmt(r)}"/>')
+            xml.append(f'{pad}  </body>')
         for c in children[l]:
             body(c, depth + 1, anchor[l])
         xml.append(f'{pad}</body>')
@@ -988,7 +1042,8 @@ def build(rules, parts, out, presets=None, inertials=None):
     qpos = []
     if rules.get('free'):
         qpos += [0, 0, float(rules['free'].get('height', 0)), 1, 0, 0, 0]
-    qpos += [home(joint_of[l]) for l in order]
+    for l in order:
+        qpos += [home(joint_of[l])] + ([0.0, 0.0] if l in omni else [])
     ctrl = [home(joint_of[l]) for l in acts] + [0.0] * len(wheels)
     xml.append('  <keyframe>')
     xml.append(f'    <key name="home" qpos="{fmt(qpos)}"' + (f' ctrl="{fmt(ctrl)}"' if ctrl else '') + '/>')
@@ -1028,6 +1083,17 @@ def build(rules, parts, out, presets=None, inertials=None):
         drive = {'left': [joint_of[l]['name'] for l in wheels if joint_of[l]['wheel'] == 'left'],
                  'right': [joint_of[l]['name'] for l in wheels if joint_of[l]['wheel'] == 'right'],
                  'speed': float(rules.get('drive', {}).get('speed', 10))}
+        other = {}
+        for l in wheels:
+            if joint_of[l]['wheel'] not in ('left', 'right'):
+                other.setdefault(joint_of[l]['wheel'], []).append(joint_of[l]['name'])
+        for k in ('left', 'right'):
+            if not drive[k] and other:
+                del drive[k]
+        if other:
+            drive['wheels'] = other        # other wheel groups by id, e.g. the three wheels of a kiwi base
+        if omni:
+            drive['omni'] = [joint_of[l]['name'] for l in order if l in omni]
         steer = [l for l in acts if joint_of[l].get('steer')]
         if steer:
             mx = rules.get('drive', {}).get('steer_max')
@@ -1066,6 +1132,103 @@ def build(rules, parts, out, presets=None, inertials=None):
     return summary
 
 
+def build_mjcf(rules, src, out):
+    """source.mjcf: the authors' own MJCF, exported from their CAD (e.g. onshape-to-robot), kept as it is
+    (closed linkages, ball joints, equality constraints the converter does not model) with its meshes simplified
+    to .msh, parts in rules.drop left out, a floor added and the model placed by rules.place
+    ({"pos": [..] m, "euler": [..] deg}); meta.json, NOTICE.txt and LICENSE as for CAD input."""
+    import xml.etree.ElementTree as ET
+    rid, srcd = rules['id'], rules['source']
+    path = os.path.join(src, srcd['mjcf'])
+    root = ET.parse(path).getroot()
+    comp = root.find('compiler')
+    meshdir = os.path.join(os.path.dirname(path), comp.get('meshdir', '') if comp is not None else '')
+    if comp is not None:
+        comp.set('meshdir', 'meshes')
+    drop = rules.get('drop', [])
+    budget = rules.get('mesh', {}).get('faces', 1500)
+    os.makedirs(os.path.join(out, 'meshes'), exist_ok=True)
+    for f in os.listdir(os.path.join(out, 'meshes')):
+        os.remove(os.path.join(out, 'meshes', f))
+    dropped, files, faces = set(), {'robot.xml': 'robot.xml'}, 0
+    for asset in root.findall('asset'):
+        for mesh in list(asset.findall('mesh')):
+            name = mesh.get('name') or os.path.splitext(os.path.basename(mesh.get('file')))[0]
+            if any(re.search(x, name, re.I) for x in drop):
+                asset.remove(mesh)
+                dropped.add(name)
+                continue
+            V, F = read_stl(os.path.join(meshdir, mesh.get('file')))
+            sc = np.array([float(x) for x in mesh.get('scale', '1 1 1').split()])
+            V, F = weld(V * sc, F, 1e-7)
+            V, F = simplify(V, F, budget)
+            fn = re.sub(r'[^A-Za-z0-9_.-]+', '_', name)[:60] + '.msh'
+            write_msh(os.path.join(out, 'meshes', fn), V, F)
+            mesh.set('file', fn)
+            mesh.attrib.pop('scale', None)
+            files['meshes/' + fn] = 'meshes/' + fn
+            faces += len(F)
+
+    def prune(el):
+        for c in list(el):
+            if c.tag == 'geom' and c.get('mesh') in dropped:
+                el.remove(c)
+            else:
+                prune(c)
+    prune(root)
+    wb = root.find('worldbody')
+    place = rules.get('place', {})
+    mount = ET.Element('body', {'name': rules.get('mount', 'mount'), 'pos': fmt(place.get('pos', [0, 0, 0])),
+                                'euler': fmt(place.get('euler', [0, 0, 0]))})
+    for c in list(wb):
+        wb.remove(c)
+        mount.append(c)
+    wb.append(ET.Element('light', {'pos': '0 0 1.5', 'dir': '0 0 -1', 'directional': 'true'}))
+    wb.append(ET.Element('geom', {'name': 'floor', 'type': 'plane', 'size': '2 2 0.05', 'group': '3'}))
+    wb.append(mount)
+    if comp is not None and comp.get('angle', 'degree') == 'radian':
+        mount.set('euler', fmt([math.radians(x) for x in place.get('euler', [0, 0, 0])]))
+    ET.indent(root, '  ')
+    body = ET.tostring(root, encoding='unicode')
+    with open(os.path.join(out, 'robot.xml'), 'w') as f:
+        f.write(f'<!-- printedrobotics.cz: {rules["name"]["en"]} for the shared engine (sim/robot/?id={rid}).\n'
+                f'     Generated by tools/robots-cad/cad2mjcf.py from the authors\' MJCF ({srcd["mjcf"]}) with\n'
+                f'     tools/robots-cad/{rid}-joints.json; do not edit by hand. -->\n' + body + '\n')
+    mj = []
+    for j in rules['joints']:
+        e = {'name': j['name']}
+        if rules.get('level', 'S2') != 'S1' or j.get('actuator'):
+            e['actuator'] = j.get('actuator', j['name'])
+        e['label'] = j['label']
+        for k in ('group', 'grip'):
+            if k in j:
+                e[k] = j[k]
+        mj.append(e)
+    meta = {'id': rid, 'version': 1, 'level': rules.get('level', 'S2'), 'name': rules['name'], 'model': 'robot.xml',
+            'files': files, 'joints': mj}
+    for k in ('groups', 'view', 'render'):
+        if rules.get(k):
+            meta[k] = rules[k]
+    meta['source'] = {'cad': srcd['url'], 'authors': srcd['authors'], 'license': srcd['license'], 'notice': 'NOTICE.txt',
+                      'joints': f'tools/robots-cad/{rid}-joints.json'}
+    with open(os.path.join(out, 'meta.json'), 'w') as f:
+        json.dump(meta, f, ensure_ascii=False, indent=2)
+        f.write('\n')
+    notice = [f'{rules["name"]["en"]} simulation model (sim/models/{rid}/)', '',
+              f'Source: {srcd.get("title", rules["name"]["en"])} by {srcd["authors"]}',
+              f'        {srcd["url"]}' + (f' @ {srcd["commit"]}' if srcd.get('commit') else ''),
+              f'Licence: {srcd["license"]}' + (f' ({srcd["license_url"]})' if srcd.get('license_url') else ''), '']
+    notice += srcd.get('notice', [])
+    notice += ['', f'Changes: the authors\' MJCF ({srcd["mjcf"]}) taken over by tools/robots-cad/cad2mjcf.py with',
+               f'tools/robots-cad/{rid}-joints.json: meshes simplified and converted to .msh'
+               + (', left out: ' + ', '.join(sorted(dropped)) if dropped else '') + ', floor added, model placed'
+               + (', ' + srcd['changes'] if srcd.get('changes') else '') + '.',
+               f'Modified {srcd.get("modified", "")} by printedrobotics.cz. This derivative is shared under the same licence, {srcd["license"]}.']
+    with open(os.path.join(out, 'NOTICE.txt'), 'w') as f:
+        f.write('\n'.join(notice).rstrip() + '\n')
+    return {'meshes': len(files) - 1, 'faces': faces, 'dropped': sorted(dropped)}
+
+
 def inspect(parts):
     rows = []
     for p in parts:
@@ -1087,6 +1250,13 @@ def main(argv=None):
         rules = json.load(f)
     try:
         inertials = None
+        if rules['source'].get('mjcf'):
+            out = a.out or os.path.join(REPO, 'sim', 'models', rules['id'])
+            print(json.dumps(build_mjcf(rules, a.src, out)))
+            lic = rules['source'].get('license_file')
+            if lic:
+                shutil.copyfile(os.path.join(a.src, lic), os.path.join(out, 'LICENSE'))
+            return 0
         if rules['source'].get('urdf'):
             parts, links, joints, inertials = load_urdf(rules, a.src)
             rename = dict({'world': 'base'}, **rules.get('rename', {}))   # "world" is MuJoCo's own body

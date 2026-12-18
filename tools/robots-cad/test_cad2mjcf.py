@@ -223,6 +223,94 @@ END-ISO-10303-21;
             mujoco.mj_step(m, d)
         self.assertGreater(abs(d.qpos[0]), 0.02)       # the car rolled along x
 
+        # omni wheels: the left wheel as an omni wheel in group "front"; the axle is driven, the sphere rolls sideways
+        rules['joints'][0].update(wheel='front', omni={})
+        out = os.path.join(self.tmp, 'kiwi-out')
+        c2m.build(rules, c2m.assign(rules, c2m.load_parts(rules, src)), out)
+        with open(os.path.join(out, 'meta.json')) as f:
+            drive = json.load(f)['drive']
+        self.assertEqual((drive['wheels'], drive['right'], drive['omni']), ({'front': ['left']}, ['right'], ['left']))
+        self.assertNotIn('left', drive)
+        m = mujoco.MjModel.from_xml_path(os.path.join(out, 'robot.xml'))
+        g = [i for i in range(m.ngeom) if m.geom_bodyid[i] == m.body('wheel_l_rollers').id]
+        self.assertEqual(m.geom_type[g[0]], mujoco.mjtGeom.mjGEOM_SPHERE)
+        self.assertAlmostEqual(m.geom_size[g[0]][0], np.hypot(0.030, 0.030), places=6)   # box corner from the axle
+        a1, a2 = m.joint('left_roll1').axis, m.joint('left_roll2').axis
+        self.assertAlmostEqual(abs(a1 @ [0, 1, 0]) + abs(a2 @ [0, 1, 0]) + abs(a1 @ a2), 0, places=9)
+        d = mujoco.MjData(m)
+        mujoco.mj_resetDataKeyframe(m, d, 0)
+        for _ in range(200):
+            mujoco.mj_step(m, d)
+        self.assertFalse(np.isnan(d.qpos).any())
+
+    def test_authors_mjcf(self):
+        """source.mjcf: the authors' MJCF kept, meshes to .msh, screws left out, model placed, meta and NOTICE."""
+        src = tempfile.mkdtemp()
+        out = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(src, 'm', 'assets'))
+            write_stl(os.path.join(src, 'm', 'assets', 'plate.stl'), *box([-.02, -.02, 0], [.02, .02, .01]))
+            write_stl(os.path.join(src, 'm', 'assets', 'm2_screw.stl'), *box([0, 0, 0], [.002, .002, .01]))
+            with open(os.path.join(src, 'm', 'robot.xml'), 'w') as f:
+                f.write('<mujoco><compiler angle="radian" meshdir="assets"/><asset><mesh file="plate.stl"/>'
+                        '<mesh file="m2_screw.stl"/></asset><worldbody><body name="base"><geom type="mesh" mesh="plate"/>'
+                        '<geom type="mesh" mesh="m2_screw"/><body name="lid" pos="0 0 .01"><joint name="hinge" range="-1 1"/>'
+                        '<geom type="mesh" mesh="plate"/></body></body></worldbody>'
+                        '<actuator><position name="hinge" joint="hinge" kp="2"/></actuator></mujoco>')
+            rules = {'id': 'mj', 'level': 'S2', 'name': {'cs': 'MJ', 'en': 'MJ'}, 'drop': ['screw'],
+                     'place': {'pos': [0, 0, 0.05], 'euler': [90, 0, 0]},
+                     'source': {'url': 'https://example.org/mj', 'authors': 'Test', 'license': 'CC0-1.0', 'mjcf': 'm/robot.xml'},
+                     'joints': [{'name': 'hinge', 'label': {'cs': 'Víko', 'en': 'Lid'}}]}
+            r = c2m.build_mjcf(rules, src, out)
+            self.assertEqual(r['dropped'], ['m2_screw'])
+            with open(os.path.join(out, 'meta.json')) as f:
+                meta = json.load(f)
+            self.assertEqual(meta['joints'], [{'name': 'hinge', 'actuator': 'hinge', 'label': {'cs': 'Víko', 'en': 'Lid'}}])
+            self.assertEqual(sorted(meta['files']), ['meshes/plate.msh', 'robot.xml'])
+            with open(os.path.join(out, 'NOTICE.txt')) as f:
+                self.assertIn('left out: m2_screw', f.read())
+            try:
+                import mujoco
+            except ImportError:
+                return
+            m = mujoco.MjModel.from_xml_path(os.path.join(out, 'robot.xml'))
+            d = mujoco.MjData(m)
+            mujoco.mj_forward(m, d)
+            b = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, 'lid')
+            np.testing.assert_allclose(d.xpos[b], [0, -0.01, 0.05], atol=1e-9)   # 90 deg about x: local z -> world -y
+            self.assertEqual(m.nmesh, 1)
+        finally:
+            shutil.rmtree(src)
+            shutil.rmtree(out)
+
+    def test_urdf_mesh_paths(self):
+        """package:///x (onshape-to-robot), package://../meshes/x, package://name/x: next to the URDF, in its assets/
+        or one folder up; a continuous joint has no range; a floating joint from the root is dropped."""
+        src = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(src, 'r', 'assets'))
+            write_stl(os.path.join(src, 'r', 'assets', 'body.stl'), *box([0, 0, 0], [.01, .01, .01]))
+            write_stl(os.path.join(src, 'r', 'leg.stl'), *box([0, 0, 0], [.01, .01, .02]))
+            os.makedirs(os.path.join(src, 'meshes'))
+            write_stl(os.path.join(src, 'meshes', 'foot.stl'), *box([0, 0, 0], [.02, .01, .01]))
+            with open(os.path.join(src, 'r', 'robot.urdf'), 'w') as f:
+                f.write('<robot name="r"><link name="world"/><joint name="j0" type="floating"><parent link="world"/>'
+                        '<child link="body"/><origin xyz="0 0 0.38"/></joint><link name="body"><visual><geometry><mesh filename="package:///body.stl"/>'
+                        '</geometry></visual></link><link name="leg"><visual><geometry>'
+                        '<mesh filename="package://r/leg.stl"/></geometry></visual></link>'
+                        '<joint name="hip" type="revolute"><parent link="body"/><child link="leg"/>'
+                        '<axis xyz="0 0 1"/><limit lower="-1" upper="1" effort="1" velocity="1"/></joint>'
+                        '<link name="foot"><visual><geometry><mesh filename="package://../meshes/foot.stl"/></geometry>'
+                        '</visual></link><joint name="wheel" type="continuous"><parent link="leg"/><child link="foot"/>'
+                        '<axis xyz="0 1 0"/></joint></robot>')
+            parts, links, joints, _ = c2m.load_urdf({'source': {'urdf': 'r/robot.urdf'}}, src)
+            self.assertEqual(sorted(p.name for p in parts), ['body', 'foot', 'leg'])
+            self.assertEqual(sorted(links), ['body', 'foot', 'leg'])          # floating joint and world dropped
+            self.assertAlmostEqual(min(p.V[:, 2].min() for p in parts), 0)     # the chassis is the root, at the origin
+            self.assertEqual([j['range'] for j in joints if 'range' in j], [[np.degrees(-1), np.degrees(1)]])  # continuous: none
+        finally:
+            shutil.rmtree(src)
+
     def test_box_moments(self):
         V, F = box([0, 0, 0], [2, 4, 6])
         vol, first, C = c2m.moments(V * 1.0, F)

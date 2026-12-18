@@ -85,7 +85,9 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
     "label": { "cs": "Otočení základny", "en": "Base rotation" }, "group": "arm", "grip": false
     // "follow": { "joint": "gripper", "ratio": -1, "offset": 0 }  — без привода, повторяет другой сустав
     // "passive": true, "damping": 0.01, "frictionloss": 0.001        — без привода (колесо, балансир)
-    // "wheel": "left" | "right", "torque": 1, "kv": 1                 — ведущее колесо: velocity-привод, в meta.drive
+    // "wheel": "left" | "right" | "<id>", "torque": 1, "kv": 1                 — ведущее колесо: velocity-привод, в meta.drive
+    // "omni": true | {"radius": мм}                                  — омни-колесо: ось ведущая, ролики — сфера радиуса
+    //                                                                колеса на двух свободных шарнирах (meta.drive.omni)
     // "steer": true (+ "servo")                                         — рулевой сустав: в meta.drive.steer, не на панели
   }],
   "groups": [{ "id": "arm", "label": { "cs": "Ruka", "en": "Arm" } }],
@@ -105,9 +107,15 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
 `"rename": {"link2_1": "upper_arm"}` переименовывает звенья, а `joints` дополняют суставы URDF по имени:
 `{"urdf": "link1_to_link2", "name": "shoulder_lift", "servo": "sts3215", "torque": 4.9, "home": -21, "label": {…}}`.
 Пределы и `home` у slide-суставов URDF — в метрах.
+Сустав URDF `continuous` приходит без предела: колесу он не нужен, остальным — `range` из правил. Сустав `floating`/`planar` от корня
+(`world` → шасси) отбрасывается: корнем становится его дочернее звено, а `free` в правилах даёт freejoint. Пути мешей:
+`package://имя/…`, `package:///…` и `package://../…` ищутся рядом с URDF, в его `assets/` и на папку выше.
 
-```
-```
+Источник MJCF авторов (пример — `hand-joints.json`, AmazingHand): `"source": {"mjcf": "…/robot.xml", …}`. Модель
+берётся как есть (замкнутые рычажные механизмы, шаровые суставы, `equality`, массы и приводы авторов); конвертер
+переводит меши в `.msh` с бюджетом `mesh.faces`, убирает меши по шаблонам `"drop": ["screw"]`, добавляет пол и
+ставит модель `"place": {"pos": [x, y, z] (м), "euler": [град]}`. `joints` перечисляют управляемые суставы для
+`meta.json` (`name` = имя сустава и привода в MJCF, `label`, `group`, `grip`).
 
 Как найти ось и точку сустава: `--inspect` печатает центр и размер каждой детали. Ось сустава — ось выходного
 вала сервы: у серв в сборке есть отдельные детали вала/качалки (`Horn`, `Main Wheel`), их центр — хорошая точка
