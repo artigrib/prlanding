@@ -109,7 +109,10 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
 `{"urdf": "link1_to_link2", "name": "shoulder_lift", "servo": "sts3215", "torque": 4.9, "home": -21, "label": {…}}`.
 Пределы и `home` у slide-суставов URDF — в метрах.
 Сустав URDF `continuous` приходит без предела: колесу он не нужен, остальным — `range` из правил. Сустав `floating`/`planar` от корня
-(`world` → шасси) отбрасывается: корнем становится его дочернее звено, а `free` в правилах даёт freejoint. Примитивы URDF (`box`, `cylinder`, `sphere`) в `<visual>` становятся
+(`world` → шасси) отбрасывается: корнем становится его дочернее звено, а `free` в правилах даёт freejoint. Настоящий xacro (`pip install xacro`): `"xacro": {"args": {"collision": "simple"}, "packages": {"osr_gazebo":
+"ROS/osr_gazebo"}}` в `source` — аргументы и папки пакетов для `$(find …)`; без него читается простой xacro.
+Неподвижный сустав URDF можно сделать шарниром: `{"urdf": "pivot", "type": "hinge", "urdf_axis": [0, 1, 0], "range": […]}`
+(ось — в системе сустава). Рулевой сустав с `"steer": -1` поворачивается против команды (`gear="-1"`). Примитивы URDF (`box`, `cylinder`, `sphere`) в `<visual>` становятся
 деталями; у звена без `<visual>` деталями становятся примитивы его `<collision>` (колёса, коробки шасси). Пути мешей:
 `package://имя/…`, `package:///…` и `package://../…` ищутся рядом с URDF, в его `assets/` и на папку выше.
 
