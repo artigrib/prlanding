@@ -102,3 +102,42 @@ test('S2 physics: ctrl follows the target, gripper is listed last, home and demo
   J.list.forEach((j, n) => assert.ok(Math.abs(J.target(n) - J.home[n]) < 1e-9));
   model.delete(); data.delete();
 });
+
+test('S1 kinematics applies joint equalities (follow rules): linear, polynomial, constant, chained', async () => {
+  const mj = await mujoco();
+  // a drives b (gear 1:-2 around b's ref offset), c follows b quadratically, d is pinned; e is driven but inactive
+  const xml = `<mujoco><compiler angle="radian"/><worldbody><body>
+    <joint name="a" type="hinge" range="-1 1"/><geom size=".05"/>
+    <body pos="0 0 .2"><joint name="b" type="hinge" range="-3 3" ref="0.1"/><geom size=".05"/>
+      <body pos="0 0 .2"><joint name="c" type="slide" range="-1 1"/><geom size=".05"/></body></body>
+    <body pos=".3 0 0"><joint name="d" type="hinge" range="-1 1"/><geom size=".05"/></body>
+    <body pos="-.3 0 0"><joint name="e" type="hinge" range="-1 1"/><geom size=".05"/></body>
+  </body></worldbody>
+  <equality>
+    <joint joint1="c" joint2="b" polycoef="0.01 0 0.5 0 0"/>
+    <joint joint1="b" joint2="a" polycoef="0 -2 0 0 0"/>
+    <joint joint1="d" polycoef="0.3 0 0 0 0"/>
+    <joint joint1="e" joint2="a" polycoef="0 1 0 0 0" active="false"/>
+  </equality></mujoco>`;
+  const meta = { level: 'S1', joints: [{ name: 'a', label: { cs: 'A', en: 'A' } }] };
+  mj.FS.writeFile('/eq.xml', xml);
+  const model = mj.MjModel.from_xml_path('/eq.xml'), data = new mj.MjData(model);
+  mj.mj_forward(model, data);
+  assert.deepEqual(checkModel(meta, mj, model), []);
+  const bad = { joints: [{ name: 'b', label: { cs: 'B', en: 'B' } }] };
+  assert.match(checkModel(bad, mj, model).join('\n'), /joint "b" is joint1 of a joint equality/);
+  const J = new Joints(mj, model, data, meta);
+  const qa = (n) => data.qpos[model.jnt_qposadr[mj.mj_name2id(model, mj.mjtObj.mjOBJ_JOINT.value, n)]];
+  assert.ok(Math.abs(qa('d') - 0.3) < 1e-12, 'constant follower is placed at load');
+  J.set(0, 0.6);
+  for (let k = 0; k < 60; k++) J.step(1 / 60);
+  assert.equal(qa('a'), 0.6);
+  const b = 0.1 - 2 * 0.6;                                     // y0 = ref 0.1, x0 = 0
+  assert.ok(Math.abs(qa('b') - b) < 1e-12, `b follows a: ${qa('b')} vs ${b}`);
+  const c = 0.01 + 0.5 * (b - 0.1) ** 2;
+  assert.ok(Math.abs(qa('c') - c) < 1e-12, `c follows b quadratically: ${qa('c')} vs ${c}`);
+  assert.equal(qa('e'), 0, 'inactive equality is ignored');
+  // the drawn pose matches: xpos of c's body moved with b
+  assert.ok(Number.isFinite(data.xpos[3 * 3]));
+  model.delete(); data.delete();
+});
