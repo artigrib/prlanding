@@ -298,6 +298,40 @@
    ],
    "shipping_note": "In-stock items show 'Get it in 24/48h' (dispatch); shipping to CZ is shown at checkout.",
    "shipping_note_cs": "U zboží skladem stránka uvádí „Get it in 24/48h“ (odeslání); dopravu do ČR ukáže pokladna."
+  },
+  "robotshop_eu": {
+   "name": "RobotShop EU",
+   "country": "EU",
+   "url": "https://eu.robotshop.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    10,
+    20
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    4,
+    10
+   ],
+   "shipping_note": "Shipping calculated at checkout; free over 250 € (seen 2026-12-18). Czechia is in the shop's country list.",
+   "shipping_note_cs": "Doprava se počítá v pokladně; nad 250 € zdarma (ověřeno 18. 12. 2026). Česko je v seznamu zemí obchodu."
+  },
+  "berrybase": {
+   "name": "BerryBase",
+   "country": "DE",
+   "url": "https://www.berrybase.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    6,
+    15
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    7
+   ],
+   "shipping_note": "Product pages say 'Prices incl. VAT plus shipping costs', free shipping from 200 €.",
+   "shipping_note_cs": "Stránky produktů uvádějí „ceny vč. DPH plus doprava“, doprava zdarma od 200 €."
   }
  }
 }
