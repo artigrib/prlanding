@@ -1,0 +1,442 @@
+{
+ "id": "bhl",
+ "level": "S2",
+ "name": {
+  "cs": "Berkeley Humanoid Lite",
+  "en": "Berkeley Humanoid Lite"
+ },
+ "source": {
+  "url": "https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets",
+  "commit": "fc90fed",
+  "title": "Berkeley Humanoid Lite (URDF exported from the authors' Onshape CAD)",
+  "authors": "The Berkeley Humanoid Lite Project Developers (Hybrid Robotics, UC Berkeley)",
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license_file": "LICENCE",
+  "modified": "2026-12-18",
+  "urdf": "data/robots/berkeley_humanoid/berkeley_humanoid_lite/urdf/berkeley_humanoid_lite.urdf",
+  "changes": "joint limits, masses and inertias are the authors' URDF values; position gains and joint friction from the authors' MJCF (mjcf/berkeley_humanoid_lite.xml)"
+ },
+ "joints": [
+  {
+   "urdf": "leg_left_hip_roll_joint",
+   "name": "leg_left_hip_roll",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Levá noha: kyčel – do strany",
+    "en": "Left hip roll"
+   },
+   "group": "leg_left"
+  },
+  {
+   "urdf": "leg_left_hip_yaw_joint",
+   "name": "leg_left_hip_yaw",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Levá noha: kyčel – rotace",
+    "en": "Left hip yaw"
+   },
+   "group": "leg_left"
+  },
+  {
+   "urdf": "leg_left_hip_pitch_joint",
+   "name": "leg_left_hip_pitch",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Levá noha: kyčel – předklon",
+    "en": "Left hip pitch"
+   },
+   "group": "leg_left"
+  },
+  {
+   "urdf": "leg_left_knee_pitch_joint",
+   "name": "leg_left_knee_pitch",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Levá noha: koleno",
+    "en": "Left knee"
+   },
+   "group": "leg_left"
+  },
+  {
+   "urdf": "leg_left_ankle_pitch_joint",
+   "name": "leg_left_ankle_pitch",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Levá noha: kotník – předklon",
+    "en": "Left ankle pitch"
+   },
+   "group": "leg_left"
+  },
+  {
+   "urdf": "leg_left_ankle_roll_joint",
+   "name": "leg_left_ankle_roll",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Levá noha: kotník – do strany",
+    "en": "Left ankle roll"
+   },
+   "group": "leg_left"
+  },
+  {
+   "urdf": "leg_right_hip_roll_joint",
+   "name": "leg_right_hip_roll",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Pravá noha: kyčel – do strany",
+    "en": "Right hip roll"
+   },
+   "group": "leg_right"
+  },
+  {
+   "urdf": "leg_right_hip_yaw_joint",
+   "name": "leg_right_hip_yaw",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Pravá noha: kyčel – rotace",
+    "en": "Right hip yaw"
+   },
+   "group": "leg_right"
+  },
+  {
+   "urdf": "leg_right_hip_pitch_joint",
+   "name": "leg_right_hip_pitch",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Pravá noha: kyčel – předklon",
+    "en": "Right hip pitch"
+   },
+   "group": "leg_right"
+  },
+  {
+   "urdf": "leg_right_knee_pitch_joint",
+   "name": "leg_right_knee_pitch",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Pravá noha: koleno",
+    "en": "Right knee"
+   },
+   "group": "leg_right"
+  },
+  {
+   "urdf": "leg_right_ankle_pitch_joint",
+   "name": "leg_right_ankle_pitch",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Pravá noha: kotník – předklon",
+    "en": "Right ankle pitch"
+   },
+   "group": "leg_right"
+  },
+  {
+   "urdf": "leg_right_ankle_roll_joint",
+   "name": "leg_right_ankle_roll",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Pravá noha: kotník – do strany",
+    "en": "Right ankle roll"
+   },
+   "group": "leg_right"
+  },
+  {
+   "urdf": "arm_left_shoulder_pitch_joint",
+   "name": "arm_left_shoulder_pitch",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Levá ruka: rameno – předpažení",
+    "en": "Left shoulder pitch"
+   },
+   "group": "arm_left"
+  },
+  {
+   "urdf": "arm_left_shoulder_roll_joint",
+   "name": "arm_left_shoulder_roll",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Levá ruka: rameno – upažení",
+    "en": "Left shoulder roll"
+   },
+   "group": "arm_left"
+  },
+  {
+   "urdf": "arm_left_shoulder_yaw_joint",
+   "name": "arm_left_shoulder_yaw",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Levá ruka: rameno – rotace",
+    "en": "Left shoulder yaw"
+   },
+   "group": "arm_left"
+  },
+  {
+   "urdf": "arm_left_elbow_pitch_joint",
+   "name": "arm_left_elbow_pitch",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Levá ruka: loket",
+    "en": "Left elbow"
+   },
+   "group": "arm_left"
+  },
+  {
+   "urdf": "arm_left_elbow_roll_joint",
+   "name": "arm_left_elbow_roll",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Levá ruka: předloktí – rotace",
+    "en": "Left forearm roll"
+   },
+   "group": "arm_left"
+  },
+  {
+   "urdf": "arm_right_shoulder_pitch_joint",
+   "name": "arm_right_shoulder_pitch",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Pravá ruka: rameno – předpažení",
+    "en": "Right shoulder pitch"
+   },
+   "group": "arm_right"
+  },
+  {
+   "urdf": "arm_right_shoulder_roll_joint",
+   "name": "arm_right_shoulder_roll",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Pravá ruka: rameno – upažení",
+    "en": "Right shoulder roll"
+   },
+   "group": "arm_right"
+  },
+  {
+   "urdf": "arm_right_shoulder_yaw_joint",
+   "name": "arm_right_shoulder_yaw",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Pravá ruka: rameno – rotace",
+    "en": "Right shoulder yaw"
+   },
+   "group": "arm_right"
+  },
+  {
+   "urdf": "arm_right_elbow_pitch_joint",
+   "name": "arm_right_elbow_pitch",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Pravá ruka: loket",
+    "en": "Right elbow"
+   },
+   "group": "arm_right"
+  },
+  {
+   "urdf": "arm_right_elbow_roll_joint",
+   "name": "arm_right_elbow_roll",
+   "servo": {
+    "torque": 20,
+    "kp": 50,
+    "kv": 1.0,
+    "damping": 0.1,
+    "armature": 0.005,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Pravá ruka: předloktí – rotace",
+    "en": "Right forearm roll"
+   },
+   "group": "arm_right"
+  }
+ ],
+ "groups": [
+  {
+   "id": "arm_left",
+   "label": {
+    "cs": "Levá ruka",
+    "en": "Left arm"
+   }
+  },
+  {
+   "id": "arm_right",
+   "label": {
+    "cs": "Pravá ruka",
+    "en": "Right arm"
+   }
+  },
+  {
+   "id": "leg_left",
+   "label": {
+    "cs": "Levá noha",
+    "en": "Left leg"
+   }
+  },
+  {
+   "id": "leg_right",
+   "label": {
+    "cs": "Pravá noha",
+    "en": "Right leg"
+   }
+  }
+ ],
+ "view": {
+  "target": [
+   0,
+   0,
+   0.5
+  ],
+  "distance": 2.0,
+  "azimuth": 30,
+  "elevation": 12
+ },
+ "mesh": {
+  "faces": 2500
+ },
+ "free": {
+  "height": 0.005
+ }
+}

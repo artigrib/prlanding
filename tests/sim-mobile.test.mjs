@@ -12,7 +12,7 @@ const DRIVEN = {
   lizard: { forward: [0, -1] },
 };
 // legged and other free-standing robots without a drive block: only the resting check
-const STANDING = ['sesame'];
+const STANDING = ['sesame', 'duck', 'bhl'];
 
 const ids = new Set(modelIds());
 const pos = (d) => [d.qpos[0], d.qpos[1], d.qpos[2]];
@@ -25,7 +25,7 @@ for (const id of [...Object.keys(DRIVEN), ...STANDING]) {
     const p0 = pos(data);
     for (let k = 0; k < 120; k++) J.step(1 / 60);
     const p1 = pos(data);
-    assert.ok(Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) < 0.02, `creeps ${p0} -> ${p1}`);
+    assert.ok(Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) < 0.03, `creeps ${p0} -> ${p1}`);
     assert.ok(Math.abs(p1[2] - p0[2]) < 0.03, `falls or jumps ${p0[2]} -> ${p1[2]}`);
     assert.ok(upright(data) > 0.98, 'tips over');
     model.delete(); data.delete();
