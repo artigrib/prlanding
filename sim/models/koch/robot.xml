@@ -30,27 +30,27 @@
     <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
     <geom name="floor" type="plane" size="2 2 0.05" group="3" contype="1" conaffinity="1"/>
     <body name="base" pos="0 0 0">
-      <inertial pos="0.01064871 -0.01064826 0.01711379" mass="0.07228735" fullinertia="3.5815e-05 3.5746e-05 5.1381e-05 3.1461e-06 -1.2565e-06 6.2498e-06"/>
+      <inertial pos="0.00977364 -0.006236156 0.01431199" mass="0.08919339" fullinertia="5.365e-05 6.5132e-05 9.2475e-05 6.1887e-06 -2.2884e-06 1.1089e-05"/>
       <geom class="visual" mesh="base_print" material="print"/>
       <geom class="collision" mesh="base_print"/>
       <geom class="visual" mesh="base_servo" material="servo"/>
       <geom class="collision" mesh="base_servo"/>
       <body name="shoulder" pos="0.01175 -0.02799565 0.002996709">
-        <inertial pos="0.001730625 0.01173804 0.0510763" mass="0.07107854" fullinertia="1.8647e-05 1.3354e-05 2.1165e-05 -3.4005e-07 -7.7623e-08 4.5697e-08"/>
+        <inertial pos="0.001705387 0.01175517 0.0505667" mass="0.07504173" fullinertia="1.9939e-05 1.4267e-05 2.2594e-05 -3.7961e-07 -9.5075e-08 5.5938e-08"/>
         <joint name="shoulder_pan" type="hinge" axis="0 0 1" range="-2.094395 2.094395" damping="0.4" armature="0.012" frictionloss="0.04"/>
         <geom class="visual" mesh="shoulder_print" material="print"/>
         <geom class="collision" mesh="shoulder_print"/>
         <geom class="visual" mesh="shoulder_servo" material="servo"/>
         <geom class="collision" mesh="shoulder_servo"/>
         <body name="upper_arm" pos="-0.01711027 0.001782231 0.05330329">
-          <inertial pos="0.0140893 -0.01253712 0.073579" mass="0.04030705" fullinertia="6.7123e-05 6.5435e-05 1.1203e-05 1.4602e-07 -1.8485e-06 1.314e-05"/>
+          <inertial pos="0.01464695 -0.01069104 0.0695336" mass="0.05132167" fullinertia="8.1084e-05 8.028e-05 1.3959e-05 1.0712e-07 -1.3824e-06 1.494e-05"/>
           <joint name="shoulder_lift" type="hinge" axis="0.9946191 -0.1035996 0" range="-1.745329 1.745329" damping="0.4" armature="0.012" frictionloss="0.04"/>
           <geom class="visual" mesh="upper_arm_print" material="print"/>
           <geom class="collision" mesh="upper_arm_print"/>
           <geom class="visual" mesh="upper_arm_servo" material="servo"/>
           <geom class="collision" mesh="upper_arm_servo"/>
           <body name="forearm" pos="0.02528978 -0.03230737 0.1052424">
-            <inertial pos="-0.01799876 -0.06113024 0.001968747" mass="0.0492374" fullinertia="5.198e-05 7.486e-06 5.4997e-05 -6.7274e-06 -9.1845e-08 -9.3595e-07"/>
+            <inertial pos="-0.01821523 -0.06263828 0.001416906" mass="0.05426895" fullinertia="5.8746e-05 9.0266e-06 6.2115e-05 -7.4013e-06 -2.7105e-07 -2.1616e-06"/>
             <joint name="elbow_flex" type="hinge" axis="0.9946191 -0.1035996 0" range="-1.570796 1.570796" damping="0.1" armature="0.004" frictionloss="0.015"/>
             <geom class="visual" mesh="forearm_print" material="print"/>
             <geom class="collision" mesh="forearm_print"/>
@@ -62,14 +62,14 @@
               <geom class="visual" mesh="wrist_servo" material="servo"/>
               <geom class="collision" mesh="wrist_servo"/>
               <body name="gripper" pos="-0.01036997 -0.001609327 -0.01880925">
-                <inertial pos="-0.004140892 -0.006381881 -0.04242745" mass="0.02551076" fullinertia="5.8679e-06 7.4534e-06 4.6323e-06 6.1146e-08 -1.4842e-06 -2.2584e-07"/>
+                <inertial pos="-0.006288184 -0.006332456 -0.04463572" mass="0.03365461" fullinertia="1.011e-05 1.2209e-05 6.3914e-06 -2.0913e-08 -2.6565e-06 -5.3428e-07"/>
                 <joint name="wrist_roll" type="hinge" axis="0.01463226 0.1404785 0.9899756" range="-2.96706 2.96706" damping="0.1" armature="0.004" frictionloss="0.015"/>
                 <geom class="visual" mesh="gripper_print" material="print"/>
                 <geom class="collision" mesh="gripper_print"/>
                 <geom class="visual" mesh="gripper_servo" material="servo"/>
                 <geom class="collision" mesh="gripper_servo"/>
                 <body name="jaw" pos="0.008065434 0.005038963 -0.04038312">
-                  <inertial pos="0.001500431 -0.01234697 -0.01824117" mass="0.009026712" fullinertia="3.0974e-06 2.1844e-06 1.2187e-06 -1.2505e-08 8.1694e-08 -6.1552e-07"/>
+                  <inertial pos="0.001624718 -0.01334891 -0.01974196" mass="0.01328212" fullinertia="4.343e-06 3.0535e-06 1.7428e-06 -4.2612e-08 9.758e-08 -7.1576e-07"/>
                   <joint name="gripper" type="hinge" axis="0.1025611 0.9846486 -0.1412385" range="-0.1745329 1.396263" damping="0.1" armature="0.004" frictionloss="0.015"/>
                   <geom class="visual" mesh="jaw_print" material="print"/>
                   <geom class="collision" mesh="jaw_print"/>
