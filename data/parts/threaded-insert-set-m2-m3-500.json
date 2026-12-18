@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "threaded-insert-set-m2-m3-500",
+ "name": "LaskaKit threaded inserts M2/M2.5/M3, 500 pcs, brass",
+ "name_cs": "LaskaKit závitové vložky M2/M2,5/M3, 500 ks, mosaz",
+ "specs": {
+  "code": "LA180015"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/laskakit-zavitove-vlozky--sada-m2-m2-5-m3-500ks--mosaz/",
+   "price": 18.29,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (71 pcs)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "200 of them are M3.",
+   "note_cs": "Z toho 200 ks M3."
+  }
+ ]
+}

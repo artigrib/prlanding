@@ -1,0 +1,394 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "sesame",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "fx_ron_per_eur": 5.09,
+  "fx_ron_note": "Assumption, update before use.",
+  "source": "Parts from the Sesame BOM (hardware/bom/README.md), S2 Mini hand-wired build. Shop pages opened 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "Apache-2.0",
+   "sw": "Apache-2.0",
+   "status": "verified",
+   "checked": "2026-11-01",
+   "sources": [
+    "https://github.com/dorianborian/sesame-robot/blob/main/LICENSE"
+   ]
+  },
+  "project": {
+   "name": "Sesame Robot",
+   "author": "Dorian Todd",
+   "url": "https://github.com/dorianborian/sesame-robot",
+   "licence": "Apache-2.0"
+  }
+ },
+ "suppliers": [
+  "tinytronics",
+  "laskakit",
+  "sigmanortec",
+  "alza",
+  "aliexpress",
+  "bambulab",
+  "prusa",
+  "craftcloud"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "usb": {
+   "name": "S2 Mini, powered by USB-C (5 V / 3 A)",
+   "name_cs": "S2 Mini, napájení z USB-C (5 V / 3 A)",
+   "print_units": 1,
+   "print_grams": 150,
+   "lines": [
+    {
+     "component": "sesame.servo",
+     "qty": 8,
+     "source": "tinytronics"
+    },
+    {
+     "component": "sesame.mcu",
+     "qty": 1,
+     "source": "tinytronics"
+    },
+    {
+     "component": "sesame.oled",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.switch",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.proto",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.screws",
+     "qty": 40,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.usb",
+     "qty": 1,
+     "source": "alza"
+    }
+   ],
+   "desc": "Runs tethered to a 5 V / 3 A USB-C supply.",
+   "desc_cs": "Běží na kabelu ze zdroje USB-C 5 V / 3 A."
+  },
+  "battery": {
+   "name": "S2 Mini + battery",
+   "name_cs": "S2 Mini + akumulátor",
+   "print_units": 1,
+   "print_grams": 150,
+   "lines": [
+    {
+     "component": "sesame.servo",
+     "qty": 8,
+     "source": "tinytronics"
+    },
+    {
+     "component": "sesame.mcu",
+     "qty": 1,
+     "source": "tinytronics"
+    },
+    {
+     "component": "sesame.oled",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.switch",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.proto",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.screws",
+     "qty": 40,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.usb",
+     "qty": 1,
+     "source": "alza"
+    },
+    {
+     "component": "sesame.buck",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.battery",
+     "qty": 1,
+     "source": "bambulab"
+    },
+    {
+     "component": "sesame.charger",
+     "qty": 1,
+     "source": "bambulab"
+    }
+   ],
+   "desc": "Adds the Bambu Lab 14500 pack, its charger and a 5 V step-down.",
+   "desc_cs": "Navíc akumulátor Bambu Lab 14500, jeho nabíječka a měnič na 5 V."
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://github.com/dorianborian/sesame-robot/tree/main/hardware/printing",
+   "note": "11 parts in PLA, 8–10 % honeycomb infill, minimal supports; grams are our estimate.",
+   "note_cs": "11 dílů z PLA, výplň 8–10 % plástev, minimum podpor; gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    20,
+    45
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 robot (estimate)",
+   "line_name_cs": "Tištěné díly, 1 robot (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering iron, solder, heat-shrink",
+   "name_cs": "Páječka, cín, bužírky",
+   "required": true
+  },
+  {
+   "id": "wire",
+   "name": "Silicone wire 22 AWG (power) and 30 AWG (signals), 8× 3-pin male headers, zip ties",
+   "name_cs": "Silikonový kabel 22 AWG (napájení) a 30 AWG (signály), 8× 3pinová kolíková lišta, stahovací pásky",
+   "required": true
+  },
+  {
+   "id": "m25",
+   "name": "10× M2.5 × 5 mm screws for the servo horns (the bundled ones are usually too short)",
+   "name_cs": "10× šroub M2,5 × 5 mm na páky serv (přibalené bývají krátké)",
+   "required": true
+  },
+  {
+   "id": "psu",
+   "name": "USB-C power supply 5 V / 3 A",
+   "name_cs": "Napájecí zdroj USB-C 5 V / 3 A",
+   "required": true,
+   "only_config": "usb"
+  },
+  {
+   "id": "meter",
+   "name": "Multimeter (set the step-down to 5 V)",
+   "name_cs": "Multimetr (nastavení měniče na 5 V)",
+   "required": true,
+   "only_config": "battery"
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PLA",
+   "name_cs": "3D tiskárna na PLA",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://github.com/dorianborian/sesame-robot/blob/main/docs/build-guide/README.md",
+   "en": "https://github.com/dorianborian/sesame-robot/blob/main/docs/build-guide/README.md"
+  },
+  "guide_label": "Sesame build guide",
+  "printer_h_per_unit": 10,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up",
+    "name_cs": "Začištění výtisků",
+    "h_per_unit": [
+     0.3,
+     0.5
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Servo harness on the protoboard, OLED and switch",
+    "name_cs": "Rozvod serv na prototypové desce, OLED a vypínač",
+    "h": [
+     1.5,
+     3
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Flash firmware, centre the servos",
+    "name_cs": "Nahrání firmwaru, vystředění serv",
+    "h": [
+     0.5,
+     1
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Frame, legs and covers",
+    "name_cs": "Rám, nohy a kryty",
+    "h": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "8× MG90S, all 180° (not 360°)",
+   "name_cs": "8× MG90S, všechna 180° (ne 360°)",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/dorianborian/sesame-robot/blob/main/hardware/bom/README.md",
+    "label": "Sesame BOM",
+    "label_cs": "Sesame BOM"
+   }
+  },
+  {
+   "id": "mcu",
+   "name": "S2 Mini shows up as a USB device",
+   "name_cs": "S2 Mini se ohlásí jako USB zařízení",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/dorianborian/sesame-robot/blob/main/docs/build-guide/README.md",
+    "label": "Sesame build guide",
+    "label_cs": "návod Sesame"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "s2",
+   "level": "info",
+   "title": "S2 Mini build, not the Distro Board",
+   "title_cs": "Stavba s S2 Mini, ne s deskou Distro Board",
+   "text": "The plan follows the hand-wired S2 Mini option of the project BOM. The Sesame Distro Board V3.2 is ordered assembled from PCBWay or comes in the author's kits; it is not priced here.",
+   "text_cs": "Plán sleduje ručně zapojenou variantu s S2 Mini z BOM projektu. Deska Sesame Distro Board V3.2 se objednává osazená z PCBWay nebo je v autorových sadách; tady ji nepočítáme."
+  },
+  {
+   "id": "tt",
+   "level": "info",
+   "title": "Servos and board from the Netherlands",
+   "title_cs": "Serva a deska z Nizozemska",
+   "text": "LaskaKit had the metal-gear MG90S sold out on 2026-12-18 and does not list the S2 Mini, so both come from TinyTronics (≈ €18 shipping).",
+   "text_cs": "LaskaKit měl 18. 12. 2026 MG90S s kovovými převody vyprodané a S2 Mini nenabízí, proto obojí z TinyTronics (doprava ≈ 18 €)."
+  }
+ ],
+ "components": [
+  {
+   "id": "sesame.servo",
+   "part": "mg90s-servo-180-metal",
+   "group": "Motion",
+   "role": "Hip and knee, two per leg",
+   "role_cs": "Kyčel a koleno, dvě na nohu"
+  },
+  {
+   "id": "sesame.mcu",
+   "part": "lolin-s2-mini",
+   "group": "Electronics",
+   "role": "Controller, Wi-Fi",
+   "role_cs": "Řídicí deska, Wi-Fi"
+  },
+  {
+   "id": "sesame.oled",
+   "part": "oled-096-i2c-128x64",
+   "group": "Electronics",
+   "role": "Face",
+   "role_cs": "Obličej"
+  },
+  {
+   "id": "sesame.switch",
+   "part": "rocker-switch-3a-small",
+   "group": "Power",
+   "role": "Power switch in the top cover",
+   "role_cs": "Vypínač ve víku"
+  },
+  {
+   "id": "sesame.proto",
+   "part": "protoboard-50x70",
+   "group": "Electronics",
+   "role": "Servo header board",
+   "role_cs": "Deska s konektory serv"
+  },
+  {
+   "id": "sesame.screws",
+   "part": "screw-plastic-2-2x5",
+   "group": "Hardware",
+   "role": "Plastic joints, covers, OLED (≈ 40)",
+   "role_cs": "Plastové spoje, kryty, OLED (≈ 40)"
+  },
+  {
+   "id": "sesame.usb",
+   "part": "usb-c-data-cable-1m",
+   "group": "Power",
+   "role": "Flashing and tethered power (must carry 3 A)",
+   "role_cs": "Nahrávání a napájení po kabelu (musí zvládnout 3 A)"
+  },
+  {
+   "id": "sesame.buck",
+   "part": "buck-lm2596-adjustable",
+   "group": "Power",
+   "role": "Battery to 5 V",
+   "role_cs": "Z akumulátoru na 5 V"
+  },
+  {
+   "id": "sesame.battery",
+   "part": "bambu-14500-2s-800mah",
+   "group": "Power",
+   "role": "Wireless power",
+   "role_cs": "Napájení bez kabelu"
+  },
+  {
+   "id": "sesame.charger",
+   "part": "bambu-7v4-charger-xh",
+   "group": "Power",
+   "role": "Charger for the pack",
+   "role_cs": "Nabíječka akumulátoru"
+  }
+ ]
+}

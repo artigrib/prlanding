@@ -1,0 +1,410 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "lizard",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "source": "Parts from the author's BOM Lizard.xlsx (≈ €954 with whole packs, German prices). Shop pages opened 2026-11-02 to 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CC-BY-4.0",
+   "sw": "CC-BY-4.0",
+   "status": "verified",
+   "checked": "2026-11-01",
+   "sources": [
+    "https://github.com/TRD-B/Lizard/blob/main/License.md"
+   ]
+  },
+  "project": {
+   "name": "Lizard",
+   "author": "TRD-B",
+   "url": "https://github.com/TRD-B/Lizard",
+   "licence": "CC BY 4.0"
+  }
+ },
+ "suppliers": [
+  "robotshop_eu",
+  "lindinger",
+  "gensace_de",
+  "laskakit",
+  "rotorama",
+  "aliexpress",
+  "prusa",
+  "craftcloud"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "car": {
+   "name": "Car + transmitter",
+   "name_cs": "Auto + vysílač",
+   "print_units": 1,
+   "print_grams": 3750,
+   "lines": [
+    {
+     "component": "lizard.driver",
+     "qty": 1,
+     "source": "robotshop_eu"
+    },
+    {
+     "component": "lizard.servo",
+     "qty": 1,
+     "source": "lindinger"
+    },
+    {
+     "component": "lizard.saver",
+     "qty": 1,
+     "source": "lindinger"
+    },
+    {
+     "component": "lizard.wheels",
+     "qty": 1,
+     "source": "lindinger"
+    },
+    {
+     "component": "lizard.lipo",
+     "qty": 1,
+     "source": "gensace_de"
+    },
+    {
+     "component": "lizard.oled",
+     "qty": 2,
+     "source": "laskakit"
+    },
+    {
+     "component": "lizard.adc",
+     "qty": 2,
+     "source": "laskakit"
+    },
+    {
+     "component": "lizard.screws",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "lizard.inserts",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "lizard.xt60",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "lizard.esp32",
+     "qty": 2,
+     "source": "estimate"
+    },
+    {
+     "component": "lizard.motor",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "lizard.bearings",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "lizard.pcbs",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "lizard.elec",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "lizard.mech",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 500,
+   "material": "PETG + TPU",
+   "status": "estimate",
+   "stl_url": "https://github.com/TRD-B/Lizard",
+   "note": "About 3 kg PETG and 0.75 kg TPU (author BOM).",
+   "note_cs": "Asi 3 kg PETG a 0,75 kg TPU (autorův kusovník)."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    250,
+    500
+   ],
+   "status": "estimate",
+   "eta_days": [
+    7,
+    21
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, car + transmitter (estimate)",
+   "line_name_cs": "Tištěné díly, auto + vysílač (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering station for SMD parts, crimp tool for Molex SL",
+   "name_cs": "Pájecí stanice na SMD, krimpovací kleště na Molex SL",
+   "required": true
+  },
+  {
+   "id": "hex",
+   "name": "Hex keys, soldering tip for heat-set inserts",
+   "name_cs": "Imbusy, hrot na zalisování vložek",
+   "required": true
+  },
+  {
+   "id": "charger",
+   "name": "LiPo balance charger and fireproof bag",
+   "name_cs": "Balanční nabíječka LiPo a ohnivzdorný vak",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PETG and TPU",
+   "name_cs": "3D tiskárna na PETG a TPU",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://www.instructables.com/Lizard-3D-Printed-RC-Race-Car/",
+   "en": "https://www.instructables.com/Lizard-3D-Printed-RC-Race-Car/"
+  },
+  "guide_label": "Lizard on Instructables",
+  "printer_h_per_unit": 150,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up, inserts",
+    "name_cs": "Začištění výtisků, vložky",
+    "h_per_unit": [
+     4,
+     8
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Solder the car and transmitter PCBs",
+    "name_cs": "Osazení desek auta a vysílače",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Drivetrain, suspension, steering",
+    "name_cs": "Pohon, odpružení, řízení",
+    "h": [
+     6,
+     12
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Transmitter assembly",
+    "name_cs": "Sestavení vysílače",
+    "h": [
+     3,
+     6
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "Firmware, pairing, first drive",
+    "name_cs": "Firmware, spárování, první jízda",
+    "h": [
+     2,
+     4
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "lipo",
+   "name": "LiPo 3S: undamaged, not puffed",
+   "name_cs": "LiPo 3S: nepoškozená, nenafouklá",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://www.instructables.com/Lizard-3D-Printed-RC-Race-Car/",
+    "label": "Lizard guide",
+    "label_cs": "návod Lizard"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "est",
+   "level": "info",
+   "title": "About a third of the lines are our estimate",
+   "title_cs": "Asi třetina řádků je náš odhad",
+   "text": "Motor set, bearings, ESP32 boards, PCBs and small electronics are priced from the author's BOM (Amazon/Reichelt/Mouser DE), not from a shop page we opened.",
+   "text_cs": "Motor s příslušenstvím, ložiska, desky ESP32, DPS a drobná elektronika jsou oceněny podle autorova kusovníku (Amazon/Reichelt/Mouser DE), ne podle stránky obchodu."
+  },
+  {
+   "id": "servo",
+   "level": "changed",
+   "title": "Absima S150MH instead of the Graupner DES 708",
+   "title_cs": "Absima S150MH místo Graupner DES 708",
+   "text": "Lindinger lists the DES 708 as no longer available; the S150MH is a standard-size 15 kg·cm metal-gear servo. Check the servo saver fits its 25T spline.",
+   "text_cs": "Lindinger uvádí DES 708 jako nedostupné; S150MH je servo standardní velikosti 15 kg·cm s kovovými převody. Ověřte, že servo saver sedí na drážkování 25T."
+  }
+ ],
+ "safety": [
+  {
+   "id": "fast",
+   "title": "Fast and heavy car",
+   "title_cs": "Rychlé a těžké auto",
+   "text": "A 150 W motor and a 3S LiPo: drive away from people, charge in a fireproof bag.",
+   "text_cs": "Motor 150 W a LiPo 3S: jezděte mimo lidi, nabíjejte v ohnivzdorném vaku."
+  }
+ ],
+ "components": [
+  {
+   "id": "lizard.driver",
+   "part": "cytron-md20a",
+   "group": "Drive",
+   "role": "Motor driver",
+   "role_cs": "Řadič motoru"
+  },
+  {
+   "id": "lizard.servo",
+   "part": "absima-s150mh-servo",
+   "group": "Drive",
+   "role": "Steering",
+   "role_cs": "Řízení"
+  },
+  {
+   "id": "lizard.saver",
+   "part": "tamiya-hi-torque-servo-saver",
+   "group": "Drive",
+   "role": "Protects the steering servo",
+   "role_cs": "Chrání servo řízení"
+  },
+  {
+   "id": "lizard.wheels",
+   "part": "carson-1-8-wheels-4",
+   "group": "Drive",
+   "role": "Wheels",
+   "role_cs": "Kola"
+  },
+  {
+   "id": "lizard.lipo",
+   "part": "lipo-3s-5000-xt60",
+   "group": "Power",
+   "role": "Car battery",
+   "role_cs": "Baterie auta"
+  },
+  {
+   "id": "lizard.oled",
+   "part": "oled-096-i2c-128x64",
+   "group": "Electronics",
+   "role": "Displays on car and transmitter",
+   "role_cs": "Displeje auta a vysílače"
+  },
+  {
+   "id": "lizard.adc",
+   "part": "ads1115-adc-module",
+   "group": "Electronics",
+   "role": "ADCs",
+   "role_cs": "A/D převodníky"
+  },
+  {
+   "id": "lizard.screws",
+   "part": "m3-hex-screw-set-1290",
+   "group": "Hardware",
+   "role": "M3 screws, nuts, washers",
+   "role_cs": "Šrouby, matice, podložky M3"
+  },
+  {
+   "id": "lizard.inserts",
+   "part": "threaded-insert-set-m2-m3-500",
+   "group": "Hardware",
+   "role": "M3 inserts (157 needed)",
+   "role_cs": "Vložky M3 (potřeba 157)"
+  },
+  {
+   "id": "lizard.xt60",
+   "part": "xt60-pair",
+   "group": "Power",
+   "role": "Battery connector",
+   "role_cs": "Konektor baterie"
+  },
+  {
+   "id": "lizard.esp32",
+   "part": "esp32-wroom-32u-devkit",
+   "group": "Electronics",
+   "role": "Car and transmitter controllers",
+   "role_cs": "Řídicí desky auta a vysílače"
+  },
+  {
+   "id": "lizard.motor",
+   "part": "lizard-drive-motor-set",
+   "group": "Drive",
+   "role": "Drive motor",
+   "role_cs": "Hnací motor"
+  },
+  {
+   "id": "lizard.bearings",
+   "part": "lizard-bearings",
+   "group": "Mechanics",
+   "role": "Bearings",
+   "role_cs": "Ložiska"
+  },
+  {
+   "id": "lizard.pcbs",
+   "part": "lizard-pcbs-and-parts",
+   "group": "Electronics",
+   "role": "Car and transmitter boards",
+   "role_cs": "Desky auta a vysílače"
+  },
+  {
+   "id": "lizard.elec",
+   "part": "lizard-electronics-misc",
+   "group": "Electronics",
+   "role": "Controls, fans, sensors, lights",
+   "role_cs": "Ovládání, ventilátory, senzory, světla"
+  },
+  {
+   "id": "lizard.mech",
+   "part": "lizard-mechanics-misc",
+   "group": "Mechanics",
+   "role": "Springs, magnets, rods",
+   "role_cs": "Pružiny, magnety, tyče"
+  }
+ ]
+}

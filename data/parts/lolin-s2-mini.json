@@ -1,0 +1,29 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lolin-s2-mini",
+ "name": "LOLIN (WEMOS) S2 Mini, ESP32-S2, USB-C",
+ "name_cs": "LOLIN (WEMOS) S2 Mini, ESP32-S2, USB-C",
+ "specs": {
+  "mcu": "ESP32-S2FN4R2",
+  "usb": "native USB-C"
+ },
+ "sources": [
+  {
+   "id": "tinytronics",
+   "supplier": "tinytronics",
+   "label": "TinyTronics",
+   "url": "https://www.tinytronics.nl/en/development-boards/microcontroller-boards/with-wi-fi/wemos-s2-mini-esp32-s2-1",
+   "price": 6.5,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (100+ pcs, Eindhoven)",
+   "eta_days": [
+    2,
+    5
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "rc128-small-parts",
+ "name": "Open 1:28 RC car small parts: M3 threaded rod 70–75 mm, tires (2 narrow, 2 wide)",
+ "name_cs": "Drobné díly Open 1:28 RC car: závitová tyč M3 70–75 mm, pneumatiky (2 úzké, 2 široké)",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 8,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate.",
+   "note_cs": "Náš odhad."
+  }
+ ]
+}

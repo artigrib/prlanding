@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "bambu-14500-2s-800mah",
+ "name": "Bambu Lab 14500 Li-ion pack 7.4 V 800 mAh",
+ "name_cs": "Akumulátor Bambu Lab 14500 Li-ion 7,4 V 800 mAh",
+ "sources": [
+  {
+   "id": "bambulab",
+   "supplier": "bambulab",
+   "label": "Bambu Lab EU store",
+   "url": "https://eu.store.bambulab.com/nl/products/14500-7-4v-800mah-li-ion-battery-1pcs",
+   "price": 4.59,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Not stated",
+   "eta_days": [
+    3,
+    8
+   ],
+   "checked": "2026-12-18",
+   "status": "unverified",
+   "recommend": true,
+   "note": "Price from a stored copy of the page (date unknown); the live page did not load for us.",
+   "note_cs": "Cena z uložené kopie stránky (datum neznámé); živá stránka se nám nenačetla."
+  }
+ ]
+}

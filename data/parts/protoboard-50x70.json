@@ -1,0 +1,28 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "protoboard-50x70",
+ "name": "Prototype PCB 50 × 70 mm",
+ "name_cs": "Prototypová deska 50 × 70 mm",
+ "specs": {
+  "code": "LA150020"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/50x70mm-pcb-prototypova-deska/",
+   "price": 0.41,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (99 pcs)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

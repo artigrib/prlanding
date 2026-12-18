@@ -1,0 +1,376 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "exomy",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "source": "Parts from the ExoMy purchasing BoM v1.0.2 (wiki BoM/PI_ExoMy_Purchasing_BoM.xlsx). Shop pages opened 2026-12-17/18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "GPL-3.0",
+   "sw": "GPL-3.0",
+   "status": "verified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/esa-prl/ExoMy/blob/master/LICENSE"
+   ]
+  },
+  "project": {
+   "name": "ExoMy",
+   "author": "ESA Planetary Robotics Lab",
+   "url": "https://github.com/esa-prl/ExoMy",
+   "licence": "GPL-3.0"
+  }
+ },
+ "suppliers": [
+  "digikey",
+  "robotshop_eu",
+  "rpishop",
+  "laskakit",
+  "rotorama",
+  "prusa",
+  "craftcloud"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "rover": {
+   "name": "ExoMy rover",
+   "name_cs": "Rover ExoMy",
+   "print_units": 1,
+   "print_grams": 1500,
+   "lines": [
+    {
+     "component": "exomy.drive",
+     "qty": 6,
+     "source": "digikey"
+    },
+    {
+     "component": "exomy.steer",
+     "qty": 6,
+     "source": "digikey"
+    },
+    {
+     "component": "exomy.pi",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "exomy.pwm",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "exomy.cam",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "exomy.dcdc",
+     "qty": 2,
+     "source": "laskakit"
+    },
+    {
+     "component": "exomy.lipo",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "exomy.alarm",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "exomy.xt60",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "exomy.switch",
+     "qty": 2,
+     "source": "laskakit"
+    },
+    {
+     "component": "exomy.ext",
+     "qty": 8,
+     "source": "laskakit"
+    },
+    {
+     "component": "exomy.fasteners",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://github.com/esa-prl/ExoMy/wiki/Manufacturing%20Instructions",
+   "note": "About 30 printed parts incl. six wheels; the project prints body parts in two colours. Grams are our estimate.",
+   "note_cs": "Asi 30 tištěných dílů včetně šesti kol; projekt tiskne díly těla dvoubarevně. Gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    120,
+    250
+   ],
+   "status": "estimate",
+   "eta_days": [
+    7,
+    21
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 rover (estimate)",
+   "line_name_cs": "Tištěné díly, 1 rover (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering iron, heat-shrink, wire 0.5 mm²",
+   "name_cs": "Páječka, bužírky, kabel 0,5 mm²",
+   "required": true
+  },
+  {
+   "id": "hex",
+   "name": "Hex keys 1.5–3 mm, Phillips screwdriver, soldering tip for M3 inserts",
+   "name_cs": "Imbusy 1,5–3 mm, křížový šroubovák, hrot na zalisování vložek M3",
+   "required": true
+  },
+  {
+   "id": "sd",
+   "name": "microSD card 16 GB+ and USB-C power supply for setup",
+   "name_cs": "Karta microSD 16 GB+ a zdroj USB-C na nastavení",
+   "required": true
+  },
+  {
+   "id": "charger",
+   "name": "LiPo balance charger and fireproof bag",
+   "name_cs": "Balanční nabíječka LiPo a ohnivzdorný vak",
+   "required": true
+  },
+  {
+   "id": "pad",
+   "name": "Gamepad (project uses Logitech F710)",
+   "name_cs": "Gamepad (projekt používá Logitech F710)",
+   "required": false
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PLA (bed ≥ 200 × 200 mm)",
+   "name_cs": "3D tiskárna na PLA (podložka ≥ 200 × 200 mm)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://github.com/esa-prl/ExoMy/wiki",
+   "en": "https://github.com/esa-prl/ExoMy/wiki"
+  },
+  "guide_label": "ExoMy wiki",
+  "printer_h_per_unit": 90,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up, inserts",
+    "name_cs": "Začištění výtisků, vložky",
+    "h_per_unit": [
+     2,
+     4
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Servo mod and calibration",
+    "name_cs": "Úprava a kalibrace serv",
+    "h": [
+     1,
+     3
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Bogies, wheels, chassis",
+    "name_cs": "Podvozky, kola, šasi",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Electronics and wiring",
+    "name_cs": "Elektronika a kabeláž",
+    "h": [
+     3,
+     6
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "Software setup and first drive",
+    "name_cs": "Software a první jízda",
+    "h": [
+     2,
+     4
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "12 Parallax servos: 6 continuous, 6 standard",
+   "name_cs": "12 serv Parallax: 6 s plynulou rotací, 6 standardních",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/esa-prl/ExoMy/wiki/Purchasing-Instructions",
+    "label": "ExoMy purchasing",
+    "label_cs": "nákup ExoMy"
+   }
+  },
+  {
+   "id": "lipo",
+   "name": "LiPo 3S: undamaged, not puffed",
+   "name_cs": "LiPo 3S: nepoškozená, nenafouklá",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/esa-prl/ExoMy/wiki/Purchasing-Instructions",
+    "label": "ExoMy purchasing",
+    "label_cs": "nákup ExoMy"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "subs",
+   "level": "changed",
+   "title": "Substitutes for the 2020 BoM",
+   "title_cs": "Náhrady za BoM z roku 2020",
+   "text": "Servo HAT: Waveshare (PCA9685) instead of Adafruit; camera: Module 3 instead of the discontinued v2 (check the mast holder fits); LiPo: 3S 2800 mAh XT60 instead of Conrad 3S 3000 mAh; DC-DC: LM2596 instead of VMA404. RS had the Parallax servos unavailable on 2026-12-18; DigiKey had them.",
+   "text_cs": "Servo HAT: Waveshare (PCA9685) místo Adafruit; kamera: Module 3 místo ukončené v2 (ověřte držák ve stožáru); LiPo: 3S 2800 mAh XT60 místo Conrad 3S 3000 mAh; DC-DC: LM2596 místo VMA404. RS měl 18. 12. 2026 serva Parallax nedostupná, DigiKey je měl."
+  }
+ ],
+ "safety": [
+  {
+   "id": "lipo",
+   "title": "LiPo battery",
+   "title_cs": "Akumulátor LiPo",
+   "text": "Charge in a fireproof bag under supervision; never use a puffed pack.",
+   "text_cs": "Nabíjejte v ohnivzdorném vaku pod dohledem; nafouklou baterii nepoužívejte."
+  }
+ ],
+ "components": [
+  {
+   "id": "exomy.drive",
+   "part": "parallax-servo-continuous",
+   "group": "Drive",
+   "role": "Wheel drive, one per wheel",
+   "role_cs": "Pohon kol, jedno na kolo"
+  },
+  {
+   "id": "exomy.steer",
+   "part": "parallax-servo-standard",
+   "group": "Drive",
+   "role": "Wheel steering (modded per the wiki)",
+   "role_cs": "Natáčení kol (upravené podle wiki)"
+  },
+  {
+   "id": "exomy.pi",
+   "part": "raspberry-pi-4b-2gb",
+   "group": "Electronics",
+   "role": "Main computer",
+   "role_cs": "Hlavní počítač"
+  },
+  {
+   "id": "exomy.pwm",
+   "part": "waveshare-servo-driver-hat",
+   "group": "Electronics",
+   "role": "PWM for 12 servos",
+   "role_cs": "PWM pro 12 serv"
+  },
+  {
+   "id": "exomy.cam",
+   "part": "raspberry-pi-camera-3",
+   "group": "Electronics",
+   "role": "Head camera",
+   "role_cs": "Kamera v hlavě"
+  },
+  {
+   "id": "exomy.dcdc",
+   "part": "buck-lm2596-adjustable",
+   "group": "Power",
+   "role": "Battery to 5 V (Pi) and servo rail",
+   "role_cs": "Z baterie na 5 V (Pi) a pro serva"
+  },
+  {
+   "id": "exomy.lipo",
+   "part": "lipo-3s-2800-xt60",
+   "group": "Power",
+   "role": "Main battery",
+   "role_cs": "Hlavní baterie"
+  },
+  {
+   "id": "exomy.alarm",
+   "part": "lipo-checker-1-8s",
+   "group": "Power",
+   "role": "Low-voltage alarm",
+   "role_cs": "Hlídač podpětí"
+  },
+  {
+   "id": "exomy.xt60",
+   "part": "xt60-pair",
+   "group": "Power",
+   "role": "Battery connector",
+   "role_cs": "Konektor baterie"
+  },
+  {
+   "id": "exomy.switch",
+   "part": "rocker-switch-3a-small",
+   "group": "Power",
+   "role": "Main and servo switches",
+   "role_cs": "Hlavní vypínač a vypínač serv"
+  },
+  {
+   "id": "exomy.ext",
+   "part": "servo-extension-jr-30cm",
+   "group": "Electronics",
+   "role": "Servo leads through the bogies",
+   "role_cs": "Kabely serv přes podvozky"
+  },
+  {
+   "id": "exomy.fasteners",
+   "part": "exomy-fasteners",
+   "group": "Hardware",
+   "role": "Screws, inserts, standoffs",
+   "role_cs": "Šrouby, vložky, sloupky"
+  }
+ ]
+}

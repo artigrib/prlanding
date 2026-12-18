@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "absima-s150mh-servo",
+ "name": "Absima S150MH standard servo, 15 kg·cm, metal gears, 25T",
+ "name_cs": "Standardní servo Absima S150MH, 15 kg·cm, kovové převody, 25T",
+ "specs": {
+  "size": "40.6 × 20.5 × 40.8 mm",
+  "spline": "25T"
+ },
+ "sources": [
+  {
+   "id": "lindinger",
+   "supplier": "lindinger",
+   "label": "Modellbau Lindinger",
+   "url": "https://www.lindinger.at/en/RC-Electronics/RC-Systems/Servos/ABSIMA-SERVO-S150MH-15-KG-25Z-JR-METAL-GEARBOX/9774644",
+   "price": 21.95,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock, ships within 1 business day",
+   "eta_days": [
+    3,
+    6
+   ],
+   "checked": "2026-11-02",
+   "status": "verified",
+   "recommend": true,
+   "note": "Seen in a stored copy of the page dated 2026-11-02.",
+   "note_cs": "Viděno v uložené kopii stránky z 2. 11. 2026."
+  }
+ ]
+}

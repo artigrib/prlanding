@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "bhl-actuator-hardware",
+ "name": "Berkeley Humanoid Lite actuator hardware, per actuator: 13× MR106-2RS, 2× 6701-2RS, 2× 6811ZZ bearings, M3 screws, inserts, standoff, cables",
+ "name_cs": "Drobné díly pohonu Berkeley Humanoid Lite, na jeden pohon: ložiska 13× MR106-2RS, 2× 6701-2RS, 2× 6811ZZ, šrouby M3, vložky, distanční sloupek, kabely",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 29,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate from the project actuator BOM sheet (about $34 per actuator without motor, driver, encoder and PLA). Converted at our assumption 1 EUR = 1.17 USD.",
+   "note_cs": "Náš odhad podle tabulky BOM pohonu (asi 34 USD na pohon bez motoru, driveru, enkodéru a PLA). Přepočteno podle našeho předpokladu 1 EUR = 1,17 USD."
+  }
+ ]
+}

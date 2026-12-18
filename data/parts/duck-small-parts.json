@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "duck-small-parts",
+ "name": "Open Duck Mini small parts: 4 SS-10 foot switches, 3 bearings, microSD, 2 short USB cables, cable sleeve, 2S USB-C charger, barrel jacks, XT30 pair",
+ "name_cs": "Drobné díly Open Duck Mini: 4 spínače SS-10 do chodidel, 3 ložiska, microSD, 2 krátké USB kabely, oplet kabelů, nabíječka 2S z USB-C, konektory, pár XT30",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 66,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate from the project BOM (€4 + €10.50 + €10 + €13 + €9 + €9.99 + €2 + €8).",
+   "note_cs": "Náš odhad podle BOM projektu (4 € + 10,50 € + 10 € + 13 € + 9 € + 9,99 € + 2 € + 8 €)."
+  }
+ ]
+}

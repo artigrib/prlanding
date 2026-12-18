@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lipo-2s-5000-xt60",
+ "name": "LiPo 2S 7.4 V 5000 mAh, XT60, hard case (Gens ace)",
+ "name_cs": "LiPo 2S 7,4 V 5000 mAh, XT60, pevné pouzdro (Gens ace)",
+ "specs": {
+  "size": "133 × 42 × 20 mm",
+  "weight": "247 g"
+ },
+ "sources": [
+  {
+   "id": "gensace_de",
+   "supplier": "gensace_de",
+   "label": "Gens ace DE",
+   "url": "https://gensace.de/products/gens-ace-5000mah-7-4v-60c-2s1p-lipo-pc-material-case-with-xt60-plug",
+   "price": 47.99,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Not stated",
+   "eta_days": [
+    3,
+    7
+   ],
+   "checked": "2026-12-18",
+   "status": "unverified",
+   "recommend": true,
+   "note": "Price from a stored copy of the page (date unknown); the live page did not load for us.",
+   "note_cs": "Cena z uložené kopie stránky (datum neznámé); živá stránka se nám nenačetla."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "mini-z-body-m",
+ "name": "Kyosho MINI-Z body, M wheelbase (90 mm), e.g. AE86",
+ "name_cs": "Karoserie Kyosho MINI-Z, rozvor M (90 mm), např. AE86",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 30,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate. Lindinger lists its Mini-Z bodies as no longer available (2026-12-18).",
+   "note_cs": "Náš odhad. Lindinger uvádí své karoserie Mini-Z jako nedostupné (18. 12. 2026)."
+  }
+ ]
+}

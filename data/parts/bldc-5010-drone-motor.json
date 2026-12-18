@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "bldc-5010-drone-motor",
+ "name": "5010 BLDC drone motor (5010 actuator)",
+ "name_cs": "Motor BLDC 5010 pro drony (pohon 5010)",
+ "specs": {
+  "size": "5010"
+ },
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 64,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate: the paper gives $136 per 5010 actuator (12 for $1,632); minus driver, encoder and hardware that leaves about $75 for the motor. Converted at our assumption 1 EUR = 1.17 USD. The paper names no model.",
+   "note_cs": "Náš odhad: článek uvádí 136 USD za pohon 5010 (12 za 1 632 USD); po odečtení driveru, enkodéru a drobných dílů zbývá asi 75 USD na motor. Přepočteno podle našeho předpokladu 1 EUR = 1,17 USD. Článek neuvádí konkrétní model."
+  }
+ ]
+}

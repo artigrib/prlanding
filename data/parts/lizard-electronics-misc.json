@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lizard-electronics-misc",
+ "name": "Lizard switches, buttons, pots, fans, sensors, LEDs, Molex connectors",
+ "name_cs": "Vypínače, tlačítka, potenciometry, ventilátory, senzory, LED a konektory Molex pro Lizard",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 165,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate from the author BOM: switches, 4 vandal buttons, 3 pots, 2 fans 50 mm 12 V, 2 NTC, encoder, LED strip, 2 flashlights, 6×AA holder, 6 NiMH AA, Molex SL connectors (≈ €39).",
+   "note_cs": "Náš odhad podle autorova kusovníku: vypínače, 4 antivandal tlačítka, 3 potenciometry, 2 ventilátory 50 mm 12 V, 2 NTC, enkodér, LED pásek, 2 svítilny, držák 6×AA, 6 NiMH AA, konektory Molex SL (≈ 39 €)."
+  }
+ ]
+}

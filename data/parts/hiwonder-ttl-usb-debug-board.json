@@ -1,0 +1,25 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "hiwonder-ttl-usb-debug-board",
+ "name": "Hiwonder TTL/USB serial bus servo debugging board",
+ "name_cs": "Ladicí deska Hiwonder TTL/USB pro sériová serva",
+ "sources": [
+  {
+   "id": "openelab",
+   "supplier": "openelab",
+   "label": "OpenELAB",
+   "url": "https://openelab.io/products/ttl-usb-servo-tester",
+   "price": 4.46,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Ships from China in 5–10 working days",
+   "eta_days": [
+    7,
+    14
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

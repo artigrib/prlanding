@@ -1,0 +1,28 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "ads1115-adc-module",
+ "name": "ADS1115 4-channel 16-bit I²C ADC module",
+ "name_cs": "Modul ADS1115, 4kanálový 16bit I²C převodník",
+ "specs": {
+  "code": "LA161049"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/4-kanalovy-i2c-adc-prevodnik--ads1115/",
+   "price": 6.04,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Sold out, restock about 29 Dec",
+   "eta_days": [
+    10,
+    14
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

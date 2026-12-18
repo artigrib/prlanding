@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "bearing-608zz",
+ "name": "Ball bearing 608ZZ (8 × 22 × 7 mm)",
+ "name_cs": "Kuličkové ložisko 608ZZ (8 × 22 × 7 mm)",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 0.4,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate per piece.",
+   "note_cs": "Náš odhad za kus."
+  }
+ ]
+}

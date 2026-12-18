@@ -1,0 +1,846 @@
+{
+ "meta": {
+  "robot": "sesame",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "fx_ron_per_eur": 5.09,
+  "fx_ron_note": "Assumption, update before use.",
+  "source": "Parts from the Sesame BOM (hardware/bom/README.md), S2 Mini hand-wired build. Shop pages opened 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "Apache-2.0",
+   "sw": "Apache-2.0",
+   "status": "verified",
+   "checked": "2026-11-01",
+   "sources": [
+    "https://github.com/dorianborian/sesame-robot/blob/main/LICENSE"
+   ]
+  },
+  "project": {
+   "name": "Sesame Robot",
+   "author": "Dorian Todd",
+   "url": "https://github.com/dorianborian/sesame-robot",
+   "licence": "Apache-2.0"
+  }
+ },
+ "suppliers": {
+  "tinytronics": {
+   "name": "TinyTronics",
+   "country": "NL",
+   "url": "https://www.tinytronics.nl/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    18.21,
+    18.21
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Parcel to Czechia: €15.05 excl. VAT per 23 kg / 100 dm³ (≈ €18.21 with 21 % VAT), usually DPD; remote postcodes may cost more. Orders paid before 17:00 on a working day ship the same day.",
+   "shipping_note_cs": "Balík do Česka: 15,05 € bez DPH za každých 23 kg / 100 dm³ (≈ 18,21 € s 21 % DPH), obvykle DPD; odlehlé PSČ mohou stát víc. Objednávky zaplacené do 17:00 v pracovní den odcházejí týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "shipping_source": {
+    "url": "https://www.tinytronics.nl/en/delivery-information",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "laskakit": {
+   "name": "LaskaKit",
+   "country": "CZ",
+   "url": "https://www.laskakit.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.8
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Published CZ rates: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD to the door 103–115 Kč; pickup points free from 1,000 Kč, door delivery free from 2,000 Kč. Order by 11:00 on a working day for same-day dispatch from Rychnov nad Kněžnou.",
+   "shipping_note_cs": "Zveřejněné sazby v ČR: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD na adresu 103–115 Kč; na výdejní místo zdarma od 1 000 Kč, na adresu zdarma od 2 000 Kč. Objednávky do 11:00 v pracovní den odcházejí z Rychnova nad Kněžnou týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.laskakit.cz/en/shipping-and-payment/",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "sigmanortec": {
+   "name": "Sigmanortec",
+   "country": "RO",
+   "url": "https://sigmanortec.ro/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "alza": {
+   "name": "Alza",
+   "country": "CZ",
+   "url": "https://www.alza.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    3
+   ],
+   "shipping_status": "estimate"
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "bambulab": {
+   "name": "Bambu Lab EU store",
+   "country": "DE",
+   "url": "https://eu.store.bambulab.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    0,
+    10
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Ships from the DE warehouse within 1–3 business days (product page). Shipping cost to Czechia is shown only at checkout; range is our estimate.",
+   "shipping_note_cs": "Odesílá se ze skladu v Německu do 1–3 pracovních dnů (stránka produktu). Cenu dopravy do Česka ukáže až pokladna; rozpětí je náš odhad.",
+   "dispatch_days": [
+    1,
+    3
+   ],
+   "eta_days_estimate": [
+    3,
+    8
+   ]
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "usb": {
+   "name": "S2 Mini, powered by USB-C (5 V / 3 A)",
+   "name_cs": "S2 Mini, napájení z USB-C (5 V / 3 A)",
+   "print_units": 1,
+   "print_grams": 150,
+   "lines": [
+    {
+     "component": "sesame.servo",
+     "qty": 8,
+     "source": "tinytronics"
+    },
+    {
+     "component": "sesame.mcu",
+     "qty": 1,
+     "source": "tinytronics"
+    },
+    {
+     "component": "sesame.oled",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.switch",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.proto",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.screws",
+     "qty": 40,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.usb",
+     "qty": 1,
+     "source": "alza"
+    }
+   ],
+   "desc": "Runs tethered to a 5 V / 3 A USB-C supply.",
+   "desc_cs": "Běží na kabelu ze zdroje USB-C 5 V / 3 A."
+  },
+  "battery": {
+   "name": "S2 Mini + battery",
+   "name_cs": "S2 Mini + akumulátor",
+   "print_units": 1,
+   "print_grams": 150,
+   "lines": [
+    {
+     "component": "sesame.servo",
+     "qty": 8,
+     "source": "tinytronics"
+    },
+    {
+     "component": "sesame.mcu",
+     "qty": 1,
+     "source": "tinytronics"
+    },
+    {
+     "component": "sesame.oled",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.switch",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.proto",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.screws",
+     "qty": 40,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.usb",
+     "qty": 1,
+     "source": "alza"
+    },
+    {
+     "component": "sesame.buck",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sesame.battery",
+     "qty": 1,
+     "source": "bambulab"
+    },
+    {
+     "component": "sesame.charger",
+     "qty": 1,
+     "source": "bambulab"
+    }
+   ],
+   "desc": "Adds the Bambu Lab 14500 pack, its charger and a 5 V step-down.",
+   "desc_cs": "Navíc akumulátor Bambu Lab 14500, jeho nabíječka a měnič na 5 V."
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://github.com/dorianborian/sesame-robot/tree/main/hardware/printing",
+   "note": "11 parts in PLA, 8–10 % honeycomb infill, minimal supports; grams are our estimate.",
+   "note_cs": "11 dílů z PLA, výplň 8–10 % plástev, minimum podpor; gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    20,
+    45
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 robot (estimate)",
+   "line_name_cs": "Tištěné díly, 1 robot (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering iron, solder, heat-shrink",
+   "name_cs": "Páječka, cín, bužírky",
+   "required": true
+  },
+  {
+   "id": "wire",
+   "name": "Silicone wire 22 AWG (power) and 30 AWG (signals), 8× 3-pin male headers, zip ties",
+   "name_cs": "Silikonový kabel 22 AWG (napájení) a 30 AWG (signály), 8× 3pinová kolíková lišta, stahovací pásky",
+   "required": true
+  },
+  {
+   "id": "m25",
+   "name": "10× M2.5 × 5 mm screws for the servo horns (the bundled ones are usually too short)",
+   "name_cs": "10× šroub M2,5 × 5 mm na páky serv (přibalené bývají krátké)",
+   "required": true
+  },
+  {
+   "id": "psu",
+   "name": "USB-C power supply 5 V / 3 A",
+   "name_cs": "Napájecí zdroj USB-C 5 V / 3 A",
+   "required": true,
+   "only_config": "usb"
+  },
+  {
+   "id": "meter",
+   "name": "Multimeter (set the step-down to 5 V)",
+   "name_cs": "Multimetr (nastavení měniče na 5 V)",
+   "required": true,
+   "only_config": "battery"
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PLA",
+   "name_cs": "3D tiskárna na PLA",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://github.com/dorianborian/sesame-robot/blob/main/docs/build-guide/README.md",
+   "en": "https://github.com/dorianborian/sesame-robot/blob/main/docs/build-guide/README.md"
+  },
+  "guide_label": "Sesame build guide",
+  "printer_h_per_unit": 10,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up",
+    "name_cs": "Začištění výtisků",
+    "h_per_unit": [
+     0.3,
+     0.5
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Servo harness on the protoboard, OLED and switch",
+    "name_cs": "Rozvod serv na prototypové desce, OLED a vypínač",
+    "h": [
+     1.5,
+     3
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Flash firmware, centre the servos",
+    "name_cs": "Nahrání firmwaru, vystředění serv",
+    "h": [
+     0.5,
+     1
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Frame, legs and covers",
+    "name_cs": "Rám, nohy a kryty",
+    "h": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "8× MG90S, all 180° (not 360°)",
+   "name_cs": "8× MG90S, všechna 180° (ne 360°)",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/dorianborian/sesame-robot/blob/main/hardware/bom/README.md",
+    "label": "Sesame BOM",
+    "label_cs": "Sesame BOM"
+   }
+  },
+  {
+   "id": "mcu",
+   "name": "S2 Mini shows up as a USB device",
+   "name_cs": "S2 Mini se ohlásí jako USB zařízení",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/dorianborian/sesame-robot/blob/main/docs/build-guide/README.md",
+    "label": "Sesame build guide",
+    "label_cs": "návod Sesame"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "s2",
+   "level": "info",
+   "title": "S2 Mini build, not the Distro Board",
+   "title_cs": "Stavba s S2 Mini, ne s deskou Distro Board",
+   "text": "The plan follows the hand-wired S2 Mini option of the project BOM. The Sesame Distro Board V3.2 is ordered assembled from PCBWay or comes in the author's kits; it is not priced here.",
+   "text_cs": "Plán sleduje ručně zapojenou variantu s S2 Mini z BOM projektu. Deska Sesame Distro Board V3.2 se objednává osazená z PCBWay nebo je v autorových sadách; tady ji nepočítáme."
+  },
+  {
+   "id": "tt",
+   "level": "info",
+   "title": "Servos and board from the Netherlands",
+   "title_cs": "Serva a deska z Nizozemska",
+   "text": "LaskaKit had the metal-gear MG90S sold out on 2026-12-18 and does not list the S2 Mini, so both come from TinyTronics (≈ €18 shipping).",
+   "text_cs": "LaskaKit měl 18. 12. 2026 MG90S s kovovými převody vyprodané a S2 Mini nenabízí, proto obojí z TinyTronics (doprava ≈ 18 €)."
+  }
+ ],
+ "components": [
+  {
+   "id": "sesame.servo",
+   "name": "MG90S micro servo 180°, metal gears",
+   "name_cs": "Mikroservo MG90S 180°, kovové převody",
+   "specs": {
+    "rotation": "180° (not the 360° continuous version)",
+    "gears": "metal"
+   },
+   "constraints": [
+    "Must be the 180° version; continuous-rotation (360°) servos will not work."
+   ],
+   "sources": [
+    {
+     "id": "tinytronics",
+     "supplier": "tinytronics",
+     "label": "TinyTronics",
+     "url": "https://www.tinytronics.nl/en/mechanics-and-actuators/motors/servomotors/mg90s-mini-servo",
+     "price": 5,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (10+ pcs, Eindhoven)",
+     "eta_days": [
+      2,
+      5
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "€4.75 each from 10 pcs. 0–180°, metal gears.",
+     "note_cs": "Od 10 ks 4,75 €/ks. 0–180°, kovové převody."
+    },
+    {
+     "id": "sigmanortec",
+     "supplier": "sigmanortec",
+     "label": "Sigmanortec",
+     "url": "https://sigmanortec.ro/en/mg90s-servo-motor-metal-gears",
+     "price": 13.43,
+     "currency": "RON",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      3,
+      7
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": false,
+     "note": "0–180°.",
+     "note_cs": "0–180°."
+    },
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/mini-servo-mg90s-s-kovovymi-prevody/",
+     "price": 3.59,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Sold out",
+     "eta_days": null,
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": false,
+     "flag": "out_of_stock",
+     "flag_reason": "Sold out on LaskaKit on 2026-12-18.",
+     "flag_reason_cs": "Na LaskaKitu 18. 12. 2026 vyprodáno."
+    }
+   ],
+   "group": "Motion",
+   "role": "Hip and knee, two per leg",
+   "role_cs": "Kyčel a koleno, dvě na nohu",
+   "part": "mg90s-servo-180-metal"
+  },
+  {
+   "id": "sesame.mcu",
+   "name": "LOLIN (WEMOS) S2 Mini, ESP32-S2, USB-C",
+   "name_cs": "LOLIN (WEMOS) S2 Mini, ESP32-S2, USB-C",
+   "specs": {
+    "mcu": "ESP32-S2FN4R2",
+    "usb": "native USB-C"
+   },
+   "sources": [
+    {
+     "id": "tinytronics",
+     "supplier": "tinytronics",
+     "label": "TinyTronics",
+     "url": "https://www.tinytronics.nl/en/development-boards/microcontroller-boards/with-wi-fi/wemos-s2-mini-esp32-s2-1",
+     "price": 6.5,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (100+ pcs, Eindhoven)",
+     "eta_days": [
+      2,
+      5
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Controller, Wi-Fi",
+   "role_cs": "Řídicí deska, Wi-Fi",
+   "part": "lolin-s2-mini"
+  },
+  {
+   "id": "sesame.oled",
+   "name": "OLED display 0.96″ 128×64, I²C (SSD1306 compatible)",
+   "name_cs": "Displej OLED 0,96″ 128×64, I²C (kompatibilní s SSD1306)",
+   "specs": {
+    "controller": "SSD1315 (SSD1306 compatible)",
+    "bus": "I²C",
+    "code": "LA141102"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/laskakit-oled-displej-128x64-0-96-i2c/",
+     "price": 5.23,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (25–233 pcs per colour)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "SSD1315 controller, SSD1306 compatible. Pins for the 2.54 mm header may need soldering.",
+     "note_cs": "Řadič SSD1315 kompatibilní s SSD1306. Kolíkovou lištu 2,54 mm může být nutné připájet."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Face",
+   "role_cs": "Obličej",
+   "part": "oled-096-i2c-128x64"
+  },
+  {
+   "id": "sesame.switch",
+   "name": "Small rocker switch ON-OFF, 3 A",
+   "name_cs": "Malý kolébkový vypínač ON-OFF, 3 A",
+   "specs": {
+    "code": "LA215005",
+    "contacts": "2, ON-OFF"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/prepinac-kolebkovy-3a-250vac/",
+     "price": 0.2,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (638 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Check the size against the cover cutout (KCD1 type).",
+     "note_cs": "Velikost ověřte podle výřezu ve víku (typ KCD1)."
+    }
+   ],
+   "group": "Power",
+   "role": "Power switch in the top cover",
+   "role_cs": "Vypínač ve víku",
+   "part": "rocker-switch-3a-small"
+  },
+  {
+   "id": "sesame.proto",
+   "name": "Prototype PCB 50 × 70 mm",
+   "name_cs": "Prototypová deska 50 × 70 mm",
+   "specs": {
+    "code": "LA150020"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/50x70mm-pcb-prototypova-deska/",
+     "price": 0.41,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (99 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Servo header board",
+   "role_cs": "Deska s konektory serv",
+   "part": "protoboard-50x70"
+  },
+  {
+   "id": "sesame.screws",
+   "name": "Screw for plastics 2.2 × 5 mm, cross head (BN 82428)",
+   "name_cs": "Šroub do plastu 2,2 × 5 mm, křížová hlava (BN 82428)",
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/sroub-do-termoplastu-s-cockovou-hlavou-a-krizovou-drazkou-2-2x5-bn-82428-ocel/",
+     "price": 0.08,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (1,731 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Hardware",
+   "role": "Plastic joints, covers, OLED (≈ 40)",
+   "role_cs": "Plastové spoje, kryty, OLED (≈ 40)",
+   "part": "screw-plastic-2-2x5"
+  },
+  {
+   "id": "sesame.usb",
+   "name": "USB-C data cable, ~1 m (C–C; A–C if your computer has no USB-C)",
+   "name_cs": "Datový kabel USB-C, ~1 m (C–C; počítač bez USB-C: A–C)",
+   "specs": {},
+   "constraints": [
+    "Must be a DATA cable – charge-only cables are the #1 'port not found' cause."
+   ],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "alza",
+     "supplier": "alza",
+     "label": "Alza – AlzaPower Core USB-C ↔ USB-C 3.2 Gen1, 1 m",
+     "country": "CZ",
+     "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm",
+     "price": 199,
+     "currency": "CZK",
+     "per": 1,
+     "stock": ">10 pcs",
+     "delivery": "1–2 days",
+     "eta_days": [
+      1,
+      2
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
+     "checked": "2026-10-30",
+     "status": "verified",
+     "recommend": true,
+     "note": "Original /EN/ link unavailable as of 30 Oct; replaced with the Czech page of the same product (title now: USB-A to USB-C 3.2 Gen 1, 1 m).",
+     "note_cs": "Původní odkaz /EN/ nedostupné k 30.10.; nahrazen českou stránkou téhož produktu (nadpis nyní: USB-A na USB-C 3.2 Gen 1, 1 m).",
+     "reviews": {
+      "rating": 4.7,
+      "count": 2096,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm"
+     }
+    },
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress USB-C cable",
+     "country": "CN",
+     "url": "https://www.aliexpress.com/item/1005009819673094.html",
+     "price": 73.99,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "unverified",
+     "delivery": "2–3 weeks",
+     "eta_days": [
+      14,
+      21
+     ],
+     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+     "checked": "2026-10-27",
+     "status": "carried",
+     "recommend": true,
+     "note": "Check data-capable variant",
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.aliexpress.com/item/1005009819673094.html"
+     }
+    }
+   ],
+   "group": "Power",
+   "role": "Flashing and tethered power (must carry 3 A)",
+   "role_cs": "Nahrávání a napájení po kabelu (musí zvládnout 3 A)",
+   "part": "usb-c-data-cable-1m"
+  },
+  {
+   "id": "sesame.buck",
+   "name": "LM2596 step-down module, adjustable (set to 5 V)",
+   "name_cs": "Step-down modul LM2596, nastavitelný (nastavit na 5 V)",
+   "specs": {
+    "code": "LA122003"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/step-down-menic-s-lm2596/",
+     "price": 1.47,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (313 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Input 4.5–35 V, 2 A continuous (3 A max): set 5 V with the trimmer before connecting.",
+     "note_cs": "Vstup 4,5–35 V, trvale 2 A (max. 3 A): před zapojením nastavte trimrem 5 V."
+    }
+   ],
+   "group": "Power",
+   "role": "Battery to 5 V",
+   "role_cs": "Z akumulátoru na 5 V",
+   "part": "buck-lm2596-adjustable"
+  },
+  {
+   "id": "sesame.battery",
+   "name": "Bambu Lab 14500 Li-ion pack 7.4 V 800 mAh",
+   "name_cs": "Akumulátor Bambu Lab 14500 Li-ion 7,4 V 800 mAh",
+   "sources": [
+    {
+     "id": "bambulab",
+     "supplier": "bambulab",
+     "label": "Bambu Lab EU store",
+     "url": "https://eu.store.bambulab.com/nl/products/14500-7-4v-800mah-li-ion-battery-1pcs",
+     "price": 4.59,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Not stated",
+     "eta_days": [
+      3,
+      8
+     ],
+     "checked": "2026-12-18",
+     "status": "unverified",
+     "recommend": true,
+     "note": "Price from a stored copy of the page (date unknown); the live page did not load for us.",
+     "note_cs": "Cena z uložené kopie stránky (datum neznámé); živá stránka se nám nenačetla."
+    }
+   ],
+   "group": "Power",
+   "role": "Wireless power",
+   "role_cs": "Napájení bez kabelu",
+   "part": "bambu-14500-2s-800mah"
+  },
+  {
+   "id": "sesame.charger",
+   "name": "Bambu Lab 7.4 V Li-ion charger, XH2.54, USB-A",
+   "name_cs": "Nabíječka Bambu Lab pro Li-ion 7,4 V, XH2.54, USB-A",
+   "sources": [
+    {
+     "id": "bambulab",
+     "supplier": "bambulab",
+     "label": "Bambu Lab EU store",
+     "url": "https://eu.store.bambulab.com/en-gr/products/7-4v-lithium-battery-charger-with-xh2-54-connector-1pcs",
+     "price": 4.67,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Not stated",
+     "eta_days": [
+      3,
+      8
+     ],
+     "checked": "2026-12-18",
+     "status": "unverified",
+     "recommend": true,
+     "note": "Price from a stored copy of the page (date unknown); the live page did not load for us. Input USB-A 5 V / 2 A.",
+     "note_cs": "Cena z uložené kopie stránky (datum neznámé); živá stránka se nám nenačetla. Vstup USB-A 5 V / 2 A."
+    }
+   ],
+   "group": "Power",
+   "role": "Charger for the pack",
+   "role_cs": "Nabíječka akumulátoru",
+   "part": "bambu-7v4-charger-xh"
+  }
+ ]
+}

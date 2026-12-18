@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "spot-m4-m5-hardware",
+ "name": "SpotMicro M4/M5 screws and nuts",
+ "name_cs": "Šrouby a matice M4/M5 pro SpotMicro",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 8,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate: 40× M4×20, 8× M4×15, 48× M4 nuts, 8× M5×15.",
+   "note_cs": "Náš odhad: 40× M4×20, 8× M4×15, 48× matic M4, 8× M5×15."
+  }
+ ]
+}

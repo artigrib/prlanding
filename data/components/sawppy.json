@@ -1,0 +1,404 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "sawppy",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "source": "Parts from the Sawppy docs (Parts List.md, Price breakdown.md). Shop pages opened 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "MIT",
+   "sw": "MIT",
+   "status": "verified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/Roger-random/Sawppy_Rover/blob/main/LICENSE"
+   ]
+  },
+  "project": {
+   "name": "Sawppy the Rover",
+   "author": "Roger Cheng",
+   "url": "https://github.com/Roger-random/Sawppy_Rover",
+   "licence": "MIT"
+  }
+ },
+ "suppliers": [
+  "openelab",
+  "rpishop",
+  "laskakit",
+  "gensace_de",
+  "rotorama",
+  "aliexpress",
+  "prusa",
+  "craftcloud"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "rover": {
+   "name": "Sawppy rolling chassis + Raspberry Pi",
+   "name_cs": "Podvozek Sawppy + Raspberry Pi",
+   "print_units": 1,
+   "print_grams": 3000,
+   "lines": [
+    {
+     "component": "sawppy.servo",
+     "qty": 10,
+     "source": "openelab"
+    },
+    {
+     "component": "sawppy.debug",
+     "qty": 1,
+     "source": "openelab"
+    },
+    {
+     "component": "sawppy.pi",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "sawppy.buck",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sawppy.lipo",
+     "qty": 1,
+     "source": "gensace_de"
+    },
+    {
+     "component": "sawppy.switch",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sawppy.xt60",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "sawppy.meter",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "sawppy.screws",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sawppy.inserts",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sawppy.bearing",
+     "qty": 30,
+     "source": "estimate"
+    },
+    {
+     "component": "sawppy.extrusion",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "sawppy.shafts",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "sawppy.turnbuckle",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA / PETG",
+   "status": "estimate",
+   "stl_url": "https://github.com/Roger-random/Sawppy_Rover/tree/main/STL",
+   "note": "About 3 kg of filament (project docs): 88 clips, 6 wheels, joints, brackets.",
+   "note_cs": "Asi 3 kg filamentu (dokumentace projektu): 88 spon, 6 kol, klouby, držáky."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    200,
+    400
+   ],
+   "status": "estimate",
+   "eta_days": [
+    7,
+    21
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 rover (estimate)",
+   "line_name_cs": "Tištěné díly, 1 rover (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "hex",
+   "name": "Hex keys, soldering iron for heat-set inserts",
+   "name_cs": "Imbusy, páječka na zalisování vložek",
+   "required": true
+  },
+  {
+   "id": "saw",
+   "name": "Hacksaw or cut-off tool and a lathe or file for shaft grooves (or buy cut to length)",
+   "name_cs": "Pilka nebo rozbrušovačka a soustruh či pilník na drážky hřídelí (nebo koupit nařezané)",
+   "required": true
+  },
+  {
+   "id": "m3x8",
+   "name": "About 260 more M3×8 screws than the set has (300 needed)",
+   "name_cs": "Asi 260 šroubů M3×8 navíc oproti sadě (potřeba 300)",
+   "required": true
+  },
+  {
+   "id": "brass",
+   "name": "40× #2 × 1/4″ brass wood screws (LX-16A couplers)",
+   "name_cs": "40× mosazné vruty #2 × 1/4″ (spojky LX-16A)",
+   "required": true
+  },
+  {
+   "id": "sd",
+   "name": "microSD card and wiring, fuse with holder",
+   "name_cs": "Karta microSD a kabeláž, pojistka s držákem",
+   "required": true
+  },
+  {
+   "id": "charger",
+   "name": "LiPo balance charger and fireproof bag",
+   "name_cs": "Balanční nabíječka LiPo a ohnivzdorný vak",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer",
+   "name_cs": "3D tiskárna",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://github.com/Roger-random/Sawppy_Rover/blob/main/docs/README.md",
+   "en": "https://github.com/Roger-random/Sawppy_Rover/blob/main/docs/README.md"
+  },
+  "guide_label": "Sawppy docs",
+  "printer_h_per_unit": 120,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up, inserts",
+    "name_cs": "Začištění výtisků, vložky",
+    "h_per_unit": [
+     4,
+     8
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Cut extrusions and shafts",
+    "name_cs": "Řezání profilů a hřídelí",
+    "h": [
+     3,
+     6
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Drive and steering modules, servo IDs",
+    "name_cs": "Moduly pohonu a řízení, ID serv",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Rocker-bogie, differential, body",
+    "name_cs": "Rocker-bogie, diferenciál, tělo",
+    "h": [
+     6,
+     12
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "Wiring, software, first drive",
+    "name_cs": "Kabeláž, software, první jízda",
+    "h": [
+     3,
+     6
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "10× LX-16A; set a unique ID on each",
+   "name_cs": "10× LX-16A; každému nastavte jiné ID",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/Roger-random/Sawppy_Rover/blob/main/docs/AssembleActuatorModule.md",
+    "label": "Sawppy actuator module",
+    "label_cs": "modul pohonu Sawppy"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "mech",
+   "level": "info",
+   "title": "Mechanical stock is our estimate",
+   "title_cs": "Mechanické díly jsou náš odhad",
+   "text": "Extrusions, shafts, bearings and turnbuckles are priced from the project budget, not from a shop page we opened. Local cut-to-length services or a hardware store may be cheaper.",
+   "text_cs": "Profily, hřídele, ložiska a napínáky jsou oceněné podle rozpočtu projektu, ne podle stránky obchodu. Místní řezání na míru nebo železářství může vyjít levněji."
+  },
+  {
+   "id": "pi",
+   "level": "changed",
+   "title": "Raspberry Pi 4 instead of Pi 3",
+   "title_cs": "Raspberry Pi 4 místo Pi 3",
+   "text": "The project used a Pi 3 with an MP1584 regulator; the plan uses a Pi 4 (2 GB) and an LM2596 module set to 5 V.",
+   "text_cs": "Projekt použil Pi 3 s regulátorem MP1584; plán počítá s Pi 4 (2 GB) a modulem LM2596 nastaveným na 5 V."
+  }
+ ],
+ "safety": [
+  {
+   "id": "lipo",
+   "title": "LiPo battery",
+   "title_cs": "Akumulátor LiPo",
+   "text": "Charge in a fireproof bag under supervision; fit a fuse.",
+   "text_cs": "Nabíjejte v ohnivzdorném vaku pod dohledem; zapojte pojistku."
+  }
+ ],
+ "components": [
+  {
+   "id": "sawppy.servo",
+   "part": "hiwonder-lx-16a",
+   "group": "Drive",
+   "role": "6 wheel drives and 4 steering",
+   "role_cs": "6 pohonů kol a 4 natáčení"
+  },
+  {
+   "id": "sawppy.debug",
+   "part": "hiwonder-ttl-usb-debug-board",
+   "group": "Electronics",
+   "role": "Servo bus to the Pi (USB)",
+   "role_cs": "Sběrnice serv k Pi (USB)"
+  },
+  {
+   "id": "sawppy.pi",
+   "part": "raspberry-pi-4b-2gb",
+   "group": "Electronics",
+   "role": "Controller",
+   "role_cs": "Řídicí počítač"
+  },
+  {
+   "id": "sawppy.buck",
+   "part": "buck-lm2596-adjustable",
+   "group": "Power",
+   "role": "5 V for the Pi",
+   "role_cs": "5 V pro Pi"
+  },
+  {
+   "id": "sawppy.lipo",
+   "part": "lipo-2s-5000-xt60",
+   "group": "Power",
+   "role": "Battery",
+   "role_cs": "Baterie"
+  },
+  {
+   "id": "sawppy.switch",
+   "part": "rocker-switch-3a-small",
+   "group": "Power",
+   "role": "Power switch",
+   "role_cs": "Vypínač"
+  },
+  {
+   "id": "sawppy.xt60",
+   "part": "xt60-pair",
+   "group": "Power",
+   "role": "Battery connector",
+   "role_cs": "Konektor baterie"
+  },
+  {
+   "id": "sawppy.meter",
+   "part": "lipo-checker-1-8s",
+   "group": "Power",
+   "role": "Battery voltage",
+   "role_cs": "Napětí baterie"
+  },
+  {
+   "id": "sawppy.screws",
+   "part": "m3-hex-screw-set-1290",
+   "group": "Hardware",
+   "role": "M3 screws, nuts, washers",
+   "role_cs": "Šrouby, matice, podložky M3"
+  },
+  {
+   "id": "sawppy.inserts",
+   "part": "threaded-insert-set-m2-m3-500",
+   "group": "Hardware",
+   "role": "100 M3 heat-set inserts",
+   "role_cs": "100 závitových vložek M3"
+  },
+  {
+   "id": "sawppy.bearing",
+   "part": "bearing-608zz",
+   "group": "Mechanics",
+   "role": "Joints and wheels",
+   "role_cs": "Klouby a kola"
+  },
+  {
+   "id": "sawppy.extrusion",
+   "part": "sawppy-extrusions-15mm",
+   "group": "Mechanics",
+   "role": "Body and suspension frame",
+   "role_cs": "Rám těla a zavěšení"
+  },
+  {
+   "id": "sawppy.shafts",
+   "part": "sawppy-shafts-8mm",
+   "group": "Mechanics",
+   "role": "Axles and pivots",
+   "role_cs": "Osy a čepy"
+  },
+  {
+   "id": "sawppy.turnbuckle",
+   "part": "sawppy-turnbuckles",
+   "group": "Mechanics",
+   "role": "Differential links",
+   "role_cs": "Táhla diferenciálu"
+  }
+ ]
+}

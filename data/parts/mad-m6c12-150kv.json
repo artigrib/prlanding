@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "mad-m6c12-150kv",
+ "name": "MAD Components M6C12 150KV BLDC motor (6512 actuator)",
+ "name_cs": "Motor BLDC MAD Components M6C12 150KV (pohon 6512)",
+ "specs": {
+  "kv": "150KV",
+  "size": "6512"
+ },
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 110,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate from the project BOM ($129 each, Amazon). Converted at our assumption 1 EUR = 1.17 USD. Sold by MAD Components and drone shops; we found no EU shop page we could open.",
+   "note_cs": "Náš odhad podle BOM projektu (129 USD za kus, Amazon). Přepočteno podle našeho předpokladu 1 EUR = 1,17 USD. Prodává MAD Components a obchody s drony; stránku obchodu v EU jsme otevřít nedokázali."
+  }
+ ]
+}

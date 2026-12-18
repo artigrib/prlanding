@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "ubec-5v-4a",
+ "name": "UBEC 5 V, 4 A or more",
+ "name_cs": "UBEC 5 V, 4 A a víc",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 4,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate (project BOM: HENGE UBEC €4).",
+   "note_cs": "Náš odhad (BOM projektu: HENGE UBEC 4 €)."
+  }
+ ]
+}

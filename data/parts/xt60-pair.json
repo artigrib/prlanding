@@ -1,0 +1,25 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "xt60-pair",
+ "name": "XT60 connector pair (Amass)",
+ "name_cs": "Konektory XT60, pár (Amass)",
+ "sources": [
+  {
+   "id": "rotorama",
+   "supplier": "rotorama",
+   "label": "Rotorama",
+   "url": "https://www.rotorama.com/product/xt60-konektory-10-paru",
+   "price": 1.39,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "On the way (1 Jan 2027)",
+   "eta_days": [
+    7,
+    14
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

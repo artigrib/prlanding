@@ -1,0 +1,374 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "spot",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "source": "Parts from the SpotMicroAI getting-started list (12× MG996R, PCA9685, Raspberry Pi 4, sensors, hardware). Shop pages opened 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CC-BY (per our catalogue)",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://www.thingiverse.com/thing:3445283"
+   ]
+  },
+  "project": {
+   "name": "SpotMicro",
+   "author": "Deok-yeon Kim (KDY0523), SpotMicroAI community",
+   "url": "https://www.thingiverse.com/thing:3445283"
+  }
+ },
+ "suppliers": [
+  "laskakit",
+  "rpishop",
+  "gensace_de",
+  "rotorama",
+  "aliexpress",
+  "prusa",
+  "craftcloud"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "robot": {
+   "name": "SpotMicro with Raspberry Pi 4",
+   "name_cs": "SpotMicro s Raspberry Pi 4",
+   "print_units": 1,
+   "print_grams": 1200,
+   "lines": [
+    {
+     "component": "spot.servo",
+     "qty": 12,
+     "source": "laskakit"
+    },
+    {
+     "component": "spot.pi",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "spot.pwm",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "spot.sonar",
+     "qty": 2,
+     "source": "laskakit"
+    },
+    {
+     "component": "spot.imu",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "spot.lcd",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "spot.switch",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "spot.lipo",
+     "qty": 1,
+     "source": "gensace_de"
+    },
+    {
+     "component": "spot.xt60",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "spot.buck",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "spot.m3",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "spot.bearing",
+     "qty": 8,
+     "source": "estimate"
+    },
+    {
+     "component": "spot.m4",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA + TPU (paws)",
+   "status": "estimate",
+   "stl_url": "https://www.thingiverse.com/thing:3445283",
+   "note": "Body and legs in PLA, paws in flexible filament; grams are our estimate. Print the horns that match your servo.",
+   "note_cs": "Tělo a nohy z PLA, tlapky z pružného filamentu; gramáž je náš odhad. Tiskněte páky odpovídající vašemu servu."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    80,
+    180
+   ],
+   "status": "estimate",
+   "eta_days": [
+    7,
+    21
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 robot (estimate)",
+   "line_name_cs": "Tištěné díly, 1 robot (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "drivers",
+   "name": "Phillips screwdriver, hex keys",
+   "name_cs": "Křížový šroubovák, imbusy",
+   "required": true
+  },
+  {
+   "id": "glue",
+   "name": "CA or hot glue",
+   "name_cs": "Vteřinové nebo tavné lepidlo",
+   "required": true
+  },
+  {
+   "id": "solder",
+   "name": "Soldering iron, wire for the servo power rail",
+   "name_cs": "Páječka, kabel pro napájení serv",
+   "required": true
+  },
+  {
+   "id": "sd",
+   "name": "microSD card 16 GB+",
+   "name_cs": "Karta microSD 16 GB+",
+   "required": true
+  },
+  {
+   "id": "charger",
+   "name": "LiPo balance charger and fireproof bag",
+   "name_cs": "Balanční nabíječka LiPo a ohnivzdorný vak",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PLA and TPU",
+   "name_cs": "3D tiskárna na PLA a TPU",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://spotmicroai.readthedocs.io/en/next/gettingStarted/",
+   "en": "https://spotmicroai.readthedocs.io/en/next/gettingStarted/"
+  },
+  "guide_label": "SpotMicroAI docs",
+  "printer_h_per_unit": 60,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up",
+    "name_cs": "Začištění výtisků",
+    "h_per_unit": [
+     1,
+     2
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Centre the servos, legs and shoulders",
+    "name_cs": "Vystředění serv, nohy a ramena",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Body, electronics, wiring",
+    "name_cs": "Tělo, elektronika, kabeláž",
+    "h": [
+     3,
+     6
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Software, calibration, first steps",
+    "name_cs": "Software, kalibrace, první kroky",
+    "h": [
+     3,
+     6
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "12 servos of the same model (horns must match the printed ones)",
+   "name_cs": "12 serv stejného typu (páky musí sedět na tištěné)",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://spotmicroai.readthedocs.io/en/next/gettingStarted/",
+    "label": "SpotMicroAI docs",
+    "label_cs": "dokumentace SpotMicroAI"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "power",
+   "level": "verify",
+   "title": "Servo power",
+   "title_cs": "Napájení serv",
+   "text": "MG996 servos are rated 4.8–7.2 V; a full 2S pack gives 8.4 V. Feed the servo rail through a regulator rated for the current of 12 servos, not through the LM2596 (that one is for the Pi).",
+   "text_cs": "Serva MG996 jsou na 4,8–7,2 V; plně nabitá 2S dává 8,4 V. Napájejte serva přes regulátor dimenzovaný na proud 12 serv, ne přes LM2596 (ten je pro Pi)."
+  },
+  {
+   "id": "lic",
+   "level": "info",
+   "title": "Licence not confirmed",
+   "title_cs": "Licence neověřena",
+   "text": "We could not open the Thingiverse page to confirm its licence.",
+   "text_cs": "Stránku na Thingiverse se nám nepodařilo otevřít a licenci ověřit."
+  }
+ ],
+ "safety": [
+  {
+   "id": "lipo",
+   "title": "LiPo battery",
+   "title_cs": "Akumulátor LiPo",
+   "text": "Charge in a fireproof bag under supervision.",
+   "text_cs": "Nabíjejte v ohnivzdorném vaku pod dohledem."
+  }
+ ],
+ "components": [
+  {
+   "id": "spot.servo",
+   "part": "mg996-servo-180-metal",
+   "group": "Motion",
+   "role": "3 per leg",
+   "role_cs": "3 na nohu"
+  },
+  {
+   "id": "spot.pi",
+   "part": "raspberry-pi-4b-2gb",
+   "group": "Electronics",
+   "role": "Main computer",
+   "role_cs": "Hlavní počítač"
+  },
+  {
+   "id": "spot.pwm",
+   "part": "pca9685-servo-driver-module",
+   "group": "Electronics",
+   "role": "PWM for 12 servos",
+   "role_cs": "PWM pro 12 serv"
+  },
+  {
+   "id": "spot.sonar",
+   "part": "hc-sr04-ultrasonic",
+   "group": "Electronics",
+   "role": "Front distance sensors",
+   "role_cs": "Přední senzory vzdálenosti"
+  },
+  {
+   "id": "spot.imu",
+   "part": "mpu6050-gy521",
+   "group": "Electronics",
+   "role": "Balance (IMU)",
+   "role_cs": "Rovnováha (IMU)"
+  },
+  {
+   "id": "spot.lcd",
+   "part": "lcd-1602-i2c-blue",
+   "group": "Electronics",
+   "role": "Status display",
+   "role_cs": "Stavový displej"
+  },
+  {
+   "id": "spot.switch",
+   "part": "rocker-switch-3a-small",
+   "group": "Power",
+   "role": "Power switch",
+   "role_cs": "Vypínač"
+  },
+  {
+   "id": "spot.lipo",
+   "part": "lipo-2s-5000-xt60",
+   "group": "Power",
+   "role": "Battery 7.4 V",
+   "role_cs": "Baterie 7,4 V"
+  },
+  {
+   "id": "spot.xt60",
+   "part": "xt60-pair",
+   "group": "Power",
+   "role": "Battery connector",
+   "role_cs": "Konektor baterie"
+  },
+  {
+   "id": "spot.buck",
+   "part": "buck-lm2596-adjustable",
+   "group": "Power",
+   "role": "5 V for the Pi",
+   "role_cs": "5 V pro Pi"
+  },
+  {
+   "id": "spot.m3",
+   "part": "m3-hex-screw-set-1290",
+   "group": "Hardware",
+   "role": "M3 screws and nuts",
+   "role_cs": "Šrouby a matice M3"
+  },
+  {
+   "id": "spot.bearing",
+   "part": "bearing-f625zz",
+   "group": "Mechanics",
+   "role": "Shoulder bearings",
+   "role_cs": "Ložiska ramen"
+  },
+  {
+   "id": "spot.m4",
+   "part": "spot-m4-m5-hardware",
+   "group": "Hardware",
+   "role": "M4/M5 screws and nuts",
+   "role_cs": "Šrouby a matice M4/M5"
+  }
+ ]
+}

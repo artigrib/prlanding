@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "b-g431b-esc1",
+ "name": "STMicroelectronics B-G431B-ESC1 motor driver board",
+ "name_cs": "Driver motoru STMicroelectronics B-G431B-ESC1",
+ "specs": {
+  "mpn": "B-G431B-ESC1",
+  "mcu": "STM32G431"
+ },
+ "sources": [
+  {
+   "id": "digikey",
+   "supplier": "digikey",
+   "label": "DigiKey",
+   "url": "https://www.digikey.cz/en/products/detail/stmicroelectronics/B-G431B-ESC1/10321670",
+   "price": 1077.08,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (1,924 pcs)",
+   "eta_days": [
+    2,
+    5
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price with Czech VAT (890.15 CZK without VAT). The project BOM lists it at $18.97; the DigiKey price we saw is much higher.",
+   "note_cs": "Cena s DPH (890,15 Kč bez DPH). BOM projektu uvádí 18,97 USD; cena, kterou jsme viděli na DigiKey, je výrazně vyšší."
+  }
+ ]
+}

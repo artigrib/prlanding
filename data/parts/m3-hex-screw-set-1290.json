@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "m3-hex-screw-set-1290",
+ "name": "LaskaKit M3 hex screw, nut and washer set, 1290 pcs",
+ "name_cs": "LaskaKit sada imbus šroubů, matic a podložek M3, 1290 ks",
+ "specs": {
+  "code": "LA180065B"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/laskakit-sada-imbus-sroubu--matic-a-podlozek-m3-1290ks/",
+   "price": 19.1,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (15 pcs)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "430 screws M3×4–40 (40× M3×8), 430 nuts, 430 washers.",
+   "note_cs": "430 šroubů M3×4–40 (40× M3×8), 430 matic, 430 podložek."
+  }
+ ]
+}
