@@ -1,0 +1,664 @@
+{
+ "meta": {
+  "robot": "hand",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_usd_per_eur": 1.087,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
+  "source": "AmazingHand BOM (Google Sheet linked from the README, read 2026-12-18); shop pages opened 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CC-BY-4.0",
+   "sw": "Apache-2.0",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/pollen-robotics/AmazingHand"
+   ]
+  },
+  "project": {
+   "name": "AmazingHand",
+   "author": "Pollen Robotics",
+   "url": "https://github.com/pollen-robotics/AmazingHand"
+  }
+ },
+ "suppliers": {
+  "openelab": {
+   "name": "OpenELAB",
+   "country": "DE/CN",
+   "url": "https://openelab.io/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    0,
+    7.95
+   ],
+   "shipping_status": "unverified",
+   "shipping_note": "Shop's published rate for “selected EU countries” (FedEx Regional Economy): €7.95 for orders €0–100, free over €100. Czechia is not named; destinations are shown at checkout.",
+   "shipping_note_cs": "Sazba zveřejněná obchodem pro „vybrané země EU“ (FedEx Regional Economy): 7,95 € u objednávek do 100 €, nad 100 € zdarma. Česko není jmenováno; cíle doručení ukáže pokladna.",
+   "dispatch_days": [
+    1,
+    1
+   ],
+   "dispatch_note": "Dispatch (order processing): in-stock orders “usually dispatched within 1 business day after order confirmation”.",
+   "transit_days": [
+    3,
+    5
+   ],
+   "transit_note": "Transit (FedEx Regional Economy): 3–5 business days, counted after dispatch.",
+   "shipping_source": {
+    "url": "https://openelab.io/pages/shipping-order",
+    "checked": "2026-11-12"
+   },
+   "eta_days_estimate": [
+    5,
+    21
+   ],
+   "eta_note": "Our estimate. The shop publishes dispatch within 1 business day plus 3–5 business days FedEx transit for in-stock orders only; warehouse not stated: China warehouse if EU stock is out."
+  },
+  "eckstein": {
+   "name": "Eckstein",
+   "country": "DE",
+   "url": "https://eckstein-shop.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "alza": {
+   "name": "Alza",
+   "country": "CZ",
+   "url": "https://www.alza.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    3
+   ],
+   "shipping_status": "estimate"
+  },
+  "hornbach": {
+   "name": "Hornbach CZ",
+   "country": "CZ",
+   "url": "https://www.hornbach.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4
+   ],
+   "shipping_status": "estimate"
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "readme": {
+   "name": "SO-ARM100 README (reference price, not a shop)",
+   "name_cs": "SO-ARM100 README (orientační cena, není obchod)",
+   "country": "—",
+   "url": "https://github.com/TheRobotStudio/SO-ARM100",
+   "vat": "none",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "shipping_status": "unverified"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [
+   "SCS0009 servos run at 5–6 V: power the board from a 5 V supply, never 12 V.",
+   "A right and a left hand on one bus need different servo IDs (see the README)."
+  ],
+  "rules_cs": [
+   "Serva SCS0009 jedou na 5–6 V: desku napájejte 5V zdrojem, nikdy 12 V.",
+   "Pravá a levá ruka na jedné sběrnici potřebují různá ID serv (viz README)."
+  ],
+  "how_to_verify": [
+   "Check the label says SCS0009 (not SC09 or an STS model)."
+  ],
+  "how_to_verify_cs": [
+   "Zkontrolujte, že štítek uvádí SCS0009 (ne SC09 ani model STS)."
+  ]
+ },
+ "configs": {
+  "hand": {
+   "name": "One hand (right or left) with the Waveshare board",
+   "name_cs": "Jedna ruka (pravá nebo levá) s deskou Waveshare",
+   "print_units": 1,
+   "print_grams": 150,
+   "lines": [
+    {
+     "component": "hand.servo",
+     "qty": 8,
+     "source": "openelab"
+    },
+    {
+     "component": "hand.hardware",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "hand.bus_board",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "hand.psu_5v",
+     "qty": 1,
+     "source": "eckstein_waveshare"
+    },
+    {
+     "component": "hand.usb_c",
+     "qty": 1,
+     "source": "alza"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 600,
+   "material": "PLA + TPU (finger tips)",
+   "status": "estimate",
+   "stl_url": "https://github.com/pollen-robotics/AmazingHand",
+   "note": "Grams are our estimate; the BOM counts printed parts at 15 €.",
+   "note_cs": "Gramáž je náš odhad; BOM počítá tištěné díly za 15 €."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    15,
+    40
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, one hand (estimate)",
+   "line_name_cs": "Tištěné díly, jedna ruka (odhad)",
+   "note": "No published price: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "drivers",
+   "name": "Small screwdrivers and pliers",
+   "name_cs": "Malé šroubováky a kleště",
+   "required": true
+  },
+  {
+   "id": "tap",
+   "name": "M2 tap (the project recommends it for the ball joints)",
+   "name_cs": "Závitník M2 (projekt ho doporučuje pro kulové klouby)",
+   "required": false
+  },
+  {
+   "id": "pc",
+   "name": "Computer with Python (or Rust) for the control code",
+   "name_cs": "Počítač s Pythonem (nebo Rustem) pro řídicí kód",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer (PLA, TPU)",
+   "name_cs": "3D tiskárna (PLA, TPU)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates, not measurements; stages follow the project's assembly guide.",
+  "guide": {
+   "cs": "https://github.com/pollen-robotics/AmazingHand",
+   "en": "https://github.com/pollen-robotics/AmazingHand"
+  },
+  "guide_label": "AmazingHand (GitHub)",
+  "printer_h_per_unit": 8,
+  "printer_status": "estimate",
+  "printer_note": "Our estimate; the project gives no print time.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Servo IDs and calibration",
+    "name_cs": "ID a kalibrace serv",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     0.5,
+     1
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Fingers: servos, ball-joint rods",
+    "name_cs": "Prsty: serva, táhla s kulovými klouby",
+    "h": [
+     3,
+     5
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Palm, wiring, first motion",
+    "name_cs": "Dlaň, zapojení, první pohyb",
+    "h": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "8× SCS0009",
+   "name_cs": "8× SCS0009",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/pollen-robotics/AmazingHand",
+    "label": "AmazingHand README",
+    "label_cs": "README AmazingHand"
+   }
+  },
+  {
+   "id": "board",
+   "name": "Board, 5 V supply, USB cable",
+   "name_cs": "Deska, zdroj 5 V, kabel USB",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/pollen-robotics/AmazingHand",
+    "label": "AmazingHand README",
+    "label_cs": "README AmazingHand"
+   }
+  },
+  {
+   "id": "hardware",
+   "name": "Ball joints, rods, axes, bushings",
+   "name_cs": "Kulové klouby, tyče, osy, pouzdra",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://docs.google.com/spreadsheets/d/1QH2ePseqXjAhkWdS9oBYAcHPrxaxkSRCgM_kOK0m52E/edit?gid=1269903342",
+    "label": "AmazingHand BOM",
+    "label_cs": "BOM AmazingHand"
+   }
+  }
+ ],
+ "components": [
+  {
+   "id": "hand.servo",
+   "name": "Feetech SCS0009 micro serial bus servo, 6 V, 2.3 kg·cm",
+   "name_cs": "Mikroservo Feetech SCS0009 se sériovou sběrnicí, 6 V, 2,3 kg·cm",
+   "specs": {
+    "voltage": "4.8–6 V",
+    "torque": "2.3 kg·cm",
+    "bus": "SCS TTL (half duplex)"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "openelab",
+     "supplier": "openelab",
+     "label": "OpenELAB – Feetech SCS0009 Ultra-Compact Servo 6V 2.3kg",
+     "url": "https://openelab.io/products/feetech-scs0009-ultra-compact-servo",
+     "price": 14.65,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Variant sold out; pre-order",
+     "delivery": "Pre-order; German warehouse paused 19 Dec – 6 Jan",
+     "eta_days": null,
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Comes with 3 horns, screws and a JST cable.",
+     "note_cs": "V balení 3 páky, šrouby a kabel JST.",
+     "flag": "out_of_stock",
+     "flag_reason": "Sold out on 2026-12-18, pre-order only; the German warehouse ships again from 7 Jan 2027.",
+     "flag_reason_cs": "18. 12. 2026 vyprodáno, jen předobjednávka; německý sklad znovu expeduje od 7. 1. 2027."
+    }
+   ],
+   "group": "Servos",
+   "role": "Two per finger (flexion and abduction)",
+   "role_cs": "Dvě na prst (ohyb a rozevření)",
+   "part": "feetech-scs0009"
+  },
+  {
+   "id": "hand.hardware",
+   "name": "AmazingHand hardware: 16 ball joints M2 L19, M2 threaded rod 300 mm, 8 axes Ø2 × 10 and 8 Ø2 × 16, 8 bushings 6 × 8 (GFM 0608-04), screws 2.5 × 6/8, 4 washers M2.5",
+   "name_cs": "Mechanika AmazingHand: 16 kulových kloubů M2 L19, závitová tyč M2 300 mm, 8 os Ø2 × 10 a 8 Ø2 × 16, 8 pouzder 6 × 8 (GFM 0608-04), šrouby 2,5 × 6/8, 4 podložky M2,5",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "hornbach",
+     "supplier": "hornbach",
+     "label": "Small hardware set, estimate",
+     "country": "CZ",
+     "url": "https://www.hornbach.cz/",
+     "price": 40,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      3,
+      14
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Project BOM (Amazon FR / AliExpress): ≈ 37 € for these items. Ball joints and igus bushings are model-shop and bearing-shop parts rather than a hardware-store item.",
+     "note_cs": "BOM projektu (Amazon FR / AliExpress): ≈ 37 € za tyto položky. Kulové klouby a pouzdra igus seženete spíš v modelářství a obchodě s ložisky než v železářství."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Finger linkages and bearings",
+   "role_cs": "Táhla a uložení prstů",
+   "part": "amazinghand-hardware"
+  },
+  {
+   "id": "hand.bus_board",
+   "name": "Bus servo controller (Waveshare Serial Bus Servo Driver Board / Bus Servo Adapter (A), or Feetech FE-URT-1)",
+   "name_cs": "Řídicí deska sběrnice serv (Waveshare Bus Servo Adapter (A) nebo Feetech FE-URT-1)",
+   "specs": {
+    "interface": "USB-C (CH343/CH9102-class USB-UART; chip unverified)",
+    "jumpers": "Waveshare: both jumpers on 'B' (USB) per LeRobot docs",
+    "power_in": "DC 5.5 × 2.1 mm jack + screw terminals; maker: 9–12.6 V matching the servos (the SO-101 BOM still uses 5 V for 7.4 V servos)"
+   },
+   "constraints": [
+    "Board must be rated for the servo voltage used (12 V follower) – Waveshare board is sold for ST/SC servos incl. 12 V (rating unverified).",
+    "Jumpers on B, otherwise lerobot-find-port finds nothing."
+   ],
+   "substitutes": [
+    "Feetech FE-URT-1",
+    "Seeed 'driver board for LeRobot' (in Seeed kits)"
+   ],
+   "sources": [
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN",
+     "price": 5.95,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Backorder: 96 expected 2026-10-30",
+     "delivery": "4–6 days",
+     "eta_days": [
+      4,
+      6
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN"
+     },
+     "note": "On 7 Nov 2026 the shop showed “96 pcs expected on 30.10.2026”, a date already past: ask the shop for the current date.",
+     "note_cs": "Obchod 7. 11. 2026 uváděl „96 ks očekáváno 30.10.2026“, tedy datum, které už uplynulo: aktuální termín ověřte u obchodu."
+    },
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (FireChip) – Waveshare Bus Servo Adapter (A)",
+     "country": "CN",
+     "url": "https://www.aliexpress.com/item/1005012794471621.html",
+     "price": 206.62,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "147 sold",
+     "delivery": "9–14 Nov",
+     "eta_days": [
+      11,
+      16
+     ],
+     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+     "checked": "2026-10-27",
+     "status": "carried",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.aliexpress.com/item/1005012794471621.html"
+     }
+    },
+    {
+     "id": "readme",
+     "supplier": "readme",
+     "kind": "reference",
+     "label": "SO-ARM100 README on GitHub (EU list price, not a shop)",
+     "country": "FR",
+     "url": "https://github.com/TheRobotStudio/SO-ARM100",
+     "price": 11.4,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "unverified",
+     "delivery": "unverified",
+     "eta_days": null,
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-10-30",
+     "status": "carried",
+     "recommend": true,
+     "note": "README list price, not checked on Amazon",
+     "reviews": null
+    }
+   ],
+   "group": "Electronics",
+   "role": "Waveshare serial bus driver board",
+   "role_cs": "Deska Waveshare pro sériovou sběrnici",
+   "part": "bus-servo-driver-board"
+  },
+  {
+   "id": "hand.psu_5v",
+   "name": "Power supply 5 V ≥4 A, DC 5.5 × 2.1 mm, EU plug, CE",
+   "name_cs": "Zdroj 5 V ≥4 A, DC 5,5 × 2,1 mm, EU zástrčka, CE",
+   "specs": {
+    "output": "5 V DC ≥4 A",
+    "plug": "EU"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "eckstein_waveshare",
+     "supplier": "eckstein",
+     "label": "Eckstein – Waveshare 5 V 4 A, DC 5.5 × 2.1 mm",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/WaveShare-Power-Supply-5V-4A-for-Jetson-Nano-55x21mm-DC-Jack-EN",
+     "price": 9.65,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Backorder: 10 expected 2026-11-13",
+     "delivery": "ca. 3 weeks",
+     "eta_days": [
+      21,
+      21
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/WaveShare-Power-Supply-5V-4A-for-Jetson-Nano-55x21mm-DC-Jack-EN"
+     },
+     "note": "Plug 5.5 × 2.1 mm stated on the page",
+     "note_cs": "Konektor 5,5 × 2,1 mm uveden na stránce"
+    },
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein – BOYAXUAN 5 V 4 A EU (CP07075)",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/boyaxuan-5v4a-eu-wandnetzteil-usb-hub-gs_1",
+     "price": 9.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": false,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/boyaxuan-5v4a-eu-wandnetzteil-usb-hub-gs_1"
+     },
+     "note": "Product page found (7 Nov 2026): 5 V 4 A, 20 W, GS/CE. Plug size not stated on the page.",
+     "note_cs": "Stránka produktu nalezena (7. 11. 2026): 5 V 4 A, 20 W, GS/CE. Velikost konektoru stránka neuvádí."
+    }
+   ],
+   "group": "Electronics",
+   "role": "5 V power for the servos",
+   "role_cs": "Napájení serv 5 V",
+   "part": "psu-5v-4a-dc5521"
+  },
+  {
+   "id": "hand.usb_c",
+   "name": "USB-C data cable, ~1 m (C–C; A–C if your computer has no USB-C)",
+   "name_cs": "Datový kabel USB-C, ~1 m (C–C; počítač bez USB-C: A–C)",
+   "specs": {},
+   "constraints": [
+    "Must be a DATA cable – charge-only cables are the #1 'port not found' cause."
+   ],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "alza",
+     "supplier": "alza",
+     "label": "Alza – AlzaPower Core USB-C ↔ USB-C 3.2 Gen1, 1 m",
+     "country": "CZ",
+     "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm",
+     "price": 199,
+     "currency": "CZK",
+     "per": 1,
+     "stock": ">10 pcs",
+     "delivery": "1–2 days",
+     "eta_days": [
+      1,
+      2
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
+     "checked": "2026-10-30",
+     "status": "verified",
+     "recommend": true,
+     "note": "Original /EN/ link unavailable as of 30 Oct; replaced with the Czech page of the same product (title now: USB-A to USB-C 3.2 Gen 1, 1 m).",
+     "note_cs": "Původní odkaz /EN/ nedostupné k 30.10.; nahrazen českou stránkou téhož produktu (nadpis nyní: USB-A na USB-C 3.2 Gen 1, 1 m).",
+     "reviews": {
+      "rating": 4.7,
+      "count": 2096,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm"
+     }
+    },
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress USB-C cable",
+     "country": "CN",
+     "url": "https://www.aliexpress.com/item/1005009819673094.html",
+     "price": 73.99,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "unverified",
+     "delivery": "2–3 weeks",
+     "eta_days": [
+      14,
+      21
+     ],
+     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+     "checked": "2026-10-27",
+     "status": "carried",
+     "recommend": true,
+     "note": "Check data-capable variant",
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.aliexpress.com/item/1005009819673094.html"
+     }
+    }
+   ],
+   "group": "Electronics",
+   "role": "Board to computer",
+   "role_cs": "Deska k počítači",
+   "part": "usb-c-data-cable-1m"
+  }
+ ]
+}

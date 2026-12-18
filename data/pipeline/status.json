@@ -5,11 +5,11 @@
     "robots": 28,
     "card": 28,
     "model": 28,
-    "components": 6,
-    "plan": 6,
+    "components": 7,
+    "plan": 7,
     "guide": 1,
     "sim_at_target": 3,
-    "components_base_schema": 6,
+    "components_base_schema": 7,
     "done": 2
   },
   "robots": [
@@ -171,12 +171,29 @@
       "card": true,
       "licence": null,
       "model": true,
-      "components": false,
-      "component_map": null,
-      "plan": false,
+      "components": true,
+      "component_map": {
+        "file": "data/components/hand.json",
+        "schema": "base",
+        "rows": 5,
+        "buyable_rows": 5,
+        "verified_rows": 4,
+        "verified_share": 0.8,
+        "sources": {
+          "total": 9,
+          "verified": 5,
+          "carried": 3,
+          "unverified": 0,
+          "estimate": 1,
+          "other": 0
+        },
+        "oldest_checked": "2026-10-27",
+        "newest_checked": "2026-12-18"
+      },
+      "plan": true,
       "plan_pages": {
-        "cs": false,
-        "en": false
+        "cs": true,
+        "en": true
       },
       "sim": "S0",
       "sim_target": "S2",
@@ -184,8 +201,8 @@
       "guide": false,
       "device": false,
       "done": {
-        "components": false,
-        "plan": false,
+        "components": true,
+        "plan": true,
         "sim": false
       }
     },

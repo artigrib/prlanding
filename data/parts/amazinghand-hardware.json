@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "amazinghand-hardware",
+ "name": "AmazingHand hardware: 16 ball joints M2 L19, M2 threaded rod 300 mm, 8 axes Ø2 × 10 and 8 Ø2 × 16, 8 bushings 6 × 8 (GFM 0608-04), screws 2.5 × 6/8, 4 washers M2.5",
+ "name_cs": "Mechanika AmazingHand: 16 kulových kloubů M2 L19, závitová tyč M2 300 mm, 8 os Ø2 × 10 a 8 Ø2 × 16, 8 pouzder 6 × 8 (GFM 0608-04), šrouby 2,5 × 6/8, 4 podložky M2,5",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "hornbach",
+   "supplier": "hornbach",
+   "label": "Small hardware set, estimate",
+   "country": "CZ",
+   "url": "https://www.hornbach.cz/",
+   "price": 40,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    3,
+    14
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Project BOM (Amazon FR / AliExpress): ≈ 37 € for these items. Ball joints and igus bushings are model-shop and bearing-shop parts rather than a hardware-store item.",
+   "note_cs": "BOM projektu (Amazon FR / AliExpress): ≈ 37 € za tyto položky. Kulové klouby a pouzdra igus seženete spíš v modelářství a obchodě s ložisky než v železářství."
+  }
+ ]
+}
