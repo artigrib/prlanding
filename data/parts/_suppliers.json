@@ -366,6 +366,23 @@
     10,
     40
    ]
+  },
+  "magnetladen": {
+   "name": "Magnetladen",
+   "country": "DE",
+   "url": "https://www.magnetladen.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    5,
+    15
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Prices include German VAT, plus shipping; the shipping rate to Czechia is on a separate page we did not check (range is our estimate).",
+   "shipping_note_cs": "Ceny s německou DPH, plus doprava; sazbu do Česka uvádí samostatná stránka, kterou jsme neověřili (rozpětí je náš odhad).",
+   "eta_days_estimate": [
+    3,
+    8
+   ]
   }
  }
 }

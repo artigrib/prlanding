@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "ball-magnet-5mm-n42",
+ "name": "Ball magnet 5 mm, N42, nickel-plated",
+ "name_cs": "Kuličkový magnet 5 mm, N42, niklovaný",
+ "specs": {
+  "diameter": "5 mm",
+  "grade": "N42",
+  "coating": "nickel"
+ },
+ "sources": [
+  {
+   "id": "magnetladen",
+   "supplier": "magnetladen",
+   "label": "Magnetladen",
+   "url": "https://www.magnetladen.de/kugelmagnet-5-mm-n42-nickel/",
+   "price": 0.47,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Not shown on the page",
+   "eta_days": [
+    3,
+    8
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "0.47 € each up to 49 pcs, 0.43 € from 50, 0.39 € from 100 (incl. VAT).",
+   "note_cs": "0,47 € za kus do 49 ks, 0,43 € od 50, 0,39 € od 100 (s DPH)."
+  }
+ ]
+}
