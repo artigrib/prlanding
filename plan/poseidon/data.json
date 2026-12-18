@@ -1,0 +1,605 @@
+{
+ "meta": {
+  "robot": "poseidon",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "source": "Parts from our catalogue card and the project's hardware page. Botland CZ and Eckstein listings opened 2026-12-17/18; the pump mechanics are an estimate. We are not a seller: users buy directly from suppliers.",
+  "license": {
+   "hw": "BSD-2-Clause",
+   "sw": "BSD-2-Clause",
+   "status": "verified",
+   "checked": "2026-11-01",
+   "sources": [
+    "https://github.com/pachterlab/poseidon/blob/master/LICENSE"
+   ]
+  },
+  "project": {
+   "name": "Poseidon",
+   "author": "Pachter Lab, Caltech – A. Sina Booeshaghi a kol.",
+   "url": "https://github.com/pachterlab/poseidon",
+   "licence": "BSD-2-Clause"
+  }
+ },
+ "suppliers": {
+  "botland_cz": {
+   "name": "Botland CZ",
+   "country": "PL (CZ shop)",
+   "url": "https://botland.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    3.1,
+    6.7
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "From 75 CZK (Balík Do balíkovny, 2–4 days) to 162 CZK (cash on delivery); free from 2 000 CZK. Prices in CZK with Czech VAT; sells to private customers.",
+   "shipping_note_cs": "Od 75 Kč (Balík Do balíkovny, 2–4 dny) do 162 Kč (dobírka); od 2 000 Kč zdarma. Ceny v Kč s českou DPH; prodává i soukromým zákazníkům.",
+   "shipping_source": {
+    "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    6
+   ]
+  },
+  "eckstein": {
+   "name": "Eckstein",
+   "country": "DE",
+   "url": "https://eckstein-shop.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [
+   "One Arduino + CNC Shield drives up to three pumps, one driver and one NEMA 17 per pump.",
+   "The authors use DRV8825 drivers at 1/32 microstepping; the CNC kit's A4988 drivers (1/16) also work, with coarser steps.",
+   "Pump: M5 × 0.8 lead screw, two 6 mm guide rods with linear bearings."
+  ],
+  "rules_cs": [
+   "Jedno Arduino s CNC Shieldem ovládá až tři pumpy, na každou pumpu jeden driver a jeden NEMA 17.",
+   "Autoři používají drivery DRV8825 s mikrokrokováním 1/32; drivery A4988 ze sady CNC (1/16) fungují také, s hrubším krokem.",
+   "Pumpa: posuvový šroub M5 × 0,8, dvě vodicí tyče 6 mm s lineárními ložisky."
+  ],
+  "how_to_verify": [
+   "Motor: NEMA 17, 5 mm shaft, about 0.4 N·m or more.",
+   "Coupler: 5 mm to 5 mm (motor shaft to M5 rod).",
+   "Driver current: set the DRV8825 limit to the motor's rated current before the first run."
+  ],
+  "how_to_verify_cs": [
+   "Motor: NEMA 17, hřídel 5 mm, přídržný moment zhruba 0,4 N·m nebo víc.",
+   "Spojka: 5 mm na 5 mm (hřídel motoru na tyč M5).",
+   "Proud driveru: před prvním spuštěním nastavte limit DRV8825 na jmenovitý proud motoru."
+  ]
+ },
+ "configs": {
+  "one": {
+   "name": "One pump",
+   "name_cs": "Jedna pumpa",
+   "print_units": 1,
+   "print_grams": 120,
+   "lines": [
+    {
+     "component": "poseidon.ctrl",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "poseidon.psu",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "poseidon.motor",
+     "qty": 1,
+     "source": "botland_cz"
+    },
+    {
+     "component": "poseidon.driver",
+     "qty": 1,
+     "source": "botland_cz"
+    },
+    {
+     "component": "poseidon.mech",
+     "qty": 1,
+     "source": "aliexpress"
+    }
+   ],
+   "desc": "Controller ready for two more pumps.",
+   "desc_cs": "Řízení je připravené na další dvě pumpy."
+  },
+  "three": {
+   "name": "Three pumps",
+   "name_cs": "Tři pumpy",
+   "print_units": 3,
+   "print_grams": 360,
+   "lines": [
+    {
+     "component": "poseidon.ctrl",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "poseidon.psu",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "poseidon.motor",
+     "qty": 3,
+     "source": "botland_cz"
+    },
+    {
+     "component": "poseidon.driver",
+     "qty": 3,
+     "source": "botland_cz"
+    },
+    {
+     "component": "poseidon.mech",
+     "qty": 3,
+     "source": "aliexpress"
+    }
+   ],
+   "desc": "The full set the controller can drive.",
+   "desc_cs": "Plná sada, kterou řízení zvládne."
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://pachterlab.github.io/poseidon/hardware",
+   "note": "About 120 g of PLA per pump is our estimate (the card gives no figure).",
+   "note_cs": "Zhruba 120 g PLA na pumpu je náš odhad (karta údaj neuvádí)."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    15,
+    35
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts per pump (estimate)",
+   "line_name_cs": "Tištěné díly na pumpu (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "drivers",
+   "name": "Hex keys and screwdrivers for M3, a small wrench for M5",
+   "name_cs": "Imbusy a šroubováky na M3, malý klíč na M5",
+   "required": true
+  },
+  {
+   "id": "syringe",
+   "name": "Syringes (lab supply; the pump holds standard syringes)",
+   "name_cs": "Injekční stříkačky (laboratorní spotřební materiál; pumpa drží běžné stříkačky)",
+   "required": true
+  },
+  {
+   "id": "computer",
+   "name": "A computer for the Arduino firmware and the Poseidon GUI (or a Raspberry Pi with a screen)",
+   "name_cs": "Počítač pro firmware Arduina a GUI Poseidon (nebo Raspberry Pi s displejem)",
+   "required": true
+  },
+  {
+   "id": "multimeter",
+   "name": "Multimeter to set the driver current",
+   "name_cs": "Multimetr na nastavení proudu driveru",
+   "required": false
+  },
+  {
+   "id": "printer",
+   "name": "3D printer (PLA)",
+   "name_cs": "3D tiskárna (PLA)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "tools_note": "Software: the Poseidon Arduino firmware and the Python GUI from the project.",
+ "tools_note_cs": "Software: firmware pro Arduino a GUI v Pythonu z projektu.",
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://pachterlab.github.io/poseidon/hardware",
+   "en": "https://pachterlab.github.io/poseidon/hardware"
+  },
+  "guide_label": "Poseidon hardware (pachterlab.github.io)",
+  "printer_h_per_unit": 8,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     0.3,
+     0.5
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Pump mechanics: rods, bearings, lead screw, motor",
+    "name_cs": "Mechanika pumpy: tyče, ložiska, posuvový šroub, motor",
+    "h_per_unit": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Electronics: CNC shield, drivers, current limit",
+    "name_cs": "Elektronika: CNC shield, drivery, nastavení proudu",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Firmware, GUI, calibration with water",
+    "name_cs": "Firmware, GUI, kalibrace s vodou",
+    "h": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "motor",
+   "name": "NEMA 17 motors",
+   "name_cs": "Motory NEMA 17",
+   "needed_for_wizard": true,
+   "components": [
+    "poseidon.motor"
+   ],
+   "link": {
+    "url": "https://pachterlab.github.io/poseidon/hardware",
+    "label": "hardware guide",
+    "label_cs": "návod k hardwaru"
+   }
+  },
+  {
+   "id": "ctrl",
+   "name": "Arduino + CNC Shield, drivers, 12 V supply",
+   "name_cs": "Arduino + CNC Shield, drivery, zdroj 12 V",
+   "needed_for_wizard": true,
+   "components": [
+    "poseidon.ctrl",
+    "poseidon.driver",
+    "poseidon.psu"
+   ],
+   "link": {
+    "url": "https://pachterlab.github.io/poseidon/hardware",
+    "label": "hardware guide",
+    "label_cs": "návod k hardwaru"
+   }
+  },
+  {
+   "id": "mech",
+   "name": "Rods, linear bearings, coupler, M5 rod, screws",
+   "name_cs": "Tyče, lineární ložiska, spojka, tyč M5, šrouby",
+   "needed_for_wizard": false,
+   "components": [
+    "poseidon.mech"
+   ],
+   "link": {
+    "url": "https://pachterlab.github.io/poseidon/hardware",
+    "label": "hardware guide",
+    "label_cs": "návod k hardwaru"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "mechanics",
+   "level": "verify",
+   "title": "Pump mechanics are an estimate",
+   "title_cs": "Mechanika pumpy je odhad",
+   "text": "Rods, LM6UU bearings, the 5/5 mm coupler and the M5 lead screw were not on one Czech shop's shelf when we checked, so the plan carries one estimated line per pump. Buy them at a 3D-printer parts shop; the project's hardware page lists each part.",
+   "text_cs": "Tyče, ložiska LM6UU, spojku 5/5 mm a šroub M5 jsme při kontrole nenašli pohromadě v jednom českém obchodě, proto plán počítá s jedním odhadnutým řádkem na pumpu. Kupte je v obchodě s díly pro 3D tiskárny; stránka projektu s hardwarem uvádí každý díl.",
+   "sources": [
+    {
+     "label": "Poseidon hardware",
+     "url": "https://pachterlab.github.io/poseidon/hardware",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "drivers",
+   "level": "changed",
+   "title": "DRV8825 drivers added",
+   "title_cs": "Přidány drivery DRV8825",
+   "text": "The CNC kit comes with A4988 drivers. The authors use DRV8825 at 1/32 microstepping for finer flow steps, so the plan adds one DRV8825 per pump; with the A4988 you can skip them.",
+   "text_cs": "Sada CNC obsahuje drivery A4988. Autoři používají DRV8825 s mikrokrokováním 1/32 kvůli jemnějšímu dávkování, proto plán přidává jeden DRV8825 na pumpu; s A4988 je můžete vynechat."
+  }
+ ],
+ "safety": [
+  {
+   "id": "pressure",
+   "title": "Pressure and liquids",
+   "title_cs": "Tlak a kapaliny",
+   "text": "The authors report up to 4 MPa with a 1 ml syringe: wear eye protection, keep liquids away from the electronics and the 12 V supply.",
+   "text_cs": "Autoři uvádějí až 4 MPa s 1ml stříkačkou: noste ochranné brýle, kapaliny držte mimo elektroniku a zdroj 12 V."
+  }
+ ],
+ "components": [
+  {
+   "id": "poseidon.motor",
+   "name": "Stepper motor NEMA 17 JK42HS40-0504, 0.43 N·m, 12 V / 0.5 A, 200 steps",
+   "name_cs": "Krokový motor NEMA 17 JK42HS40-0504, 0,43 N·m, 12 V / 0,5 A, 200 kroků",
+   "specs": {
+    "frame": "NEMA 17, 42 × 42 × 40 mm",
+    "holding_torque": "0.43 N·m",
+    "rated": "12 V, 0.5 A",
+    "steps": "200 / rev (1.8°)",
+    "shaft": "5 mm"
+   },
+   "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland CZ",
+     "url": "https://botland.cz/krokove-motory/3610-krokovy-motor-jk42hs40-0504-200-kroku-ot-12v-05a-043nm-5904422332013.html",
+     "price": 480,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "Listed in the in-stock category",
+     "eta_days": [
+      2,
+      6
+     ],
+     "checked": "2026-12-17",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Pump",
+   "role": "Drives the syringe plunger",
+   "role_cs": "Pohání píst stříkačky",
+   "part": "stepper-nema17-jk42hs40-0504"
+  },
+  {
+   "id": "poseidon.mech",
+   "name": "Poseidon pump mechanics, one pump (estimate): 2× 6 mm rod 200 mm, 2× LM6UU, 5/5 mm coupler, M5 × 0.8 rod 170 mm + nut, M3 screws and nuts",
+   "name_cs": "Mechanika pumpy Poseidon, jedna pumpa (odhad): 2× tyč 6 mm 200 mm, 2× LM6UU, spojka 5/5 mm, závitová tyč M5 × 0,8 170 mm + matice, šrouby a matice M3",
+   "specs": {
+    "per_pump": "2× steel rod Ø6 × 200 mm, 2× LM6UU, 1× flexible coupler 5/5 mm, 1× M5 × 0.8 threaded rod 170 mm + M5 nut, M3 × 20 ×4, M3 × 10 ×2, M3 nut ×2"
+   },
+   "sources": [
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (search, estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 9,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate for one pump. No single Czech shop we checked stocks 6 mm rods, LM6UU and 5/5 mm couplers together: search these parts at a 3D-printer parts shop or AliExpress. The project lists the exact parts.",
+     "note_cs": "Náš odhad pro jednu pumpu. Žádný český obchod, který jsme prošli, nemá tyče 6 mm, LM6UU a spojky 5/5 mm pohromadě: hledejte je v obchodě s díly pro 3D tiskárny nebo na AliExpressu. Přesné díly uvádí projekt."
+    }
+   ],
+   "group": "Pump",
+   "role": "Guide rods, bearings, lead screw, screws",
+   "role_cs": "Vodicí tyče, ložiska, posuvový šroub, šrouby",
+   "part": "poseidon-mechanics-per-pump"
+  },
+  {
+   "id": "poseidon.ctrl",
+   "name": "Keyestudio CNC kit: Uno-compatible board, CNC Shield V3, 4× A4988, USB cable",
+   "name_cs": "Sada Keyestudio CNC: deska kompatibilní s Uno, CNC Shield V3, 4× A4988, kabel USB",
+   "specs": {
+    "contents": "1× CNC Shield V3.0, 1× Keyestudio REV4 (Uno-compatible), 4× A4988, 1× USB cable",
+    "sku": "KS0095"
+   },
+   "sources": [
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein",
+     "url": "https://eckstein-shop.de/KeyestudioCNCKitforArduinoUnoR3CNCShieldV32BA49882FGRBLCompatibleEN",
+     "price": 30.95,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Not actively stocked (“Maintain”): ask the shop for larger quantities",
+     "eta_days": [
+      3,
+      8
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Price incl. 19 % German VAT as shown; Czech VAT applies through OSS.",
+     "note_cs": "Cena s 19% německou DPH podle stránky; česká DPH se uplatní přes OSS."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Controller for up to three pumps",
+   "role_cs": "Řízení až tří pump",
+   "part": "keyestudio-cnc-kit-uno"
+  },
+  {
+   "id": "poseidon.driver",
+   "name": "Stepper driver DRV8825 StepStick (up to 1/32 microstepping)",
+   "name_cs": "Driver krokového motoru DRV8825 StepStick (mikrokrokování až 1/32)",
+   "specs": {
+    "microstepping": "up to 1/32",
+    "format": "StepStick (fits the CNC Shield)"
+   },
+   "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland CZ",
+     "url": "https://botland.cz/stepstick-ovladace-pro-krokove-motory/3739-ovladac-krokoveho-motoru-drv8825-stepstick-5904422332174.html",
+     "price": 107,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "Listed in stock",
+     "eta_days": [
+      2,
+      6
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Stepper driver, one per pump",
+   "role_cs": "Driver krokového motoru, jeden na pumpu",
+   "part": "driver-drv8825-stepstick"
+  },
+  {
+   "id": "poseidon.psu",
+   "name": "Power supply 12 V ≥5 A, DC 5.5 × 2.1 mm, EU plug, CE",
+   "name_cs": "Zdroj 12 V ≥5 A, DC 5,5 × 2,1 mm, EU zástrčka, CE",
+   "specs": {
+    "output": "12 V DC ≥5 A",
+    "plug": "EU (Type C/F)",
+    "connector": "5.5×2.1 mm barrel (check board)",
+    "marking": "CE required for EU sale"
+   },
+   "constraints": [
+    "Buy CE/GS-marked EU-stock PSUs – uncertified mains adapters are the main electrical-safety risk in the kit."
+   ],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein – SENGOOG SG-1205000B68",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/sengoog-12v5a-wandnetzteil-eu-stecker-ce_1",
+     "price": 11.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/sengoog-12v5a-wandnetzteil-eu-stecker-ce_1"
+     },
+     "note": "Plug size not stated on the page: the board needs DC 5.5 × 2.1 mm. Ask the shop or use the board’s screw terminals.",
+     "note_cs": "Velikost konektoru stránka neuvádí: deska potřebuje DC 5,5 × 2,1 mm. Ověřte u obchodu, nebo použijte šroubovací svorky desky."
+    },
+    {
+     "id": "eckstein_gaofande",
+     "supplier": "eckstein",
+     "label": "Eckstein – Gaofande 12 V 5 A",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/gaofande-12v5a-eu-wandnetzteil-gfd-a9-ce_1",
+     "price": 13.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/gaofande-12v5a-eu-wandnetzteil-gfd-a9-ce_1"
+     },
+     "note": "Plug size not stated on the page (board: DC 5.5 × 2.1 mm).",
+     "note_cs": "Velikost konektoru stránka neuvádí (deska: DC 5,5 × 2,1 mm)."
+    }
+   ],
+   "group": "Power",
+   "role": "12 V supply for the CNC Shield",
+   "role_cs": "Zdroj 12 V pro CNC Shield",
+   "part": "psu-12v-5a-dc5521"
+  }
+ ]
+}
