@@ -132,6 +132,97 @@ class Cad2Mjcf(unittest.TestCase):
         self.assertEqual([(p.path, p.link) for p in kept], [('car/wheel', 'left'), ('car/wheel#2', 'right')])
         np.testing.assert_allclose(c2m.point({'part': 'wheel', 'box': [[0, -9, -9], [999, 9, 9]]}, parts, 't'), [100, 0, 0])
 
+    def test_step_external_assembly(self):
+        # a SolidWorks-style assembly STEP: placements only, each part in its own file (here an STL)
+        d = os.path.join(self.tmp, 'asm')
+        os.makedirs(d, exist_ok=True)
+        write_stl(os.path.join(d, 'Cube.stl'), *box([0, 0, 0], [10, 10, 10]))
+        step = '''ISO-10303-21;
+HEADER;
+ENDSEC;
+DATA;
+#1 = PRODUCT ( 'Top', 'Top', '', ( #90 ) ) ;
+#2 = PRODUCT_DEFINITION_FORMATION_WITH_SPECIFIED_SOURCE ( 'ANY', '', #1, .NOT_KNOWN. ) ;
+#3 = PRODUCT_DEFINITION ( 'UNKNOWN', '', #2, #91 ) ;
+#4 = PRODUCT ( 'Cube', 'Cube', '', ( #90 ) ) ;
+#5 = PRODUCT_DEFINITION_FORMATION_WITH_SPECIFIED_SOURCE ( 'ANY', '', #4, .NOT_KNOWN. ) ;
+#6 = PRODUCT_DEFINITION ( 'UNKNOWN', '', #5, #91 ) ;
+#7 = NEXT_ASSEMBLY_USAGE_OCCURRENCE ( 'NAUO1', ' ', 'Cube-1', #3, #6, $ ) ;
+#8 = PRODUCT_DEFINITION_SHAPE ( 'NONE', 'NONE', #7 ) ;
+#9 = CONTEXT_DEPENDENT_SHAPE_REPRESENTATION ( #10, #8 ) ;
+#10 =( REPRESENTATION_RELATIONSHIP ('NONE','NONE', #30, #31 ) REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION ( #11 )SHAPE_REPRESENTATION_RELATIONSHIP( ) );
+#11 = ITEM_DEFINED_TRANSFORMATION ( 'NONE', 'NONE', #12, #13 ) ;
+#12 = AXIS2_PLACEMENT_3D ( 'NONE', #14, #16, #17 ) ;
+#13 = AXIS2_PLACEMENT_3D ( 'NONE', #15, #16, #17 ) ;
+#14 = CARTESIAN_POINT ( 'NONE',  ( 100.0, 0.0, 5.0 ) ) ;
+#15 = CARTESIAN_POINT ( 'NONE',  ( 0.0, 0.0, 0.0 ) ) ;
+#16 = DIRECTION ( 'NONE',  ( 0.0, 0.0, 1.0 ) ) ;
+#17 = DIRECTION ( 'NONE',  ( 1.0, 0.0, 0.0 ) ) ;
+ENDSEC;
+END-ISO-10303-21;
+'''
+        with open(os.path.join(d, 'Top.STEP'), 'w') as f:
+            f.write(step)
+        rows = c2m.step_assembly(os.path.join(d, 'Top.STEP'))
+        self.assertEqual([r[0] for r in rows], ['Cube'])
+        np.testing.assert_allclose(rows[0][1][:3, 3], [100, 0, 5])
+        parts = c2m.load_parts({'source': {'files': [{'assembly': 'asm/Top.STEP'}]}}, self.tmp)
+        np.testing.assert_allclose(parts[0].V.min(0), [100, 0, 5])
+        # a point given in the part file's own frame is placed with the part
+        np.testing.assert_allclose(c2m.point({'part': 'Cube', 'local': [10, 0, 0]}, parts, 't'), [110, 0, 5])
+
+    def test_budget_with_many_small_pieces(self):
+        # 400 separate little boxes (screws, PCB parts): quadric decimation stalls, clustering keeps the budget
+        rng = np.random.default_rng(1)
+        Vs, Fs = [], []
+        for k in range(400):
+            lo = rng.uniform(0, 100, 3)
+            V, F = box(lo, lo + rng.uniform(0.5, 2, 3))
+            Fs.append(F + 8 * k)
+            Vs.append(V)
+        V, F = c2m.simplify(np.concatenate(Vs), np.concatenate(Fs), 1000)
+        self.assertLessEqual(len(F), 1250)
+        self.assertGreater(len(F), 100)
+        self.assertEqual(F.max() + 1, len(V))
+
+    def test_drive_wheels(self):
+        try:
+            import mujoco
+        except ImportError:
+            self.skipTest('mujoco not installed')
+        src = os.path.join(self.tmp, 'car')
+        os.makedirs(src, exist_ok=True)
+        geo = {'chassis': ([-60, -40, 30], [60, 40, 50]), 'wheel_l': ([-30, 40, 0], [30, 50, 60]),
+               'wheel_r': ([-30, -50, 0], [30, -40, 60]), 'caster': ([50, -10, 0], [70, 10, 20])}
+        for n, (lo, hi) in geo.items():
+            write_stl(os.path.join(src, n + '.stl'), *box(lo, hi))
+        rules = {'id': 'car', 'level': 'S2', 'name': {'cs': 'Auto', 'en': 'Car'}, 'free': {'height': 0.001},
+                 'source': {'url': 'https://example.org/car', 'authors': 'Tests', 'license': 'CC0-1.0', 'up': 'z',
+                            'files': [n + '.stl' for n in geo]},
+                 'links': [{'name': n, 'parts': [n]} for n in geo],
+                 'joints': [
+                     {'name': 'left', 'parent': 'chassis', 'child': 'wheel_l', 'axis': [0, 1, 0], 'pos': [0, 45, 30], 'wheel': 'left', 'torque': 2},
+                     {'name': 'right', 'parent': 'chassis', 'child': 'wheel_r', 'axis': [0, 1, 0], 'pos': [0, -45, 30], 'wheel': 'right', 'torque': 2},
+                     {'name': 'steer', 'parent': 'chassis', 'child': 'caster', 'axis': [0, 0, 1], 'pos': [60, 0, 10], 'range': [-30, 30],
+                      'servo': 'sts3215', 'steer': True}],
+                 'drive': {'speed': 12}, 'view': {'follow': 'chassis'}}
+        out = os.path.join(self.tmp, 'car-out')
+        c2m.build(rules, c2m.assign(rules, c2m.load_parts(rules, src)), out)
+        with open(os.path.join(out, 'meta.json')) as f:
+            meta = json.load(f)
+        self.assertEqual(meta['drive'], {'left': ['left'], 'right': ['right'], 'speed': 12.0,
+                                         'steer': {'actuators': ['steer'], 'max': round(np.radians(30), 6)}})
+        self.assertEqual(meta['joints'], [])          # nothing on the panel: the car is driven through meta.drive
+        self.assertEqual(meta['view']['follow'], 'chassis')
+        m = mujoco.MjModel.from_xml_path(os.path.join(out, 'robot.xml'))
+        d = mujoco.MjData(m)
+        mujoco.mj_resetDataKeyframe(m, d, 0)
+        self.assertFalse(m.jnt_limited[m.joint('left').id])
+        d.ctrl[m.actuator('left').id] = d.ctrl[m.actuator('right').id] = 5
+        for _ in range(1000):
+            mujoco.mj_step(m, d)
+        self.assertGreater(abs(d.qpos[0]), 0.02)       # the car rolled along x
+
     def test_box_moments(self):
         V, F = box([0, 0, 0], [2, 4, 6])
         vol, first, C = c2m.moments(V * 1.0, F)
@@ -178,9 +269,10 @@ class Cad2Mjcf(unittest.TestCase):
         np.testing.assert_allclose(m.jnt_range[j("lift")], np.radians([-90, 90]), rtol=1e-6)
         np.testing.assert_allclose(m.jnt_range[j('grip')], [-0.006, 0])
         # masses: printed box 20 x 100 x 20 mm at 560 kg/m3; servo as given
-        self.assertAlmostEqual(m.body_mass[b('upper')], 0.04 * 0.001 * 560, places=6)
-        self.assertAlmostEqual(m.body_mass[b('fore')], 16 * 16 * 80 * 1e-9 * 560 + 0.01, places=6)   # + camera stand-in
-        base_plate = 80 * 20 * 80 * 1e-9 * 560
+        pm = lambda x, y, z: 1240 * (min(1, 2 * (x * y + y * z + x * z) * 1.6 / (x * y * z)) * (1 - 0.2) + 0.2) * x * y * z * 1e-9
+        self.assertAlmostEqual(m.body_mass[b('upper')], pm(20, 100, 20), places=6)                # walls + 20 % infill
+        self.assertAlmostEqual(m.body_mass[b('fore')], pm(16, 80, 16) + 0.01, places=6)          # + camera stand-in
+        base_plate = pm(80, 20, 80)
         self.assertAlmostEqual(m.body_mass[b('base')], base_plate + 0.055, places=6)
         np.testing.assert_allclose(m.body_ipos[b('upper')], [0, 0, 0.050], atol=1e-9)   # COM 50 mm above the joint
         # keyframe: lift home 10 deg; follower obeys the equality
@@ -214,7 +306,7 @@ class Cad2Mjcf(unittest.TestCase):
         w.Write(path)
         rows = c2m.read_step(path, 0.1, 0.3)
         self.assertEqual(len(rows), 1)
-        _, _, V, F = rows[0]
+        _, _, V, F, _ = rows[0]
         np.testing.assert_allclose(V.min(0), [10, 20, 30], atol=1e-6)
         np.testing.assert_allclose(V.max(0), [20, 40, 60], atol=1e-6)
         self.assertAlmostEqual(c2m.moments(V, F)[0], 6000, places=3)
