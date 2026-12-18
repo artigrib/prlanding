@@ -1,0 +1,35 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "feetech-sts3250-c002",
+ "name": "Feetech STS3250-C002, 12 V, 1/345, 50 kg·cm (brushless)",
+ "name_cs": "Servo Feetech STS3250-C002, 12 V, 1/345, 50 kg·cm (bezkartáčové)",
+ "specs": {
+  "voltage": "12 V",
+  "gear_ratio": "1/345",
+  "stall_torque": "50 kg·cm",
+  "cable": "22 cm (SO-ARM 102 BOM)"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "openelab",
+   "supplier": "openelab",
+   "label": "OpenELAB – Feetech STS3250-C002",
+   "url": "https://openelab.io/products/feetech-sts3250-c002-servo-12v",
+   "price": 93.45,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Variant sold out; pre-order",
+   "delivery": "Pre-order, time not stated",
+   "eta_days": null,
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "flag": "out_of_stock",
+   "flag_reason": "Sold out on 2026-12-18, pre-order only. An older copy of the same page (2026-10-20) showed 72.40 €.",
+   "flag_reason_cs": "18. 12. 2026 vyprodáno, jen předobjednávka. Starší kopie téže stránky (20. 10. 2026) ukazovala 72,40 €."
+  }
+ ]
+}

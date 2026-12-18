@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "orca-mechanics",
+ "name": "ORCA mechanics: tendon line, PTFE tubing, wrist belt GT2, bearings 4×8×3 and 8×13×4, 2 mm and 3 × 50 mm pins, screws, 2 fans, 12 motor connector PCBs, 4 milled spool holders, silicone or TPU skin",
+ "name_cs": "Mechanika ORCA: lanko na šlachy, PTFE trubička, řemen GT2 zápěstí, ložiska 4×8×3 a 8×13×4, kolíky 2 mm a 3 × 50 mm, šrouby, 2 ventilátory, 12 desek konektorů motorů, 4 frézované držáky cívek, silikon nebo TPU na kůži",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "hornbach",
+   "supplier": "hornbach",
+   "label": "Mechanical parts set, estimate",
+   "country": "CZ",
+   "url": "https://www.hornbach.cz/",
+   "price": 120,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    5,
+    21
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate: the project publishes no priced BOM. PCBs come from a PCB service (Gerbers in the repository), spool holders from a CNC service.",
+   "note_cs": "Náš odhad: projekt nezveřejňuje BOM s cenami. Desky z výroby DPS (Gerbery v repozitáři), držáky cívek z CNC služby."
+  }
+ ]
+}

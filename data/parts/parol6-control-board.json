@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "parol6-control-board",
+ "name": "PAROL6 control board (STM32F446) with 6 TMC5160 drivers",
+ "name_cs": "Řídicí deska PAROL6 (STM32F446) se 6 drivery TMC5160",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "source_robotics",
+   "supplier": "source_robotics",
+   "label": "Source Robotics – PAROL6 Control Board, with stepper drivers",
+   "url": "https://source-robotics.com/products/parol6-control-board",
+   "price": 471.24,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Low stock: 8 left",
+   "eta_days": [
+    5,
+    12
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Without drivers: 236.81 € (then add 6× TMC5160 and thermal paste).",
+   "note_cs": "Bez driverů: 236,81 € (pak dokupte 6× TMC5160 a teplovodivou pastu)."
+  }
+ ]
+}

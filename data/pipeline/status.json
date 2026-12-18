@@ -5,12 +5,12 @@
     "robots": 28,
     "card": 28,
     "model": 28,
-    "components": 2,
-    "plan": 2,
+    "components": 11,
+    "plan": 11,
     "guide": 1,
     "sim_at_target": 3,
-    "components_base_schema": 0,
-    "done": 0
+    "components_base_schema": 11,
+    "done": 2
   },
   "robots": [
     {
@@ -23,7 +23,7 @@
       "components": true,
       "component_map": {
         "file": "data/components/so101.json",
-        "schema": "own",
+        "schema": "base",
         "rows": 13,
         "buyable_rows": 13,
         "verified_rows": 11,
@@ -46,11 +46,11 @@
       },
       "sim": "S3",
       "sim_target": "S3",
-      "sim_page": "sim/so101/",
+      "sim_page": "sim/robot/?id=so101",
       "guide": true,
       "device": true,
       "done": {
-        "components": false,
+        "components": true,
         "plan": true,
         "sim": true
       }
@@ -62,12 +62,29 @@
       "card": true,
       "licence": "verified",
       "model": true,
-      "components": false,
-      "component_map": null,
-      "plan": false,
+      "components": true,
+      "component_map": {
+        "file": "data/components/lekiwi.json",
+        "schema": "base",
+        "rows": 15,
+        "buyable_rows": 15,
+        "verified_rows": 13,
+        "verified_share": 0.87,
+        "sources": {
+          "total": 30,
+          "verified": 20,
+          "carried": 8,
+          "unverified": 0,
+          "estimate": 2,
+          "other": 0
+        },
+        "oldest_checked": "2026-10-27",
+        "newest_checked": "2026-12-18"
+      },
+      "plan": true,
       "plan_pages": {
-        "cs": false,
-        "en": false
+        "cs": true,
+        "en": true
       },
       "sim": "S0",
       "sim_target": "S3",
@@ -75,8 +92,8 @@
       "guide": false,
       "device": false,
       "done": {
-        "components": false,
-        "plan": false,
+        "components": true,
+        "plan": true,
         "sim": false
       }
     },
@@ -87,12 +104,29 @@
       "card": true,
       "licence": null,
       "model": true,
-      "components": false,
-      "component_map": null,
-      "plan": false,
+      "components": true,
+      "component_map": {
+        "file": "data/components/xle.json",
+        "schema": "base",
+        "rows": 12,
+        "buyable_rows": 12,
+        "verified_rows": 9,
+        "verified_share": 0.75,
+        "sources": {
+          "total": 17,
+          "verified": 10,
+          "carried": 4,
+          "unverified": 0,
+          "estimate": 3,
+          "other": 0
+        },
+        "oldest_checked": "2026-10-11",
+        "newest_checked": "2026-12-18"
+      },
+      "plan": true,
       "plan_pages": {
-        "cs": false,
-        "en": false
+        "cs": true,
+        "en": true
       },
       "sim": "S0",
       "sim_target": "S3",
@@ -100,8 +134,8 @@
       "guide": false,
       "device": false,
       "done": {
-        "components": false,
-        "plan": false,
+        "components": true,
+        "plan": true,
         "sim": false
       }
     },
@@ -137,12 +171,29 @@
       "card": true,
       "licence": null,
       "model": true,
-      "components": false,
-      "component_map": null,
-      "plan": false,
+      "components": true,
+      "component_map": {
+        "file": "data/components/hand.json",
+        "schema": "base",
+        "rows": 5,
+        "buyable_rows": 5,
+        "verified_rows": 4,
+        "verified_share": 0.8,
+        "sources": {
+          "total": 9,
+          "verified": 5,
+          "carried": 3,
+          "unverified": 0,
+          "estimate": 1,
+          "other": 0
+        },
+        "oldest_checked": "2026-10-27",
+        "newest_checked": "2026-12-18"
+      },
+      "plan": true,
       "plan_pages": {
-        "cs": false,
-        "en": false
+        "cs": true,
+        "en": true
       },
       "sim": "S0",
       "sim_target": "S2",
@@ -150,8 +201,8 @@
       "guide": false,
       "device": false,
       "done": {
-        "components": false,
-        "plan": false,
+        "components": true,
+        "plan": true,
         "sim": false
       }
     },
@@ -237,12 +288,29 @@
       "card": true,
       "licence": null,
       "model": true,
-      "components": false,
-      "component_map": null,
-      "plan": false,
+      "components": true,
+      "component_map": {
+        "file": "data/components/thor.json",
+        "schema": "base",
+        "rows": 6,
+        "buyable_rows": 6,
+        "verified_rows": 4,
+        "verified_share": 0.67,
+        "sources": {
+          "total": 7,
+          "verified": 5,
+          "carried": 0,
+          "unverified": 0,
+          "estimate": 2,
+          "other": 0
+        },
+        "oldest_checked": "2026-11-07",
+        "newest_checked": "2026-12-18"
+      },
+      "plan": true,
       "plan_pages": {
-        "cs": false,
-        "en": false
+        "cs": true,
+        "en": true
       },
       "sim": "S0",
       "sim_target": "S2",
@@ -250,8 +318,8 @@
       "guide": false,
       "device": false,
       "done": {
-        "components": false,
-        "plan": false,
+        "components": true,
+        "plan": true,
         "sim": false
       }
     },
@@ -287,12 +355,29 @@
       "card": true,
       "licence": null,
       "model": true,
-      "components": false,
-      "component_map": null,
-      "plan": false,
+      "components": true,
+      "component_map": {
+        "file": "data/components/so102.json",
+        "schema": "base",
+        "rows": 12,
+        "buyable_rows": 12,
+        "verified_rows": 11,
+        "verified_share": 0.92,
+        "sources": {
+          "total": 21,
+          "verified": 15,
+          "carried": 5,
+          "unverified": 0,
+          "estimate": 1,
+          "other": 0
+        },
+        "oldest_checked": "2026-10-27",
+        "newest_checked": "2026-12-18"
+      },
+      "plan": true,
       "plan_pages": {
-        "cs": false,
-        "en": false
+        "cs": true,
+        "en": true
       },
       "sim": "S0",
       "sim_target": "S3",
@@ -300,8 +385,8 @@
       "guide": false,
       "device": false,
       "done": {
-        "components": false,
-        "plan": false,
+        "components": true,
+        "plan": true,
         "sim": false
       }
     },
@@ -312,12 +397,29 @@
       "card": true,
       "licence": null,
       "model": true,
-      "components": false,
-      "component_map": null,
-      "plan": false,
+      "components": true,
+      "component_map": {
+        "file": "data/components/aira.json",
+        "schema": "base",
+        "rows": 9,
+        "buyable_rows": 9,
+        "verified_rows": 7,
+        "verified_share": 0.78,
+        "sources": {
+          "total": 13,
+          "verified": 8,
+          "carried": 3,
+          "unverified": 0,
+          "estimate": 2,
+          "other": 0
+        },
+        "oldest_checked": "2026-10-25",
+        "newest_checked": "2026-12-18"
+      },
+      "plan": true,
       "plan_pages": {
-        "cs": false,
-        "en": false
+        "cs": true,
+        "en": true
       },
       "sim": "S0",
       "sim_target": "S2",
@@ -325,8 +427,8 @@
       "guide": false,
       "device": false,
       "done": {
-        "components": false,
-        "plan": false,
+        "components": true,
+        "plan": true,
         "sim": false
       }
     },
@@ -337,12 +439,29 @@
       "card": true,
       "licence": null,
       "model": true,
-      "components": false,
-      "component_map": null,
-      "plan": false,
+      "components": true,
+      "component_map": {
+        "file": "data/components/parol6.json",
+        "schema": "base",
+        "rows": 10,
+        "buyable_rows": 10,
+        "verified_rows": 7,
+        "verified_share": 0.7,
+        "sources": {
+          "total": 10,
+          "verified": 7,
+          "carried": 0,
+          "unverified": 0,
+          "estimate": 3,
+          "other": 0
+        },
+        "oldest_checked": "2026-12-17",
+        "newest_checked": "2026-12-18"
+      },
+      "plan": true,
       "plan_pages": {
-        "cs": false,
-        "en": false
+        "cs": true,
+        "en": true
       },
       "sim": "S0",
       "sim_target": "S2",
@@ -350,8 +469,8 @@
       "guide": false,
       "device": false,
       "done": {
-        "components": false,
-        "plan": false,
+        "components": true,
+        "plan": true,
         "sim": false
       }
     },
@@ -440,7 +559,7 @@
       "components": true,
       "component_map": {
         "file": "data/components/svrn.json",
-        "schema": "own",
+        "schema": "base",
         "rows": 13,
         "buyable_rows": 13,
         "verified_rows": 11,
@@ -467,7 +586,7 @@
       "guide": false,
       "device": false,
       "done": {
-        "components": false,
+        "components": true,
         "plan": true,
         "sim": true
       }
@@ -504,12 +623,29 @@
       "card": true,
       "licence": "verified",
       "model": true,
-      "components": false,
-      "component_map": null,
-      "plan": false,
+      "components": true,
+      "component_map": {
+        "file": "data/components/orca.json",
+        "schema": "base",
+        "rows": 5,
+        "buyable_rows": 5,
+        "verified_rows": 3,
+        "verified_share": 0.6,
+        "sources": {
+          "total": 5,
+          "verified": 3,
+          "carried": 0,
+          "unverified": 0,
+          "estimate": 2,
+          "other": 0
+        },
+        "oldest_checked": "2026-10-26",
+        "newest_checked": "2026-12-18"
+      },
+      "plan": true,
       "plan_pages": {
-        "cs": false,
-        "en": false
+        "cs": true,
+        "en": true
       },
       "sim": "S0",
       "sim_target": "S2",
@@ -517,8 +653,8 @@
       "guide": false,
       "device": false,
       "done": {
-        "components": false,
-        "plan": false,
+        "components": true,
+        "plan": true,
         "sim": false
       }
     },
@@ -554,12 +690,29 @@
       "card": true,
       "licence": "verified",
       "model": true,
-      "components": false,
-      "component_map": null,
-      "plan": false,
+      "components": true,
+      "component_map": {
+        "file": "data/components/koch.json",
+        "schema": "base",
+        "rows": 11,
+        "buyable_rows": 11,
+        "verified_rows": 10,
+        "verified_share": 0.91,
+        "sources": {
+          "total": 16,
+          "verified": 12,
+          "carried": 3,
+          "unverified": 0,
+          "estimate": 1,
+          "other": 0
+        },
+        "oldest_checked": "2026-10-25",
+        "newest_checked": "2026-12-18"
+      },
+      "plan": true,
       "plan_pages": {
-        "cs": false,
-        "en": false
+        "cs": true,
+        "en": true
       },
       "sim": "S0",
       "sim_target": "S3",
@@ -567,8 +720,8 @@
       "guide": false,
       "device": false,
       "done": {
-        "components": false,
-        "plan": false,
+        "components": true,
+        "plan": true,
         "sim": false
       }
     },

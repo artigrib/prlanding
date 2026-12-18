@@ -1,0 +1,36 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "nema17-17hs16-2004s1",
+ "name": "Nema 17 stepper 45 N·cm, 42 × 42 × 40 mm (17HS16-2004S1)",
+ "name_cs": "Krokový motor Nema 17, 45 N·cm, 42 × 42 × 40 mm (17HS16-2004S1)",
+ "specs": {
+  "current": "2 A"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "stepperonline",
+   "supplier": "stepperonline",
+   "label": "StepperOnline – Nema 17 stepper 45 N·cm, 42 × 42 × 40 mm (17HS16-2004S1)",
+   "url": "https://www.omc-stepperonline.com/nema-17-bipolar-45ncm-64oz-in-2a-42x42x40mm-4-wires-w-1m-cable-connector-17hs16-2004s1",
+   "price": 12.32,
+   "currency": "USD",
+   "per": 1,
+   "stock": "DE: backorder (0); CN: 1270",
+   "eta_days": [
+    3,
+    10
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-17",
+   "status": "verified",
+   "recommend": true,
+   "note": "Germany warehouse price (base price + the surcharge shown for DE).",
+   "note_cs": "Cena ze skladu v Německu (základní cena + příplatek uvedený pro DE).",
+   "flag": "out_of_stock",
+   "flag_reason": "Germany warehouse on backorder (stored copy 2026-12-17); the China warehouse had stock at $9.13 plus import VAT.",
+   "flag_reason_cs": "Sklad v Německu bez zásob (uložená kopie 17. 12. 2026); sklad v Číně měl zásoby za 9,13 USD plus DPH při dovozu."
+  }
+ ]
+}

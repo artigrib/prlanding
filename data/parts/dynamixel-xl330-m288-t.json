@@ -1,0 +1,33 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "dynamixel-xl330-m288-t",
+ "name": "Dynamixel XL330-M288-T",
+ "name_cs": "Servo Dynamixel XL330-M288-T",
+ "specs": {
+  "voltage": "3.7–6 V (5 V rec.)",
+  "gear_ratio": "288.35:1",
+  "protocol": "Dynamixel TTL"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "generationrobots",
+   "supplier": "generationrobots",
+   "label": "Generation Robots – Dynamixel XL330-M288-T",
+   "url": "https://www.generationrobots.com/en/403817-dynamixel-xl330-m288-t-servo-motor.html",
+   "price": 40.2,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "176 available",
+   "eta_days": [
+    2,
+    6
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

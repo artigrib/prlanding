@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "microsd-32gb",
+ "name": "microSD card 32 GB, A1 / Class 10 (SanDisk Ultra)",
+ "name_cs": "Karta microSD 32 GB, A1 / Class 10 (SanDisk Ultra)",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "berrybase",
+   "supplier": "berrybase",
+   "label": "BerryBase – SanDisk Ultra microSDHC A1 32GB",
+   "url": "https://www.berrybase.de/en/sandisk-ultra-microsdhc-a1-120mb-s-class-10-memory-card-adapter-32gb",
+   "price": 17.9,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Available, 100+ pcs, 1–3 days",
+   "eta_days": [
+    3,
+    7
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-15",
+   "status": "verified",
+   "recommend": true,
+   "note": "Stored copy of the page dated 2026-12-15.",
+   "note_cs": "Uložená kopie stránky z 15. 12. 2026."
+  }
+ ]
+}

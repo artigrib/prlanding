@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lekiwi-power-12v",
+ "name": "LeKiwi 12 V base power: 12 V 5 A battery with DC plug, Wago 221-413, DC pigtail, 12 V → 5 V 5 A USB-C converter",
+ "name_cs": "Napájení základny LeKiwi 12 V: baterie 12 V 5 A s konektorem DC, Wago 221-413, kabel s DC konektorem, měnič 12 V → 5 V 5 A s USB-C",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "botland",
+   "supplier": "botland",
+   "label": "Battery and wiring set, estimate",
+   "url": "https://botland.store/",
+   "price": 72,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    3,
+    7
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "LeKiwi BOM EU prices (Amazon FR): battery 45.79 €, Wago 7.18 €, DC plug 8.99 €, converter 9.99 €. Choose a battery that can deliver 5 A.",
+   "note_cs": "Ceny EU z BOM LeKiwi (Amazon FR): baterie 45,79 €, Wago 7,18 €, DC konektor 8,99 €, měnič 9,99 €. Baterie musí dát 5 A."
+  }
+ ]
+}

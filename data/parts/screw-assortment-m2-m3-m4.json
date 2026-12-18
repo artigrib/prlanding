@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "screw-assortment-m2-m3-m4",
+ "name": "Screw assortment M2/M3/M4 (socket head, with nuts)",
+ "name_cs": "Sortiment šroubů M2/M3/M4 (imbus, s maticemi)",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "hornbach",
+   "supplier": "hornbach",
+   "label": "Screw assortment, estimate",
+   "country": "CZ",
+   "url": "https://www.hornbach.cz/",
+   "price": 20,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    1,
+    3
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Any M2/M3/M4 socket-head assortment; LeKiwi BOM lists one at 23.5 € (Amazon FR).",
+   "note_cs": "Libovolný sortiment imbusových šroubů M2/M3/M4; BOM LeKiwi uvádí 23,5 € (Amazon FR)."
+  }
+ ]
+}

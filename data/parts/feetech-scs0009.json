@@ -1,0 +1,36 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "feetech-scs0009",
+ "name": "Feetech SCS0009 micro serial bus servo, 6 V, 2.3 kg·cm",
+ "name_cs": "Mikroservo Feetech SCS0009 se sériovou sběrnicí, 6 V, 2,3 kg·cm",
+ "specs": {
+  "voltage": "4.8–6 V",
+  "torque": "2.3 kg·cm",
+  "bus": "SCS TTL (half duplex)"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "openelab",
+   "supplier": "openelab",
+   "label": "OpenELAB – Feetech SCS0009 Ultra-Compact Servo 6V 2.3kg",
+   "url": "https://openelab.io/products/feetech-scs0009-ultra-compact-servo",
+   "price": 14.65,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Variant sold out; pre-order",
+   "delivery": "Pre-order; German warehouse paused 19 Dec – 6 Jan",
+   "eta_days": null,
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Comes with 3 horns, screws and a JST cable.",
+   "note_cs": "V balení 3 páky, šrouby a kabel JST.",
+   "flag": "out_of_stock",
+   "flag_reason": "Sold out on 2026-12-18, pre-order only; the German warehouse ships again from 7 Jan 2027.",
+   "flag_reason_cs": "18. 12. 2026 vyprodáno, jen předobjednávka; německý sklad znovu expeduje od 7. 1. 2027."
+  }
+ ]
+}
