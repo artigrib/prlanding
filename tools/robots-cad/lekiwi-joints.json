@@ -15,7 +15,8 @@
   "license_file": "LICENSE.txt",
   "modified": "2026-12-18",
   "urdf": "URDF/LeKiwi.urdf",
-  "changes": "masses and inertias estimated from the part volumes (the URDF export carries solid-density masses, 17 kg in total); arm limits from the SO-101 MuJoCo model (MuJoCo Menagerie) because the URDF leaves them unlimited; omni wheels as a driven hub with a free-rolling sphere (rollers not modelled)"
+  "changes": "masses and inertias estimated from the part volumes (the URDF export carries solid-density masses, 17 kg in total); arm limits from the SO-101 MuJoCo model (MuJoCo Menagerie) because the URDF leaves them unlimited; omni wheels as a driven hub with a free-rolling sphere (rollers not modelled)",
+  "yaw": -90
  },
  "joints": [
   {
@@ -106,24 +107,21 @@
   {
    "urdf": "base_left_wheel",
    "name": "base_left_wheel",
-   "servo": null,
-   "wheel": "base",
+   "wheel": "omni",
    "omni": true,
    "torque": 2.9
   },
   {
    "urdf": "base_back_wheel",
    "name": "base_back_wheel",
-   "servo": null,
-   "wheel": "base",
+   "wheel": "omni",
    "omni": true,
    "torque": 2.9
   },
   {
    "urdf": "base_right_wheel",
    "name": "base_right_wheel",
-   "servo": null,
-   "wheel": "base",
+   "wheel": "omni",
    "omni": true,
    "torque": 2.9
   }
