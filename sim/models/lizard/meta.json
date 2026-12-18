@@ -1,0 +1,84 @@
+{
+  "id": "lizard",
+  "version": 1,
+  "level": "S2",
+  "name": {
+    "cs": "Lizard",
+    "en": "Lizard"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/wheel_rl_print.msh": "meshes/wheel_rl_print.msh",
+    "meshes/wheel_rl_rubber.msh": "meshes/wheel_rl_rubber.msh",
+    "meshes/wheel_rr_print.msh": "meshes/wheel_rr_print.msh",
+    "meshes/wheel_rr_rubber.msh": "meshes/wheel_rr_rubber.msh",
+    "meshes/wheel_fl_print.msh": "meshes/wheel_fl_print.msh",
+    "meshes/wheel_fl_rubber.msh": "meshes/wheel_fl_rubber.msh",
+    "meshes/wheel_fr_print.msh": "meshes/wheel_fr_print.msh",
+    "meshes/wheel_fr_rubber.msh": "meshes/wheel_fr_rubber.msh",
+    "meshes/knuckle_l_print.msh": "meshes/knuckle_l_print.msh",
+    "meshes/knuckle_l_rubber.msh": "meshes/knuckle_l_rubber.msh",
+    "meshes/knuckle_r_print.msh": "meshes/knuckle_r_print.msh",
+    "meshes/knuckle_r_rubber.msh": "meshes/knuckle_r_rubber.msh",
+    "meshes/chassis_accent.msh": "meshes/chassis_accent.msh",
+    "meshes/chassis_copper.msh": "meshes/chassis_copper.msh",
+    "meshes/chassis_pcb.msh": "meshes/chassis_pcb.msh",
+    "meshes/chassis_print.msh": "meshes/chassis_print.msh",
+    "meshes/chassis_rubber.msh": "meshes/chassis_rubber.msh",
+    "meshes/chassis_servo.msh": "meshes/chassis_servo.msh",
+    "meshes/chassis_steel.msh": "meshes/chassis_steel.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "drive",
+      "actuator": "drive",
+      "label": {
+        "cs": "Pohon zadních kol",
+        "en": "Rear wheel drive"
+      },
+      "group": "drive"
+    },
+    {
+      "name": "steer",
+      "actuator": "steer",
+      "label": {
+        "cs": "Řízení",
+        "en": "Steering"
+      },
+      "group": "drive"
+    }
+  ],
+  "groups": [
+    {
+      "id": "drive",
+      "label": {
+        "cs": "Jízda",
+        "en": "Driving"
+      }
+    }
+  ],
+  "view": {
+    "target": [
+      0,
+      -0.05,
+      0.05
+    ],
+    "distance": 1.6,
+    "azimuth": 35,
+    "elevation": 22
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/TRD-B/Lizard",
+    "authors": "TRD-B",
+    "license": "CC-BY-4.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/lizard-joints.json"
+  }
+}
