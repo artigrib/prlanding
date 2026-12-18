@@ -237,3 +237,17 @@ test('history files are not parts: the library loader skips _history/', () => {
   assert.deepEqual(checkComponents(dir), []);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test('workflow: weekly, pushes to main only after build, checks, every test and the pipeline gate', () => {
+  const wf = fs.readFileSync(path.join(ROOT, '.github/workflows/track-prices.yml'), 'utf8');
+  assert.match(wf, /schedule:\s*\n\s*- cron: '\d+ \d+ \* \* [0-6]'/, 'once a week');
+  assert.match(wf, /contents: write/);
+  assert.match(wf, /ref: main/);
+  assert.match(wf, /track\.mjs --fetch --dry-run --save-readings/, 'shops are read once, without writing');
+  const sh = fs.readFileSync(path.join(ROOT, 'tools/track/commit.sh'), 'utf8');
+  const at = (s) => { const i = sh.indexOf(s); assert.ok(i >= 0, s); return i; };
+  const push = at('git push -q origin HEAD:main');
+  for (const step of ["grep -v '^data/parts/'", 'node tools/build.mjs', 'node tools/check-components.mjs', 'node --test tests/*.test.mjs', 'node tools/pipeline.mjs --check']) assert.ok(at(step) < push, step);
+  assert.match(sh, /set -euo pipefail/, 'a failed check stops the script before the push');
+  assert.ok(fs.statSync(path.join(ROOT, 'tools/track/commit.sh')).mode & 0o111, 'commit.sh is executable');
+});
