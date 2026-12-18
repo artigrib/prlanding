@@ -82,6 +82,8 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
     "label": { "cs": "Otočení základny", "en": "Base rotation" }, "group": "arm", "grip": false
     // "follow": { "joint": "gripper", "ratio": -1, "offset": 0 }  — без привода, повторяет другой сустав
     // "passive": true, "damping": 0.01, "frictionloss": 0.001        — без привода (колесо, балансир)
+    // "wheel": "left" | "right", "torque": 1, "kv": 1                 — ведущее колесо: velocity-привод, в meta.drive
+    // "steer": true (+ "servo")                                         — рулевой сустав: в meta.drive.steer, не на панели
   }],
   "groups": [{ "id": "arm", "label": { "cs": "Ruka", "en": "Arm" } }],
   "view": { "target": [0, 0, 0.12], "distance": 0.8, "azimuth": 140, "elevation": 25 },
@@ -90,7 +92,9 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
                    "material": "accent", "mass": 0.05 }],  // покупная деталь, которой нет в CAD: box или cylinder
                                                         // ("radius", "length", "axis"); в NOTICE — как упрощённая замена
   "exclude": [["link_a", "link_b"]],                    // не нужен по умолчанию: звенья не сталкиваются
-  "free": null                                          // { "height": 0.05 } — свободное тело (мобильные, F2)
+  "free": null,                                         // { "height": 0.05 } — свободное тело (мобильные, F2)
+  "drive": { "speed": 12, "steer_max": 30 }             // скорость колёс, рад/с; предел руля, ° (по умолчанию из range)
+  // "view": { …, "follow": "chassis" } — камера следует за телом
 }
 ```
 

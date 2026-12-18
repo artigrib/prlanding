@@ -168,6 +168,60 @@ END-ISO-10303-21;
         np.testing.assert_allclose(rows[0][1][:3, 3], [100, 0, 5])
         parts = c2m.load_parts({'source': {'files': [{'assembly': 'asm/Top.STEP'}]}}, self.tmp)
         np.testing.assert_allclose(parts[0].V.min(0), [100, 0, 5])
+        # a point given in the part file's own frame is placed with the part
+        np.testing.assert_allclose(c2m.point({'part': 'Cube', 'local': [10, 0, 0]}, parts, 't'), [110, 0, 5])
+
+    def test_budget_with_many_small_pieces(self):
+        # 400 separate little boxes (screws, PCB parts): quadric decimation stalls, clustering keeps the budget
+        rng = np.random.default_rng(1)
+        Vs, Fs = [], []
+        for k in range(400):
+            lo = rng.uniform(0, 100, 3)
+            V, F = box(lo, lo + rng.uniform(0.5, 2, 3))
+            Fs.append(F + 8 * k)
+            Vs.append(V)
+        V, F = c2m.simplify(np.concatenate(Vs), np.concatenate(Fs), 1000)
+        self.assertLessEqual(len(F), 1250)
+        self.assertGreater(len(F), 100)
+        self.assertEqual(F.max() + 1, len(V))
+
+    def test_drive_wheels(self):
+        try:
+            import mujoco
+        except ImportError:
+            self.skipTest('mujoco not installed')
+        src = os.path.join(self.tmp, 'car')
+        os.makedirs(src, exist_ok=True)
+        geo = {'chassis': ([-60, -40, 30], [60, 40, 50]), 'wheel_l': ([-30, 40, 0], [30, 50, 60]),
+               'wheel_r': ([-30, -50, 0], [30, -40, 60]), 'caster': ([50, -10, 0], [70, 10, 20])}
+        for n, (lo, hi) in geo.items():
+            write_stl(os.path.join(src, n + '.stl'), *box(lo, hi))
+        rules = {'id': 'car', 'level': 'S2', 'name': {'cs': 'Auto', 'en': 'Car'}, 'free': {'height': 0.001},
+                 'source': {'url': 'https://example.org/car', 'authors': 'Tests', 'license': 'CC0-1.0', 'up': 'z',
+                            'files': [n + '.stl' for n in geo]},
+                 'links': [{'name': n, 'parts': [n]} for n in geo],
+                 'joints': [
+                     {'name': 'left', 'parent': 'chassis', 'child': 'wheel_l', 'axis': [0, 1, 0], 'pos': [0, 45, 30], 'wheel': 'left', 'torque': 2},
+                     {'name': 'right', 'parent': 'chassis', 'child': 'wheel_r', 'axis': [0, 1, 0], 'pos': [0, -45, 30], 'wheel': 'right', 'torque': 2},
+                     {'name': 'steer', 'parent': 'chassis', 'child': 'caster', 'axis': [0, 0, 1], 'pos': [60, 0, 10], 'range': [-30, 30],
+                      'servo': 'sts3215', 'steer': True}],
+                 'drive': {'speed': 12}, 'view': {'follow': 'chassis'}}
+        out = os.path.join(self.tmp, 'car-out')
+        c2m.build(rules, c2m.assign(rules, c2m.load_parts(rules, src)), out)
+        with open(os.path.join(out, 'meta.json')) as f:
+            meta = json.load(f)
+        self.assertEqual(meta['drive'], {'left': ['left'], 'right': ['right'], 'speed': 12.0,
+                                         'steer': {'actuators': ['steer'], 'max': round(np.radians(30), 6)}})
+        self.assertEqual(meta['joints'], [])          # nothing on the panel: the car is driven through meta.drive
+        self.assertEqual(meta['view']['follow'], 'chassis')
+        m = mujoco.MjModel.from_xml_path(os.path.join(out, 'robot.xml'))
+        d = mujoco.MjData(m)
+        mujoco.mj_resetDataKeyframe(m, d, 0)
+        self.assertFalse(m.jnt_limited[m.joint('left').id])
+        d.ctrl[m.actuator('left').id] = d.ctrl[m.actuator('right').id] = 5
+        for _ in range(1000):
+            mujoco.mj_step(m, d)
+        self.assertGreater(abs(d.qpos[0]), 0.02)       # the car rolled along x
 
     def test_box_moments(self):
         V, F = box([0, 0, 0], [2, 4, 6])
@@ -251,7 +305,7 @@ END-ISO-10303-21;
         w.Write(path)
         rows = c2m.read_step(path, 0.1, 0.3)
         self.assertEqual(len(rows), 1)
-        _, _, V, F = rows[0]
+        _, _, V, F, _ = rows[0]
         np.testing.assert_allclose(V.min(0), [10, 20, 30], atol=1e-6)
         np.testing.assert_allclose(V.max(0), [20, 40, 60], atol=1e-6)
         self.assertAlmostEqual(c2m.moments(V, F)[0], 6000, places=3)
