@@ -1,0 +1,34 @@
+{
+  "id": "poseidon",
+  "level": "S1",
+  "name": { "cs": "Poseidon – stříkačková pumpa", "en": "Poseidon syringe pump" },
+  "source": {
+    "title": "poseidon syringe pump",
+    "url": "https://github.com/pachterlab/poseidon",
+    "commit": "5a139fed350bbf5d775ffa9650f465e557b6ccb0",
+    "authors": "the Pachter Lab, Caltech",
+    "license": "BSD-2-Clause",
+    "license_file": "LICENSE",
+    "modified": "2026-12-18",
+    "files": ["HARDWARE/pump/step/Pump Base.step", "HARDWARE/pump/step/Pump Carriage.step"],
+    "up": "y", "units": "mm", "yaw": 0,
+    "notice": ["Copyright (c) 2018, Pachter Lab. All rights reserved.",
+               "Redistributed under the BSD 2-Clause License; its full text, with the copyright notice, the conditions",
+               "and the disclaimer, is in LICENSE next to this file."],
+    "changes": "one pump of the authors' design (base and carriage sled in the positions of their STEP files); the syringe brace, the cover slide, the stepper motor, lead screw, rods, bearings, syringe and screws are not modelled"
+  },
+  "links": [
+    { "name": "base", "parts": ["Pump Base"], "faces": 6000 },
+    { "name": "carriage", "parts": ["Pump Carriage"], "faces": 2000 }
+  ],
+  "joints": [{
+    "name": "carriage", "parent": "base", "child": "carriage", "type": "slide",
+    "axis": [1, 0, 0], "pos": { "part": "Pump Carriage", "at": "center" },
+    "range": [0, 150], "home": 0,
+    "label": { "cs": "Posuv vozíku (píst stříkačky)", "en": "Carriage travel (syringe plunger)" },
+    "group": "pump"
+  }],
+  "groups": [{ "id": "pump", "label": { "cs": "Pumpa", "en": "Pump" } }],
+  "view": { "target": [0, 0, 0.04], "distance": 0.45, "azimuth": 150, "elevation": 30 },
+  "mesh": { "faces": 4000, "tol": 0.15, "ang": 0.4 }
+}
