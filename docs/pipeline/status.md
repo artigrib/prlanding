@@ -8,8 +8,7 @@ the `pipeline` job in `.github/workflows/site-tests.yml`, the board `/stav/` (cs
 `node tools/build.mjs` runs `tools/pipeline.mjs` last and writes:
 
 - `data/pipeline/status.json`: one entry per robot of `data/robots/_order.json` (`robots`, in that order;
-  the showcase `origin` is left out). Generated, never edited by hand. It has no build date, so the
-  `build-check` job ("tree must be unchanged") also catches a stale status.
+  the showcase `origin` is left out). Generated, never edited by hand, no build date.
 - `stav/index.html`: the board, 28 rows × stages. The age of the oldest source check is computed in the
   browser (it depends on today's date); older than `stale_days` is shown in red.
 
@@ -27,6 +26,14 @@ the `pipeline` job in `.github/workflows/site-tests.yml`, the board `/stav/` (cs
 
 Simulation levels rank `none < S0 < S1 < S2 = arena < S3`.
 
+### Who keeps the committed files current
+
+Data PRs run in parallel, and each one changes the status. A PR may commit the regenerated files, but it does not
+have to: `build-check` leaves `status.json` and `stav/index.html` out of its "tree must be unchanged" check, and
+`.github/workflows/pipeline-status.yml` regenerates both on every push to `main` and commits them only when they
+changed (bot commit touching only these two files). `node tools/pipeline.mjs --fresh` tells whether they match.
+The gate below never reads the committed `status.json`: it computes the status fresh.
+
 ## The gate
 
 `node tools/pipeline.mjs --check` (CI job `pipeline`) fails when:
@@ -35,7 +42,6 @@ Simulation levels rank `none < S0 < S1 < S2 = arena < S3`.
    or its simulation level dropped;
 2. a robot is in `_order.json` but not in the baseline (a new robot) and has no `data/components/<id>.json`;
 3. a robot is in the baseline but no longer in `_order.json` (remove it from the baseline on purpose);
-4. `data/pipeline/status.json` does not match the files (run `node tools/build.mjs`).
 
 `verified_share` and freshness are reported, not gated: the tracker (area C) may legitimately lower them when a
 supplier runs out of stock.
