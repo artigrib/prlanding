@@ -306,6 +306,49 @@
    ],
    "shipping_note": "Our estimate: price depends on the shipping method chosen at checkout.",
    "shipping_note_cs": "Náš odhad: cena závisí na způsobu dopravy zvoleném v pokladně."
+  },
+  "taulab": {
+   "name": "TauLab (UK)",
+   "country": "UK",
+   "url": "https://taulab.eu/",
+   "vat": "non_eu",
+   "shipping_eur": [
+    10,
+    25
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    5,
+    15
+   ],
+   "dispatch_days": [
+    1,
+    3
+   ],
+   "dispatch_note": "Typically shipped within 3 business days of purchase (shop terms).",
+   "shipping_note": "Ships from the UK. Prices on the site are without tax; for EU orders up to £135 the shop may offer pre-paid VAT at checkout, otherwise the buyer pays Czech import VAT (21 %) and any handling fee on delivery. Shipping cost is shown only at checkout: the range is our estimate.",
+   "shipping_note_cs": "Posílá z Velké Británie. Ceny na webu jsou bez daně; u objednávek do EU do 135 £ může pokladna nabídnout předplacenou DPH, jinak kupující zaplatí při doručení českou dovozní DPH (21 %) a případný poplatek přepravce. Cenu dopravy ukáže až pokladna: rozpětí je náš odhad.",
+   "shipping_source": {
+    "url": "https://taulab.eu/content/3-terms-and-conditions",
+    "checked": "2026-12-18"
+   }
+  },
+  "rs_cz": {
+   "name": "RS Components CZ",
+   "country": "CZ",
+   "url": "https://cz.rs-online.com/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    5
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Free delivery over 1 650 CZK; the cost for smaller orders is not on the product page (range is our estimate).",
+   "shipping_note_cs": "Doprava zdarma nad 1 650 Kč; cenu u menších objednávek stránka produktu neuvádí (rozpětí je náš odhad).",
+   "eta_days_estimate": [
+    1,
+    5
+   ]
   }
  }
 }
