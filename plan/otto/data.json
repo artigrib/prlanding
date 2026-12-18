@@ -1,0 +1,569 @@
+{
+ "meta": {
+  "robot": "otto",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "source": "Parts list from the Otto DIY build guide (hackaday.io project 11776). Prices seen on LaskaKit 2026-12-18 unless a source says otherwise. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CC-BY-SA-4.0",
+   "sw": "GPL-3.0",
+   "status": "verified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://hackaday.io/project/11776-otto-diy"
+   ]
+  },
+  "project": {
+   "name": "Otto DIY",
+   "author": "Otto DIY (Camilo Parra Palacio)",
+   "url": "https://www.ottodiy.com",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ "suppliers": {
+  "laskakit": {
+   "name": "LaskaKit",
+   "country": "CZ",
+   "url": "https://www.laskakit.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.8
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Published CZ rates: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD to the door 103–115 Kč; pickup points free from 1,000 Kč, door delivery free from 2,000 Kč. Order by 11:00 on a working day for same-day dispatch from Rychnov nad Kněžnou.",
+   "shipping_note_cs": "Zveřejněné sazby v ČR: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD na adresu 103–115 Kč; na výdejní místo zdarma od 1 000 Kč, na adresu zdarma od 2 000 Kč. Objednávky do 11:00 v pracovní den odcházejí z Rychnova nad Kněžnou týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.laskakit.cz/en/shipping-and-payment/",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "robot": {
+   "name": "Otto (USB or 4× AA)",
+   "name_cs": "Otto (USB nebo 4× AA)",
+   "print_units": 1,
+   "print_grams": 100,
+   "lines": [
+    {
+     "component": "otto.servo",
+     "qty": 4,
+     "source": "laskakit"
+    },
+    {
+     "component": "otto.nano",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "otto.shield",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "otto.sonar",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "otto.buzzer",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "otto.battery",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "otto.wires",
+     "qty": 1,
+     "source": "laskakit"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://www.thingiverse.com/thing:1568652",
+   "note": "Six parts (head, body, 2 legs, 2 feet), PLA, no supports, 0.15 mm, 20 % infill; grams are our estimate.",
+   "note_cs": "Šest dílů (hlava, tělo, 2 nohy, 2 chodidla), PLA, bez podpor, 0,15 mm, výplň 20 %; gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    15,
+    35
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 robot (estimate)",
+   "line_name_cs": "Tištěné díly, 1 robot (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "driver",
+   "name": "Small Phillips screwdriver (magnetic helps)",
+   "name_cs": "Malý křížový šroubovák (nejlépe magnetický)",
+   "required": true
+  },
+  {
+   "id": "cutter",
+   "name": "Hobby knife to clean printed parts",
+   "name_cs": "Nůž na začištění výtisků",
+   "required": false
+  },
+  {
+   "id": "solder",
+   "name": "Soldering iron (only for battery power)",
+   "name_cs": "Páječka (jen pro napájení z baterií)",
+   "required": false
+  },
+  {
+   "id": "usb",
+   "name": "USB cable matching the Nano variant (USB-C or mini USB)",
+   "name_cs": "USB kabel podle varianty Nano (USB-C nebo mini USB)",
+   "required": true
+  },
+  {
+   "id": "aa",
+   "name": "4× AA batteries",
+   "name_cs": "4× baterie AA",
+   "required": false
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PLA",
+   "name_cs": "3D tiskárna na PLA",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build; the project says about two hours of assembly.",
+  "guide": {
+   "cs": "https://hackaday.io/project/11776-otto-diy",
+   "en": "https://hackaday.io/project/11776-otto-diy"
+  },
+  "guide_label": "Otto DIY build guide",
+  "printer_h_per_unit": 8,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up",
+    "name_cs": "Začištění výtisků",
+    "h_per_unit": [
+     0.2,
+     0.5
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Centre the servos, legs and feet",
+    "name_cs": "Vystředění serv, nohy a chodidla",
+    "h": [
+     0.5,
+     1
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Head: Nano, shield, sensor, buzzer, wiring",
+    "name_cs": "Hlava: Nano, shield, senzor, bzučák, zapojení",
+    "h": [
+     0.5,
+     1
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Upload the code and trim the servos",
+    "name_cs": "Nahrání kódu a doladění serv",
+    "h": [
+     0.5,
+     1
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "4 servos with horns and screws",
+   "name_cs": "4 serva s páčkami a šroubky",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://hackaday.io/project/11776-otto-diy",
+    "label": "Otto DIY guide",
+    "label_cs": "návod Otto DIY"
+   }
+  },
+  {
+   "id": "nano",
+   "name": "Nano and shield: the Nano sits in the shield the right way round",
+   "name_cs": "Nano a shield: Nano zasunuté do shieldu správně otočené",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://hackaday.io/project/11776-otto-diy",
+    "label": "Otto DIY guide",
+    "label_cs": "návod Otto DIY"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "mg90s",
+   "level": "changed",
+   "title": "MG90S with plastic gears instead of the SG90",
+   "title_cs": "MG90S s plastovými převody místo SG90",
+   "text": "The project uses four SG90 servos. LaskaKit had the SG90 sold out on 2026-12-18; the plan counts the MG90S with plastic gears, which has the same mounting. If the SG90 is back in stock, either works.",
+   "text_cs": "Projekt používá čtyři serva SG90. LaskaKit je měl 18. 12. 2026 vyprodaná; plán počítá s MG90S s plastovými převody, které má stejné uchycení. Až budou SG90 skladem, poslouží obě."
+  }
+ ],
+ "safety": [
+  {
+   "id": "adult",
+   "title": "With an adult",
+   "title_cs": "S dospělým",
+   "text": "Meant for schools and clubs, ages 14+, with an adult present when soldering.",
+   "text_cs": "Pro školy a kroužky, od 14 let, při pájení za přítomnosti dospělého."
+  }
+ ],
+ "components": [
+  {
+   "id": "otto.servo",
+   "name": "MG90S micro servo 180°, plastic gears (SG90 size)",
+   "name_cs": "Mikroservo MG90S 180°, plastové převody (velikost SG90)",
+   "specs": {
+    "rotation": "180°",
+    "gears": "plastic",
+    "size": "SG90 / 9 g class",
+    "code": "LA143001B"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/mini-servo-mg90s-plastove-prevody/",
+     "price": 3.18,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (184 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Includes horns and screws. Same mounting size as the SG90.",
+     "note_cs": "S páčkami a šroubky. Stejné uchycení jako SG90."
+    }
+   ],
+   "group": "Motion",
+   "role": "Hips and ankles, two per leg",
+   "role_cs": "Kyčle a kotníky, dvě na nohu",
+   "part": "mg90s-servo-180-plastic"
+  },
+  {
+   "id": "otto.servo_sg90",
+   "name": "SG90 micro servo 9 g, 180°",
+   "name_cs": "Mikroservo SG90 9 g, 180°",
+   "specs": {
+    "rotation": "180°",
+    "weight": "9 g",
+    "code": "LA143000N"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/plastove-micro-servo-sg90-9g--180/",
+     "price": 2.37,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Sold out",
+     "eta_days": null,
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": false,
+     "flag": "out_of_stock",
+     "flag_reason": "Sold out on LaskaKit on 2026-12-18.",
+     "flag_reason_cs": "Na LaskaKitu 18. 12. 2026 vyprodáno.",
+     "note": "Sold out when checked; the MG90S with plastic gears fits the same pockets.",
+     "note_cs": "Při kontrole vyprodáno; MG90S s plastovými převody se vejde do stejných lůžek."
+    }
+   ],
+   "group": "Motion",
+   "role": "The original servo (sold out when checked)",
+   "role_cs": "Původní servo (při kontrole vyprodané)",
+   "part": "sg90-servo-180"
+  },
+  {
+   "id": "otto.nano",
+   "name": "Arduino Nano R3 compatible (ATmega328P, CH340)",
+   "name_cs": "Arduino Nano R3 kompatibilní (ATmega328P, CH340)",
+   "specs": {
+    "mcu": "ATmega328P",
+    "usb": "USB-C or mini USB (variant)",
+    "usb_uart": "CH340"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/arduino-nano-r3--atmega328p-klon--nepripajene-piny/",
+     "price": 154,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (80–164 pcs per variant)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Variants: USB-C or mini USB, pins soldered or loose (128–154 Kč; the page does not say which price is which, we count the highest). Pick soldered pins.",
+     "note_cs": "Varianty: USB-C nebo mini USB, piny připájené nebo volné (128–154 Kč; stránka neuvádí, která cena patří ke které, počítáme nejvyšší). Vyberte připájené piny."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Controller",
+   "role_cs": "Řídicí deska",
+   "part": "arduino-nano-r3-clone"
+  },
+  {
+   "id": "otto.shield",
+   "name": "Arduino Nano I/O shield (servo headers)",
+   "name_cs": "Arduino Nano I/O shield (konektory pro serva)",
+   "specs": {
+    "code": "LA110053"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/arduino-nano-io-shield/",
+     "price": 1.89,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (91 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Servo and sensor headers",
+   "role_cs": "Konektory pro serva a senzor",
+   "part": "arduino-nano-io-shield"
+  },
+  {
+   "id": "otto.sonar",
+   "name": "HC-SR04 ultrasonic distance sensor",
+   "name_cs": "Ultrazvukový senzor vzdálenosti HC-SR04",
+   "specs": {
+    "code": "LA131000",
+    "range": "2–400 cm"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/arduino-ultrazvukovy-meric-vzdalenosti-hc-sr04/",
+     "price": 1.55,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (397 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Eyes: obstacle distance",
+   "role_cs": "Oči: vzdálenost překážky",
+   "part": "hc-sr04-ultrasonic"
+  },
+  {
+   "id": "otto.buzzer",
+   "name": "Active buzzer 5 V",
+   "name_cs": "Aktivní bzučák 5 V",
+   "specs": {
+    "code": "LA216003"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/yuexin-yx-yt9042--aktivni-bzucak-5v/",
+     "price": 0.57,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (256 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Sounds",
+   "role_cs": "Zvuky",
+   "part": "buzzer-active-5v"
+  },
+  {
+   "id": "otto.battery",
+   "name": "Battery holder 4× AA, wire leads",
+   "name_cs": "Držák baterií 4× AA, drátové vývody",
+   "specs": {
+    "cells": "4× AA",
+    "voltage": "6 V alkaline / 4.8 V NiMH"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/comf-bh-351a-drzak-baterie-5xaa-dratove-vyvody/",
+     "price": 0.98,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (11 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Choose the 4× AA single-row variant (6 V with alkaline cells).",
+     "note_cs": "Vyberte variantu 4× AA v jedné řadě (6 V s alkalickými články)."
+    }
+   ],
+   "group": "Power",
+   "role": "Battery power without USB",
+   "role_cs": "Napájení z baterií bez USB",
+   "part": "battery-holder-4xaa-leads"
+  },
+  {
+   "id": "otto.wires",
+   "name": "Dupont jumper wires female–female 10 cm, 40 pcs",
+   "name_cs": "Propojovací kabely Dupont samice–samice 10 cm, 40 ks",
+   "specs": {
+    "code": "LA150015"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/dupont-propojovaci-kabely-40ks-f-f-samice-samice--10cm-/",
+     "price": 1.56,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (58 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-09-27",
+     "status": "verified",
+     "recommend": true,
+     "note": "Seen in a stored copy of the page dated 2026-09-27.",
+     "note_cs": "Viděno v uložené kopii stránky z 27. 9. 2026."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Sensor and buzzer wiring (6 needed)",
+   "role_cs": "Zapojení senzoru a bzučáku (potřeba 6)",
+   "part": "dupont-ff-10cm-40"
+  }
+ ]
+}

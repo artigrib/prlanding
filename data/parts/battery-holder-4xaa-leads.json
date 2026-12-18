@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "battery-holder-4xaa-leads",
+ "name": "Battery holder 4× AA, wire leads",
+ "name_cs": "Držák baterií 4× AA, drátové vývody",
+ "specs": {
+  "cells": "4× AA",
+  "voltage": "6 V alkaline / 4.8 V NiMH"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/comf-bh-351a-drzak-baterie-5xaa-dratove-vyvody/",
+   "price": 0.98,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (11 pcs)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Choose the 4× AA single-row variant (6 V with alkaline cells).",
+   "note_cs": "Vyberte variantu 4× AA v jedné řadě (6 V s alkalickými články)."
+  }
+ ]
+}

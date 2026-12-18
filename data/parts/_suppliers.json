@@ -247,6 +247,35 @@
     25
    ],
    "shipping_status": "estimate"
+  },
+  "laskakit": {
+   "name": "LaskaKit",
+   "country": "CZ",
+   "url": "https://www.laskakit.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.8
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Published CZ rates: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD to the door 103–115 Kč; pickup points free from 1,000 Kč, door delivery free from 2,000 Kč. Order by 11:00 on a working day for same-day dispatch from Rychnov nad Kněžnou.",
+   "shipping_note_cs": "Zveřejněné sazby v ČR: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD na adresu 103–115 Kč; na výdejní místo zdarma od 1 000 Kč, na adresu zdarma od 2 000 Kč. Objednávky do 11:00 v pracovní den odcházejí z Rychnova nad Kněžnou týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.laskakit.cz/en/shipping-and-payment/",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
   }
  }
 }

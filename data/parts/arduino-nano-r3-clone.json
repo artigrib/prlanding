@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "arduino-nano-r3-clone",
+ "name": "Arduino Nano R3 compatible (ATmega328P, CH340)",
+ "name_cs": "Arduino Nano R3 kompatibilní (ATmega328P, CH340)",
+ "specs": {
+  "mcu": "ATmega328P",
+  "usb": "USB-C or mini USB (variant)",
+  "usb_uart": "CH340"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/arduino-nano-r3--atmega328p-klon--nepripajene-piny/",
+   "price": 154,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (80–164 pcs per variant)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Variants: USB-C or mini USB, pins soldered or loose (128–154 Kč; the page does not say which price is which, we count the highest). Pick soldered pins.",
+   "note_cs": "Varianty: USB-C nebo mini USB, piny připájené nebo volné (128–154 Kč; stránka neuvádí, která cena patří ke které, počítáme nejvyšší). Vyberte připájené piny."
+  }
+ ]
+}

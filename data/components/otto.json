@@ -1,0 +1,310 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "otto",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "source": "Parts list from the Otto DIY build guide (hackaday.io project 11776). Prices seen on LaskaKit 2026-12-18 unless a source says otherwise. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CC-BY-SA-4.0",
+   "sw": "GPL-3.0",
+   "status": "verified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://hackaday.io/project/11776-otto-diy"
+   ]
+  },
+  "project": {
+   "name": "Otto DIY",
+   "author": "Otto DIY (Camilo Parra Palacio)",
+   "url": "https://www.ottodiy.com",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ "suppliers": [
+  "laskakit",
+  "prusa",
+  "craftcloud"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "robot": {
+   "name": "Otto (USB or 4× AA)",
+   "name_cs": "Otto (USB nebo 4× AA)",
+   "print_units": 1,
+   "print_grams": 100,
+   "lines": [
+    {
+     "component": "otto.servo",
+     "qty": 4,
+     "source": "laskakit"
+    },
+    {
+     "component": "otto.nano",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "otto.shield",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "otto.sonar",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "otto.buzzer",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "otto.battery",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "otto.wires",
+     "qty": 1,
+     "source": "laskakit"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://www.thingiverse.com/thing:1568652",
+   "note": "Six parts (head, body, 2 legs, 2 feet), PLA, no supports, 0.15 mm, 20 % infill; grams are our estimate.",
+   "note_cs": "Šest dílů (hlava, tělo, 2 nohy, 2 chodidla), PLA, bez podpor, 0,15 mm, výplň 20 %; gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    15,
+    35
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 robot (estimate)",
+   "line_name_cs": "Tištěné díly, 1 robot (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "driver",
+   "name": "Small Phillips screwdriver (magnetic helps)",
+   "name_cs": "Malý křížový šroubovák (nejlépe magnetický)",
+   "required": true
+  },
+  {
+   "id": "cutter",
+   "name": "Hobby knife to clean printed parts",
+   "name_cs": "Nůž na začištění výtisků",
+   "required": false
+  },
+  {
+   "id": "solder",
+   "name": "Soldering iron (only for battery power)",
+   "name_cs": "Páječka (jen pro napájení z baterií)",
+   "required": false
+  },
+  {
+   "id": "usb",
+   "name": "USB cable matching the Nano variant (USB-C or mini USB)",
+   "name_cs": "USB kabel podle varianty Nano (USB-C nebo mini USB)",
+   "required": true
+  },
+  {
+   "id": "aa",
+   "name": "4× AA batteries",
+   "name_cs": "4× baterie AA",
+   "required": false
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PLA",
+   "name_cs": "3D tiskárna na PLA",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build; the project says about two hours of assembly.",
+  "guide": {
+   "cs": "https://hackaday.io/project/11776-otto-diy",
+   "en": "https://hackaday.io/project/11776-otto-diy"
+  },
+  "guide_label": "Otto DIY build guide",
+  "printer_h_per_unit": 8,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up",
+    "name_cs": "Začištění výtisků",
+    "h_per_unit": [
+     0.2,
+     0.5
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Centre the servos, legs and feet",
+    "name_cs": "Vystředění serv, nohy a chodidla",
+    "h": [
+     0.5,
+     1
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Head: Nano, shield, sensor, buzzer, wiring",
+    "name_cs": "Hlava: Nano, shield, senzor, bzučák, zapojení",
+    "h": [
+     0.5,
+     1
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Upload the code and trim the servos",
+    "name_cs": "Nahrání kódu a doladění serv",
+    "h": [
+     0.5,
+     1
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "4 servos with horns and screws",
+   "name_cs": "4 serva s páčkami a šroubky",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://hackaday.io/project/11776-otto-diy",
+    "label": "Otto DIY guide",
+    "label_cs": "návod Otto DIY"
+   }
+  },
+  {
+   "id": "nano",
+   "name": "Nano and shield: the Nano sits in the shield the right way round",
+   "name_cs": "Nano a shield: Nano zasunuté do shieldu správně otočené",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://hackaday.io/project/11776-otto-diy",
+    "label": "Otto DIY guide",
+    "label_cs": "návod Otto DIY"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "mg90s",
+   "level": "changed",
+   "title": "MG90S with plastic gears instead of the SG90",
+   "title_cs": "MG90S s plastovými převody místo SG90",
+   "text": "The project uses four SG90 servos. LaskaKit had the SG90 sold out on 2026-12-18; the plan counts the MG90S with plastic gears, which has the same mounting. If the SG90 is back in stock, either works.",
+   "text_cs": "Projekt používá čtyři serva SG90. LaskaKit je měl 18. 12. 2026 vyprodaná; plán počítá s MG90S s plastovými převody, které má stejné uchycení. Až budou SG90 skladem, poslouží obě."
+  }
+ ],
+ "safety": [
+  {
+   "id": "adult",
+   "title": "With an adult",
+   "title_cs": "S dospělým",
+   "text": "Meant for schools and clubs, ages 14+, with an adult present when soldering.",
+   "text_cs": "Pro školy a kroužky, od 14 let, při pájení za přítomnosti dospělého."
+  }
+ ],
+ "components": [
+  {
+   "id": "otto.servo",
+   "part": "mg90s-servo-180-plastic",
+   "group": "Motion",
+   "role": "Hips and ankles, two per leg",
+   "role_cs": "Kyčle a kotníky, dvě na nohu"
+  },
+  {
+   "id": "otto.servo_sg90",
+   "part": "sg90-servo-180",
+   "group": "Motion",
+   "role": "The original servo (sold out when checked)",
+   "role_cs": "Původní servo (při kontrole vyprodané)"
+  },
+  {
+   "id": "otto.nano",
+   "part": "arduino-nano-r3-clone",
+   "group": "Electronics",
+   "role": "Controller",
+   "role_cs": "Řídicí deska"
+  },
+  {
+   "id": "otto.shield",
+   "part": "arduino-nano-io-shield",
+   "group": "Electronics",
+   "role": "Servo and sensor headers",
+   "role_cs": "Konektory pro serva a senzor"
+  },
+  {
+   "id": "otto.sonar",
+   "part": "hc-sr04-ultrasonic",
+   "group": "Electronics",
+   "role": "Eyes: obstacle distance",
+   "role_cs": "Oči: vzdálenost překážky"
+  },
+  {
+   "id": "otto.buzzer",
+   "part": "buzzer-active-5v",
+   "group": "Electronics",
+   "role": "Sounds",
+   "role_cs": "Zvuky"
+  },
+  {
+   "id": "otto.battery",
+   "part": "battery-holder-4xaa-leads",
+   "group": "Power",
+   "role": "Battery power without USB",
+   "role_cs": "Napájení z baterií bez USB"
+  },
+  {
+   "id": "otto.wires",
+   "part": "dupont-ff-10cm-40",
+   "group": "Electronics",
+   "role": "Sensor and buzzer wiring (6 needed)",
+   "role_cs": "Zapojení senzoru a bzučáku (potřeba 6)"
+  }
+ ]
+}
