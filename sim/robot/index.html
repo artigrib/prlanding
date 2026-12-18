@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulace robota | printedrobotics.cz</title>
+<meta name="description" content="Model robota ze stavebnice v prohlížeči: klouby, rozsahy a fyzika MuJoCo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23E8461E'/%3E%3C/svg%3E">
+<link rel="preload" href="../so101/vendor/mujoco/mujoco.wasm" as="fetch" type="application/wasm" crossorigin>
+<link rel="modulepreload" href="../../vendor/three/three.module.min.js">
+<link rel="modulepreload" href="../so101/vendor/mujoco/mujoco.js">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="robot.css">
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js","three/addons/":"../../vendor/three/addons/"}}</script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><i aria-hidden="true"></i><a href="../../">printedrobotics</a></div>
+  <span class="bar-t mono" id="bar-t">Simulace</span>
+  <nav class="lang" aria-label="Jazyk / Language"><a id="l-cs" href="?lang=cs" hreflang="cs">CZ</a><a id="l-en" href="?lang=en" hreflang="en">EN</a></nav>
+  <a class="pill" id="kit" href="../../" hidden><span aria-hidden="true">←</span> <span id="kit-t">Stránka stavebnice</span></a>
+</header>
+<main class="sim">
+  <section class="stage" aria-label="3D simulace">
+    <canvas id="c"></canvas>
+    <div class="loader" id="loader">
+      <p class="mono" role="status" id="loader-t">Načítám simulaci…</p>
+      <div class="prog" aria-hidden="true"><b id="prog"></b></div>
+    </div>
+    <p class="err" id="err" role="alert" hidden></p>
+  </section>
+  <aside class="panel" id="panel" aria-labelledby="robot-h">
+    <h1 id="robot-h">Simulace</h1>
+    <p class="level"><span class="badge" id="level"></span> <span class="muted" id="level-hint"></span></p>
+    <p id="tasks-p" hidden><a class="btn btn-act" id="tasks" href="#"><span id="tasks-t">Mise a LeRobot</span> <span aria-hidden="true">→</span></a></p>
+    <h2 class="mono" id="joints-h">Klouby</h2>
+    <div id="joints"></div>
+    <div class="acts">
+      <button type="button" class="btn btn-o" id="b-home">Výchozí poloha</button>
+      <button type="button" class="btn btn-o" id="b-play" aria-pressed="false">Ukázat pohyb</button>
+      <button type="button" class="btn btn-o" id="b-view">Pohled</button>
+    </div>
+    <p class="mono-s muted" id="keys"></p>
+    <p class="mono-s muted" id="source"></p>
+    <nav id="list" hidden><h2 class="mono" id="list-h">Vyberte robota</h2><ul id="list-ul"></ul></nav>
+  </aside>
+</main>
+<noscript><p class="nojs">Simulace potřebuje JavaScript.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

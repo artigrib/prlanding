@@ -105,13 +105,13 @@
   ],
   "view": {
     "target": [
-      0.15,
+      0.1,
       0.0,
-      0.1
+      0.12
     ],
-    "distance": 0.75,
-    "azimuth": -140,
-    "elevation": 30
+    "distance": 0.9,
+    "azimuth": 150,
+    "elevation": 28
   },
   "render": {
     "materials": {
