@@ -232,5 +232,11 @@
    "camera",
    "accent"
   ]
+ ],
+ "nocollide": [
+  "raskog"
+ ],
+ "urdf_collision": [
+  "chassis"
  ]
 }
