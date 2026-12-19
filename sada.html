@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Katalog sad — printedrobotics.cz</title>
 <meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://printedrobotics.cz/#katalog">
+<link rel="canonical" href="https://printedrobotics.cz/katalog/">
 <script>
 // Old address. sada.html?r=<id> → /sada/<id>/ (rest of the query kept), anything else → the catalogue on the homepage.
 (function () {
   var m = /[?&]r=([a-z0-9-]{1,40})(?:&|$)/i.exec(location.search);
   var rest = location.search.replace(/[?&]r=[^&]*/, '').replace(/^&/, '?');
-  location.replace(m ? 'sada/' + m[1].toLowerCase() + '/' + rest + location.hash : './' + rest + '#katalog');
+  location.replace(m ? 'sada/' + m[1].toLowerCase() + '/' + rest + location.hash : 'katalog/' + rest);
 })();
 </script>
-<noscript><meta http-equiv="refresh" content="0; url=./#katalog"></noscript>
+<noscript><meta http-equiv="refresh" content="0; url=katalog/"></noscript>
 <style>body{font:16px/1.5 'Inter Tight',Arial,sans-serif;margin:40px 16px;color:#0E0E0E;background:#fff}a{color:#0E0E0E}</style>
 </head>
 <body>
-<p>Katalog sad najdete na <a href="./#katalog">printedrobotics.cz</a>.</p>
+<p>Katalog sad najdete na <a href="katalog/">printedrobotics.cz</a>.</p>
 </body>
 </html>
