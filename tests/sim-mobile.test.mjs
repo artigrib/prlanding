@@ -10,6 +10,7 @@ import { load, modelIds } from './sim-node.mjs';
 // robots with meta.drive: the forward direction in model coordinates at the start pose
 const DRIVEN = {
   lizard: { forward: [0, -1] },
+  zcar2: { forward: [0, 1] },
   osr: { forward: [1, 0], min: 0.4 },
   exomy: { forward: [1, 0], min: 0.25 },   // continuous-rotation hobby servos, about 0.2 m/s
   lekiwi: { forward: [1, 0], strafe: true, min: 0.3 },   // omni base: STS3215 wheels, about 0.2 m/s
