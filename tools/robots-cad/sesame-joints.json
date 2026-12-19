@@ -1,0 +1,55 @@
+{
+  "id": "sesame", "level": "S2",
+  "name": { "cs": "Sesame", "en": "Sesame" },
+  "source": {
+    "url": "https://github.com/dorianborian/sesame-robot", "commit": "50774c3",
+    "title": "Sesame Robot Project", "authors": "Dorian Todd (dorianborian)", "license": "Apache-2.0",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0", "license_file": "LICENSE", "modified": "2026-12-18",
+    "files": ["hardware/cad/Sesame-ESP32-v122.step"],
+    "up": "y", "units": "mm",
+    "changes": "screws and the small parts of the microcontroller board left out"
+  },
+  "drop": ["Screws", "/Board/(?!SOLID)", "Reset Button", "KCD1-B2_(RContact|Pin)", "Display_OLED.*/Body - (Flex|Black|Protective|Adhesive)"],
+  "materials": [
+    ["SG90", "servo"],
+    ["/Board/SOLID|Display_OLED.*PCB|Annular", "pcb"],
+    ["Display_OLED|OLED-128|KCD1|Battery", "accent"]
+  ],
+  "default": "print",
+  "masses": [["SG90.*\\.1_Pe.{0,2}a", 0.009], ["SG90.*\\.2_Pe.{0,2}a", 0.0004], ["Battery", 0.02]],
+  "links": [
+    { "name": "hip_fl", "parts": ["femur-joint-L1", "Tower Pro\\.1_Pe.{0,2}a\\(Mirror\\) \\(1\\)(?![0-9#])", "Tower Pro\\.2_Pe.{0,2}a(?![0-9#])"] },
+    { "name": "hip_fr", "parts": ["femur-joint-R1", "Tower Pro\\.1_Pe.{0,2}a\\(Mirror\\) \\(1\\)#2(?![0-9#])", "Tower Pro\\.2_Pe.{0,2}a#2(?![0-9#])"] },
+    { "name": "hip_rr", "parts": ["femurjoint-R2", "Tower Pro\\.1_Pe.{0,2}a#5(?![0-9#])", "Tower Pro\\.2_Pe.{0,2}a#3(?![0-9#])"] },
+    { "name": "hip_rl", "parts": ["femur-joint-L2", "Tower Pro\\.1_Pe.{0,2}a#6(?![0-9#])", "Tower Pro\\.2_Pe.{0,2}a#4(?![0-9#])"] },
+    { "name": "foot_fl", "parts": ["foot-joint-L3"] },
+    { "name": "foot_fr", "parts": ["foot-joint-R3"] },
+    { "name": "foot_rr", "parts": ["foot-joint-R4", "Tower Pro\\.2_Pe.{0,2}a#5(?![0-9#])"] },
+    { "name": "foot_rl", "parts": ["foot-joint-L4", "Tower Pro\\.2_Pe.{0,2}a#6(?![0-9#])"] },
+    { "name": "body", "parts": ["."], "faces": 5000 }
+  ],
+  "joints": [
+    { "name": "hip_fl", "parent": "body", "child": "hip_fl", "axis": [0, 1, 0], "pos": [-2.72, 34.92, 32.03], "range": [-60, 60], "servo": { "torque": 0.18, "kp": 2.5, "kv": 0.03, "damping": 0.02, "armature": 0.0008, "frictionloss": 0.004 },
+      "label": { "cs": "Kyčel vpředu vlevo", "en": "Front left hip" }, "group": "front" },
+    { "name": "knee_fl", "parent": "hip_fl", "child": "foot_fl", "axis": [-0.6, 0, -0.8], "pos": [-12.5, 15.23, 57.79], "range": [-80, 80], "servo": { "torque": 0.18, "kp": 2.5, "kv": 0.03, "damping": 0.02, "armature": 0.0008, "frictionloss": 0.004 },
+      "label": { "cs": "Koleno vpředu vlevo", "en": "Front left knee" }, "group": "front" },
+    { "name": "hip_fr", "parent": "body", "child": "hip_fr", "axis": [0, 1, 0], "pos": [-2.72, 34.92, -27.26], "range": [-60, 60], "servo": { "torque": 0.18, "kp": 2.5, "kv": 0.03, "damping": 0.02, "armature": 0.0008, "frictionloss": 0.004 },
+      "label": { "cs": "Kyčel vpředu vpravo", "en": "Front right hip" }, "group": "front" },
+    { "name": "knee_fr", "parent": "hip_fr", "child": "foot_fr", "axis": [0.6, 0, -0.8], "pos": [-12.5, 15.23, -53.03], "range": [-80, 80], "servo": { "torque": 0.18, "kp": 2.5, "kv": 0.03, "damping": 0.02, "armature": 0.0008, "frictionloss": 0.004 },
+      "label": { "cs": "Koleno vpředu vpravo", "en": "Front right knee" }, "group": "front" },
+    { "name": "hip_rl", "parent": "body", "child": "hip_rl", "axis": [0, 1, 0], "pos": [54.17, 34.92, 32.03], "range": [-60, 60], "servo": { "torque": 0.18, "kp": 2.5, "kv": 0.03, "damping": 0.02, "armature": 0.0008, "frictionloss": 0.004 },
+      "label": { "cs": "Kyčel vzadu vlevo", "en": "Rear left hip" }, "group": "rear" },
+    { "name": "knee_rl", "parent": "hip_rl", "child": "foot_rl", "axis": [0.6, 0, -0.8], "pos": [63.94, 15.23, 57.79], "range": [-80, 80], "servo": { "torque": 0.18, "kp": 2.5, "kv": 0.03, "damping": 0.02, "armature": 0.0008, "frictionloss": 0.004 },
+      "label": { "cs": "Koleno vzadu vlevo", "en": "Rear left knee" }, "group": "rear" },
+    { "name": "hip_rr", "parent": "body", "child": "hip_rr", "axis": [0, 1, 0], "pos": [54.17, 34.92, -27.26], "range": [-60, 60], "servo": { "torque": 0.18, "kp": 2.5, "kv": 0.03, "damping": 0.02, "armature": 0.0008, "frictionloss": 0.004 },
+      "label": { "cs": "Kyčel vzadu vpravo", "en": "Rear right hip" }, "group": "rear" },
+    { "name": "knee_rr", "parent": "hip_rr", "child": "foot_rr", "axis": [-0.6, 0, -0.8], "pos": [63.94, 15.23, -53.03], "range": [-80, 80], "servo": { "torque": 0.18, "kp": 2.5, "kv": 0.03, "damping": 0.02, "armature": 0.0008, "frictionloss": 0.004 },
+      "label": { "cs": "Koleno vzadu vpravo", "en": "Rear right knee" }, "group": "rear" }
+  ],
+  "groups": [{ "id": "front", "label": { "cs": "Přední nohy", "en": "Front legs" } },
+             { "id": "rear", "label": { "cs": "Zadní nohy", "en": "Rear legs" } }],
+  "view": { "target": [0, 0, 0.03], "distance": 0.35, "azimuth": 30, "elevation": 22 },
+  "mesh": { "faces": 2000, "tol": 0.15, "ang": 0.4 },
+  "timestep": 0.001,
+  "free": { "height": 0.003 }
+}

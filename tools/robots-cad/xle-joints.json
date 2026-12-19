@@ -1,0 +1,242 @@
+{
+ "id": "xle",
+ "level": "S2",
+ "name": {
+  "cs": "XLeRobot",
+  "en": "XLeRobot"
+ },
+ "source": {
+  "url": "https://github.com/Vector-Wangel/XLeRobot",
+  "commit": "7af6d56",
+  "title": "XLeRobot (simulation URDF, simulation/xlerobot)",
+  "authors": "Gaotian Wang (Vector-Wangel) and XLeRobot contributors; SO-ARM100 arms by TheRobotStudio",
+  "license": "Apache-2.0",
+  "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "license_file": "LICENSE",
+  "modified": "2026-12-18",
+  "urdf": "simulation/xlerobot/xlerobot.urdf",
+  "changes": "joint limits, masses and inertias are the authors' URDF values; wheel joints driven by velocity actuators"
+ },
+ "joints": [
+  {
+   "urdf": "Rotation_L",
+   "name": "rotation_l",
+   "servo": "sts3215",
+   "label": {
+    "cs": "Levá ruka: otočení ramene",
+    "en": "Left arm: shoulder pan"
+   },
+   "group": "arm_l"
+  },
+  {
+   "urdf": "Pitch_L",
+   "name": "pitch_l",
+   "servo": "sts3215",
+   "label": {
+    "cs": "Levá ruka: rameno",
+    "en": "Left arm: shoulder lift"
+   },
+   "group": "arm_l"
+  },
+  {
+   "urdf": "Elbow_L",
+   "name": "elbow_l",
+   "servo": "sts3215",
+   "label": {
+    "cs": "Levá ruka: loket",
+    "en": "Left arm: elbow"
+   },
+   "group": "arm_l"
+  },
+  {
+   "urdf": "Wrist_Pitch_L",
+   "name": "wrist_pitch_l",
+   "servo": "sts3215",
+   "label": {
+    "cs": "Levá ruka: zápěstí – náklon",
+    "en": "Left arm: wrist pitch"
+   },
+   "group": "arm_l"
+  },
+  {
+   "urdf": "Wrist_Roll_L",
+   "name": "wrist_roll_l",
+   "servo": "sts3215",
+   "label": {
+    "cs": "Levá ruka: zápěstí – rotace",
+    "en": "Left arm: wrist roll"
+   },
+   "group": "arm_l"
+  },
+  {
+   "urdf": "Jaw_L",
+   "name": "jaw_l",
+   "servo": "sts3215",
+   "label": {
+    "cs": "Levá ruka: chapadlo",
+    "en": "Left arm: gripper"
+   },
+   "group": "arm_l",
+   "grip": true
+  },
+  {
+   "urdf": "Rotation_R",
+   "name": "rotation_r",
+   "servo": "sts3215",
+   "label": {
+    "cs": "Pravá ruka: otočení ramene",
+    "en": "Right arm: shoulder pan"
+   },
+   "group": "arm_r"
+  },
+  {
+   "urdf": "Pitch_R",
+   "name": "pitch_r",
+   "servo": "sts3215",
+   "label": {
+    "cs": "Pravá ruka: rameno",
+    "en": "Right arm: shoulder lift"
+   },
+   "group": "arm_r"
+  },
+  {
+   "urdf": "Elbow_R",
+   "name": "elbow_r",
+   "servo": "sts3215",
+   "label": {
+    "cs": "Pravá ruka: loket",
+    "en": "Right arm: elbow"
+   },
+   "group": "arm_r"
+  },
+  {
+   "urdf": "Wrist_Pitch_R",
+   "name": "wrist_pitch_r",
+   "servo": "sts3215",
+   "label": {
+    "cs": "Pravá ruka: zápěstí – náklon",
+    "en": "Right arm: wrist pitch"
+   },
+   "group": "arm_r"
+  },
+  {
+   "urdf": "Wrist_Roll_R",
+   "name": "wrist_roll_r",
+   "servo": "sts3215",
+   "label": {
+    "cs": "Pravá ruka: zápěstí – rotace",
+    "en": "Right arm: wrist roll"
+   },
+   "group": "arm_r"
+  },
+  {
+   "urdf": "Jaw_R",
+   "name": "jaw_r",
+   "servo": "sts3215",
+   "label": {
+    "cs": "Pravá ruka: chapadlo",
+    "en": "Right arm: gripper"
+   },
+   "group": "arm_r",
+   "grip": true
+  },
+  {
+   "urdf": "head_pan_joint",
+   "name": "head_pan",
+   "servo": "sts3215",
+   "label": {
+    "cs": "Hlava – otočení",
+    "en": "Head pan"
+   },
+   "group": "head"
+  },
+  {
+   "urdf": "head_tilt_joint",
+   "name": "head_tilt",
+   "servo": "sts3215",
+   "label": {
+    "cs": "Hlava – náklon",
+    "en": "Head tilt"
+   },
+   "group": "head"
+  },
+  {
+   "urdf": "left_wheel_joint",
+   "name": "wheel_left",
+   "wheel": "left",
+   "torque": 3.0
+  },
+  {
+   "urdf": "right_wheel_joint",
+   "name": "wheel_right",
+   "wheel": "right",
+   "torque": 3.0
+  }
+ ],
+ "groups": [
+  {
+   "id": "arm_l",
+   "label": {
+    "cs": "Levá ruka",
+    "en": "Left arm"
+   }
+  },
+  {
+   "id": "arm_r",
+   "label": {
+    "cs": "Pravá ruka",
+    "en": "Right arm"
+   }
+  },
+  {
+   "id": "head",
+   "label": {
+    "cs": "Hlava",
+    "en": "Head"
+   }
+  }
+ ],
+ "drive": {
+  "speed": 8
+ },
+ "view": {
+  "target": [
+   0,
+   0,
+   0.55
+  ],
+  "distance": 2.6,
+  "azimuth": 35,
+  "elevation": 15
+ },
+ "mesh": {
+  "faces": 2500
+ },
+ "free": {
+  "height": 0.005
+ },
+ "materials": [
+  [
+   "_Motor",
+   "servo"
+  ],
+  [
+   "raskogbody",
+   "metal"
+  ],
+  [
+   "raskogwheel|cylinder",
+   "rubber"
+  ],
+  [
+   "camera",
+   "accent"
+  ]
+ ],
+ "nocollide": [
+  "raskog"
+ ],
+ "urdf_collision": [
+  "chassis"
+ ]
+}

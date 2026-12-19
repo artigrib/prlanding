@@ -1,0 +1,11 @@
+XLeRobot simulation model (sim/models/xle/)
+
+Source: XLeRobot (simulation URDF, simulation/xlerobot) by Gaotian Wang (Vector-Wangel) and XLeRobot contributors; SO-ARM100 arms by TheRobotStudio
+        https://github.com/Vector-Wangel/XLeRobot @ 7af6d56
+Licence: Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+
+
+Changes: converted from the authors' CAD (simulation/xlerobot/xlerobot.urdf) by tools/robots-cad/cad2mjcf.py
+with tools/robots-cad/xle-joints.json: tessellated, simplified, parts grouped into links with joints
+and actuators, masses and inertias estimated from volumes, recoloured, joint limits, masses and inertias are the authors' URDF values; wheel joints driven by velocity actuators.
+Modified 2026-12-18 by printedrobotics.cz. This derivative is shared under the same licence, Apache-2.0.

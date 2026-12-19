@@ -1,0 +1,66 @@
+{
+  "id": "rc128",
+  "version": 1,
+  "level": "S2",
+  "name": {
+    "cs": "Open 1:28 RC car",
+    "en": "Open 1:28 RC car"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/wheel_rf_print.msh": "meshes/wheel_rf_print.msh",
+    "meshes/wheel_rf_rubber.msh": "meshes/wheel_rf_rubber.msh",
+    "meshes/wheel_lf_print.msh": "meshes/wheel_lf_print.msh",
+    "meshes/wheel_lf_rubber.msh": "meshes/wheel_lf_rubber.msh",
+    "meshes/wheel_rr_print.msh": "meshes/wheel_rr_print.msh",
+    "meshes/wheel_rr_rubber.msh": "meshes/wheel_rr_rubber.msh",
+    "meshes/wheel_lr_print.msh": "meshes/wheel_lr_print.msh",
+    "meshes/wheel_lr_rubber.msh": "meshes/wheel_lr_rubber.msh",
+    "meshes/knuckle_r_print.msh": "meshes/knuckle_r_print.msh",
+    "meshes/knuckle_l_print.msh": "meshes/knuckle_l_print.msh",
+    "meshes/chassis_metal.msh": "meshes/chassis_metal.msh",
+    "meshes/chassis_print.msh": "meshes/chassis_print.msh",
+    "meshes/chassis_servo.msh": "meshes/chassis_servo.msh"
+  },
+  "keyframe": "home",
+  "joints": [],
+  "drive": {
+    "left": [
+      "wheel_lr"
+    ],
+    "right": [
+      "wheel_rr"
+    ],
+    "speed": 60.0,
+    "steer": {
+      "actuators": [
+        "steer"
+      ],
+      "max": 0.436332
+    }
+  },
+  "view": {
+    "target": [
+      0,
+      0,
+      0.02
+    ],
+    "distance": 0.4,
+    "azimuth": 135,
+    "elevation": 25,
+    "follow": "chassis"
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/zortness/open_128_rc_car",
+    "authors": "Kurtis Kopf (zortness)",
+    "license": "CC-BY-4.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/rc128-joints.json"
+  }
+}

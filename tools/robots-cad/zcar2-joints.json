@@ -1,0 +1,237 @@
+{
+ "id": "zcar2",
+ "level": "S2",
+ "name": {
+  "cs": "zcar2",
+  "en": "zcar2"
+ },
+ "source": {
+  "url": "https://github.com/alexyu132/zcar2",
+  "commit": "43c964c",
+  "title": "zcar2 (assembled STL zcar2.stl)",
+  "authors": "Alex Yu (alexyu132)",
+  "license": "GPL-3.0",
+  "license_url": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "license_file": "LICENSE",
+  "modified": "2026-12-18",
+  "files": [
+   {
+    "file": "zcar2.stl",
+    "split": true
+   }
+  ],
+  "up": "z",
+  "units": "mm",
+  "yaw": 0,
+  "changes": "the author's assembled STL split into connected pieces and grouped into links; joint axes, limits and the steering servo are estimates (README: GH-S37D 3.7 g servo); the wheel drive is a velocity actuator per wheel instead of the drivetrain"
+ },
+ "drop": [
+  "zcar2/part_46$|zcar2/part_53$"
+ ],
+ "materials": [
+  [
+   "zcar2/part_1$|zcar2/part_2$|zcar2/part_47$|zcar2/part_48$",
+   "rubber"
+  ]
+ ],
+ "links": [
+  {
+   "name": "wheel_fl",
+   "parts": [
+    "zcar2/part_1$"
+   ]
+  },
+  {
+   "name": "wheel_rl",
+   "parts": [
+    "zcar2/part_2$"
+   ]
+  },
+  {
+   "name": "wheel_fr",
+   "parts": [
+    "zcar2/part_47$"
+   ]
+  },
+  {
+   "name": "wheel_rr",
+   "parts": [
+    "zcar2/part_48$"
+   ]
+  },
+  {
+   "name": "knuckle_l",
+   "parts": [
+    "zcar2/part_3$|zcar2/part_10$|zcar2/part_12$|zcar2/part_13$|zcar2/part_18$|zcar2/part_19$"
+   ]
+  },
+  {
+   "name": "knuckle_r",
+   "parts": [
+    "zcar2/part_51$|zcar2/part_49$|zcar2/part_42$|zcar2/part_43$|zcar2/part_54$|zcar2/part_56$"
+   ]
+  },
+  {
+   "name": "chassis",
+   "parts": [
+    ".*"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "steer",
+   "parent": "chassis",
+   "child": "knuckle_l",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "pos": [
+    80.67,
+    120.5,
+    13.85
+   ],
+   "range": [
+    -25,
+    25
+   ],
+   "home": 0,
+   "servo": {
+    "torque": 0.05,
+    "kp": 1.5,
+    "kv": 0.01,
+    "damping": 0.005,
+    "armature": 0.0002,
+    "frictionloss": 0.001
+   },
+   "steer": true,
+   "label": {
+    "cs": "Řízení",
+    "en": "Steering"
+   }
+  },
+  {
+   "name": "steer_r",
+   "parent": "chassis",
+   "child": "knuckle_r",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "pos": [
+    117.2,
+    120.5,
+    13.85
+   ],
+   "range": [
+    -25,
+    25
+   ],
+   "follow": {
+    "joint": "steer",
+    "ratio": 1
+   }
+  },
+  {
+   "name": "wheel_fl",
+   "parent": "knuckle_l",
+   "child": "wheel_fl",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "pos": [
+    74.76,
+    120.5,
+    13.85
+   ],
+   "wheel": "left",
+   "torque": 0.01,
+   "kv": 0.001,
+   "damping": 1e-05,
+   "armature": 2e-07
+  },
+  {
+   "name": "wheel_rl",
+   "parent": "chassis",
+   "child": "wheel_rl",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "pos": [
+    74.77,
+    29.97,
+    13.85
+   ],
+   "wheel": "left",
+   "torque": 0.01,
+   "kv": 0.001,
+   "damping": 1e-05,
+   "armature": 2e-07
+  },
+  {
+   "name": "wheel_fr",
+   "parent": "knuckle_r",
+   "child": "wheel_fr",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "pos": [
+    123.1,
+    120.5,
+    13.85
+   ],
+   "wheel": "right",
+   "torque": 0.01,
+   "kv": 0.001,
+   "damping": 1e-05,
+   "armature": 2e-07
+  },
+  {
+   "name": "wheel_rr",
+   "parent": "chassis",
+   "child": "wheel_rr",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "pos": [
+    123.1,
+    29.97,
+    13.85
+   ],
+   "wheel": "right",
+   "torque": 0.01,
+   "kv": 0.001,
+   "damping": 1e-05,
+   "armature": 2e-07
+  }
+ ],
+ "drive": {
+  "speed": 60,
+  "steer_max": 25
+ },
+ "free": {
+  "height": 0.002
+ },
+ "view": {
+  "target": [
+   0,
+   0,
+   0.02
+  ],
+  "distance": 0.45,
+  "azimuth": 135,
+  "elevation": 25,
+  "follow": "chassis"
+ }
+}

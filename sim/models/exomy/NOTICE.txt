@@ -1,0 +1,11 @@
+ExoMy simulation model (sim/models/exomy/)
+
+Source: ExoMy, release v1.0.2 (Parts/STEP/A01_ExoMy_Default.step) by ESA Planetary Robotics Laboratory (Miro Voellmy, Maximilian Ehrhardt and contributors)
+        https://github.com/esa-prl/ExoMy/releases/download/v1.0.2/ExoMy.Release.v1.0.2.zip @ v1.0.2
+Licence: GPL-3.0 (https://www.gnu.org/licenses/gpl-3.0.html)
+
+
+Changes: converted from the authors' CAD (ExoMy Release v1.0.2/Parts/STEP/A01_ExoMy_Default.step) by tools/robots-cad/cad2mjcf.py
+with tools/robots-cad/exomy-joints.json: tessellated, simplified, parts grouped into links with joints
+and actuators, masses and inertias estimated from volumes, recoloured, screws, cables, cable ties and shrink tubes left out; the three bogies hinge freely as in the original; licence text from the repository at tag v1.0.2.
+Modified 2026-12-18 by printedrobotics.cz. This derivative is shared under the same licence, GPL-3.0.

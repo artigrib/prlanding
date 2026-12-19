@@ -1,0 +1,62 @@
+{
+  "id": "zcar2",
+  "version": 1,
+  "level": "S2",
+  "name": {
+    "cs": "zcar2",
+    "en": "zcar2"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/wheel_fl_rubber.msh": "meshes/wheel_fl_rubber.msh",
+    "meshes/wheel_rl_rubber.msh": "meshes/wheel_rl_rubber.msh",
+    "meshes/wheel_fr_rubber.msh": "meshes/wheel_fr_rubber.msh",
+    "meshes/wheel_rr_rubber.msh": "meshes/wheel_rr_rubber.msh",
+    "meshes/knuckle_l_print.msh": "meshes/knuckle_l_print.msh",
+    "meshes/knuckle_r_print.msh": "meshes/knuckle_r_print.msh",
+    "meshes/chassis_print.msh": "meshes/chassis_print.msh"
+  },
+  "keyframe": "home",
+  "joints": [],
+  "drive": {
+    "left": [
+      "wheel_rl",
+      "wheel_fl"
+    ],
+    "right": [
+      "wheel_rr",
+      "wheel_fr"
+    ],
+    "speed": 60.0,
+    "steer": {
+      "actuators": [
+        "steer"
+      ],
+      "max": 0.436332
+    }
+  },
+  "view": {
+    "target": [
+      0,
+      0,
+      0.02
+    ],
+    "distance": 0.45,
+    "azimuth": 135,
+    "elevation": 25,
+    "follow": "chassis"
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/alexyu132/zcar2",
+    "authors": "Alex Yu (alexyu132)",
+    "license": "GPL-3.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/zcar2-joints.json"
+  }
+}

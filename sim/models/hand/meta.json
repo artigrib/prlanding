@@ -1,0 +1,143 @@
+{
+  "id": "hand",
+  "version": 1,
+  "level": "S2",
+  "name": {
+    "cs": "AmazingHand",
+    "en": "AmazingHand"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/proximal_shell.msh": "meshes/proximal_shell.msh",
+    "meshes/link.msh": "meshes/link.msh",
+    "meshes/spacer.msh": "meshes/spacer.msh",
+    "meshes/parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b.msh": "meshes/parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b.msh",
+    "meshes/bushing_0608_04.msh": "meshes/bushing_0608_04.msh",
+    "meshes/finger_frame_2.msh": "meshes/finger_frame_2.msh",
+    "meshes/parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999.msh": "meshes/parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999.msh",
+    "meshes/distal.msh": "meshes/distal.msh",
+    "meshes/finger_frame_1.msh": "meshes/finger_frame_1.msh",
+    "meshes/custom_servo_horn.msh": "meshes/custom_servo_horn.msh",
+    "meshes/scs0009.msh": "meshes/scs0009.msh",
+    "meshes/m2_rod_l18.msh": "meshes/m2_rod_l18.msh",
+    "meshes/proximal.msh": "meshes/proximal.msh",
+    "meshes/rotule_lever.msh": "meshes/rotule_lever.msh",
+    "meshes/rotule_ball.msh": "meshes/rotule_ball.msh",
+    "meshes/r_hand_plate.msh": "meshes/r_hand_plate.msh",
+    "meshes/gimbal.msh": "meshes/gimbal.msh",
+    "meshes/distal_shell.msh": "meshes/distal_shell.msh",
+    "meshes/r_wrist_interface.msh": "meshes/r_wrist_interface.msh"
+  },
+  "joints": [
+    {
+      "name": "finger1_motor1",
+      "actuator": "finger1_motor1",
+      "label": {
+        "cs": "Ukazovák, servo 1",
+        "en": "Index finger, servo 1"
+      },
+      "group": "f1"
+    },
+    {
+      "name": "finger1_motor2",
+      "actuator": "finger1_motor2",
+      "label": {
+        "cs": "Ukazovák, servo 2",
+        "en": "Index finger, servo 2"
+      },
+      "group": "f1"
+    },
+    {
+      "name": "finger2_motor1",
+      "actuator": "finger2_motor1",
+      "label": {
+        "cs": "Prostředník, servo 1",
+        "en": "Middle finger, servo 1"
+      },
+      "group": "f2"
+    },
+    {
+      "name": "finger2_motor2",
+      "actuator": "finger2_motor2",
+      "label": {
+        "cs": "Prostředník, servo 2",
+        "en": "Middle finger, servo 2"
+      },
+      "group": "f2"
+    },
+    {
+      "name": "finger3_motor1",
+      "actuator": "finger3_motor1",
+      "label": {
+        "cs": "Prsteníček, servo 1",
+        "en": "Ring finger, servo 1"
+      },
+      "group": "f3"
+    },
+    {
+      "name": "finger3_motor2",
+      "actuator": "finger3_motor2",
+      "label": {
+        "cs": "Prsteníček, servo 2",
+        "en": "Ring finger, servo 2"
+      },
+      "group": "f3"
+    },
+    {
+      "name": "finger4_motor1",
+      "actuator": "finger4_motor1",
+      "label": {
+        "cs": "Palec, servo 1",
+        "en": "Thumb, servo 1"
+      },
+      "group": "f4"
+    },
+    {
+      "name": "finger4_motor2",
+      "actuator": "finger4_motor2",
+      "label": {
+        "cs": "Palec, servo 2",
+        "en": "Thumb, servo 2"
+      },
+      "group": "f4"
+    }
+  ],
+  "groups": [
+    {
+      "id": "f1",
+      "label": {
+        "cs": "Ukazovák",
+        "en": "Index finger"
+      }
+    },
+    {
+      "id": "f2",
+      "label": {
+        "cs": "Prostředník",
+        "en": "Middle finger"
+      }
+    },
+    {
+      "id": "f3",
+      "label": {
+        "cs": "Prsteníček",
+        "en": "Ring finger"
+      }
+    },
+    {
+      "id": "f4",
+      "label": {
+        "cs": "Palec",
+        "en": "Thumb"
+      }
+    }
+  ],
+  "source": {
+    "cad": "https://github.com/pollen-robotics/AmazingHand",
+    "authors": "Pollen Robotics",
+    "license": "Apache-2.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/hand-joints.json"
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "id": "duck",
+  "version": 1,
+  "level": "S2",
+  "name": {
+    "cs": "Open Duck Mini v2",
+    "en": "Open Duck Mini v2"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/trunk_assembly_print.msh": "meshes/trunk_assembly_print.msh",
+    "meshes/hip_roll_assembly_print.msh": "meshes/hip_roll_assembly_print.msh",
+    "meshes/left_roll_to_pitch_assembly_print.msh": "meshes/left_roll_to_pitch_assembly_print.msh",
+    "meshes/knee_and_ankle_assembly_print.msh": "meshes/knee_and_ankle_assembly_print.msh",
+    "meshes/knee_and_ankle_assembly_2_print.msh": "meshes/knee_and_ankle_assembly_2_print.msh",
+    "meshes/foot_assembly_print.msh": "meshes/foot_assembly_print.msh",
+    "meshes/hip_roll_assembly_2_print.msh": "meshes/hip_roll_assembly_2_print.msh",
+    "meshes/right_roll_to_pitch_assembly_print.msh": "meshes/right_roll_to_pitch_assembly_print.msh",
+    "meshes/knee_and_ankle_assembly_3_print.msh": "meshes/knee_and_ankle_assembly_3_print.msh",
+    "meshes/knee_and_ankle_assembly_4_print.msh": "meshes/knee_and_ankle_assembly_4_print.msh",
+    "meshes/foot_assembly_2_print.msh": "meshes/foot_assembly_2_print.msh",
+    "meshes/neck_pitch_assembly_print.msh": "meshes/neck_pitch_assembly_print.msh",
+    "meshes/head_pitch_to_yaw_print.msh": "meshes/head_pitch_to_yaw_print.msh",
+    "meshes/neck_yaw_assembly_print.msh": "meshes/neck_yaw_assembly_print.msh",
+    "meshes/head_assembly_print.msh": "meshes/head_assembly_print.msh",
+    "meshes/left_antenna_holder_print.msh": "meshes/left_antenna_holder_print.msh",
+    "meshes/right_antenna_holder_print.msh": "meshes/right_antenna_holder_print.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "left_hip_yaw",
+      "actuator": "left_hip_yaw",
+      "label": {
+        "cs": "Levá noha: kyčel – otočení",
+        "en": "Left hip yaw"
+      },
+      "group": "left_leg"
+    },
+    {
+      "name": "left_hip_roll",
+      "actuator": "left_hip_roll",
+      "label": {
+        "cs": "Levá noha: kyčel – náklon do strany",
+        "en": "Left hip roll"
+      },
+      "group": "left_leg"
+    },
+    {
+      "name": "left_hip_pitch",
+      "actuator": "left_hip_pitch",
+      "label": {
+        "cs": "Levá noha: kyčel – předklon",
+        "en": "Left hip pitch"
+      },
+      "group": "left_leg"
+    },
+    {
+      "name": "left_knee",
+      "actuator": "left_knee",
+      "label": {
+        "cs": "Levá noha: koleno",
+        "en": "Left knee"
+      },
+      "group": "left_leg"
+    },
+    {
+      "name": "left_ankle",
+      "actuator": "left_ankle",
+      "label": {
+        "cs": "Levá noha: kotník",
+        "en": "Left ankle"
+      },
+      "group": "left_leg"
+    },
+    {
+      "name": "right_hip_yaw",
+      "actuator": "right_hip_yaw",
+      "label": {
+        "cs": "Pravá noha: kyčel – otočení",
+        "en": "Right hip yaw"
+      },
+      "group": "right_leg"
+    },
+    {
+      "name": "right_hip_roll",
+      "actuator": "right_hip_roll",
+      "label": {
+        "cs": "Pravá noha: kyčel – náklon do strany",
+        "en": "Right hip roll"
+      },
+      "group": "right_leg"
+    },
+    {
+      "name": "right_hip_pitch",
+      "actuator": "right_hip_pitch",
+      "label": {
+        "cs": "Pravá noha: kyčel – předklon",
+        "en": "Right hip pitch"
+      },
+      "group": "right_leg"
+    },
+    {
+      "name": "right_knee",
+      "actuator": "right_knee",
+      "label": {
+        "cs": "Pravá noha: koleno",
+        "en": "Right knee"
+      },
+      "group": "right_leg"
+    },
+    {
+      "name": "right_ankle",
+      "actuator": "right_ankle",
+      "label": {
+        "cs": "Pravá noha: kotník",
+        "en": "Right ankle"
+      },
+      "group": "right_leg"
+    },
+    {
+      "name": "neck_pitch",
+      "actuator": "neck_pitch",
+      "label": {
+        "cs": "Krk – předklon",
+        "en": "Neck pitch"
+      },
+      "group": "head"
+    },
+    {
+      "name": "head_pitch",
+      "actuator": "head_pitch",
+      "label": {
+        "cs": "Hlava – kývnutí",
+        "en": "Head pitch"
+      },
+      "group": "head"
+    },
+    {
+      "name": "head_yaw",
+      "actuator": "head_yaw",
+      "label": {
+        "cs": "Hlava – otočení",
+        "en": "Head yaw"
+      },
+      "group": "head"
+    },
+    {
+      "name": "head_roll",
+      "actuator": "head_roll",
+      "label": {
+        "cs": "Hlava – náklon",
+        "en": "Head roll"
+      },
+      "group": "head"
+    },
+    {
+      "name": "left_antenna",
+      "actuator": "left_antenna",
+      "label": {
+        "cs": "Levá anténa",
+        "en": "Left antenna"
+      },
+      "group": "head"
+    },
+    {
+      "name": "right_antenna",
+      "actuator": "right_antenna",
+      "label": {
+        "cs": "Pravá anténa",
+        "en": "Right antenna"
+      },
+      "group": "head"
+    }
+  ],
+  "groups": [
+    {
+      "id": "left_leg",
+      "label": {
+        "cs": "Levá noha",
+        "en": "Left leg"
+      }
+    },
+    {
+      "id": "right_leg",
+      "label": {
+        "cs": "Pravá noha",
+        "en": "Right leg"
+      }
+    },
+    {
+      "id": "head",
+      "label": {
+        "cs": "Hlava a krk",
+        "en": "Head and neck"
+      }
+    }
+  ],
+  "view": {
+    "target": [
+      0,
+      0,
+      0.2
+    ],
+    "distance": 0.9,
+    "azimuth": 40,
+    "elevation": 15
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/apirrone/Open_Duck_Mini",
+    "authors": "Antoine Pirrone, Grégoire Passault and contributors",
+    "license": "Apache-2.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/duck-joints.json"
+  }
+}

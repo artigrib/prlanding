@@ -1,0 +1,333 @@
+{
+ "id": "duck",
+ "level": "S2",
+ "name": {
+  "cs": "Open Duck Mini v2",
+  "en": "Open Duck Mini v2"
+ },
+ "source": {
+  "url": "https://github.com/apirrone/Open_Duck_Mini",
+  "commit": "b23317a",
+  "title": "Open Duck Mini v2 (URDF exported from the authors' Onshape CAD, mini_bdx/robots/open_duck_mini_v2)",
+  "authors": "Antoine Pirrone, Grégoire Passault and contributors",
+  "license": "Apache-2.0",
+  "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "license_file": "LICENSE",
+  "modified": "2026-12-18",
+  "urdf": "mini_bdx/robots/open_duck_mini_v2/robot.urdf",
+  "changes": "joint limits, masses and inertias are the authors' URDF values; servo gains and joint damping from the authors' MJCF (robot.xml next to the URDF)"
+ },
+ "joints": [
+  {
+   "urdf": "left_hip_yaw",
+   "name": "left_hip_yaw",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Levá noha: kyčel – otočení",
+    "en": "Left hip yaw"
+   },
+   "group": "left_leg"
+  },
+  {
+   "urdf": "left_hip_roll",
+   "name": "left_hip_roll",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Levá noha: kyčel – náklon do strany",
+    "en": "Left hip roll"
+   },
+   "group": "left_leg"
+  },
+  {
+   "urdf": "left_hip_pitch",
+   "name": "left_hip_pitch",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Levá noha: kyčel – předklon",
+    "en": "Left hip pitch"
+   },
+   "group": "left_leg"
+  },
+  {
+   "urdf": "left_knee",
+   "name": "left_knee",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Levá noha: koleno",
+    "en": "Left knee"
+   },
+   "group": "left_leg"
+  },
+  {
+   "urdf": "left_ankle",
+   "name": "left_ankle",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Levá noha: kotník",
+    "en": "Left ankle"
+   },
+   "group": "left_leg"
+  },
+  {
+   "urdf": "right_hip_yaw",
+   "name": "right_hip_yaw",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Pravá noha: kyčel – otočení",
+    "en": "Right hip yaw"
+   },
+   "group": "right_leg"
+  },
+  {
+   "urdf": "right_hip_roll",
+   "name": "right_hip_roll",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Pravá noha: kyčel – náklon do strany",
+    "en": "Right hip roll"
+   },
+   "group": "right_leg"
+  },
+  {
+   "urdf": "right_hip_pitch",
+   "name": "right_hip_pitch",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Pravá noha: kyčel – předklon",
+    "en": "Right hip pitch"
+   },
+   "group": "right_leg"
+  },
+  {
+   "urdf": "right_knee",
+   "name": "right_knee",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Pravá noha: koleno",
+    "en": "Right knee"
+   },
+   "group": "right_leg"
+  },
+  {
+   "urdf": "right_ankle",
+   "name": "right_ankle",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Pravá noha: kotník",
+    "en": "Right ankle"
+   },
+   "group": "right_leg"
+  },
+  {
+   "urdf": "neck_pitch",
+   "name": "neck_pitch",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Krk – předklon",
+    "en": "Neck pitch"
+   },
+   "group": "head"
+  },
+  {
+   "urdf": "head_pitch",
+   "name": "head_pitch",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Hlava – kývnutí",
+    "en": "Head pitch"
+   },
+   "group": "head"
+  },
+  {
+   "urdf": "head_yaw",
+   "name": "head_yaw",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Hlava – otočení",
+    "en": "Head yaw"
+   },
+   "group": "head"
+  },
+  {
+   "urdf": "head_roll",
+   "name": "head_roll",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Hlava – náklon",
+    "en": "Head roll"
+   },
+   "group": "head"
+  },
+  {
+   "urdf": "left_antenna",
+   "name": "left_antenna",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Levá anténa",
+    "en": "Left antenna"
+   },
+   "group": "head"
+  },
+  {
+   "urdf": "right_antenna",
+   "name": "right_antenna",
+   "servo": {
+    "torque": 3.0,
+    "kp": 9.5,
+    "kv": 0.0,
+    "damping": 1.0,
+    "armature": 0.01,
+    "frictionloss": 0.01
+   },
+   "label": {
+    "cs": "Pravá anténa",
+    "en": "Right antenna"
+   },
+   "group": "head"
+  }
+ ],
+ "groups": [
+  {
+   "id": "left_leg",
+   "label": {
+    "cs": "Levá noha",
+    "en": "Left leg"
+   }
+  },
+  {
+   "id": "right_leg",
+   "label": {
+    "cs": "Pravá noha",
+    "en": "Right leg"
+   }
+  },
+  {
+   "id": "head",
+   "label": {
+    "cs": "Hlava a krk",
+    "en": "Head and neck"
+   }
+  }
+ ],
+ "view": {
+  "target": [
+   0,
+   0,
+   0.2
+  ],
+  "distance": 0.9,
+  "azimuth": 40,
+  "elevation": 15
+ },
+ "mesh": {
+  "faces": 2500
+ },
+ "free": {
+  "height": 0.005
+ }
+}

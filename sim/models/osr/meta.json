@@ -1,0 +1,72 @@
+{
+  "id": "osr",
+  "version": 1,
+  "level": "S2",
+  "name": {
+    "cs": "Open Source Rover",
+    "en": "Open Source Rover"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/base_footprint_metal.msh": "meshes/base_footprint_metal.msh",
+    "meshes/rocker_bogie_link_L_1_metal.msh": "meshes/rocker_bogie_link_L_1_metal.msh",
+    "meshes/rocker_bogie_link_L_2_accent.msh": "meshes/rocker_bogie_link_L_2_accent.msh",
+    "meshes/rocker_bogie_link_L_2_metal.msh": "meshes/rocker_bogie_link_L_2_metal.msh",
+    "meshes/rocker_bogie_link_R_1_metal.msh": "meshes/rocker_bogie_link_R_1_metal.msh",
+    "meshes/rocker_bogie_link_R_2_accent.msh": "meshes/rocker_bogie_link_R_2_accent.msh",
+    "meshes/rocker_bogie_link_R_2_metal.msh": "meshes/rocker_bogie_link_R_2_metal.msh",
+    "meshes/front_wheel_link_L_accent.msh": "meshes/front_wheel_link_L_accent.msh",
+    "meshes/rear_wheel_link_L_accent.msh": "meshes/rear_wheel_link_L_accent.msh",
+    "meshes/front_wheel_link_R_accent.msh": "meshes/front_wheel_link_R_accent.msh",
+    "meshes/rear_wheel_link_R_accent.msh": "meshes/rear_wheel_link_R_accent.msh",
+    "meshes/front_wheel_link_left_rubber.msh": "meshes/front_wheel_link_left_rubber.msh",
+    "meshes/middle_wheel_link_left_rubber.msh": "meshes/middle_wheel_link_left_rubber.msh",
+    "meshes/rear_wheel_link_left_rubber.msh": "meshes/rear_wheel_link_left_rubber.msh",
+    "meshes/front_wheel_link_right_rubber.msh": "meshes/front_wheel_link_right_rubber.msh",
+    "meshes/middle_wheel_link_right_rubber.msh": "meshes/middle_wheel_link_right_rubber.msh",
+    "meshes/rear_wheel_link_right_rubber.msh": "meshes/rear_wheel_link_right_rubber.msh"
+  },
+  "keyframe": "home",
+  "joints": [],
+  "drive": {
+    "left": [
+      "wheel_front_left",
+      "wheel_middle_left",
+      "wheel_rear_left"
+    ],
+    "right": [
+      "wheel_front_right",
+      "wheel_middle_right",
+      "wheel_rear_right"
+    ],
+    "speed": 6.0,
+    "steer": {
+      "actuators": [
+        "steer_fl",
+        "steer_rl",
+        "steer_fr",
+        "steer_rr"
+      ],
+      "max": 0.610865
+    }
+  },
+  "view": {
+    "target": [
+      0,
+      0,
+      0.15
+    ],
+    "distance": 1.6,
+    "azimuth": 35,
+    "elevation": 20,
+    "follow": "base_footprint"
+  },
+  "source": {
+    "cad": "https://github.com/nasa-jpl/osr-rover-code",
+    "authors": "NASA Jet Propulsion Laboratory / California Institute of Technology and OSR contributors",
+    "license": "Apache-2.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/osr-joints.json"
+  }
+}
