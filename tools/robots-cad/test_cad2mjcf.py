@@ -224,6 +224,21 @@ END-ISO-10303-21;
             mujoco.mj_step(m, d)
         self.assertGreater(abs(d.qpos[0]), 0.02)       # the car rolled along x
 
+        # "nocollide" as part patterns: drawn without contact; a primitive with "visual": false: contact only
+        rules2 = dict(rules, nocollide=['caster'], primitives=[{'name': 'skid', 'link': 'chassis', 'type': 'box', 'center': [50, 0, 5],
+                                                                'size': [10, 10, 10], 'visual': False, 'mass': 0.001}])
+        out2 = os.path.join(self.tmp, 'car-out2')
+        c2m.build(rules2, c2m.assign(rules2, c2m.load_parts(rules2, src) + c2m.primitive_parts(rules2)), out2)
+        m2 = mujoco.MjModel.from_xml_path(os.path.join(out2, 'robot.xml'))
+        geoms = {(m2.body(m2.geom_bodyid[i]).name, int(m2.geom_group[i])) for i in range(m2.ngeom)}
+        self.assertIn(('caster', 2), geoms)
+        self.assertNotIn(('caster', 3), geoms)
+        names = [m2.geom(i).name for i in range(m2.ngeom)]
+        mesh_of = [m2.mesh(m2.geom_dataid[i]).name if m2.geom_dataid[i] >= 0 else '' for i in range(m2.ngeom)]
+        skid = [i for i, n in enumerate(mesh_of) if 'collision' in n]
+        self.assertEqual([int(m2.geom_group[i]) for i in skid], [3])    # only a collision geom, nothing drawn
+        del names
+
         # "steer": -1: the actuator turns the joint opposite to the command (gear -1, mirrored ctrlrange)
         rules['joints'][2]['steer'] = -1
         c2m.build(rules, c2m.assign(rules, c2m.load_parts(rules, src)), out)
@@ -315,7 +330,7 @@ END-ISO-10303-21;
             with open(os.path.join(src, 'r', 'robot.urdf'), 'w') as f:
                 f.write('<robot name="r"><link name="world"/><joint name="j0" type="floating"><parent link="world"/>'
                         '<child link="body"/><origin xyz="0 0 0.38"/></joint><link name="body"><visual><geometry><mesh filename="package:///body.stl"/>'
-                        '</geometry></visual></link><link name="leg"><visual><geometry>'
+                        '</geometry></visual><collision><geometry><sphere radius="0.01"/></geometry></collision></link><link name="leg"><visual><geometry>'
                         '<mesh filename="package://r/leg.stl"/></geometry></visual></link>'
                         '<joint name="hip" type="revolute"><parent link="body"/><child link="leg"/>'
                         '<axis xyz="0 0 1"/><limit lower="-1" upper="1" effort="1" velocity="1"/></joint>'
@@ -330,6 +345,9 @@ END-ISO-10303-21;
             self.assertEqual(sorted(links), ['body', 'foot', 'leg', 'tyre'])
             tyre = [p for p in parts if p.link == 'tyre'][0]           # collision cylinder stands for a link with no visual
             np.testing.assert_allclose(np.ptp(tyre.V, 0), [0.1, 0.1, 0.04], atol=1e-3)
+            sph = [p for p in c2m.load_urdf({'source': {'urdf': 'r/robot.urdf'}, 'urdf_collision': ['body']}, src)[0]
+                   if p.name == 'body_collision0']
+            self.assertEqual([p.role for p in sph], ['collision'])        # urdf_collision: the sphere collides, not drawn
             r = c2m.urdf_rules({'source': {'urdf': 'r/robot.urdf'}, 'joints': [{'urdf': 'spin', 'name': 'spin', 'wheel': 'left'}]},
                                links, joints)
             self.assertNotIn('servo', [j for j in r['joints'] if j['name'] == 'spin'][0])   # a wheel gets no default servo          # floating joint and world dropped
