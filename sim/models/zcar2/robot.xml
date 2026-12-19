@@ -30,13 +30,13 @@
       <geom class="collision" mesh="chassis_print"/>
       <body name="wheel_rl" pos="-0.02414257 -0.0461832 0.01225">
         <inertial pos="-0.002062869 -2.087793e-06 -3.418256e-09" mass="0.006053207" fullinertia="3.9046e-07 2.6948e-07 2.7345e-07 1.5634e-10 0 0"/>
-        <joint name="wheel_rl" type="hinge" axis="-1 0 0" damping="0.0002" armature="2e-05"/>
+        <joint name="wheel_rl" type="hinge" axis="-1 0 0" damping="1e-05" armature="2e-07"/>
         <geom class="visual" mesh="wheel_rl_rubber" material="rubber"/>
         <geom class="collision" mesh="wheel_rl_rubber"/>
       </body>
       <body name="wheel_rr" pos="0.02418743 -0.0461832 0.01225">
         <inertial pos="0.002044461 -9.981098e-08 -3.41981e-09" mass="0.006053208" fullinertia="3.9046e-07 2.6948e-07 2.7345e-07 -1.5634e-10 0 0"/>
-        <joint name="wheel_rr" type="hinge" axis="-1 0 0" damping="0.0002" armature="2e-05"/>
+        <joint name="wheel_rr" type="hinge" axis="-1 0 0" damping="1e-05" armature="2e-07"/>
         <geom class="visual" mesh="wheel_rr_rubber" material="rubber"/>
         <geom class="collision" mesh="wheel_rr_rubber"/>
       </body>
@@ -47,7 +47,7 @@
         <geom class="collision" mesh="knuckle_l_print"/>
         <body name="wheel_fl" pos="-0.00591 0 0">
           <inertial pos="-0.002061593 -1.150769e-05 -3.425652e-09" mass="0.006053207" fullinertia="3.9046e-07 2.6948e-07 2.7345e-07 -1.5635e-10 0 0"/>
-          <joint name="wheel_fl" type="hinge" axis="-1 0 0" damping="0.0002" armature="2e-05"/>
+          <joint name="wheel_fl" type="hinge" axis="-1 0 0" damping="1e-05" armature="2e-07"/>
           <geom class="visual" mesh="wheel_fl_rubber" material="rubber"/>
           <geom class="collision" mesh="wheel_fl_rubber"/>
         </body>
@@ -59,7 +59,7 @@
         <geom class="collision" mesh="knuckle_r_print"/>
         <body name="wheel_fr" pos="0.0059 0 0">
           <inertial pos="0.002035737 -1.349538e-05 -3.421647e-09" mass="0.006053209" fullinertia="3.9046e-07 2.6948e-07 2.7345e-07 1.5633e-10 0 0"/>
-          <joint name="wheel_fr" type="hinge" axis="-1 0 0" damping="0.0002" armature="2e-05"/>
+          <joint name="wheel_fr" type="hinge" axis="-1 0 0" damping="1e-05" armature="2e-07"/>
           <geom class="visual" mesh="wheel_fr_rubber" material="rubber"/>
           <geom class="collision" mesh="wheel_fr_rubber"/>
         </body>
@@ -71,10 +71,10 @@
   </equality>
   <actuator>
     <position name="steer" joint="steer" kp="1.5" kv="0.01" forcerange="-0.05 0.05" ctrlrange="-0.4363323 0.4363323"/>
-    <velocity name="wheel_rl" joint="wheel_rl" kv="0.002" forcerange="-0.05 0.05" ctrlrange="-60 60"/>
-    <velocity name="wheel_rr" joint="wheel_rr" kv="0.002" forcerange="-0.05 0.05" ctrlrange="-60 60"/>
-    <velocity name="wheel_fl" joint="wheel_fl" kv="0.002" forcerange="-0.05 0.05" ctrlrange="-60 60"/>
-    <velocity name="wheel_fr" joint="wheel_fr" kv="0.002" forcerange="-0.05 0.05" ctrlrange="-60 60"/>
+    <velocity name="wheel_rl" joint="wheel_rl" kv="0.001" forcerange="-0.01 0.01" ctrlrange="-60 60"/>
+    <velocity name="wheel_rr" joint="wheel_rr" kv="0.001" forcerange="-0.01 0.01" ctrlrange="-60 60"/>
+    <velocity name="wheel_fl" joint="wheel_fl" kv="0.001" forcerange="-0.01 0.01" ctrlrange="-60 60"/>
+    <velocity name="wheel_fr" joint="wheel_fr" kv="0.001" forcerange="-0.01 0.01" ctrlrange="-60 60"/>
   </actuator>
   <keyframe>
     <key name="home" qpos="0 0 0.002 1 0 0 0 0 0 0 0 0 0" ctrl="0 0 0 0 0"/>

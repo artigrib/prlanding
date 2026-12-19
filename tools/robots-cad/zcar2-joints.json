@@ -150,10 +150,10 @@
     13.85
    ],
    "wheel": "left",
-   "torque": 0.05,
-   "kv": 0.002,
-   "damping": 0.0002,
-   "armature": 2e-05
+   "torque": 0.01,
+   "kv": 0.001,
+   "damping": 1e-05,
+   "armature": 2e-07
   },
   {
    "name": "wheel_rl",
@@ -170,10 +170,10 @@
     13.85
    ],
    "wheel": "left",
-   "torque": 0.05,
-   "kv": 0.002,
-   "damping": 0.0002,
-   "armature": 2e-05
+   "torque": 0.01,
+   "kv": 0.001,
+   "damping": 1e-05,
+   "armature": 2e-07
   },
   {
    "name": "wheel_fr",
@@ -190,10 +190,10 @@
     13.85
    ],
    "wheel": "right",
-   "torque": 0.05,
-   "kv": 0.002,
-   "damping": 0.0002,
-   "armature": 2e-05
+   "torque": 0.01,
+   "kv": 0.001,
+   "damping": 1e-05,
+   "armature": 2e-07
   },
   {
    "name": "wheel_rr",
@@ -210,10 +210,10 @@
     13.85
    ],
    "wheel": "right",
-   "torque": 0.05,
-   "kv": 0.002,
-   "damping": 0.0002,
-   "armature": 2e-05
+   "torque": 0.01,
+   "kv": 0.001,
+   "damping": 1e-05,
+   "armature": 2e-07
   }
  ],
  "drive": {
