@@ -7,7 +7,8 @@
 //                                              _order.json has no component map, or status.json is not up to date
 //   node tools/pipeline.mjs --update-baseline  raise the baseline to the current status (never lowers a stage)
 //
-// The output is deterministic (no build date): CI's "tree must be unchanged" check covers it. Data freshness
+// The output is deterministic (no build date). It is regenerated on main by .github/workflows/pipeline-status.yml,
+// so PRs need not commit it and CI's "tree must be unchanged" check leaves these two files out. Data freshness
 // (age of the oldest source check) depends on today's date, so /stav/ computes it in the browser.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -253,11 +254,18 @@ export function writePipeline(root = '.') {
   return status;
 }
 
+// the regression gate runs on a freshly computed status, so it never depends on the committed status.json
 export function check(root = '.') {
   const status = computeStatus(root);
-  const errors = checkRegression(status, readJson(root, BASELINE));
-  if (!exists(root, STATUS) || fs.readFileSync(path.join(root, STATUS), 'utf8') !== json(status)) errors.push(`${STATUS} is out of date: run node tools/build.mjs`);
-  return { status, errors };
+  return { status, errors: checkRegression(status, readJson(root, BASELINE)) };
+}
+
+// whether the committed status.json and board match the files. Not part of the gate: parallel data PRs each pass
+// alone and leave them stale once merged together; .github/workflows/pipeline-status.yml regenerates them on main.
+export function isFresh(root = '.') {
+  const status = computeStatus(root);
+  const same = (f, s) => exists(root, f) && fs.readFileSync(path.join(root, f), 'utf8') === s;
+  return same(STATUS, json(status)) && same(BOARD, renderBoard(status));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -267,6 +275,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (errors.length) { console.error('pipeline check failed:\n  ' + errors.join('\n  ')); process.exit(1); }
     const S = status.summary;
     console.log(`pipeline ok: ${S.robots} robots, components ${S.components}, plan ${S.plan}, sim at target ${S.sim_at_target}, done ${S.done}`);
+  } else if (arg === '--fresh') {
+    if (!isFresh()) { console.error(`${STATUS} or ${BOARD} is out of date: run node tools/pipeline.mjs`); process.exit(1); }
+    console.log('pipeline status files up to date');
   } else if (arg === '--update-baseline') {
     const b = fs.existsSync(BASELINE) ? JSON.parse(fs.readFileSync(BASELINE, 'utf8')) : {};
     const next = raiseBaseline(computeStatus(), { $comment: 'Stages each robot has reached and may not lose (tools/pipeline.mjs --check). Raise with node tools/pipeline.mjs --update-baseline; lowering is a hand edit with a reason in docs/pipeline/status.md.', ...b });
@@ -275,5 +286,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   } else if (!arg) {
     const s = writePipeline();
     console.log('pipeline status:', STATUS, BOARD, `(${s.robots.length} robots)`);
-  } else { console.error('usage: node tools/pipeline.mjs [--check | --update-baseline]'); process.exit(2); }
+  } else { console.error('usage: node tools/pipeline.mjs [--check | --fresh | --update-baseline]'); process.exit(2); }
 }
