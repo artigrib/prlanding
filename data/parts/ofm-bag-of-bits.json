@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "ofm-bag-of-bits",
+ "name": "OpenFlexure v7 bag of bits (screws, nuts, washers, Viton O-rings, oil, hex key)",
+ "name_cs": "Sáček drobností OpenFlexure v7 (šrouby, matice, podložky, vitonové kroužky, olej, imbus)",
+ "specs": {
+  "contents": "4× M3 brass nut, 32× M3 nut, 15× M3 washer, 25× M3×10 cap screw, 5× M3×25 hex bolt, 20× No 2 6.5 mm self-tapping screw, 5× Viton O-ring 30 × 2 mm, ~1 ml oil, 2.5 mm ball-end hex key"
+ },
+ "sources": [
+  {
+   "id": "taulab",
+   "supplier": "taulab",
+   "label": "TauLab",
+   "url": "https://taulab.eu/openflexure/3-ofmv7-bag-of-bits.html",
+   "price": 24,
+   "currency": "GBP",
+   "per": 1,
+   "stock": "In stock (7 pcs)",
+   "eta_days": [
+    5,
+    15
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price on the page is without tax; Czech import VAT applies (see the shop note).",
+   "note_cs": "Cena na stránce je bez daně; připočtěte českou dovozní DPH (viz poznámka k obchodu)."
+  }
+ ]
+}

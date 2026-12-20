@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "keyestudio-cnc-kit-uno",
+ "name": "Keyestudio CNC kit: Uno-compatible board, CNC Shield V3, 4× A4988, USB cable",
+ "name_cs": "Sada Keyestudio CNC: deska kompatibilní s Uno, CNC Shield V3, 4× A4988, kabel USB",
+ "specs": {
+  "contents": "1× CNC Shield V3.0, 1× Keyestudio REV4 (Uno-compatible), 4× A4988, 1× USB cable",
+  "sku": "KS0095"
+ },
+ "sources": [
+  {
+   "id": "eckstein",
+   "supplier": "eckstein",
+   "label": "Eckstein",
+   "url": "https://eckstein-shop.de/KeyestudioCNCKitforArduinoUnoR3CNCShieldV32BA49882FGRBLCompatibleEN",
+   "price": 30.95,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Not actively stocked (“Maintain”): ask the shop for larger quantities",
+   "eta_days": [
+    3,
+    8
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price incl. 19 % German VAT as shown; Czech VAT applies through OSS.",
+   "note_cs": "Cena s 19% německou DPH podle stránky; česká DPH se uplatní přes OSS."
+  }
+ ]
+}

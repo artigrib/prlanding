@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "objective-10x-025-din160",
+ "name": "Microscope objective 10×, NA 0.25, finite (160 mm), RMS thread",
+ "name_cs": "Objektiv mikroskopu 10×, NA 0,25, pro tubus 160 mm, závit RMS",
+ "specs": {
+  "magnification": "10×",
+  "na": "0.25",
+  "tube_length": "160 mm"
+ },
+ "sources": [
+  {
+   "id": "aliexpress",
+   "supplier": "aliexpress",
+   "label": "AliExpress (search, estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 12,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate; the UC2 guide links an AliExpress listing (about 11 € when the authors wrote it). Check: 10×, NA 0.25, 160 mm tube length.",
+   "note_cs": "Náš odhad; návod UC2 odkazuje na inzerát na AliExpressu (v době psaní zhruba 11 €). Ověřte: 10×, NA 0,25, tubus 160 mm."
+  }
+ ]
+}

@@ -37,7 +37,8 @@
   "laskakit",
   "rotorama",
   "prusa",
-  "craftcloud"
+  "craftcloud",
+  "botland_cz"
  ],
  "variants": {
   "checks": {},

@@ -1,0 +1,35 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "brushless-1806-2400kv",
+ "name": "Brushless motor 1806 2400 KV (weapon)",
+ "name_cs": "Střídavý (bezkartáčový) motor 1806 2400 KV (zbraň)",
+ "specs": {
+  "input": "2–3S",
+  "kv": "2400 KV",
+  "max_current": "6.5 A",
+  "shaft": "M5 thread",
+  "mount": "M2",
+  "weight": "18 g (19 g with nut)"
+ },
+ "sources": [
+  {
+   "id": "fls",
+   "supplier": "fls",
+   "label": "FLS Battlebots",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/engines/brushless-motor-1806-2400kv-cw",
+   "price": 10.47,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": [
+    2,
+    4
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Choose the CW or CCW shaft thread to match the weapon nut.",
+   "note_cs": "Zvolte závit hřídele CW nebo CCW podle matice zbraně."
+  }
+ ]
+}

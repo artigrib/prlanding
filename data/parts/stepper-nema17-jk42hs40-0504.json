@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "stepper-nema17-jk42hs40-0504",
+ "name": "Stepper motor NEMA 17 JK42HS40-0504, 0.43 N·m, 12 V / 0.5 A, 200 steps",
+ "name_cs": "Krokový motor NEMA 17 JK42HS40-0504, 0,43 N·m, 12 V / 0,5 A, 200 kroků",
+ "specs": {
+  "frame": "NEMA 17, 42 × 42 × 40 mm",
+  "holding_torque": "0.43 N·m",
+  "rated": "12 V, 0.5 A",
+  "steps": "200 / rev (1.8°)",
+  "shaft": "5 mm"
+ },
+ "sources": [
+  {
+   "id": "botland_cz",
+   "supplier": "botland_cz",
+   "label": "Botland CZ",
+   "url": "https://botland.cz/krokove-motory/3610-krokovy-motor-jk42hs40-0504-200-kroku-ot-12v-05a-043nm-5904422332013.html",
+   "price": 480,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "Listed in the in-stock category",
+   "eta_days": [
+    2,
+    6
+   ],
+   "checked": "2026-12-17",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

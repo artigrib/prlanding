@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "stackchan-servo-board",
+ "name": "Stack-chan servo board (PCB, fabricated from the project files)",
+ "name_cs": "Deska Stack-chan pro serva (DPS vyrobená podle souborů projektu)",
+ "specs": {
+  "servos": "2× PWM (SG90) or 2× serial (RS30X / SCS0009)",
+  "board": "v0.2.1 for the v0 case"
+ },
+ "sources": [
+  {
+   "id": "jlcpcb",
+   "supplier": "jlcpcb",
+   "label": "JLCPCB (PCB + SMD assembly, 5 boards)",
+   "url": "https://jlcpcb.com/",
+   "price": 25,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate for the smallest order with SMD assembly; the project says Gerber, BOM and CPL files are being added. Upload them for a quote.",
+   "note_cs": "Náš odhad pro nejmenší objednávku s osazením SMD; projekt uvádí, že soubory Gerber, BOM a CPL doplňuje. Nahrajte je a nechte si spočítat cenu."
+  }
+ ]
+}

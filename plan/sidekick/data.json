@@ -1,0 +1,755 @@
+{
+ "meta": {
+  "robot": "sidekick",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "source": "Parts from our catalogue card (the repository's assembly guide is a PDF we did not parse). Botland CZ and Eckstein listings opened 2026-11-07/2026-12-18; pumps, flat motors, TMC2209, PCB and small parts are estimates. We are not a seller: users buy directly from suppliers.",
+  "license": {
+   "hw": "CERN-OHL-S-2.0",
+   "sw": "CERN-OHL-S-2.0",
+   "status": "verified",
+   "checked": "2026-11-01",
+   "sources": [
+    "https://github.com/rodolfokeesey/Liquid-Handler/blob/main/license.txt"
+   ]
+  },
+  "project": {
+   "name": "Sidekick liquid handler",
+   "author": "Rodolfo Keesey a kol.",
+   "url": "https://github.com/rodolfokeesey/Liquid-Handler",
+   "licence": "CERN-OHL-S-2.0"
+  }
+ },
+ "suppliers": {
+  "leeco": {
+   "name": "The Lee Company (quote)",
+   "country": "US/EU distributors",
+   "url": "https://www.theleeco.com/",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    30
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Lee pumps are sold on request through Lee's sales offices and distributors; price, shipping and VAT come with the quote. Range is our estimate.",
+   "shipping_note_cs": "Pumpy Lee se prodávají na poptávku přes obchodní zastoupení a distributory Lee; cenu, dopravu a DPH uvede nabídka. Rozpětí je náš odhad.",
+   "eta_days_estimate": [
+    10,
+    40
+   ]
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "botland_cz": {
+   "name": "Botland CZ",
+   "country": "PL (CZ shop)",
+   "url": "https://botland.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    3.1,
+    6.7
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "From 75 CZK (Balík Do balíkovny, 2–4 days) to 162 CZK (cash on delivery); free from 2 000 CZK. Prices in CZK with Czech VAT; sells to private customers.",
+   "shipping_note_cs": "Od 75 Kč (Balík Do balíkovny, 2–4 dny) do 162 Kč (dobírka); od 2 000 Kč zdarma. Ceny v Kč s českou DPH; prodává i soukromým zákazníkům.",
+   "shipping_source": {
+    "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    6
+   ]
+  },
+  "jlcpcb": {
+   "name": "JLCPCB (PCB fabrication)",
+   "country": "CN",
+   "url": "https://jlcpcb.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    5,
+    25
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    10,
+    25
+   ],
+   "shipping_note": "Our estimate: price depends on the shipping method chosen at checkout.",
+   "shipping_note_cs": "Náš odhad: cena závisí na způsobu dopravy zvoleném v pokladně."
+  },
+  "eckstein": {
+   "name": "Eckstein",
+   "country": "DE",
+   "url": "https://eckstein-shop.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [
+   "Four Lee LPMA1250110L pumps (10 µl per stroke), switched by the ULN2803A from the Pico.",
+   "Two flat NEMA 17 motors with 0.9° steps on TMC2209 drivers move the arm.",
+   "12 V supply for pumps and motors."
+  ],
+  "rules_cs": [
+   "Čtyři pumpy Lee LPMA1250110L (10 µl na zdvih), spínané z Pica přes ULN2803A.",
+   "Rameno pohybují dva ploché motory NEMA 17 s krokem 0,9° na driverech TMC2209.",
+   "Zdroj 12 V pro pumpy i motory."
+  ],
+  "how_to_verify": [
+   "Motors: 0.9° (400 steps / rev), flat body; a 1.8° motor halves the resolution.",
+   "Pumps: the exact Lee part number, 12 V coil."
+  ],
+  "how_to_verify_cs": [
+   "Motory: 0,9° (400 kroků na otáčku), ploché tělo; motor 1,8° sníží rozlišení na polovinu.",
+   "Pumpy: přesné číslo dílu Lee, cívka 12 V."
+  ]
+ },
+ "configs": {
+  "full": {
+   "name": "Sidekick (4 pumps)",
+   "name_cs": "Sidekick (4 pumpy)",
+   "print_units": 1,
+   "print_grams": 1000,
+   "lines": [
+    {
+     "component": "sidekick.pump",
+     "qty": 4,
+     "source": "leeco"
+    },
+    {
+     "component": "sidekick.motor",
+     "qty": 2,
+     "source": "aliexpress"
+    },
+    {
+     "component": "sidekick.driver",
+     "qty": 2,
+     "source": "aliexpress"
+    },
+    {
+     "component": "sidekick.pico",
+     "qty": 1,
+     "source": "botland_cz"
+    },
+    {
+     "component": "sidekick.pcb",
+     "qty": 1,
+     "source": "jlcpcb"
+    },
+    {
+     "component": "sidekick.switch",
+     "qty": 1,
+     "source": "botland_cz"
+    },
+    {
+     "component": "sidekick.small",
+     "qty": 1,
+     "source": "aliexpress"
+    },
+    {
+     "component": "sidekick.psu",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "sidekick.screws",
+     "qty": 1,
+     "source": "botland_cz"
+    }
+   ],
+   "desc": "The build as published: four pumps on the articulated arm.",
+   "desc_cs": "Stavba podle projektu: čtyři pumpy na kloubovém rameni."
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 500,
+   "material": "PETG (or PLA)",
+   "status": "estimate",
+   "stl_url": "https://github.com/rodolfokeesey/Liquid-Handler",
+   "note": "About 1 kg of PETG per our catalogue card; 20 % infill, with supports.",
+   "note_cs": "Zhruba 1 kg PETG podle karty v katalogu; výplň 20 %, s podporami."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    60,
+    140
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 Sidekick (estimate)",
+   "line_name_cs": "Tištěné díly, 1 Sidekick (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering iron and solder (PCB assembly)",
+   "name_cs": "Páječka a cín (osazení desky)",
+   "required": true
+  },
+  {
+   "id": "drivers",
+   "name": "Hex keys and screwdrivers M2–M4",
+   "name_cs": "Imbusy a šroubováky M2–M4",
+   "required": true
+  },
+  {
+   "id": "usb",
+   "name": "Micro-USB cable and a computer for MicroPython",
+   "name_cs": "Kabel micro-USB a počítač pro MicroPython",
+   "required": true
+  },
+  {
+   "id": "plate",
+   "name": "An SBS 96-well plate and lab liquids (lab supply)",
+   "name_cs": "Destička SBS s 96 jamkami a laboratorní kapaliny (spotřební materiál)",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer (PETG)",
+   "name_cs": "3D tiskárna (PETG)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "tools_note": "Software: the project's MicroPython firmware for the Pico.",
+ "tools_note_cs": "Software: firmware projektu v MicroPythonu pro Pico.",
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements; the authors' assembly guide covers mechanics, wiring and software.",
+  "guide": {
+   "cs": "https://github.com/rodolfokeesey/Liquid-Handler/blob/main/Supporting_Documentation/assembly_guide.pdf",
+   "en": "https://github.com/rodolfokeesey/Liquid-Handler/blob/main/Supporting_Documentation/assembly_guide.pdf"
+  },
+  "guide_label": "Sidekick assembly guide (PDF, GitHub)",
+  "printer_h_per_unit": 40,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing (supports)",
+    "name_cs": "Tisk (podpory)",
+    "h_per_unit": [
+     1,
+     2
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "PCB soldering",
+    "name_cs": "Osazení desky",
+    "h": [
+     1,
+     3
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Arm mechanics, motors, bearings, end stops",
+    "name_cs": "Mechanika ramene, motory, ložiska, koncové spínače",
+    "h": [
+     2,
+     4
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Pumps and tubing",
+    "name_cs": "Pumpy a hadičky",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "Firmware, homing and dispensing calibration",
+    "name_cs": "Firmware, najetí do výchozí polohy, kalibrace dávkování",
+    "h": [
+     1,
+     3
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "pumps",
+   "name": "4× Lee pumps (longest lead time: order first)",
+   "name_cs": "4× pumpa Lee (nejdelší dodání: objednejte první)",
+   "needed_for_wizard": true,
+   "components": [
+    "sidekick.pump"
+   ],
+   "link": {
+    "url": "https://github.com/rodolfokeesey/Liquid-Handler/blob/main/Supporting_Documentation/assembly_guide.pdf",
+    "label": "assembly guide",
+    "label_cs": "návod ke stavbě"
+   }
+  },
+  {
+   "id": "motion",
+   "name": "Flat 0.9° motors and TMC2209 drivers",
+   "name_cs": "Ploché motory 0,9° a drivery TMC2209",
+   "needed_for_wizard": true,
+   "components": [
+    "sidekick.motor",
+    "sidekick.driver"
+   ],
+   "link": {
+    "url": "https://github.com/rodolfokeesey/Liquid-Handler/blob/main/Supporting_Documentation/assembly_guide.pdf",
+    "label": "assembly guide",
+    "label_cs": "návod ke stavbě"
+   }
+  },
+  {
+   "id": "pcb",
+   "name": "PCB, Pico, ULN2803A",
+   "name_cs": "Deska, Pico, ULN2803A",
+   "needed_for_wizard": true,
+   "components": [
+    "sidekick.pcb",
+    "sidekick.pico"
+   ],
+   "link": {
+    "url": "https://github.com/rodolfokeesey/Liquid-Handler/blob/main/Supporting_Documentation/assembly_guide.pdf",
+    "label": "assembly guide",
+    "label_cs": "návod ke stavbě"
+   }
+  },
+  {
+   "id": "small",
+   "name": "End stops, bearings, tubing, screws, 12 V supply",
+   "name_cs": "Koncové spínače, ložiska, hadičky, šrouby, zdroj 12 V",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://github.com/rodolfokeesey/Liquid-Handler/blob/main/Supporting_Documentation/assembly_guide.pdf",
+    "label": "assembly guide",
+    "label_cs": "návod ke stavbě"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "estimates",
+   "level": "verify",
+   "title": "Pumps and several parts are estimates",
+   "title_cs": "Pumpy a několik dílů jsou odhad",
+   "text": "The Lee pumps have no public price (quote only), and we found no Czech stock of flat 0.9° NEMA 17 motors or TMC2209 drivers. These lines are our estimates; the pumps decide the total, so ask Lee for a quote first.",
+   "text_cs": "Pumpy Lee nemají veřejnou cenu (jen na poptávku) a ploché motory NEMA 17 s krokem 0,9° ani drivery TMC2209 jsme v českých obchodech skladem nenašli. Tyto řádky jsou náš odhad; celkovou cenu určují pumpy, proto si od Lee nejdřív vyžádejte nabídku.",
+   "sources": [
+    {
+     "label": "Sidekick repository",
+     "url": "https://github.com/rodolfokeesey/Liquid-Handler",
+     "checked": "2026-12-18"
+    }
+   ]
+  }
+ ],
+ "safety": [
+  {
+   "id": "liquids",
+   "title": "Liquids near electronics",
+   "title_cs": "Kapaliny u elektroniky",
+   "text": "Keep reagents and spills away from the PCB and the 12 V supply; follow your lab's rules for the liquids you dispense.",
+   "text_cs": "Činidla a rozlitou kapalinu držte mimo desku a zdroj 12 V; u dávkovaných kapalin dodržujte pravidla své laboratoře."
+  }
+ ],
+ "components": [
+  {
+   "id": "sidekick.pump",
+   "name": "The Lee Company solenoid pump LPMA1250110L (10 µl per stroke)",
+   "name_cs": "Solenoidová pumpa The Lee Company LPMA1250110L (10 µl na zdvih)",
+   "specs": {
+    "type": "positive-displacement solenoid pump",
+    "dose": "10 µl"
+   },
+   "sources": [
+    {
+     "id": "leeco",
+     "supplier": "leeco",
+     "label": "The Lee Company (quote)",
+     "url": "https://www.theleeco.com/",
+     "price": 100,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      10,
+      40
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "No public price: request a quote from Lee. 100 € per pump is our estimate (the authors give about $710 for the whole build).",
+     "note_cs": "Veřejná cena není: vyžádejte si nabídku od Lee. 100 € za pumpu je náš odhad (autoři uvádějí zhruba 710 $ za celou stavbu)."
+    }
+   ],
+   "group": "Dispensing",
+   "role": "Positive-displacement pump, 10 µl",
+   "role_cs": "Objemová pumpa, 10 µl",
+   "part": "lee-pump-lpma1250110l"
+  },
+  {
+   "id": "sidekick.motor",
+   "name": "Flat NEMA 17 stepper, 0.9° (pancake, ~25 mm)",
+   "name_cs": "Plochý krokový motor NEMA 17, 0,9° (pancake, ~25 mm)",
+   "specs": {
+    "step": "0.9° (400 steps / rev)",
+    "frame": "NEMA 17, flat"
+   },
+   "sources": [
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (search, estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 14,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate. Search “NEMA 17 0.9° pancake” (e.g. LDO 42STH25 class); check the length against the arm STEP files.",
+     "note_cs": "Náš odhad. Hledejte „NEMA 17 0.9° pancake“ (např. třída LDO 42STH25); délku ověřte podle STEP souborů ramene."
+    }
+   ],
+   "group": "Motion",
+   "role": "Arm joints",
+   "role_cs": "Klouby ramene",
+   "part": "stepper-nema17-flat-09deg"
+  },
+  {
+   "id": "sidekick.driver",
+   "name": "Stepper driver TMC2209 (StepStick)",
+   "name_cs": "Driver krokového motoru TMC2209 (StepStick)",
+   "specs": {
+    "microstepping": "up to 1/256",
+    "interface": "STEP/DIR, UART"
+   },
+   "sources": [
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (search, estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 4,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate; no Czech shop we checked had TMC2209 in stock.",
+     "note_cs": "Náš odhad; žádný český obchod, který jsme prošli, neměl TMC2209 skladem."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Stepper driver, one per motor",
+   "role_cs": "Driver krokového motoru, jeden na motor",
+   "part": "driver-tmc2209"
+  },
+  {
+   "id": "sidekick.pico",
+   "name": "Raspberry Pi Pico H (RP2040, with headers)",
+   "name_cs": "Raspberry Pi Pico H (RP2040, s konektory)",
+   "specs": {
+    "mcu": "RP2040",
+    "headers": "soldered"
+   },
+   "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland CZ",
+     "url": "https://botland.cz/moduly-a-soupravy-pro-raspberry-pi-pico/21573-raspberry-pi-pico-h-rp2040-arm-cortex-m0-s-konektory-5056561803180.html",
+     "price": 140,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (from an incoming delivery)",
+     "eta_days": [
+      2,
+      6
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Controller (MicroPython)",
+   "role_cs": "Řízení (MicroPython)",
+   "part": "raspberry-pi-pico-h"
+  },
+  {
+   "id": "sidekick.pcb",
+   "name": "Sidekick PCB (fabricated from the project files)",
+   "name_cs": "Deska plošných spojů Sidekick (výroba podle souborů projektu)",
+   "sources": [
+    {
+     "id": "jlcpcb",
+     "supplier": "jlcpcb",
+     "label": "JLCPCB (5 bare boards)",
+     "url": "https://jlcpcb.com/",
+     "price": 10,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate for the smallest order of bare boards from the project’s PCB files; you solder the parts yourself.",
+     "note_cs": "Náš odhad pro nejmenší objednávku neosazených desek ze souborů projektu; součástky si osadíte sami."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Carrier board",
+   "role_cs": "Nosná deska",
+   "part": "sidekick-pcb"
+  },
+  {
+   "id": "sidekick.switch",
+   "name": "Mini limit switch with roller WK625 (pack of 5)",
+   "name_cs": "Mini koncový spínač s kladkou WK625 (balení 5 ks)",
+   "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland CZ",
+     "url": "https://botland.cz/koncove-spinace/919-mini-koncovy-spinac-s-kladkou-wk625-5-ks-5904422372958.html",
+     "price": 65,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      2,
+      6
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Motion",
+   "role": "Homing end stops (2 used)",
+   "role_cs": "Koncové spínače pro výchozí polohu (použijí se 2)",
+   "part": "limit-switch-wk625-5pcs"
+  },
+  {
+   "id": "sidekick.small",
+   "name": "Sidekick small parts (estimate): ULN2803A, push button, 3× bearing 623-2Z, PTFE tubing 1/16″ and 1/8″",
+   "name_cs": "Drobné díly Sidekick (odhad): ULN2803A, tlačítko, 3× ložisko 623-2Z, PTFE hadičky 1/16″ a 1/8″",
+   "sources": [
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (search, estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 15,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate for the set; the tubing is most of it. Any electronics shop has the ULN2803A, button and 623 bearings.",
+     "note_cs": "Náš odhad pro sadu; většinu tvoří hadičky. ULN2803A, tlačítko a ložiska 623 má každý obchod s elektronikou."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Pump driver IC, button, arm bearings, tubing",
+   "role_cs": "Budič pump, tlačítko, ložiska ramene, hadičky",
+   "part": "sidekick-small-parts"
+  },
+  {
+   "id": "sidekick.psu",
+   "name": "Power supply 12 V ≥5 A, DC 5.5 × 2.1 mm, EU plug, CE",
+   "name_cs": "Zdroj 12 V ≥5 A, DC 5,5 × 2,1 mm, EU zástrčka, CE",
+   "specs": {
+    "output": "12 V DC ≥5 A",
+    "plug": "EU (Type C/F)",
+    "connector": "5.5×2.1 mm barrel (check board)",
+    "marking": "CE required for EU sale"
+   },
+   "constraints": [
+    "Buy CE/GS-marked EU-stock PSUs – uncertified mains adapters are the main electrical-safety risk in the kit."
+   ],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein – SENGOOG SG-1205000B68",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/sengoog-12v5a-wandnetzteil-eu-stecker-ce_1",
+     "price": 11.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/sengoog-12v5a-wandnetzteil-eu-stecker-ce_1"
+     },
+     "note": "Plug size not stated on the page: the board needs DC 5.5 × 2.1 mm. Ask the shop or use the board’s screw terminals.",
+     "note_cs": "Velikost konektoru stránka neuvádí: deska potřebuje DC 5,5 × 2,1 mm. Ověřte u obchodu, nebo použijte šroubovací svorky desky."
+    },
+    {
+     "id": "eckstein_gaofande",
+     "supplier": "eckstein",
+     "label": "Eckstein – Gaofande 12 V 5 A",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/gaofande-12v5a-eu-wandnetzteil-gfd-a9-ce_1",
+     "price": 13.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/gaofande-12v5a-eu-wandnetzteil-gfd-a9-ce_1"
+     },
+     "note": "Plug size not stated on the page (board: DC 5.5 × 2.1 mm).",
+     "note_cs": "Velikost konektoru stránka neuvádí (deska: DC 5,5 × 2,1 mm)."
+    }
+   ],
+   "group": "Power",
+   "role": "12 V for pumps and motors",
+   "role_cs": "12 V pro pumpy a motory",
+   "part": "psu-12v-5a-dc5521"
+  },
+  {
+   "id": "sidekick.screws",
+   "name": "Screw set M2 / M2.5 / M3, 350 pcs",
+   "name_cs": "Sada šroubů M2 / M2,5 / M3, 350 ks",
+   "specs": {
+    "m2": "4 / 5 / 6 mm, 20 each",
+    "m2_5": "4 / 5 / 6 / 7 mm",
+    "m3": "4 / 5 / 6 / 7 mm",
+    "nuts": "M2 ×50, M2.5 ×40, M3 ×40"
+   },
+   "constraints": [
+    "No M2 × 8 or M3 × 15 in the set."
+   ],
+   "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland CZ",
+     "url": "https://botland.cz/srouby-a-matice/23458-sada-sroubu-m2-m25-m3-350-ks-5904257801913.html",
+     "price": 178,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      2,
+      6
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Screws M2–M3 (M4 from a hardware store)",
+   "role_cs": "Šrouby M2–M3 (M4 z železářství)",
+   "part": "screw-set-m2-m3-350"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "ofm-illumination-kit",
+ "name": "OpenFlexure v7 illumination kit (LED board, cable, diffuser, condenser lens)",
+ "name_cs": "Osvětlovací sada OpenFlexure v7 (deska s LED, kabel, difuzor, čočka kondenzoru)",
+ "specs": {
+  "contents": "LED module, cable, diffuser, 13 mm condenser lens"
+ },
+ "sources": [
+  {
+   "id": "taulab",
+   "supplier": "taulab",
+   "label": "TauLab",
+   "url": "https://taulab.eu/openflexure/4-ofmv7-illumination-kit.html",
+   "price": 10,
+   "currency": "GBP",
+   "per": 1,
+   "stock": "In stock (21 pcs)",
+   "eta_days": [
+    5,
+    15
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price on the page is without tax; Czech import VAT applies (see the shop note).",
+   "note_cs": "Cena na stránce je bez daně; připočtěte českou dovozní DPH (viz poznámka k obchodu)."
+  }
+ ]
+}

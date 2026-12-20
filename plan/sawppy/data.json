@@ -176,6 +176,27 @@
     15
    ],
    "shipping_status": "estimate"
+  },
+  "botland_cz": {
+   "name": "Botland CZ",
+   "country": "PL (CZ shop)",
+   "url": "https://botland.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    3.1,
+    6.7
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "From 75 CZK (Balík Do balíkovny, 2–4 days) to 162 CZK (cash on delivery); free from 2 000 CZK. Prices in CZK with Czech VAT; sells to private customers.",
+   "shipping_note_cs": "Od 75 Kč (Balík Do balíkovny, 2–4 dny) do 162 Kč (dobírka); od 2 000 Kč zdarma. Ceny v Kč s českou DPH; prodává i soukromým zákazníkům.",
+   "shipping_source": {
+    "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    6
+   ]
   }
  },
  "variants": {
@@ -508,9 +529,28 @@
    "name": "Raspberry Pi 4 Model B, 2 GB",
    "name_cs": "Raspberry Pi 4 Model B, 2 GB",
    "specs": {
-    "code": "RPI402"
+    "code": "RPI402",
+    "ram": "2 GB",
+    "cpu": "BCM2711, 1.8 GHz"
    },
    "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland CZ",
+     "url": "https://botland.cz/moduly-a-sady-raspberry-pi-4b/28652-raspberry-pi-4-model-b-wifi-dualband-bluetooth-2gb-ram-18ghz-verze-s-dualni-ram.html",
+     "price": 1840,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (from an incoming delivery)",
+     "eta_days": [
+      2,
+      6
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    },
     {
      "id": "rpishop",
      "supplier": "rpishop",

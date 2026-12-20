@@ -32,7 +32,6 @@ test('status reads the existing stages: so101 plan + S3 sim + guide, svrn arena 
   assert.equal(by('svrn').sim, 'arena');
   assert.equal(by('svrn').plan, true);
   assert.equal(by('vert150').sim, 'arena');
-  assert.equal(by('vert150').components, false);
   const c = by('so101').component_map;
   assert.ok(c.rows > 0 && c.buyable_rows <= c.rows && c.verified_rows <= c.buyable_rows);
   assert.ok(c.verified_share >= 0 && c.verified_share <= 1);
@@ -63,7 +62,7 @@ test('gate: a robot new in _order.json needs a component map; a dropped robot mu
   const s = computeStatus(ROOT);
   const base = raiseBaseline(s, {});
   const more = clone(s);
-  more.robots.push({ ...clone(s.robots.find(r => r.id === 'vert150')), id: 'newbot' });
+  more.robots.push({ ...clone(s.robots.find(r => r.id === 'vert150')), id: 'newbot', components: false });
   assert.ok(checkRegression(more, base).some(x => /newbot: new robot without a component map/.test(x)));
   more.robots.at(-1).components = true;
   assert.deepEqual(checkRegression(more, base), []);

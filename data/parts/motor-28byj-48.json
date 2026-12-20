@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "motor-28byj-48",
+ "name": "Geared stepper motor 28BYJ-48, 5 V (unipolar)",
+ "name_cs": "Převodový krokový motor 28BYJ-48, 5 V (unipolární)",
+ "specs": {
+  "voltage": "5 V",
+  "type": "unipolar, geared"
+ },
+ "sources": [
+  {
+   "id": "taulab",
+   "supplier": "taulab",
+   "label": "TauLab",
+   "url": "https://taulab.eu/openflexure/9-stepper-motor.html",
+   "price": 3.5,
+   "currency": "GBP",
+   "per": 1,
+   "stock": "In stock (40 pcs)",
+   "eta_days": [
+    5,
+    15
+   ],
+   "checked": "2026-10-21",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price on the page is without tax; Czech import VAT applies (see the shop note).",
+   "note_cs": "Cena na stránce je bez daně; připočtěte českou dovozní DPH (viz poznámka k obchodu)."
+  }
+ ]
+}

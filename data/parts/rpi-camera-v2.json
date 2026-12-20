@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "rpi-camera-v2",
+ "name": "Raspberry Pi Camera Module 2 (8 MP, IMX219), original",
+ "name_cs": "Raspberry Pi Camera Module 2 (8 MP, IMX219), originální",
+ "specs": {
+  "sensor": "Sony IMX219, 8 MP"
+ },
+ "constraints": [
+  "OpenFlexure is designed around the original Camera Module 2: clones with another board size may not fit the camera mount."
+ ],
+ "sources": [
+  {
+   "id": "rs_cz",
+   "supplier": "rs_cz",
+   "label": "RS Components CZ",
+   "url": "https://cz.rs-online.com/web/p/kamery-raspberry-pi/9132664",
+   "price": 527.95,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "Temporarily sold out; the page said shipping resumes 9 Dec 2026",
+   "eta_days": [
+    1,
+    5
+   ],
+   "checked": "2026-10-26",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

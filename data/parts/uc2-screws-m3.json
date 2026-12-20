@@ -1,0 +1,26 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "uc2-screws-m3",
+ "name": "UC2 screws (estimate): M3 × 12 DIN 912 ×56, M3 × 8 DIN 912 ×7, M3 × 30 + nut, non-magnetic",
+ "name_cs": "Šrouby UC2 (odhad): M3 × 12 DIN 912 ×56, M3 × 8 DIN 912 ×7, M3 × 30 + matice, nemagnetické",
+ "sources": [
+  {
+   "id": "aliexpress",
+   "supplier": "aliexpress",
+   "label": "AliExpress (search, estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 6,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate; any hardware store has DIN 912 M3 screws. The M3 × 30 and its nut must be non-magnetic (stainless A2 or brass).",
+   "note_cs": "Náš odhad; šrouby M3 DIN 912 má každé železářství. M3 × 30 a matice musí být nemagnetické (nerez A2 nebo mosaz)."
+  }
+ ]
+}
