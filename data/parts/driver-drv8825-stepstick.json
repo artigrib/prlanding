@@ -1,0 +1,29 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "driver-drv8825-stepstick",
+ "name": "Stepper driver DRV8825 StepStick (up to 1/32 microstepping)",
+ "name_cs": "Driver krokového motoru DRV8825 StepStick (mikrokrokování až 1/32)",
+ "specs": {
+  "microstepping": "up to 1/32",
+  "format": "StepStick (fits the CNC Shield)"
+ },
+ "sources": [
+  {
+   "id": "botland_cz",
+   "supplier": "botland_cz",
+   "label": "Botland CZ",
+   "url": "https://botland.cz/stepstick-ovladace-pro-krokove-motory/3739-ovladac-krokoveho-motoru-drv8825-stepstick-5904422332174.html",
+   "price": 107,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "Listed in stock",
+   "eta_days": [
+    2,
+    6
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

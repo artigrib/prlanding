@@ -1,0 +1,29 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "raspberry-pi-pico-h",
+ "name": "Raspberry Pi Pico H (RP2040, with headers)",
+ "name_cs": "Raspberry Pi Pico H (RP2040, s konektory)",
+ "specs": {
+  "mcu": "RP2040",
+  "headers": "soldered"
+ },
+ "sources": [
+  {
+   "id": "botland_cz",
+   "supplier": "botland_cz",
+   "label": "Botland CZ",
+   "url": "https://botland.cz/moduly-a-soupravy-pro-raspberry-pi-pico/21573-raspberry-pi-pico-h-rp2040-arm-cortex-m0-s-konektory-5056561803180.html",
+   "price": 140,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (from an incoming delivery)",
+   "eta_days": [
+    2,
+    6
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

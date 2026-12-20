@@ -1,0 +1,26 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "vert150-fasteners",
+ "name": "Screws M2, heat-set inserts, weapon nut (set, estimate)",
+ "name_cs": "Šrouby M2, zalisovací matice, matice zbraně (sada, odhad)",
+ "sources": [
+  {
+   "id": "fls",
+   "supplier": "fls",
+   "label": "FLS Battlebots (fasteners)",
+   "url": "https://www.flsbattlebots.cz/en/kategorie-produktu/components/fasteners",
+   "price": 3.0,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    2,
+    4
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate for a set of M2 screws and inserts; check the counts in the original files.",
+   "note_cs": "Náš odhad pro sadu šroubů M2 a zalisovacích matic; počty ověřte v původních souborech."
+  }
+ ]
+}

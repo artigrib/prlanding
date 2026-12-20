@@ -1,0 +1,600 @@
+{
+ "meta": {
+  "robot": "stackchan",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "source": "Parts from the project's case guide (case/README.md). Botland.cz, Botland and AMPUL listings opened 2026-11-12 / 2026-12-18. We are not a seller: users buy directly from suppliers.",
+  "license": {
+   "hw": "Apache-2.0",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/stack-chan/stack-chan"
+   ]
+  },
+  "project": {
+   "name": "Stack-chan",
+   "author": "Shinya Ishikawa (meganetaaan) a komunita",
+   "url": "https://github.com/stack-chan/stack-chan",
+   "licence": "Apache-2.0 (per the repository; not re-checked for the case files)"
+  }
+ },
+ "suppliers": {
+  "botland_cz": {
+   "name": "Botland CZ",
+   "country": "PL (CZ shop)",
+   "url": "https://botland.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    3.1,
+    6.7
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "From 75 CZK (Balík Do balíkovny, 2–4 days) to 162 CZK (cash on delivery); free from 2 000 CZK. Prices in CZK with Czech VAT; sells to private customers.",
+   "shipping_note_cs": "Od 75 Kč (Balík Do balíkovny, 2–4 dny) do 162 Kč (dobírka); od 2 000 Kč zdarma. Ceny v Kč s českou DPH; prodává i soukromým zákazníkům.",
+   "shipping_source": {
+    "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    6
+   ]
+  },
+  "ampul": {
+   "name": "AMPUL (Šumperk)",
+   "country": "CZ",
+   "url": "https://ampul.eu/",
+   "vat": "cz",
+   "shipping_eur": [
+    2.05,
+    3.69
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "GLS parcel locker from 2.05 €, home delivery from 3.69 € (prices on the product page, without VAT).",
+   "shipping_note_cs": "GLS do výdejního boxu od 2,05 €, na adresu od 3,69 € (ceny na stránce produktu, bez DPH).",
+   "shipping_source": {
+    "url": "https://ampul.eu/en/battery/3182-li-pol-battery-400mah-37v-582728",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "jlcpcb": {
+   "name": "JLCPCB (PCB fabrication)",
+   "country": "CN",
+   "url": "https://jlcpcb.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    5,
+    25
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    10,
+    25
+   ],
+   "shipping_note": "Our estimate: price depends on the shipping method chosen at checkout.",
+   "shipping_note_cs": "Náš odhad: cena závisí na způsobu dopravy zvoleném v pokladně."
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [
+   "M5Stack: Core Basic, Gray, Go or Fire fit the v0 case; the firmware also supports Core2 and CoreS3.",
+   "Two servos of one kind: SG90 (PWM) or serial RS30X / SCS0009 (TTL version).",
+   "Battery: 3.7 V single cell with a PH 2.0 2-pin plug; the project tested 400 and 640 mAh packs."
+  ],
+  "rules_cs": [
+   "M5Stack: do pouzdra v0 se hodí Core Basic, Gray, Go nebo Fire; firmware podporuje i Core2 a CoreS3.",
+   "Dvě serva jednoho druhu: SG90 (PWM), nebo sériová RS30X / SCS0009 (verze TTL).",
+   "Akumulátor: jeden článek 3,7 V s konektorem PH 2,0 se 2 piny; projekt zkoušel 400 a 640 mAh."
+  ],
+  "how_to_verify": [
+   "SG90: 180° (not the 360° continuous version).",
+   "Battery: check polarity of the plug against the board before connecting."
+  ],
+  "how_to_verify_cs": [
+   "SG90: 180° (ne verze 360° s plynulou rotací).",
+   "Akumulátor: před připojením porovnejte polaritu konektoru s deskou."
+  ]
+ },
+ "configs": {
+  "basic": {
+   "name": "Core Basic + SG90",
+   "name_cs": "Core Basic + SG90",
+   "print_units": 1,
+   "print_grams": 40,
+   "lines": [
+    {
+     "component": "stackchan.m5",
+     "qty": 1,
+     "source": "botland_cz"
+    },
+    {
+     "component": "stackchan.servo",
+     "qty": 2,
+     "source": "botland_cz"
+    },
+    {
+     "component": "stackchan.board",
+     "qty": 1,
+     "source": "jlcpcb"
+    },
+    {
+     "component": "stackchan.batt",
+     "qty": 1,
+     "source": "ampul"
+    },
+    {
+     "component": "stackchan.screws",
+     "qty": 1,
+     "source": "botland_cz"
+    }
+   ],
+   "desc": "The configuration of the original case guide.",
+   "desc_cs": "Sestava podle původního návodu k pouzdru."
+  },
+  "core2": {
+   "name": "Core2 + SG90",
+   "name_cs": "Core2 + SG90",
+   "print_units": 1,
+   "print_grams": 40,
+   "lines": [
+    {
+     "component": "stackchan.m5_core2",
+     "qty": 1,
+     "source": "botland_cz"
+    },
+    {
+     "component": "stackchan.servo",
+     "qty": 2,
+     "source": "botland_cz"
+    },
+    {
+     "component": "stackchan.board",
+     "qty": 1,
+     "source": "jlcpcb"
+    },
+    {
+     "component": "stackchan.batt",
+     "qty": 1,
+     "source": "ampul"
+    },
+    {
+     "component": "stackchan.screws",
+     "qty": 1,
+     "source": "botland_cz"
+    }
+   ],
+   "desc": "Touch screen and microphone; check that your case version fits the Core2.",
+   "desc_cs": "Dotykový displej a mikrofon; ověřte, že vaše verze pouzdra Core2 pojme."
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://github.com/stack-chan/stack-chan/blob/dev/v1.0/case/README.md",
+   "note": "Shell, feet, bracket and battery backpack; the grams are our estimate (the guide gives none).",
+   "note_cs": "Skořepina, nohy, držák a batoh na baterii; gramáž je náš odhad (návod ji neuvádí)."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    10,
+    25
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 robot (estimate)",
+   "line_name_cs": "Tištěné díly, 1 robot (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "drivers",
+   "name": "Small Phillips screwdriver for M2",
+   "name_cs": "Malý křížový šroubovák na M2",
+   "required": true
+  },
+  {
+   "id": "solder",
+   "name": "Soldering iron (only if the battery needs a plug)",
+   "name_cs": "Páječka (jen pokud je třeba osadit konektor baterie)",
+   "required": false
+  },
+  {
+   "id": "usbc",
+   "name": "USB-C cable and a computer to flash the firmware",
+   "name_cs": "Kabel USB-C a počítač na nahrání firmwaru",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer (PLA)",
+   "name_cs": "3D tiskárna (PLA)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "tools_note": "Firmware from the Stack-chan repository (Moddable SDK) or one of the community builds.",
+ "tools_note_cs": "Firmware z repozitáře Stack-chan (Moddable SDK) nebo některá z komunitních verzí.",
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://github.com/stack-chan/stack-chan/blob/dev/v1.0/case/README.md",
+   "en": "https://github.com/stack-chan/stack-chan/blob/dev/v1.0/case/README.md"
+  },
+  "guide_label": "Stack-chan case guide (GitHub)",
+  "printer_h_per_unit": 4,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     0.3,
+     0.5
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Board, servos and battery",
+    "name_cs": "Deska, serva a baterie",
+    "h": [
+     0.5,
+     1.5
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Assembling the case",
+    "name_cs": "Sestavení pouzdra",
+    "h": [
+     0.5,
+     1
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Flashing the firmware, servo test",
+    "name_cs": "Nahrání firmwaru, test serv",
+    "h": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "m5",
+   "name": "M5Stack core module",
+   "name_cs": "Modul M5Stack",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/stack-chan/stack-chan",
+    "label": "Stack-chan repository",
+    "label_cs": "repozitář Stack-chan"
+   }
+  },
+  {
+   "id": "board",
+   "name": "Servo board",
+   "name_cs": "Deska pro serva",
+   "needed_for_wizard": true,
+   "components": [
+    "stackchan.board"
+   ],
+   "link": {
+    "url": "https://github.com/stack-chan/stack-chan/blob/dev/v1.0/case/README.md",
+    "label": "case guide",
+    "label_cs": "návod k pouzdru"
+   }
+  },
+  {
+   "id": "servos",
+   "name": "2× SG90 servos",
+   "name_cs": "2× servo SG90",
+   "needed_for_wizard": true,
+   "components": [
+    "stackchan.servo"
+   ],
+   "link": {
+    "url": "https://github.com/stack-chan/stack-chan/blob/dev/v1.0/case/README.md",
+    "label": "case guide",
+    "label_cs": "návod k pouzdru"
+   }
+  },
+  {
+   "id": "small",
+   "name": "Battery and screws",
+   "name_cs": "Baterie a šrouby",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://github.com/stack-chan/stack-chan/blob/dev/v1.0/case/README.md",
+    "label": "case guide",
+    "label_cs": "návod k pouzdru"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "board",
+   "level": "verify",
+   "title": "The servo board has no shop",
+   "title_cs": "Desku pro serva nikdo neprodává",
+   "text": "The project publishes the servo board as files to be fabricated (e.g. at JLCPCB); its schematics page says the Gerber, BOM and placement files are still being added. The board price in this plan is our estimate.",
+   "text_cs": "Projekt zveřejňuje desku pro serva jako soubory k výrobě (např. u JLCPCB); stránka se schématy uvádí, že soubory Gerber, BOM a osazovací soubor teprve doplňuje. Cena desky je v plánu náš odhad.",
+   "sources": [
+    {
+     "label": "Stack-chan schematics",
+     "url": "https://github.com/stack-chan/stack-chan/blob/dev/v1.0/schematics/README.md",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "screws",
+   "level": "info",
+   "title": "Two screw sizes are not in the screw set",
+   "title_cs": "Dvě velikosti šroubů v sadě nejsou",
+   "text": "The set covers the 4× M2 × 4. The 2× M2 × 8 (feet and shell) and the optional 2× M3 × 15 come from a hardware store.",
+   "text_cs": "Sada pokryje 4× M2 × 4. Šrouby 2× M2 × 8 (nohy a skořepina) a volitelné 2× M3 × 15 kupte v železářství."
+  }
+ ],
+ "components": [
+  {
+   "id": "stackchan.m5",
+   "name": "M5Stack Core Basic V2.7 (ESP32)",
+   "name_cs": "M5Stack Core Basic V2.7 (ESP32)",
+   "specs": {
+    "mcu": "ESP32",
+    "display": "2.0″ 320 × 240",
+    "sku": "M5Stack K001-V27"
+   },
+   "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland CZ",
+     "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+     "price": 1078,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (from an incoming delivery)",
+     "eta_days": [
+      2,
+      6
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Brain, face display and speaker",
+   "role_cs": "Řízení, displej s tváří a reproduktor",
+   "part": "m5stack-core-basic"
+  },
+  {
+   "id": "stackchan.m5_core2",
+   "name": "M5Stack Core2 v1.3 (ESP32, touch screen)",
+   "name_cs": "M5Stack Core2 v1.3 (ESP32, dotykový displej)",
+   "specs": {
+    "mcu": "ESP32-D0WDQ6-V3",
+    "display": "2.0 in touch",
+    "sku": "M5Stack K010-V13"
+   },
+   "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland CZ",
+     "url": "https://botland.cz/core-serie/28723-m5stack-core2-v13-vyvojovy-modul-esp32-m5stack-k010-v13-6972934176387.html",
+     "price": 1186,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (from an incoming delivery)",
+     "eta_days": [
+      2,
+      6
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Brain with touch screen and microphone",
+   "role_cs": "Řízení s dotykovým displejem a mikrofonem",
+   "part": "m5stack-core2"
+  },
+  {
+   "id": "stackchan.servo",
+   "name": "TowerPro SG90 micro servo, 180°",
+   "name_cs": "Mikroservo TowerPro SG90, 180°",
+   "specs": {
+    "voltage": "4.0–6.0 V",
+    "torque": "1.8 kg·cm at 4.8 V",
+    "range": "0–180°"
+   },
+   "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland CZ",
+     "url": "https://botland.cz/mikro-serva/24405-towerpro-sg90-micro-digitalni-servo.html",
+     "price": 218,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      2,
+      6
+     ],
+     "checked": "2026-11-12",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Motion",
+   "role": "Head pan and tilt",
+   "role_cs": "Natáčení a kývání hlavy",
+   "part": "servo-sg90"
+  },
+  {
+   "id": "stackchan.board",
+   "name": "Stack-chan servo board (PCB, fabricated from the project files)",
+   "name_cs": "Deska Stack-chan pro serva (DPS vyrobená podle souborů projektu)",
+   "specs": {
+    "servos": "2× PWM (SG90) or 2× serial (RS30X / SCS0009)",
+    "board": "v0.2.1 for the v0 case"
+   },
+   "sources": [
+    {
+     "id": "jlcpcb",
+     "supplier": "jlcpcb",
+     "label": "JLCPCB (PCB + SMD assembly, 5 boards)",
+     "url": "https://jlcpcb.com/",
+     "price": 25,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate for the smallest order with SMD assembly; the project says Gerber, BOM and CPL files are being added. Upload them for a quote.",
+     "note_cs": "Náš odhad pro nejmenší objednávku s osazením SMD; projekt uvádí, že soubory Gerber, BOM a CPL doplňuje. Nahrajte je a nechte si spočítat cenu."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Servo power and signals from the M5Stack bus",
+   "role_cs": "Napájení a signály serv ze sběrnice M5Stack",
+   "part": "stackchan-servo-board"
+  },
+  {
+   "id": "stackchan.batt",
+   "name": "Li-Pol battery 3.7 V 400 mAh, with protection",
+   "name_cs": "Akumulátor Li-Pol 3,7 V 400 mAh s ochranou",
+   "specs": {
+    "voltage": "3.7 V",
+    "capacity": "400 mAh",
+    "size": "28 × 27 × 5.8 mm, 8 g"
+   },
+   "sources": [
+    {
+     "id": "ampul",
+     "supplier": "ampul",
+     "label": "AMPUL",
+     "url": "https://ampul.eu/en/battery/3182-li-pol-battery-400mah-37v-582728",
+     "price": 5.82,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      2,
+      5
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "The page shows 4.81 € without VAT (5.82 € with 21 % VAT). Its text says JST-2P, its data sheet says no connector: Stack-chan needs a PH 2.0 2-pin plug, so be ready to fit one.",
+     "note_cs": "Stránka uvádí 4,81 € bez DPH (5,82 € s 21% DPH). Text zmiňuje JST-2P, datový list žádný konektor: Stack-chan potřebuje konektor PH 2,0 se 2 piny, počítejte s jeho osazením."
+    }
+   ],
+   "group": "Power",
+   "role": "Battery in the backpack",
+   "role_cs": "Baterie v batohu",
+   "part": "lipo-1s-400mah"
+  },
+  {
+   "id": "stackchan.screws",
+   "name": "Screw set M2 / M2.5 / M3, 350 pcs",
+   "name_cs": "Sada šroubů M2 / M2,5 / M3, 350 ks",
+   "specs": {
+    "m2": "4 / 5 / 6 mm, 20 each",
+    "m2_5": "4 / 5 / 6 / 7 mm",
+    "m3": "4 / 5 / 6 / 7 mm",
+    "nuts": "M2 ×50, M2.5 ×40, M3 ×40"
+   },
+   "constraints": [
+    "No M2 × 8 or M3 × 15 in the set."
+   ],
+   "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland CZ",
+     "url": "https://botland.cz/srouby-a-matice/23458-sada-sroubu-m2-m25-m3-350-ks-5904257801913.html",
+     "price": 178,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      2,
+      6
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Board and case screws",
+   "role_cs": "Šrouby desky a pouzdra",
+   "part": "screw-set-m2-m3-350"
+  }
+ ]
+}

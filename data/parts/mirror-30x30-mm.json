@@ -1,0 +1,26 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "mirror-30x30-mm",
+ "name": "Small mirror tiles 30 × 30 mm (self-adhesive, pack)",
+ "name_cs": "Malá zrcátka 30 × 30 mm (samolepicí, balení)",
+ "sources": [
+  {
+   "id": "aliexpress",
+   "supplier": "aliexpress",
+   "label": "AliExpress (search, estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 4,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate for a pack; craft-shop mirror mosaic tiles work (the guide uses Rayher mosaic mirrors).",
+   "note_cs": "Náš odhad za balení; poslouží zrcadlová mozaika z hobby obchodu (návod používá mozaiku Rayher)."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "driver-tmc2209",
+ "name": "Stepper driver TMC2209 (StepStick)",
+ "name_cs": "Driver krokového motoru TMC2209 (StepStick)",
+ "specs": {
+  "microstepping": "up to 1/256",
+  "interface": "STEP/DIR, UART"
+ },
+ "sources": [
+  {
+   "id": "aliexpress",
+   "supplier": "aliexpress",
+   "label": "AliExpress (search, estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 4,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate; no Czech shop we checked had TMC2209 in stock.",
+   "note_cs": "Náš odhad; žádný český obchod, který jsme prošli, neměl TMC2209 skladem."
+  }
+ ]
+}
