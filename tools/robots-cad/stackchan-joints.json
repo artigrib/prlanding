@@ -1,0 +1,48 @@
+{
+  "id": "stackchan",
+  "level": "S1",
+  "name": { "cs": "Stack-chan", "en": "Stack-chan" },
+  "source": {
+    "title": "Stack-chan case v0 for SG90 servos",
+    "url": "https://github.com/stack-chan/stack-chan",
+    "commit": "825f0eca61d20d07409923d1154d576ff9f1c035",
+    "authors": "Shinya Ishikawa (meganetaaan) and the Stack-chan contributors",
+    "license": "Apache-2.0",
+    "license_file": "LICENSE",
+    "modified": "2026-12-18",
+    "files": [
+      "case/case_SG90/shell_SG90.step",
+      { "file": "case/case_SG90/bracket_SG90.step", "translate": [0, 22.23, -24.6] },
+      { "file": "case/case_SG90/feet_SG90.step", "translate": [-0.7, 27.2, -39.6] }
+    ],
+    "up": "z", "units": "mm", "yaw": 0,
+    "changes": "the authors publish the shell, bracket and feet as separate parts; we placed the bracket by its tilt pin in the shell's side hole and the feet under the pan servo following the authors' assembly photos (case/README.md), so the positions may differ slightly from theirs; the M5Stack module on the front is a simplified box stand-in, the servos, board, battery backpack and screws are not modelled"
+  },
+  "materials": [],
+  "default": "print",
+  "links": [
+    { "name": "feet", "parts": ["feet_SG90"], "faces": 1500 },
+    { "name": "bracket", "parts": ["bracket_SG90"], "faces": 2500 },
+    { "name": "head", "parts": ["shell_SG90"], "faces": 5000 }
+  ],
+  "primitives": [
+    { "name": "m5stack", "link": "head", "type": "box", "center": [0, -8.5, 0], "size": [54, 17, 54], "material": "accent", "mass": 0.1 }
+  ],
+  "joints": [
+    {
+      "name": "pan", "parent": "feet", "child": "bracket", "type": "hinge",
+      "axis": [0, 0, 1], "pos": [-0.7, 27.2, -27.4],
+      "range": [-80, 80], "home": 0,
+      "label": { "cs": "Otáčení hlavy", "en": "Head pan" }, "group": "head"
+    },
+    {
+      "name": "tilt", "parent": "bracket", "child": "head", "type": "hinge",
+      "axis": [-1, 0, 0], "pos": [0, 17.5, 3.5],
+      "range": [-25, 10], "home": 0,
+      "label": { "cs": "Náklon hlavy", "en": "Head tilt" }, "group": "head"
+    }
+  ],
+  "groups": [{ "id": "head", "label": { "cs": "Hlava", "en": "Head" } }],
+  "view": { "target": [0, 0, 0.045], "distance": 0.32, "azimuth": 35, "elevation": 18 },
+  "mesh": { "faces": 3000, "tol": 0.1, "ang": 0.3 }
+}

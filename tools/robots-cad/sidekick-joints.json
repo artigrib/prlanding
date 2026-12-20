@@ -1,0 +1,74 @@
+{
+  "id": "sidekick",
+  "level": "S1",
+  "name": { "cs": "Sidekick – dávkovací robot", "en": "Sidekick liquid handler" },
+  "source": {
+    "title": "Sidekick: a low-cost open-source 3D printed liquid dispensing robot",
+    "url": "https://github.com/rodolfokeesey/Liquid-Handler",
+    "commit": "f799c0fc02f25e881068667a643e6f726c8fddff",
+    "authors": "Rodolfo Keesey, Robert LeSuer, Joshua Schrier",
+    "license": "CERN-OHL-S-2.0",
+    "license_url": "https://ohwr.org/cern_ohl_s_v2.txt",
+    "license_file": "license.txt",
+    "modified": "2026-12-18",
+    "files": [
+      "3D_Assets/MainBody/Base.step", "3D_Assets/MainBody/PCB Tray.step",
+      "3D_Assets/MainBody/Button Housing.step", "3D_Assets/MainBody/Button Housing Front.step",
+      "3D_Assets/MotorMounts/Lower Motor Mount.step", "3D_Assets/MotorMounts/Upper Motor Mount.step",
+      "3D_Assets/MotorMounts/Motor Cap.step",
+      "3D_Assets/MotorMounts/Front Switch Mount.step", "3D_Assets/MotorMounts/Rear Switch Mount.step",
+      "3D_Assets/Pumps/Pump Mount.step", "3D_Assets/Pumps/Front Adapter Clamp.step", "3D_Assets/Pumps/Rear Adapter Clamp.step",
+      "3D_Assets/96WellTrayHolder_Reservoir/96 Well Holder.step",
+      "3D_Assets/Armature/Arm One.step", "3D_Assets/Armature/Arm Two.step",
+      "3D_Assets/Armature/Arm Three.step", "3D_Assets/Armature/Arm Four.step"
+    ],
+    "up": "z", "units": "mm", "yaw": 0,
+    "notice": [
+      "Copyright Rodolfo Keesey 2022.",
+      "This source describes Open Hardware and is licensed under the CERN-OHL-S v2.",
+      "This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY,",
+      "SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.",
+      "Upstream source location: https://github.com/rodolfokeesey/Liquid-Handler",
+      "Source location of this modified model: https://github.com/artigrib/prlanding/tree/main/sim/models/sidekick",
+      "(built with tools/robots-cad/cad2mjcf.py and tools/robots-cad/sidekick-joints.json in the same repository).",
+      "Described in R. Keesey, R. LeSuer, J. Schrier, HardwareX 12, e00319 (2022), doi:10.1016/j.ohx.2022.e00319."
+    ],
+    "changes": "parts kept in the positions of the authors' per-part STEP files; the feet (only one of eight is placed in the files), the unvalidated motor cap variant and the 50 ml tube holder left out; motors, pumps, tubing, circuit board and screws are not modelled; joint ranges from the authors' well-plate angle table (Pico_Snapshot/kinematicsfunctions.py)"
+  },
+  "links": [
+    { "name": "base", "parts": ["^Base", "PCB Tray", "Button Housing", "Motor Mount", "^Motor Cap", "Switch Mount", "Pump Mount", "Adapter Clamp", "96 Well"], "faces": 20000 },
+    { "name": "arm_one", "parts": ["Arm One"], "faces": 800 },
+    { "name": "arm_two", "parts": ["Arm Two"], "faces": 800 },
+    { "name": "arm_three", "parts": ["Arm Three"], "faces": 800 },
+    { "name": "arm_four", "parts": ["Arm Four"], "faces": 1500 }
+  ],
+  "joints": [
+    {
+      "name": "swing", "parent": "base", "child": "arm_one", "type": "hinge",
+      "axis": [0, 0, 1], "pos": [-843, 270, -10],
+      "range": [-75, 35], "home": 0,
+      "label": { "cs": "Otočení ramene (motor 1)", "en": "Arm swing (motor 1)" }, "group": "arm"
+    },
+    {
+      "name": "spread", "parent": "arm_one", "child": "arm_two", "type": "hinge",
+      "axis": [0, 0, 1], "pos": [-843, 270, -10],
+      "range": [-55, 25], "home": 0,
+      "label": { "cs": "Rozevření ramene (motor 2 proti 1)", "en": "Arm spread (motor 2 vs 1)" }, "group": "arm"
+    },
+    {
+      "name": "link_three", "parent": "arm_two", "child": "arm_three", "type": "hinge",
+      "axis": [0, 0, 1], "pos": [-873, 270, -10], "range": [-35, 65], "home": 0,
+      "follow": { "joint": "spread", "ratio": -1, "offset": 0 },
+      "label": { "cs": "Táhlo", "en": "Link" }
+    },
+    {
+      "name": "link_four", "parent": "arm_one", "child": "arm_four", "type": "hinge",
+      "axis": [0, 0, 1], "pos": [-843, 340, -10], "range": [-65, 35], "home": 0,
+      "follow": { "joint": "spread", "ratio": 1, "offset": 0 },
+      "label": { "cs": "Výložník", "en": "Boom" }
+    }
+  ],
+  "groups": [{ "id": "arm", "label": { "cs": "Rameno", "en": "Arm" } }],
+  "view": { "target": [0, 0, 0.06], "distance": 0.55, "azimuth": 60, "elevation": 35 },
+  "mesh": { "faces": 3000, "tol": 0.15, "ang": 0.4 }
+}

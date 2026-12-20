@@ -1,0 +1,210 @@
+{
+  "id": "uc2",
+  "level": "S1",
+  "name": {
+    "cs": "UC2 – mikroskop pro chytrý telefon",
+    "en": "UC2 smartphone microscope"
+  },
+  "source": {
+    "title": "openUC2 UC2-GIT, simple smartphone microscope (mechanical version)",
+    "url": "https://github.com/openUC2/UC2-GIT",
+    "commit": "afc9de36f27d5a387e6b9ef1d85ae0cf33b4d3d6",
+    "authors": "Benedict Diederich, René Lachmann, Barbora Marsikova, Xavier Uwurukundo, Rainer Heintzmann, Haoran Wang (openUC2)",
+    "license": "CERN-OHL-1.2",
+    "license_url": "https://github.com/openUC2/UC2-GIT/blob/afc9de36f27d5a387e6b9ef1d85ae0cf33b4d3d6/License.md",
+    "license_file": "License.md",
+    "modified": "2026-12-18",
+    "files": [
+      "baseplate_4x1.stl",
+      "baseplate_puzzle_top.stl",
+      "mod_eyepiece_cube.stl",
+      "mod_eyepiece_insert.stl",
+      "mod_eyepiece_lid.stl",
+      "mod_mirror_1_cube.stl",
+      "mod_mirror_1_insert.stl",
+      "mod_mirror_1_lid.stl",
+      "mod_mirror_2_cube.stl",
+      "mod_mirror_2_insert.stl",
+      "mod_mirror_2_lid.stl",
+      "mod_sample_clamp.stl",
+      "mod_sample_cube.stl",
+      "mod_sample_insert.stl",
+      "mod_sample_lid.stl",
+      "mod_support_1_cube.stl",
+      "mod_support_1_lid.stl",
+      "mod_support_2_cube.stl",
+      "mod_support_2_lid.stl",
+      "mod_zstage_cube.stl",
+      "mod_zstage_gear.stl",
+      "mod_zstage_insert.stl",
+      "mod_zstage_lid.stl",
+      "mod_zstage_objective_mount.stl",
+      "smartphone_holder.stl"
+    ],
+    "up": "z",
+    "units": "mm",
+    "yaw": 0,
+    "notice": [
+      "Hardware licensed under the CERN Open Hardware Licence v1.2 (CERN-OHL-1.2).",
+      "This documentation is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY,",
+      "SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN OHL v1.2 for applicable conditions.",
+      "Input files: the authors' UC2 v2 STL files (TheBOX/SimpleBOX/BUILD_ME/STL) placed into the assembly by",
+      "tools/lab-cad/uc2_glb.py --stl (one STL per placed part, named after its node) in https://github.com/artigrib/prlanding."
+    ],
+    "changes": "arranged into the assembly following the authors' guide and photos (APPLICATIONS/APP_SIMPLE-Smartphone_Microscope/mechanical/Readme.md; the authors publish no assembled CAD); optics, magnets, screws and the phone are not modelled; the focus travel of the Z-stage flexure (+-1 mm) is our estimate, the gear ratio assumes the guide's M3 screw (0.5 mm per turn)"
+  },
+  "links": [
+    {
+      "name": "base",
+      "parts": [
+        "baseplate",
+        "mod_mirror",
+        "mod_support",
+        "mod_eyepiece",
+        "smartphone",
+        "mod_zstage_cube",
+        "mod_zstage_lid",
+        "mod_zstage_insert",
+        "mod_sample_cube",
+        "mod_sample_lid"
+      ],
+      "faces": 50000
+    },
+    {
+      "name": "objective_mount",
+      "parts": [
+        "mod_zstage_objective_mount"
+      ],
+      "faces": 800
+    },
+    {
+      "name": "gear",
+      "parts": [
+        "mod_zstage_gear"
+      ],
+      "faces": 800
+    },
+    {
+      "name": "sample",
+      "parts": [
+        "mod_sample_insert",
+        "mod_sample_clamp"
+      ],
+      "faces": 1500
+    }
+  ],
+  "materials": [
+    [
+      "insert|objective_mount|gear|clamp",
+      "accent"
+    ]
+  ],
+  "default": "print",
+  "joints": [
+    {
+      "name": "sample",
+      "parent": "base",
+      "child": "sample",
+      "type": "slide",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "pos": {
+        "part": "mod_sample_insert",
+        "at": "center"
+      },
+      "range": [
+        0,
+        27
+      ],
+      "home": 0,
+      "label": {
+        "cs": "Držák vzorku v kostce (hrubé ostření)",
+        "en": "Sample holder in its cube (coarse focus)"
+      },
+      "group": "focus"
+    },
+    {
+      "name": "focus",
+      "parent": "base",
+      "child": "objective_mount",
+      "type": "slide",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "pos": {
+        "part": "mod_zstage_objective_mount",
+        "at": "center"
+      },
+      "range": [
+        -1,
+        1
+      ],
+      "home": 0,
+      "label": {
+        "cs": "Z-stolek objektivu (jemné ostření)",
+        "en": "Objective Z-stage (fine focus)"
+      },
+      "group": "focus"
+    },
+    {
+      "name": "focus_gear",
+      "parent": "base",
+      "child": "gear",
+      "type": "hinge",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "pos": {
+        "part": "mod_zstage_gear",
+        "at": "center"
+      },
+      "range": [
+        -760,
+        760
+      ],
+      "home": 0,
+      "follow": {
+        "joint": "focus",
+        "ratio": 12566.37,
+        "offset": 0
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "focus",
+      "label": {
+        "cs": "Ostření",
+        "en": "Focus"
+      }
+    }
+  ],
+  "view": {
+    "target": [
+      0,
+      0,
+      0.08
+    ],
+    "distance": 0.55,
+    "azimuth": 20,
+    "elevation": 20
+  },
+  "mesh": {
+    "faces": 3000,
+    "tol": 0.1,
+    "ang": 0.4
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE",
+      "accent": "#7A7A76"
+    }
+  }
+}
