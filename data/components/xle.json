@@ -1,0 +1,435 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "xle",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_usd_per_eur": 1.087,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
+  "source": "XLeRobot bill of materials (docs, read 2026-12-18); shop pages opened 2026-10-11 to 2026-12-18 (each source keeps its date). We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "Apache-2.0",
+   "sw": "Apache-2.0",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/Vector-Wangel/XLeRobot"
+   ]
+  },
+  "project": {
+   "name": "XLeRobot",
+   "author": "Gaotian Wang et al.",
+   "url": "https://github.com/Vector-Wangel/XLeRobot"
+  }
+ },
+ "suppliers": [
+  "eckstein",
+  "ikea_cz",
+  "alza",
+  "robotshop_eu",
+  "berrybase",
+  "waveshare",
+  "botland",
+  "hornbach",
+  "prusa",
+  "craftcloud",
+  "openelab",
+  "aliexpress",
+  "readme"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [
+   "All 17 servos are 12 V STS3215 (C018): 2 × 6 for the arms, 3 for the wheels, 2 for the head.",
+   "The arms run from the power station through USB-C → DC cables that must request 12 V."
+  ],
+  "rules_cs": [
+   "Všech 17 serv je STS3215 12 V (C018): 2 × 6 pro ruce, 3 pro kola, 2 pro hlavu.",
+   "Ruce jedou z nabíjecí stanice přes kabely USB-C → DC, které musí vyžádat 12 V."
+  ],
+  "how_to_verify": [
+   "Check C018 / 12 V on every servo label before assembly."
+  ],
+  "how_to_verify_cs": [
+   "Před montáží zkontrolujte na štítku každého serva C018 / 12 V."
+  ]
+ },
+ "configs": {
+  "basic": {
+   "name": "Basic (runs from your laptop)",
+   "name_cs": "Základ (řídí ho váš notebook)",
+   "print_units": 1,
+   "print_grams": 1500,
+   "lines": [
+    {
+     "component": "xle.servo",
+     "qty": 17,
+     "source": "eckstein"
+    },
+    {
+     "component": "xle.cart",
+     "qty": 1,
+     "source": "ikea_cz"
+    },
+    {
+     "component": "xle.power",
+     "qty": 1,
+     "source": "alza"
+    },
+    {
+     "component": "xle.wheel",
+     "qty": 3,
+     "source": "robotshop_eu"
+    },
+    {
+     "component": "xle.bus_board",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "xle.camera",
+     "qty": 3,
+     "source": "waveshare"
+    },
+    {
+     "component": "xle.wiring",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "xle.usb_c",
+     "qty": 2,
+     "source": "alza"
+    },
+    {
+     "component": "xle.clamps",
+     "qty": 4,
+     "source": "hornbach"
+    },
+    {
+     "component": "xle.screws",
+     "qty": 1,
+     "source": "hornbach"
+    }
+   ]
+  },
+  "pi": {
+   "name": "Basic + Raspberry Pi 5 on board",
+   "name_cs": "Základ + Raspberry Pi 5 na palubě",
+   "print_units": 1,
+   "print_grams": 1500,
+   "lines": [
+    {
+     "component": "xle.servo",
+     "qty": 17,
+     "source": "eckstein"
+    },
+    {
+     "component": "xle.cart",
+     "qty": 1,
+     "source": "ikea_cz"
+    },
+    {
+     "component": "xle.power",
+     "qty": 1,
+     "source": "alza"
+    },
+    {
+     "component": "xle.wheel",
+     "qty": 3,
+     "source": "robotshop_eu"
+    },
+    {
+     "component": "xle.bus_board",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "xle.camera",
+     "qty": 3,
+     "source": "waveshare"
+    },
+    {
+     "component": "xle.wiring",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "xle.usb_c",
+     "qty": 2,
+     "source": "alza"
+    },
+    {
+     "component": "xle.clamps",
+     "qty": 4,
+     "source": "hornbach"
+    },
+    {
+     "component": "xle.screws",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "xle.pi",
+     "qty": 1,
+     "source": "berrybase"
+    },
+    {
+     "component": "xle.sd",
+     "qty": 1,
+     "source": "berrybase"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://github.com/Vector-Wangel/XLeRobot",
+   "note": "Two SO-101 arms, base and head parts; grams are our estimate.",
+   "note_cs": "Dvě ruce SO-101, díly základny a hlavy; gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    90,
+    180
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, whole robot (estimate)",
+   "line_name_cs": "Tištěné díly, celý robot (odhad)",
+   "note": "No published price: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "screwdrivers",
+   "name": "Screwdriver set, hex keys, flush cutter",
+   "name_cs": "Sada šroubováků, imbusy, štípací kleště",
+   "required": true
+  },
+  {
+   "id": "pc",
+   "name": "Laptop with Python (LeRobot / XLeRobot code); a gamepad, Joy-Con or VR headset for teleoperation",
+   "name_cs": "Notebook s Pythonem (LeRobot / kód XLeRobot); gamepad, Joy-Con nebo VR brýle pro teleoperaci",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer, ≥ 220 × 220 mm bed (PLA)",
+   "name_cs": "3D tiskárna s podložkou ≥ 220 × 220 mm (PLA)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements; stages follow the XLeRobot docs.",
+  "guide": {
+   "cs": "https://xlerobot.readthedocs.io",
+   "en": "https://xlerobot.readthedocs.io"
+  },
+  "guide_label": "XLeRobot docs",
+  "printer_h_per_unit": 40,
+  "printer_status": "estimate",
+  "printer_note": "Our estimate; the project gives no total print time.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Before you build: servo labels and IDs",
+    "name_cs": "Před stavbou: štítky a ID serv",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     2,
+     3
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Two SO-101 arms",
+    "name_cs": "Dvě ruce SO-101",
+    "h": [
+     6,
+     10
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Cart, wheels, head, power",
+    "name_cs": "Vozík, kola, hlava, napájení",
+    "h": [
+     3,
+     5
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Software, calibration, teleoperation",
+    "name_cs": "Software, kalibrace, teleoperace",
+    "h": [
+     2,
+     4
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "17 servos 12 V",
+   "name_cs": "17 serv 12 V",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://xlerobot.readthedocs.io",
+    "label": "XLeRobot docs",
+    "label_cs": "dokumentace XLeRobot"
+   }
+  },
+  {
+   "id": "power",
+   "name": "Power station and cables",
+   "name_cs": "Nabíjecí stanice a kabely",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://xlerobot.readthedocs.io",
+    "label": "XLeRobot docs",
+    "label_cs": "dokumentace XLeRobot"
+   }
+  },
+  {
+   "id": "cart",
+   "name": "Cart, omni wheels, clamps",
+   "name_cs": "Vozík, omni kola, svěrky",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://xlerobot.readthedocs.io",
+    "label": "XLeRobot docs",
+    "label_cs": "dokumentace XLeRobot"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "no_leader",
+   "level": "info",
+   "title": "No leader arms",
+   "title_cs": "Bez leader rukou",
+   "text": "XLeRobot is driven with a keyboard, gamepad, Joy-Con or VR headset, so the BOM has no leader arms. Add two SO-101 leaders from our SO-101 plan if you want arm-to-arm teleoperation.",
+   "text_cs": "XLeRobot se ovládá klávesnicí, gamepadem, Joy-Conem nebo VR brýlemi, proto BOM nemá leader ruce. Pro teleoperaci rukou přidejte dva leadery z našeho plánu SO-101."
+  }
+ ],
+ "components": [
+  {
+   "id": "xle.servo",
+   "part": "feetech-sts3215-c018",
+   "group": "Servos",
+   "role": "Arms (2 × 6), wheels (3), head (2), all 12 V",
+   "role_cs": "Ruce (2 × 6), kola (3), hlava (2), vše 12 V"
+  },
+  {
+   "id": "xle.cart",
+   "part": "ikea-raskog-trolley",
+   "group": "Base",
+   "role": "Body of the robot",
+   "role_cs": "Tělo robota"
+  },
+  {
+   "id": "xle.power",
+   "part": "anker-solix-c300-dc",
+   "group": "Base",
+   "role": "Battery for servos and laptop",
+   "role_cs": "Baterie pro serva a notebook"
+  },
+  {
+   "id": "xle.wheel",
+   "part": "omni-wheel-100mm",
+   "group": "Base",
+   "role": "Three omni wheels",
+   "role_cs": "Tři omni kola"
+  },
+  {
+   "id": "xle.bus_board",
+   "part": "bus-servo-driver-board",
+   "group": "Electronics",
+   "role": "Two boards (left and right side)",
+   "role_cs": "Dvě desky (levá a pravá strana)"
+  },
+  {
+   "id": "xle.camera",
+   "part": "usb-camera-ov2735",
+   "group": "Electronics",
+   "role": "Two wrist cameras and a head camera (the project uses a Logitech C920 on the head)",
+   "role_cs": "Dvě kamery na zápěstí a kamera v hlavě (projekt používá v hlavě Logitech C920)"
+  },
+  {
+   "id": "xle.wiring",
+   "part": "xle-wiring",
+   "group": "Electronics",
+   "role": "Servo wires, 12 V cables, USB hub",
+   "role_cs": "Kabely serv, kabely 12 V, USB hub"
+  },
+  {
+   "id": "xle.usb_c",
+   "part": "usb-c-data-cable-1m",
+   "group": "Electronics",
+   "role": "Boards to the computer",
+   "role_cs": "Desky k počítači"
+  },
+  {
+   "id": "xle.clamps",
+   "part": "table-clamps",
+   "group": "Base",
+   "role": "Arm bases to the cart",
+   "role_cs": "Základny rukou k vozíku"
+  },
+  {
+   "id": "xle.screws",
+   "part": "screw-assortment-m2-m3-m4",
+   "group": "Base",
+   "role": "Screws and nuts",
+   "role_cs": "Šrouby a matice"
+  },
+  {
+   "id": "xle.pi",
+   "part": "raspberry-pi-5-4gb",
+   "group": "Electronics",
+   "role": "Optional on-board computer",
+   "role_cs": "Volitelný palubní počítač"
+  },
+  {
+   "id": "xle.sd",
+   "part": "microsd-32gb",
+   "group": "Electronics",
+   "role": "System card for the Pi",
+   "role_cs": "Systémová karta pro Pi"
+  }
+ ]
+}

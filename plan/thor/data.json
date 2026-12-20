@@ -1,0 +1,595 @@
+{
+ "meta": {
+  "robot": "thor",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_usd_per_eur": 1.087,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
+  "source": "Thor README, documentation site and Hackaday page (read 2026-12-18); the per-joint motor list is not machine-readable, see the note. Shop pages opened 2026-11-16 to 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CC-BY-SA-4.0",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/AngelLM/Thor"
+   ]
+  },
+  "project": {
+   "name": "Thor",
+   "author": "Ángel Larrañaga Muro (AngelLM)",
+   "url": "https://github.com/AngelLM/Thor"
+  }
+ },
+ "suppliers": {
+  "stepperonline": {
+   "name": "StepperOnline",
+   "country": "DE/CN",
+   "url": "https://www.omc-stepperonline.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    5,
+    15
+   ],
+   "shipping_status": "unverified",
+   "eta_days_estimate": [
+    3,
+    10
+   ],
+   "shipping_note": "Prices in USD. Choose the Germany warehouse (small surcharge per item, shown on the page) for EU delivery without customs; whether VAT is included is shown at checkout. In-stock items leave within 24 h.",
+   "shipping_note_cs": "Ceny v USD. Zvolte sklad v Německu (malý příplatek za kus, uvedený na stránce) pro doručení v EU bez cla; zda je v ceně DPH, ukáže pokladna. Zboží skladem odchází do 24 h."
+  },
+  "berrybase": {
+   "name": "BerryBase",
+   "country": "DE",
+   "url": "https://www.berrybase.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    6,
+    15
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    7
+   ],
+   "shipping_note": "Product pages say 'Prices incl. VAT plus shipping costs', free shipping from 200 €.",
+   "shipping_note_cs": "Stránky produktů uvádějí „ceny vč. DPH plus doprava“, doprava zdarma od 200 €."
+  },
+  "eckstein": {
+   "name": "Eckstein",
+   "country": "DE",
+   "url": "https://eckstein-shop.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "botland": {
+   "name": "Botland",
+   "country": "PL",
+   "url": "https://botland.store/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "GLS from 8.07 € (seen 2026-10-30)"
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [
+   "Thor drives 7 steppers from an Arduino Mega with the Thor Control PCB (up to 8 drivers); joints 2 and 3 use geared steppers and the last two joints smaller ones.",
+   "Use one driver type (A4988 or DRV8825) on the board and set the current limit for each motor."
+  ],
+  "rules_cs": [
+   "Thor pohání 7 krokových motorů z Arduina Mega s deskou Thor Control PCB (až 8 driverů); klouby 2 a 3 mají motory s převodem, poslední dva klouby menší motory.",
+   "Na desce použijte jeden typ driveru (A4988 nebo DRV8825) a každému motoru nastavte proudové omezení."
+  ],
+  "how_to_verify": [
+   "Compare motor sizes per joint with the BOM page on the Thor website before ordering."
+  ],
+  "how_to_verify_cs": [
+   "Před objednávkou porovnejte velikosti motorů pro jednotlivé klouby se stránkou BOM na webu Thor."
+  ]
+ },
+ "configs": {
+  "arm": {
+   "name": "Arm with gripper",
+   "name_cs": "Ruka s chapadlem",
+   "print_units": 1,
+   "print_grams": 2000,
+   "lines": [
+    {
+     "component": "thor.motor",
+     "qty": 7,
+     "source": "stepperonline"
+    },
+    {
+     "component": "thor.mega",
+     "qty": 1,
+     "source": "berrybase"
+    },
+    {
+     "component": "thor.driver",
+     "qty": 7,
+     "source": "berrybase"
+    },
+    {
+     "component": "thor.pcb",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "thor.psu",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "thor.mechanics",
+     "qty": 1,
+     "source": "botland"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://github.com/AngelLM/Thor",
+   "note": "Grams are our estimate.",
+   "note_cs": "Gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    80,
+    180
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, whole arm (estimate)",
+   "line_name_cs": "Tištěné díly, celá ruka (odhad)",
+   "note": "No published price: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering iron (Control PCB, sensor boards)",
+   "name_cs": "Páječka (Control PCB, desky snímačů)",
+   "required": true
+  },
+  {
+   "id": "hex",
+   "name": "Hex keys, screwdrivers, multimeter for driver current",
+   "name_cs": "Imbusy, šroubováky, multimetr na nastavení proudu driverů",
+   "required": true
+  },
+  {
+   "id": "pc",
+   "name": "Computer with Asgard or a G-code sender (GRBL / RRF)",
+   "name_cs": "Počítač s Asgardem nebo odesílačem G-kódu (GRBL / RRF)",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer (PLA)",
+   "name_cs": "3D tiskárna (PLA)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates, not measurements; stages follow the Thor documentation.",
+  "guide": {
+   "cs": "https://thor.angel-lm.com/documentation/",
+   "en": "https://thor.angel-lm.com/documentation/"
+  },
+  "guide_label": "Thor documentation",
+  "printer_h_per_unit": 80,
+  "printer_status": "estimate",
+  "printer_note": "Our estimate; the project gives no total print time.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Before you build: parts check",
+    "name_cs": "Před stavbou: kontrola dílů",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     2,
+     4
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Electronics: Control PCB, drivers, firmware",
+    "name_cs": "Elektronika: Control PCB, drivery, firmware",
+    "h": [
+     3,
+     6
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Mechanics: joints 1–6, belts, gripper",
+    "name_cs": "Mechanika: klouby 1–6, řemeny, chapadlo",
+    "h": [
+     10,
+     20
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Homing and first motion",
+    "name_cs": "Nulování a první pohyb",
+    "h": [
+     2,
+     4
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "motors",
+   "name": "7 stepper motors",
+   "name_cs": "7 krokových motorů",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://thor.angel-lm.com/documentation/bom/",
+    "label": "Thor BOM",
+    "label_cs": "BOM Thor"
+   }
+  },
+  {
+   "id": "electronics",
+   "name": "Arduino Mega, drivers, Control PCB, 12 V supply",
+   "name_cs": "Arduino Mega, drivery, Control PCB, zdroj 12 V",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://thor.angel-lm.com/documentation/electronics/",
+    "label": "wiring and setup",
+    "label_cs": "zapojení a nastavení"
+   }
+  },
+  {
+   "id": "mech",
+   "name": "Belts, bearings, screws, endstops",
+   "name_cs": "Řemeny, ložiska, šrouby, koncové spínače",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://thor.angel-lm.com/documentation/bom/",
+    "label": "Thor BOM",
+    "label_cs": "BOM Thor"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "motors",
+   "level": "verify",
+   "title": "Motor sizes are simplified",
+   "title_cs": "Velikosti motorů jsou zjednodušené",
+   "text": "The plan counts all 7 steppers as Nema 17, 40 mm (the size the project's component list names). Joints 2–3 use geared motors and the wrist smaller ones: take the exact list from the Thor BOM page.",
+   "text_cs": "Plán počítá všech 7 krokových motorů jako Nema 17, 40 mm (velikost ze seznamu dílů projektu). Klouby 2–3 mají motory s převodem a zápěstí menší: přesný seznam vezměte ze stránky BOM projektu Thor.",
+   "sources": [
+    {
+     "label": "Thor on Hackaday",
+     "url": "https://hackaday.io/project/12989-thor",
+     "checked": "2026-12-18",
+     "kind": "docs"
+    }
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "thor.motor",
+   "name": "Nema 17 stepper 45 N·cm, 42 × 42 × 40 mm (17HS16-2004S1)",
+   "name_cs": "Krokový motor Nema 17, 45 N·cm, 42 × 42 × 40 mm (17HS16-2004S1)",
+   "specs": {
+    "current": "2 A"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "stepperonline",
+     "supplier": "stepperonline",
+     "label": "StepperOnline – Nema 17 stepper 45 N·cm, 42 × 42 × 40 mm (17HS16-2004S1)",
+     "url": "https://www.omc-stepperonline.com/nema-17-bipolar-45ncm-64oz-in-2a-42x42x40mm-4-wires-w-1m-cable-connector-17hs16-2004s1",
+     "price": 12.32,
+     "currency": "USD",
+     "per": 1,
+     "stock": "DE: backorder (0); CN: 1270",
+     "eta_days": [
+      3,
+      10
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-17",
+     "status": "verified",
+     "recommend": true,
+     "note": "Germany warehouse price (base price + the surcharge shown for DE).",
+     "note_cs": "Cena ze skladu v Německu (základní cena + příplatek uvedený pro DE).",
+     "flag": "out_of_stock",
+     "flag_reason": "Germany warehouse on backorder (stored copy 2026-12-17); the China warehouse had stock at $9.13 plus import VAT.",
+     "flag_reason_cs": "Sklad v Německu bez zásob (uložená kopie 17. 12. 2026); sklad v Číně měl zásoby za 9,13 USD plus DPH při dovozu."
+    }
+   ],
+   "group": "Motors",
+   "role": "Joint steppers (7)",
+   "role_cs": "Krokové motory kloubů (7)",
+   "part": "nema17-17hs16-2004s1"
+  },
+  {
+   "id": "thor.mega",
+   "name": "Arduino Mega 2560 Rev3",
+   "name_cs": "Arduino Mega 2560 Rev3",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "berrybase",
+     "supplier": "berrybase",
+     "label": "BerryBase – Arduino Mega 2560 Rev3",
+     "url": "https://www.berrybase.de/en/arduino-mega-2560-rev3",
+     "price": 41.9,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available, 43 pcs, 1–3 days",
+     "eta_days": [
+      3,
+      7
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Main controller",
+   "role_cs": "Hlavní řídicí deska",
+   "part": "arduino-mega-2560"
+  },
+  {
+   "id": "thor.driver",
+   "name": "A4988 stepper driver carrier (Pololu-style pinout)",
+   "name_cs": "Driver krokového motoru A4988 (rozložení vývodů Pololu)",
+   "specs": {},
+   "constraints": [
+    "The Adafruit breakout's pinout differs from the Pololu carrier: check it matches the Thor Control PCB sockets."
+   ],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "berrybase",
+     "supplier": "berrybase",
+     "label": "BerryBase – Adafruit A4988 stepper motor driver",
+     "url": "https://www.berrybase.de/en/adafruit-a4988-stepper-motor-driver-stepper-motor-driver-microstep-mode-1-16-2a-8-35v",
+     "price": 6.9,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Currently not available",
+     "eta_days": [
+      3,
+      7
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-11-16",
+     "status": "verified",
+     "recommend": true,
+     "flag": "out_of_stock",
+     "flag_reason": "Not available on the stored copy of 2026-11-16; any A4988 / DRV8825 carrier with the Pololu pinout fits.",
+     "flag_reason_cs": "V uložené kopii z 16. 11. 2026 nedostupné; poslouží jakýkoli modul A4988 / DRV8825 s rozložením Pololu."
+    }
+   ],
+   "group": "Electronics",
+   "role": "One driver per motor",
+   "role_cs": "Jeden driver na motor",
+   "part": "a4988-driver"
+  },
+  {
+   "id": "thor.pcb",
+   "name": "Thor Control PCB (Arduino Mega shield for up to 8 drivers), made from the project files, with pin headers and barrel jack",
+   "name_cs": "Thor Control PCB (shield pro Arduino Mega až pro 8 driverů), vyrobená z podkladů projektu, s lištami a napájecím konektorem",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "botland",
+     "supplier": "botland",
+     "label": "PCB order and headers, estimate",
+     "url": "https://botland.store/",
+     "price": 30,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      7,
+      21
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate for a small PCB order (5 boards) plus headers; Gerbers in the ThorControlPCB repository.",
+     "note_cs": "Náš odhad za malou zakázku DPS (5 kusů) a lišty; Gerbery jsou v repozitáři ThorControlPCB."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Shield for the drivers",
+   "role_cs": "Shield pro drivery",
+   "part": "thor-control-pcb"
+  },
+  {
+   "id": "thor.psu",
+   "name": "Power supply 12 V ≥5 A, DC 5.5 × 2.1 mm, EU plug, CE",
+   "name_cs": "Zdroj 12 V ≥5 A, DC 5,5 × 2,1 mm, EU zástrčka, CE",
+   "specs": {
+    "output": "12 V DC ≥5 A",
+    "plug": "EU (Type C/F)",
+    "connector": "5.5×2.1 mm barrel (check board)",
+    "marking": "CE required for EU sale"
+   },
+   "constraints": [
+    "Buy CE/GS-marked EU-stock PSUs – uncertified mains adapters are the main electrical-safety risk in the kit."
+   ],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein – SENGOOG SG-1205000B68",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/sengoog-12v5a-wandnetzteil-eu-stecker-ce_1",
+     "price": 11.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/sengoog-12v5a-wandnetzteil-eu-stecker-ce_1"
+     },
+     "note": "Plug size not stated on the page: the board needs DC 5.5 × 2.1 mm. Ask the shop or use the board’s screw terminals.",
+     "note_cs": "Velikost konektoru stránka neuvádí: deska potřebuje DC 5,5 × 2,1 mm. Ověřte u obchodu, nebo použijte šroubovací svorky desky."
+    },
+    {
+     "id": "eckstein_gaofande",
+     "supplier": "eckstein",
+     "label": "Eckstein – Gaofande 12 V 5 A",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/gaofande-12v5a-eu-wandnetzteil-gfd-a9-ce_1",
+     "price": 13.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/gaofande-12v5a-eu-wandnetzteil-gfd-a9-ce_1"
+     },
+     "note": "Plug size not stated on the page (board: DC 5.5 × 2.1 mm).",
+     "note_cs": "Velikost konektoru stránka neuvádí (deska: DC 5,5 × 2,1 mm)."
+    }
+   ],
+   "group": "Electronics",
+   "role": "12 V supply (the project gives no current figure; 5 A is our minimum)",
+   "role_cs": "Zdroj 12 V (projekt proud neuvádí; 5 A je naše minimum)",
+   "part": "psu-12v-5a-dc5521"
+  },
+  {
+   "id": "thor.mechanics",
+   "name": "Thor mechanics: GT2 belts and pulleys, bearings (624/625/608 class), 6 mm balls for joint 4, shafts, M3/M4 screws and nuts, optical endstops, gripper servo",
+   "name_cs": "Mechanika Thor: řemeny a řemenice GT2, ložiska (třída 624/625/608), kuličky 6 mm pro kloub 4, hřídele, šrouby a matice M3/M4, optické koncové spínače, servo chapadla",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "botland",
+     "supplier": "botland",
+     "label": "Belts, bearings, screws and sensors, estimate",
+     "url": "https://botland.store/",
+     "price": 90,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      3,
+      10
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate; the project keeps its BOM on its website without prices.",
+     "note_cs": "Náš odhad; projekt má BOM na svém webu bez cen."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Belts, bearings, screws, endstops, gripper servo",
+   "role_cs": "Řemeny, ložiska, šrouby, koncové spínače, servo chapadla",
+   "part": "thor-mechanics"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "xle-wiring",
+ "name": "XLeRobot cables: 5264 3-pin servo wires (1 m), 2× USB-C → DC 12 V cable, USB hub",
+ "name_cs": "Kabely XLeRobot: kabely serv 5264 3 piny (1 m), 2× kabel USB-C → DC 12 V, USB hub",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "botland",
+   "supplier": "botland",
+   "label": "Servo wires, USB-C to DC cables and hub, estimate",
+   "url": "https://botland.store/",
+   "price": 45,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    3,
+    7
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "XLeRobot BOM: 5264 wires ~20 €, 2× USB-C→DC 12 V ~8 €, USB hub ~16 $. The USB-C→DC cables must request 12 V (PD trigger).",
+   "note_cs": "BOM XLeRobot: kabely 5264 ~20 €, 2× USB-C→DC 12 V ~8 €, USB hub ~16 $. Kabely USB-C→DC musí vyžádat 12 V (PD trigger)."
+  }
+ ]
+}

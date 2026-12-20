@@ -1,0 +1,311 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "thor",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_usd_per_eur": 1.087,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
+  "source": "Thor README, documentation site and Hackaday page (read 2026-12-18); the per-joint motor list is not machine-readable, see the note. Shop pages opened 2026-11-16 to 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CC-BY-SA-4.0",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/AngelLM/Thor"
+   ]
+  },
+  "project": {
+   "name": "Thor",
+   "author": "Ángel Larrañaga Muro (AngelLM)",
+   "url": "https://github.com/AngelLM/Thor"
+  }
+ },
+ "suppliers": [
+  "stepperonline",
+  "berrybase",
+  "eckstein",
+  "botland",
+  "prusa",
+  "craftcloud"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [
+   "Thor drives 7 steppers from an Arduino Mega with the Thor Control PCB (up to 8 drivers); joints 2 and 3 use geared steppers and the last two joints smaller ones.",
+   "Use one driver type (A4988 or DRV8825) on the board and set the current limit for each motor."
+  ],
+  "rules_cs": [
+   "Thor pohání 7 krokových motorů z Arduina Mega s deskou Thor Control PCB (až 8 driverů); klouby 2 a 3 mají motory s převodem, poslední dva klouby menší motory.",
+   "Na desce použijte jeden typ driveru (A4988 nebo DRV8825) a každému motoru nastavte proudové omezení."
+  ],
+  "how_to_verify": [
+   "Compare motor sizes per joint with the BOM page on the Thor website before ordering."
+  ],
+  "how_to_verify_cs": [
+   "Před objednávkou porovnejte velikosti motorů pro jednotlivé klouby se stránkou BOM na webu Thor."
+  ]
+ },
+ "configs": {
+  "arm": {
+   "name": "Arm with gripper",
+   "name_cs": "Ruka s chapadlem",
+   "print_units": 1,
+   "print_grams": 2000,
+   "lines": [
+    {
+     "component": "thor.motor",
+     "qty": 7,
+     "source": "stepperonline"
+    },
+    {
+     "component": "thor.mega",
+     "qty": 1,
+     "source": "berrybase"
+    },
+    {
+     "component": "thor.driver",
+     "qty": 7,
+     "source": "berrybase"
+    },
+    {
+     "component": "thor.pcb",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "thor.psu",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "thor.mechanics",
+     "qty": 1,
+     "source": "botland"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://github.com/AngelLM/Thor",
+   "note": "Grams are our estimate.",
+   "note_cs": "Gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    80,
+    180
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, whole arm (estimate)",
+   "line_name_cs": "Tištěné díly, celá ruka (odhad)",
+   "note": "No published price: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering iron (Control PCB, sensor boards)",
+   "name_cs": "Páječka (Control PCB, desky snímačů)",
+   "required": true
+  },
+  {
+   "id": "hex",
+   "name": "Hex keys, screwdrivers, multimeter for driver current",
+   "name_cs": "Imbusy, šroubováky, multimetr na nastavení proudu driverů",
+   "required": true
+  },
+  {
+   "id": "pc",
+   "name": "Computer with Asgard or a G-code sender (GRBL / RRF)",
+   "name_cs": "Počítač s Asgardem nebo odesílačem G-kódu (GRBL / RRF)",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer (PLA)",
+   "name_cs": "3D tiskárna (PLA)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates, not measurements; stages follow the Thor documentation.",
+  "guide": {
+   "cs": "https://thor.angel-lm.com/documentation/",
+   "en": "https://thor.angel-lm.com/documentation/"
+  },
+  "guide_label": "Thor documentation",
+  "printer_h_per_unit": 80,
+  "printer_status": "estimate",
+  "printer_note": "Our estimate; the project gives no total print time.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Before you build: parts check",
+    "name_cs": "Před stavbou: kontrola dílů",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     2,
+     4
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Electronics: Control PCB, drivers, firmware",
+    "name_cs": "Elektronika: Control PCB, drivery, firmware",
+    "h": [
+     3,
+     6
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Mechanics: joints 1–6, belts, gripper",
+    "name_cs": "Mechanika: klouby 1–6, řemeny, chapadlo",
+    "h": [
+     10,
+     20
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Homing and first motion",
+    "name_cs": "Nulování a první pohyb",
+    "h": [
+     2,
+     4
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "motors",
+   "name": "7 stepper motors",
+   "name_cs": "7 krokových motorů",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://thor.angel-lm.com/documentation/bom/",
+    "label": "Thor BOM",
+    "label_cs": "BOM Thor"
+   }
+  },
+  {
+   "id": "electronics",
+   "name": "Arduino Mega, drivers, Control PCB, 12 V supply",
+   "name_cs": "Arduino Mega, drivery, Control PCB, zdroj 12 V",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://thor.angel-lm.com/documentation/electronics/",
+    "label": "wiring and setup",
+    "label_cs": "zapojení a nastavení"
+   }
+  },
+  {
+   "id": "mech",
+   "name": "Belts, bearings, screws, endstops",
+   "name_cs": "Řemeny, ložiska, šrouby, koncové spínače",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://thor.angel-lm.com/documentation/bom/",
+    "label": "Thor BOM",
+    "label_cs": "BOM Thor"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "motors",
+   "level": "verify",
+   "title": "Motor sizes are simplified",
+   "title_cs": "Velikosti motorů jsou zjednodušené",
+   "text": "The plan counts all 7 steppers as Nema 17, 40 mm (the size the project's component list names). Joints 2–3 use geared motors and the wrist smaller ones: take the exact list from the Thor BOM page.",
+   "text_cs": "Plán počítá všech 7 krokových motorů jako Nema 17, 40 mm (velikost ze seznamu dílů projektu). Klouby 2–3 mají motory s převodem a zápěstí menší: přesný seznam vezměte ze stránky BOM projektu Thor.",
+   "sources": [
+    {
+     "label": "Thor on Hackaday",
+     "url": "https://hackaday.io/project/12989-thor",
+     "checked": "2026-12-18",
+     "kind": "docs"
+    }
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "thor.motor",
+   "part": "nema17-17hs16-2004s1",
+   "group": "Motors",
+   "role": "Joint steppers (7)",
+   "role_cs": "Krokové motory kloubů (7)"
+  },
+  {
+   "id": "thor.mega",
+   "part": "arduino-mega-2560",
+   "group": "Electronics",
+   "role": "Main controller",
+   "role_cs": "Hlavní řídicí deska"
+  },
+  {
+   "id": "thor.driver",
+   "part": "a4988-driver",
+   "group": "Electronics",
+   "role": "One driver per motor",
+   "role_cs": "Jeden driver na motor"
+  },
+  {
+   "id": "thor.pcb",
+   "part": "thor-control-pcb",
+   "group": "Electronics",
+   "role": "Shield for the drivers",
+   "role_cs": "Shield pro drivery"
+  },
+  {
+   "id": "thor.psu",
+   "part": "psu-12v-5a-dc5521",
+   "group": "Electronics",
+   "role": "12 V supply (the project gives no current figure; 5 A is our minimum)",
+   "role_cs": "Zdroj 12 V (projekt proud neuvádí; 5 A je naše minimum)"
+  },
+  {
+   "id": "thor.mechanics",
+   "part": "thor-mechanics",
+   "group": "Mechanics",
+   "role": "Belts, bearings, screws, endstops, gripper servo",
+   "role_cs": "Řemeny, ložiska, šrouby, koncové spínače, servo chapadla"
+  }
+ ]
+}

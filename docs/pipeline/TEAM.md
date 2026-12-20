@@ -23,6 +23,14 @@ Owners of these paths: no area of the pipeline plan; the changes keep behaviour 
   every map. In `tools/build.mjs` the CONTENT list gets one plan entry per map and `contentPage()` accepts a generated
   source (`gen`, `from`) besides a tools/content file. Output of both pages is unchanged except `data-robot="so101"`.
 
+## 2026-12-18 · D1 · USD prices
+
+- `assets/plan/plan-core.mjs` `toEur()`, `data/components/schema/robot.schema.json` `meta.fx_usd_per_eur` and the
+  `USD` value of `currency` in `data/components/schema/part.schema.json` (area B): Waveshare's own shop (STS3235,
+  OV2735 camera) shows USD only. One added line converts USD like RON and GBP when the map sets `meta.fx_usd_per_eur`
+  (D1 maps use 1.087, Fed H.10, week of 7 Dec 2026); nothing changes for maps without it. Test: `tests/plan-currency.test.mjs`.
+  Same pattern as D3's GBP line, so the two merge side by side.
+
 ## 2026-12-18 · F1 (arm models) · shared CAD → MJCF converter
 
 - New: `tools/robots-cad/cad2mjcf.py`, `servos.json`, `check-model.mjs`, `test_cad2mjcf.py`, `requirements-sim.txt`,

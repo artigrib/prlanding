@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "robotis-u2d2",
+ "name": "ROBOTIS U2D2 USB interface (TTL / RS-485)",
+ "name_cs": "Převodník ROBOTIS U2D2 USB (TTL / RS-485)",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "openelab",
+   "supplier": "openelab",
+   "label": "OpenELAB – ROBOTIS U2D2 USB Interface for DYNAMIXEL",
+   "url": "https://openelab.io/products/u2d2-usb-ttl-rs485-converter",
+   "price": 120.17,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Add to cart; ships from China in 5–10 working days",
+   "delivery": "5–10 working days from China",
+   "eta_days": [
+    7,
+    14
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price seen 2026-12-18 is far above ROBOTIS list prices for a bare U2D2: check whether it is a bundle before ordering.",
+   "note_cs": "Cena z 18. 12. 2026 je výrazně nad ceníkem ROBOTIS za samotný U2D2: před objednávkou ověřte, zda nejde o sadu."
+  }
+ ]
+}

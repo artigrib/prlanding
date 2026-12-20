@@ -1,0 +1,539 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "lekiwi",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_usd_per_eur": 1.087,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
+  "source": "LeKiwi BOM.md (12 V version, read 2026-12-18); SO-101 servos and electronics shared with our SO-101 plan; shop pages opened 2026-12-15 to 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "Apache-2.0",
+   "sw": "Apache-2.0",
+   "status": "verified",
+   "checked": "2026-10-30",
+   "sources": [
+    "https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/LICENSE.txt",
+    "https://github.com/huggingface/lerobot/blob/main/LICENSE"
+   ]
+  },
+  "project": {
+   "name": "LeKiwi",
+   "author": "SIGRobotics UIUC",
+   "url": "https://github.com/SIGRobotics-UIUC/LeKiwi"
+  }
+ },
+ "suppliers": [
+  "eckstein",
+  "robotshop_eu",
+  "berrybase",
+  "waveshare",
+  "botland",
+  "alza",
+  "hornbach",
+  "prusa",
+  "craftcloud",
+  "openelab",
+  "aliexpress",
+  "sigmanortec",
+  "readme"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [
+   "This plan is the 12 V version: base wheels and the follower arm use 12 V STS3215 (C018) and run from the robot battery. The leader stays 7.4 V on a 5 V supply, as in our SO-101 plan.",
+   "Never mix 12 V and 7.4 V servos on one bus or power supply."
+  ],
+  "rules_cs": [
+   "Plán je verze 12 V: kola základny a follower používají STS3215 12 V (C018) a jedou z baterie robota. Leader zůstává 7,4 V na zdroji 5 V jako v našem plánu SO-101.",
+   "Nikdy nemíchejte serva 12 V a 7,4 V na jedné sběrnici nebo zdroji."
+  ],
+  "how_to_verify": [
+   "Check the code on each servo label: C018 (12 V) for wheels and follower; C001/C044/C046 for the leader."
+  ],
+  "how_to_verify_cs": [
+   "Zkontrolujte kód na štítku každého serva: C018 (12 V) pro kola a follower; C001/C044/C046 pro leader."
+  ]
+ },
+ "configs": {
+  "full": {
+   "name": "LeKiwi + SO-101 leader (teleoperation)",
+   "name_cs": "LeKiwi + leader SO-101 (teleoperace)",
+   "print_units": 1,
+   "print_grams": 1300,
+   "lines": [
+    {
+     "component": "lekiwi.wheel",
+     "qty": 3,
+     "source": "robotshop_eu"
+    },
+    {
+     "component": "lekiwi.servo.base",
+     "qty": 3,
+     "source": "eckstein"
+    },
+    {
+     "component": "lekiwi.pi",
+     "qty": 1,
+     "source": "berrybase"
+    },
+    {
+     "component": "lekiwi.sd",
+     "qty": 1,
+     "source": "berrybase"
+    },
+    {
+     "component": "lekiwi.camera",
+     "qty": 2,
+     "source": "waveshare"
+    },
+    {
+     "component": "lekiwi.power",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "lekiwi.screws",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "lekiwi.servo.c018",
+     "qty": 6,
+     "source": "eckstein"
+    },
+    {
+     "component": "lekiwi.bus_board",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "lekiwi.usb_c",
+     "qty": 2,
+     "source": "alza"
+    },
+    {
+     "component": "lekiwi.servo.c001",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "lekiwi.servo.c044",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "lekiwi.servo.c046",
+     "qty": 3,
+     "source": "eckstein"
+    },
+    {
+     "component": "lekiwi.psu_5v",
+     "qty": 1,
+     "source": "eckstein_waveshare"
+    },
+    {
+     "component": "lekiwi.clamps",
+     "qty": 2,
+     "source": "hornbach"
+    }
+   ]
+  },
+  "robot": {
+   "name": "LeKiwi only (base + arm, no leader)",
+   "name_cs": "Jen LeKiwi (základna + ruka, bez leaderu)",
+   "print_units": 1,
+   "print_grams": 950,
+   "desc": "Drive it from the keyboard or with a leader arm you already have.",
+   "desc_cs": "Ovládání z klávesnice nebo s leaderem, který už máte.",
+   "lines": [
+    {
+     "component": "lekiwi.wheel",
+     "qty": 3,
+     "source": "robotshop_eu"
+    },
+    {
+     "component": "lekiwi.servo.base",
+     "qty": 3,
+     "source": "eckstein"
+    },
+    {
+     "component": "lekiwi.pi",
+     "qty": 1,
+     "source": "berrybase"
+    },
+    {
+     "component": "lekiwi.sd",
+     "qty": 1,
+     "source": "berrybase"
+    },
+    {
+     "component": "lekiwi.camera",
+     "qty": 2,
+     "source": "waveshare"
+    },
+    {
+     "component": "lekiwi.power",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "lekiwi.screws",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "lekiwi.servo.c018",
+     "qty": 6,
+     "source": "eckstein"
+    },
+    {
+     "component": "lekiwi.bus_board",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "lekiwi.usb_c",
+     "qty": 1,
+     "source": "alza"
+    }
+   ]
+  },
+  "base": {
+   "name": "Base only (no arm)",
+   "name_cs": "Jen základna (bez ruky)",
+   "print_units": 1,
+   "print_grams": 600,
+   "lines": [
+    {
+     "component": "lekiwi.wheel",
+     "qty": 3,
+     "source": "robotshop_eu"
+    },
+    {
+     "component": "lekiwi.servo.base",
+     "qty": 3,
+     "source": "eckstein"
+    },
+    {
+     "component": "lekiwi.pi",
+     "qty": 1,
+     "source": "berrybase"
+    },
+    {
+     "component": "lekiwi.sd",
+     "qty": 1,
+     "source": "berrybase"
+    },
+    {
+     "component": "lekiwi.camera",
+     "qty": 2,
+     "source": "waveshare"
+    },
+    {
+     "component": "lekiwi.power",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "lekiwi.screws",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "lekiwi.bus_board",
+     "qty": 1,
+     "source": "eckstein"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://github.com/SIGRobotics-UIUC/LeKiwi",
+   "note": "Base plates, wheel hubs, camera mounts and the SO-101 parts; grams are our estimate.",
+   "note_cs": "Desky základny, náboje kol, držáky kamer a díly SO-101; gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    60,
+    140
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, base + arms (estimate)",
+   "line_name_cs": "Tištěné díly, základna + ruce (odhad)",
+   "note": "No published price: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "screwdrivers",
+   "name": "Precision screwdriver set and hex keys",
+   "name_cs": "Sada přesných šroubováků a imbusů",
+   "required": true
+  },
+  {
+   "id": "pc",
+   "name": "Computer with Python for LeRobot (talks to the Pi over Wi-Fi)",
+   "name_cs": "Počítač s Pythonem pro LeRobot (s Pi komunikuje přes Wi-Fi)",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer, ≥ 220 × 220 mm bed (PLA)",
+   "name_cs": "3D tiskárna s podložkou ≥ 220 × 220 mm (PLA)",
+   "required": true,
+   "only_print": "self"
+  },
+  {
+   "id": "charger",
+   "name": "Charger for the 12 V battery (often included with it)",
+   "name_cs": "Nabíječka 12V baterie (často je v balení)",
+   "required": true
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements. Stages follow the LeKiwi guide and the LeRobot docs.",
+  "guide": {
+   "cs": "https://huggingface.co/docs/lerobot/lekiwi",
+   "en": "https://huggingface.co/docs/lerobot/lekiwi"
+  },
+  "guide_label": "LeKiwi (LeRobot docs)",
+  "printer_h_per_unit": 30,
+  "printer_status": "estimate",
+  "printer_note": "Our estimate for base + SO-101 parts; the project gives no print time.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Before you build: servo labels, Pi image",
+    "name_cs": "Před stavbou: štítky serv, obraz pro Pi",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     1,
+     2
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Base: wheels, servos, battery, Pi",
+    "name_cs": "Základna: kola, serva, baterie, Pi",
+    "h": [
+     3,
+     5
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "SO-101 follower (and leader)",
+    "name_cs": "Follower SO-101 (a leader)",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Software, calibration, first drive",
+    "name_cs": "Software, kalibrace, první jízda",
+    "h": [
+     2,
+     4
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "Servos (12 V and 7.4 V parcels apart)",
+   "name_cs": "Serva (balíky 12 V a 7,4 V zvlášť)",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/BOM.md",
+    "label": "LeKiwi BOM",
+    "label_cs": "BOM LeKiwi"
+   }
+  },
+  {
+   "id": "compute",
+   "name": "Raspberry Pi 5, microSD, cameras",
+   "name_cs": "Raspberry Pi 5, microSD, kamery",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://huggingface.co/docs/lerobot/lekiwi",
+    "label": "LeKiwi software setup",
+    "label_cs": "nastavení softwaru LeKiwi"
+   }
+  },
+  {
+   "id": "power",
+   "name": "Battery and converter",
+   "name_cs": "Baterie a měnič",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/BOM.md",
+    "label": "LeKiwi BOM",
+    "label_cs": "BOM LeKiwi"
+   }
+  },
+  {
+   "id": "wheels",
+   "name": "Omni wheels, screws, clamps",
+   "name_cs": "Omni kola, šrouby, svěrky",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/BOM.md",
+    "label": "LeKiwi BOM",
+    "label_cs": "BOM LeKiwi"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "so101",
+   "level": "info",
+   "title": "The arm is an SO-101",
+   "title_cs": "Ruka je SO-101",
+   "text": "The arm parts are the same as in our SO-101 plan (12 V follower). If you already have an SO-101, choose 'Base only'.",
+   "text_cs": "Díly ruky jsou stejné jako v našem plánu SO-101 (follower 12 V). Pokud SO-101 už máte, zvolte „Jen základna“."
+  }
+ ],
+ "components": [
+  {
+   "id": "lekiwi.wheel",
+   "part": "omni-wheel-100mm",
+   "group": "Base",
+   "role": "Three omni wheels (holonomic drive)",
+   "role_cs": "Tři omni kola (holonomní pohon)"
+  },
+  {
+   "id": "lekiwi.servo.base",
+   "part": "feetech-sts3215-c018",
+   "group": "Base",
+   "role": "Wheel drive, one per wheel (12 V)",
+   "role_cs": "Pohon kol, jedno na kolo (12 V)"
+  },
+  {
+   "id": "lekiwi.pi",
+   "part": "raspberry-pi-5-4gb",
+   "group": "Base",
+   "role": "On-board computer",
+   "role_cs": "Palubní počítač"
+  },
+  {
+   "id": "lekiwi.sd",
+   "part": "microsd-32gb",
+   "group": "Base",
+   "role": "System card for the Pi",
+   "role_cs": "Systémová karta pro Pi"
+  },
+  {
+   "id": "lekiwi.camera",
+   "part": "usb-camera-ov2735",
+   "group": "Base",
+   "role": "Front and wrist cameras (any small UVC camera that fits the mounts)",
+   "role_cs": "Přední kamera a kamera na zápěstí (jakákoli malá UVC kamera do držáků)"
+  },
+  {
+   "id": "lekiwi.power",
+   "part": "lekiwi-power-12v",
+   "group": "Base",
+   "role": "Robot power: base, follower and Pi",
+   "role_cs": "Napájení robota: základna, follower a Pi"
+  },
+  {
+   "id": "lekiwi.screws",
+   "part": "screw-assortment-m2-m3-m4",
+   "group": "Base",
+   "role": "Base and arm screws",
+   "role_cs": "Šrouby základny a ruky"
+  },
+  {
+   "id": "lekiwi.servo.c018",
+   "part": "feetech-sts3215-c018",
+   "group": "SO-101",
+   "role": "Follower joints 1–6 (12 V)",
+   "role_cs": "Follower, klouby 1–6 (12 V)"
+  },
+  {
+   "id": "lekiwi.servo.c001",
+   "part": "feetech-sts3215-c001",
+   "group": "SO-101",
+   "role": "Leader joint 2",
+   "role_cs": "Leader, kloub 2"
+  },
+  {
+   "id": "lekiwi.servo.c044",
+   "part": "feetech-sts3215-c044",
+   "group": "SO-101",
+   "role": "Leader joints 1 and 3",
+   "role_cs": "Leader, klouby 1 a 3"
+  },
+  {
+   "id": "lekiwi.servo.c046",
+   "part": "feetech-sts3215-c046",
+   "group": "SO-101",
+   "role": "Leader joints 4–6",
+   "role_cs": "Leader, klouby 4–6"
+  },
+  {
+   "id": "lekiwi.bus_board",
+   "part": "bus-servo-driver-board",
+   "group": "Electronics",
+   "role": "One on the robot (base + follower), one for the leader",
+   "role_cs": "Jedna v robotu (základna + follower), jedna pro leader"
+  },
+  {
+   "id": "lekiwi.psu_5v",
+   "part": "psu-5v-4a-dc5521",
+   "group": "Electronics",
+   "role": "Leader power",
+   "role_cs": "Napájení leaderu"
+  },
+  {
+   "id": "lekiwi.usb_c",
+   "part": "usb-c-data-cable-1m",
+   "group": "Electronics",
+   "role": "Board to Pi / board to computer",
+   "role_cs": "Deska–Pi / deska–počítač"
+  },
+  {
+   "id": "lekiwi.clamps",
+   "part": "table-clamps",
+   "group": "Electronics",
+   "role": "Leader to the table",
+   "role_cs": "Leader ke stolu"
+  }
+ ]
+}
