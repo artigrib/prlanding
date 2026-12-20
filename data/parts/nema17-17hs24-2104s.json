@@ -1,0 +1,33 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "nema17-17hs24-2104s",
+ "name": "Nema 17 stepper, 42 × 42 × 60 mm (17HS24-2104S)",
+ "name_cs": "Krokový motor Nema 17, 42 × 42 × 60 mm (17HS24-2104S)",
+ "specs": {
+  "current": "2.1 A"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "stepperonline",
+   "supplier": "stepperonline",
+   "label": "StepperOnline – Nema 17 stepper, 42 × 42 × 60 mm (17HS24-2104S)",
+   "url": "https://www.omc-stepperonline.com/nema-17-bipolar-1-8deg-65ncm-92oz-in-2-1a-3-36v-42x42x60mm-4-wires-17hs24-2104s",
+   "price": 17.9,
+   "currency": "USD",
+   "per": 1,
+   "stock": "DE: in stock, 128",
+   "eta_days": [
+    3,
+    10
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-17",
+   "status": "verified",
+   "recommend": true,
+   "note": "Germany warehouse price (base price + the surcharge shown for DE). The page now titles it 76 N·cm; the PAROL6 BOM says 65 N·cm, same part number.",
+   "note_cs": "Cena ze skladu v Německu (základní cena + příplatek uvedený pro DE). Stránka ho nyní uvádí jako 76 N·cm; BOM PAROL6 uvádí 65 N·cm, stejné číslo dílu."
+  }
+ ]
+}

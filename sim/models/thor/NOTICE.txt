@@ -1,0 +1,13 @@
+Thor simulation model (sim/models/thor/)
+
+Source: Thor description (ws_thor/src/thor_urdf, meshes from the authors' FreeCAD design) by Ángel L. M. (AngelLM) and the Thor contributors
+        https://github.com/AngelLM/thor-ros @ e11a56b5aa0d89f0b68a3ea7bd084eab4a050952
+Licence: CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+
+Thor - Open Source, 3D printable Robotic Arm, (c) Ángel L. M. (AngelLM), https://github.com/AngelLM/Thor,
+licensed CC BY-SA 4.0. The link meshes and joint layout come from the authors' ROS 2 description.
+
+Changes: converted from the authors' CAD (ws_thor/src/thor_urdf/urdf/thor.urdf.xacro) by tools/robots-cad/cad2mjcf.py
+with tools/robots-cad/thor-joints.json: tessellated, simplified, parts grouped into links with joints
+and actuators, masses and inertias estimated from volumes, recoloured, the description's placeholder masses (1 kg per link) replaced by estimates from the mesh volumes; joint torques estimated by us from NEMA 17 steppers and each joint's reduction; the gripper's linkage is modelled as joints that follow the gripper gear.
+Modified 2026-12-18 by printedrobotics.cz. This derivative is shared under the same licence, CC-BY-SA-4.0.

@@ -1,0 +1,432 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "openflexure",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily CZK rate not fetched; GBP = ECB reference rate of 2026-12-17. Update before use.",
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "source": "Parts from our catalogue card (compiled from the v7.0.0-beta5 sources). TauLab, Botland CZ and RS CZ listings opened 2026-10-21 to 2026-12-18. We are not a seller: users buy directly from suppliers.",
+  "license": {
+   "hw": "CERN-OHL-S-2.0",
+   "sw": "GPL-3.0",
+   "status": "verified",
+   "checked": "2026-11-01",
+   "notes": "Hardware (OpenSCAD zdroje) je pod CERN-OHL-S-2.0 (soubor License, tag v7.0.0-beta5); náš 3D model z nich je proto také CERN-OHL-S-2.0. Software (openflexure-microscope-server, větev v3) je pod GPL-3.0.",
+   "sources": [
+    "https://gitlab.com/openflexure/openflexure-microscope/-/blob/v7.0.0-beta5/License",
+    "https://gitlab.com/openflexure/openflexure-microscope-server/-/blob/v3/LICENSE"
+   ]
+  },
+  "project": {
+   "name": "OpenFlexure Microscope",
+   "author": "OpenFlexure (Richard Bowman, Julian Stirling a kol.)",
+   "url": "https://gitlab.com/openflexure/openflexure-microscope",
+   "licence": "CERN-OHL-S-2.0 (hardware), GPL-3.0 (software)"
+  },
+  "fx_gbp_per_eur": 0.83848
+ },
+ "suppliers": [
+  "taulab",
+  "botland_cz",
+  "rs_cz",
+  "prusa",
+  "craftcloud"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [
+   "Motors: three 28BYJ-48 5 V unipolar geared steppers (not the 12 V version).",
+   "Camera: the original Raspberry Pi Camera Module 2 (IMX219); its lens is removed or reversed depending on the optics.",
+   "High-resolution optics: an RMS-thread objective for 160 mm tube length plus the f = 50 mm tube lens."
+  ],
+  "rules_cs": [
+   "Motory: tři převodové krokové motory 28BYJ-48 na 5 V, unipolární (ne verze na 12 V).",
+   "Kamera: originální Raspberry Pi Camera Module 2 (IMX219); podle optiky se z ní objektiv vyšroubuje nebo otočí.",
+   "Optika s vysokým rozlišením: objektiv se závitem RMS pro tubus 160 mm a tubusová čočka f = 50 mm."
+  ],
+  "how_to_verify": [
+   "28BYJ-48: the listing says 5 V.",
+   "Objective: RMS thread, 160 mm tube length (not infinity-corrected).",
+   "Camera: 'Camera Module 2' or 'v2', 8 MP, IMX219, from Raspberry Pi."
+  ],
+  "how_to_verify_cs": [
+   "28BYJ-48: v inzerátu je 5 V.",
+   "Objektiv: závit RMS, tubus 160 mm (ne korekce na nekonečno).",
+   "Kamera: „Camera Module 2“ nebo „v2“, 8 MP, IMX219, od Raspberry Pi."
+  ]
+ },
+ "configs": {
+  "rms": {
+   "name": "High-resolution optics (40× objective)",
+   "name_cs": "Optika s vysokým rozlišením (objektiv 40×)",
+   "print_units": 1,
+   "print_grams": 250,
+   "lines": [
+    {
+     "component": "openflexure.motor",
+     "qty": 3,
+     "source": "taulab"
+    },
+    {
+     "component": "openflexure.sangaboard",
+     "qty": 1,
+     "source": "taulab"
+    },
+    {
+     "component": "openflexure.illum",
+     "qty": 1,
+     "source": "taulab"
+    },
+    {
+     "component": "openflexure.bits",
+     "qty": 1,
+     "source": "taulab"
+    },
+    {
+     "component": "openflexure.pi",
+     "qty": 1,
+     "source": "botland_cz"
+    },
+    {
+     "component": "openflexure.camera",
+     "qty": 1,
+     "source": "rs_cz"
+    },
+    {
+     "component": "openflexure.objective",
+     "qty": 1,
+     "source": "taulab"
+    },
+    {
+     "component": "openflexure.tube_lens",
+     "qty": 1,
+     "source": "taulab"
+    }
+   ],
+   "desc": "RMS objective and tube lens: the microscope for cells and fine detail.",
+   "desc_cs": "Objektiv RMS a tubusová čočka: mikroskop na buňky a jemné detaily."
+  },
+  "low_cost": {
+   "name": "Low-cost optics (Pi camera lens)",
+   "name_cs": "Levná optika (čočka kamery Pi)",
+   "print_units": 1,
+   "print_grams": 230,
+   "lines": [
+    {
+     "component": "openflexure.motor",
+     "qty": 3,
+     "source": "taulab"
+    },
+    {
+     "component": "openflexure.sangaboard",
+     "qty": 1,
+     "source": "taulab"
+    },
+    {
+     "component": "openflexure.illum",
+     "qty": 1,
+     "source": "taulab"
+    },
+    {
+     "component": "openflexure.bits",
+     "qty": 1,
+     "source": "taulab"
+    },
+    {
+     "component": "openflexure.pi",
+     "qty": 1,
+     "source": "botland_cz"
+    },
+    {
+     "component": "openflexure.camera",
+     "qty": 1,
+     "source": "rs_cz"
+    }
+   ],
+   "desc": "Uses the camera's own lens, reversed: lower magnification, no objective to buy.",
+   "desc_cs": "Použije vlastní čočku kamery, otočenou: menší zvětšení, objektiv se nekupuje."
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://openflexure.org/projects/microscope",
+   "note": "Grams and print hours are our estimate for the v7 parts (the card gives no figure).",
+   "note_cs": "Gramáž a doba tisku jsou náš odhad pro díly v7 (karta je neuvádí)."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    30,
+    70
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 microscope (estimate)",
+   "line_name_cs": "Tištěné díly, 1 mikroskop (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "hex",
+   "name": "2.5 mm ball-end hex key (in the bag of bits)",
+   "name_cs": "Imbus 2,5 mm s kulovou hlavou (v sáčku drobností)",
+   "required": true
+  },
+  {
+   "id": "psu",
+   "name": "USB-C power supply 5 V / 3 A and a microSD card (16 GB+) for the Raspberry Pi: not in this plan",
+   "name_cs": "Napájecí zdroj USB-C 5 V / 3 A a karta microSD (16 GB+) pro Raspberry Pi: v plánu nejsou",
+   "required": true
+  },
+  {
+   "id": "computer",
+   "name": "A computer to write the OpenFlexure image to the card",
+   "name_cs": "Počítač na zápis obrazu OpenFlexure na kartu",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer (PLA), well calibrated for the flexure parts",
+   "name_cs": "3D tiskárna (PLA), dobře zkalibrovaná pro ohebné díly",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "tools_note": "Software: the OpenFlexure server image for the Raspberry Pi.",
+ "tools_note_cs": "Software: obraz serveru OpenFlexure pro Raspberry Pi.",
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements; we follow the official assembly instructions.",
+  "guide": {
+   "cs": "https://openflexure.org/projects/microscope",
+   "en": "https://openflexure.org/projects/microscope"
+  },
+  "guide_label": "OpenFlexure Microscope (openflexure.org)",
+  "printer_h_per_unit": 30,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing and testing the flexures",
+    "name_cs": "Tisk a kontrola ohebných kloubů",
+    "h_per_unit": [
+     1,
+     2
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Actuators: nuts, O-rings, gears, motors",
+    "name_cs": "Pohony: matice, kroužky, ozubená kola, motory",
+    "h": [
+     2,
+     4
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Optics: camera, lenses, illumination",
+    "name_cs": "Optika: kamera, čočky, osvětlení",
+    "h": [
+     1,
+     3
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Electronics, software image, calibration",
+    "name_cs": "Elektronika, obraz softwaru, kalibrace",
+    "h": [
+     1,
+     3
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "motors",
+   "name": "3× 28BYJ-48 motors and the Sangaboard",
+   "name_cs": "3× motor 28BYJ-48 a Sangaboard",
+   "needed_for_wizard": true,
+   "components": [
+    "openflexure.motor",
+    "openflexure.sangaboard"
+   ],
+   "link": {
+    "url": "https://openflexure.org/projects/microscope",
+    "label": "assembly instructions",
+    "label_cs": "návod ke stavbě"
+   }
+  },
+  {
+   "id": "camera",
+   "name": "Raspberry Pi and Camera Module 2",
+   "name_cs": "Raspberry Pi a Camera Module 2",
+   "needed_for_wizard": true,
+   "components": [
+    "openflexure.pi",
+    "openflexure.camera"
+   ],
+   "link": {
+    "url": "https://openflexure.org/projects/microscope",
+    "label": "assembly instructions",
+    "label_cs": "návod ke stavbě"
+   }
+  },
+  {
+   "id": "optics",
+   "name": "Objective and tube lens (high-resolution optics)",
+   "name_cs": "Objektiv a tubusová čočka (optika s vysokým rozlišením)",
+   "needed_for_wizard": false,
+   "only_config": "rms",
+   "components": [
+    "openflexure.objective",
+    "openflexure.tube_lens"
+   ],
+   "link": {
+    "url": "https://openflexure.org/projects/microscope",
+    "label": "assembly instructions",
+    "label_cs": "návod ke stavbě"
+   }
+  },
+  {
+   "id": "small",
+   "name": "Bag of bits and illumination kit",
+   "name_cs": "Sáček drobností a osvětlovací sada",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://openflexure.org/projects/microscope",
+    "label": "assembly instructions",
+    "label_cs": "návod ke stavbě"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "import",
+   "level": "verify",
+   "title": "OpenFlexure parts ship from the UK",
+   "title_cs": "Díly OpenFlexure se posílají z Velké Británie",
+   "text": "The Sangaboard, illumination kit, bag of bits and optics come from TauLab, a UK shop listed by the OpenFlexure project. Its prices are without tax: Czech import VAT (21 %) is paid at checkout (pre-paid option up to £135) or on delivery. The pound is converted at the ECB rate of 2026-12-17.",
+   "text_cs": "Sangaboard, osvětlovací sada, sáček drobností a optika jsou od TauLab, britského obchodu uvedeného projektem OpenFlexure. Ceny jsou bez daně: českou dovozní DPH (21 %) zaplatíte v pokladně (předplacená možnost do 135 £) nebo při doručení. Libra je přepočtena kurzem ECB z 17. 12. 2026.",
+   "sources": [
+    {
+     "label": "OpenFlexure vendors",
+     "url": "https://openflexure.org/about/vendors",
+     "checked": "2026-12-18"
+    },
+    {
+     "label": "TauLab terms (shipping, VAT)",
+     "url": "https://taulab.eu/content/3-terms-and-conditions",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "kit",
+   "level": "info",
+   "title": "A full kit exists",
+   "title_cs": "Existuje i kompletní stavebnice",
+   "text": "TauLab also sells a made-to-order OpenFlexure v7 full kit (£309 without tax, low-cost optics variant, printed parts included). It is not compared line by line here.",
+   "text_cs": "TauLab prodává i kompletní stavebnici OpenFlexure v7 na objednávku (309 £ bez daně, varianta s levnou optikou, včetně tištěných dílů). Řádek po řádku ji zde neporovnáváme.",
+   "sources": [
+    {
+     "label": "TauLab: OpenFlexure",
+     "url": "https://taulab.eu/3-openflexure",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "camera_stock",
+   "level": "verify",
+   "title": "Camera stock",
+   "title_cs": "Dostupnost kamery",
+   "text": "When we checked, RS CZ had the Camera Module 2 temporarily sold out with shipping resuming in December 2026. Check stock before ordering.",
+   "text_cs": "Při naší kontrole měl RS CZ kameru Camera Module 2 dočasně vyprodanou s obnovením dodávek v prosinci 2026. Před objednávkou ověřte dostupnost."
+  }
+ ],
+ "components": [
+  {
+   "id": "openflexure.motor",
+   "part": "motor-28byj-48",
+   "group": "Motion",
+   "role": "X, Y and focus actuators",
+   "role_cs": "Pohony X, Y a ostření"
+  },
+  {
+   "id": "openflexure.sangaboard",
+   "part": "sangaboard-v5",
+   "group": "Electronics",
+   "role": "Motor and LED driver",
+   "role_cs": "Řízení motorů a LED"
+  },
+  {
+   "id": "openflexure.pi",
+   "part": "raspberry-pi-4b-2gb",
+   "group": "Electronics",
+   "role": "Runs the OpenFlexure server",
+   "role_cs": "Běží na něm server OpenFlexure"
+  },
+  {
+   "id": "openflexure.camera",
+   "part": "rpi-camera-v2",
+   "group": "Optics",
+   "role": "Image sensor",
+   "role_cs": "Obrazový snímač"
+  },
+  {
+   "id": "openflexure.objective",
+   "part": "rms-objective-40x-065",
+   "group": "Optics",
+   "role": "Objective (high-resolution optics)",
+   "role_cs": "Objektiv (optika s vysokým rozlišením)"
+  },
+  {
+   "id": "openflexure.tube_lens",
+   "part": "ofm-tube-lens-f50",
+   "group": "Optics",
+   "role": "Tube lens (high-resolution optics)",
+   "role_cs": "Tubusová čočka (optika s vysokým rozlišením)"
+  },
+  {
+   "id": "openflexure.illum",
+   "part": "ofm-illumination-kit",
+   "group": "Optics",
+   "role": "LED illumination, diffuser and condenser",
+   "role_cs": "Osvětlení LED, difuzor a kondenzor"
+  },
+  {
+   "id": "openflexure.bits",
+   "part": "ofm-bag-of-bits",
+   "group": "Mechanics",
+   "role": "Lead screws, nuts, washers, O-rings",
+   "role_cs": "Posuvové šrouby, matice, podložky, kroužky"
+  }
+ ],
+ "page": {
+  "name": "OpenFlexure"
+ }
+}

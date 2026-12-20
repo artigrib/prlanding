@@ -1,0 +1,107 @@
+{
+  "id": "so102",
+  "version": 1,
+  "level": "S2",
+  "name": {
+    "cs": "SO-ARM 102",
+    "en": "SO-ARM 102"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/base_print.msh": "meshes/base_print.msh",
+    "meshes/shoulder_print.msh": "meshes/shoulder_print.msh",
+    "meshes/upper_arm_print.msh": "meshes/upper_arm_print.msh",
+    "meshes/lower_arm_print.msh": "meshes/lower_arm_print.msh",
+    "meshes/wrist_print.msh": "meshes/wrist_print.msh",
+    "meshes/gripper_print.msh": "meshes/gripper_print.msh",
+    "meshes/jaw_left_print.msh": "meshes/jaw_left_print.msh",
+    "meshes/jaw_right_print.msh": "meshes/jaw_right_print.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "shoulder_pan",
+      "actuator": "shoulder_pan",
+      "label": {
+        "cs": "Otočení základny",
+        "en": "Base rotation"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "shoulder_lift",
+      "actuator": "shoulder_lift",
+      "label": {
+        "cs": "Rameno",
+        "en": "Shoulder"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "elbow_flex",
+      "actuator": "elbow_flex",
+      "label": {
+        "cs": "Loket",
+        "en": "Elbow"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "wrist_flex",
+      "actuator": "wrist_flex",
+      "label": {
+        "cs": "Zápěstí – náklon",
+        "en": "Wrist pitch"
+      },
+      "group": "hand"
+    },
+    {
+      "name": "wrist_roll",
+      "actuator": "wrist_roll",
+      "label": {
+        "cs": "Zápěstí – rotace",
+        "en": "Wrist roll"
+      },
+      "group": "hand"
+    },
+    {
+      "name": "gripper",
+      "actuator": "gripper",
+      "label": {
+        "cs": "Chapadlo (čelist)",
+        "en": "Gripper (jaw)"
+      },
+      "group": "hand",
+      "grip": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "arm",
+      "label": {
+        "cs": "Ruka",
+        "en": "Arm"
+      }
+    },
+    {
+      "id": "hand",
+      "label": {
+        "cs": "Zápěstí a chapadlo",
+        "en": "Wrist and gripper"
+      }
+    }
+  ],
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/roboninecom/SO-ARM-102",
+    "authors": "Robonine",
+    "license": "CC-BY-4.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/so102-joints.json"
+  }
+}

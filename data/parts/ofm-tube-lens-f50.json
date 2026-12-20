@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "ofm-tube-lens-f50",
+ "name": "Tube lens f = 50 mm, Ø 12.7 mm, achromatic doublet",
+ "name_cs": "Tubusová čočka f = 50 mm, Ø 12,7 mm, achromatický dublet",
+ "specs": {
+  "focal_length": "50 mm",
+  "diameter": "12.7 mm"
+ },
+ "sources": [
+  {
+   "id": "taulab",
+   "supplier": "taulab",
+   "label": "TauLab",
+   "url": "https://taulab.eu/openflexure/10-tube-lens.html",
+   "price": 23,
+   "currency": "GBP",
+   "per": 1,
+   "stock": "In stock (4 pcs)",
+   "eta_days": [
+    5,
+    15
+   ],
+   "checked": "2026-10-26",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price on the page is without tax; Czech import VAT applies (see the shop note).",
+   "note_cs": "Cena na stránce je bez daně; připočtěte českou dovozní DPH (viz poznámka k obchodu)."
+  }
+ ]
+}

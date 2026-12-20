@@ -1,0 +1,37 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "dynamixel-xc330-t288-t",
+ "name": "Dynamixel XC330-T288-T",
+ "name_cs": "Servo Dynamixel XC330-T288-T",
+ "specs": {
+  "voltage": "12 V",
+  "gear_ratio": "288.35:1",
+  "protocol": "Dynamixel TTL"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "mybotshop",
+   "supplier": "mybotshop",
+   "label": "MYBOTSHOP – DYNAMIXEL XC330-T288-T",
+   "url": "https://www.mybotshop.de/DYNAMIXEL-XC330-T288-T_3",
+   "price": 130.95,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Ordered from the maker; delivery date not yet given",
+   "delivery": "11–13 working days abroad, after restock",
+   "eta_days": [
+    11,
+    20
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "flag": "out_of_stock",
+   "flag_reason": "Not in stock on 2026-12-18: ordered from ROBOTIS, no delivery date yet.",
+   "flag_reason_cs": "18. 12. 2026 není skladem: objednáno u ROBOTIS, termín zatím neznámý."
+  }
+ ]
+}

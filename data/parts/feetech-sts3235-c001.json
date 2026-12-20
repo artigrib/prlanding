@@ -1,0 +1,37 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "feetech-sts3235-c001",
+ "name": "Feetech STS3235 (ST3235), 12 V, 1/345, 30 kg·cm, metal case",
+ "name_cs": "Servo Feetech STS3235 (ST3235), 12 V, 1/345, 30 kg·cm, kovové pouzdro",
+ "specs": {
+  "voltage": "6–12 V (typ. 12 V)",
+  "gear_ratio": "1/345",
+  "stall_torque": "30 kg·cm at 12 V"
+ },
+ "constraints": [
+  "Waveshare sells the Feetech STS3235 as 'ST3235'; same servo."
+ ],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "waveshare",
+   "supplier": "waveshare",
+   "label": "Waveshare.com – ST3235 Serial Bus Servo (SKU 27166)",
+   "url": "https://waveshare.com/ST3235-Servo.htm",
+   "price": 41.99,
+   "currency": "USD",
+   "per": 1,
+   "stock": "Not stated (Add to Cart shown)",
+   "eta_days": [
+    7,
+    21
+   ],
+   "vat_customs": "Non-EU (China) seller: under 150 € VAT is due on import (IOSS at checkout if the shop uses it, otherwise collected by the carrier) plus the EU 3 € per tariff line duty (from 1 Jul 2026). Over 150 €: import duty + VAT + carrier fee.",
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Volume price from $40.99 each for 2. Price in USD; shipping and import VAT at checkout.",
+   "note_cs": "Množstevní cena od 40,99 USD/ks při 2 ks. Cena v USD; doprava a DPH při dovozu v pokladně."
+  }
+ ]
+}

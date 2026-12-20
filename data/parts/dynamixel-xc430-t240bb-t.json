@@ -1,0 +1,34 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "dynamixel-xc430-t240bb-t",
+ "name": "Dynamixel XC430-T240BB-T",
+ "name_cs": "Servo Dynamixel XC430-T240BB-T",
+ "specs": {
+  "voltage": "12 V",
+  "protocol": "Dynamixel TTL"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "generationrobots",
+   "supplier": "generationrobots",
+   "label": "Generation Robots – DYNAMIXEL XC430-T240BB-T Servomotor",
+   "url": "https://www.generationrobots.com/en/404125-dynamixel-xc430-t240bb-t-servomotor.html",
+   "price": 143.52,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "36 available",
+   "eta_days": [
+    2,
+    6
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-10-26",
+   "status": "verified",
+   "recommend": true,
+   "note": "Stored copy of the page dated 2026-10-26.",
+   "note_cs": "Uložená kopie stránky z 26. 10. 2026."
+  }
+ ]
+}

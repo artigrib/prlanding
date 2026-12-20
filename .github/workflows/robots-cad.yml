@@ -1,0 +1,37 @@
+name: robots-cad
+
+# Self-test of the CAD -> MuJoCo converter (tools/robots-cad/cad2mjcf.py, docs: tools/robots-cad/CAD2MJCF.md):
+# synthetic arm from STL and STEP, mass properties, MJCF frames in MuJoCo, contract check with the browser build.
+on:
+  pull_request:
+    branches: [main]
+    paths: ['tools/robots-cad/**', 'sim/core/**', '.github/workflows/robots-cad.yml']
+  push:
+    branches: [main]
+    paths: ['tools/robots-cad/**', 'sim/core/**', '.github/workflows/robots-cad.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: robots-cad-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cad2mjcf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: tools/robots-cad/requirements-sim.txt
+      - run: python -m pip install -q -r tools/robots-cad/requirements-sim.txt
+      - name: Converter self-test
+        run: python -I tools/robots-cad/test_cad2mjcf.py

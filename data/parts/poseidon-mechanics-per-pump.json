@@ -1,0 +1,29 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "poseidon-mechanics-per-pump",
+ "name": "Poseidon pump mechanics, one pump (estimate): 2× 6 mm rod 200 mm, 2× LM6UU, 5/5 mm coupler, M5 × 0.8 rod 170 mm + nut, M3 screws and nuts",
+ "name_cs": "Mechanika pumpy Poseidon, jedna pumpa (odhad): 2× tyč 6 mm 200 mm, 2× LM6UU, spojka 5/5 mm, závitová tyč M5 × 0,8 170 mm + matice, šrouby a matice M3",
+ "specs": {
+  "per_pump": "2× steel rod Ø6 × 200 mm, 2× LM6UU, 1× flexible coupler 5/5 mm, 1× M5 × 0.8 threaded rod 170 mm + M5 nut, M3 × 20 ×4, M3 × 10 ×2, M3 nut ×2"
+ },
+ "sources": [
+  {
+   "id": "aliexpress",
+   "supplier": "aliexpress",
+   "label": "AliExpress (search, estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 9,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate for one pump. No single Czech shop we checked stocks 6 mm rods, LM6UU and 5/5 mm couplers together: search these parts at a 3D-printer parts shop or AliExpress. The project lists the exact parts.",
+   "note_cs": "Náš odhad pro jednu pumpu. Žádný český obchod, který jsme prošli, nemá tyče 6 mm, LM6UU a spojky 5/5 mm pohromadě: hledejte je v obchodě s díly pro 3D tiskárny nebo na AliExpressu. Přesné díly uvádí projekt."
+  }
+ ]
+}

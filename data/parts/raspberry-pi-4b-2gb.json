@@ -1,0 +1,29 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "raspberry-pi-4b-2gb",
+ "name": "Raspberry Pi 4 Model B, 2 GB",
+ "name_cs": "Raspberry Pi 4 Model B, 2 GB",
+ "specs": {
+  "ram": "2 GB",
+  "cpu": "BCM2711, 1.8 GHz"
+ },
+ "sources": [
+  {
+   "id": "botland_cz",
+   "supplier": "botland_cz",
+   "label": "Botland CZ",
+   "url": "https://botland.cz/moduly-a-sady-raspberry-pi-4b/28652-raspberry-pi-4-model-b-wifi-dualband-bluetooth-2gb-ram-18ghz-verze-s-dualni-ram.html",
+   "price": 1840,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (from an incoming delivery)",
+   "eta_days": [
+    2,
+    6
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

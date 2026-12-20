@@ -1,0 +1,14 @@
+PAROL6 simulation model (sim/models/parol6/)
+
+Source: PAROL6 description (ros_parol/src/parol6/urdf/parol6.urdf, exported from the authors' CAD) by Petar Crnjak, Source Robotics
+        https://github.com/PCrnjak/PAROL6-ROS2-MOVEIT @ e64e5a7e385f76f1717c4249023da7d553f87d3b
+Licence: MIT (https://opensource.org/license/mit)
+
+Copyright (c) 2025 Source Robotics. The URDF, link meshes, inertials and joint limits come from the
+authors' ROS 2 description (MIT). The arm's hardware CAD is published separately under CERN-OHL-S-2.0
+(https://github.com/PCrnjak/PAROL6-Desktop-robot-arm); this model uses only the MIT description.
+
+Changes: converted from the authors' CAD (ros_parol/src/parol6/urdf/parol6.urdf) by tools/robots-cad/cad2mjcf.py
+with tools/robots-cad/parol6-joints.json: tessellated, simplified, parts grouped into links with joints
+and actuators, masses and inertias estimated from volumes, recoloured, joint torques estimated by us from NEMA 17 holding torque times each joint's gear ratio with a 50 % margin (the URDF's effort 300 is a placeholder); no gripper (the description's tools are separate xacro files).
+Modified 2026-12-18 by printedrobotics.cz. This derivative is shared under the same licence, MIT.

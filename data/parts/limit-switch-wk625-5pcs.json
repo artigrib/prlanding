@@ -1,0 +1,25 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "limit-switch-wk625-5pcs",
+ "name": "Mini limit switch with roller WK625 (pack of 5)",
+ "name_cs": "Mini koncový spínač s kladkou WK625 (balení 5 ks)",
+ "sources": [
+  {
+   "id": "botland_cz",
+   "supplier": "botland_cz",
+   "label": "Botland CZ",
+   "url": "https://botland.cz/koncove-spinace/919-mini-koncovy-spinac-s-kladkou-wk625-5-ks-5904422372958.html",
+   "price": 65,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": [
+    2,
+    6
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

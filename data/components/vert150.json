@@ -1,0 +1,569 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "vert150",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "source": "Component list from our catalogue card (the original Printables page could not be opened from our checker). FLS Battlebots listings opened 2026-12-15/18; other parts reuse library checks. We are not a seller: users buy directly from suppliers.",
+  "license": {
+   "hw": [
+    "CC-BY-SA-4.0",
+    "CC-BY-NC-SA-4.0"
+   ],
+   "status": "unverified",
+   "checked": "2026-10-30",
+   "sources": [
+    "https://www.printables.com/model/1146226-vertical-spinner-battlebot-antweight-150-g",
+    "https://www.thingiverse.com/thing:4835459"
+   ]
+  },
+  "project": {
+   "name": "150g vert (vertical spinner antweight)",
+   "author": "TheBlackfish (remix „150g vert“ od Muffin578)",
+   "url": "https://www.printables.com/model/1146226-vertical-spinner-battlebot-antweight-150-g",
+   "licence": "CC BY-SA 4.0 or CC BY-NC-SA 4.0: being confirmed with the authors"
+  }
+ },
+ "suppliers": [
+  "fls",
+  "airsoftshop",
+  "gensace_de",
+  "koptery",
+  "emotors",
+  "rotorama",
+  "prusa",
+  "craftcloud"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [
+   "Weapon: a 1806-size outrunner (our card: BE1806; the plan uses FLS 1806 2400 KV) on its own brushless ESC, signal from the Malenki weapon channel.",
+   "Drive: two N20 gearmotors with the same rpm, one per Malenki channel (the standard Malenki Nano drives one N20 per channel).",
+   "LiPo 2S (7.4 V) with a JST-SYP plug; never 3S on the standard Malenki Nano."
+  ],
+  "rules_cs": [
+   "Zbraň: střídavý motor velikosti 1806 (v kartě BE1806; plán počítá s FLS 1806 2400 KV) na vlastním regulátoru, signál z kanálu zbraně Malenki.",
+   "Pohon: dva motory N20 se stejnými otáčkami, každý na jednom kanálu Malenki (standardní Malenki Nano utáhne jeden N20 na kanál).",
+   "LiPo 2S (7,4 V) s konektorem JST-SYP; na standardní Malenki Nano nikdy 3S."
+  ],
+  "how_to_verify": [
+   "Weapon ESC: input 2S or more, at least 15 A; it needs no BEC because the Malenki powers the receiver.",
+   "Motors: N20 6 V, same rpm for both.",
+   "Weapon motor: 1806 size, about 2300–2400 KV, thread direction matches the weapon nut."
+  ],
+  "how_to_verify_cs": [
+   "Regulátor zbraně: vstup od 2S, alespoň 15 A; BEC nepotřebuje, přijímač napájí Malenki.",
+   "Motory: N20 6 V, oba se stejnými otáčkami.",
+   "Motor zbraně: velikost 1806, zhruba 2300–2400 KV, směr závitu odpovídá matici zbraně."
+  ]
+ },
+ "configs": {
+  "robot_only": {
+   "name": "Robot only",
+   "name_cs": "Jen robot",
+   "print_units": 1,
+   "print_grams": 54,
+   "lines": [
+    {
+     "component": "vert150.ctrl",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.motor",
+     "qty": 2,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.wheels",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.weapon_motor",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.weapon_esc",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.switch",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.conn_f",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.conn_m",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.wire",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.fasteners",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.batt",
+     "qty": 1,
+     "source": "airsoftshop"
+    }
+   ],
+   "desc": "You already have an AFHDS 2A transmitter and a LiPo charger.",
+   "desc_cs": "Vysílač AFHDS 2A a nabíječku LiPo už máte."
+  },
+  "starter": {
+   "name": "Robot + transmitter + charger",
+   "name_cs": "Robot + vysílač + nabíječka",
+   "print_units": 1,
+   "print_grams": 54,
+   "lines": [
+    {
+     "component": "vert150.ctrl",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.motor",
+     "qty": 2,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.wheels",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.weapon_motor",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.weapon_esc",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.switch",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.conn_f",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.conn_m",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.wire",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.fasteners",
+     "qty": 1,
+     "source": "fls"
+    },
+    {
+     "component": "vert150.batt",
+     "qty": 1,
+     "source": "airsoftshop"
+    },
+    {
+     "component": "vert150.tx",
+     "qty": 1,
+     "source": "koptery"
+    },
+    {
+     "component": "vert150.charger",
+     "qty": 1,
+     "source": "rotorama"
+    }
+   ],
+   "desc": "Everything for a first robot; the transmitter and charger serve later robots too.",
+   "desc_cs": "Vše pro prvního robota; vysílač i nabíječka poslouží i dalším."
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PETG",
+   "status": "estimate",
+   "stl_url": "https://www.printables.com/model/1146226-vertical-spinner-battlebot-antweight-150-g",
+   "note": "54 g of PETG and about 2.1 h of print time, per our catalogue card.",
+   "note_cs": "54 g PETG a zhruba 2,1 h tisku podle karty v katalogu."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    10,
+    30
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 robot (estimate)",
+   "line_name_cs": "Tištěné díly, 1 robot (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering iron, solder, heat-shrink tubing",
+   "name_cs": "Páječka, cín, smršťovací bužírky",
+   "required": true
+  },
+  {
+   "id": "drivers",
+   "name": "Small screwdrivers / hex keys for M2 screws",
+   "name_cs": "Malé šroubováky / imbusy na šrouby M2",
+   "required": true
+  },
+  {
+   "id": "multimeter",
+   "name": "Multimeter (polarity and battery voltage)",
+   "name_cs": "Multimetr (polarita a napětí baterie)",
+   "required": false
+  },
+  {
+   "id": "lipo_bag",
+   "name": "LiPo safety bag or a metal box for charging and storage",
+   "name_cs": "Ochranný vak na LiPo nebo plechová krabička na nabíjení a skladování",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer that can print PETG",
+   "name_cs": "3D tiskárna, která zvládne PETG",
+   "required": true,
+   "only_print": "self"
+  },
+  {
+   "id": "tx_own",
+   "name": "An AFHDS 2A transmitter (e.g. FlySky FS-i6X) and a 2S LiPo balance charger: not in this configuration",
+   "name_cs": "Vysílač AFHDS 2A (např. FlySky FS-i6X) a balanční nabíječka LiPo 2S: v této konfiguraci nejsou",
+   "required": true,
+   "only_config": "robot_only"
+  },
+  {
+   "id": "aa",
+   "name": "4× AA batteries for the FS-i6X (not included)",
+   "name_cs": "4× baterie AA do FS-i6X (nejsou v balení)",
+   "required": true,
+   "only_config": "starter"
+  }
+ ],
+ "tools_note": "No programming: the Malenki is bound to the transmitter; the weapon ESC is calibrated to the throttle range once.",
+ "tools_note_cs": "Bez programování: Malenki se spáruje s vysílačem, regulátor zbraně se jednou zkalibruje na rozsah plynu.",
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements. We have no guide of our own: stages follow the original project.",
+  "guide": {
+   "cs": "https://www.printables.com/model/1146226-vertical-spinner-battlebot-antweight-150-g",
+   "en": "https://www.printables.com/model/1146226-vertical-spinner-battlebot-antweight-150-g"
+  },
+  "guide_label": "150g vert (Printables)",
+  "printer_h_per_unit": 2.1,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Before you build: parts check, LiPo safety",
+    "name_cs": "Před stavbou: kontrola dílů, bezpečnost LiPo",
+    "h": [
+     0.5,
+     1
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing (supports, inserts)",
+    "name_cs": "Tisk (podpory, zalisování matic)",
+    "h_per_unit": [
+     0.5,
+     1
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Electronics: motors, weapon ESC, switch, battery lead",
+    "name_cs": "Elektronika: motory, regulátor zbraně, vypínač, kabel baterie",
+    "h": [
+     1.5,
+     3
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Mechanics: drive, weapon, balancing the blade",
+    "name_cs": "Mechanika: pohon, zbraň, vyvážení ostří",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Binding, ESC calibration, failsafe test with the blade off",
+    "name_cs": "Spárování, kalibrace regulátoru, test failsafe bez ostří",
+    "h": [
+     0.5,
+     1
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "ctrl",
+   "name": "Malenki Nano",
+   "name_cs": "Malenki Nano",
+   "needed_for_wizard": true,
+   "components": [
+    "vert150.ctrl"
+   ],
+   "link": {
+    "url": "https://www.printables.com/model/1146226-vertical-spinner-battlebot-antweight-150-g",
+    "label": "original project",
+    "label_cs": "původní projekt"
+   }
+  },
+  {
+   "id": "weapon",
+   "name": "Weapon motor and ESC",
+   "name_cs": "Motor a regulátor zbraně",
+   "needed_for_wizard": true,
+   "components": [
+    "vert150.weapon_motor",
+    "vert150.weapon_esc"
+   ],
+   "link": {
+    "url": "https://www.printables.com/model/1146226-vertical-spinner-battlebot-antweight-150-g",
+    "label": "original project",
+    "label_cs": "původní projekt"
+   }
+  },
+  {
+   "id": "motors",
+   "name": "2× N20 motors, the same rpm",
+   "name_cs": "2× motor N20 se stejnými otáčkami",
+   "needed_for_wizard": true,
+   "components": [
+    "vert150.motor"
+   ],
+   "link": {
+    "url": "https://www.printables.com/model/1146226-vertical-spinner-battlebot-antweight-150-g",
+    "label": "original project",
+    "label_cs": "původní projekt"
+   }
+  },
+  {
+   "id": "lipo",
+   "name": "LiPo 2S: undamaged, not puffed; store it in the LiPo bag",
+   "name_cs": "LiPo 2S: nepoškozená, nenafouklá; uložte ji do vaku na LiPo",
+   "needed_for_wizard": true,
+   "components": [
+    "vert150.batt"
+   ],
+   "link": {
+    "url_cs": "navody/bojovi-roboti-150-g/#bezpecnost",
+    "url_en": "en/guides/combat-robots-150-g/#safety",
+    "label": "safety rules",
+    "label_cs": "pravidla bezpečnosti"
+   }
+  },
+  {
+   "id": "small",
+   "name": "Wheels, switch, JST-SYP connectors, wire, screws",
+   "name_cs": "Kola, vypínač, konektory JST-SYP, kabel, šrouby",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://www.printables.com/model/1146226-vertical-spinner-battlebot-antweight-150-g",
+    "label": "original project",
+    "label_cs": "původní projekt"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "substitutes",
+   "level": "changed",
+   "title": "Shop equivalents for the weapon motor, weapon ESC and wheels",
+   "title_cs": "Obchodní náhrady za motor a regulátor zbraně a kola",
+   "text": "Our card names a BE1806 weapon motor, a ZTW Mantis Slim 15A ESC and Pololu wheels. None of them is sold by a Czech combat-robot shop we checked, so the plan uses the FLS 1806 2400 KV motor, the FLS 20 A BLHeli_S ESC (2–4S, no BEC needed with the Malenki) and the FLS rubber wheels for N10/N20. Check the wheel diameter against the original STLs.",
+   "text_cs": "Naše karta uvádí motor zbraně BE1806, regulátor ZTW Mantis Slim 15A a kola Pololu. Žádný z nich neprodává český obchod s díly pro bojové roboty, který jsme prošli, proto plán počítá s motorem FLS 1806 2400 KV, regulátorem FLS 20 A BLHeli_S (2–4S, s Malenki není BEC potřeba) a pryžovými koly FLS pro N10/N20. Průměr kol ověřte podle původních STL.",
+   "sources": [
+    {
+     "label": "FLS Battlebots: brushless motor 1806 2400KV",
+     "url": "https://www.flsbattlebots.cz/en/obchod/components/engines/brushless-motor-1806-2400kv-cw",
+     "checked": "2026-12-18"
+    },
+    {
+     "label": "FLS Battlebots: speed controller for AC motors 20A",
+     "url": "https://www.flsbattlebots.cz/en/obchod/components/speed-controllers/speed-controller-for-ac-motors-20a",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "original",
+   "level": "verify",
+   "title": "Check the parts list against the original project",
+   "title_cs": "Kusovník ověřte v původním projektu",
+   "text": "Our checker could not open the Printables page, so this plan follows our catalogue card. Before ordering, compare it with the author's list (screws, bearings, battery size).",
+   "text_cs": "Stránku na Printables se nám otevřít nepodařilo, plán proto vychází z karty v katalogu. Před objednávkou ho porovnejte se seznamem autora (šrouby, ložiska, velikost baterie).",
+   "sources": [
+    {
+     "label": "150g vert on Printables",
+     "url": "https://www.printables.com/model/1146226-vertical-spinner-battlebot-antweight-150-g",
+     "checked": "2026-12-18"
+    }
+   ]
+  }
+ ],
+ "safety": [
+  {
+   "id": "spinner",
+   "title": "A spinning blade: arena only",
+   "title_cs": "Rotující ostří: jen v aréně",
+   "text": "The weapon spins fast enough to cut and throw parts. Power it only in a closed arena, never on a table or near people. Test the failsafe with the blade removed: switch the transmitter off and both the drive and weapon must stop.",
+   "text_cs": "Zbraň se točí tak rychle, že řeže a odhazuje díly. Zapínejte ji jen v uzavřené aréně, nikdy na stole ani u lidí. Failsafe zkoušejte se sundaným ostřím: vypněte vysílač a pohon i zbraň se musí zastavit."
+  },
+  {
+   "id": "lipo",
+   "title": "LiPo handling and charging",
+   "title_cs": "Zacházení s LiPo a nabíjení",
+   "text": "Charge only on a balance charger, in a LiPo bag, under supervision. A puffed, dented or hot battery is not used again.",
+   "text_cs": "Nabíjejte jen balanční nabíječkou, ve vaku na LiPo a pod dohledem. Nafouklou, promáčknutou nebo horkou baterii už nepoužívejte."
+  }
+ ],
+ "components": [
+  {
+   "id": "vert150.ctrl",
+   "part": "malenki-nano",
+   "group": "Electronics",
+   "role": "Receiver + two drive channels + weapon signal",
+   "role_cs": "Přijímač, dva kanály pohonu a signál zbraně"
+  },
+  {
+   "id": "vert150.motor",
+   "part": "n20-gearmotor-6v",
+   "group": "Drive",
+   "role": "Drive, one per wheel",
+   "role_cs": "Pohon, jeden na kolo"
+  },
+  {
+   "id": "vert150.wheels",
+   "part": "rubber-wheel-34mm-n10",
+   "group": "Drive",
+   "role": "Traction (pair)",
+   "role_cs": "Pohon (pár)"
+  },
+  {
+   "id": "vert150.weapon_motor",
+   "part": "brushless-1806-2400kv",
+   "group": "Weapon",
+   "role": "Vertical spinner",
+   "role_cs": "Vertikální spinner"
+  },
+  {
+   "id": "vert150.weapon_esc",
+   "part": "esc-brushless-20a-blheli-s",
+   "group": "Weapon",
+   "role": "Weapon motor controller",
+   "role_cs": "Regulátor motoru zbraně"
+  },
+  {
+   "id": "vert150.switch",
+   "part": "slide-switch-ss12d10",
+   "group": "Electronics",
+   "role": "Rule-required power switch",
+   "role_cs": "Vypínač vyžadovaný pravidly"
+  },
+  {
+   "id": "vert150.conn_f",
+   "part": "jst-syp-female",
+   "group": "Electronics",
+   "role": "Battery lead",
+   "role_cs": "Kabel baterie"
+  },
+  {
+   "id": "vert150.conn_m",
+   "part": "jst-syp-male",
+   "group": "Electronics",
+   "role": "Battery lead",
+   "role_cs": "Kabel baterie"
+  },
+  {
+   "id": "vert150.wire",
+   "part": "silicone-wire-26awg",
+   "group": "Electronics",
+   "role": "Wiring",
+   "role_cs": "Kabeláž"
+  },
+  {
+   "id": "vert150.fasteners",
+   "part": "vert150-fasteners",
+   "group": "Mechanics",
+   "role": "Assembly",
+   "role_cs": "Montáž"
+  },
+  {
+   "id": "vert150.batt",
+   "part": "lipo-2s-300mah-jst-syp",
+   "group": "Power",
+   "role": "Battery",
+   "role_cs": "Akumulátor"
+  },
+  {
+   "id": "vert150.tx",
+   "part": "flysky-fs-i6x",
+   "group": "Control",
+   "role": "Transmitter",
+   "role_cs": "Vysílač"
+  },
+  {
+   "id": "vert150.charger",
+   "part": "skyrc-b6acneo",
+   "group": "Power",
+   "role": "LiPo balance charger",
+   "role_cs": "Balanční nabíječka LiPo"
+  }
+ ],
+ "page": {
+  "name": "Vert 150 g"
+ }
+}

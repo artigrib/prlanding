@@ -1,0 +1,275 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "hand",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_usd_per_eur": 1.087,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
+  "source": "AmazingHand BOM (Google Sheet linked from the README, read 2026-12-18); shop pages opened 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CC-BY-4.0",
+   "sw": "Apache-2.0",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/pollen-robotics/AmazingHand"
+   ]
+  },
+  "project": {
+   "name": "AmazingHand",
+   "author": "Pollen Robotics",
+   "url": "https://github.com/pollen-robotics/AmazingHand"
+  }
+ },
+ "suppliers": [
+  "openelab",
+  "eckstein",
+  "alza",
+  "hornbach",
+  "prusa",
+  "craftcloud",
+  "aliexpress",
+  "readme"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [
+   "SCS0009 servos run at 5–6 V: power the board from a 5 V supply, never 12 V.",
+   "A right and a left hand on one bus need different servo IDs (see the README)."
+  ],
+  "rules_cs": [
+   "Serva SCS0009 jedou na 5–6 V: desku napájejte 5V zdrojem, nikdy 12 V.",
+   "Pravá a levá ruka na jedné sběrnici potřebují různá ID serv (viz README)."
+  ],
+  "how_to_verify": [
+   "Check the label says SCS0009 (not SC09 or an STS model)."
+  ],
+  "how_to_verify_cs": [
+   "Zkontrolujte, že štítek uvádí SCS0009 (ne SC09 ani model STS)."
+  ]
+ },
+ "configs": {
+  "hand": {
+   "name": "One hand (right or left) with the Waveshare board",
+   "name_cs": "Jedna ruka (pravá nebo levá) s deskou Waveshare",
+   "print_units": 1,
+   "print_grams": 150,
+   "lines": [
+    {
+     "component": "hand.servo",
+     "qty": 8,
+     "source": "openelab"
+    },
+    {
+     "component": "hand.hardware",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "hand.bus_board",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "hand.psu_5v",
+     "qty": 1,
+     "source": "eckstein_waveshare"
+    },
+    {
+     "component": "hand.usb_c",
+     "qty": 1,
+     "source": "alza"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 600,
+   "material": "PLA + TPU (finger tips)",
+   "status": "estimate",
+   "stl_url": "https://github.com/pollen-robotics/AmazingHand",
+   "note": "Grams are our estimate; the BOM counts printed parts at 15 €.",
+   "note_cs": "Gramáž je náš odhad; BOM počítá tištěné díly za 15 €."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    15,
+    40
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, one hand (estimate)",
+   "line_name_cs": "Tištěné díly, jedna ruka (odhad)",
+   "note": "No published price: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "drivers",
+   "name": "Small screwdrivers and pliers",
+   "name_cs": "Malé šroubováky a kleště",
+   "required": true
+  },
+  {
+   "id": "tap",
+   "name": "M2 tap (the project recommends it for the ball joints)",
+   "name_cs": "Závitník M2 (projekt ho doporučuje pro kulové klouby)",
+   "required": false
+  },
+  {
+   "id": "pc",
+   "name": "Computer with Python (or Rust) for the control code",
+   "name_cs": "Počítač s Pythonem (nebo Rustem) pro řídicí kód",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer (PLA, TPU)",
+   "name_cs": "3D tiskárna (PLA, TPU)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates, not measurements; stages follow the project's assembly guide.",
+  "guide": {
+   "cs": "https://github.com/pollen-robotics/AmazingHand",
+   "en": "https://github.com/pollen-robotics/AmazingHand"
+  },
+  "guide_label": "AmazingHand (GitHub)",
+  "printer_h_per_unit": 8,
+  "printer_status": "estimate",
+  "printer_note": "Our estimate; the project gives no print time.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Servo IDs and calibration",
+    "name_cs": "ID a kalibrace serv",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     0.5,
+     1
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Fingers: servos, ball-joint rods",
+    "name_cs": "Prsty: serva, táhla s kulovými klouby",
+    "h": [
+     3,
+     5
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Palm, wiring, first motion",
+    "name_cs": "Dlaň, zapojení, první pohyb",
+    "h": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "8× SCS0009",
+   "name_cs": "8× SCS0009",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/pollen-robotics/AmazingHand",
+    "label": "AmazingHand README",
+    "label_cs": "README AmazingHand"
+   }
+  },
+  {
+   "id": "board",
+   "name": "Board, 5 V supply, USB cable",
+   "name_cs": "Deska, zdroj 5 V, kabel USB",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/pollen-robotics/AmazingHand",
+    "label": "AmazingHand README",
+    "label_cs": "README AmazingHand"
+   }
+  },
+  {
+   "id": "hardware",
+   "name": "Ball joints, rods, axes, bushings",
+   "name_cs": "Kulové klouby, tyče, osy, pouzdra",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://docs.google.com/spreadsheets/d/1QH2ePseqXjAhkWdS9oBYAcHPrxaxkSRCgM_kOK0m52E/edit?gid=1269903342",
+    "label": "AmazingHand BOM",
+    "label_cs": "BOM AmazingHand"
+   }
+  }
+ ],
+ "components": [
+  {
+   "id": "hand.servo",
+   "part": "feetech-scs0009",
+   "group": "Servos",
+   "role": "Two per finger (flexion and abduction)",
+   "role_cs": "Dvě na prst (ohyb a rozevření)"
+  },
+  {
+   "id": "hand.hardware",
+   "part": "amazinghand-hardware",
+   "group": "Mechanics",
+   "role": "Finger linkages and bearings",
+   "role_cs": "Táhla a uložení prstů"
+  },
+  {
+   "id": "hand.bus_board",
+   "part": "bus-servo-driver-board",
+   "group": "Electronics",
+   "role": "Waveshare serial bus driver board",
+   "role_cs": "Deska Waveshare pro sériovou sběrnici"
+  },
+  {
+   "id": "hand.psu_5v",
+   "part": "psu-5v-4a-dc5521",
+   "group": "Electronics",
+   "role": "5 V power for the servos",
+   "role_cs": "Napájení serv 5 V"
+  },
+  {
+   "id": "hand.usb_c",
+   "part": "usb-c-data-cable-1m",
+   "group": "Electronics",
+   "role": "Board to computer",
+   "role_cs": "Deska k počítači"
+  }
+ ]
+}

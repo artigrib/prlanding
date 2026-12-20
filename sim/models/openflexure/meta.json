@@ -1,0 +1,92 @@
+{
+  "id": "openflexure",
+  "version": 1,
+  "level": "S1",
+  "name": {
+    "cs": "OpenFlexure Microscope",
+    "en": "OpenFlexure Microscope"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/base_metal.msh": "meshes/base_metal.msh",
+    "meshes/base_pcb.msh": "meshes/base_pcb.msh",
+    "meshes/base_print.msh": "meshes/base_print.msh",
+    "meshes/stage_print.msh": "meshes/stage_print.msh",
+    "meshes/optics_accent.msh": "meshes/optics_accent.msh",
+    "meshes/optics_metal.msh": "meshes/optics_metal.msh",
+    "meshes/optics_pcb.msh": "meshes/optics_pcb.msh",
+    "meshes/optics_print.msh": "meshes/optics_print.msh",
+    "meshes/large_gear_x_print.msh": "meshes/large_gear_x_print.msh",
+    "meshes/small_gear_x_print.msh": "meshes/small_gear_x_print.msh",
+    "meshes/large_gear_y_print.msh": "meshes/large_gear_y_print.msh",
+    "meshes/small_gear_y_print.msh": "meshes/small_gear_y_print.msh",
+    "meshes/large_gear_z_print.msh": "meshes/large_gear_z_print.msh",
+    "meshes/small_gear_z_print.msh": "meshes/small_gear_z_print.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "stage_x",
+      "label": {
+        "cs": "Stolek X",
+        "en": "Stage X"
+      },
+      "group": "stage"
+    },
+    {
+      "name": "stage_y",
+      "label": {
+        "cs": "Stolek Y",
+        "en": "Stage Y"
+      },
+      "group": "stage"
+    },
+    {
+      "name": "focus",
+      "label": {
+        "cs": "Ostření (osa Z)",
+        "en": "Focus (Z axis)"
+      },
+      "group": "focus"
+    }
+  ],
+  "groups": [
+    {
+      "id": "stage",
+      "label": {
+        "cs": "Stolek",
+        "en": "Stage"
+      }
+    },
+    {
+      "id": "focus",
+      "label": {
+        "cs": "Optika",
+        "en": "Optics"
+      }
+    }
+  ],
+  "view": {
+    "target": [
+      0,
+      0,
+      0.06
+    ],
+    "distance": 0.5,
+    "azimuth": 20,
+    "elevation": 22
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://gitlab.com/openflexure/openflexure-microscope",
+    "authors": "the OpenFlexure project (Richard Bowman, Julian Stirling et al.)",
+    "license": "CERN-OHL-S-2.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/openflexure-joints.json"
+  }
+}

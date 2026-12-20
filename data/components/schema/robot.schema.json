@@ -45,6 +45,10 @@
     "fx_ron_per_eur": {
      "type": "number"
     },
+    "fx_gbp_per_eur": {
+     "type": "number",
+     "description": "GBP per 1 EUR; needed when a source of the plan is priced in GBP"
+    },
     "oss_vat_uplift": {
      "type": "number",
      "minimum": 0,
@@ -102,6 +106,10 @@
     },
     "status_legend": {
      "type": "object"
+    },
+    "fx_usd_per_eur": {
+     "type": "number",
+     "description": "USD per 1 EUR; needed when a source of the plan is priced in USD"
     }
    }
   },

@@ -1,0 +1,33 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "dynamixel-hn11-i101",
+ "name": "HN11-I101 idler set for Dynamixel XL430",
+ "name_cs": "Sada volnoběžky HN11-I101 pro Dynamixel XL430",
+ "specs": {
+  "contents": "plastic bearing, HN12-I101 idler, DC12 cap, 18 M2×3 bolts"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "generationrobots",
+   "supplier": "generationrobots",
+   "label": "Generation Robots – HN11-I101 idler set for Dynamixel XL430",
+   "url": "https://www.generationrobots.com/en/403206-hn11-i101-horn-set.html",
+   "price": 8.6,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "8 available",
+   "eta_days": [
+    2,
+    6
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-10-26",
+   "status": "verified",
+   "recommend": true,
+   "note": "Seen on a stored copy of the page dated 2026-10-26.",
+   "note_cs": "Viděno v uložené kopii stránky z 26. 10. 2026."
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "sidekick",
+  "version": 1,
+  "level": "S1",
+  "name": {
+    "cs": "Sidekick – dávkovací robot",
+    "en": "Sidekick liquid handler"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/base_print.msh": "meshes/base_print.msh",
+    "meshes/arm_one_print.msh": "meshes/arm_one_print.msh",
+    "meshes/arm_two_print.msh": "meshes/arm_two_print.msh",
+    "meshes/arm_three_print.msh": "meshes/arm_three_print.msh",
+    "meshes/arm_four_print.msh": "meshes/arm_four_print.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "swing",
+      "label": {
+        "cs": "Otočení ramene (motor 1)",
+        "en": "Arm swing (motor 1)"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "spread",
+      "label": {
+        "cs": "Rozevření ramene (motor 2 proti 1)",
+        "en": "Arm spread (motor 2 vs 1)"
+      },
+      "group": "arm"
+    }
+  ],
+  "groups": [
+    {
+      "id": "arm",
+      "label": {
+        "cs": "Rameno",
+        "en": "Arm"
+      }
+    }
+  ],
+  "view": {
+    "target": [
+      0,
+      0,
+      0.06
+    ],
+    "distance": 0.55,
+    "azimuth": 60,
+    "elevation": 35
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/rodolfokeesey/Liquid-Handler",
+    "authors": "Rodolfo Keesey, Robert LeSuer, Joshua Schrier",
+    "license": "CERN-OHL-S-2.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/sidekick-joints.json"
+  }
+}
