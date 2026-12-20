@@ -1,0 +1,44 @@
+{
+  "id": "so102",
+  "level": "S2",
+  "name": { "cs": "SO-ARM 102", "en": "SO-ARM 102" },
+  "source": {
+    "url": "https://github.com/roboninecom/SO-ARM-102",
+    "commit": "c5acaa513d1543d25c241ab6d157e25309b7f916",
+    "title": "SO-ARM 102 (follower, simulation export simulation/urdf/)",
+    "authors": "Robonine",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_file": "DOCS-LICENSE.txt",
+    "modified": "2026-12-18",
+    "urdf": "simulation/urdf/so_arm_102.urdf",
+    "notice": [
+      "Copyright (c) 2026 Robonine. The authors' simulation assets (URDF exported from their Fusion CAD, link",
+      "meshes, inertials and joint limits) are licensed CC-BY-4.0 (LICENSING.md of the source repository);",
+      "the hardware CAD itself is CERN-OHL-P-2.0. Design lineage: TheRobotStudio SO-ARM100/101 (Apache-2.0)."
+    ],
+    "changes": "joint limits, masses and inertias are the authors' URDF values; servo gains from the authors' MJCF (simulation/mjcf/so_arm_102.xml)"
+  },
+  "rename": { "base_link": "base", "link1_1": "shoulder", "link2_1": "upper_arm", "link3_1": "lower_arm",
+              "link4_1": "wrist", "link5_1": "gripper", "clamp1_1": "jaw_left", "clamp2_1": "jaw_right" },
+  "joints": [
+    { "urdf": "base_to_link1", "name": "shoulder_pan", "servo": "sts3215", "torque": 2.942,
+      "label": { "cs": "Otočení základny", "en": "Base rotation" }, "group": "arm" },
+    { "urdf": "link1_to_link2", "name": "shoulder_lift", "servo": "sts3215", "torque": 4.903, "kp": 1664.72, "kv": 4.554, "home": -21,
+      "label": { "cs": "Rameno", "en": "Shoulder" }, "group": "arm" },
+    { "urdf": "link2_to_link3", "name": "elbow_flex", "servo": "sts3215", "torque": 4.903, "kp": 1664.72, "kv": 4.554, "home": 31.5,
+      "label": { "cs": "Loket", "en": "Elbow" }, "group": "arm" },
+    { "urdf": "link3_to_link4", "name": "wrist_flex", "servo": "sts3215", "torque": 2.942, "home": 1,
+      "label": { "cs": "Zápěstí – náklon", "en": "Wrist pitch" }, "group": "hand" },
+    { "urdf": "link4_to_link5", "name": "wrist_roll", "servo": "sts3215", "torque": 1.961, "kp": 665.82, "kv": 1.822, "armature": 0.00858,
+      "label": { "cs": "Zápěstí – rotace", "en": "Wrist roll" }, "group": "hand" },
+    { "urdf": "clamp1", "name": "gripper", "servo": "linear", "torque": 30, "home": 0.02,
+      "label": { "cs": "Chapadlo (čelist)", "en": "Gripper (jaw)" }, "group": "hand", "grip": true },
+    { "urdf": "clamp2", "name": "jaw_right" }
+  ],
+  "groups": [
+    { "id": "arm", "label": { "cs": "Ruka", "en": "Arm" } },
+    { "id": "hand", "label": { "cs": "Zápěstí a chapadlo", "en": "Wrist and gripper" } }
+  ],
+  "mesh": { "faces": 5000 }
+}

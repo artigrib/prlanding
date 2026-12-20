@@ -8,9 +8,9 @@
     "components": 11,
     "plan": 11,
     "guide": 1,
-    "sim_at_target": 3,
+    "sim_at_target": 12,
     "components_base_schema": 11,
-    "done": 2
+    "done": 6
   },
   "robots": [
     {
@@ -195,15 +195,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=hand",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -312,15 +312,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=thor",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -379,9 +379,9 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S3",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=so102",
       "guide": false,
       "device": false,
       "done": {
@@ -463,15 +463,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=parol6",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -538,15 +538,15 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S1",
       "sim_target": "S1",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=stackchan",
       "guide": false,
       "device": false,
       "done": {
         "components": false,
         "plan": false,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -647,15 +647,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=orca",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -714,9 +714,9 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S3",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=koch",
       "guide": false,
       "device": false,
       "done": {
@@ -739,15 +739,15 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S1",
       "sim_target": "S1",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=uc2",
       "guide": false,
       "device": false,
       "done": {
         "components": false,
         "plan": false,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -764,15 +764,15 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S1",
       "sim_target": "S1",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=sidekick",
       "guide": false,
       "device": false,
       "done": {
         "components": false,
         "plan": false,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -789,15 +789,15 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S1",
       "sim_target": "S1",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=poseidon",
       "guide": false,
       "device": false,
       "done": {
         "components": false,
         "plan": false,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -889,15 +889,15 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S1",
       "sim_target": "S1",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=openflexure",
       "guide": false,
       "device": false,
       "done": {
         "components": false,
         "plan": false,
-        "sim": false
+        "sim": true
       }
     }
   ]

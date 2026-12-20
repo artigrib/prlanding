@@ -1,0 +1,67 @@
+{
+  "id": "stackchan",
+  "version": 1,
+  "level": "S1",
+  "name": {
+    "cs": "Stack-chan",
+    "en": "Stack-chan"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/feet_print.msh": "meshes/feet_print.msh",
+    "meshes/bracket_print.msh": "meshes/bracket_print.msh",
+    "meshes/head_accent.msh": "meshes/head_accent.msh",
+    "meshes/head_print.msh": "meshes/head_print.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "pan",
+      "label": {
+        "cs": "Otáčení hlavy",
+        "en": "Head pan"
+      },
+      "group": "head"
+    },
+    {
+      "name": "tilt",
+      "label": {
+        "cs": "Náklon hlavy",
+        "en": "Head tilt"
+      },
+      "group": "head"
+    }
+  ],
+  "groups": [
+    {
+      "id": "head",
+      "label": {
+        "cs": "Hlava",
+        "en": "Head"
+      }
+    }
+  ],
+  "view": {
+    "target": [
+      0,
+      0,
+      0.045
+    ],
+    "distance": 0.32,
+    "azimuth": 35,
+    "elevation": 18
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/stack-chan/stack-chan",
+    "authors": "Shinya Ishikawa (meganetaaan) and the Stack-chan contributors",
+    "license": "Apache-2.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/stackchan-joints.json"
+  }
+}

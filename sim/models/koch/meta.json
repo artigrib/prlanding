@@ -1,0 +1,112 @@
+{
+  "id": "koch",
+  "version": 1,
+  "level": "S2",
+  "name": {
+    "cs": "Koch v1.1",
+    "en": "Koch v1.1"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/base_print.msh": "meshes/base_print.msh",
+    "meshes/base_servo.msh": "meshes/base_servo.msh",
+    "meshes/shoulder_print.msh": "meshes/shoulder_print.msh",
+    "meshes/shoulder_servo.msh": "meshes/shoulder_servo.msh",
+    "meshes/upper_arm_print.msh": "meshes/upper_arm_print.msh",
+    "meshes/upper_arm_servo.msh": "meshes/upper_arm_servo.msh",
+    "meshes/forearm_print.msh": "meshes/forearm_print.msh",
+    "meshes/forearm_servo.msh": "meshes/forearm_servo.msh",
+    "meshes/wrist_servo.msh": "meshes/wrist_servo.msh",
+    "meshes/gripper_print.msh": "meshes/gripper_print.msh",
+    "meshes/gripper_servo.msh": "meshes/gripper_servo.msh",
+    "meshes/jaw_print.msh": "meshes/jaw_print.msh",
+    "meshes/jaw_servo.msh": "meshes/jaw_servo.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "shoulder_pan",
+      "actuator": "shoulder_pan",
+      "label": {
+        "cs": "Otočení základny",
+        "en": "Base rotation"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "shoulder_lift",
+      "actuator": "shoulder_lift",
+      "label": {
+        "cs": "Rameno",
+        "en": "Shoulder"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "elbow_flex",
+      "actuator": "elbow_flex",
+      "label": {
+        "cs": "Loket",
+        "en": "Elbow"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "wrist_flex",
+      "actuator": "wrist_flex",
+      "label": {
+        "cs": "Zápěstí – náklon",
+        "en": "Wrist pitch"
+      },
+      "group": "hand"
+    },
+    {
+      "name": "wrist_roll",
+      "actuator": "wrist_roll",
+      "label": {
+        "cs": "Zápěstí – rotace",
+        "en": "Wrist roll"
+      },
+      "group": "hand"
+    },
+    {
+      "name": "gripper",
+      "actuator": "gripper",
+      "label": {
+        "cs": "Chapadlo",
+        "en": "Gripper"
+      },
+      "group": "hand",
+      "grip": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "arm",
+      "label": {
+        "cs": "Ruka",
+        "en": "Arm"
+      }
+    },
+    {
+      "id": "hand",
+      "label": {
+        "cs": "Zápěstí a chapadlo",
+        "en": "Wrist and gripper"
+      }
+    }
+  ],
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/jess-moss/koch-v1-1",
+    "authors": "Jess Moss and the Hugging Face team, after the low-cost arm by Alexander Koch",
+    "license": "Apache-2.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/koch-joints.json"
+  }
+}

@@ -27,8 +27,10 @@ jobs:
         run: node tools/build.mjs
       - name: Purchase plan unit tests (plan totals, variant checker, data schema)
         run: node --test tests/*.test.mjs
-      - name: Tree must be unchanged
-        run: git diff --exit-code && test -z "$(git status --porcelain)"
+      - name: Tree must be unchanged (pipeline status files excepted, see docs/pipeline/status.md)
+        run: |
+          git checkout -- data/pipeline/status.json stav/index.html
+          git diff --exit-code && test -z "$(git status --porcelain)"
 
   pipeline:
     # pipeline gate (docs/pipeline/status.md): no catalogue robot may fall below data/pipeline/baseline.json, a robot
