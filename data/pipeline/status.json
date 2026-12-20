@@ -8,7 +8,7 @@
     "components": 2,
     "plan": 2,
     "guide": 1,
-    "sim_at_target": 3,
+    "sim_at_target": 7,
     "components_base_schema": 2,
     "done": 2
   },
@@ -144,15 +144,15 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=hand",
       "guide": false,
       "device": false,
       "done": {
         "components": false,
         "plan": false,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -244,15 +244,15 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=thor",
       "guide": false,
       "device": false,
       "done": {
         "components": false,
         "plan": false,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -294,9 +294,9 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S3",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=so102",
       "guide": false,
       "device": false,
       "done": {
@@ -344,15 +344,15 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=parol6",
       "guide": false,
       "device": false,
       "done": {
         "components": false,
         "plan": false,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -511,15 +511,15 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=orca",
       "guide": false,
       "device": false,
       "done": {
         "components": false,
         "plan": false,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -561,9 +561,9 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S3",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=koch",
       "guide": false,
       "device": false,
       "done": {
