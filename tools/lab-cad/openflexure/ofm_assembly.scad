@@ -64,8 +64,15 @@ module lead_placement(axis){
 // board top = camera mount top - mount height); electronics.scad's picamera2() has its sensor at the origin, board top z = 0.
 function camera_board_top_z() = rms_camera_mount_top_z(PARAMS, OPTICS) - camera_mount_height(OPTICS);
 
+// The XY stage is part of the one-piece main body; the simulation model (tools/robots-cad/openflexure-joints.json)
+// needs it as its own part, so main_body_stage / main_body_frame split the body by a box around the stage
+// (stage z 60..75 = sample_z - stage_t .. sample_z, inside |x|, |y| <= 28.3; the z-axis structure behind it starts at y 36.5).
+module stage_region(){ translate([-30, -30, 59]) cube([60, 60, 17]); }
+
 module part(name){
     if (name == "main_body") main_body(PARAMS, "v7.0.0-beta5", "");
+    else if (name == "main_body_stage") intersection(){ main_body(PARAMS, "v7.0.0-beta5", ""); stage_region(); }
+    else if (name == "main_body_frame") difference(){ main_body(PARAMS, "v7.0.0-beta5", ""); stage_region(); }
     else if (name == "foot_x") place_part(x_foot_placement()) outer_foot(PARAMS, lie_flat=false, letter="X");
     else if (name == "foot_y") place_part(y_foot_placement()) outer_foot(PARAMS, lie_flat=false, letter="Y");
     else if (name == "foot_z") place_part(z_foot_placement()) middle_foot(PARAMS, lie_flat=false, letter="Z");

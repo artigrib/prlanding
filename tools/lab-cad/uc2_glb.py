@@ -1,7 +1,9 @@
 """UC2 simple smartphone microscope (mechanical version) -> raw GLB with named nodes.
 
 Source: https://github.com/openUC2/UC2-GIT @ afc9de36f27d5a387e6b9ef1d85ae0cf33b4d3d6 (hardware CERN-OHL-1.2, License.md).
-Usage:  python3 -I tools/lab-cad/uc2_glb.py <UC2-GIT>/TheBOX/SimpleBOX/BUILD_ME/STL uc2-raw.glb
+Usage:  python3 -I tools/lab-cad/uc2_glb.py <UC2-GIT>/TheBOX/SimpleBOX/BUILD_ME/STL uc2-raw.glb [--stl <dir>]
+        --stl also writes every placed part as <dir>/<node>.stl (CAD frame: mm, z up), the input of the simulation
+        model (tools/robots-cad/uc2-joints.json -> sim/models/uc2/).
         npx -y gltfpack@0.25.0 -i uc2-raw.glb -o models/uc2.glb -kn -km -cc -vp 14 -vn 8
 Renders: node tools/render-kit/render.mjs uc2 dist=5.0
 Licence of this derived model: CERN-OHL-1.2 (same as the source), see models/NOTICE.txt.
@@ -19,6 +21,7 @@ from trimesh.visual.material import PBRMaterial
 from trimesh.visual import TextureVisuals
 
 S, OUT = sys.argv[1].rstrip('/') + '/', sys.argv[2]
+STL_DIR = sys.argv[sys.argv.index('--stl') + 1] if '--stl' in sys.argv else None
 MAT = {'print': PBRMaterial(name='print', baseColorFactor=[0.89, 0.89, 0.86, 1], metallicFactor=0.0, roughnessFactor=0.55),
        'accent': PBRMaterial(name='accent', baseColorFactor=[0.17, 0.17, 0.16, 1], metallicFactor=0.0, roughnessFactor=0.6)}
 
@@ -119,6 +122,13 @@ P = np.vstack(pts)
 for node, g in [(n, g) for n, _, _, g in nodes if g]:
     v = trimesh.transform_points(G[g].vertices[::7], mats[node]); P = np.vstack([P, v])
 lo, hi = P.min(0), P.max(0)
+if STL_DIR:
+    import os
+    os.makedirs(STL_DIR, exist_ok=True)
+    for node, W in mats.items():
+        part = G[[g for n, _, _, g in nodes if n == node][0]].copy()
+        part.apply_transform(W)
+        part.export(os.path.join(STL_DIR, node + '.stl'))
 conv = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]], float)   # CAD z-up -> glTF y-up, -y -> +z
 ctr = np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]])
 s = 1.0 / np.linalg.norm(hi - lo)
