@@ -208,7 +208,6 @@ export function toEur(data, price, currency) {
   if (currency === 'CZK') return price / data.meta.fx_czk_per_eur;
   if (currency === 'RON' && data.meta.fx_ron_per_eur) return price / data.meta.fx_ron_per_eur;
   if (currency === 'GBP' && data.meta.fx_gbp_per_eur) return price / data.meta.fx_gbp_per_eur;
-
   if (currency === 'USD' && data.meta.fx_usd_per_eur) return price / data.meta.fx_usd_per_eur;
   throw new Error('no FX rate for ' + currency);
 }
