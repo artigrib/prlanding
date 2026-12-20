@@ -1,0 +1,36 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "psu-meanwell-edr-120-24",
+ "name": "Mean Well EDR-120-24, 24 V 5 A DIN-rail supply",
+ "name_cs": "Zdroj Mean Well EDR-120-24, 24 V 5 A na DIN lištu",
+ "specs": {
+  "output": "24 V, 5 A"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "stepperonline",
+   "supplier": "stepperonline",
+   "label": "StepperOnline – Mean Well EDR-120-24, 24 V 5 A DIN-rail supply",
+   "url": "https://www.omc-stepperonline.com/edr-120-24-mean-well-120w-24vdc-5a-115-230vac-din-rail-power-supply-edr-120-24",
+   "price": 19.07,
+   "currency": "USD",
+   "per": 1,
+   "stock": "Pre-order, ships from China",
+   "eta_days": [
+    3,
+    10
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-17",
+   "status": "verified",
+   "recommend": true,
+   "note": "Ships from China (no DE warehouse listed): import VAT may apply. Any 24 V 5 A supply works.",
+   "note_cs": "Posílá se z Číny (sklad v DE neuveden): může přibýt DPH při dovozu. Poslouží libovolný zdroj 24 V 5 A.",
+   "flag": "out_of_stock",
+   "flag_reason": "Pre-order / backorder on 2026-12-17.",
+   "flag_reason_cs": "17. 12. 2026 jen předobjednávka."
+  }
+ ]
+}

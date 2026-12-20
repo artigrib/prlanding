@@ -1,0 +1,35 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "dynamixel-xl430-w250-t",
+ "name": "Dynamixel XL430-W250-T",
+ "name_cs": "Servo Dynamixel XL430-W250-T",
+ "specs": {
+  "voltage": "6.5–12 V (11.1 V rec.)",
+  "stall_torque": "1.4 N·m at 11.1 V",
+  "protocol": "Dynamixel TTL"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "generationrobots",
+   "supplier": "generationrobots",
+   "label": "Generation Robots – Dynamixel XL430-W250-T",
+   "url": "https://www.generationrobots.com/en/402823-dynamixel-xl430-w250-t-servomotor.html",
+   "price": 36.0,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Delivery within 4 weeks",
+   "eta_days": [
+    20,
+    30
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-10-26",
+   "status": "verified",
+   "recommend": true,
+   "note": "Seen on a stored copy of the page dated 2026-10-26.",
+   "note_cs": "Viděno v uložené kopii stránky z 26. 10. 2026."
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "thor",
+  "level": "S2",
+  "name": {
+    "cs": "Thor",
+    "en": "Thor"
+  },
+  "source": {
+    "url": "https://github.com/AngelLM/thor-ros",
+    "commit": "e11a56b5aa0d89f0b68a3ea7bd084eab4a050952",
+    "title": "Thor description (ws_thor/src/thor_urdf, meshes from the authors' FreeCAD design)",
+    "authors": "Ángel L. M. (AngelLM) and the Thor contributors",
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "license_file": "ws_thor/src/thor_urdf/LICENSE",
+    "modified": "2026-12-18",
+    "urdf": "ws_thor/src/thor_urdf/urdf/thor.urdf.xacro",
+    "notice": [
+      "Thor - Open Source, 3D printable Robotic Arm, (c) Ángel L. M. (AngelLM), https://github.com/AngelLM/Thor,",
+      "licensed CC BY-SA 4.0. The link meshes and joint layout come from the authors' ROS 2 description."
+    ],
+    "changes": "the description's placeholder masses (1 kg per link) replaced by estimates from the mesh volumes; joint torques estimated by us from NEMA 17 steppers and each joint's reduction; the gripper's linkage is modelled as joints that follow the gripper gear"
+  },
+  "inertia": "cad",
+  "rename": {
+    "link_1": "art1",
+    "link_2": "art2",
+    "link_3": "art3",
+    "link_4": "art4",
+    "link_5": "art5",
+    "link_6": "art6"
+  },
+  "joints": [
+    {
+      "urdf": "joint_1",
+      "name": "art1",
+      "servo": "stepper",
+      "torque": 4,
+      "kp": 80,
+      "label": {
+        "cs": "Otočení základny",
+        "en": "Base rotation"
+      },
+      "group": "arm"
+    },
+    {
+      "urdf": "joint_2",
+      "name": "art2",
+      "servo": "stepper",
+      "torque": 12,
+      "kp": 250,
+      "label": {
+        "cs": "Rameno",
+        "en": "Shoulder"
+      },
+      "group": "arm"
+    },
+    {
+      "urdf": "joint_3",
+      "name": "art3",
+      "servo": "stepper",
+      "torque": 8,
+      "kp": 160,
+      "label": {
+        "cs": "Loket",
+        "en": "Elbow"
+      },
+      "group": "arm"
+    },
+    {
+      "urdf": "joint_4",
+      "name": "art4",
+      "servo": "stepper",
+      "torque": 1.5,
+      "kp": 30,
+      "armature": 0.02,
+      "label": {
+        "cs": "Rotace předloktí",
+        "en": "Forearm roll"
+      },
+      "group": "wrist",
+      "damping": 0.1,
+      "frictionloss": 0.02
+    },
+    {
+      "urdf": "joint_5",
+      "name": "art5",
+      "servo": "stepper",
+      "torque": 2,
+      "kp": 40,
+      "armature": 0.02,
+      "label": {
+        "cs": "Náklon zápěstí",
+        "en": "Wrist pitch"
+      },
+      "group": "wrist",
+      "damping": 0.1,
+      "frictionloss": 0.02
+    },
+    {
+      "urdf": "joint_6",
+      "name": "art6",
+      "servo": "stepper",
+      "torque": 1,
+      "kp": 20,
+      "armature": 0.02,
+      "label": {
+        "cs": "Rotace zápěstí",
+        "en": "Wrist roll"
+      },
+      "group": "wrist",
+      "damping": 0.1,
+      "frictionloss": 0.02
+    },
+    {
+      "urdf": "gripperbase_to_armgearright",
+      "name": "gripper",
+      "servo": "scs0009",
+      "torque": 0.25,
+      "home": -30,
+      "label": {
+        "cs": "Chapadlo",
+        "en": "Gripper"
+      },
+      "group": "wrist",
+      "grip": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "arm",
+      "label": {
+        "cs": "Ruka",
+        "en": "Arm"
+      }
+    },
+    {
+      "id": "wrist",
+      "label": {
+        "cs": "Zápěstí a chapadlo",
+        "en": "Wrist and gripper"
+      }
+    }
+  ],
+  "mesh": {
+    "faces": 5000
+  }
+}

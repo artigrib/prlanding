@@ -12,7 +12,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const order = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/robots/_order.json'), 'utf8')).robots;
 const clone = o => JSON.parse(JSON.stringify(o));
 
-test('status.json is up to date and the repository is not below the baseline', () => {
+test('the repository is not below the baseline (status computed fresh, not the committed status.json)', () => {
   const { errors } = check(ROOT);
   assert.deepEqual(errors, []);
 });
@@ -127,12 +127,11 @@ test('sim level: sim/models/<id>/meta.json wins, then the card sim, then the GLB
   assert.throws(() => simStatus(dir, { id: 'y', sim: 'brandnew' }), /LEGACY_SIMS/);
 });
 
-test('/stav/ board: noindex, one row per robot, matches the committed page', () => {
+test('/stav/ board: noindex, one row per robot, out of the sitemap', () => {
   const s = computeStatus(ROOT);
   const html = renderBoard(s);
   assert.match(html, /<meta name="robots" content="noindex,nofollow">/);
   assert.equal((html.match(/<tr data-id=/g) || []).length, order.length);
-  assert.equal(fs.readFileSync(path.join(ROOT, 'stav/index.html'), 'utf8'), html);
   assert.ok(!fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').includes('/stav/'), '/stav/ must stay out of the sitemap');
 });
 

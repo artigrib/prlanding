@@ -25,6 +25,8 @@ export class Viewer {
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.lost = true; onContextLost && onContextLost(); });
     canvas.addEventListener('webglcontextrestored', () => { this.lost = false; onContextRestored && onContextRestored(); });
     this.build();
+    this.followBody = this.pickFollow();
+    this.followStart = this.followBody >= 0 ? Array.from(this.d.xpos.subarray(3 * this.followBody, 3 * this.followBody + 3)) : null;
     this.frame();
     this.lights();
     this.resetView();
@@ -90,6 +92,39 @@ export class Viewer {
     this.sync();
   }
 
+  /** meta.view.follow, else the first root body with a free joint (a mobile robot), else -1 (fixed view). */
+  pickFollow() {
+    const { mj, m, meta } = this;
+    if (meta.view && meta.view.follow) return mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY.value, meta.view.follow);
+    const FREE = mj.mjtJoint && mj.mjtJoint.mjJNT_FREE ? mj.mjtJoint.mjJNT_FREE.value : 0;
+    for (let b = 1; b < m.nbody; b++) {
+      if (m.body_parentid[b] === 0 && m.body_jntnum[b] > 0 && m.jnt_type[m.body_jntadr[b]] === FREE) return b;
+    }
+    return -1;
+  }
+
+  /** Remember the followed body's position (after a reset or the first frame). */
+  refollow() { const b = this.followBody; if (b >= 0) this.followAt = Array.from(this.d.xpos.subarray(3 * b, 3 * b + 3)); }
+
+  /** Move the orbit target and the camera by how far the followed body moved: angle and distance stay the user's. */
+  follow() {
+    const b = this.followBody; if (b < 0) return;
+    const x = this.d.xpos, p = this.followAt;
+    if (!p) { this.refollow(); return; }
+    const dx = x[3 * b] - p[0], dy = x[3 * b + 1] - p[1], dz = x[3 * b + 2] - p[2];
+    if (!dx && !dy && !dz) return;
+    // MuJoCo (x, y, z) -> three (x, z, -y)
+    this.controls.target.x += dx; this.controls.target.y += dz; this.controls.target.z -= dy;
+    this.camera.position.x += dx; this.camera.position.y += dz; this.camera.position.z -= dy;
+    if (this.grid) {                      // the floor grid travels with the robot in whole cells so it looks fixed
+      const cell = this.grid.scale.x * 2 / 40;
+      this.grid.position.x = this.gridAt[0] + Math.round((x[3 * b] - this.gridAt[0]) / cell) * cell;
+      this.grid.position.y = this.gridAt[1] + Math.round((x[3 * b + 1] - this.gridAt[1]) / cell) * cell;
+      this.floor.position.x = x[3 * b]; this.floor.position.y = x[3 * b + 1];
+    }
+    this.refollow();
+  }
+
   /** Bounding sphere of the drawn robot in its start pose (MuJoCo coords): centre + radius. Sizes the camera and the grid. */
   frame() {
     const T = this.T, box = new T.Box3();
@@ -102,7 +137,7 @@ export class Viewer {
     const c = box.getCenter(new T.Vector3()), r = Math.max(0.05, box.getSize(new T.Vector3()).length() / 2);
     this.bounds = { center: [c.x, c.y, c.z], radius: r };
     const g = Math.max(0.5, Math.ceil(r * 6 * 10) / 10);         // grid ~3 robot sizes wide, 5 cm cells for small robots
-    if (this.grid) { this.grid.scale.setScalar(g / 2); this.grid.position.set(c.x, c.y, 0.0004); this.floor.scale.setScalar(g); this.floor.position.x = c.x; this.floor.position.y = c.y; }
+    if (this.grid) { this.grid.scale.setScalar(g / 2); this.grid.position.set(c.x, c.y, 0.0004); this.floor.scale.setScalar(g); this.floor.position.x = c.x; this.floor.position.y = c.y; this.gridAt = [c.x, c.y]; }
   }
 
   lights() {
@@ -122,7 +157,11 @@ export class Viewer {
   /** meta.view if given, else a three-quarter view that fits the bounding sphere. */
   resetView() {
     const v = this.meta.view || {}, b = this.bounds;
-    const t = v.target || b.center;
+    let t = v.target || b.center;
+    if (this.followStart) {             // a robot that drove away: the same view, around where it is now
+      const x = this.d.xpos, f = 3 * this.followBody, s0 = this.followStart;
+      t = [t[0] + x[f] - s0[0], t[1] + x[f + 1] - s0[1], t[2] + x[f + 2] - s0[2]];
+    }
     const dist = v.distance || b.radius * 3.2;
     const az = ((v.azimuth != null ? v.azimuth : -135) * Math.PI) / 180, el = ((v.elevation != null ? v.elevation : 25) * Math.PI) / 180;
     // MuJoCo direction from target to camera: azimuth around z (0 = camera on -y looking along +y)
@@ -133,6 +172,7 @@ export class Viewer {
     this.controls.minDistance = dist * 0.25; this.controls.maxDistance = dist * 3;
     this.camera.near = dist / 100; this.camera.far = dist * 20; this.camera.updateProjectionMatrix();
     this.controls.update();
+    this.refollow();
   }
 
   resize() {
@@ -158,5 +198,5 @@ export class Viewer {
     }
   }
 
-  render() { if (this.lost) return; this.controls.update(); this.renderer.render(this.scene, this.camera); }
+  render() { if (this.lost) return; this.follow(); this.controls.update(); this.renderer.render(this.scene, this.camera); }
 }

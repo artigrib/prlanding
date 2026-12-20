@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "anker-solix-c300-dc",
+ "name": "Anker SOLIX C300(X) DC power station, 288 Wh, 300 W",
+ "name_cs": "Nabíjecí stanice Anker SOLIX C300(X) DC, 288 Wh, 300 W",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "alza",
+   "supplier": "alza",
+   "label": "Alza – Anker SOLIX C300X DC 288Wh, estimate",
+   "country": "CZ",
+   "url": "https://www.alza.cz/EN/anker-solix-c300x-dc-288wh-levne-d13083979.htm",
+   "price": 190,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    1,
+    3
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Alza lists the C300X DC; we could not read its price. Galaxus DE showed 189.20 € on 2026-12-18 (no CZ delivery stated). XLeRobot BOM: 169.99 €.",
+   "note_cs": "Alza C300X DC nabízí, cenu jsme nepřečetli. Galaxus DE ukazoval 18. 12. 2026 189,20 € (doručení do ČR neuvádí). BOM XLeRobot: 169,99 €."
+  }
+ ]
+}

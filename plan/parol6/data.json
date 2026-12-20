@@ -1,0 +1,772 @@
+{
+ "meta": {
+  "robot": "parol6",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_usd_per_eur": 1.087,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
+  "source": "PAROL6 BOM/README.md (read 2026-12-18; its marketplace links are affiliate links, which we do not use); shop pages opened 2026-12-17 and 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "GPL-3.0",
+   "sw": "GPL-3.0",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/PCrnjak/PAROL6-Desktop-robot-arm"
+   ]
+  },
+  "project": {
+   "name": "PAROL6",
+   "author": "Source Robotics (Petar Crnjak)",
+   "url": "https://github.com/PCrnjak/PAROL6-Desktop-robot-arm"
+  }
+ },
+ "suppliers": {
+  "stepperonline": {
+   "name": "StepperOnline",
+   "country": "DE/CN",
+   "url": "https://www.omc-stepperonline.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    5,
+    15
+   ],
+   "shipping_status": "unverified",
+   "eta_days_estimate": [
+    3,
+    10
+   ],
+   "shipping_note": "Prices in USD. Choose the Germany warehouse (small surcharge per item, shown on the page) for EU delivery without customs; whether VAT is included is shown at checkout. In-stock items leave within 24 h.",
+   "shipping_note_cs": "Ceny v USD. Zvolte sklad v Německu (malý příplatek za kus, uvedený na stránce) pro doručení v EU bez cla; zda je v ceně DPH, ukáže pokladna. Zboží skladem odchází do 24 h."
+  },
+  "source_robotics": {
+   "name": "Source Robotics",
+   "country": "HR",
+   "url": "https://source-robotics.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    10,
+    30
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    5,
+    12
+   ],
+   "shipping_note": "The project's own shop (Zagreb). Shipping calculated at checkout.",
+   "shipping_note_cs": "Vlastní obchod projektu (Záhřeb). Doprava se počítá v pokladně."
+  },
+  "loziska_policka": {
+   "name": "Ložiska Polička",
+   "country": "CZ",
+   "url": "https://www.loziska-policka.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    8
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    2,
+    5
+   ],
+   "shipping_note": "Delivery date shown on the product page; holiday orders ship from 4 Jan 2027 (seen 2026-12-18).",
+   "shipping_note_cs": "Datum doručení ukazuje stránka produktu; objednávky přes svátky odcházejí od 4. 1. 2027 (ověřeno 18. 12. 2026)."
+  },
+  "botland": {
+   "name": "Botland",
+   "country": "PL",
+   "url": "https://botland.store/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "GLS from 8.07 € (seen 2026-10-30)"
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [
+   "Motors: 1× 20 mm (J6), 3× 40 mm, 2× 60 mm; gearboxes 2× 20:1 and 1× 10:1, as in the BOM.",
+   "TMC5160 drivers from the BOM links are the tested ones; the board with drivers avoids the choice."
+  ],
+  "rules_cs": [
+   "Motory: 1× 20 mm (J6), 3× 40 mm, 2× 60 mm; převodovky 2× 20:1 a 1× 10:1 podle BOM.",
+   "Drivery TMC5160 z odkazů BOM jsou ověřené; deska s drivery tuto volbu řeší za vás."
+  ],
+  "how_to_verify": [
+   "Check motor length and part number (17HS08, 17HS16, 17HS24) against the BOM."
+  ],
+  "how_to_verify_cs": [
+   "Zkontrolujte délku a číslo motoru (17HS08, 17HS16, 17HS24) podle BOM."
+  ]
+ },
+ "configs": {
+  "arm": {
+   "name": "Arm (no gripper)",
+   "name_cs": "Ruka (bez chapadla)",
+   "print_units": 1,
+   "print_grams": 1500,
+   "lines": [
+    {
+     "component": "parol6.motor.s",
+     "qty": 1,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.motor.m",
+     "qty": 3,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.motor.l",
+     "qty": 2,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.gear20",
+     "qty": 2,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.gear10",
+     "qty": 1,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.board",
+     "qty": 1,
+     "source": "source_robotics"
+    },
+    {
+     "component": "parol6.psu",
+     "qty": 1,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.mechanics",
+     "qty": 1,
+     "source": "loziska_policka"
+    },
+    {
+     "component": "parol6.electrics",
+     "qty": 1,
+     "source": "botland"
+    }
+   ]
+  },
+  "pneumatic": {
+   "name": "Arm + pneumatic gripper",
+   "name_cs": "Ruka + pneumatické chapadlo",
+   "print_units": 1,
+   "print_grams": 1550,
+   "lines": [
+    {
+     "component": "parol6.motor.s",
+     "qty": 1,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.motor.m",
+     "qty": 3,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.motor.l",
+     "qty": 2,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.gear20",
+     "qty": 2,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.gear10",
+     "qty": 1,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.board",
+     "qty": 1,
+     "source": "source_robotics"
+    },
+    {
+     "component": "parol6.psu",
+     "qty": 1,
+     "source": "stepperonline"
+    },
+    {
+     "component": "parol6.mechanics",
+     "qty": 1,
+     "source": "loziska_policka"
+    },
+    {
+     "component": "parol6.electrics",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "parol6.pneumatic",
+     "qty": 1,
+     "source": "botland"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 500,
+   "material": "PLA / PETG",
+   "status": "estimate",
+   "stl_url": "https://github.com/PCrnjak/PAROL6-Desktop-robot-arm",
+   "note": "Grams are our estimate; the project has a print table with settings per part.",
+   "note_cs": "Gramáž je náš odhad; projekt má tabulku tisku s nastavením pro každý díl."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    80,
+    180
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, whole arm (estimate)",
+   "line_name_cs": "Tištěné díly, celá ruka (odhad)",
+   "note": "No published price: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "hex",
+   "name": "Hex keys M2–M4, screwdrivers",
+   "name_cs": "Imbusy M2–M4, šroubováky",
+   "required": true
+  },
+  {
+   "id": "solder",
+   "name": "Soldering iron and crimping tool",
+   "name_cs": "Páječka a krimpovací kleště",
+   "required": true
+  },
+  {
+   "id": "stlink",
+   "name": "ST-Link programming adapter (for firmware)",
+   "name_cs": "Programátor ST-Link (pro firmware)",
+   "required": false
+  },
+  {
+   "id": "pc",
+   "name": "Computer for PAROL Commander",
+   "name_cs": "Počítač pro PAROL Commander",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer (PLA/PETG)",
+   "name_cs": "3D tiskárna (PLA/PETG)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates, not measurements; stages follow the project's build guide.",
+  "guide": {
+   "cs": "https://docs.source-robotics.com/PAROL-docs/latest/build/",
+   "en": "https://docs.source-robotics.com/PAROL-docs/latest/build/"
+  },
+  "guide_label": "PAROL6 build guide (Source Robotics)",
+  "printer_h_per_unit": 60,
+  "printer_status": "estimate",
+  "printer_note": "Our estimate; see the project's print table.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Before you build: parts check",
+    "name_cs": "Před stavbou: kontrola dílů",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     2,
+     3
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Joints 1–3: bearings, belts, gearboxes",
+    "name_cs": "Klouby 1–3: ložiska, řemeny, převodovky",
+    "h": [
+     6,
+     10
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Joints 4–6 and wrist",
+    "name_cs": "Klouby 4–6 a zápěstí",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Wiring, homing sensors, first motion",
+    "name_cs": "Zapojení, snímače nulování, první pohyb",
+    "h": [
+     3,
+     6
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "motors",
+   "name": "Motors and gearboxes",
+   "name_cs": "Motory a převodovky",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/PCrnjak/PAROL6-Desktop-robot-arm/tree/main/BOM",
+    "label": "PAROL6 BOM",
+    "label_cs": "BOM PAROL6"
+   }
+  },
+  {
+   "id": "board",
+   "name": "Control board and 24 V supply",
+   "name_cs": "Řídicí deska a zdroj 24 V",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://docs.source-robotics.com/PAROL-docs/latest/build/",
+    "label": "build guide",
+    "label_cs": "návod ke stavbě"
+   }
+  },
+  {
+   "id": "mech",
+   "name": "Bearings, belts, sensors, screws",
+   "name_cs": "Ložiska, řemeny, snímače, šrouby",
+   "needed_for_wizard": false,
+   "link": {
+    "url": "https://github.com/PCrnjak/PAROL6-Desktop-robot-arm/tree/main/BOM",
+    "label": "PAROL6 BOM",
+    "label_cs": "BOM PAROL6"
+   }
+  }
+ ],
+ "safety": [
+  {
+   "id": "estop",
+   "title": "Wire the e-stop first",
+   "title_cs": "Nejdřív zapojte nouzové tlačítko",
+   "text": "PAROL6 is a stepper arm strong enough to pinch fingers. Wire the NC e-stop before the first motion and keep hands out of its reach while it moves.",
+   "text_cs": "PAROL6 je ruka s krokovými motory, která dokáže přiskřípnout prsty. Nouzové tlačítko NC zapojte před prvním pohybem a při pohybu držte ruce mimo její dosah."
+  }
+ ],
+ "components": [
+  {
+   "id": "parol6.motor.s",
+   "name": "Nema 17 stepper 16 N·cm, 42 × 42 × 21.5 mm (17HS08-1004S)",
+   "name_cs": "Krokový motor Nema 17, 16 N·cm, 42 × 42 × 21,5 mm (17HS08-1004S)",
+   "specs": {
+    "current": "1 A"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "stepperonline",
+     "supplier": "stepperonline",
+     "label": "StepperOnline – Nema 17 stepper 16 N·cm, 42 × 42 × 21.5 mm (17HS08-1004S)",
+     "url": "https://www.omc-stepperonline.com/nema-17-bipolar-1-8deg-16ncm-22-6oz-in-1a-3-7v-42x42x20mm-4-wires-17hs08-1004s",
+     "price": 11.55,
+     "currency": "USD",
+     "per": 1,
+     "stock": "DE: in stock, 128",
+     "eta_days": [
+      3,
+      10
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Germany warehouse price (base price + the surcharge shown for DE).",
+     "note_cs": "Cena ze skladu v Německu (základní cena + příplatek uvedený pro DE)."
+    }
+   ],
+   "group": "Motors",
+   "role": "J6 (short motor)",
+   "role_cs": "J6 (krátký motor)",
+   "part": "nema17-17hs08-1004s"
+  },
+  {
+   "id": "parol6.motor.m",
+   "name": "Nema 17 stepper 45 N·cm, 42 × 42 × 40 mm (17HS16-2004S1)",
+   "name_cs": "Krokový motor Nema 17, 45 N·cm, 42 × 42 × 40 mm (17HS16-2004S1)",
+   "specs": {
+    "current": "2 A"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "stepperonline",
+     "supplier": "stepperonline",
+     "label": "StepperOnline – Nema 17 stepper 45 N·cm, 42 × 42 × 40 mm (17HS16-2004S1)",
+     "url": "https://www.omc-stepperonline.com/nema-17-bipolar-45ncm-64oz-in-2a-42x42x40mm-4-wires-w-1m-cable-connector-17hs16-2004s1",
+     "price": 12.32,
+     "currency": "USD",
+     "per": 1,
+     "stock": "DE: backorder (0); CN: 1270",
+     "eta_days": [
+      3,
+      10
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-17",
+     "status": "verified",
+     "recommend": true,
+     "note": "Germany warehouse price (base price + the surcharge shown for DE).",
+     "note_cs": "Cena ze skladu v Německu (základní cena + příplatek uvedený pro DE).",
+     "flag": "out_of_stock",
+     "flag_reason": "Germany warehouse on backorder (stored copy 2026-12-17); the China warehouse had stock at $9.13 plus import VAT.",
+     "flag_reason_cs": "Sklad v Německu bez zásob (uložená kopie 17. 12. 2026); sklad v Číně měl zásoby za 9,13 USD plus DPH při dovozu."
+    }
+   ],
+   "group": "Motors",
+   "role": "Three 40 mm motors",
+   "role_cs": "Tři motory 40 mm",
+   "part": "nema17-17hs16-2004s1"
+  },
+  {
+   "id": "parol6.motor.l",
+   "name": "Nema 17 stepper, 42 × 42 × 60 mm (17HS24-2104S)",
+   "name_cs": "Krokový motor Nema 17, 42 × 42 × 60 mm (17HS24-2104S)",
+   "specs": {
+    "current": "2.1 A"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "stepperonline",
+     "supplier": "stepperonline",
+     "label": "StepperOnline – Nema 17 stepper, 42 × 42 × 60 mm (17HS24-2104S)",
+     "url": "https://www.omc-stepperonline.com/nema-17-bipolar-1-8deg-65ncm-92oz-in-2-1a-3-36v-42x42x60mm-4-wires-17hs24-2104s",
+     "price": 17.9,
+     "currency": "USD",
+     "per": 1,
+     "stock": "DE: in stock, 128",
+     "eta_days": [
+      3,
+      10
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-17",
+     "status": "verified",
+     "recommend": true,
+     "note": "Germany warehouse price (base price + the surcharge shown for DE). The page now titles it 76 N·cm; the PAROL6 BOM says 65 N·cm, same part number.",
+     "note_cs": "Cena ze skladu v Německu (základní cena + příplatek uvedený pro DE). Stránka ho nyní uvádí jako 76 N·cm; BOM PAROL6 uvádí 65 N·cm, stejné číslo dílu."
+    }
+   ],
+   "group": "Motors",
+   "role": "Two 60 mm motors",
+   "role_cs": "Dva motory 60 mm",
+   "part": "nema17-17hs24-2104s"
+  },
+  {
+   "id": "parol6.gear20",
+   "name": "EG planetary gearbox 20:1 for Nema 17 (EG17-G20)",
+   "name_cs": "Planetová převodovka EG 20:1 pro Nema 17 (EG17-G20)",
+   "specs": {
+    "backlash": "20 arcmin"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "stepperonline",
+     "supplier": "stepperonline",
+     "label": "StepperOnline – EG planetary gearbox 20:1 for Nema 17 (EG17-G20)",
+     "url": "https://www.omc-stepperonline.com/eg-series-planetary-gearbox-gear-ratio-20-1-backlash-20-arc-min-for-nema-17-stepper-motor-eg17-g20",
+     "price": 42.43,
+     "currency": "USD",
+     "per": 1,
+     "stock": "DE: in stock, 61",
+     "eta_days": [
+      3,
+      10
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Germany warehouse price (base price + the surcharge shown for DE).",
+     "note_cs": "Cena ze skladu v Německu (základní cena + příplatek uvedený pro DE)."
+    }
+   ],
+   "group": "Motors",
+   "role": "Two 20:1 gearboxes",
+   "role_cs": "Dvě převodovky 20:1",
+   "part": "gearbox-eg17-g20"
+  },
+  {
+   "id": "parol6.gear10",
+   "name": "EG planetary gearbox 10:1 for Nema 17 (EG17-G10)",
+   "name_cs": "Planetová převodovka EG 10:1 pro Nema 17 (EG17-G10)",
+   "specs": {
+    "backlash": "15 arcmin"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "stepperonline",
+     "supplier": "stepperonline",
+     "label": "StepperOnline – EG planetary gearbox 10:1 for Nema 17 (EG17-G10)",
+     "url": "https://www.omc-stepperonline.com/eg-series-planetary-gearbox-gear-ratio-10-1-backlash-15-arc-min-for-nema-17-stepper-motor-eg17-g10",
+     "price": 35.03,
+     "currency": "USD",
+     "per": 1,
+     "stock": "DE: in stock, 33",
+     "eta_days": [
+      3,
+      10
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-17",
+     "status": "verified",
+     "recommend": true,
+     "note": "Germany warehouse price (base price + the surcharge shown for DE).",
+     "note_cs": "Cena ze skladu v Německu (základní cena + příplatek uvedený pro DE)."
+    }
+   ],
+   "group": "Motors",
+   "role": "One 10:1 gearbox",
+   "role_cs": "Jedna převodovka 10:1",
+   "part": "gearbox-eg17-g10"
+  },
+  {
+   "id": "parol6.board",
+   "name": "PAROL6 control board (STM32F446) with 6 TMC5160 drivers",
+   "name_cs": "Řídicí deska PAROL6 (STM32F446) se 6 drivery TMC5160",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "source_robotics",
+     "supplier": "source_robotics",
+     "label": "Source Robotics – PAROL6 Control Board, with stepper drivers",
+     "url": "https://source-robotics.com/products/parol6-control-board",
+     "price": 471.24,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Low stock: 8 left",
+     "eta_days": [
+      5,
+      12
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Without drivers: 236.81 € (then add 6× TMC5160 and thermal paste).",
+     "note_cs": "Bez driverů: 236,81 € (pak dokupte 6× TMC5160 a teplovodivou pastu)."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Controller with drivers",
+   "role_cs": "Řídicí deska s drivery",
+   "part": "parol6-control-board"
+  },
+  {
+   "id": "parol6.psu",
+   "name": "Mean Well EDR-120-24, 24 V 5 A DIN-rail supply",
+   "name_cs": "Zdroj Mean Well EDR-120-24, 24 V 5 A na DIN lištu",
+   "specs": {
+    "output": "24 V, 5 A"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "stepperonline",
+     "supplier": "stepperonline",
+     "label": "StepperOnline – Mean Well EDR-120-24, 24 V 5 A DIN-rail supply",
+     "url": "https://www.omc-stepperonline.com/edr-120-24-mean-well-120w-24vdc-5a-115-230vac-din-rail-power-supply-edr-120-24",
+     "price": 19.07,
+     "currency": "USD",
+     "per": 1,
+     "stock": "Pre-order, ships from China",
+     "eta_days": [
+      3,
+      10
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-17",
+     "status": "verified",
+     "recommend": true,
+     "note": "Ships from China (no DE warehouse listed): import VAT may apply. Any 24 V 5 A supply works.",
+     "note_cs": "Posílá se z Číny (sklad v DE neuveden): může přibýt DPH při dovozu. Poslouží libovolný zdroj 24 V 5 A.",
+     "flag": "out_of_stock",
+     "flag_reason": "Pre-order / backorder on 2026-12-17.",
+     "flag_reason_cs": "17. 12. 2026 jen předobjednávka."
+    }
+   ],
+   "group": "Electronics",
+   "role": "24 V supply",
+   "role_cs": "Zdroj 24 V",
+   "part": "psu-meanwell-edr-120-24"
+  },
+  {
+   "id": "parol6.mechanics",
+   "name": "PAROL6 mechanics: tapered bearings NSK HR32906J ×5 and HR32907J ×4, AXK3552, 40 small tension bearings, HTD3M belts ×4 and pulleys ×3, 3 shaft couplers, screws M2–M4",
+   "name_cs": "Mechanika PAROL6: kuželíková ložiska NSK HR32906J ×5 a HR32907J ×4, AXK3552, 40 malých napínacích ložisek, řemeny HTD3M ×4 a řemenice ×3, 3 spojky hřídelí, šrouby M2–M4",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "loziska_policka",
+     "supplier": "loziska_policka",
+     "label": "Bearings, belts and screws, estimate",
+     "url": "https://www.loziska-policka.cz/",
+     "price": 150,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      3,
+      10
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate: genuine NSK tapered bearings dominate this line; the project links marketplace parts.",
+     "note_cs": "Náš odhad: většinu ceny tvoří originální kuželíková ložiska NSK; projekt odkazuje na díly z tržišť."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Bearings, belts, pulleys, couplers, screws",
+   "role_cs": "Ložiska, řemeny, řemenice, spojky, šrouby",
+   "part": "parol6-mechanics"
+  },
+  {
+   "id": "parol6.electrics",
+   "name": "PAROL6 wiring: 3 limit switches, 3 inductive sensors, NC e-stop + gland, GX16 power connector, XT30, 40 mm fan, power button, USB-B cable, M3 inserts",
+   "name_cs": "Zapojení PAROL6: 3 koncové spínače, 3 indukční snímače, nouzové tlačítko NC + vývodka, konektor GX16, XT30, ventilátor 40 mm, tlačítko, kabel USB-B, vložky M3",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "botland",
+     "supplier": "botland",
+     "label": "Sensors, switches and connectors, estimate",
+     "url": "https://botland.store/",
+     "price": 60,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      3,
+      7
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Sensors, e-stop, connectors",
+   "role_cs": "Snímače, nouzové tlačítko, konektory",
+   "part": "parol6-electrics"
+  },
+  {
+   "id": "parol6.pneumatic",
+   "name": "PAROL6 pneumatic gripper set: MHZ2-16D gripper, 5/2 24 V valve, fittings, 5 m 4 mm tube",
+   "name_cs": "Pneumatické chapadlo PAROL6: chapadlo MHZ2-16D, ventil 5/2 24 V, šroubení, 5 m hadičky 4 mm",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "botland",
+     "supplier": "botland",
+     "label": "Pneumatic gripper parts, estimate",
+     "url": "https://botland.store/",
+     "price": 60,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      5,
+      14
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Needs a compressed-air source (not included).",
+     "note_cs": "Potřebuje zdroj stlačeného vzduchu (není součástí)."
+    }
+   ],
+   "group": "Gripper",
+   "role": "Pneumatic gripper",
+   "role_cs": "Pneumatické chapadlo",
+   "part": "parol6-pneumatic"
+  }
+ ]
+}

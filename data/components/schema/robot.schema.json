@@ -106,6 +106,10 @@
     },
     "status_legend": {
      "type": "object"
+    },
+    "fx_usd_per_eur": {
+     "type": "number",
+     "description": "USD per 1 EUR; needed when a source of the plan is priced in USD"
     }
    }
   },

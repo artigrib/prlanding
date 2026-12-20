@@ -383,6 +383,159 @@
     3,
     8
    ]
+  },
+  "waveshare": {
+   "name": "Waveshare.com (official shop)",
+   "country": "CN",
+   "url": "https://www.waveshare.com/",
+   "vat": "non_eu",
+   "shipping_eur": [
+    10,
+    25
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    7,
+    21
+   ],
+   "shipping_note": "Prices on the shop page are in USD; the plan converts them to EUR. Shipping and import VAT are shown at checkout.",
+   "shipping_note_cs": "Ceny na stránce obchodu jsou v USD; plán je přepočítává na EUR. Dopravu a DPH při dovozu ukáže pokladna."
+  },
+  "loziska_policka": {
+   "name": "Ložiska Polička",
+   "country": "CZ",
+   "url": "https://www.loziska-policka.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    8
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    2,
+    5
+   ],
+   "shipping_note": "Delivery date shown on the product page; holiday orders ship from 4 Jan 2027 (seen 2026-12-18).",
+   "shipping_note_cs": "Datum doručení ukazuje stránka produktu; objednávky přes svátky odcházejí od 4. 1. 2027 (ověřeno 18. 12. 2026)."
+  },
+  "generationrobots": {
+   "name": "Generation Robots",
+   "country": "FR",
+   "url": "https://www.generationrobots.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    20
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    8
+   ],
+   "shipping_note": "In-stock items show 'Get it in 24/48h' (dispatch); shipping to CZ is shown at checkout.",
+   "shipping_note_cs": "U zboží skladem stránka uvádí „Get it in 24/48h“ (odeslání); dopravu do ČR ukáže pokladna."
+  },
+  "robotshop_eu": {
+   "name": "RobotShop EU",
+   "country": "EU",
+   "url": "https://eu.robotshop.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    10,
+    20
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    4,
+    10
+   ],
+   "shipping_note": "Shipping calculated at checkout; free over 250 € (seen 2026-12-18). Czechia is in the shop's country list.",
+   "shipping_note_cs": "Doprava se počítá v pokladně; nad 250 € zdarma (ověřeno 18. 12. 2026). Česko je v seznamu zemí obchodu."
+  },
+  "berrybase": {
+   "name": "BerryBase",
+   "country": "DE",
+   "url": "https://www.berrybase.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    6,
+    15
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    7
+   ],
+   "shipping_note": "Product pages say 'Prices incl. VAT plus shipping costs', free shipping from 200 €.",
+   "shipping_note_cs": "Stránky produktů uvádějí „ceny vč. DPH plus doprava“, doprava zdarma od 200 €."
+  },
+  "ikea_cz": {
+   "name": "IKEA CZ",
+   "country": "CZ",
+   "url": "https://www.ikea.com/cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    8
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    1,
+    7
+   ],
+   "shipping_note": "Store pick-up or home delivery; price shown incl. tax.",
+   "shipping_note_cs": "Odběr v obchodě nebo doručení; cena vč. DPH."
+  },
+  "mybotshop": {
+   "name": "MYBOTSHOP",
+   "country": "DE",
+   "url": "https://www.mybotshop.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    20
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    11,
+    20
+   ],
+   "shipping_note": "Product pages state 11–13 working days abroad; prices incl. 19 % VAT plus shipping.",
+   "shipping_note_cs": "Stránky produktů uvádějí 11–13 pracovních dní do zahraničí; ceny vč. 19 % DPH plus doprava."
+  },
+  "stepperonline": {
+   "name": "StepperOnline",
+   "country": "DE/CN",
+   "url": "https://www.omc-stepperonline.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    5,
+    15
+   ],
+   "shipping_status": "unverified",
+   "eta_days_estimate": [
+    3,
+    10
+   ],
+   "shipping_note": "Prices in USD. Choose the Germany warehouse (small surcharge per item, shown on the page) for EU delivery without customs; whether VAT is included is shown at checkout. In-stock items leave within 24 h.",
+   "shipping_note_cs": "Ceny v USD. Zvolte sklad v Německu (malý příplatek za kus, uvedený na stránce) pro doručení v EU bez cla; zda je v ceně DPH, ukáže pokladna. Zboží skladem odchází do 24 h."
+  },
+  "source_robotics": {
+   "name": "Source Robotics",
+   "country": "HR",
+   "url": "https://source-robotics.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    10,
+    30
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    5,
+    12
+   ],
+   "shipping_note": "The project's own shop (Zagreb). Shipping calculated at checkout.",
+   "shipping_note_cs": "Vlastní obchod projektu (Záhřeb). Doprava se počítá v pokladně."
   }
  }
 }
