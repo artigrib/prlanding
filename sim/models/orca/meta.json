@@ -1,0 +1,291 @@
+{
+  "id": "orca",
+  "version": 1,
+  "level": "S2",
+  "name": {
+    "cs": "ORCA Hand",
+    "en": "ORCA Hand"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/right_R-T-AP.msh": "meshes/right_R-T-AP.msh",
+    "meshes/right_P-AP.msh": "meshes/right_P-AP.msh",
+    "meshes/right_ForeArmStructure-Model.msh": "meshes/right_ForeArmStructure-Model.msh",
+    "meshes/right_TopTower-Model.msh": "meshes/right_TopTower-Model.msh",
+    "meshes/right_I-AP-R.msh": "meshes/right_I-AP-R.msh",
+    "meshes/right_T-TP-R.msh": "meshes/right_T-TP-R.msh",
+    "meshes/right_R-Carpals.msh": "meshes/right_R-Carpals.msh",
+    "meshes/right_R-Carpals_Skin.msh": "meshes/right_R-Carpals_Skin.msh",
+    "meshes/right_M-AP.msh": "meshes/right_M-AP.msh",
+    "meshes/right_ForeArmStructure-Model_Logo.msh": "meshes/right_ForeArmStructure-Model_Logo.msh",
+    "meshes/right_T-PP_Skin.msh": "meshes/right_T-PP_Skin.msh",
+    "meshes/right_P-IP_IP.msh": "meshes/right_P-IP_IP.msh",
+    "meshes/right_M-PP_PP.msh": "meshes/right_M-PP_PP.msh",
+    "meshes/right_M-PP_Skin.msh": "meshes/right_M-PP_Skin.msh",
+    "meshes/right_T-DP_Skin.msh": "meshes/right_T-DP_Skin.msh",
+    "meshes/right_P-FingerTipAssembly_P-DP-Skin.msh": "meshes/right_P-FingerTipAssembly_P-DP-Skin.msh",
+    "meshes/right_T-PP_PP.msh": "meshes/right_T-PP_PP.msh",
+    "meshes/right_I-IP_IP.msh": "meshes/right_I-IP_IP.msh",
+    "meshes/right_T-DP_T-DP.msh": "meshes/right_T-DP_T-DP.msh",
+    "meshes/right_P-PP_Skin.msh": "meshes/right_P-PP_Skin.msh",
+    "meshes/right_I-PP_PP.msh": "meshes/right_I-PP_PP.msh",
+    "meshes/right_I-FingerTipAssembly_I-DP-Skin.msh": "meshes/right_I-FingerTipAssembly_I-DP-Skin.msh",
+    "meshes/right_P-PP_PP.msh": "meshes/right_P-PP_PP.msh",
+    "meshes/right_I-PP_Skin.msh": "meshes/right_I-PP_Skin.msh",
+    "meshes/right_M-IP_IP.msh": "meshes/right_M-IP_IP.msh",
+    "meshes/right_M-FingerTipAssembly_M-DP-Skin.msh": "meshes/right_M-FingerTipAssembly_M-DP-Skin.msh",
+    "meshes/right_forearm_collision.msh": "meshes/right_forearm_collision.msh",
+    "meshes/right_tower_collision_0.msh": "meshes/right_tower_collision_0.msh",
+    "meshes/right_tower_collision_1.msh": "meshes/right_tower_collision_1.msh",
+    "meshes/right_tower_collision_2.msh": "meshes/right_tower_collision_2.msh",
+    "meshes/right_tower_collision_3.msh": "meshes/right_tower_collision_3.msh",
+    "meshes/right_tower_collision_4.msh": "meshes/right_tower_collision_4.msh",
+    "meshes/right_tower_collision_5.msh": "meshes/right_tower_collision_5.msh",
+    "meshes/right_carpals_collision_0.msh": "meshes/right_carpals_collision_0.msh",
+    "meshes/right_carpals_collision_1.msh": "meshes/right_carpals_collision_1.msh",
+    "meshes/right_carpals_collision_2.msh": "meshes/right_carpals_collision_2.msh",
+    "meshes/right_carpals_collision_3.msh": "meshes/right_carpals_collision_3.msh",
+    "meshes/right_carpals_collision_4.msh": "meshes/right_carpals_collision_4.msh",
+    "meshes/right_carpals_collision_5.msh": "meshes/right_carpals_collision_5.msh",
+    "meshes/right_carpals_collision_6.msh": "meshes/right_carpals_collision_6.msh",
+    "meshes/right_carpals_collision_7.msh": "meshes/right_carpals_collision_7.msh",
+    "meshes/right_pinky_ap_collision.msh": "meshes/right_pinky_ap_collision.msh",
+    "meshes/right_pinky_pp_collision.msh": "meshes/right_pinky_pp_collision.msh",
+    "meshes/right_pinky_dp_collision_0.msh": "meshes/right_pinky_dp_collision_0.msh",
+    "meshes/right_pinky_dp_collision_1.msh": "meshes/right_pinky_dp_collision_1.msh",
+    "meshes/right_pinky_dp_collision_2.msh": "meshes/right_pinky_dp_collision_2.msh",
+    "meshes/right_pinky_dp_collision_3.msh": "meshes/right_pinky_dp_collision_3.msh",
+    "meshes/right_ring_ap_collision.msh": "meshes/right_ring_ap_collision.msh",
+    "meshes/right_ring_pp_collision.msh": "meshes/right_ring_pp_collision.msh",
+    "meshes/right_ring_dp_collision_0.msh": "meshes/right_ring_dp_collision_0.msh",
+    "meshes/right_ring_dp_collision_1.msh": "meshes/right_ring_dp_collision_1.msh",
+    "meshes/right_ring_dp_collision_2.msh": "meshes/right_ring_dp_collision_2.msh",
+    "meshes/right_ring_dp_collision_3.msh": "meshes/right_ring_dp_collision_3.msh",
+    "meshes/right_middle_ap_collision.msh": "meshes/right_middle_ap_collision.msh",
+    "meshes/right_middle_pp_collision.msh": "meshes/right_middle_pp_collision.msh",
+    "meshes/right_middle_dp_collision_0.msh": "meshes/right_middle_dp_collision_0.msh",
+    "meshes/right_middle_dp_collision_1.msh": "meshes/right_middle_dp_collision_1.msh",
+    "meshes/right_middle_dp_collision_2.msh": "meshes/right_middle_dp_collision_2.msh",
+    "meshes/right_middle_dp_collision_3.msh": "meshes/right_middle_dp_collision_3.msh",
+    "meshes/right_index_ap_collision.msh": "meshes/right_index_ap_collision.msh",
+    "meshes/right_index_pp_collision.msh": "meshes/right_index_pp_collision.msh",
+    "meshes/right_index_dp_collision_0.msh": "meshes/right_index_dp_collision_0.msh",
+    "meshes/right_index_dp_collision_1.msh": "meshes/right_index_dp_collision_1.msh",
+    "meshes/right_index_dp_collision_2.msh": "meshes/right_index_dp_collision_2.msh",
+    "meshes/right_index_dp_collision_3.msh": "meshes/right_index_dp_collision_3.msh",
+    "meshes/right_thumb_tp_collision.msh": "meshes/right_thumb_tp_collision.msh",
+    "meshes/right_thumb_ap_collision.msh": "meshes/right_thumb_ap_collision.msh",
+    "meshes/right_thumb_pp_collision.msh": "meshes/right_thumb_pp_collision.msh",
+    "meshes/right_thumb_dp_collision_0.msh": "meshes/right_thumb_dp_collision_0.msh",
+    "meshes/right_thumb_dp_collision_1.msh": "meshes/right_thumb_dp_collision_1.msh",
+    "meshes/right_thumb_dp_collision_2.msh": "meshes/right_thumb_dp_collision_2.msh",
+    "meshes/right_thumb_dp_collision_3.msh": "meshes/right_thumb_dp_collision_3.msh"
+  },
+  "joints": [
+    {
+      "name": "right_wrist",
+      "actuator": "right_wrist_actuator",
+      "label": {
+        "cs": "Zápěstí",
+        "en": "Wrist"
+      },
+      "group": "wrist"
+    },
+    {
+      "name": "right_thumb_cmc",
+      "actuator": "right_thumb_cmc_actuator",
+      "label": {
+        "cs": "Palec, kořen (CMC)",
+        "en": "Thumb base (CMC)"
+      },
+      "group": "thumb"
+    },
+    {
+      "name": "right_thumb_abd",
+      "actuator": "right_thumb_abd_actuator",
+      "label": {
+        "cs": "Palec, odtažení",
+        "en": "Thumb abduction"
+      },
+      "group": "thumb"
+    },
+    {
+      "name": "right_thumb_mcp",
+      "actuator": "right_thumb_mcp_actuator",
+      "label": {
+        "cs": "Palec, MCP",
+        "en": "Thumb MCP"
+      },
+      "group": "thumb"
+    },
+    {
+      "name": "right_thumb_dip",
+      "actuator": "right_thumb_dip_actuator",
+      "label": {
+        "cs": "Palec, špička (IP)",
+        "en": "Thumb tip (IP)"
+      },
+      "group": "thumb"
+    },
+    {
+      "name": "right_index_abd",
+      "actuator": "right_index_abd_actuator",
+      "label": {
+        "cs": "Ukazovák, roztažení",
+        "en": "Index finger, spread"
+      },
+      "group": "index"
+    },
+    {
+      "name": "right_index_mcp",
+      "actuator": "right_index_mcp_actuator",
+      "label": {
+        "cs": "Ukazovák, kořenový kloub",
+        "en": "Index finger, base joint"
+      },
+      "group": "index"
+    },
+    {
+      "name": "right_index_pip",
+      "actuator": "right_index_pip_actuator",
+      "label": {
+        "cs": "Ukazovák, střední kloub",
+        "en": "Index finger, middle joint"
+      },
+      "group": "index"
+    },
+    {
+      "name": "right_middle_abd",
+      "actuator": "right_middle_abd_actuator",
+      "label": {
+        "cs": "Prostředník, roztažení",
+        "en": "Middle finger, spread"
+      },
+      "group": "middle"
+    },
+    {
+      "name": "right_middle_mcp",
+      "actuator": "right_middle_mcp_actuator",
+      "label": {
+        "cs": "Prostředník, kořenový kloub",
+        "en": "Middle finger, base joint"
+      },
+      "group": "middle"
+    },
+    {
+      "name": "right_middle_pip",
+      "actuator": "right_middle_pip_actuator",
+      "label": {
+        "cs": "Prostředník, střední kloub",
+        "en": "Middle finger, middle joint"
+      },
+      "group": "middle"
+    },
+    {
+      "name": "right_ring_abd",
+      "actuator": "right_ring_abd_actuator",
+      "label": {
+        "cs": "Prsteníček, roztažení",
+        "en": "Ring finger, spread"
+      },
+      "group": "ring"
+    },
+    {
+      "name": "right_ring_mcp",
+      "actuator": "right_ring_mcp_actuator",
+      "label": {
+        "cs": "Prsteníček, kořenový kloub",
+        "en": "Ring finger, base joint"
+      },
+      "group": "ring"
+    },
+    {
+      "name": "right_ring_pip",
+      "actuator": "right_ring_pip_actuator",
+      "label": {
+        "cs": "Prsteníček, střední kloub",
+        "en": "Ring finger, middle joint"
+      },
+      "group": "ring"
+    },
+    {
+      "name": "right_pinky_abd",
+      "actuator": "right_pinky_abd_actuator",
+      "label": {
+        "cs": "Malíček, roztažení",
+        "en": "Little finger, spread"
+      },
+      "group": "pinky"
+    },
+    {
+      "name": "right_pinky_mcp",
+      "actuator": "right_pinky_mcp_actuator",
+      "label": {
+        "cs": "Malíček, kořenový kloub",
+        "en": "Little finger, base joint"
+      },
+      "group": "pinky"
+    },
+    {
+      "name": "right_pinky_pip",
+      "actuator": "right_pinky_pip_actuator",
+      "label": {
+        "cs": "Malíček, střední kloub",
+        "en": "Little finger, middle joint"
+      },
+      "group": "pinky"
+    }
+  ],
+  "groups": [
+    {
+      "id": "wrist",
+      "label": {
+        "cs": "Zápěstí",
+        "en": "Wrist"
+      }
+    },
+    {
+      "id": "thumb",
+      "label": {
+        "cs": "Palec",
+        "en": "Thumb"
+      }
+    },
+    {
+      "id": "index",
+      "label": {
+        "cs": "Ukazovák",
+        "en": "Index finger"
+      }
+    },
+    {
+      "id": "middle",
+      "label": {
+        "cs": "Prostředník",
+        "en": "Middle finger"
+      }
+    },
+    {
+      "id": "ring",
+      "label": {
+        "cs": "Prsteníček",
+        "en": "Ring finger"
+      }
+    },
+    {
+      "id": "pinky",
+      "label": {
+        "cs": "Malíček",
+        "en": "Little finger"
+      }
+    }
+  ],
+  "source": {
+    "cad": "https://github.com/orcahand/orcahand_description",
+    "authors": "ORCA (orcahand.com)",
+    "license": "MIT",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/orca-joints.json"
+  }
+}

@@ -1,0 +1,12 @@
+AmazingHand simulation model (sim/models/hand/)
+
+Source: AmazingHand, right hand (simulation export Demo/AHSimulation/AHSimulation/AH_Right/mjcf/) by Pollen Robotics
+        https://github.com/pollen-robotics/AmazingHand @ 3e8241074df3436a3044ced4881e3bb2133aa725
+Licence: Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+
+Copyright (c) Pollen Robotics. The AmazingHand design and its simulation files (MJCF exported from the
+authors' Onshape document with onshape-to-robot) are licensed Apache-2.0 (LICENSE of the source repository).
+
+Changes: the authors' MJCF (Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml) taken over by tools/robots-cad/cad2mjcf.py with
+tools/robots-cad/hand-joints.json: meshes simplified and converted to .msh, left out: ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed, plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5, std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default, std00447_thermoplastique_m2_5x6__configuration_default, floor added, model placed, linkage, ball joints, equality constraints, masses and actuators are the authors' MJCF as exported.
+Modified 2026-12-18 by printedrobotics.cz. This derivative is shared under the same licence, Apache-2.0.
