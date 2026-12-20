@@ -42,7 +42,12 @@ export function resolveRobot(map, parts, suppliers) {
   for (const k of used) if (k && !(map.suppliers || []).includes(k)) errors.push(`suppliers: "${k}" is used by ${R} but not listed in its "suppliers"`);
   // page copy (map.page) is for the page generator (assets/plan/plan-page.mjs), not part of the plan data
   const { $schema, page, ...rest } = map;   // eslint-disable-line no-unused-vars
-  return { data: { ...rest, suppliers: sup, components }, errors };
+  // the price tracker (tools/track/) re-checks part sources and writes only data/parts/, so the plan's date is the
+  // newer of the map's own date and its newest part source check
+  let generated = rest.meta && rest.meta.generated;
+  for (const c of components) for (const s of c.sources) if (s.checked && generated && s.checked > generated) generated = s.checked;
+  const meta = rest.meta ? { ...rest.meta, generated } : rest.meta;
+  return { data: { ...rest, meta, suppliers: sup, components }, errors };
 }
 
 /** Part ids a robot map uses, in order. */

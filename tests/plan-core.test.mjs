@@ -8,7 +8,10 @@ import { checkComponents, loadRobot, resolvedSchema } from '../tools/check-compo
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const ROOT = new URL('../', import.meta.url).pathname;
-const data = loadRobot('so101', ROOT);
+// Pinned totals, ETAs and dates read a frozen copy of the data (tools/track/freeze-plan-fixture.mjs): the price tracker
+// changes live prices in data/parts/. Checks against generated pages use the live data.
+const FROZEN = ROOT + 'tests/fixtures/plan-frozen/';
+const data = loadRobot('so101', FROZEN);
 const schema = resolvedSchema(ROOT);
 const clone = (x) => JSON.parse(JSON.stringify(x));
 

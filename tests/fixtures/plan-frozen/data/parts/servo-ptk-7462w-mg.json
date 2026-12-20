@@ -1,0 +1,59 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "servo-ptk-7462w-mg",
+ "name": "Servo PTK 7462W MG, 4.8–8.4 V",
+ "name_cs": "Servo PTK 7462W MG, 4,8–8,4 V",
+ "specs": {
+  "voltage": "4.8–8.4 V (FLS)",
+  "torque": "4.9 kg·cm at 8.4 V",
+  "weight": "13.7 g incl. cable"
+ },
+ "sources": [
+  {
+   "id": "fls_ptk",
+   "supplier": "fls",
+   "label": "FLS Battlebots",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/serva/powerful-ptk-7462w-mg-servo-for-higher-voltage",
+   "price": 11.08,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": [
+    2,
+    4
+   ],
+   "checked": "2026-10-30",
+   "status": "verified",
+   "recommend": true,
+   "note": "Select PTK-7462W (not the programmable 7465W) unless you want it.",
+   "note_cs": "Vyberte PTK-7462W (programovatelné 7465W jen pokud ho chcete).",
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.flsbattlebots.cz/en/obchod/components/serva/powerful-ptk-7462w-mg-servo-for-higher-voltage"
+   }
+  },
+  {
+   "id": "fls_mg90s",
+   "supplier": "fls",
+   "label": "FLS Battlebots: MG90S (needs a BEC)",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/serva/mg90s-servo-with-metal-gears",
+   "price": 3.25,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "",
+   "eta_days": [
+    2,
+    4
+   ],
+   "checked": "2026-10-30",
+   "status": "verified",
+   "recommend": false,
+   "flag": "check_label",
+   "flag_reason": "No voltage on the listing; a 4.8–6 V class servo gets up to 8.4 V on the Malenki. Only with the adjustable BEC (1.19 €).",
+   "flag_reason_cs": "Inzerát neuvádí napětí; servo třídy 4,8–6 V dostane na Malenki až 8,4 V. Jen s nastavitelným BEC (1,19 €)."
+  }
+ ]
+}

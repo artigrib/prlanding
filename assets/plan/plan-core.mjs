@@ -195,7 +195,7 @@ export function stockText(stock, lang, { checked = null, today = isoToday(), dat
     .replace(BACKORDER, (m, n, d) => `na objednávku, naskladnění ${date(d)}`)
     .replace(/^Available$/, 'skladem').replace(/^Available \(rarely stocked\)$/, 'skladem (zřídka naskladňováno)').replace(/^In store \/ 1–2 days$/, 'na prodejně / 1–2 dny').replace(/^>(\d+) pcs$/, '>$1 ks')
     .replace(/^Not shown$/, 'neuvedeno').replace(/ sold$/, ' prodáno')
-    .replace(/^In stock \((\d+) pcs\)$/, 'skladem ($1 ks)').replace(/^In stock$/, 'skladem').replace(/^Out of stock$/, 'vyprodáno');
+    .replace(/^Backorder$/, 'na objednávku').replace(/^In stock \((\d+) pcs\)$/, 'skladem ($1 ks)').replace(/^In stock$/, 'skladem').replace(/^Out of stock$/, 'vyprodáno');
 }
 
 export const CONFIGS = ['pair_74v', 'pair', 'follower_74v', 'follower_12v'];   // SO-101 (first = default); every data file lists its own in data.configs

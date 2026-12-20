@@ -1,0 +1,72 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "psu-5v-4a-dc5521",
+ "name": "Power supply 5 V ≥4 A, DC 5.5 × 2.1 mm, EU plug, CE",
+ "name_cs": "Zdroj 5 V ≥4 A, DC 5,5 × 2,1 mm, EU zástrčka, CE",
+ "specs": {
+  "output": "5 V DC ≥4 A",
+  "plug": "EU"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "eckstein_waveshare",
+   "supplier": "eckstein",
+   "label": "Eckstein – Waveshare 5 V 4 A, DC 5.5 × 2.1 mm",
+   "country": "DE",
+   "url": "https://eckstein-shop.de/WaveShare-Power-Supply-5V-4A-for-Jetson-Nano-55x21mm-DC-Jack-EN",
+   "price": 9.65,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Backorder: 10 expected 2026-11-13",
+   "delivery": "ca. 3 weeks",
+   "eta_days": [
+    21,
+    21
+   ],
+   "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+   "checked": "2026-11-07",
+   "status": "verified",
+   "recommend": true,
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://eckstein-shop.de/WaveShare-Power-Supply-5V-4A-for-Jetson-Nano-55x21mm-DC-Jack-EN"
+   },
+   "note": "Plug 5.5 × 2.1 mm stated on the page",
+   "note_cs": "Konektor 5,5 × 2,1 mm uveden na stránce"
+  },
+  {
+   "id": "eckstein",
+   "supplier": "eckstein",
+   "label": "Eckstein – BOYAXUAN 5 V 4 A EU (CP07075)",
+   "country": "DE",
+   "url": "https://eckstein-shop.de/boyaxuan-5v4a-eu-wandnetzteil-usb-hub-gs_1",
+   "price": 9.99,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Available",
+   "delivery": "1–3 days",
+   "eta_days": [
+    1,
+    3
+   ],
+   "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+   "checked": "2026-11-07",
+   "status": "verified",
+   "recommend": false,
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://eckstein-shop.de/boyaxuan-5v4a-eu-wandnetzteil-usb-hub-gs_1"
+   },
+   "note": "Product page found (7 Nov 2026): 5 V 4 A, 20 W, GS/CE. Plug size not stated on the page.",
+   "note_cs": "Stránka produktu nalezena (7. 11. 2026): 5 V 4 A, 20 W, GS/CE. Velikost konektoru stránka neuvádí."
+  }
+ ]
+}

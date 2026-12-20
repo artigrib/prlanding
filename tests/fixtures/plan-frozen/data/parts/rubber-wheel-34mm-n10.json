@@ -1,0 +1,35 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "rubber-wheel-34mm-n10",
+ "name": "Rubber wheel for N10/N20, 34 mm (pack of 2)",
+ "name_cs": "Gumové kolo pro N10/N20, 34 mm (balení 2 ks)",
+ "sources": [
+  {
+   "id": "fls",
+   "supplier": "fls",
+   "label": "FLS Battlebots",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/wheels/rubber-wheel-for-n10-n20-engines-2pcs",
+   "price": 1.03,
+   "currency": "EUR",
+   "per": 2,
+   "stock": "In stock (44 pcs)",
+   "eta_days": [
+    2,
+    4
+   ],
+   "checked": "2026-10-30",
+   "status": "verified",
+   "recommend": true,
+   "flag": "check_label",
+   "flag_reason": "34 mm diameter: the wheel size of the original STLs is not confirmed. Check the guide.",
+   "flag_reason_cs": "Průměr 34 mm: velikost kol podle původních STL nemáme potvrzenou. Ověřte v návodu.",
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.flsbattlebots.cz/en/obchod/components/wheels/rubber-wheel-for-n10-n20-engines-2pcs"
+   }
+  }
+ ]
+}
