@@ -1,0 +1,246 @@
+{
+  "id": "orca",
+  "level": "S2",
+  "name": {
+    "cs": "ORCA Hand",
+    "en": "ORCA Hand"
+  },
+  "source": {
+    "url": "https://github.com/orcahand/orcahand_description",
+    "commit": "78580a550c30cf03e3d984380227eeeca4d06b26",
+    "title": "ORCA hand v2, right hand (description files v2/models/mjcf/)",
+    "authors": "ORCA (orcahand.com)",
+    "license": "MIT",
+    "license_url": "https://opensource.org/license/mit",
+    "license_file": "LICENSE",
+    "modified": "2026-12-18",
+    "mjcf": [
+      "v2/models/assets/options.xml",
+      "v2/models/mjcf/orcahand_right.mjcf"
+    ],
+    "body": "v2/models/mjcf/orcahand_right_body.xml",
+    "meshdir": "v2",
+    "notice": [
+      "Copyright (c) 2025 ORCA. The ORCA hand description files (URDF and MJCF with meshes) are licensed MIT",
+      "(LICENSE of the source repository). The hand hardware CAD (orcahand/orcahand_hardware) is CC BY 4.0."
+    ],
+    "changes": "joints, limits, masses, inertias and the authors' position actuators (16 tendon-driven joints and the wrist modelled as direct joint servos, as in their MJCF); collision geoms moved to group 3"
+  },
+  "regroup": {
+    "1": 3
+  },
+  "mesh": {
+    "faces": 1000
+  },
+  "place": {
+    "pos": [
+      0.09363,
+      0.00332,
+      0.058
+    ],
+    "euler": [
+      90,
+      0,
+      0
+    ]
+  },
+  "groups": [
+    {
+      "id": "wrist",
+      "label": {
+        "cs": "Zápěstí",
+        "en": "Wrist"
+      }
+    },
+    {
+      "id": "thumb",
+      "label": {
+        "cs": "Palec",
+        "en": "Thumb"
+      }
+    },
+    {
+      "id": "index",
+      "label": {
+        "cs": "Ukazovák",
+        "en": "Index finger"
+      }
+    },
+    {
+      "id": "middle",
+      "label": {
+        "cs": "Prostředník",
+        "en": "Middle finger"
+      }
+    },
+    {
+      "id": "ring",
+      "label": {
+        "cs": "Prsteníček",
+        "en": "Ring finger"
+      }
+    },
+    {
+      "id": "pinky",
+      "label": {
+        "cs": "Malíček",
+        "en": "Little finger"
+      }
+    }
+  ],
+  "joints": [
+    {
+      "name": "right_wrist",
+      "actuator": "right_wrist_actuator",
+      "group": "wrist",
+      "label": {
+        "cs": "Zápěstí",
+        "en": "Wrist"
+      }
+    },
+    {
+      "name": "right_thumb_cmc",
+      "actuator": "right_thumb_cmc_actuator",
+      "group": "thumb",
+      "label": {
+        "cs": "Palec, kořen (CMC)",
+        "en": "Thumb base (CMC)"
+      }
+    },
+    {
+      "name": "right_thumb_abd",
+      "actuator": "right_thumb_abd_actuator",
+      "group": "thumb",
+      "label": {
+        "cs": "Palec, odtažení",
+        "en": "Thumb abduction"
+      }
+    },
+    {
+      "name": "right_thumb_mcp",
+      "actuator": "right_thumb_mcp_actuator",
+      "group": "thumb",
+      "label": {
+        "cs": "Palec, MCP",
+        "en": "Thumb MCP"
+      }
+    },
+    {
+      "name": "right_thumb_dip",
+      "actuator": "right_thumb_dip_actuator",
+      "group": "thumb",
+      "label": {
+        "cs": "Palec, špička (IP)",
+        "en": "Thumb tip (IP)"
+      }
+    },
+    {
+      "name": "right_index_abd",
+      "actuator": "right_index_abd_actuator",
+      "group": "index",
+      "label": {
+        "cs": "Ukazovák, roztažení",
+        "en": "Index finger, spread"
+      }
+    },
+    {
+      "name": "right_index_mcp",
+      "actuator": "right_index_mcp_actuator",
+      "group": "index",
+      "label": {
+        "cs": "Ukazovák, kořenový kloub",
+        "en": "Index finger, base joint"
+      }
+    },
+    {
+      "name": "right_index_pip",
+      "actuator": "right_index_pip_actuator",
+      "group": "index",
+      "label": {
+        "cs": "Ukazovák, střední kloub",
+        "en": "Index finger, middle joint"
+      }
+    },
+    {
+      "name": "right_middle_abd",
+      "actuator": "right_middle_abd_actuator",
+      "group": "middle",
+      "label": {
+        "cs": "Prostředník, roztažení",
+        "en": "Middle finger, spread"
+      }
+    },
+    {
+      "name": "right_middle_mcp",
+      "actuator": "right_middle_mcp_actuator",
+      "group": "middle",
+      "label": {
+        "cs": "Prostředník, kořenový kloub",
+        "en": "Middle finger, base joint"
+      }
+    },
+    {
+      "name": "right_middle_pip",
+      "actuator": "right_middle_pip_actuator",
+      "group": "middle",
+      "label": {
+        "cs": "Prostředník, střední kloub",
+        "en": "Middle finger, middle joint"
+      }
+    },
+    {
+      "name": "right_ring_abd",
+      "actuator": "right_ring_abd_actuator",
+      "group": "ring",
+      "label": {
+        "cs": "Prsteníček, roztažení",
+        "en": "Ring finger, spread"
+      }
+    },
+    {
+      "name": "right_ring_mcp",
+      "actuator": "right_ring_mcp_actuator",
+      "group": "ring",
+      "label": {
+        "cs": "Prsteníček, kořenový kloub",
+        "en": "Ring finger, base joint"
+      }
+    },
+    {
+      "name": "right_ring_pip",
+      "actuator": "right_ring_pip_actuator",
+      "group": "ring",
+      "label": {
+        "cs": "Prsteníček, střední kloub",
+        "en": "Ring finger, middle joint"
+      }
+    },
+    {
+      "name": "right_pinky_abd",
+      "actuator": "right_pinky_abd_actuator",
+      "group": "pinky",
+      "label": {
+        "cs": "Malíček, roztažení",
+        "en": "Little finger, spread"
+      }
+    },
+    {
+      "name": "right_pinky_mcp",
+      "actuator": "right_pinky_mcp_actuator",
+      "group": "pinky",
+      "label": {
+        "cs": "Malíček, kořenový kloub",
+        "en": "Little finger, base joint"
+      }
+    },
+    {
+      "name": "right_pinky_pip",
+      "actuator": "right_pinky_pip_actuator",
+      "group": "pinky",
+      "label": {
+        "cs": "Malíček, střední kloub",
+        "en": "Little finger, middle joint"
+      }
+    }
+  ]
+}

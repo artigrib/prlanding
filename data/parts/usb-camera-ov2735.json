@@ -1,0 +1,34 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "usb-camera-ov2735",
+ "name": "USB camera module OV2735, 2 MP 1080p UVC, 96°, USB-C (Waveshare 33122)",
+ "name_cs": "USB kamera OV2735, 2 MP 1080p UVC, 96°, USB-C (Waveshare 33122)",
+ "specs": {
+  "sensor": "OV2735, 1920 × 1080",
+  "fov": "96°",
+  "board": "25 × 25 mm",
+  "interface": "USB 2.0 Type-C, UVC"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "waveshare",
+   "supplier": "waveshare",
+   "label": "Waveshare.com – OV2735 2MP USB Camera (A), SKU 33122",
+   "url": "https://www.waveshare.com/product/ai/cameras/ai-usb-cameras/ov2735-2mp-usb-camera-a.htm",
+   "price": 14.99,
+   "currency": "USD",
+   "per": 1,
+   "stock": "Not stated (Add to Cart shown)",
+   "eta_days": [
+    7,
+    21
+   ],
+   "vat_customs": "Non-EU (China) seller: under 150 € VAT is due on import (IOSS at checkout if the shop uses it, otherwise collected by the carrier) plus the EU 3 € per tariff line duty (from 1 Jul 2026). Over 150 €: import duty + VAT + carrier fee.",
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

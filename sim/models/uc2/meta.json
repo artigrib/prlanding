@@ -1,0 +1,69 @@
+{
+  "id": "uc2",
+  "version": 1,
+  "level": "S1",
+  "name": {
+    "cs": "UC2 – mikroskop pro chytrý telefon",
+    "en": "UC2 smartphone microscope"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/base_accent.msh": "meshes/base_accent.msh",
+    "meshes/base_print.msh": "meshes/base_print.msh",
+    "meshes/objective_mount_accent.msh": "meshes/objective_mount_accent.msh",
+    "meshes/gear_accent.msh": "meshes/gear_accent.msh",
+    "meshes/sample_accent.msh": "meshes/sample_accent.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "focus",
+      "label": {
+        "cs": "Z-stolek objektivu (jemné ostření)",
+        "en": "Objective Z-stage (fine focus)"
+      },
+      "group": "focus"
+    },
+    {
+      "name": "sample",
+      "label": {
+        "cs": "Držák vzorku v kostce (hrubé ostření)",
+        "en": "Sample holder in its cube (coarse focus)"
+      },
+      "group": "focus"
+    }
+  ],
+  "groups": [
+    {
+      "id": "focus",
+      "label": {
+        "cs": "Ostření",
+        "en": "Focus"
+      }
+    }
+  ],
+  "view": {
+    "target": [
+      0,
+      0,
+      0.08
+    ],
+    "distance": 0.55,
+    "azimuth": 20,
+    "elevation": 20
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE",
+      "accent": "#7A7A76"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/openUC2/UC2-GIT",
+    "authors": "Benedict Diederich, René Lachmann, Barbora Marsikova, Xavier Uwurukundo, Rainer Heintzmann, Haoran Wang (openUC2)",
+    "license": "CERN-OHL-1.2",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/uc2-joints.json"
+  }
+}

@@ -1,0 +1,914 @@
+{
+ "meta": {
+  "robot": "aira",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_usd_per_eur": 1.087,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
+  "source": "AIRA hardware/BOM.md and README (read 2026-12-18); shop pages opened 2026-10-25 to 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "Apache-2.0",
+   "sw": "Apache-2.0",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/robertorobotics/Nextis-AIRA-3D"
+   ]
+  },
+  "project": {
+   "name": "AIRA",
+   "author": "Nextis (robertorobotics)",
+   "url": "https://github.com/robertorobotics/Nextis-AIRA-3D"
+  }
+ },
+ "suppliers": {
+  "openelab": {
+   "name": "OpenELAB",
+   "country": "DE/CN",
+   "url": "https://openelab.io/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    0,
+    7.95
+   ],
+   "shipping_status": "unverified",
+   "shipping_note": "Shop's published rate for “selected EU countries” (FedEx Regional Economy): €7.95 for orders €0–100, free over €100. Czechia is not named; destinations are shown at checkout.",
+   "shipping_note_cs": "Sazba zveřejněná obchodem pro „vybrané země EU“ (FedEx Regional Economy): 7,95 € u objednávek do 100 €, nad 100 € zdarma. Česko není jmenováno; cíle doručení ukáže pokladna.",
+   "dispatch_days": [
+    1,
+    1
+   ],
+   "dispatch_note": "Dispatch (order processing): in-stock orders “usually dispatched within 1 business day after order confirmation”.",
+   "transit_days": [
+    3,
+    5
+   ],
+   "transit_note": "Transit (FedEx Regional Economy): 3–5 business days, counted after dispatch.",
+   "shipping_source": {
+    "url": "https://openelab.io/pages/shipping-order",
+    "checked": "2026-11-12"
+   },
+   "eta_days_estimate": [
+    5,
+    21
+   ],
+   "eta_note": "Our estimate. The shop publishes dispatch within 1 business day plus 3–5 business days FedEx transit for in-stock orders only; warehouse not stated: China warehouse if EU stock is out."
+  },
+  "generationrobots": {
+   "name": "Generation Robots",
+   "country": "FR",
+   "url": "https://www.generationrobots.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    20
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    8
+   ],
+   "shipping_note": "In-stock items show 'Get it in 24/48h' (dispatch); shipping to CZ is shown at checkout.",
+   "shipping_note_cs": "U zboží skladem stránka uvádí „Get it in 24/48h“ (odeslání); dopravu do ČR ukáže pokladna."
+  },
+  "eckstein": {
+   "name": "Eckstein",
+   "country": "DE",
+   "url": "https://eckstein-shop.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "botland": {
+   "name": "Botland",
+   "country": "PL",
+   "url": "https://botland.store/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    8,
+    15
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "GLS from 8.07 € (seen 2026-10-30)"
+  },
+  "alza": {
+   "name": "Alza",
+   "country": "CZ",
+   "url": "https://www.alza.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    3
+   ],
+   "shipping_status": "estimate"
+  },
+  "hornbach": {
+   "name": "Hornbach CZ",
+   "country": "CZ",
+   "url": "https://www.hornbach.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4
+   ],
+   "shipping_status": "estimate"
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "readme": {
+   "name": "SO-ARM100 README (reference price, not a shop)",
+   "name_cs": "SO-ARM100 README (orientační cena, není obchod)",
+   "country": "—",
+   "url": "https://github.com/TheRobotStudio/SO-ARM100",
+   "vat": "none",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "shipping_status": "unverified"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [
+   "Follower motors are Damiao CAN motors on 24 V; the leader is 7 Dynamixel XL330-M077 on 5 V. The two arms share no bus or supply.",
+   "J8009P and J4340P must be the P (planetary, dual-encoder 2EC) versions listed in the BOM."
+  ],
+  "rules_cs": [
+   "Motory followeru jsou Damiao na sběrnici CAN a 24 V; leader má 7 serv Dynamixel XL330-M077 na 5 V. Ruce nesdílejí sběrnici ani zdroj.",
+   "J8009P a J4340P musí být verze P (planetová, dva enkodéry 2EC) podle BOM."
+  ],
+  "how_to_verify": [
+   "Check '2EC' and the gear ratio on each Damiao listing before ordering."
+  ],
+  "how_to_verify_cs": [
+   "Před objednávkou zkontrolujte u každého motoru Damiao označení „2EC“ a převod."
+  ]
+ },
+ "configs": {
+  "pair": {
+   "name": "Pair: follower + leader",
+   "name_cs": "Pár: follower + leader",
+   "print_units": 1,
+   "print_grams": 1400,
+   "lines": [
+    {
+     "component": "aira.motor.j8009p",
+     "qty": 2,
+     "source": "openelab"
+    },
+    {
+     "component": "aira.motor.j4340p",
+     "qty": 2,
+     "source": "openelab"
+    },
+    {
+     "component": "aira.motor.j4310",
+     "qty": 3,
+     "source": "openelab"
+    },
+    {
+     "component": "aira.electronics",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "aira.hardware",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "aira.leader.servo",
+     "qty": 7,
+     "source": "generationrobots"
+    },
+    {
+     "component": "aira.leader.board",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "aira.leader.psu",
+     "qty": 1,
+     "source": "eckstein_waveshare"
+    },
+    {
+     "component": "aira.usb_c",
+     "qty": 1,
+     "source": "alza"
+    }
+   ]
+  },
+  "follower": {
+   "name": "Follower only",
+   "name_cs": "Jen follower",
+   "print_units": 1,
+   "print_grams": 1000,
+   "lines": [
+    {
+     "component": "aira.motor.j8009p",
+     "qty": 2,
+     "source": "openelab"
+    },
+    {
+     "component": "aira.motor.j4340p",
+     "qty": 2,
+     "source": "openelab"
+    },
+    {
+     "component": "aira.motor.j4310",
+     "qty": 3,
+     "source": "openelab"
+    },
+    {
+     "component": "aira.electronics",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "aira.hardware",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "aira.usb_c",
+     "qty": 1,
+     "source": "alza"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 900,
+   "material": "PLA-CF (structure), TPU (soft fingers)",
+   "status": "estimate",
+   "stl_url": "https://github.com/robertorobotics/Nextis-AIRA-3D",
+   "note": "Grams are our estimate; PLA-CF needs a hardened nozzle.",
+   "note_cs": "Gramáž je náš odhad; PLA-CF potřebuje kalenou trysku."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    60,
+    150
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, follower + leader (estimate)",
+   "line_name_cs": "Tištěné díly, follower + leader (odhad)",
+   "note": "No published price: upload the files for a quote. Range is our estimate.",
+   "note_cs": "Cena není zveřejněná: nahrajte soubory a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "hex",
+   "name": "Hex keys M3–M5",
+   "name_cs": "Imbusy M3–M5",
+   "required": true
+  },
+  {
+   "id": "pc",
+   "name": "Linux computer with Python (Nextis software, LeRobot)",
+   "name_cs": "Počítač s Linuxem a Pythonem (software Nextis, LeRobot)",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer with a hardened nozzle (PLA-CF, TPU)",
+   "name_cs": "3D tiskárna s kalenou tryskou (PLA-CF, TPU)",
+   "required": true,
+   "only_print": "self"
+  },
+  {
+   "id": "camera",
+   "name": "Intel RealSense D405 wrist camera (optional)",
+   "name_cs": "Kamera Intel RealSense D405 na zápěstí (volitelně)",
+   "required": false
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates, not measurements.",
+  "guide": {
+   "cs": "https://github.com/robertorobotics/Nextis-AIRA-3D",
+   "en": "https://github.com/robertorobotics/Nextis-AIRA-3D"
+  },
+  "guide_label": "AIRA (GitHub)",
+  "printer_h_per_unit": 40,
+  "printer_status": "estimate",
+  "printer_note": "Our estimate; the project gives no print time.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Motor IDs and CAN setup",
+    "name_cs": "ID motorů a nastavení CAN",
+    "h": [
+     1,
+     3
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     1,
+     2
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Follower mechanics",
+    "name_cs": "Mechanika followeru",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Leader mechanics",
+    "name_cs": "Mechanika leaderu",
+    "h": [
+     2,
+     4
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Calibration and teleoperation",
+    "name_cs": "Kalibrace a teleoperace",
+    "h": [
+     2,
+     4
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "motors",
+   "name": "Damiao motors",
+   "name_cs": "Motory Damiao",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/robertorobotics/Nextis-AIRA-3D/blob/main/hardware/BOM.md",
+    "label": "AIRA BOM",
+    "label_cs": "BOM AIRA"
+   }
+  },
+  {
+   "id": "leader",
+   "name": "Leader servos and board",
+   "name_cs": "Serva a deska leaderu",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/robertorobotics/Nextis-AIRA-3D/blob/main/hardware/BOM.md",
+    "label": "AIRA BOM",
+    "label_cs": "BOM AIRA"
+   }
+  },
+  {
+   "id": "power",
+   "name": "24 V supply, USB-CAN adapter",
+   "name_cs": "Zdroj 24 V, adaptér USB-CAN",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/robertorobotics/Nextis-AIRA-3D/blob/main/hardware/BOM.md",
+    "label": "AIRA BOM",
+    "label_cs": "BOM AIRA"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "licence",
+   "level": "verify",
+   "title": "Licence not confirmed",
+   "title_cs": "Licence nepotvrzena",
+   "text": "Our catalogue lists Apache-2.0, but we have not confirmed it against the repository yet; check it before sharing modified parts.",
+   "text_cs": "Náš katalog uvádí Apache-2.0, ale s repozitářem jsme to zatím neověřili; před sdílením upravených dílů licenci zkontrolujte."
+  }
+ ],
+ "components": [
+  {
+   "id": "aira.motor.j8009p",
+   "name": "DAMIAO DM-J8009P-2EC joint motor 9:1",
+   "name_cs": "Kloubový motor DAMIAO DM-J8009P-2EC 9:1",
+   "specs": {
+    "gear_ratio": "9:1",
+    "torque": "20 N·m rated / 40 N·m peak",
+    "bus": "CAN, 24 V"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "openelab",
+     "supplier": "openelab",
+     "label": "OpenELAB – DAMIAO DM-J8009P-2EC joint motor 9:1",
+     "url": "https://openelab.io/products/damiao-brushless-servo-dm-j8009p",
+     "price": 435.95,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Quick add (no sold-out mark)",
+     "eta_days": [
+      5,
+      14
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Seen on the OpenELAB Damiao collection page on 2026-12-18 (price range by option; we use the lowest).",
+     "note_cs": "Viděno na stránce kolekce Damiao v OpenELAB 18. 12. 2026 (rozpětí podle varianty; počítáme s nejnižší)."
+    }
+   ],
+   "group": "Follower",
+   "role": "Base and link 1",
+   "role_cs": "Základna a článek 1",
+   "part": "damiao-dm-j8009p-2ec"
+  },
+  {
+   "id": "aira.motor.j4340p",
+   "name": "DAMIAO DM-J4340P-2EC joint motor 40:1",
+   "name_cs": "Kloubový motor DAMIAO DM-J4340P-2EC 40:1",
+   "specs": {
+    "gear_ratio": "40:1",
+    "torque": "9 N·m rated / 27 N·m peak",
+    "bus": "CAN, 24 V"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "openelab",
+     "supplier": "openelab",
+     "label": "OpenELAB – DAMIAO DM-J4340P-2EC joint motor 40:1",
+     "url": "https://openelab.io/products/damiao-brushlesdamiao-brushless-dm-j4340p",
+     "price": 201.95,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "US stock tag (no sold-out mark)",
+     "eta_days": [
+      5,
+      14
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Seen on the OpenELAB Damiao collection page on 2026-12-18 (price range by option; we use the lowest).",
+     "note_cs": "Viděno na stránce kolekce Damiao v OpenELAB 18. 12. 2026 (rozpětí podle varianty; počítáme s nejnižší)."
+    }
+   ],
+   "group": "Follower",
+   "role": "Links 2 and 3",
+   "role_cs": "Články 2 a 3",
+   "part": "damiao-dm-j4340p-2ec"
+  },
+  {
+   "id": "aira.motor.j4310",
+   "name": "DAMIAO DM-J4310-2EC joint motor 10:1",
+   "name_cs": "Kloubový motor DAMIAO DM-J4310-2EC 10:1",
+   "specs": {
+    "gear_ratio": "10:1",
+    "torque": "3 N·m rated / 7 N·m peak",
+    "bus": "CAN, 24 V"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "openelab",
+     "supplier": "openelab",
+     "label": "OpenELAB – DAMIAO DM-J4310-2EC joint motor 10:1",
+     "url": "https://openelab.io/products/damiao-brushless-servo-dm-j4310",
+     "price": 139.95,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "US stock tag (no sold-out mark)",
+     "eta_days": [
+      5,
+      14
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Seen on the OpenELAB Damiao collection page on 2026-12-18 (price range by option; we use the lowest).",
+     "note_cs": "Viděno na stránce kolekce Damiao v OpenELAB 18. 12. 2026 (rozpětí podle varianty; počítáme s nejnižší)."
+    }
+   ],
+   "group": "Follower",
+   "role": "Links 4, 5 and gripper",
+   "role_cs": "Články 4, 5 a chapadlo",
+   "part": "damiao-dm-j4310-2ec"
+  },
+  {
+   "id": "aira.electronics",
+   "name": "AIRA follower electronics: USB-CAN adapter (CANable), 24 V ≥ 10 A supply, 2× 120 Ω CAN terminators, CAN wiring",
+   "name_cs": "Elektronika followeru AIRA: adaptér USB-CAN (CANable), zdroj 24 V ≥ 10 A, 2× zakončovací rezistor CAN 120 Ω, kabeláž CAN",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "botland",
+     "supplier": "botland",
+     "label": "USB-CAN adapter, 24 V supply and CAN parts, estimate",
+     "url": "https://botland.store/",
+     "price": 90,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      3,
+      7
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate: the project lists the parts without prices.",
+     "note_cs": "Náš odhad: projekt uvádí díly bez cen."
+    }
+   ],
+   "group": "Follower",
+   "role": "CAN interface and 24 V power",
+   "role_cs": "Rozhraní CAN a napájení 24 V",
+   "part": "aira-electronics"
+  },
+  {
+   "id": "aira.hardware",
+   "name": "AIRA screws M3/M4/M5 (≈ 200, see BOM) and the 6815 leader bearing",
+   "name_cs": "Šrouby AIRA M3/M4/M5 (≈ 200, viz BOM) a ložisko 6815 leaderu",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "hornbach",
+     "supplier": "hornbach",
+     "label": "Screws and bearing, estimate",
+     "country": "CZ",
+     "url": "https://www.hornbach.cz/",
+     "price": 35,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      1,
+      5
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Screws and leader base bearing",
+   "role_cs": "Šrouby a ložisko základny leaderu",
+   "part": "aira-hardware"
+  },
+  {
+   "id": "aira.leader.servo",
+   "name": "Dynamixel XL330-M077-T",
+   "name_cs": "Servo Dynamixel XL330-M077-T",
+   "specs": {
+    "voltage": "3.7–6 V (5 V rec.)",
+    "gear_ratio": "77.16:1",
+    "protocol": "Dynamixel TTL"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "generationrobots",
+     "supplier": "generationrobots",
+     "label": "Generation Robots – Dynamixel XL330-M077-T",
+     "url": "https://www.generationrobots.com/en/403818-dynamixel-xl330-m077-t-servo-motor.html",
+     "price": 40.2,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "6 available",
+     "eta_days": [
+      2,
+      6
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-10-25",
+     "status": "verified",
+     "recommend": true,
+     "note": "Seen on a stored copy of the page dated 2026-10-25; only 6 were in stock then.",
+     "note_cs": "Viděno v uložené kopii stránky z 25. 10. 2026; skladem tehdy jen 6 ks."
+    }
+   ],
+   "group": "Leader",
+   "role": "Leader joints (7)",
+   "role_cs": "Klouby leaderu (7)",
+   "part": "dynamixel-xl330-m077-t"
+  },
+  {
+   "id": "aira.leader.board",
+   "name": "Bus servo controller (Waveshare Serial Bus Servo Driver Board / Bus Servo Adapter (A), or Feetech FE-URT-1)",
+   "name_cs": "Řídicí deska sběrnice serv (Waveshare Bus Servo Adapter (A) nebo Feetech FE-URT-1)",
+   "specs": {
+    "interface": "USB-C (CH343/CH9102-class USB-UART; chip unverified)",
+    "jumpers": "Waveshare: both jumpers on 'B' (USB) per LeRobot docs",
+    "power_in": "DC 5.5 × 2.1 mm jack + screw terminals; maker: 9–12.6 V matching the servos (the SO-101 BOM still uses 5 V for 7.4 V servos)"
+   },
+   "constraints": [
+    "Board must be rated for the servo voltage used (12 V follower) – Waveshare board is sold for ST/SC servos incl. 12 V (rating unverified).",
+    "Jumpers on B, otherwise lerobot-find-port finds nothing."
+   ],
+   "substitutes": [
+    "Feetech FE-URT-1",
+    "Seeed 'driver board for LeRobot' (in Seeed kits)"
+   ],
+   "sources": [
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN",
+     "price": 5.95,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Backorder: 96 expected 2026-10-30",
+     "delivery": "4–6 days",
+     "eta_days": [
+      4,
+      6
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN"
+     },
+     "note": "On 7 Nov 2026 the shop showed “96 pcs expected on 30.10.2026”, a date already past: ask the shop for the current date.",
+     "note_cs": "Obchod 7. 11. 2026 uváděl „96 ks očekáváno 30.10.2026“, tedy datum, které už uplynulo: aktuální termín ověřte u obchodu."
+    },
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress (FireChip) – Waveshare Bus Servo Adapter (A)",
+     "country": "CN",
+     "url": "https://www.aliexpress.com/item/1005012794471621.html",
+     "price": 206.62,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "147 sold",
+     "delivery": "9–14 Nov",
+     "eta_days": [
+      11,
+      16
+     ],
+     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+     "checked": "2026-10-27",
+     "status": "carried",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.aliexpress.com/item/1005012794471621.html"
+     }
+    },
+    {
+     "id": "readme",
+     "supplier": "readme",
+     "kind": "reference",
+     "label": "SO-ARM100 README on GitHub (EU list price, not a shop)",
+     "country": "FR",
+     "url": "https://github.com/TheRobotStudio/SO-ARM100",
+     "price": 11.4,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "unverified",
+     "delivery": "unverified",
+     "eta_days": null,
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-10-30",
+     "status": "carried",
+     "recommend": true,
+     "note": "README list price, not checked on Amazon",
+     "reviews": null
+    }
+   ],
+   "group": "Leader",
+   "role": "USB-C → Dynamixel TTL",
+   "role_cs": "USB-C → Dynamixel TTL",
+   "part": "bus-servo-driver-board"
+  },
+  {
+   "id": "aira.leader.psu",
+   "name": "Power supply 5 V ≥4 A, DC 5.5 × 2.1 mm, EU plug, CE",
+   "name_cs": "Zdroj 5 V ≥4 A, DC 5,5 × 2,1 mm, EU zástrčka, CE",
+   "specs": {
+    "output": "5 V DC ≥4 A",
+    "plug": "EU"
+   },
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "eckstein_waveshare",
+     "supplier": "eckstein",
+     "label": "Eckstein – Waveshare 5 V 4 A, DC 5.5 × 2.1 mm",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/WaveShare-Power-Supply-5V-4A-for-Jetson-Nano-55x21mm-DC-Jack-EN",
+     "price": 9.65,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Backorder: 10 expected 2026-11-13",
+     "delivery": "ca. 3 weeks",
+     "eta_days": [
+      21,
+      21
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": true,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/WaveShare-Power-Supply-5V-4A-for-Jetson-Nano-55x21mm-DC-Jack-EN"
+     },
+     "note": "Plug 5.5 × 2.1 mm stated on the page",
+     "note_cs": "Konektor 5,5 × 2,1 mm uveden na stránce"
+    },
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein – BOYAXUAN 5 V 4 A EU (CP07075)",
+     "country": "DE",
+     "url": "https://eckstein-shop.de/boyaxuan-5v4a-eu-wandnetzteil-usb-hub-gs_1",
+     "price": 9.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "delivery": "1–3 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+     "checked": "2026-11-07",
+     "status": "verified",
+     "recommend": false,
+     "reviews": {
+      "rating": null,
+      "count": 0,
+      "checked": "2026-11-07",
+      "signals": [],
+      "url": "https://eckstein-shop.de/boyaxuan-5v4a-eu-wandnetzteil-usb-hub-gs_1"
+     },
+     "note": "Product page found (7 Nov 2026): 5 V 4 A, 20 W, GS/CE. Plug size not stated on the page.",
+     "note_cs": "Stránka produktu nalezena (7. 11. 2026): 5 V 4 A, 20 W, GS/CE. Velikost konektoru stránka neuvádí."
+    }
+   ],
+   "group": "Leader",
+   "role": "Leader power",
+   "role_cs": "Napájení leaderu",
+   "part": "psu-5v-4a-dc5521"
+  },
+  {
+   "id": "aira.usb_c",
+   "name": "USB-C data cable, ~1 m (C–C; A–C if your computer has no USB-C)",
+   "name_cs": "Datový kabel USB-C, ~1 m (C–C; počítač bez USB-C: A–C)",
+   "specs": {},
+   "constraints": [
+    "Must be a DATA cable – charge-only cables are the #1 'port not found' cause."
+   ],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "alza",
+     "supplier": "alza",
+     "label": "Alza – AlzaPower Core USB-C ↔ USB-C 3.2 Gen1, 1 m",
+     "country": "CZ",
+     "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm",
+     "price": 199,
+     "currency": "CZK",
+     "per": 1,
+     "stock": ">10 pcs",
+     "delivery": "1–2 days",
+     "eta_days": [
+      1,
+      2
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
+     "checked": "2026-10-30",
+     "status": "verified",
+     "recommend": true,
+     "note": "Original /EN/ link unavailable as of 30 Oct; replaced with the Czech page of the same product (title now: USB-A to USB-C 3.2 Gen 1, 1 m).",
+     "note_cs": "Původní odkaz /EN/ nedostupné k 30.10.; nahrazen českou stránkou téhož produktu (nadpis nyní: USB-A na USB-C 3.2 Gen 1, 1 m).",
+     "reviews": {
+      "rating": 4.7,
+      "count": 2096,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm"
+     }
+    },
+    {
+     "id": "aliexpress",
+     "supplier": "aliexpress",
+     "label": "AliExpress USB-C cable",
+     "country": "CN",
+     "url": "https://www.aliexpress.com/item/1005009819673094.html",
+     "price": 73.99,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "unverified",
+     "delivery": "2–3 weeks",
+     "eta_days": [
+      14,
+      21
+     ],
+     "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+     "checked": "2026-10-27",
+     "status": "carried",
+     "recommend": true,
+     "note": "Check data-capable variant",
+     "reviews": {
+      "rating": null,
+      "count": null,
+      "checked": "2026-10-30",
+      "signals": [],
+      "url": "https://www.aliexpress.com/item/1005009819673094.html"
+     }
+    }
+   ],
+   "group": "Electronics",
+   "role": "Data cable",
+   "role_cs": "Datový kabel",
+   "part": "usb-c-data-cable-1m"
+  }
+ ]
+}

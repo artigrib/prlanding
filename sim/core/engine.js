@@ -5,6 +5,7 @@ import { validateMeta } from './meta.js';
 import { loadMujoco, mountModel, metaUrl, resetPose, fetchBytes } from './mujoco.js';
 import { Joints } from './joints.js';
 import { Viewer } from './render.js';
+import { Drive } from './drive.js';
 export { hasWebGL } from './webgl.js';
 
 
@@ -42,6 +43,7 @@ export class RobotSim {
   constructor({ THREE, OrbitControls, mj, model, data, meta }, opts) {
     Object.assign(this, { mj, m: model, d: data, meta, opts });
     this.joints = new Joints(mj, model, data, meta);
+    this.drive = meta.drive && this.joints.physics ? new Drive(mj, model, data, meta.drive) : null;
     this.view = new Viewer({ T: THREE, OrbitControls, canvas: opts.canvas, mj, model, data, meta,
       onInteract: opts.onInteract, onContextLost: opts.onContextLost, onContextRestored: opts.onContextRestored });
     this.resets = 0;
@@ -53,6 +55,7 @@ export class RobotSim {
   reset() {
     resetPose(this.mj, this.m, this.d, this.meta);
     this.joints.resetTargets();
+    if (this.drive) this.drive.apply();
     this.view.sync();
   }
 

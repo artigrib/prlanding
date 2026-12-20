@@ -1,0 +1,29 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "aira-hardware",
+ "name": "AIRA screws M3/M4/M5 (≈ 200, see BOM) and the 6815 leader bearing",
+ "name_cs": "Šrouby AIRA M3/M4/M5 (≈ 200, viz BOM) a ložisko 6815 leaderu",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "hornbach",
+   "supplier": "hornbach",
+   "label": "Screws and bearing, estimate",
+   "country": "CZ",
+   "url": "https://www.hornbach.cz/",
+   "price": 35,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    1,
+    5
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true
+  }
+ ]
+}

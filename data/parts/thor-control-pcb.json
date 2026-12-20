@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "thor-control-pcb",
+ "name": "Thor Control PCB (Arduino Mega shield for up to 8 drivers), made from the project files, with pin headers and barrel jack",
+ "name_cs": "Thor Control PCB (shield pro Arduino Mega až pro 8 driverů), vyrobená z podkladů projektu, s lištami a napájecím konektorem",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "botland",
+   "supplier": "botland",
+   "label": "PCB order and headers, estimate",
+   "url": "https://botland.store/",
+   "price": 30,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    7,
+    21
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate for a small PCB order (5 boards) plus headers; Gerbers in the ThorControlPCB repository.",
+   "note_cs": "Náš odhad za malou zakázku DPS (5 kusů) a lišty; Gerbery jsou v repozitáři ThorControlPCB."
+  }
+ ]
+}

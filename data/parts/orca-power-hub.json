@@ -1,0 +1,28 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "orca-power-hub",
+ "name": "U2D2 Power Hub Board and 12 V ≥ 5 A supply",
+ "name_cs": "Deska U2D2 Power Hub a zdroj 12 V ≥ 5 A",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "generationrobots",
+   "supplier": "generationrobots",
+   "label": "Power hub and 12 V supply, estimate",
+   "url": "https://www.generationrobots.com/",
+   "price": 40,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    3,
+    8
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true
+  }
+ ]
+}

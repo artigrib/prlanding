@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "parol6-mechanics",
+ "name": "PAROL6 mechanics: tapered bearings NSK HR32906J ×5 and HR32907J ×4, AXK3552, 40 small tension bearings, HTD3M belts ×4 and pulleys ×3, 3 shaft couplers, screws M2–M4",
+ "name_cs": "Mechanika PAROL6: kuželíková ložiska NSK HR32906J ×5 a HR32907J ×4, AXK3552, 40 malých napínacích ložisek, řemeny HTD3M ×4 a řemenice ×3, 3 spojky hřídelí, šrouby M2–M4",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "loziska_policka",
+   "supplier": "loziska_policka",
+   "label": "Bearings, belts and screws, estimate",
+   "url": "https://www.loziska-policka.cz/",
+   "price": 150,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    3,
+    10
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate: genuine NSK tapered bearings dominate this line; the project links marketplace parts.",
+   "note_cs": "Náš odhad: většinu ceny tvoří originální kuželíková ložiska NSK; projekt odkazuje na díly z tržišť."
+  }
+ ]
+}

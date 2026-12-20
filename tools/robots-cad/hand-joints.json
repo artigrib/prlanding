@@ -1,0 +1,40 @@
+{
+  "id": "hand",
+  "level": "S2",
+  "name": { "cs": "AmazingHand", "en": "AmazingHand" },
+  "source": {
+    "url": "https://github.com/pollen-robotics/AmazingHand",
+    "commit": "3e8241074df3436a3044ced4881e3bb2133aa725",
+    "title": "AmazingHand, right hand (simulation export Demo/AHSimulation/AHSimulation/AH_Right/mjcf/)",
+    "authors": "Pollen Robotics",
+    "license": "Apache-2.0",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "license_file": "LICENSE",
+    "modified": "2026-12-18",
+    "mjcf": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
+    "notice": [
+      "Copyright (c) Pollen Robotics. The AmazingHand design and its simulation files (MJCF exported from the",
+      "authors' Onshape document with onshape-to-robot) are licensed Apache-2.0 (LICENSE of the source repository)."
+    ],
+    "changes": "linkage, ball joints, equality constraints, masses and actuators are the authors' MJCF as exported"
+  },
+  "drop": ["screw", "washer", "torx", "thermoplastique"],
+  "mesh": { "faces": 1200 },
+  "place": { "pos": [0, 0, 0.02], "euler": [0, 0, 0] },
+  "groups": [
+    { "id": "f1", "label": { "cs": "Ukazovák", "en": "Index finger" } },
+    { "id": "f2", "label": { "cs": "Prostředník", "en": "Middle finger" } },
+    { "id": "f3", "label": { "cs": "Prsteníček", "en": "Ring finger" } },
+    { "id": "f4", "label": { "cs": "Palec", "en": "Thumb" } }
+  ],
+  "joints": [
+    { "name": "finger1_motor1", "group": "f1", "label": { "cs": "Ukazovák, servo 1", "en": "Index finger, servo 1" } },
+    { "name": "finger1_motor2", "group": "f1", "label": { "cs": "Ukazovák, servo 2", "en": "Index finger, servo 2" } },
+    { "name": "finger2_motor1", "group": "f2", "label": { "cs": "Prostředník, servo 1", "en": "Middle finger, servo 1" } },
+    { "name": "finger2_motor2", "group": "f2", "label": { "cs": "Prostředník, servo 2", "en": "Middle finger, servo 2" } },
+    { "name": "finger3_motor1", "group": "f3", "label": { "cs": "Prsteníček, servo 1", "en": "Ring finger, servo 1" } },
+    { "name": "finger3_motor2", "group": "f3", "label": { "cs": "Prsteníček, servo 2", "en": "Ring finger, servo 2" } },
+    { "name": "finger4_motor1", "group": "f4", "label": { "cs": "Palec, servo 1", "en": "Thumb, servo 1" } },
+    { "name": "finger4_motor2", "group": "f4", "label": { "cs": "Palec, servo 2", "en": "Thumb, servo 2" } }
+  ]
+}

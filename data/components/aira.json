@@ -1,0 +1,382 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "aira",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_usd_per_eur": 1.087,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
+  "source": "AIRA hardware/BOM.md and README (read 2026-12-18); shop pages opened 2026-10-25 to 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0.017,
+  "affiliate_links": false,
+  "license": {
+   "hw": "Apache-2.0",
+   "sw": "Apache-2.0",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/robertorobotics/Nextis-AIRA-3D"
+   ]
+  },
+  "project": {
+   "name": "AIRA",
+   "author": "Nextis (robertorobotics)",
+   "url": "https://github.com/robertorobotics/Nextis-AIRA-3D"
+  }
+ },
+ "suppliers": [
+  "openelab",
+  "generationrobots",
+  "eckstein",
+  "botland",
+  "alza",
+  "hornbach",
+  "prusa",
+  "craftcloud",
+  "aliexpress",
+  "readme"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [
+   "Follower motors are Damiao CAN motors on 24 V; the leader is 7 Dynamixel XL330-M077 on 5 V. The two arms share no bus or supply.",
+   "J8009P and J4340P must be the P (planetary, dual-encoder 2EC) versions listed in the BOM."
+  ],
+  "rules_cs": [
+   "Motory followeru jsou Damiao na sběrnici CAN a 24 V; leader má 7 serv Dynamixel XL330-M077 na 5 V. Ruce nesdílejí sběrnici ani zdroj.",
+   "J8009P a J4340P musí být verze P (planetová, dva enkodéry 2EC) podle BOM."
+  ],
+  "how_to_verify": [
+   "Check '2EC' and the gear ratio on each Damiao listing before ordering."
+  ],
+  "how_to_verify_cs": [
+   "Před objednávkou zkontrolujte u každého motoru Damiao označení „2EC“ a převod."
+  ]
+ },
+ "configs": {
+  "pair": {
+   "name": "Pair: follower + leader",
+   "name_cs": "Pár: follower + leader",
+   "print_units": 1,
+   "print_grams": 1400,
+   "lines": [
+    {
+     "component": "aira.motor.j8009p",
+     "qty": 2,
+     "source": "openelab"
+    },
+    {
+     "component": "aira.motor.j4340p",
+     "qty": 2,
+     "source": "openelab"
+    },
+    {
+     "component": "aira.motor.j4310",
+     "qty": 3,
+     "source": "openelab"
+    },
+    {
+     "component": "aira.electronics",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "aira.hardware",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "aira.leader.servo",
+     "qty": 7,
+     "source": "generationrobots"
+    },
+    {
+     "component": "aira.leader.board",
+     "qty": 1,
+     "source": "eckstein"
+    },
+    {
+     "component": "aira.leader.psu",
+     "qty": 1,
+     "source": "eckstein_waveshare"
+    },
+    {
+     "component": "aira.usb_c",
+     "qty": 1,
+     "source": "alza"
+    }
+   ]
+  },
+  "follower": {
+   "name": "Follower only",
+   "name_cs": "Jen follower",
+   "print_units": 1,
+   "print_grams": 1000,
+   "lines": [
+    {
+     "component": "aira.motor.j8009p",
+     "qty": 2,
+     "source": "openelab"
+    },
+    {
+     "component": "aira.motor.j4340p",
+     "qty": 2,
+     "source": "openelab"
+    },
+    {
+     "component": "aira.motor.j4310",
+     "qty": 3,
+     "source": "openelab"
+    },
+    {
+     "component": "aira.electronics",
+     "qty": 1,
+     "source": "botland"
+    },
+    {
+     "component": "aira.hardware",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "aira.usb_c",
+     "qty": 1,
+     "source": "alza"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 900,
+   "material": "PLA-CF (structure), TPU (soft fingers)",
+   "status": "estimate",
+   "stl_url": "https://github.com/robertorobotics/Nextis-AIRA-3D",
+   "note": "Grams are our estimate; PLA-CF needs a hardened nozzle.",
+   "note_cs": "Gramáž je náš odhad; PLA-CF potřebuje kalenou trysku."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    60,
+    150
+   ],
+   "status": "estimate",
+   "eta_days": [
+    5,
+    14
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, follower + leader (estimate)",
+   "line_name_cs": "Tištěné díly, follower + leader (odhad)",
+   "note": "No published price: upload the files for a quote. Range is our estimate.",
+   "note_cs": "Cena není zveřejněná: nahrajte soubory a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "hex",
+   "name": "Hex keys M3–M5",
+   "name_cs": "Imbusy M3–M5",
+   "required": true
+  },
+  {
+   "id": "pc",
+   "name": "Linux computer with Python (Nextis software, LeRobot)",
+   "name_cs": "Počítač s Linuxem a Pythonem (software Nextis, LeRobot)",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer with a hardened nozzle (PLA-CF, TPU)",
+   "name_cs": "3D tiskárna s kalenou tryskou (PLA-CF, TPU)",
+   "required": true,
+   "only_print": "self"
+  },
+  {
+   "id": "camera",
+   "name": "Intel RealSense D405 wrist camera (optional)",
+   "name_cs": "Kamera Intel RealSense D405 na zápěstí (volitelně)",
+   "required": false
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates, not measurements.",
+  "guide": {
+   "cs": "https://github.com/robertorobotics/Nextis-AIRA-3D",
+   "en": "https://github.com/robertorobotics/Nextis-AIRA-3D"
+  },
+  "guide_label": "AIRA (GitHub)",
+  "printer_h_per_unit": 40,
+  "printer_status": "estimate",
+  "printer_note": "Our estimate; the project gives no print time.",
+  "stages": [
+   {
+    "id": "e0",
+    "name": "Motor IDs and CAN setup",
+    "name_cs": "ID motorů a nastavení CAN",
+    "h": [
+     1,
+     3
+    ]
+   },
+   {
+    "id": "e1",
+    "name": "Printing",
+    "name_cs": "Tisk",
+    "h_per_unit": [
+     1,
+     2
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Follower mechanics",
+    "name_cs": "Mechanika followeru",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Leader mechanics",
+    "name_cs": "Mechanika leaderu",
+    "h": [
+     2,
+     4
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Calibration and teleoperation",
+    "name_cs": "Kalibrace a teleoperace",
+    "h": [
+     2,
+     4
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "motors",
+   "name": "Damiao motors",
+   "name_cs": "Motory Damiao",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/robertorobotics/Nextis-AIRA-3D/blob/main/hardware/BOM.md",
+    "label": "AIRA BOM",
+    "label_cs": "BOM AIRA"
+   }
+  },
+  {
+   "id": "leader",
+   "name": "Leader servos and board",
+   "name_cs": "Serva a deska leaderu",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/robertorobotics/Nextis-AIRA-3D/blob/main/hardware/BOM.md",
+    "label": "AIRA BOM",
+    "label_cs": "BOM AIRA"
+   }
+  },
+  {
+   "id": "power",
+   "name": "24 V supply, USB-CAN adapter",
+   "name_cs": "Zdroj 24 V, adaptér USB-CAN",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/robertorobotics/Nextis-AIRA-3D/blob/main/hardware/BOM.md",
+    "label": "AIRA BOM",
+    "label_cs": "BOM AIRA"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "licence",
+   "level": "verify",
+   "title": "Licence not confirmed",
+   "title_cs": "Licence nepotvrzena",
+   "text": "Our catalogue lists Apache-2.0, but we have not confirmed it against the repository yet; check it before sharing modified parts.",
+   "text_cs": "Náš katalog uvádí Apache-2.0, ale s repozitářem jsme to zatím neověřili; před sdílením upravených dílů licenci zkontrolujte."
+  }
+ ],
+ "components": [
+  {
+   "id": "aira.motor.j8009p",
+   "part": "damiao-dm-j8009p-2ec",
+   "group": "Follower",
+   "role": "Base and link 1",
+   "role_cs": "Základna a článek 1"
+  },
+  {
+   "id": "aira.motor.j4340p",
+   "part": "damiao-dm-j4340p-2ec",
+   "group": "Follower",
+   "role": "Links 2 and 3",
+   "role_cs": "Články 2 a 3"
+  },
+  {
+   "id": "aira.motor.j4310",
+   "part": "damiao-dm-j4310-2ec",
+   "group": "Follower",
+   "role": "Links 4, 5 and gripper",
+   "role_cs": "Články 4, 5 a chapadlo"
+  },
+  {
+   "id": "aira.electronics",
+   "part": "aira-electronics",
+   "group": "Follower",
+   "role": "CAN interface and 24 V power",
+   "role_cs": "Rozhraní CAN a napájení 24 V"
+  },
+  {
+   "id": "aira.hardware",
+   "part": "aira-hardware",
+   "group": "Mechanics",
+   "role": "Screws and leader base bearing",
+   "role_cs": "Šrouby a ložisko základny leaderu"
+  },
+  {
+   "id": "aira.leader.servo",
+   "part": "dynamixel-xl330-m077-t",
+   "group": "Leader",
+   "role": "Leader joints (7)",
+   "role_cs": "Klouby leaderu (7)"
+  },
+  {
+   "id": "aira.leader.board",
+   "part": "bus-servo-driver-board",
+   "group": "Leader",
+   "role": "USB-C → Dynamixel TTL",
+   "role_cs": "USB-C → Dynamixel TTL"
+  },
+  {
+   "id": "aira.leader.psu",
+   "part": "psu-5v-4a-dc5521",
+   "group": "Leader",
+   "role": "Leader power",
+   "role_cs": "Napájení leaderu"
+  },
+  {
+   "id": "aira.usb_c",
+   "part": "usb-c-data-cable-1m",
+   "group": "Electronics",
+   "role": "Data cable",
+   "role_cs": "Datový kabel"
+  }
+ ]
+}

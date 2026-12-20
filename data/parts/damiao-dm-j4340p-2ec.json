@@ -1,0 +1,35 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "damiao-dm-j4340p-2ec",
+ "name": "DAMIAO DM-J4340P-2EC joint motor 40:1",
+ "name_cs": "Kloubový motor DAMIAO DM-J4340P-2EC 40:1",
+ "specs": {
+  "gear_ratio": "40:1",
+  "torque": "9 N·m rated / 27 N·m peak",
+  "bus": "CAN, 24 V"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "openelab",
+   "supplier": "openelab",
+   "label": "OpenELAB – DAMIAO DM-J4340P-2EC joint motor 40:1",
+   "url": "https://openelab.io/products/damiao-brushlesdamiao-brushless-dm-j4340p",
+   "price": 201.95,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "US stock tag (no sold-out mark)",
+   "eta_days": [
+    5,
+    14
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Seen on the OpenELAB Damiao collection page on 2026-12-18 (price range by option; we use the lowest).",
+   "note_cs": "Viděno na stránce kolekce Damiao v OpenELAB 18. 12. 2026 (rozpětí podle varianty; počítáme s nejnižší)."
+  }
+ ]
+}

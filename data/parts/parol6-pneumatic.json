@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "parol6-pneumatic",
+ "name": "PAROL6 pneumatic gripper set: MHZ2-16D gripper, 5/2 24 V valve, fittings, 5 m 4 mm tube",
+ "name_cs": "Pneumatické chapadlo PAROL6: chapadlo MHZ2-16D, ventil 5/2 24 V, šroubení, 5 m hadičky 4 mm",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "botland",
+   "supplier": "botland",
+   "label": "Pneumatic gripper parts, estimate",
+   "url": "https://botland.store/",
+   "price": 60,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    5,
+    14
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Needs a compressed-air source (not included).",
+   "note_cs": "Potřebuje zdroj stlačeného vzduchu (není součástí)."
+  }
+ ]
+}

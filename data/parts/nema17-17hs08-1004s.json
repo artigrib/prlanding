@@ -1,0 +1,33 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "nema17-17hs08-1004s",
+ "name": "Nema 17 stepper 16 N·cm, 42 × 42 × 21.5 mm (17HS08-1004S)",
+ "name_cs": "Krokový motor Nema 17, 16 N·cm, 42 × 42 × 21,5 mm (17HS08-1004S)",
+ "specs": {
+  "current": "1 A"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "stepperonline",
+   "supplier": "stepperonline",
+   "label": "StepperOnline – Nema 17 stepper 16 N·cm, 42 × 42 × 21.5 mm (17HS08-1004S)",
+   "url": "https://www.omc-stepperonline.com/nema-17-bipolar-1-8deg-16ncm-22-6oz-in-1a-3-7v-42x42x20mm-4-wires-17hs08-1004s",
+   "price": 11.55,
+   "currency": "USD",
+   "per": 1,
+   "stock": "DE: in stock, 128",
+   "eta_days": [
+    3,
+    10
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Germany warehouse price (base price + the surcharge shown for DE).",
+   "note_cs": "Cena ze skladu v Německu (základní cena + příplatek uvedený pro DE)."
+  }
+ ]
+}
