@@ -1,0 +1,1103 @@
+{
+ "meta": {
+  "robot": "osr",
+  "generated": "2026-12-20",
+  "fx_czk_per_eur": 24.2,
+  "fx_usd_per_eur": 1.17,
+  "fx_note": "Assumption: CNB daily rate and USD rate not fetched; update before use.",
+  "source": "Parts from the project parts list (parts_list.csv, digikey_bom.csv and 'Extra parts', total $1,421.18 without shipping). Shop pages opened 2026-12-20. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "Apache-2.0",
+   "sw": "Apache-2.0",
+   "status": "verified",
+   "checked": "2026-12-20",
+   "sources": [
+    "https://github.com/nasa-jpl/open-source-rover/blob/master/LICENSE.txt"
+   ]
+  },
+  "project": {
+   "name": "NASA JPL Open Source Rover",
+   "author": "NASA JPL (California Institute of Technology) and contributors",
+   "url": "https://github.com/nasa-jpl/open-source-rover",
+   "licence": "Apache-2.0",
+   "bom": "https://github.com/nasa-jpl/open-source-rover/tree/master/parts_list"
+  }
+ },
+ "suppliers": {
+  "gobilda": {
+   "name": "goBILDA",
+   "country": "US",
+   "url": "https://www.gobilda.com/",
+   "vat": "non_eu",
+   "shipping_eur": [
+    40,
+    90
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    7,
+    20
+   ],
+   "shipping_note": "Prices on the shop page are in USD; the plan converts them to EUR. International shipping and import VAT are shown at checkout or charged on delivery; range is our estimate.",
+   "shipping_note_cs": "Ceny na stránce obchodu jsou v USD; plán je přepočítává na EUR. Mezinárodní dopravu a DPH při dovozu ukáže pokladna nebo se platí při doručení; rozpětí je náš odhad."
+  },
+  "robotshop_eu": {
+   "name": "RobotShop EU",
+   "country": "EU",
+   "url": "https://eu.robotshop.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    10,
+    20
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    4,
+    10
+   ],
+   "shipping_note": "Shipping calculated at checkout; free over 250 € (seen 2026-12-18). Czechia is in the shop's country list.",
+   "shipping_note_cs": "Doprava se počítá v pokladně; nad 250 € zdarma (ověřeno 18. 12. 2026). Česko je v seznamu zemí obchodu."
+  },
+  "berrybase": {
+   "name": "BerryBase",
+   "country": "DE",
+   "url": "https://www.berrybase.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    6,
+    15
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    7
+   ],
+   "shipping_note": "Product pages say 'Prices incl. VAT plus shipping costs', free shipping from 200 €.",
+   "shipping_note_cs": "Stránky produktů uvádějí „ceny vč. DPH plus doprava“, doprava zdarma od 200 €."
+  },
+  "rpishop": {
+   "name": "RPishop.cz",
+   "country": "CZ",
+   "url": "https://rpishop.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.1
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Balíkovna 69 Kč, PPL pickup 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD to the door 99 Kč; free from 2,000 Kč. Most carriers deliver in 1–2 business days.",
+   "shipping_note_cs": "Balíkovna 69 Kč, PPL výdejní místo 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD na adresu 99 Kč; zdarma od 2 000 Kč. Většina dopravců doručí za 1–2 pracovní dny.",
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.rpishop.cz/doprava-a-platba",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "digikey": {
+   "name": "DigiKey",
+   "country": "US",
+   "url": "https://www.digikey.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    20
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Prices on digikey.cz are shown in CZK with and without Czech VAT. Shipping cost depends on order value and is shown at checkout; range is our estimate.",
+   "shipping_note_cs": "Ceny na digikey.cz jsou v Kč s DPH i bez DPH. Cena dopravy závisí na hodnotě objednávky a ukáže ji pokladna; rozpětí je náš odhad.",
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "pololu": {
+   "name": "Pololu",
+   "country": "US",
+   "url": "https://www.pololu.com/",
+   "vat": "non_eu",
+   "shipping_eur": [
+    15,
+    40
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    7,
+    20
+   ],
+   "shipping_note": "Prices on the shop page are in USD; the plan converts them to EUR. International shipping and import VAT are shown at checkout or charged on delivery; range is our estimate.",
+   "shipping_note_cs": "Ceny na stránce obchodu jsou v USD; plán je přepočítává na EUR. Mezinárodní dopravu a DPH při dovozu ukáže pokladna nebo se platí při doručení; rozpětí je náš odhad."
+  },
+  "jlcpcb": {
+   "name": "JLCPCB (PCB fabrication)",
+   "country": "CN",
+   "url": "https://jlcpcb.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    5,
+    25
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    10,
+    25
+   ],
+   "shipping_note": "Our estimate: price depends on the shipping method chosen at checkout.",
+   "shipping_note_cs": "Náš odhad: cena závisí na způsobu dopravy zvoleném v pokladně."
+  },
+  "rotorama": {
+   "name": "Rotorama",
+   "country": "CZ",
+   "url": "https://www.rotorama.com/",
+   "vat": "cz",
+   "shipping_eur": [
+    3,
+    5
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "laskakit": {
+   "name": "LaskaKit",
+   "country": "CZ",
+   "url": "https://www.laskakit.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.8
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Published CZ rates: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD to the door 103–115 Kč; pickup points free from 1,000 Kč, door delivery free from 2,000 Kč. Order by 11:00 on a working day for same-day dispatch from Rychnov nad Kněžnou.",
+   "shipping_note_cs": "Zveřejněné sazby v ČR: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD na adresu 103–115 Kč; na výdejní místo zdarma od 1 000 Kč, na adresu zdarma od 2 000 Kč. Objednávky do 11:00 v pracovní den odcházejí z Rychnova nad Kněžnou týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.laskakit.cz/en/shipping-and-payment/",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "robot": {
+   "name": "Open Source Rover (6 wheels, 4 steering servos)",
+   "name_cs": "Open Source Rover (6 kol, 4 serva řízení)",
+   "print_units": 1,
+   "print_grams": 1,
+   "lines": [
+    {
+     "component": "osr.motor",
+     "qty": 6,
+     "source": "gobilda"
+    },
+    {
+     "component": "osr.wheel",
+     "qty": 6,
+     "source": "gobilda"
+    },
+    {
+     "component": "osr.servo",
+     "qty": 4,
+     "source": "gobilda"
+    },
+    {
+     "component": "osr.servoblock",
+     "qty": 4,
+     "source": "gobilda"
+    },
+    {
+     "component": "osr.structure",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "osr.roboclaw",
+     "qty": 3,
+     "source": "robotshop_eu"
+    },
+    {
+     "component": "osr.pi",
+     "qty": 1,
+     "source": "berrybase"
+    },
+    {
+     "component": "osr.sd",
+     "qty": 1,
+     "source": "berrybase"
+    },
+    {
+     "component": "osr.pwm",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "osr.ina",
+     "qty": 1,
+     "source": "digikey"
+    },
+    {
+     "component": "osr.reg5",
+     "qty": 1,
+     "source": "pololu"
+    },
+    {
+     "component": "osr.reg12",
+     "qty": 1,
+     "source": "pololu"
+    },
+    {
+     "component": "osr.boardparts",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "osr.pcbs",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "osr.bat",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "osr.checker",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "osr.wiring",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "osr.plates",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "none needed",
+   "status": "verified",
+   "note": "The base rover has no printed parts; only the optional mast is printed.",
+   "note_cs": "Základní rover nemá tištěné díly; tiskne se jen volitelný stožár."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    0,
+    0
+   ],
+   "status": "verified",
+   "eta_days": [
+    0,
+    0
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts: none",
+   "line_name_cs": "Tištěné díly: žádné",
+   "note": "No printed parts in the base rover.",
+   "note_cs": "Základní rover nemá tištěné díly."
+  }
+ },
+ "tools": [
+  {
+   "id": "hex",
+   "name": "2.5 mm and 3 mm hex keys, 7 mm nut driver, blue threadlocker",
+   "name_cs": "Imbusy 2,5 a 3 mm, nástrčkový klíč 7 mm, modrý zajišťovač závitů",
+   "required": true
+  },
+  {
+   "id": "crimp",
+   "name": "Crimping tool for JST, Molex and DuPont; soldering iron",
+   "name_cs": "Krimpovací kleště na JST, Molex a DuPont; páječka",
+   "required": true
+  },
+  {
+   "id": "charger",
+   "name": "LiPo balance charger for 4S, fireproof bag",
+   "name_cs": "Balanční nabíječka LiPo pro 4S, nehořlavý vak",
+   "required": true
+  },
+  {
+   "id": "laser",
+   "name": "Access to a laser cutter for the body plates",
+   "name_cs": "Přístup k laserové řezačce na desky těla",
+   "required": false
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://github.com/nasa-jpl/open-source-rover",
+   "en": "https://github.com/nasa-jpl/open-source-rover"
+  },
+  "guide_label": "Open Source Rover build guide (GitHub)",
+  "printer_h_per_unit": 0,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Solder the brain and motor boards",
+    "name_cs": "Osazení řídicí a motorové desky",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e2",
+    "name": "Wheels, corners and rocker-bogie",
+    "name_cs": "Kola, rohy a rocker-bogie",
+    "h": [
+     6,
+     10
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Body, differential, plates",
+    "name_cs": "Tělo, diferenciál, desky",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Wiring, RoboClaw set-up, Raspberry Pi software",
+    "name_cs": "Kabeláž, nastavení RoboClaw, software Raspberry Pi",
+    "h": [
+     6,
+     12
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "gobilda",
+   "name": "goBILDA parts ship from the USA",
+   "name_cs": "Díly goBILDA se posílají z USA",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/nasa-jpl/open-source-rover/tree/master/parts_list",
+    "label": "Parts list",
+    "label_cs": "seznam dílů"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "usd",
+   "level": "info",
+   "title": "Most parts come from the USA",
+   "title_cs": "Většina dílů je z USA",
+   "text": "goBILDA and Pololu sell in USD and ship from the USA; import VAT and handling are added on delivery. The goBILDA structure set and board components are our estimate from the project lists.",
+   "text_cs": "goBILDA a Pololu prodávají v USD a posílají z USA; při doručení se platí DPH a poplatek za proclení. Konstrukční sada goBILDA a součástky desek jsou náš odhad podle seznamů projektu."
+  },
+  {
+   "id": "stock",
+   "level": "verify",
+   "title": "Controllers out of stock in the EU",
+   "title_cs": "Řadiče nejsou v EU skladem",
+   "text": "RoboClaw 2x7A was out of stock at RobotShop EU on the checked date. Check Eckstein, Opencircuit or Electrokit before ordering.",
+   "text_cs": "RoboClaw 2x7A nebyl v den kontroly u RobotShop EU skladem. Před objednávkou zkontrolujte Eckstein, Opencircuit nebo Electrokit."
+  }
+ ],
+ "safety": [
+  {
+   "id": "lipo",
+   "title": "4S LiPo",
+   "title_cs": "LiPo 4S",
+   "text": "Charge on a balance charger in a fireproof bag; fit the fuse on the board.",
+   "text_cs": "Nabíjejte balanční nabíječkou v nehořlavém vaku; osaďte pojistku na desce."
+  }
+ ],
+ "components": [
+  {
+   "id": "osr.motor",
+   "name": "goBILDA 5203 Yellow Jacket planetary gear motor, 26.9:1, 223 rpm, encoder",
+   "name_cs": "Planetový převodový motor goBILDA 5203 Yellow Jacket, 26,9:1, 223 ot/min, enkodér",
+   "specs": {
+    "sku": "5203-2402-0027"
+   },
+   "sources": [
+    {
+     "id": "gobilda",
+     "supplier": "gobilda",
+     "label": "goBILDA",
+     "url": "https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-26-9-1-ratio-24mm-length-8mm-rex-shaft-223-rpm-3-3-5v-encoder/",
+     "price": 54.99,
+     "currency": "USD",
+     "per": 1,
+     "stock": "No stock label shown",
+     "eta_days": [
+      7,
+      20
+     ],
+     "checked": "2026-12-20",
+     "status": "verified",
+     "recommend": true,
+     "note": "The project parts list (2023) gives a lower price; this is the price on the page today.",
+     "note_cs": "Seznam dílů projektu (2023) uvádí nižší cenu; toto je dnešní cena na stránce."
+    }
+   ],
+   "group": "Motion",
+   "role": "Drive motors",
+   "role_cs": "Pohonné motory",
+   "part": "gobilda-yellow-jacket-5203-223rpm"
+  },
+  {
+   "id": "osr.wheel",
+   "name": "goBILDA Wasteland wheel, 144 mm diameter, 52 mm width",
+   "name_cs": "Kolo goBILDA Wasteland, průměr 144 mm, šířka 52 mm",
+   "specs": {
+    "sku": "3616-0014-0144"
+   },
+   "sources": [
+    {
+     "id": "gobilda",
+     "supplier": "gobilda",
+     "label": "goBILDA",
+     "url": "https://www.gobilda.com/wasteland-wheel-144mm-diameter-52mm-width/",
+     "price": 24.99,
+     "currency": "USD",
+     "per": 1,
+     "stock": "No stock label shown",
+     "eta_days": [
+      7,
+      20
+     ],
+     "checked": "2026-12-20",
+     "status": "verified",
+     "recommend": true,
+     "note": "The project parts list (2023) gives a lower price; this is the price on the page today.",
+     "note_cs": "Seznam dílů projektu (2023) uvádí nižší cenu; toto je dnešní cena na stránce."
+    }
+   ],
+   "group": "Motion",
+   "role": "Wheels",
+   "role_cs": "Kola",
+   "part": "gobilda-wasteland-wheel-144"
+  },
+  {
+   "id": "osr.servo",
+   "name": "goBILDA 2000 Series dual mode servo (25-2, torque)",
+   "name_cs": "Servo goBILDA řady 2000, dvourežimové (25-2, točivý moment)",
+   "specs": {
+    "sku": "2000-0025-0002"
+   },
+   "sources": [
+    {
+     "id": "gobilda",
+     "supplier": "gobilda",
+     "label": "goBILDA",
+     "url": "https://www.gobilda.com/2000-series-dual-mode-servo-25-2-torque/",
+     "price": 36.99,
+     "currency": "USD",
+     "per": 1,
+     "stock": "No stock label shown",
+     "eta_days": [
+      7,
+      20
+     ],
+     "checked": "2026-12-20",
+     "status": "verified",
+     "recommend": true,
+     "note": "The project parts list (2023) gives a lower price; this is the price on the page today.",
+     "note_cs": "Seznam dílů projektu (2023) uvádí nižší cenu; toto je dnešní cena na stránce."
+    }
+   ],
+   "group": "Motion",
+   "role": "Corner steering",
+   "role_cs": "Řízení rohových kol",
+   "part": "gobilda-dual-mode-servo-25-2-torque"
+  },
+  {
+   "id": "osr.servoblock",
+   "name": "goBILDA ServoBlock (standard size, 25 tooth spline, hub shaft)",
+   "name_cs": "goBILDA ServoBlock (standardní velikost, drážkování 25 zubů, hřídel s nábojem)",
+   "specs": {
+    "sku": "3202-0001-2501"
+   },
+   "sources": [
+    {
+     "id": "gobilda",
+     "supplier": "gobilda",
+     "label": "goBILDA",
+     "url": "https://www.gobilda.com/servoblock-standard-size-25-tooth-spline-hub-shaft/",
+     "price": 34.99,
+     "currency": "USD",
+     "per": 1,
+     "stock": "No stock label shown",
+     "eta_days": [
+      7,
+      20
+     ],
+     "checked": "2026-12-20",
+     "status": "verified",
+     "recommend": true,
+     "note": "The project parts list (2023) gives a lower price; this is the price on the page today.",
+     "note_cs": "Seznam dílů projektu (2023) uvádí nižší cenu; toto je dnešní cena na stránce."
+    }
+   ],
+   "group": "Motion",
+   "role": "Steering servo mounts",
+   "role_cs": "Uložení serv řízení",
+   "part": "gobilda-servoblock-25t"
+  },
+  {
+   "id": "osr.structure",
+   "name": "Open Source Rover goBILDA structure set: channels, goRAIL, beams, hubs, bearings, brackets, spacers, M4 screws and nuts (about 50 part numbers)",
+   "name_cs": "Konstrukční sada goBILDA pro Open Source Rover: U-profily, goRAIL, nosníky, náboje, ložiska, úhelníky, distance, šrouby a matice M4 (asi 50 položek)",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "gobilda",
+     "label": "goBILDA (our estimate)",
+     "url": "https://www.gobilda.com/",
+     "price": 740,
+     "currency": "USD",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      7,
+      20
+     ],
+     "checked": "2026-12-20",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate: the project parts list sums to $674.58 for these parts (2023 prices). The four parts we checked today cost 0–28 % more, so we add about 10 %. Order from the parts list in the project repository.",
+     "note_cs": "Náš odhad: seznam dílů projektu dává za tyto díly 674,58 USD (ceny z roku 2023). Čtyři díly, které jsme dnes zkontrolovali, stojí o 0–28 % víc, proto přidáváme asi 10 %. Objednávejte podle seznamu dílů v repozitáři projektu."
+    }
+   ],
+   "group": "Hardware",
+   "role": "Frame, rocker-bogie, body",
+   "role_cs": "Rám, rocker-bogie, tělo",
+   "part": "osr-gobilda-structure-set"
+  },
+  {
+   "id": "osr.roboclaw",
+   "name": "Basicmicro RoboClaw 2x7A motor controller",
+   "name_cs": "Řadič motorů Basicmicro RoboClaw 2x7A",
+   "specs": {
+    "mpn": "IMC404",
+    "sku": "RB-Bat-22"
+   },
+   "sources": [
+    {
+     "id": "robotshop_eu",
+     "supplier": "robotshop_eu",
+     "label": "RobotShop EU",
+     "url": "https://eu.robotshop.com/products/roboclaw-2x7a-6-34vdc-regenerative-motor-controller",
+     "price": 90.41,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Out of stock (re-stocking soon)",
+     "eta_days": [
+      4,
+      10
+     ],
+     "checked": "2026-12-20",
+     "status": "verified",
+     "recommend": true,
+     "note": "Price with tax. Out of stock on the checked date; Pololu lists Eckstein (DE), Opencircuit (NL) and Electrokit (SE) as EU distributors.",
+     "note_cs": "Cena s daní. V den kontroly nebylo skladem; Pololu uvádí jako distributory v EU Eckstein (DE), Opencircuit (NL) a Electrokit (SE)."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Motor controllers (2 motors each)",
+   "role_cs": "Řadiče motorů (po 2 motorech)",
+   "part": "roboclaw-2x7a"
+  },
+  {
+   "id": "osr.pi",
+   "name": "Raspberry Pi 5, 4 GB RAM",
+   "name_cs": "Raspberry Pi 5, 4 GB RAM",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "berrybase",
+     "supplier": "berrybase",
+     "label": "BerryBase – Raspberry Pi 5, 4GB RAM",
+     "url": "https://www.berrybase.de/en/raspberry-pi-5-4gb-ram",
+     "price": 127.9,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available, 100+ pcs, 1–3 days",
+     "eta_days": [
+      3,
+      7
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "LeKiwi BOM (2025) lists €57; RAM prices rose since.",
+     "note_cs": "BOM LeKiwi (2025) uvádí 57 €; ceny pamětí od té doby vzrostly."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Onboard computer",
+   "role_cs": "Palubní počítač",
+   "part": "raspberry-pi-5-4gb"
+  },
+  {
+   "id": "osr.sd",
+   "name": "microSD card 32 GB, A1 / Class 10 (SanDisk Ultra)",
+   "name_cs": "Karta microSD 32 GB, A1 / Class 10 (SanDisk Ultra)",
+   "specs": {},
+   "constraints": [],
+   "substitutes": [],
+   "sources": [
+    {
+     "id": "berrybase",
+     "supplier": "berrybase",
+     "label": "BerryBase – SanDisk Ultra microSDHC A1 32GB",
+     "url": "https://www.berrybase.de/en/sandisk-ultra-microsdhc-a1-120mb-s-class-10-memory-card-adapter-32gb",
+     "price": 17.9,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available, 100+ pcs, 1–3 days",
+     "eta_days": [
+      3,
+      7
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-15",
+     "status": "verified",
+     "recommend": true,
+     "note": "Stored copy of the page dated 2026-12-15.",
+     "note_cs": "Uložená kopie stránky z 15. 12. 2026."
+    }
+   ],
+   "group": "Electronics",
+   "role": "OS card",
+   "role_cs": "Karta se systémem",
+   "part": "microsd-32gb"
+  },
+  {
+   "id": "osr.pwm",
+   "name": "PCA9685 16-channel I²C servo driver module",
+   "name_cs": "Modul PCA9685, 16kanálový I²C driver serv",
+   "specs": {
+    "code": "TIB255"
+   },
+   "sources": [
+    {
+     "id": "rpishop",
+     "supplier": "rpishop",
+     "label": "RPishop.cz",
+     "url": "https://rpishop.cz/moduly/1326-i2c-modulovy-driver-servomotoru-pca9685.html",
+     "price": 192,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (5+ pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    },
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/16-kanalovy-12-bit-pwm-servo-mini-shield-i2c-pca9685/",
+     "price": 5.23,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Sold out",
+     "eta_days": null,
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": false,
+     "flag": "out_of_stock",
+     "flag_reason": "Sold out on LaskaKit on 2026-12-18.",
+     "flag_reason_cs": "Na LaskaKitu 18. 12. 2026 vyprodáno."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Steering servo driver",
+   "role_cs": "Driver serv řízení",
+   "part": "pca9685-servo-driver-module"
+  },
+  {
+   "id": "osr.ina",
+   "name": "Adafruit INA260 voltage, current and power sensor (4226)",
+   "name_cs": "Senzor napětí, proudu a výkonu Adafruit INA260 (4226)",
+   "specs": {
+    "mpn": "4226"
+   },
+   "sources": [
+    {
+     "id": "digikey",
+     "supplier": "digikey",
+     "label": "DigiKey",
+     "url": "https://www.digikey.cz/en/products/detail/adafruit-industries-llc/4226/10130492",
+     "price": 268.52,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (2,035 pcs)",
+     "eta_days": [
+      2,
+      5
+     ],
+     "checked": "2026-12-20",
+     "status": "verified",
+     "recommend": true,
+     "note": "Price with Czech VAT (221.92 CZK without VAT).",
+     "note_cs": "Cena s DPH (221,92 Kč bez DPH)."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Battery monitor",
+   "role_cs": "Měření baterie",
+   "part": "adafruit-ina260"
+  },
+  {
+   "id": "osr.reg5",
+   "name": "Pololu 5 V, 15 A step-down regulator D24V150F5 (2881)",
+   "name_cs": "Snižující měnič Pololu 5 V, 15 A D24V150F5 (2881)",
+   "specs": {
+    "mpn": "D24V150F5"
+   },
+   "sources": [
+    {
+     "id": "pololu",
+     "supplier": "pololu",
+     "label": "Pololu",
+     "url": "https://www.pololu.com/product/2881",
+     "price": 89.95,
+     "currency": "USD",
+     "per": 1,
+     "stock": "Rationed, backorders allowed",
+     "eta_days": [
+      7,
+      20
+     ],
+     "checked": "2026-12-20",
+     "status": "verified",
+     "recommend": true
+    },
+    {
+     "id": "robotshop_eu",
+     "supplier": "robotshop_eu",
+     "label": "RobotShop EU",
+     "url": "https://eu.robotshop.com/products/5v-15a-step-down-voltage-regulator-d24v150f5",
+     "price": 90.41,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Out of stock (re-stocking soon)",
+     "eta_days": [
+      4,
+      10
+     ],
+     "checked": "2026-12-20",
+     "status": "verified",
+     "recommend": false,
+     "note": "Price with tax.",
+     "note_cs": "Cena s daní."
+    }
+   ],
+   "group": "Power",
+   "role": "5 V supply",
+   "role_cs": "Napájení 5 V",
+   "part": "pololu-d24v150f5"
+  },
+  {
+   "id": "osr.reg12",
+   "name": "Pololu 12 V, 2.2 A step-down regulator D24V22F12 (2855)",
+   "name_cs": "Snižující měnič Pololu 12 V, 2,2 A D24V22F12 (2855)",
+   "specs": {
+    "mpn": "D24V22F12"
+   },
+   "sources": [
+    {
+     "id": "pololu",
+     "supplier": "pololu",
+     "label": "Pololu",
+     "url": "https://www.pololu.com/product/2855",
+     "price": 27.95,
+     "currency": "USD",
+     "per": 1,
+     "stock": "Rationed, backorders allowed",
+     "eta_days": [
+      7,
+      20
+     ],
+     "checked": "2026-12-20",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Power",
+   "role": "12 V supply",
+   "role_cs": "Napájení 12 V",
+   "part": "pololu-d24v22f12"
+  },
+  {
+   "id": "osr.boardparts",
+   "name": "Open Source Rover board components (DigiKey cart from the project BOM: 34 lines of capacitors, connectors, terminals, regulators, LEDs)",
+   "name_cs": "Součástky desek Open Source Rover (košík DigiKey podle BOM projektu: 34 řádků kondenzátorů, konektorů, svorkovnic, stabilizátorů, LED)",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "digikey",
+     "label": "DigiKey (our estimate)",
+     "url": "https://www.digikey.cz/",
+     "price": 90.8,
+     "currency": "USD",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      2,
+      5
+     ],
+     "checked": "2026-12-20",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate: the project DigiKey BOM sums to $90.80. Upload digikey_bom.csv from the project repository to DigiKey to get today's price.",
+     "note_cs": "Náš odhad: BOM projektu pro DigiKey dává 90,80 USD. Nahrajte soubor digikey_bom.csv z repozitáře projektu do DigiKey a uvidíte dnešní cenu."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Board components",
+   "role_cs": "Součástky desek",
+   "part": "osr-board-components"
+  },
+  {
+   "id": "osr.pcbs",
+   "name": "Open Source Rover PCBs: brain board and motor board (minimum order)",
+   "name_cs": "Desky plošných spojů Open Source Rover: řídicí a motorová deska (minimální objednávka)",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "jlcpcb",
+     "label": "JLCPCB (our estimate)",
+     "url": "https://jlcpcb.com/",
+     "price": 30,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-20",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate for two minimum orders of the project Gerber files; the price depends on the options chosen.",
+     "note_cs": "Náš odhad za dvě minimální objednávky podle Gerber souborů projektu; cena závisí na zvolených parametrech."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Brain and motor boards",
+   "role_cs": "Řídicí a motorová deska",
+   "part": "osr-pcbs"
+  },
+  {
+   "id": "osr.bat",
+   "name": "LiPo 4S 5500 mAh, XT60 (GNB 70C)",
+   "name_cs": "LiPo 4S 5500 mAh, XT60 (GNB 70C)",
+   "specs": {
+    "cells": "4S",
+    "capacity": "5500 mAh",
+    "connector": "XT60"
+   },
+   "sources": [
+    {
+     "id": "rotorama",
+     "supplier": "rotorama",
+     "label": "Rotorama",
+     "url": "https://www.rotorama.com/product/gnb-5500mah-4s-70c",
+     "price": 67.89,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "On the way",
+     "eta_days": [
+      3,
+      14
+     ],
+     "checked": "2026-12-20",
+     "status": "verified",
+     "recommend": true,
+     "note": "The project recommends a 4S LiPo over 4,000 mAh with an XT30 lead to the board: use an XT60-to-XT30 adapter. In stock alternative: Tattu 3700 mAh 4S, €56.69.",
+     "note_cs": "Projekt doporučuje LiPo 4S nad 4 000 mAh s vývodem XT30 k desce: použijte redukci XT60 na XT30. Alternativa skladem: Tattu 3700 mAh 4S, 56,69 €."
+    }
+   ],
+   "group": "Power",
+   "role": "Battery",
+   "role_cs": "Baterie",
+   "part": "lipo-4s-5500-xt60"
+  },
+  {
+   "id": "osr.checker",
+   "name": "LiPo voltage checker with alarm, 1–8S",
+   "name_cs": "Hlídač napětí LiPo s pípákem, 1–8S",
+   "sources": [
+    {
+     "id": "rotorama",
+     "supplier": "rotorama",
+     "label": "Rotorama",
+     "url": "https://www.rotorama.com/product/1-8s-li-xx-hlidac-napeti-s-pipakem",
+     "price": 2.79,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Power",
+   "role": "Cell voltage checker",
+   "role_cs": "Kontrola napětí článků",
+   "part": "lipo-checker-1-8s"
+  },
+  {
+   "id": "osr.wiring",
+   "name": "Open Source Rover wiring: 18–22 AWG stranded wire, XT30, JST-XH, Molex PCI-E, DuPont and 3.5 mm bullet connectors, Pi ribbon cable, heat-shrink, sleeving",
+   "name_cs": "Kabeláž Open Source Rover: lankové vodiče 18–22 AWG, konektory XT30, JST-XH, Molex PCI-E, DuPont a 3,5 mm bullet, plochý kabel k Pi, bužírky, oplet",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 45,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-20",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate for the connector and wire list in the project parts list (\"Extra parts\").",
+     "note_cs": "Náš odhad za seznam konektorů a vodičů v seznamu dílů projektu („Extra parts“)."
+    }
+   ],
+   "group": "Hardware",
+   "role": "Wires and connectors",
+   "role_cs": "Vodiče a konektory",
+   "part": "osr-wiring-kit"
+  },
+  {
+   "id": "osr.plates",
+   "name": "Open Source Rover body plates, laser-cut 3 mm acrylic or MDF",
+   "name_cs": "Desky těla Open Source Rover, laserem řezaný akrylát nebo MDF 3 mm",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 40,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-20",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate: cut the DXF files at a makerspace or order from a laser cutting service.",
+     "note_cs": "Náš odhad: vyřežte soubory DXF v makerspace nebo objednejte u služby laserového řezání."
+    }
+   ],
+   "group": "Hardware",
+   "role": "Body panels",
+   "role_cs": "Panely těla",
+   "part": "osr-body-plates"
+  }
+ ]
+}

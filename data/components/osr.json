@@ -1,0 +1,439 @@
+{
+ "$schema": "./schema/robot.schema.json",
+ "meta": {
+  "robot": "osr",
+  "generated": "2026-12-20",
+  "fx_czk_per_eur": 24.2,
+  "fx_usd_per_eur": 1.17,
+  "fx_note": "Assumption: CNB daily rate and USD rate not fetched; update before use.",
+  "source": "Parts from the project parts list (parts_list.csv, digikey_bom.csv and 'Extra parts', total $1,421.18 without shipping). Shop pages opened 2026-12-20. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "Apache-2.0",
+   "sw": "Apache-2.0",
+   "status": "verified",
+   "checked": "2026-12-20",
+   "sources": [
+    "https://github.com/nasa-jpl/open-source-rover/blob/master/LICENSE.txt"
+   ]
+  },
+  "project": {
+   "name": "NASA JPL Open Source Rover",
+   "author": "NASA JPL (California Institute of Technology) and contributors",
+   "url": "https://github.com/nasa-jpl/open-source-rover",
+   "licence": "Apache-2.0",
+   "bom": "https://github.com/nasa-jpl/open-source-rover/tree/master/parts_list"
+  }
+ },
+ "suppliers": [
+  "gobilda",
+  "robotshop_eu",
+  "berrybase",
+  "rpishop",
+  "digikey",
+  "pololu",
+  "jlcpcb",
+  "rotorama",
+  "laskakit",
+  "aliexpress",
+  "prusa",
+  "craftcloud"
+ ],
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "robot": {
+   "name": "Open Source Rover (6 wheels, 4 steering servos)",
+   "name_cs": "Open Source Rover (6 kol, 4 serva řízení)",
+   "print_units": 1,
+   "print_grams": 1,
+   "lines": [
+    {
+     "component": "osr.motor",
+     "qty": 6,
+     "source": "gobilda"
+    },
+    {
+     "component": "osr.wheel",
+     "qty": 6,
+     "source": "gobilda"
+    },
+    {
+     "component": "osr.servo",
+     "qty": 4,
+     "source": "gobilda"
+    },
+    {
+     "component": "osr.servoblock",
+     "qty": 4,
+     "source": "gobilda"
+    },
+    {
+     "component": "osr.structure",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "osr.roboclaw",
+     "qty": 3,
+     "source": "robotshop_eu"
+    },
+    {
+     "component": "osr.pi",
+     "qty": 1,
+     "source": "berrybase"
+    },
+    {
+     "component": "osr.sd",
+     "qty": 1,
+     "source": "berrybase"
+    },
+    {
+     "component": "osr.pwm",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "osr.ina",
+     "qty": 1,
+     "source": "digikey"
+    },
+    {
+     "component": "osr.reg5",
+     "qty": 1,
+     "source": "pololu"
+    },
+    {
+     "component": "osr.reg12",
+     "qty": 1,
+     "source": "pololu"
+    },
+    {
+     "component": "osr.boardparts",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "osr.pcbs",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "osr.bat",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "osr.checker",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "osr.wiring",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "osr.plates",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "none needed",
+   "status": "verified",
+   "note": "The base rover has no printed parts; only the optional mast is printed.",
+   "note_cs": "Základní rover nemá tištěné díly; tiskne se jen volitelný stožár."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    0,
+    0
+   ],
+   "status": "verified",
+   "eta_days": [
+    0,
+    0
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts: none",
+   "line_name_cs": "Tištěné díly: žádné",
+   "note": "No printed parts in the base rover.",
+   "note_cs": "Základní rover nemá tištěné díly."
+  }
+ },
+ "tools": [
+  {
+   "id": "hex",
+   "name": "2.5 mm and 3 mm hex keys, 7 mm nut driver, blue threadlocker",
+   "name_cs": "Imbusy 2,5 a 3 mm, nástrčkový klíč 7 mm, modrý zajišťovač závitů",
+   "required": true
+  },
+  {
+   "id": "crimp",
+   "name": "Crimping tool for JST, Molex and DuPont; soldering iron",
+   "name_cs": "Krimpovací kleště na JST, Molex a DuPont; páječka",
+   "required": true
+  },
+  {
+   "id": "charger",
+   "name": "LiPo balance charger for 4S, fireproof bag",
+   "name_cs": "Balanční nabíječka LiPo pro 4S, nehořlavý vak",
+   "required": true
+  },
+  {
+   "id": "laser",
+   "name": "Access to a laser cutter for the body plates",
+   "name_cs": "Přístup k laserové řezačce na desky těla",
+   "required": false
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://github.com/nasa-jpl/open-source-rover",
+   "en": "https://github.com/nasa-jpl/open-source-rover"
+  },
+  "guide_label": "Open Source Rover build guide (GitHub)",
+  "printer_h_per_unit": 0,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Solder the brain and motor boards",
+    "name_cs": "Osazení řídicí a motorové desky",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e2",
+    "name": "Wheels, corners and rocker-bogie",
+    "name_cs": "Kola, rohy a rocker-bogie",
+    "h": [
+     6,
+     10
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Body, differential, plates",
+    "name_cs": "Tělo, diferenciál, desky",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Wiring, RoboClaw set-up, Raspberry Pi software",
+    "name_cs": "Kabeláž, nastavení RoboClaw, software Raspberry Pi",
+    "h": [
+     6,
+     12
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "gobilda",
+   "name": "goBILDA parts ship from the USA",
+   "name_cs": "Díly goBILDA se posílají z USA",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/nasa-jpl/open-source-rover/tree/master/parts_list",
+    "label": "Parts list",
+    "label_cs": "seznam dílů"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "usd",
+   "level": "info",
+   "title": "Most parts come from the USA",
+   "title_cs": "Většina dílů je z USA",
+   "text": "goBILDA and Pololu sell in USD and ship from the USA; import VAT and handling are added on delivery. The goBILDA structure set and board components are our estimate from the project lists.",
+   "text_cs": "goBILDA a Pololu prodávají v USD a posílají z USA; při doručení se platí DPH a poplatek za proclení. Konstrukční sada goBILDA a součástky desek jsou náš odhad podle seznamů projektu."
+  },
+  {
+   "id": "stock",
+   "level": "verify",
+   "title": "Controllers out of stock in the EU",
+   "title_cs": "Řadiče nejsou v EU skladem",
+   "text": "RoboClaw 2x7A was out of stock at RobotShop EU on the checked date. Check Eckstein, Opencircuit or Electrokit before ordering.",
+   "text_cs": "RoboClaw 2x7A nebyl v den kontroly u RobotShop EU skladem. Před objednávkou zkontrolujte Eckstein, Opencircuit nebo Electrokit."
+  }
+ ],
+ "safety": [
+  {
+   "id": "lipo",
+   "title": "4S LiPo",
+   "title_cs": "LiPo 4S",
+   "text": "Charge on a balance charger in a fireproof bag; fit the fuse on the board.",
+   "text_cs": "Nabíjejte balanční nabíječkou v nehořlavém vaku; osaďte pojistku na desce."
+  }
+ ],
+ "page": {
+  "cs": {
+   "meta": {
+    "title": "Plán nákupu dílů Open Source Rover | printedrobotics.cz"
+   }
+  },
+  "en": {
+   "meta": {
+    "title": "Open Source Rover parts plan | printedrobotics.cz"
+   }
+  }
+ },
+ "components": [
+  {
+   "id": "osr.motor",
+   "part": "gobilda-yellow-jacket-5203-223rpm",
+   "group": "Motion",
+   "role": "Drive motors",
+   "role_cs": "Pohonné motory"
+  },
+  {
+   "id": "osr.wheel",
+   "part": "gobilda-wasteland-wheel-144",
+   "group": "Motion",
+   "role": "Wheels",
+   "role_cs": "Kola"
+  },
+  {
+   "id": "osr.servo",
+   "part": "gobilda-dual-mode-servo-25-2-torque",
+   "group": "Motion",
+   "role": "Corner steering",
+   "role_cs": "Řízení rohových kol"
+  },
+  {
+   "id": "osr.servoblock",
+   "part": "gobilda-servoblock-25t",
+   "group": "Motion",
+   "role": "Steering servo mounts",
+   "role_cs": "Uložení serv řízení"
+  },
+  {
+   "id": "osr.structure",
+   "part": "osr-gobilda-structure-set",
+   "group": "Hardware",
+   "role": "Frame, rocker-bogie, body",
+   "role_cs": "Rám, rocker-bogie, tělo"
+  },
+  {
+   "id": "osr.roboclaw",
+   "part": "roboclaw-2x7a",
+   "group": "Electronics",
+   "role": "Motor controllers (2 motors each)",
+   "role_cs": "Řadiče motorů (po 2 motorech)"
+  },
+  {
+   "id": "osr.pi",
+   "part": "raspberry-pi-5-4gb",
+   "group": "Electronics",
+   "role": "Onboard computer",
+   "role_cs": "Palubní počítač"
+  },
+  {
+   "id": "osr.sd",
+   "part": "microsd-32gb",
+   "group": "Electronics",
+   "role": "OS card",
+   "role_cs": "Karta se systémem"
+  },
+  {
+   "id": "osr.pwm",
+   "part": "pca9685-servo-driver-module",
+   "group": "Electronics",
+   "role": "Steering servo driver",
+   "role_cs": "Driver serv řízení"
+  },
+  {
+   "id": "osr.ina",
+   "part": "adafruit-ina260",
+   "group": "Electronics",
+   "role": "Battery monitor",
+   "role_cs": "Měření baterie"
+  },
+  {
+   "id": "osr.reg5",
+   "part": "pololu-d24v150f5",
+   "group": "Power",
+   "role": "5 V supply",
+   "role_cs": "Napájení 5 V"
+  },
+  {
+   "id": "osr.reg12",
+   "part": "pololu-d24v22f12",
+   "group": "Power",
+   "role": "12 V supply",
+   "role_cs": "Napájení 12 V"
+  },
+  {
+   "id": "osr.boardparts",
+   "part": "osr-board-components",
+   "group": "Electronics",
+   "role": "Board components",
+   "role_cs": "Součástky desek"
+  },
+  {
+   "id": "osr.pcbs",
+   "part": "osr-pcbs",
+   "group": "Electronics",
+   "role": "Brain and motor boards",
+   "role_cs": "Řídicí a motorová deska"
+  },
+  {
+   "id": "osr.bat",
+   "part": "lipo-4s-5500-xt60",
+   "group": "Power",
+   "role": "Battery",
+   "role_cs": "Baterie"
+  },
+  {
+   "id": "osr.checker",
+   "part": "lipo-checker-1-8s",
+   "group": "Power",
+   "role": "Cell voltage checker",
+   "role_cs": "Kontrola napětí článků"
+  },
+  {
+   "id": "osr.wiring",
+   "part": "osr-wiring-kit",
+   "group": "Hardware",
+   "role": "Wires and connectors",
+   "role_cs": "Vodiče a konektory"
+  },
+  {
+   "id": "osr.plates",
+   "part": "osr-body-plates",
+   "group": "Hardware",
+   "role": "Body panels",
+   "role_cs": "Panely těla"
+  }
+ ]
+}

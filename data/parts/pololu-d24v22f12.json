@@ -1,0 +1,28 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "pololu-d24v22f12",
+ "name": "Pololu 12 V, 2.2 A step-down regulator D24V22F12 (2855)",
+ "name_cs": "Snižující měnič Pololu 12 V, 2,2 A D24V22F12 (2855)",
+ "specs": {
+  "mpn": "D24V22F12"
+ },
+ "sources": [
+  {
+   "id": "pololu",
+   "supplier": "pololu",
+   "label": "Pololu",
+   "url": "https://www.pololu.com/product/2855",
+   "price": 27.95,
+   "currency": "USD",
+   "per": 1,
+   "stock": "Rationed, backorders allowed",
+   "eta_days": [
+    7,
+    20
+   ],
+   "checked": "2026-12-20",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

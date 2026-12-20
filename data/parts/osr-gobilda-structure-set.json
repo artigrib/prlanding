@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "osr-gobilda-structure-set",
+ "name": "Open Source Rover goBILDA structure set: channels, goRAIL, beams, hubs, bearings, brackets, spacers, M4 screws and nuts (about 50 part numbers)",
+ "name_cs": "Konstrukční sada goBILDA pro Open Source Rover: U-profily, goRAIL, nosníky, náboje, ložiska, úhelníky, distance, šrouby a matice M4 (asi 50 položek)",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "gobilda",
+   "label": "goBILDA (our estimate)",
+   "url": "https://www.gobilda.com/",
+   "price": 740,
+   "currency": "USD",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    7,
+    20
+   ],
+   "checked": "2026-12-20",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate: the project parts list sums to $674.58 for these parts (2023 prices). The four parts we checked today cost 0–28 % more, so we add about 10 %. Order from the parts list in the project repository.",
+   "note_cs": "Náš odhad: seznam dílů projektu dává za tyto díly 674,58 USD (ceny z roku 2023). Čtyři díly, které jsme dnes zkontrolovali, stojí o 0–28 % víc, proto přidáváme asi 10 %. Objednávejte podle seznamu dílů v repozitáři projektu."
+  }
+ ]
+}

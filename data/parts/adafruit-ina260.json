@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "adafruit-ina260",
+ "name": "Adafruit INA260 voltage, current and power sensor (4226)",
+ "name_cs": "Senzor napětí, proudu a výkonu Adafruit INA260 (4226)",
+ "specs": {
+  "mpn": "4226"
+ },
+ "sources": [
+  {
+   "id": "digikey",
+   "supplier": "digikey",
+   "label": "DigiKey",
+   "url": "https://www.digikey.cz/en/products/detail/adafruit-industries-llc/4226/10130492",
+   "price": 268.52,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (2,035 pcs)",
+   "eta_days": [
+    2,
+    5
+   ],
+   "checked": "2026-12-20",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price with Czech VAT (221.92 CZK without VAT).",
+   "note_cs": "Cena s DPH (221,92 Kč bez DPH)."
+  }
+ ]
+}

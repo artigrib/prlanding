@@ -1,0 +1,47 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "pololu-d24v150f5",
+ "name": "Pololu 5 V, 15 A step-down regulator D24V150F5 (2881)",
+ "name_cs": "Snižující měnič Pololu 5 V, 15 A D24V150F5 (2881)",
+ "specs": {
+  "mpn": "D24V150F5"
+ },
+ "sources": [
+  {
+   "id": "pololu",
+   "supplier": "pololu",
+   "label": "Pololu",
+   "url": "https://www.pololu.com/product/2881",
+   "price": 89.95,
+   "currency": "USD",
+   "per": 1,
+   "stock": "Rationed, backorders allowed",
+   "eta_days": [
+    7,
+    20
+   ],
+   "checked": "2026-12-20",
+   "status": "verified",
+   "recommend": true
+  },
+  {
+   "id": "robotshop_eu",
+   "supplier": "robotshop_eu",
+   "label": "RobotShop EU",
+   "url": "https://eu.robotshop.com/products/5v-15a-step-down-voltage-regulator-d24v150f5",
+   "price": 90.41,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Out of stock (re-stocking soon)",
+   "eta_days": [
+    4,
+    10
+   ],
+   "checked": "2026-12-20",
+   "status": "verified",
+   "recommend": false,
+   "note": "Price with tax.",
+   "note_cs": "Cena s daní."
+  }
+ ]
+}

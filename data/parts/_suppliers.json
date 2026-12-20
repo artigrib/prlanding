@@ -538,6 +538,57 @@
     3,
     7
    ]
+  },
+  "gobilda": {
+   "name": "goBILDA",
+   "country": "US",
+   "url": "https://www.gobilda.com/",
+   "vat": "non_eu",
+   "shipping_eur": [
+    40,
+    90
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    7,
+    20
+   ],
+   "shipping_note": "Prices on the shop page are in USD; the plan converts them to EUR. International shipping and import VAT are shown at checkout or charged on delivery; range is our estimate.",
+   "shipping_note_cs": "Ceny na stránce obchodu jsou v USD; plán je přepočítává na EUR. Mezinárodní dopravu a DPH při dovozu ukáže pokladna nebo se platí při doručení; rozpětí je náš odhad."
+  },
+  "pololu": {
+   "name": "Pololu",
+   "country": "US",
+   "url": "https://www.pololu.com/",
+   "vat": "non_eu",
+   "shipping_eur": [
+    15,
+    40
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    7,
+    20
+   ],
+   "shipping_note": "Prices on the shop page are in USD; the plan converts them to EUR. International shipping and import VAT are shown at checkout or charged on delivery; range is our estimate.",
+   "shipping_note_cs": "Ceny na stránce obchodu jsou v USD; plán je přepočítává na EUR. Mezinárodní dopravu a DPH při dovozu ukáže pokladna nebo se platí při doručení; rozpětí je náš odhad."
+  },
+  "jlcpcb": {
+   "name": "JLCPCB (PCB fabrication)",
+   "country": "CN",
+   "url": "https://jlcpcb.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    5,
+    25
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    10,
+    25
+   ],
+   "shipping_note": "Our estimate: price depends on the shipping method chosen at checkout.",
+   "shipping_note_cs": "Náš odhad: cena závisí na způsobu dopravy zvoleném v pokladně."
   }
  }
 }

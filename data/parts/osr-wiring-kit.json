@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "osr-wiring-kit",
+ "name": "Open Source Rover wiring: 18–22 AWG stranded wire, XT30, JST-XH, Molex PCI-E, DuPont and 3.5 mm bullet connectors, Pi ribbon cable, heat-shrink, sleeving",
+ "name_cs": "Kabeláž Open Source Rover: lankové vodiče 18–22 AWG, konektory XT30, JST-XH, Molex PCI-E, DuPont a 3,5 mm bullet, plochý kabel k Pi, bužírky, oplet",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 45,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-20",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate for the connector and wire list in the project parts list (\"Extra parts\").",
+   "note_cs": "Náš odhad za seznam konektorů a vodičů v seznamu dílů projektu („Extra parts“)."
+  }
+ ]
+}
