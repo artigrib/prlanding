@@ -8,7 +8,7 @@
     "components": 2,
     "plan": 2,
     "guide": 1,
-    "sim_at_target": 7,
+    "sim_at_target": 12,
     "components_base_schema": 2,
     "done": 2
   },
@@ -419,15 +419,15 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S1",
       "sim_target": "S1",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=stackchan",
       "guide": false,
       "device": false,
       "done": {
         "components": false,
         "plan": false,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -586,15 +586,15 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S1",
       "sim_target": "S1",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=uc2",
       "guide": false,
       "device": false,
       "done": {
         "components": false,
         "plan": false,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -611,15 +611,15 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S1",
       "sim_target": "S1",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=sidekick",
       "guide": false,
       "device": false,
       "done": {
         "components": false,
         "plan": false,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -636,15 +636,15 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S1",
       "sim_target": "S1",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=poseidon",
       "guide": false,
       "device": false,
       "done": {
         "components": false,
         "plan": false,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -736,15 +736,15 @@
         "cs": false,
         "en": false
       },
-      "sim": "S0",
+      "sim": "S1",
       "sim_target": "S1",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=openflexure",
       "guide": false,
       "device": false,
       "done": {
         "components": false,
         "plan": false,
-        "sim": false
+        "sim": true
       }
     }
   ]
