@@ -1,0 +1,17 @@
+/* /sim/tasks/ — S3 task page of the shared engine; builds on ../robot/robot.css. */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs .btn{flex:1 1 auto}
+.goal{margin:12px 0 0;font-size:15px}
+.hud{position:absolute;left:var(--pad);top:var(--pad);right:var(--pad);pointer-events:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.hud p{margin:0}
+.hud-t{font-weight:600;font-size:18px;background:rgba(255,255,255,.85);padding:2px 8px}
+.hud-p{background:rgba(255,255,255,.85);padding:2px 8px;color:var(--ink)}
+.rec{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:13px;background:#fff;border:1px solid var(--accent);color:var(--accent-text);padding:2px 8px}
+.rec i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.rec i{animation:none}}
+.win{position:absolute;left:50%;bottom:var(--pad);transform:translateX(-50%);background:#fff;border:1px solid var(--ink);padding:16px 20px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:calc(100% - 2*var(--pad))}
+.win p{margin:0}
+.win-h{font-weight:600;font-size:20px}
+#eps{margin:0 0 4px}
+.btn:disabled{opacity:.45;cursor:not-allowed}

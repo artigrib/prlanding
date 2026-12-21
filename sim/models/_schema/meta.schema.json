@@ -293,6 +293,111 @@
         }
       ]
     },
+    "tasks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "missions",
+        "lerobot"
+      ],
+      "description": "S3 on the shared task page /sim/tasks/?id=<id> (docs/pipeline/sim-tasks.md). Needs level S3.",
+      "properties": {
+        "missions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "reach",
+              "push",
+              "drive"
+            ]
+          },
+          "description": "Missions the page offers, in this order. reach and push need tips, drive needs drive."
+        },
+        "tips": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "body",
+              "pos"
+            ],
+            "properties": {
+              "body": {
+                "type": "string",
+                "description": "Body the gripper point is fixed to."
+              },
+              "pos": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Point between the finger pads, body frame, m."
+              }
+            }
+          },
+          "description": "Gripper points; reach counts any of them."
+        },
+        "cube": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.05,
+          "description": "Half size of the push cube, m (default 0.015)."
+        },
+        "lerobot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "robot_type",
+            "joints"
+          ],
+          "properties": {
+            "robot_type": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]+$",
+              "description": "LeRobot's name of the real robot."
+            },
+            "joints": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "description": "Panel joint -> LeRobot motor name, in LeRobot's order; features are <motor>.pos."
+            },
+            "base": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x",
+                "y",
+                "theta"
+              ],
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "theta": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "description": "Mobile base: adds x.vel, y.vel (m/s), theta.vel (deg/s); body speeds of a full drive command."
+            }
+          }
+        }
+      }
+    },
     "source": {
       "type": "object",
       "additionalProperties": false,

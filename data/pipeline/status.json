@@ -8,9 +8,9 @@
     "components": 28,
     "plan": 28,
     "guide": 1,
-    "sim_at_target": 20,
+    "sim_at_target": 24,
     "components_base_schema": 28,
-    "done": 20
+    "done": 24
   },
   "robots": [
     {
@@ -86,7 +86,7 @@
         "cs": true,
         "en": true
       },
-      "sim": "S2",
+      "sim": "S3",
       "sim_target": "S3",
       "sim_page": "sim/robot/?id=lekiwi",
       "guide": false,
@@ -94,7 +94,7 @@
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -128,7 +128,7 @@
         "cs": true,
         "en": true
       },
-      "sim": "S2",
+      "sim": "S3",
       "sim_target": "S3",
       "sim_page": "sim/robot/?id=xle",
       "guide": false,
@@ -136,7 +136,7 @@
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -464,7 +464,7 @@
         "cs": true,
         "en": true
       },
-      "sim": "S2",
+      "sim": "S3",
       "sim_target": "S3",
       "sim_page": "sim/robot/?id=so102",
       "guide": false,
@@ -472,7 +472,7 @@
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -884,7 +884,7 @@
         "cs": true,
         "en": true
       },
-      "sim": "S2",
+      "sim": "S3",
       "sim_target": "S3",
       "sim_page": "sim/robot/?id=koch",
       "guide": false,
@@ -892,7 +892,7 @@
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
