@@ -8,9 +8,9 @@
     "components": 28,
     "plan": 28,
     "guide": 1,
-    "sim_at_target": 12,
+    "sim_at_target": 20,
     "components_base_schema": 28,
-    "done": 12
+    "done": 20
   },
   "robots": [
     {
@@ -86,9 +86,9 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S3",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=lekiwi",
       "guide": false,
       "device": false,
       "done": {
@@ -128,9 +128,9 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S3",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=xle",
       "guide": false,
       "device": false,
       "done": {
@@ -170,15 +170,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=duck",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -422,15 +422,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=exomy",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -590,15 +590,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=bhl",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -632,15 +632,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=osr",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -842,15 +842,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=sesame",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -1052,15 +1052,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=rc128",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -1094,15 +1094,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=zcar2",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -1136,15 +1136,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
+      "sim": "S2",
       "sim_target": "S2",
-      "sim_page": null,
+      "sim_page": "sim/robot/?id=lizard",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
