@@ -6,7 +6,8 @@
 //   missions: ['reach' | 'push' | 'drive', …]   which missions the page offers, in this order
 //   tips:     [{ body, pos: [x, y, z] }]         gripper points (body frame, m); reach and push use the nearest one
 //   cube:     0.015                              optional half size of the push cube (m)
-//   lerobot:  { robot_type, joints, base }       LeRobot naming (sim/core/lerobot.js)
+//   lerobot:  { robot_type, joints, base }       LeRobot naming (sim/core/lerobot.js); robots LeRobot has no driver for
+//                                                 use their own robot_type and joint names
 // }
 
 import { specFromMeta, toUnit, FPS, DEMO_FORMAT } from './lerobot.js';
@@ -88,7 +89,7 @@ export function rootBody(mj, m) {
  */
 export function workspace(mj, m, d, meta, { samples = 500, seed = 1 } = {}) {
   const O = mj.mjtObj, r = rng(seed), scratch = new mj.MjData(m);
-  const tips = meta.tasks.tips.map((t) => ({ ...t, b: mj.mj_name2id(m, O.mjOBJ_BODY.value, t.body) }));
+  const tips = (meta.tasks.tips || []).map((t) => ({ ...t, b: mj.mj_name2id(m, O.mjOBJ_BODY.value, t.body) }));
   const HINGE = mj.mjtJoint && mj.mjtJoint.mjJNT_HINGE ? mj.mjtJoint.mjJNT_HINGE.value : 3;
   const SLIDE = mj.mjtJoint && mj.mjtJoint.mjJNT_SLIDE ? mj.mjtJoint.mjJNT_SLIDE.value : 2;
   const chain = (b) => { const js = []; for (let x = b; x > 0; x = m.body_parentid[x]) for (let k = 0; k < m.body_jntnum[x]; k++) {
@@ -138,7 +139,7 @@ export function workspace(mj, m, d, meta, { samples = 500, seed = 1 } = {}) {
       }
     });
   } finally { scratch.delete(); }
-  const reach = Math.max(...points.map((q) => dist2(q.p, q.base)));
+  const reach = points.length ? Math.max(...points.map((q) => dist2(q.p, q.base))) : 0;
   return { points, home, reach };
 }
 
@@ -151,7 +152,7 @@ export class Mission {
     if (!MISSIONS.includes(kind)) throw new Error('unknown mission ' + kind);
     Object.assign(this, env, { kind, seed });
     const O = this.mj.mjtObj;
-    this.tips = this.meta.tasks.tips.map((t) => ({ ...t, b: this.mj.mj_name2id(this.m, O.mjOBJ_BODY.value, t.body) }));
+    this.tips = (this.meta.tasks.tips || []).map((t) => ({ ...t, b: this.mj.mj_name2id(this.m, O.mjOBJ_BODY.value, t.body) }));
     this.root = rootBody(this.mj, this.m);
     const cj = this.mj.mj_name2id(this.m, O.mjOBJ_JOINT.value, CUBE);
     this.cube = cj >= 0 ? { qadr: this.m.jnt_qposadr[cj], dof: this.m.jnt_dofadr[cj], h: this.meta.tasks.cube || DEFAULT_CUBE,
@@ -180,6 +181,7 @@ export class Mission {
       for (let tries = 0; tries < 400 && !pad; tries++) {
         const a = pick(low), b = pick(low), sep = dist2(a.p, b.p);
         if (a.tip !== b.tip || sep < Math.max(0.08, 0.3 * R) || sep > Math.max(0.16, 0.6 * R)) continue;
+        if (this.underBase([a.p[0], a.p[1]], h)) continue;
         this.placeCube([a.p[0], a.p[1], h]);
         if (this.cubeTouchesRobot()) continue;
         cube = [a.p[0], a.p[1], h]; pad = [b.p[0], b.p[1], 0]; this.via = [a.q, b.q];
@@ -208,6 +210,17 @@ export class Mission {
     this.mj.mj_forward(this.m, this.d);
   }
   cubePos() { return this.cube ? Array.from(this.d.qpos.subarray(this.cube.qadr, this.cube.qadr + 3)) : null; }
+  /** True when a cube at xy would sit inside the robot's base: the bounding spheres of the geoms fixed to the world or
+   *  to a mobile robot's root (a cube placed deep inside a convex hull reports no contact). */
+  underBase(xy, h) {
+    const { m, d } = this, root = this.root >= 0 ? m.body_weldid[this.root] : 0, cube = this.cube.geom;
+    for (let g = 0; g < m.ngeom; g++) {
+      const b = m.geom_bodyid[g];
+      if (g === cube || b === 0 || !m.geom_contype[g] || (m.body_weldid[b] !== 0 && m.body_weldid[b] !== root)) continue;
+      if (Math.hypot(d.geom_xpos[3 * g] - xy[0], d.geom_xpos[3 * g + 1] - xy[1]) < m.geom_rbound[g] + 1.5 * h) return true;
+    }
+    return false;
+  }
   cubeTouchesRobot() {
     const { d, m, cube } = this;
     for (let i = 0; i < d.ncon; i++) {
@@ -257,6 +270,8 @@ export class Recorder {
     if (this.spec.base && this.root < 0) throw new Error('lerobot.base needs a free root body');
     this.rootDof = this.root >= 0 ? sim.m.jnt_dofadr[sim.m.body_jntadr[this.root]] : -1;
     this.rootQ = this.root >= 0 ? sim.m.jnt_qposadr[sim.m.body_jntadr[this.root]] : -1;
+    const f = (this.spec.base && this.spec.base.forward) || [1, 0];
+    this.fwd = Math.atan2(f[1], f[0]);
     this.frames = null;
   }
 
@@ -273,7 +288,8 @@ export class Recorder {
       if (target) out.push((drive ? drive.fwd : 0) * b.x, (drive ? drive.strafe : 0) * b.y, (drive ? drive.turn : 0) * b.theta);
       else {
         const q = d.qpos.subarray(this.rootQ + 3, this.rootQ + 7), v = d.qvel.subarray(this.rootDof, this.rootDof + 6);
-        const yaw = Math.atan2(2 * (q[0] * q[3] + q[1] * q[2]), 1 - 2 * (q[2] * q[2] + q[3] * q[3]));
+        // heading = the body's yaw plus the model's forward direction (lerobot.base.forward, default +x)
+        const yaw = Math.atan2(2 * (q[0] * q[3] + q[1] * q[2]), 1 - 2 * (q[2] * q[2] + q[3] * q[3])) + this.fwd;
         const c = Math.cos(yaw), s = Math.sin(yaw);
         out.push(c * v[0] + s * v[1], -s * v[0] + c * v[1], v[5] * 180 / Math.PI);
       }

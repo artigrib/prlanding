@@ -10,10 +10,18 @@
     "combat": "arena"
   },
   "robots": {
-    "so101": "S3",
-    "so102": "S3",
+    "exomy": "S3",
     "koch": "S3",
     "lekiwi": "S3",
-    "xle": "S3"
+    "lizard": "S3",
+    "orca": "S3",
+    "osr": "S3",
+    "parol6": "S3",
+    "rc128": "S3",
+    "so101": "S3",
+    "so102": "S3",
+    "thor": "S3",
+    "xle": "S3",
+    "zcar2": "S3"
   }
 }

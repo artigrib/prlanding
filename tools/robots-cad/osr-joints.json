@@ -1,6 +1,7 @@
 {
  "id": "osr",
- "level": "S2",
+ "level": "S3",
+ "page": "/sim/tasks/?id=osr",
  "name": {
   "cs": "Open Source Rover",
   "en": "Open Source Rover"
@@ -257,5 +258,19 @@
    "/wheel\\.stl",
    0.55
   ]
- ]
+ ],
+ "tasks": {
+  "missions": [
+   "drive"
+  ],
+  "lerobot": {
+   "robot_type": "osr",
+   "joints": {},
+   "base": {
+    "x": 0.45,
+    "y": 0,
+    "theta": 33.3
+   }
+  }
+ }
 }

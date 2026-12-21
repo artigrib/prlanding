@@ -1,6 +1,7 @@
 {
  "id": "lizard",
- "level": "S2",
+ "level": "S3",
+ "page": "/sim/tasks/?id=lizard",
  "name": {
   "cs": "Lizard",
   "en": "Lizard"
@@ -381,5 +382,23 @@
  "drive": {
   "speed": 30,
   "steer_max": 25
+ },
+ "tasks": {
+  "missions": [
+   "drive"
+  ],
+  "lerobot": {
+   "robot_type": "lizard",
+   "joints": {},
+   "base": {
+    "x": 1.5,
+    "y": 0,
+    "theta": 104,
+    "forward": [
+     0,
+     -1
+    ]
+   }
+  }
  }
 }

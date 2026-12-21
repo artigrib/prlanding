@@ -359,16 +359,15 @@
             "robot_type": {
               "type": "string",
               "pattern": "^[a-z0-9_]+$",
-              "description": "LeRobot's name of the real robot."
+              "description": "LeRobot's name of the real robot, or the robot's own id where LeRobot has no driver."
             },
             "joints": {
               "type": "object",
-              "minProperties": 1,
               "additionalProperties": {
                 "type": "string",
                 "pattern": "^[a-z0-9_]+$"
               },
-              "description": "Panel joint -> LeRobot motor name, in LeRobot's order; features are <motor>.pos."
+              "description": "Panel joint -> LeRobot motor name, in LeRobot's order; features are <motor>.pos. May be empty only with base."
             },
             "base": {
               "type": "object",
@@ -390,6 +389,15 @@
                 "theta": {
                   "type": "number",
                   "minimum": 0
+                },
+                "forward": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "Heading in the body frame, default [1, 0] (+x)."
                 }
               },
               "description": "Mobile base: adds x.vel, y.vel (m/s), theta.vel (deg/s); body speeds of a full drive command."

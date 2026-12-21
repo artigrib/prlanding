@@ -1,6 +1,7 @@
 {
  "id": "exomy",
- "level": "S2",
+ "level": "S3",
+ "page": "/sim/tasks/?id=exomy",
  "name": {
   "cs": "ExoMy",
   "en": "ExoMy"
@@ -722,5 +723,22 @@
  },
  "free": {
   "height": 0.005
+ },
+ "tasks": {
+  "missions": [
+   "drive"
+  ],
+  "lerobot": {
+   "robot_type": "exomy",
+   "joints": {
+    "steer_ml": "steer_ml",
+    "steer_mr": "steer_mr"
+   },
+   "base": {
+    "x": 0.2,
+    "y": 0,
+    "theta": 31.9
+   }
+  }
  }
 }

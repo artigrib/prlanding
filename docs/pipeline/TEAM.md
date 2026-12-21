@@ -99,3 +99,10 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
 - `data/pipeline/baseline.json` (A): raised with `--update-baseline` to the current status (it still held the
   first-wave levels), so the four S3 levels and every robot's components/plan cannot regress.
 - See `docs/pipeline/sim-tasks.md`.
+
+## 2026-12-21 · Wave 4, second group (parol6, thor, orca, exomy, lizard, osr, rc128, zcar2)
+
+- `tools/robots-cad/<id>-joints.json` of these eight (F1/F2): `level` S3, `page`, `tasks`; their `meta.json` the same.
+- `data/pipeline/targets.json` (A): S3 target for every robot that has tasks, so the status reads them at target.
+- `sim/core/mujoco.js` (E): `mountModel` deletes the mounted files from MuJoCo's virtual FS after compiling.
+- Who waits and why (hand, aira, legged, lab, stackchan): `docs/pipeline/sim-tasks.md`.

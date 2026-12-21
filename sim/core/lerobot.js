@@ -4,8 +4,10 @@
 // The robot's LeRobot side comes from meta.tasks.lerobot (docs/pipeline/sim-tasks.md):
 //   robot_type  LeRobot's name of the real robot (koch_follower, lekiwi, xlerobot, so_arm102_follower …)
 //   joints      { MJCF joint: LeRobot motor name } in LeRobot's order; the feature is "<motor>.pos"
-//   base        optional { x, y, theta }: a mobile base adds x.vel, y.vel (m/s) and theta.vel (deg/s); the numbers are
-//               the body speeds of a full drive command, used to turn the visitor's command into the action
+//   base        optional { x, y, theta, forward }: a mobile base adds x.vel, y.vel (m/s) and theta.vel (deg/s); the
+//               numbers are the body speeds of a full drive command (for a steered base theta is at full speed and full
+//               lock), used to turn the visitor's command into the action; forward: the heading in the body frame
+//               ([1, 0] = +x, the default)
 // Units follow LeRobot's degree mode: hinge joints in degrees (0 = the model's zero pose), grippers 0–100 % of their
 // range (0 = the lower joint limit), slide joints in mm.
 //

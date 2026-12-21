@@ -1,6 +1,7 @@
 {
   "id": "thor",
-  "level": "S2",
+  "level": "S3",
+  "page": "/sim/tasks/?id=thor",
   "name": {
     "cs": "Thor",
     "en": "Thor"
@@ -144,5 +145,34 @@
   ],
   "mesh": {
     "faces": 5000
+  },
+  "tasks": {
+    "missions": [
+      "reach",
+      "push"
+    ],
+    "tips": [
+      {
+        "body": "art6",
+        "pos": [
+          -0.0113,
+          0.0073,
+          0.1217
+        ]
+      }
+    ],
+    "cube": 0.02,
+    "lerobot": {
+      "robot_type": "thor",
+      "joints": {
+        "art1": "art1",
+        "art2": "art2",
+        "art3": "art3",
+        "art4": "art4",
+        "art5": "art5",
+        "art6": "art6",
+        "gripper": "gripper"
+      }
+    }
   }
 }

@@ -1,11 +1,12 @@
 {
   "id": "osr",
   "version": 1,
-  "level": "S2",
+  "level": "S3",
   "name": {
     "cs": "Open Source Rover",
     "en": "Open Source Rover"
   },
+  "page": "/sim/tasks/?id=osr",
   "model": "robot.xml",
   "files": {
     "robot.xml": "robot.xml",
@@ -61,6 +62,20 @@
     "azimuth": 35,
     "elevation": 20,
     "follow": "base_footprint"
+  },
+  "tasks": {
+    "missions": [
+      "drive"
+    ],
+    "lerobot": {
+      "robot_type": "osr",
+      "joints": {},
+      "base": {
+        "x": 0.45,
+        "y": 0,
+        "theta": 33.3
+      }
+    }
   },
   "source": {
     "cad": "https://github.com/nasa-jpl/osr-rover-code",

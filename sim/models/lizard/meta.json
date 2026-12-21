@@ -1,11 +1,12 @@
 {
   "id": "lizard",
   "version": 1,
-  "level": "S2",
+  "level": "S3",
   "name": {
     "cs": "Lizard",
     "en": "Lizard"
   },
+  "page": "/sim/tasks/?id=lizard",
   "model": "robot.xml",
   "files": {
     "robot.xml": "robot.xml",
@@ -60,6 +61,24 @@
   "render": {
     "materials": {
       "print": "#F2F2EE"
+    }
+  },
+  "tasks": {
+    "missions": [
+      "drive"
+    ],
+    "lerobot": {
+      "robot_type": "lizard",
+      "joints": {},
+      "base": {
+        "x": 1.5,
+        "y": 0,
+        "theta": 104,
+        "forward": [
+          0,
+          -1
+        ]
+      }
     }
   },
   "source": {
