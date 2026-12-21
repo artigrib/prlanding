@@ -503,6 +503,18 @@ ol.steps,ul.soon,ol.news,ul.ticks{list-style:none;margin:0;padding:0}
 .doc-lic dt{font-weight:500}.doc-lic dd{margin:0}
 .toc{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;list-style:none;margin:0;padding:0}
 .toc a{display:inline-flex;min-height:44px;align-items:center}
+/* long guides, wide screens: the contents follow in the left column (assets/app.js) and replace the section labels there */
+.toc-side{display:none}
+@media (min-width:1100px){
+  .toc-side.on{display:block;position:fixed;top:120px;z-index:5;left:calc(max(0px,(100vw - 1440px)/2) + var(--pad));width:calc((min(100vw,1440px) - 2*var(--pad) - 11*var(--gutter))/4 + 2*var(--gutter) - 32px)}
+  .toc-side-l{list-style:none;margin:0;padding:0 0 0 12px;border-left:1px solid var(--line);display:flex;flex-direction:column;font-size:14px;line-height:1.35}
+  .toc-side-l a{position:relative;display:block;padding:6px 0;color:var(--mute);text-decoration:none}
+  .toc-side-l a:hover{color:var(--ink)}
+  .toc-side-l a.cur{color:var(--ink);font-weight:500}
+  .toc-side-l a.cur::before{content:"";position:absolute;left:-13px;top:5px;bottom:5px;width:2px;background:var(--accent)}
+  .toc-side-on .doc .section>.g.rule>.a1.mono{visibility:hidden}
+}
+@media print{.toc-side{display:none!important}}
 .guides{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .guides li{border-bottom:1px solid var(--line)}
 .guides a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:20px 0;text-decoration:none}
