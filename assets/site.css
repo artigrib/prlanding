@@ -62,11 +62,13 @@ button{font-family:inherit}
 .step p{margin:0;color:var(--ink-2)}
 
 /* catalogue */
-.filters{display:flex;flex-direction:column;align-items:stretch}
-.filter{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;border-bottom:1px solid var(--line);background:transparent;font-size:16px;cursor:pointer;color:var(--ink);text-align:left}
-.filter i{width:8px;height:8px;display:block;flex:none;border:1px solid var(--line-2)}
-.filter[aria-pressed=true]{font-weight:500}.filter[aria-pressed=true] i{background:var(--accent);border-color:var(--accent)}
-.filter small{font-family:var(--mono);font-size:13px;color:var(--mute);margin-left:auto}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter{display:flex;flex:none;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line-2);border-radius:22px;background:transparent;font-size:16px;cursor:pointer;color:var(--ink);text-align:left}
+.filter:hover{border-color:var(--ink)}
+.filter i{display:none}
+.filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:500}
+.filter small{font-family:var(--mono);font-size:13px;color:var(--mute);margin-left:4px}
+.filter[aria-pressed=true] small{color:#fff;opacity:.7}
 .count{margin-top:40px}
 .quiz-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center;margin-top:24px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none}
 .quiz-cta b{font-size:22px;font-weight:500;letter-spacing:-.02em;display:block}
@@ -232,12 +234,9 @@ legend{padding:0 0 10px;font-family:var(--mono);font-size:13px;color:var(--mute)
   .steps,.rel,.q-opts,.res,.alts{grid-template-columns:minmax(0,1fr);row-gap:24px}
   .step{padding-top:16px}
   /* catalogue: chips + 2-column compact cards */
-  .filters{flex-direction:row;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:4px var(--pad)}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:4px var(--pad)}
   .filters::-webkit-scrollbar{display:none}
-  .filter{flex:none;width:auto;border:1px solid var(--line-2);border-radius:22px;padding:0 16px;gap:8px;font-size:15px}
-  .filter i{display:none}
-  .filter small{margin-left:4px}
-  .filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .filter{font-size:15px;padding:0 16px}
   .filter[aria-pressed=true] small{color:#C9C9C3}
   .count{margin-top:24px}
   .quiz-cta{grid-template-columns:1fr;padding:20px 0}
@@ -724,10 +723,7 @@ code.call,.path code,.step-k code,.tl-k,.tl-meta code{font-family:var(--mono);fo
   .tl-main .btn{width:100%}
 }
 /* section slugs: the label stays the text, the call is the accent under it */
-.sec-k{display:block;margin-top:6px;font-family:var(--mono);font-size:13px;color:var(--ink);background:none;padding:0}
-.band .sec-k{color:#fff}
 .proto .ph{position:static;margin-top:28px;max-width:44rem}
-@media (max-width:860px){.sec-k{display:inline;margin:0 0 0 10px}}
 /* registry (/katalog/rejstrik/): static list from tools/registry.mjs, filters from assets/registry.js */
 .reg-link{margin:40px 0 0;font-size:18px}
 /* home: link from the featured cards to the full catalogue; news: older items folded */
