@@ -105,6 +105,14 @@
     var saved = store(KEY);
     if (qsLang()) return qsLang();
     if (saved === 'en' || saved === 'cs') return saved;
+    // came from one of our own pages: keep that page's language (a Czech page must not open an English sim)
+    var ref = G.document && document.referrer;
+    if (ref) {
+      try {
+        var r = new URL(ref);
+        if (r.origin === location.origin) return /^\/en(\/|$)/.test(r.pathname) || /[?&]lang=en\b/.test(r.search) ? 'en' : 'cs';
+      } catch (e) {}
+    }
     // no explicit choice: opted-in sims follow the browser (anything but Czech / Slovak → English); no redirect, no reload
     if (opts && opts.browser && G.navigator) {
       var first = String((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
