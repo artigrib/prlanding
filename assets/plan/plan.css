@@ -155,3 +155,5 @@
 .pk-all li{line-height:1.5}
 .pk-off>b a{color:var(--ink-2)}
 @media (max-width:860px){.pk-cmp{grid-template-columns:1fr}.plan-kits .pk-all{order:0}}
+/* rounded like the rest of the site (assets/site.css --r-s / --r-in) */
+.plan-opt,.plan-altbox,.plan-warn,.plan-stamp{border-radius:var(--r-in,10px)}
