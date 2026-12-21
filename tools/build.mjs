@@ -516,6 +516,15 @@ const catCount = L => L === 'en'
   ? `${NROBOTS} robots${NLAB ? ` and ${NLAB} lab instrument${NLAB === 1 ? '' : 's'}` : ''}`
   : `${NROBOTS} ${czPl(NROBOTS, 'robot', 'roboti', 'robotů')}${NLAB ? ` a ${NLAB} ${czPl(NLAB, 'laboratorní přístroj', 'laboratorní přístroje', 'laboratorních přístrojů')}` : ''}`;
 // footer of every generated page: the secondary pages that are not part of the SO-101 path
+// header pill = the next step of the path, never the page you are on: on the parts plan it points at the build guide
+function pathPill(page, root, en) {
+  const onPlan = /^(en\/)?plan\/so101\/$/.test(page);
+  const [href, l, sh] = onPlan
+    ? (en ? ['en/guides/so101-assembly/', 'SO-101 build guide', 'Build guide'] : ['navody/so101-sestaveni/', 'Návod ke stavbě SO-101', 'Návod ke stavbě'])
+    : (en ? ['en/plan/so101/', 'SO-101 parts plan', 'Parts plan'] : ['plan/so101/', 'Plán nákupu SO-101', 'Plán nákupu']);
+  return `<a class="pill" href="${root}${href}"><span class="pill-l">${l}</span><span class="pill-s">${sh}</span> <span aria-hidden="true">→</span></a>`;
+}
+
 const FOOT = {
   cs: [['katalog/', 'Katalog projektů'], ['pro-skoly/', 'Pro školy'], ['navody/', 'Návody'], ['novinky/', 'Novinky a plány'], ['sim/arena/', 'Bojová aréna'], ['navody/licence-open-source-hardwaru/', 'Licence']],
   en: [['en/catalogue/', 'Project catalogue'], ['en/for-schools/', 'For schools'], ['en/guides/', 'Guides'], ['en/news/', 'News and plans'], ['sim/arena/?lang=en', 'Combat arena'], ['en/guides/open-source-hardware-licences/', 'Licences']]
@@ -697,7 +706,7 @@ ${lds.map(l => `<script type="application/ld+json">${JSON.stringify(l).replace(/
 <div class="wrap"><div class="hbar">
 <div class="brand"><i aria-hidden="true"></i><a href="${(root + home) || './'}">printedrobotics</a>${switcher(L, page, c.cs, c.en)}</div>
 ${siteNav(page + 'index.html', root)}
-<a class="pill" href="${root}${en ? 'en/plan/so101/' : 'plan/so101/'}">${en ? '<span class="pill-l">SO-101 parts plan</span><span class="pill-s">Parts plan</span>' : '<span class="pill-l">Plán nákupu SO-101</span><span class="pill-s">Plán nákupu</span>'} <span aria-hidden="true">→</span></a>
+${pathPill(page, root, en)}
 </div></div>
 </header>
 <nav class="wrap crumb doc-crumb" aria-label="${en ? 'Breadcrumb' : 'Drobečková navigace'}">${crumbHtml}</nav>

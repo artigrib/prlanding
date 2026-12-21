@@ -51,6 +51,14 @@ await check('sim opened from the Czech home stays Czech', '/', async p => {
   if (back !== '/') throw new Error('sim back link ' + back);
 });
 
+await check('plan header points forward, shop names not doubled', '/plan/so101/', async p => {
+  const pill = await p.locator('a.pill').first().evaluate(a => new URL(a.href).pathname);
+  if (pill !== '/navody/so101-sestaveni/') throw new Error('plan pill ' + pill);
+  await p.waitForSelector('h3[id^="g-"]');
+  const dup = await p.locator('h3[id^="g-"]').evaluateAll(hs => hs.map(h => h.textContent.replace(/\s+/g, ' ').trim()).filter(t => /\b([A-Z]{2}) \1$/.test(t)));
+  if (dup.length) throw new Error('doubled country: ' + dup.join(', '));
+});
+
 await check('3d flow cards', '/3d/', async p => {
   await p.waitForFunction(() => window.ready === true, null, {timeout: 20000});
   if (await p.locator('#c').count()) throw new Error('sticky canvas still present');
