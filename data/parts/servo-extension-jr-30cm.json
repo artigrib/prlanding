@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "servo-extension-jr-30cm",
+ "name": "Servo extension lead JR, 30 cm, 22 AWG",
+ "name_cs": "Prodlužovací kabel serva JR, 30 cm, 22 AWG",
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/prodluzovaci-kabel-jr-m-f-3pin-22-awg-pro-servo/",
+   "price": 0.98,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (54 pcs)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Choose 30 cm.",
+   "note_cs": "Vyberte 30 cm."
+  }
+ ]
+}

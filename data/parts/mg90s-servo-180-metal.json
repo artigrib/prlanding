@@ -1,0 +1,70 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "mg90s-servo-180-metal",
+ "name": "MG90S micro servo 180°, metal gears",
+ "name_cs": "Mikroservo MG90S 180°, kovové převody",
+ "specs": {
+  "rotation": "180° (not the 360° continuous version)",
+  "gears": "metal"
+ },
+ "constraints": [
+  "Must be the 180° version; continuous-rotation (360°) servos will not work."
+ ],
+ "sources": [
+  {
+   "id": "tinytronics",
+   "supplier": "tinytronics",
+   "label": "TinyTronics",
+   "url": "https://www.tinytronics.nl/en/mechanics-and-actuators/motors/servomotors/mg90s-mini-servo",
+   "price": 5.0,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (10+ pcs, Eindhoven)",
+   "eta_days": [
+    2,
+    5
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "€4.75 each from 10 pcs. 0–180°, metal gears.",
+   "note_cs": "Od 10 ks 4,75 €/ks. 0–180°, kovové převody."
+  },
+  {
+   "id": "sigmanortec",
+   "supplier": "sigmanortec",
+   "label": "Sigmanortec",
+   "url": "https://sigmanortec.ro/en/mg90s-servo-motor-metal-gears",
+   "price": 13.43,
+   "currency": "RON",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": [
+    3,
+    7
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": false,
+   "note": "0–180°.",
+   "note_cs": "0–180°."
+  },
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/mini-servo-mg90s-s-kovovymi-prevody/",
+   "price": 3.59,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Sold out",
+   "eta_days": null,
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": false,
+   "flag": "out_of_stock",
+   "flag_reason": "Sold out on LaskaKit on 2026-12-18.",
+   "flag_reason_cs": "Na LaskaKitu 18. 12. 2026 vyprodáno."
+  }
+ ]
+}

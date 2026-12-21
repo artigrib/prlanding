@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "hiwonder-lx-16a",
+ "name": "Hiwonder LX-16A serial bus servo",
+ "name_cs": "Sériové servo Hiwonder LX-16A",
+ "specs": {
+  "bus": "TTL half-duplex serial",
+  "torque": "17–20 kg·cm",
+  "voltage": "6–8.4 V"
+ },
+ "sources": [
+  {
+   "id": "openelab",
+   "supplier": "openelab",
+   "label": "OpenELAB",
+   "url": "https://openelab.io/products/lx-16a-bus-servo",
+   "price": 16.22,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Pre-order, ships from China in 5–10 working days",
+   "eta_days": [
+    7,
+    14
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "No shipping from Dec 19 to Jan 6 (shop notice).",
+   "note_cs": "Od 19. 12. do 6. 1. se neodesílá (oznámení obchodu)."
+  }
+ ]
+}

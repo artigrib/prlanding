@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "mini-pc-intel-n95",
+ "name": "Mini PC with Intel N95, 16 GB RAM",
+ "name_cs": "Mini PC s Intel N95, 16 GB RAM",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 160,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate. The paper gives $129. Alza lists the Acemagic S1 N95 16/512 GB, but we could not read its price.",
+   "note_cs": "Náš odhad. Článek uvádí 129 USD. Alza nabízí Acemagic S1 N95 16/512 GB, cenu se nám ale přečíst nepodařilo."
+  }
+ ]
+}

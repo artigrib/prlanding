@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "esp32-wroom-32u-devkit",
+ "name": "ESP32-WROOM-32U DevKit with external 2.4 GHz antenna",
+ "name_cs": "ESP32-WROOM-32U DevKit s externí anténou 2,4 GHz",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 11,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate from the author BOM (€16 board + €7 antenna, pair of each, Amazon DE).",
+   "note_cs": "Náš odhad podle autorova kusovníku (16 € deska + 7 € anténa, vždy po dvou, Amazon DE)."
+  }
+ ]
+}

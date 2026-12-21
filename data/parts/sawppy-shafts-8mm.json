@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "sawppy-shafts-8mm",
+ "name": "8 mm steel shafts with grooves for E-clips (Sawppy set)",
+ "name_cs": "Ocelové hřídele 8 mm s drážkami na pojistky (sada Sawppy)",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 12,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate. 2× 500 mm + 1× 300 mm rod, cut and grooved: 6× 50, 4× 61, 2× 66.5, 2× 84 mm and the 300 mm differential shaft; plus 100 E-clips 5/16″.",
+   "note_cs": "Náš odhad. Tyč 2× 500 mm + 1× 300 mm, nařezat a vydrážkovat: 6× 50, 4× 61, 2× 66,5, 2× 84 mm a hřídel diferenciálu 300 mm; k tomu 100 pojistek 5/16″."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lizard-bearings",
+ "name": "Lizard bearing set (683ZZ, 6802ZZ, 6804ZZ, 608ZZ, 605ZZ, MR85ZZ, sleeves)",
+ "name_cs": "Sada ložisek Lizard (683ZZ, 6802ZZ, 6804ZZ, 608ZZ, 605ZZ, MR85ZZ, kluzná)",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 91,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate from the author BOM (whole packs, Amazon DE).",
+   "note_cs": "Náš odhad podle autorova kusovníku (celá balení, Amazon DE)."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "oled-096-i2c-128x64",
+ "name": "OLED display 0.96″ 128×64, I²C (SSD1306 compatible)",
+ "name_cs": "Displej OLED 0,96″ 128×64, I²C (kompatibilní s SSD1306)",
+ "specs": {
+  "controller": "SSD1315 (SSD1306 compatible)",
+  "bus": "I²C",
+  "code": "LA141102"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/laskakit-oled-displej-128x64-0-96-i2c/",
+   "price": 5.23,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (25–233 pcs per colour)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "SSD1315 controller, SSD1306 compatible. Pins for the 2.54 mm header may need soldering.",
+   "note_cs": "Řadič SSD1315 kompatibilní s SSD1306. Kolíkovou lištu 2,54 mm může být nutné připájet."
+  }
+ ]
+}

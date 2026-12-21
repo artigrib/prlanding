@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "gobilda-servoblock-25t",
+ "name": "goBILDA ServoBlock (standard size, 25 tooth spline, hub shaft)",
+ "name_cs": "goBILDA ServoBlock (standardní velikost, drážkování 25 zubů, hřídel s nábojem)",
+ "specs": {
+  "sku": "3202-0001-2501"
+ },
+ "sources": [
+  {
+   "id": "gobilda",
+   "supplier": "gobilda",
+   "label": "goBILDA",
+   "url": "https://www.gobilda.com/servoblock-standard-size-25-tooth-spline-hub-shaft/",
+   "price": 34.99,
+   "currency": "USD",
+   "per": 1,
+   "stock": "No stock label shown",
+   "eta_days": [
+    7,
+    20
+   ],
+   "checked": "2026-12-20",
+   "status": "verified",
+   "recommend": true,
+   "note": "The project parts list (2023) gives a lower price; this is the price on the page today.",
+   "note_cs": "Seznam dílů projektu (2023) uvádí nižší cenu; toto je dnešní cena na stránce."
+  }
+ ]
+}

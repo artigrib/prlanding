@@ -1,0 +1,29 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "as5600-encoder-module",
+ "name": "AS5600 magnetic angle encoder module",
+ "name_cs": "Modul magnetického enkodéru úhlu AS5600",
+ "specs": {
+  "sku": "004634",
+  "bus": "I2C"
+ },
+ "sources": [
+  {
+   "id": "tinytronics",
+   "supplier": "tinytronics",
+   "label": "TinyTronics",
+   "url": "https://www.tinytronics.nl/en/sensors/magnetic-field/as5600-magnetic-angle-sensor-encoder-module",
+   "price": 3.0,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Not in stock, 2–4 weeks",
+   "eta_days": [
+    14,
+    30
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lipo-3s-5000-xt60",
+ "name": "LiPo 3S 11.1 V 5000 mAh, XT60 (Gens ace, car)",
+ "name_cs": "LiPo 3S 11,1 V 5000 mAh, XT60 (Gens ace, auto)",
+ "specs": {
+  "size": "154 × 43 × 25 mm",
+  "weight": "359 g"
+ },
+ "sources": [
+  {
+   "id": "gensace_de",
+   "supplier": "gensace_de",
+   "label": "Gens ace DE",
+   "url": "https://gensace.de/products/gens-ace-g-tech-5000mah-11-1v-60c-3s1p-lipo-with-xt60-plug",
+   "price": 63.99,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (100+)",
+   "eta_days": [
+    3,
+    7
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

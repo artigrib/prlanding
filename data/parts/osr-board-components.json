@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "osr-board-components",
+ "name": "Open Source Rover board components (DigiKey cart from the project BOM: 34 lines of capacitors, connectors, terminals, regulators, LEDs)",
+ "name_cs": "Součástky desek Open Source Rover (košík DigiKey podle BOM projektu: 34 řádků kondenzátorů, konektorů, svorkovnic, stabilizátorů, LED)",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "digikey",
+   "label": "DigiKey (our estimate)",
+   "url": "https://www.digikey.cz/",
+   "price": 90.8,
+   "currency": "USD",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    2,
+    5
+   ],
+   "checked": "2026-12-20",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate: the project DigiKey BOM sums to $90.80. Upload digikey_bom.csv from the project repository to DigiKey to get today's price.",
+   "note_cs": "Náš odhad: BOM projektu pro DigiKey dává 90,80 USD. Nahrajte soubor digikey_bom.csv z repozitáře projektu do DigiKey a uvidíte dnešní cenu."
+  }
+ ]
+}

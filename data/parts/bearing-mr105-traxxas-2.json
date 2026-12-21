@@ -1,0 +1,25 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "bearing-mr105-traxxas-2",
+ "name": "Ball bearing 5 × 10 × 4 mm (MR105), rubber sealed, 2 pcs (Traxxas)",
+ "name_cs": "Kuličkové ložisko 5 × 10 × 4 mm (MR105), pryžové těsnění, 2 ks (Traxxas)",
+ "sources": [
+  {
+   "id": "lindinger",
+   "supplier": "lindinger",
+   "label": "Modellbau Lindinger",
+   "url": "https://www.lindinger.at/en/CARS-BOATS/ACCESSORIES/Car-Accessories/TRAXXAS-Ball-bearing-black-rubber-seal-5x10x4mm-2/9758844",
+   "price": 3.9,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Special order, about 7–21 business days",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

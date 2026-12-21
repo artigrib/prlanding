@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "gobilda-yellow-jacket-5203-223rpm",
+ "name": "goBILDA 5203 Yellow Jacket planetary gear motor, 26.9:1, 223 rpm, encoder",
+ "name_cs": "Planetový převodový motor goBILDA 5203 Yellow Jacket, 26,9:1, 223 ot/min, enkodér",
+ "specs": {
+  "sku": "5203-2402-0027"
+ },
+ "sources": [
+  {
+   "id": "gobilda",
+   "supplier": "gobilda",
+   "label": "goBILDA",
+   "url": "https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-26-9-1-ratio-24mm-length-8mm-rex-shaft-223-rpm-3-3-5v-encoder/",
+   "price": 54.99,
+   "currency": "USD",
+   "per": 1,
+   "stock": "No stock label shown",
+   "eta_days": [
+    7,
+    20
+   ],
+   "checked": "2026-12-20",
+   "status": "verified",
+   "recommend": true,
+   "note": "The project parts list (2023) gives a lower price; this is the price on the page today.",
+   "note_cs": "Seznam dílů projektu (2023) uvádí nižší cenu; toto je dnešní cena na stránce."
+  }
+ ]
+}

@@ -1,0 +1,839 @@
+{
+ "meta": {
+  "robot": "bhl",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD prices in estimates converted at 1 EUR = 1.17 USD (assumption).",
+  "source": "Parts from the paper 'Demonstrating Berkeley Humanoid Lite' (Table III, US prices, total $4,312) and the project's actuator BOM sheet. Shop pages opened 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CC-BY-SA-4.0",
+   "sw": "MIT",
+   "status": "verified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/HybridRobotics/berkeley-humanoid-lite/blob/main/README.md"
+   ]
+  },
+  "project": {
+   "name": "Berkeley Humanoid Lite",
+   "author": "Hybrid Robotics, UC Berkeley",
+   "url": "https://github.com/HybridRobotics/berkeley-humanoid-lite",
+   "licence": "MIT (code), CC BY-SA 4.0 (other assets)",
+   "bom": "https://docs.google.com/spreadsheets/d/1AQEHcH_nPkXYfor2-h7bwNIUMmsePtAm53epnsWgZXc/edit?usp=sharing"
+  }
+ },
+ "suppliers": {
+  "digikey": {
+   "name": "DigiKey",
+   "country": "US",
+   "url": "https://www.digikey.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    20
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Prices on digikey.cz are shown in CZK with and without Czech VAT. Shipping cost depends on order value and is shown at checkout; range is our estimate.",
+   "shipping_note_cs": "Ceny na digikey.cz jsou v Kč s DPH i bez DPH. Cena dopravy závisí na hodnotě objednávky a ukáže ji pokladna; rozpětí je náš odhad.",
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "tinytronics": {
+   "name": "TinyTronics",
+   "country": "NL",
+   "url": "https://www.tinytronics.nl/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    18.21,
+    18.21
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Parcel to Czechia: €15.05 excl. VAT per 23 kg / 100 dm³ (≈ €18.21 with 21 % VAT), usually DPD; remote postcodes may cost more. Orders paid before 17:00 on a working day ship the same day.",
+   "shipping_note_cs": "Balík do Česka: 15,05 € bez DPH za každých 23 kg / 100 dm³ (≈ 18,21 € s 21 % DPH), obvykle DPD; odlehlé PSČ mohou stát víc. Objednávky zaplacené do 17:00 v pracovní den odcházejí týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "shipping_source": {
+    "url": "https://www.tinytronics.nl/en/delivery-information",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "rotorama": {
+   "name": "Rotorama",
+   "country": "CZ",
+   "url": "https://www.rotorama.com/",
+   "vat": "cz",
+   "shipping_eur": [
+    3,
+    5
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "bambulab": {
+   "name": "Bambu Lab EU store",
+   "country": "DE",
+   "url": "https://eu.store.bambulab.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    0,
+    10
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Ships from the DE warehouse within 1–3 business days (product page). Shipping cost to Czechia is shown only at checkout; range is our estimate.",
+   "shipping_note_cs": "Odesílá se ze skladu v Německu do 1–3 pracovních dnů (stránka produktu). Cenu dopravy do Česka ukáže až pokladna; rozpětí je náš odhad.",
+   "dispatch_days": [
+    1,
+    3
+   ],
+   "eta_days_estimate": [
+    3,
+    8
+   ]
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "robot": {
+   "name": "Berkeley Humanoid Lite (22 actuators, 2 grippers)",
+   "name_cs": "Berkeley Humanoid Lite (22 pohonů, 2 chapadla)",
+   "print_units": 1,
+   "print_grams": 7000,
+   "lines": [
+    {
+     "component": "bhl.m6512",
+     "qty": 10,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.m5010",
+     "qty": 12,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.esc",
+     "qty": 22,
+     "source": "digikey"
+    },
+    {
+     "component": "bhl.enc",
+     "qty": 22,
+     "source": "tinytronics"
+    },
+    {
+     "component": "bhl.acthw",
+     "qty": 22,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.pc",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.can",
+     "qty": 4,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.hub",
+     "qty": 2,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.imu",
+     "qty": 1,
+     "source": "digikey"
+    },
+    {
+     "component": "bhl.bat",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "bhl.checker",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "bhl.grip",
+     "qty": 2,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.extr",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "bhl.misc",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://berkeley-humanoid-lite.gitbook.io/docs/releases",
+   "note": "Gearboxes and body in PLA; the paper budgets $200 for printed parts. About 7 kg is our estimate.",
+   "note_cs": "Převodovky i tělo z PLA; článek počítá s 200 USD za tištěné díly. Asi 7 kg je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    400,
+    900
+   ],
+   "status": "estimate",
+   "eta_days": [
+    10,
+    25
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 robot (estimate)",
+   "line_name_cs": "Tištěné díly, 1 robot (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering iron, heat-set insert tip, crimping tool",
+   "name_cs": "Páječka, hrot na zalisování vložek, krimpovací kleště",
+   "required": true
+  },
+  {
+   "id": "drivers",
+   "name": "Hex keys, screwdrivers, bearing press or vice",
+   "name_cs": "Imbusy, šroubováky, lis na ložiska nebo svěrák",
+   "required": true
+  },
+  {
+   "id": "stlink",
+   "name": "ST-Link (on the ESC board) and a PC with Ubuntu to flash and calibrate the drivers",
+   "name_cs": "ST-Link (na desce ESC) a PC s Ubuntu na nahrání a kalibraci driverů",
+   "required": true
+  },
+  {
+   "id": "psu",
+   "name": "Bench power supply 24 V with current limit",
+   "name_cs": "Laboratorní zdroj 24 V s omezením proudu",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PLA (the paper used a Bambu Lab printer)",
+   "name_cs": "3D tiskárna na PLA (v článku Bambu Lab)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://berkeley-humanoid-lite.gitbook.io/docs",
+   "en": "https://berkeley-humanoid-lite.gitbook.io/docs"
+  },
+  "guide_label": "Berkeley Humanoid Lite documentation",
+  "printer_h_per_unit": 250,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Print clean-up, inserts",
+    "name_cs": "Začištění výtisků, vložky",
+    "h_per_unit": [
+     6,
+     10
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Build 22 actuators (gearbox, motor, encoder, driver)",
+    "name_cs": "Stavba 22 pohonů (převodovka, motor, enkodér, driver)",
+    "h": [
+     25,
+     45
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Flash and calibrate the drivers, CAN wiring",
+    "name_cs": "Nahrání a kalibrace driverů, kabeláž CAN",
+    "h": [
+     6,
+     12
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Legs, arms, torso, grippers",
+    "name_cs": "Nohy, ruce, trup, chapadla",
+    "h": [
+     10,
+     20
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "Mini PC set-up, first standing and walking",
+    "name_cs": "Nastavení mini PC, první stání a chůze",
+    "h": [
+     6,
+     15
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "esc",
+   "name": "22× B-G431B-ESC1 driver boards",
+   "name_cs": "22× desky driverů B-G431B-ESC1",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://berkeley-humanoid-lite.gitbook.io/docs",
+    "label": "Documentation",
+    "label_cs": "dokumentace"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "est",
+   "level": "info",
+   "title": "Many lines are our estimate",
+   "title_cs": "Mnoho řádků je náš odhad",
+   "text": "Motors, mini PC, CAN adapters, hubs, grippers, extrusions and small parts are priced from the paper's US prices (total $4,312) or the actuator BOM sheet, which link Amazon and Taobao. We found no EU shop page we could open for them.",
+   "text_cs": "Motory, mini PC, adaptéry CAN, huby, chapadla, profily a drobné díly jsou oceněny podle amerických cen z článku (celkem 4 312 USD) nebo tabulky BOM pohonu, která odkazuje na Amazon a Taobao. Stránku obchodu v EU, kterou bychom otevřeli, jsme pro ně nenašli."
+  },
+  {
+   "id": "esc",
+   "level": "verify",
+   "title": "Driver price is far above the BOM",
+   "title_cs": "Cena driveru je výrazně nad BOM",
+   "text": "DigiKey shows the B-G431B-ESC1 at about 1,077 CZK with VAT, while the project BOM lists $18.97. Check other distributors before buying 22.",
+   "text_cs": "DigiKey uvádí B-G431B-ESC1 asi za 1 077 Kč s DPH, BOM projektu 18,97 USD. Před nákupem 22 kusů porovnejte jiné distributory."
+  }
+ ],
+ "safety": [
+  {
+   "id": "lipo",
+   "title": "6S LiPo and strong motors",
+   "title_cs": "LiPo 6S a silné motory",
+   "text": "Charge under supervision, keep a power cut-off within reach, and test actuators with a current-limited supply before the battery.",
+   "text_cs": "Nabíjejte pod dohledem, mějte vypínač napájení na dosah a pohony testujte nejdřív ze zdroje s omezením proudu, až potom z baterie."
+  }
+ ],
+ "components": [
+  {
+   "id": "bhl.m6512",
+   "name": "MAD Components M6C12 150KV BLDC motor (6512 actuator)",
+   "name_cs": "Motor BLDC MAD Components M6C12 150KV (pohon 6512)",
+   "specs": {
+    "kv": "150KV",
+    "size": "6512"
+   },
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 110,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the project BOM ($129 each, Amazon). Converted at our assumption 1 EUR = 1.17 USD. Sold by MAD Components and drone shops; we found no EU shop page we could open.",
+     "note_cs": "Náš odhad podle BOM projektu (129 USD za kus, Amazon). Přepočteno podle našeho předpokladu 1 EUR = 1,17 USD. Prodává MAD Components a obchody s drony; stránku obchodu v EU jsme otevřít nedokázali."
+    }
+   ],
+   "group": "Actuators",
+   "role": "Motors of the 10 large (6512) actuators",
+   "role_cs": "Motory 10 velkých pohonů (6512)",
+   "part": "mad-m6c12-150kv"
+  },
+  {
+   "id": "bhl.m5010",
+   "name": "5010 BLDC drone motor (5010 actuator)",
+   "name_cs": "Motor BLDC 5010 pro drony (pohon 5010)",
+   "specs": {
+    "size": "5010"
+   },
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 64,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate: the paper gives $136 per 5010 actuator (12 for $1,632); minus driver, encoder and hardware that leaves about $75 for the motor. Converted at our assumption 1 EUR = 1.17 USD. The paper names no model.",
+     "note_cs": "Náš odhad: článek uvádí 136 USD za pohon 5010 (12 za 1 632 USD); po odečtení driveru, enkodéru a drobných dílů zbývá asi 75 USD na motor. Přepočteno podle našeho předpokladu 1 EUR = 1,17 USD. Článek neuvádí konkrétní model."
+    }
+   ],
+   "group": "Actuators",
+   "role": "Motors of the 12 small (5010) actuators",
+   "role_cs": "Motory 12 malých pohonů (5010)",
+   "part": "bldc-5010-drone-motor"
+  },
+  {
+   "id": "bhl.esc",
+   "name": "STMicroelectronics B-G431B-ESC1 motor driver board",
+   "name_cs": "Driver motoru STMicroelectronics B-G431B-ESC1",
+   "specs": {
+    "mpn": "B-G431B-ESC1",
+    "mcu": "STM32G431"
+   },
+   "sources": [
+    {
+     "id": "digikey",
+     "supplier": "digikey",
+     "label": "DigiKey",
+     "url": "https://www.digikey.cz/en/products/detail/stmicroelectronics/B-G431B-ESC1/10321670",
+     "price": 1077.08,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (1,924 pcs)",
+     "eta_days": [
+      2,
+      5
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Price with Czech VAT (890.15 CZK without VAT). The project BOM lists it at $18.97; the DigiKey price we saw is much higher.",
+     "note_cs": "Cena s DPH (890,15 Kč bez DPH). BOM projektu uvádí 18,97 USD; cena, kterou jsme viděli na DigiKey, je výrazně vyšší."
+    }
+   ],
+   "group": "Actuators",
+   "role": "One driver per actuator",
+   "role_cs": "Jeden driver na pohon",
+   "part": "b-g431b-esc1"
+  },
+  {
+   "id": "bhl.enc",
+   "name": "AS5600 magnetic angle encoder module",
+   "name_cs": "Modul magnetického enkodéru úhlu AS5600",
+   "specs": {
+    "sku": "004634",
+    "bus": "I2C"
+   },
+   "sources": [
+    {
+     "id": "tinytronics",
+     "supplier": "tinytronics",
+     "label": "TinyTronics",
+     "url": "https://www.tinytronics.nl/en/sensors/magnetic-field/as5600-magnetic-angle-sensor-encoder-module",
+     "price": 3,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Not in stock, 2–4 weeks",
+     "eta_days": [
+      14,
+      30
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Actuators",
+   "role": "One encoder per actuator",
+   "role_cs": "Jeden enkodér na pohon",
+   "part": "as5600-encoder-module"
+  },
+  {
+   "id": "bhl.acthw",
+   "name": "Berkeley Humanoid Lite actuator hardware, per actuator: 13× MR106-2RS, 2× 6701-2RS, 2× 6811ZZ bearings, M3 screws, inserts, standoff, cables",
+   "name_cs": "Drobné díly pohonu Berkeley Humanoid Lite, na jeden pohon: ložiska 13× MR106-2RS, 2× 6701-2RS, 2× 6811ZZ, šrouby M3, vložky, distanční sloupek, kabely",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 29,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the project actuator BOM sheet (about $34 per actuator without motor, driver, encoder and PLA). Converted at our assumption 1 EUR = 1.17 USD.",
+     "note_cs": "Náš odhad podle tabulky BOM pohonu (asi 34 USD na pohon bez motoru, driveru, enkodéru a PLA). Přepočteno podle našeho předpokladu 1 EUR = 1,17 USD."
+    }
+   ],
+   "group": "Actuators",
+   "role": "Bearings and hardware per actuator",
+   "role_cs": "Ložiska a drobné díly na pohon",
+   "part": "bhl-actuator-hardware"
+  },
+  {
+   "id": "bhl.pc",
+   "name": "Mini PC with Intel N95, 16 GB RAM",
+   "name_cs": "Mini PC s Intel N95, 16 GB RAM",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 160,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate. The paper gives $129. Alza lists the Acemagic S1 N95 16/512 GB, but we could not read its price.",
+     "note_cs": "Náš odhad. Článek uvádí 129 USD. Alza nabízí Acemagic S1 N95 16/512 GB, cenu se nám ale přečíst nepodařilo."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Onboard computer",
+   "role_cs": "Palubní počítač",
+   "part": "mini-pc-intel-n95"
+  },
+  {
+   "id": "bhl.can",
+   "name": "USB to CAN adapter (candleLight/CANable type)",
+   "name_cs": "Adaptér USB–CAN (typ candleLight/CANable)",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 15,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the paper ($68 for 4). Converted at our assumption 1 EUR = 1.17 USD.",
+     "note_cs": "Náš odhad podle článku (68 USD za 4 kusy). Přepočteno podle našeho předpokladu 1 EUR = 1,17 USD."
+    }
+   ],
+   "group": "Electronics",
+   "role": "One CAN bus per limb",
+   "role_cs": "Jedna sběrnice CAN na končetinu",
+   "part": "usb-can-adapter"
+  },
+  {
+   "id": "bhl.hub",
+   "name": "USB hub, 4 ports",
+   "name_cs": "USB hub, 4 porty",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 15,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the paper ($36 for 2). Converted at our assumption 1 EUR = 1.17 USD.",
+     "note_cs": "Náš odhad podle článku (36 USD za 2 kusy). Přepočteno podle našeho předpokladu 1 EUR = 1,17 USD."
+    }
+   ],
+   "group": "Electronics",
+   "role": "USB hubs",
+   "role_cs": "USB huby",
+   "part": "usb-hub-4-port"
+  },
+  {
+   "id": "bhl.imu",
+   "name": "Adafruit BNO085 9-DOF IMU breakout (4754)",
+   "name_cs": "Modul IMU Adafruit BNO085, 9 os (4754)",
+   "specs": {
+    "mpn": "4754",
+    "chip": "BNO085"
+   },
+   "sources": [
+    {
+     "id": "digikey",
+     "supplier": "digikey",
+     "label": "DigiKey",
+     "url": "https://www.digikey.cz/en/products/detail/adafruit-industries-llc/4754/13426653",
+     "price": 796.14,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (7,187 pcs)",
+     "eta_days": [
+      2,
+      5
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Price with Czech VAT (657.97 CZK without VAT).",
+     "note_cs": "Cena s DPH (657,97 Kč bez DPH)."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Balance (IMU)",
+   "role_cs": "Rovnováha (IMU)",
+   "part": "adafruit-bno085-imu"
+  },
+  {
+   "id": "bhl.bat",
+   "name": "LiPo 6S 4500 mAh, XT90 (GNB 120C)",
+   "name_cs": "LiPo 6S 4500 mAh, XT90 (GNB 120C)",
+   "specs": {
+    "cells": "6S",
+    "capacity": "4500 mAh",
+    "connector": "XT90"
+   },
+   "sources": [
+    {
+     "id": "rotorama",
+     "supplier": "rotorama",
+     "label": "Rotorama",
+     "url": "https://www.rotorama.com/product/gnb-4500mah-6s-120c-xt90",
+     "price": 106.79,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "The robot uses a 6S 4000 mAh pack; we found no 6S 4000 mAh LiPo in stock. Fit the robot's connector or use an adapter.",
+     "note_cs": "Robot používá akumulátor 6S 4000 mAh; 6S 4000 mAh LiPo skladem jsme nenašli. Osaďte konektor robota nebo použijte redukci."
+    }
+   ],
+   "group": "Power",
+   "role": "Battery",
+   "role_cs": "Baterie",
+   "part": "lipo-6s-4500-xt90"
+  },
+  {
+   "id": "bhl.checker",
+   "name": "LiPo voltage checker with alarm, 1–8S",
+   "name_cs": "Hlídač napětí LiPo s pípákem, 1–8S",
+   "sources": [
+    {
+     "id": "rotorama",
+     "supplier": "rotorama",
+     "label": "Rotorama",
+     "url": "https://www.rotorama.com/product/1-8s-li-xx-hlidac-napeti-s-pipakem",
+     "price": 2.79,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Power",
+   "role": "Cell voltage checker",
+   "role_cs": "Kontrola napětí článků",
+   "part": "lipo-checker-1-8s"
+  },
+  {
+   "id": "bhl.grip",
+   "name": "Berkeley Humanoid Lite gripper parts (servo and hardware), per gripper",
+   "name_cs": "Díly chapadla Berkeley Humanoid Lite (servo a drobné díly), na jedno chapadlo",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 31,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the paper ($72 for 2). Converted at our assumption 1 EUR = 1.17 USD.",
+     "note_cs": "Náš odhad podle článku (72 USD za 2 kusy). Přepočteno podle našeho předpokladu 1 EUR = 1,17 USD."
+    }
+   ],
+   "group": "Hardware",
+   "role": "Grippers",
+   "role_cs": "Chapadla",
+   "part": "bhl-gripper-parts"
+  },
+  {
+   "id": "bhl.extr",
+   "name": "Berkeley Humanoid Lite aluminium extrusions, cut to length",
+   "name_cs": "Hliníkové profily Berkeley Humanoid Lite, nařezané na délku",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 33,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the paper ($39). Converted at our assumption 1 EUR = 1.17 USD.",
+     "note_cs": "Náš odhad podle článku (39 USD). Přepočteno podle našeho předpokladu 1 EUR = 1,17 USD."
+    }
+   ],
+   "group": "Hardware",
+   "role": "Leg and torso profiles",
+   "role_cs": "Profily nohou a trupu",
+   "part": "bhl-aluminium-extrusions"
+  },
+  {
+   "id": "bhl.misc",
+   "name": "Berkeley Humanoid Lite misc. structural and electronic parts: wiring, connectors, power distribution, screws",
+   "name_cs": "Ostatní konstrukční a elektronické díly Berkeley Humanoid Lite: kabeláž, konektory, rozvod napájení, šrouby",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 148,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the paper ($50 structural + $123 electronic). Converted at our assumption 1 EUR = 1.17 USD.",
+     "note_cs": "Náš odhad podle článku (50 USD konstrukce + 123 USD elektronika). Přepočteno podle našeho předpokladu 1 EUR = 1,17 USD."
+    }
+   ],
+   "group": "Hardware",
+   "role": "Wiring, power distribution, screws",
+   "role_cs": "Kabeláž, rozvod napájení, šrouby",
+   "part": "bhl-misc-parts"
+  }
+ ]
+}

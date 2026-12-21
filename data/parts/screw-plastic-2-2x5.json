@@ -1,0 +1,25 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "screw-plastic-2-2x5",
+ "name": "Screw for plastics 2.2 × 5 mm, cross head (BN 82428)",
+ "name_cs": "Šroub do plastu 2,2 × 5 mm, křížová hlava (BN 82428)",
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/sroub-do-termoplastu-s-cockovou-hlavou-a-krizovou-drazkou-2-2x5-bn-82428-ocel/",
+   "price": 0.08,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (1,731 pcs)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

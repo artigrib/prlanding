@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lipo-6s-4500-xt90",
+ "name": "LiPo 6S 4500 mAh, XT90 (GNB 120C)",
+ "name_cs": "LiPo 6S 4500 mAh, XT90 (GNB 120C)",
+ "specs": {
+  "cells": "6S",
+  "capacity": "4500 mAh",
+  "connector": "XT90"
+ },
+ "sources": [
+  {
+   "id": "rotorama",
+   "supplier": "rotorama",
+   "label": "Rotorama",
+   "url": "https://www.rotorama.com/product/gnb-4500mah-6s-120c-xt90",
+   "price": 106.79,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "The robot uses a 6S 4000 mAh pack; we found no 6S 4000 mAh LiPo in stock. Fit the robot's connector or use an adapter.",
+   "note_cs": "Robot používá akumulátor 6S 4000 mAh; 6S 4000 mAh LiPo skladem jsme nenašli. Osaďte konektor robota nebo použijte redukci."
+  }
+ ]
+}

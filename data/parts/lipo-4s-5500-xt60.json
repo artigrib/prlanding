@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lipo-4s-5500-xt60",
+ "name": "LiPo 4S 5500 mAh, XT60 (GNB 70C)",
+ "name_cs": "LiPo 4S 5500 mAh, XT60 (GNB 70C)",
+ "specs": {
+  "cells": "4S",
+  "capacity": "5500 mAh",
+  "connector": "XT60"
+ },
+ "sources": [
+  {
+   "id": "rotorama",
+   "supplier": "rotorama",
+   "label": "Rotorama",
+   "url": "https://www.rotorama.com/product/gnb-5500mah-4s-70c",
+   "price": 67.89,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "On the way",
+   "eta_days": [
+    3,
+    14
+   ],
+   "checked": "2026-12-20",
+   "status": "verified",
+   "recommend": true,
+   "note": "The project recommends a 4S LiPo over 4,000 mAh with an XT30 lead to the board: use an XT60-to-XT30 adapter. In stock alternative: Tattu 3700 mAh 4S, €56.69.",
+   "note_cs": "Projekt doporučuje LiPo 4S nad 4 000 mAh s vývodem XT30 k desce: použijte redukci XT60 na XT30. Alternativa skladem: Tattu 3700 mAh 4S, 56,69 €."
+  }
+ ]
+}

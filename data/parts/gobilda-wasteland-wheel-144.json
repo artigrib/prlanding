@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "gobilda-wasteland-wheel-144",
+ "name": "goBILDA Wasteland wheel, 144 mm diameter, 52 mm width",
+ "name_cs": "Kolo goBILDA Wasteland, průměr 144 mm, šířka 52 mm",
+ "specs": {
+  "sku": "3616-0014-0144"
+ },
+ "sources": [
+  {
+   "id": "gobilda",
+   "supplier": "gobilda",
+   "label": "goBILDA",
+   "url": "https://www.gobilda.com/wasteland-wheel-144mm-diameter-52mm-width/",
+   "price": 24.99,
+   "currency": "USD",
+   "per": 1,
+   "stock": "No stock label shown",
+   "eta_days": [
+    7,
+    20
+   ],
+   "checked": "2026-12-20",
+   "status": "verified",
+   "recommend": true,
+   "note": "The project parts list (2023) gives a lower price; this is the price on the page today.",
+   "note_cs": "Seznam dílů projektu (2023) uvádí nižší cenu; toto je dnešní cena na stránce."
+  }
+ ]
+}

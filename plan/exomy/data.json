@@ -1,0 +1,846 @@
+{
+ "meta": {
+  "robot": "exomy",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "source": "Parts from the ExoMy purchasing BoM v1.0.2 (wiki BoM/PI_ExoMy_Purchasing_BoM.xlsx). Shop pages opened 2026-12-17/18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "GPL-3.0",
+   "sw": "GPL-3.0",
+   "status": "verified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/esa-prl/ExoMy/blob/master/LICENSE"
+   ]
+  },
+  "project": {
+   "name": "ExoMy",
+   "author": "ESA Planetary Robotics Lab",
+   "url": "https://github.com/esa-prl/ExoMy",
+   "licence": "GPL-3.0"
+  }
+ },
+ "suppliers": {
+  "digikey": {
+   "name": "DigiKey",
+   "country": "US",
+   "url": "https://www.digikey.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    20
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Prices on digikey.cz are shown in CZK with and without Czech VAT. Shipping cost depends on order value and is shown at checkout; range is our estimate.",
+   "shipping_note_cs": "Ceny na digikey.cz jsou v Kč s DPH i bez DPH. Cena dopravy závisí na hodnotě objednávky a ukáže ji pokladna; rozpětí je náš odhad.",
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "robotshop_eu": {
+   "name": "RobotShop EU",
+   "country": "EU",
+   "url": "https://eu.robotshop.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    10,
+    20
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    4,
+    10
+   ],
+   "shipping_note": "Shipping calculated at checkout; free over 250 € (seen 2026-12-18). Czechia is in the shop's country list.",
+   "shipping_note_cs": "Doprava se počítá v pokladně; nad 250 € zdarma (ověřeno 18. 12. 2026). Česko je v seznamu zemí obchodu."
+  },
+  "rpishop": {
+   "name": "RPishop.cz",
+   "country": "CZ",
+   "url": "https://rpishop.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.1
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Balíkovna 69 Kč, PPL pickup 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD to the door 99 Kč; free from 2,000 Kč. Most carriers deliver in 1–2 business days.",
+   "shipping_note_cs": "Balíkovna 69 Kč, PPL výdejní místo 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD na adresu 99 Kč; zdarma od 2 000 Kč. Většina dopravců doručí za 1–2 pracovní dny.",
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.rpishop.cz/doprava-a-platba",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "laskakit": {
+   "name": "LaskaKit",
+   "country": "CZ",
+   "url": "https://www.laskakit.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.8
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Published CZ rates: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD to the door 103–115 Kč; pickup points free from 1,000 Kč, door delivery free from 2,000 Kč. Order by 11:00 on a working day for same-day dispatch from Rychnov nad Kněžnou.",
+   "shipping_note_cs": "Zveřejněné sazby v ČR: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD na adresu 103–115 Kč; na výdejní místo zdarma od 1 000 Kč, na adresu zdarma od 2 000 Kč. Objednávky do 11:00 v pracovní den odcházejí z Rychnova nad Kněžnou týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.laskakit.cz/en/shipping-and-payment/",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "rotorama": {
+   "name": "Rotorama",
+   "country": "CZ",
+   "url": "https://www.rotorama.com/",
+   "vat": "cz",
+   "shipping_eur": [
+    3,
+    5
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "botland_cz": {
+   "name": "Botland CZ",
+   "country": "PL (CZ shop)",
+   "url": "https://botland.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    3.1,
+    6.7
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "From 75 CZK (Balík Do balíkovny, 2–4 days) to 162 CZK (cash on delivery); free from 2 000 CZK. Prices in CZK with Czech VAT; sells to private customers.",
+   "shipping_note_cs": "Od 75 Kč (Balík Do balíkovny, 2–4 dny) do 162 Kč (dobírka); od 2 000 Kč zdarma. Ceny v Kč s českou DPH; prodává i soukromým zákazníkům.",
+   "shipping_source": {
+    "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    6
+   ]
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "rover": {
+   "name": "ExoMy rover",
+   "name_cs": "Rover ExoMy",
+   "print_units": 1,
+   "print_grams": 1500,
+   "lines": [
+    {
+     "component": "exomy.drive",
+     "qty": 6,
+     "source": "digikey"
+    },
+    {
+     "component": "exomy.steer",
+     "qty": 6,
+     "source": "digikey"
+    },
+    {
+     "component": "exomy.pi",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "exomy.pwm",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "exomy.cam",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "exomy.dcdc",
+     "qty": 2,
+     "source": "laskakit"
+    },
+    {
+     "component": "exomy.lipo",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "exomy.alarm",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "exomy.xt60",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "exomy.switch",
+     "qty": 2,
+     "source": "laskakit"
+    },
+    {
+     "component": "exomy.ext",
+     "qty": 8,
+     "source": "laskakit"
+    },
+    {
+     "component": "exomy.fasteners",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA",
+   "status": "estimate",
+   "stl_url": "https://github.com/esa-prl/ExoMy/wiki/Manufacturing%20Instructions",
+   "note": "About 30 printed parts incl. six wheels; the project prints body parts in two colours. Grams are our estimate.",
+   "note_cs": "Asi 30 tištěných dílů včetně šesti kol; projekt tiskne díly těla dvoubarevně. Gramáž je náš odhad."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    120,
+    250
+   ],
+   "status": "estimate",
+   "eta_days": [
+    7,
+    21
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 rover (estimate)",
+   "line_name_cs": "Tištěné díly, 1 rover (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "solder",
+   "name": "Soldering iron, heat-shrink, wire 0.5 mm²",
+   "name_cs": "Páječka, bužírky, kabel 0,5 mm²",
+   "required": true
+  },
+  {
+   "id": "hex",
+   "name": "Hex keys 1.5–3 mm, Phillips screwdriver, soldering tip for M3 inserts",
+   "name_cs": "Imbusy 1,5–3 mm, křížový šroubovák, hrot na zalisování vložek M3",
+   "required": true
+  },
+  {
+   "id": "sd",
+   "name": "microSD card 16 GB+ and USB-C power supply for setup",
+   "name_cs": "Karta microSD 16 GB+ a zdroj USB-C na nastavení",
+   "required": true
+  },
+  {
+   "id": "charger",
+   "name": "LiPo balance charger and fireproof bag",
+   "name_cs": "Balanční nabíječka LiPo a ohnivzdorný vak",
+   "required": true
+  },
+  {
+   "id": "pad",
+   "name": "Gamepad (project uses Logitech F710)",
+   "name_cs": "Gamepad (projekt používá Logitech F710)",
+   "required": false
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PLA (bed ≥ 200 × 200 mm)",
+   "name_cs": "3D tiskárna na PLA (podložka ≥ 200 × 200 mm)",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://github.com/esa-prl/ExoMy/wiki",
+   "en": "https://github.com/esa-prl/ExoMy/wiki"
+  },
+  "guide_label": "ExoMy wiki",
+  "printer_h_per_unit": 90,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up, inserts",
+    "name_cs": "Začištění výtisků, vložky",
+    "h_per_unit": [
+     2,
+     4
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Servo mod and calibration",
+    "name_cs": "Úprava a kalibrace serv",
+    "h": [
+     1,
+     3
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Bogies, wheels, chassis",
+    "name_cs": "Podvozky, kola, šasi",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Electronics and wiring",
+    "name_cs": "Elektronika a kabeláž",
+    "h": [
+     3,
+     6
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "Software setup and first drive",
+    "name_cs": "Software a první jízda",
+    "h": [
+     2,
+     4
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "12 Parallax servos: 6 continuous, 6 standard",
+   "name_cs": "12 serv Parallax: 6 s plynulou rotací, 6 standardních",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/esa-prl/ExoMy/wiki/Purchasing-Instructions",
+    "label": "ExoMy purchasing",
+    "label_cs": "nákup ExoMy"
+   }
+  },
+  {
+   "id": "lipo",
+   "name": "LiPo 3S: undamaged, not puffed",
+   "name_cs": "LiPo 3S: nepoškozená, nenafouklá",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/esa-prl/ExoMy/wiki/Purchasing-Instructions",
+    "label": "ExoMy purchasing",
+    "label_cs": "nákup ExoMy"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "subs",
+   "level": "changed",
+   "title": "Substitutes for the 2020 BoM",
+   "title_cs": "Náhrady za BoM z roku 2020",
+   "text": "Servo HAT: Waveshare (PCA9685) instead of Adafruit; camera: Module 3 instead of the discontinued v2 (check the mast holder fits); LiPo: 3S 2800 mAh XT60 instead of Conrad 3S 3000 mAh; DC-DC: LM2596 instead of VMA404. RS had the Parallax servos unavailable on 2026-12-18; DigiKey had them.",
+   "text_cs": "Servo HAT: Waveshare (PCA9685) místo Adafruit; kamera: Module 3 místo ukončené v2 (ověřte držák ve stožáru); LiPo: 3S 2800 mAh XT60 místo Conrad 3S 3000 mAh; DC-DC: LM2596 místo VMA404. RS měl 18. 12. 2026 serva Parallax nedostupná, DigiKey je měl."
+  }
+ ],
+ "safety": [
+  {
+   "id": "lipo",
+   "title": "LiPo battery",
+   "title_cs": "Akumulátor LiPo",
+   "text": "Charge in a fireproof bag under supervision; never use a puffed pack.",
+   "text_cs": "Nabíjejte v ohnivzdorném vaku pod dohledem; nafouklou baterii nepoužívejte."
+  }
+ ],
+ "components": [
+  {
+   "id": "exomy.drive",
+   "name": "Parallax continuous rotation servo (900-00008)",
+   "name_cs": "Servo Parallax s plynulou rotací (900-00008)",
+   "specs": {
+    "mpn": "900-00008",
+    "voltage": "4–6 V",
+    "speed": "50 rpm"
+   },
+   "sources": [
+    {
+     "id": "digikey",
+     "supplier": "digikey",
+     "label": "DigiKey",
+     "url": "https://www.digikey.cz/en/products/detail/parallax-inc/900-00008/1774454",
+     "price": 572.14,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (59 pcs)",
+     "eta_days": [
+      2,
+      5
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    },
+    {
+     "id": "robotshop_eu",
+     "supplier": "robotshop_eu",
+     "label": "RobotShop EU",
+     "url": "https://eu.robotshop.com/products/parallax-futaba-continuous-rotation-servo",
+     "price": 22.56,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Only 1 left",
+     "eta_days": [
+      3,
+      8
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": false
+    }
+   ],
+   "group": "Drive",
+   "role": "Wheel drive, one per wheel",
+   "role_cs": "Pohon kol, jedno na kolo",
+   "part": "parallax-servo-continuous"
+  },
+  {
+   "id": "exomy.steer",
+   "name": "Parallax standard servo 180° (900-00005)",
+   "name_cs": "Standardní servo Parallax 180° (900-00005)",
+   "specs": {
+    "mpn": "900-00005",
+    "voltage": "4–6 V",
+    "torque": "27 N·cm"
+   },
+   "sources": [
+    {
+     "id": "digikey",
+     "supplier": "digikey",
+     "label": "DigiKey",
+     "url": "https://www.digikey.cz/en/products/detail/parallax-inc/900-00005/361277",
+     "price": 484.44,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (76 pcs)",
+     "eta_days": [
+      2,
+      5
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Drive",
+   "role": "Wheel steering (modded per the wiki)",
+   "role_cs": "Natáčení kol (upravené podle wiki)",
+   "part": "parallax-servo-standard"
+  },
+  {
+   "id": "exomy.pi",
+   "name": "Raspberry Pi 4 Model B, 2 GB",
+   "name_cs": "Raspberry Pi 4 Model B, 2 GB",
+   "specs": {
+    "code": "RPI402",
+    "ram": "2 GB",
+    "cpu": "BCM2711, 1.8 GHz"
+   },
+   "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland CZ",
+     "url": "https://botland.cz/moduly-a-sady-raspberry-pi-4b/28652-raspberry-pi-4-model-b-wifi-dualband-bluetooth-2gb-ram-18ghz-verze-s-dualni-ram.html",
+     "price": 1840,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (from an incoming delivery)",
+     "eta_days": [
+      2,
+      6
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    },
+    {
+     "id": "rpishop",
+     "supplier": "rpishop",
+     "label": "RPishop.cz",
+     "url": "https://rpishop.cz/raspberry-pi-4/1599-raspberry-pi-4-model-b-2gb-ram.html",
+     "price": 1769,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (5+ pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Main computer",
+   "role_cs": "Hlavní počítač",
+   "part": "raspberry-pi-4b-2gb"
+  },
+  {
+   "id": "exomy.pwm",
+   "name": "Waveshare Servo Driver HAT, 16 ch, PCA9685",
+   "name_cs": "Waveshare Servo Driver HAT, 16 kanálů, PCA9685",
+   "specs": {
+    "code": "WAV074",
+    "chip": "PCA9685"
+   },
+   "sources": [
+    {
+     "id": "rpishop",
+     "supplier": "rpishop",
+     "label": "RPishop.cz",
+     "url": "https://rpishop.cz/servo-drivery/1602-waveshare-servo-driver-hat-pro-raspberry-pi-16kanalovy-12bit-i2c.html",
+     "price": 415,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (5+ pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Same PCA9685 chip and I²C address as the Adafruit HAT in the project BOM.",
+     "note_cs": "Stejný čip PCA9685 a adresa I²C jako Adafruit HAT z BOM projektu."
+    }
+   ],
+   "group": "Electronics",
+   "role": "PWM for 12 servos",
+   "role_cs": "PWM pro 12 serv",
+   "part": "waveshare-servo-driver-hat"
+  },
+  {
+   "id": "exomy.cam",
+   "name": "Raspberry Pi Camera Module 3",
+   "name_cs": "Raspberry Pi Camera Module 3",
+   "specs": {
+    "code": "OFI103"
+   },
+   "sources": [
+    {
+     "id": "rpishop",
+     "supplier": "rpishop",
+     "label": "RPishop.cz",
+     "url": "https://rpishop.cz/mipi-kamerove-moduly/5599-raspberry-pi-camera-3.html",
+     "price": 719,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (5+ pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-17",
+     "status": "verified",
+     "recommend": true,
+     "note": "Includes a 15 cm cable; ExoMy needs a longer one (≈ 30 cm) through the mast.",
+     "note_cs": "S kabelem 15 cm; ExoMy potřebuje delší (≈ 30 cm) skrz stožár."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Head camera",
+   "role_cs": "Kamera v hlavě",
+   "part": "raspberry-pi-camera-3"
+  },
+  {
+   "id": "exomy.dcdc",
+   "name": "LM2596 step-down module, adjustable (set to 5 V)",
+   "name_cs": "Step-down modul LM2596, nastavitelný (nastavit na 5 V)",
+   "specs": {
+    "code": "LA122003"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/step-down-menic-s-lm2596/",
+     "price": 1.47,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (313 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Input 4.5–35 V, 2 A continuous (3 A max): set 5 V with the trimmer before connecting.",
+     "note_cs": "Vstup 4,5–35 V, trvale 2 A (max. 3 A): před zapojením nastavte trimrem 5 V."
+    }
+   ],
+   "group": "Power",
+   "role": "Battery to 5 V (Pi) and servo rail",
+   "role_cs": "Z baterie na 5 V (Pi) a pro serva",
+   "part": "buck-lm2596-adjustable"
+  },
+  {
+   "id": "exomy.lipo",
+   "name": "LiPo 3S 11.1 V 2800 mAh, XT60 (GNB)",
+   "name_cs": "LiPo 3S 11,1 V 2800 mAh, XT60 (GNB)",
+   "specs": {
+    "weight": "207 g",
+    "size": "29 × 34 × 107 mm"
+   },
+   "sources": [
+    {
+     "id": "rotorama",
+     "supplier": "rotorama",
+     "label": "Rotorama",
+     "url": "https://www.rotorama.com/product/gnb-2800mah-3s-100c",
+     "price": 30.79,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Power",
+   "role": "Main battery",
+   "role_cs": "Hlavní baterie",
+   "part": "lipo-3s-2800-xt60"
+  },
+  {
+   "id": "exomy.alarm",
+   "name": "LiPo voltage checker with alarm, 1–8S",
+   "name_cs": "Hlídač napětí LiPo s pípákem, 1–8S",
+   "sources": [
+    {
+     "id": "rotorama",
+     "supplier": "rotorama",
+     "label": "Rotorama",
+     "url": "https://www.rotorama.com/product/1-8s-li-xx-hlidac-napeti-s-pipakem",
+     "price": 2.79,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Power",
+   "role": "Low-voltage alarm",
+   "role_cs": "Hlídač podpětí",
+   "part": "lipo-checker-1-8s"
+  },
+  {
+   "id": "exomy.xt60",
+   "name": "XT60 connector pair (Amass)",
+   "name_cs": "Konektory XT60, pár (Amass)",
+   "sources": [
+    {
+     "id": "rotorama",
+     "supplier": "rotorama",
+     "label": "Rotorama",
+     "url": "https://www.rotorama.com/product/xt60-konektory-10-paru",
+     "price": 1.39,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "On the way (1 Jan 2027)",
+     "eta_days": [
+      7,
+      14
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Power",
+   "role": "Battery connector",
+   "role_cs": "Konektor baterie",
+   "part": "xt60-pair"
+  },
+  {
+   "id": "exomy.switch",
+   "name": "Small rocker switch ON-OFF, 3 A",
+   "name_cs": "Malý kolébkový vypínač ON-OFF, 3 A",
+   "specs": {
+    "code": "LA215005",
+    "contacts": "2, ON-OFF"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/prepinac-kolebkovy-3a-250vac/",
+     "price": 0.2,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (638 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Check the size against the cover cutout (KCD1 type).",
+     "note_cs": "Velikost ověřte podle výřezu ve víku (typ KCD1)."
+    }
+   ],
+   "group": "Power",
+   "role": "Main and servo switches",
+   "role_cs": "Hlavní vypínač a vypínač serv",
+   "part": "rocker-switch-3a-small"
+  },
+  {
+   "id": "exomy.ext",
+   "name": "Servo extension lead JR, 30 cm, 22 AWG",
+   "name_cs": "Prodlužovací kabel serva JR, 30 cm, 22 AWG",
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/prodluzovaci-kabel-jr-m-f-3pin-22-awg-pro-servo/",
+     "price": 0.98,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (54 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Choose 30 cm.",
+     "note_cs": "Vyberte 30 cm."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Servo leads through the bogies",
+   "role_cs": "Kabely serv přes podvozky",
+   "part": "servo-extension-jr-30cm"
+  },
+  {
+   "id": "exomy.fasteners",
+   "name": "ExoMy screws and inserts (M2–M5, per project BOM)",
+   "name_cs": "Šrouby a vložky ExoMy (M2–M5, podle BOM projektu)",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "laskakit",
+     "label": "LaskaKit (our estimate)",
+     "url": "https://www.laskakit.cz/en/laskakit-sada-imbus-sroubu--matic-a-podlozek-m3-1290ks/",
+     "price": 20,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "About 140 screws: 54× M4×10, 6× M4×16, 3× M5×30, 51× M3×8, 11× M3×6 countersunk, 4× M3×20, 4× M2×5, 3× M2.5×6, 4× M3 inserts, 3× M2.5×11 standoffs. Our estimate for buying them loose; the link is an M3 assortment.",
+     "note_cs": "Asi 140 šroubů: 54× M4×10, 6× M4×16, 3× M5×30, 51× M3×8, 11× M3×6 zápustné, 4× M3×20, 4× M2×5, 3× M2,5×6, 4× vložky M3, 3× distanční sloupky M2,5×11. Náš odhad nákupu jednotlivě; odkaz vede na sadu M3."
+    }
+   ],
+   "group": "Hardware",
+   "role": "Screws, inserts, standoffs",
+   "role_cs": "Šrouby, vložky, sloupky",
+   "part": "exomy-fasteners"
+  }
+ ]
+}

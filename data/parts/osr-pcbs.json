@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "osr-pcbs",
+ "name": "Open Source Rover PCBs: brain board and motor board (minimum order)",
+ "name_cs": "Desky plošných spojů Open Source Rover: řídicí a motorová deska (minimální objednávka)",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "jlcpcb",
+   "label": "JLCPCB (our estimate)",
+   "url": "https://jlcpcb.com/",
+   "price": 30,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-20",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate for two minimum orders of the project Gerber files; the price depends on the options chosen.",
+   "note_cs": "Náš odhad za dvě minimální objednávky podle Gerber souborů projektu; cena závisí na zvolených parametrech."
+  }
+ ]
+}

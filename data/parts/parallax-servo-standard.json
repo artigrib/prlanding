@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "parallax-servo-standard",
+ "name": "Parallax standard servo 180° (900-00005)",
+ "name_cs": "Standardní servo Parallax 180° (900-00005)",
+ "specs": {
+  "mpn": "900-00005",
+  "voltage": "4–6 V",
+  "torque": "27 N·cm"
+ },
+ "sources": [
+  {
+   "id": "digikey",
+   "supplier": "digikey",
+   "label": "DigiKey",
+   "url": "https://www.digikey.cz/en/products/detail/parallax-inc/900-00005/361277",
+   "price": 484.44,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (76 pcs)",
+   "eta_days": [
+    2,
+    5
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

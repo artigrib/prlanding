@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "mg996-servo-180-metal",
+ "name": "MG996 servo 180°, metal gears",
+ "name_cs": "Servo MG996 180°, kovové převody",
+ "specs": {
+  "code": "LA143023N",
+  "torque": "9.4 kg·cm at 4.8 V, 11 kg·cm at 6 V",
+  "voltage": "4.8–7.2 V"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/servo-mg996-s-kovovymi-prevody-180---extra-silne/",
+   "price": 5.63,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (91 pcs)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

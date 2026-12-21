@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "bambu-7v4-charger-xh",
+ "name": "Bambu Lab 7.4 V Li-ion charger, XH2.54, USB-A",
+ "name_cs": "Nabíječka Bambu Lab pro Li-ion 7,4 V, XH2.54, USB-A",
+ "sources": [
+  {
+   "id": "bambulab",
+   "supplier": "bambulab",
+   "label": "Bambu Lab EU store",
+   "url": "https://eu.store.bambulab.com/en-gr/products/7-4v-lithium-battery-charger-with-xh2-54-connector-1pcs",
+   "price": 4.67,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Not stated",
+   "eta_days": [
+    3,
+    8
+   ],
+   "checked": "2026-12-18",
+   "status": "unverified",
+   "recommend": true,
+   "note": "Price from a stored copy of the page (date unknown); the live page did not load for us. Input USB-A 5 V / 2 A.",
+   "note_cs": "Cena z uložené kopie stránky (datum neznámé); živá stránka se nám nenačetla. Vstup USB-A 5 V / 2 A."
+  }
+ ]
+}

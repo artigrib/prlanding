@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "rc-pistol-tx-rx-2ch",
+ "name": "2.4 GHz pistol transmitter with a small 2–3 ch receiver (e.g. FlySky GT3B + GR3E)",
+ "name_cs": "Pistolový vysílač 2,4 GHz s malým přijímačem 2–3 kanály (např. FlySky GT3B + GR3E)",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 30,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate. zcar2 uses a FlySky GR3E with its case removed.",
+   "note_cs": "Náš odhad. zcar2 používá FlySky GR3E bez krabičky."
+  }
+ ]
+}

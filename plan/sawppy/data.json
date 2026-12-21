@@ -1,0 +1,921 @@
+{
+ "meta": {
+  "robot": "sawppy",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "source": "Parts from the Sawppy docs (Parts List.md, Price breakdown.md). Shop pages opened 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "MIT",
+   "sw": "MIT",
+   "status": "verified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://github.com/Roger-random/Sawppy_Rover/blob/main/LICENSE"
+   ]
+  },
+  "project": {
+   "name": "Sawppy the Rover",
+   "author": "Roger Cheng",
+   "url": "https://github.com/Roger-random/Sawppy_Rover",
+   "licence": "MIT"
+  }
+ },
+ "suppliers": {
+  "openelab": {
+   "name": "OpenELAB",
+   "country": "DE/CN",
+   "url": "https://openelab.io/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    0,
+    7.95
+   ],
+   "shipping_status": "unverified",
+   "shipping_note": "Shop's published rate for “selected EU countries” (FedEx Regional Economy): €7.95 for orders €0–100, free over €100. Czechia is not named; destinations are shown at checkout.",
+   "shipping_note_cs": "Sazba zveřejněná obchodem pro „vybrané země EU“ (FedEx Regional Economy): 7,95 € u objednávek do 100 €, nad 100 € zdarma. Česko není jmenováno; cíle doručení ukáže pokladna.",
+   "dispatch_days": [
+    1,
+    1
+   ],
+   "dispatch_note": "Dispatch (order processing): in-stock orders “usually dispatched within 1 business day after order confirmation”.",
+   "transit_days": [
+    3,
+    5
+   ],
+   "transit_note": "Transit (FedEx Regional Economy): 3–5 business days, counted after dispatch.",
+   "shipping_source": {
+    "url": "https://openelab.io/pages/shipping-order",
+    "checked": "2026-11-12"
+   },
+   "eta_days_estimate": [
+    5,
+    21
+   ],
+   "eta_note": "Our estimate. The shop publishes dispatch within 1 business day plus 3–5 business days FedEx transit for in-stock orders only; warehouse not stated: China warehouse if EU stock is out."
+  },
+  "rpishop": {
+   "name": "RPishop.cz",
+   "country": "CZ",
+   "url": "https://rpishop.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.1
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Balíkovna 69 Kč, PPL pickup 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD to the door 99 Kč; free from 2,000 Kč. Most carriers deliver in 1–2 business days.",
+   "shipping_note_cs": "Balíkovna 69 Kč, PPL výdejní místo 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD na adresu 99 Kč; zdarma od 2 000 Kč. Většina dopravců doručí za 1–2 pracovní dny.",
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.rpishop.cz/doprava-a-platba",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "laskakit": {
+   "name": "LaskaKit",
+   "country": "CZ",
+   "url": "https://www.laskakit.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.8
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Published CZ rates: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD to the door 103–115 Kč; pickup points free from 1,000 Kč, door delivery free from 2,000 Kč. Order by 11:00 on a working day for same-day dispatch from Rychnov nad Kněžnou.",
+   "shipping_note_cs": "Zveřejněné sazby v ČR: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD na adresu 103–115 Kč; na výdejní místo zdarma od 1 000 Kč, na adresu zdarma od 2 000 Kč. Objednávky do 11:00 v pracovní den odcházejí z Rychnova nad Kněžnou týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.laskakit.cz/en/shipping-and-payment/",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "gensace_de": {
+   "name": "Gens ace DE",
+   "country": "DE",
+   "url": "https://www.gensace.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    5,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "rotorama": {
+   "name": "Rotorama",
+   "country": "CZ",
+   "url": "https://www.rotorama.com/",
+   "vat": "cz",
+   "shipping_eur": [
+    3,
+    5
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "botland_cz": {
+   "name": "Botland CZ",
+   "country": "PL (CZ shop)",
+   "url": "https://botland.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    3.1,
+    6.7
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "From 75 CZK (Balík Do balíkovny, 2–4 days) to 162 CZK (cash on delivery); free from 2 000 CZK. Prices in CZK with Czech VAT; sells to private customers.",
+   "shipping_note_cs": "Od 75 Kč (Balík Do balíkovny, 2–4 dny) do 162 Kč (dobírka); od 2 000 Kč zdarma. Ceny v Kč s českou DPH; prodává i soukromým zákazníkům.",
+   "shipping_source": {
+    "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    6
+   ]
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "rover": {
+   "name": "Sawppy rolling chassis + Raspberry Pi",
+   "name_cs": "Podvozek Sawppy + Raspberry Pi",
+   "print_units": 1,
+   "print_grams": 3000,
+   "lines": [
+    {
+     "component": "sawppy.servo",
+     "qty": 10,
+     "source": "openelab"
+    },
+    {
+     "component": "sawppy.debug",
+     "qty": 1,
+     "source": "openelab"
+    },
+    {
+     "component": "sawppy.pi",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "sawppy.buck",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sawppy.lipo",
+     "qty": 1,
+     "source": "gensace_de"
+    },
+    {
+     "component": "sawppy.switch",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sawppy.xt60",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "sawppy.meter",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "sawppy.screws",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sawppy.inserts",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "sawppy.bearing",
+     "qty": 30,
+     "source": "estimate"
+    },
+    {
+     "component": "sawppy.extrusion",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "sawppy.shafts",
+     "qty": 1,
+     "source": "estimate"
+    },
+    {
+     "component": "sawppy.turnbuckle",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA / PETG",
+   "status": "estimate",
+   "stl_url": "https://github.com/Roger-random/Sawppy_Rover/tree/main/STL",
+   "note": "About 3 kg of filament (project docs): 88 clips, 6 wheels, joints, brackets.",
+   "note_cs": "Asi 3 kg filamentu (dokumentace projektu): 88 spon, 6 kol, klouby, držáky."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    200,
+    400
+   ],
+   "status": "estimate",
+   "eta_days": [
+    7,
+    21
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 rover (estimate)",
+   "line_name_cs": "Tištěné díly, 1 rover (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "hex",
+   "name": "Hex keys, soldering iron for heat-set inserts",
+   "name_cs": "Imbusy, páječka na zalisování vložek",
+   "required": true
+  },
+  {
+   "id": "saw",
+   "name": "Hacksaw or cut-off tool and a lathe or file for shaft grooves (or buy cut to length)",
+   "name_cs": "Pilka nebo rozbrušovačka a soustruh či pilník na drážky hřídelí (nebo koupit nařezané)",
+   "required": true
+  },
+  {
+   "id": "m3x8",
+   "name": "About 260 more M3×8 screws than the set has (300 needed)",
+   "name_cs": "Asi 260 šroubů M3×8 navíc oproti sadě (potřeba 300)",
+   "required": true
+  },
+  {
+   "id": "brass",
+   "name": "40× #2 × 1/4″ brass wood screws (LX-16A couplers)",
+   "name_cs": "40× mosazné vruty #2 × 1/4″ (spojky LX-16A)",
+   "required": true
+  },
+  {
+   "id": "sd",
+   "name": "microSD card and wiring, fuse with holder",
+   "name_cs": "Karta microSD a kabeláž, pojistka s držákem",
+   "required": true
+  },
+  {
+   "id": "charger",
+   "name": "LiPo balance charger and fireproof bag",
+   "name_cs": "Balanční nabíječka LiPo a ohnivzdorný vak",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer",
+   "name_cs": "3D tiskárna",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://github.com/Roger-random/Sawppy_Rover/blob/main/docs/README.md",
+   "en": "https://github.com/Roger-random/Sawppy_Rover/blob/main/docs/README.md"
+  },
+  "guide_label": "Sawppy docs",
+  "printer_h_per_unit": 120,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up, inserts",
+    "name_cs": "Začištění výtisků, vložky",
+    "h_per_unit": [
+     4,
+     8
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Cut extrusions and shafts",
+    "name_cs": "Řezání profilů a hřídelí",
+    "h": [
+     3,
+     6
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Drive and steering modules, servo IDs",
+    "name_cs": "Moduly pohonu a řízení, ID serv",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Rocker-bogie, differential, body",
+    "name_cs": "Rocker-bogie, diferenciál, tělo",
+    "h": [
+     6,
+     12
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "Wiring, software, first drive",
+    "name_cs": "Kabeláž, software, první jízda",
+    "h": [
+     3,
+     6
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "10× LX-16A; set a unique ID on each",
+   "name_cs": "10× LX-16A; každému nastavte jiné ID",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://github.com/Roger-random/Sawppy_Rover/blob/main/docs/AssembleActuatorModule.md",
+    "label": "Sawppy actuator module",
+    "label_cs": "modul pohonu Sawppy"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "mech",
+   "level": "info",
+   "title": "Mechanical stock is our estimate",
+   "title_cs": "Mechanické díly jsou náš odhad",
+   "text": "Extrusions, shafts, bearings and turnbuckles are priced from the project budget, not from a shop page we opened. Local cut-to-length services or a hardware store may be cheaper.",
+   "text_cs": "Profily, hřídele, ložiska a napínáky jsou oceněné podle rozpočtu projektu, ne podle stránky obchodu. Místní řezání na míru nebo železářství může vyjít levněji."
+  },
+  {
+   "id": "pi",
+   "level": "changed",
+   "title": "Raspberry Pi 4 instead of Pi 3",
+   "title_cs": "Raspberry Pi 4 místo Pi 3",
+   "text": "The project used a Pi 3 with an MP1584 regulator; the plan uses a Pi 4 (2 GB) and an LM2596 module set to 5 V.",
+   "text_cs": "Projekt použil Pi 3 s regulátorem MP1584; plán počítá s Pi 4 (2 GB) a modulem LM2596 nastaveným na 5 V."
+  }
+ ],
+ "safety": [
+  {
+   "id": "lipo",
+   "title": "LiPo battery",
+   "title_cs": "Akumulátor LiPo",
+   "text": "Charge in a fireproof bag under supervision; fit a fuse.",
+   "text_cs": "Nabíjejte v ohnivzdorném vaku pod dohledem; zapojte pojistku."
+  }
+ ],
+ "components": [
+  {
+   "id": "sawppy.servo",
+   "name": "Hiwonder LX-16A serial bus servo",
+   "name_cs": "Sériové servo Hiwonder LX-16A",
+   "specs": {
+    "bus": "TTL half-duplex serial",
+    "torque": "17–20 kg·cm",
+    "voltage": "6–8.4 V"
+   },
+   "sources": [
+    {
+     "id": "openelab",
+     "supplier": "openelab",
+     "label": "OpenELAB",
+     "url": "https://openelab.io/products/lx-16a-bus-servo",
+     "price": 16.22,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Pre-order, ships from China in 5–10 working days",
+     "eta_days": [
+      7,
+      14
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "No shipping from Dec 19 to Jan 6 (shop notice).",
+     "note_cs": "Od 19. 12. do 6. 1. se neodesílá (oznámení obchodu)."
+    }
+   ],
+   "group": "Drive",
+   "role": "6 wheel drives and 4 steering",
+   "role_cs": "6 pohonů kol a 4 natáčení",
+   "part": "hiwonder-lx-16a"
+  },
+  {
+   "id": "sawppy.debug",
+   "name": "Hiwonder TTL/USB serial bus servo debugging board",
+   "name_cs": "Ladicí deska Hiwonder TTL/USB pro sériová serva",
+   "sources": [
+    {
+     "id": "openelab",
+     "supplier": "openelab",
+     "label": "OpenELAB",
+     "url": "https://openelab.io/products/ttl-usb-servo-tester",
+     "price": 4.46,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Ships from China in 5–10 working days",
+     "eta_days": [
+      7,
+      14
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Servo bus to the Pi (USB)",
+   "role_cs": "Sběrnice serv k Pi (USB)",
+   "part": "hiwonder-ttl-usb-debug-board"
+  },
+  {
+   "id": "sawppy.pi",
+   "name": "Raspberry Pi 4 Model B, 2 GB",
+   "name_cs": "Raspberry Pi 4 Model B, 2 GB",
+   "specs": {
+    "code": "RPI402",
+    "ram": "2 GB",
+    "cpu": "BCM2711, 1.8 GHz"
+   },
+   "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland CZ",
+     "url": "https://botland.cz/moduly-a-sady-raspberry-pi-4b/28652-raspberry-pi-4-model-b-wifi-dualband-bluetooth-2gb-ram-18ghz-verze-s-dualni-ram.html",
+     "price": 1840,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (from an incoming delivery)",
+     "eta_days": [
+      2,
+      6
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    },
+    {
+     "id": "rpishop",
+     "supplier": "rpishop",
+     "label": "RPishop.cz",
+     "url": "https://rpishop.cz/raspberry-pi-4/1599-raspberry-pi-4-model-b-2gb-ram.html",
+     "price": 1769,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (5+ pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Controller",
+   "role_cs": "Řídicí počítač",
+   "part": "raspberry-pi-4b-2gb"
+  },
+  {
+   "id": "sawppy.buck",
+   "name": "LM2596 step-down module, adjustable (set to 5 V)",
+   "name_cs": "Step-down modul LM2596, nastavitelný (nastavit na 5 V)",
+   "specs": {
+    "code": "LA122003"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/step-down-menic-s-lm2596/",
+     "price": 1.47,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (313 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Input 4.5–35 V, 2 A continuous (3 A max): set 5 V with the trimmer before connecting.",
+     "note_cs": "Vstup 4,5–35 V, trvale 2 A (max. 3 A): před zapojením nastavte trimrem 5 V."
+    }
+   ],
+   "group": "Power",
+   "role": "5 V for the Pi",
+   "role_cs": "5 V pro Pi",
+   "part": "buck-lm2596-adjustable"
+  },
+  {
+   "id": "sawppy.lipo",
+   "name": "LiPo 2S 7.4 V 5000 mAh, XT60, hard case (Gens ace)",
+   "name_cs": "LiPo 2S 7,4 V 5000 mAh, XT60, pevné pouzdro (Gens ace)",
+   "specs": {
+    "size": "133 × 42 × 20 mm",
+    "weight": "247 g"
+   },
+   "sources": [
+    {
+     "id": "gensace_de",
+     "supplier": "gensace_de",
+     "label": "Gens ace DE",
+     "url": "https://gensace.de/products/gens-ace-5000mah-7-4v-60c-2s1p-lipo-pc-material-case-with-xt60-plug",
+     "price": 47.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Not stated",
+     "eta_days": [
+      3,
+      7
+     ],
+     "checked": "2026-12-18",
+     "status": "unverified",
+     "recommend": true,
+     "note": "Price from a stored copy of the page (date unknown); the live page did not load for us.",
+     "note_cs": "Cena z uložené kopie stránky (datum neznámé); živá stránka se nám nenačetla."
+    }
+   ],
+   "group": "Power",
+   "role": "Battery",
+   "role_cs": "Baterie",
+   "part": "lipo-2s-5000-xt60"
+  },
+  {
+   "id": "sawppy.switch",
+   "name": "Small rocker switch ON-OFF, 3 A",
+   "name_cs": "Malý kolébkový vypínač ON-OFF, 3 A",
+   "specs": {
+    "code": "LA215005",
+    "contacts": "2, ON-OFF"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/prepinac-kolebkovy-3a-250vac/",
+     "price": 0.2,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (638 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Check the size against the cover cutout (KCD1 type).",
+     "note_cs": "Velikost ověřte podle výřezu ve víku (typ KCD1)."
+    }
+   ],
+   "group": "Power",
+   "role": "Power switch",
+   "role_cs": "Vypínač",
+   "part": "rocker-switch-3a-small"
+  },
+  {
+   "id": "sawppy.xt60",
+   "name": "XT60 connector pair (Amass)",
+   "name_cs": "Konektory XT60, pár (Amass)",
+   "sources": [
+    {
+     "id": "rotorama",
+     "supplier": "rotorama",
+     "label": "Rotorama",
+     "url": "https://www.rotorama.com/product/xt60-konektory-10-paru",
+     "price": 1.39,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "On the way (1 Jan 2027)",
+     "eta_days": [
+      7,
+      14
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Power",
+   "role": "Battery connector",
+   "role_cs": "Konektor baterie",
+   "part": "xt60-pair"
+  },
+  {
+   "id": "sawppy.meter",
+   "name": "LiPo voltage checker with alarm, 1–8S",
+   "name_cs": "Hlídač napětí LiPo s pípákem, 1–8S",
+   "sources": [
+    {
+     "id": "rotorama",
+     "supplier": "rotorama",
+     "label": "Rotorama",
+     "url": "https://www.rotorama.com/product/1-8s-li-xx-hlidac-napeti-s-pipakem",
+     "price": 2.79,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Power",
+   "role": "Battery voltage",
+   "role_cs": "Napětí baterie",
+   "part": "lipo-checker-1-8s"
+  },
+  {
+   "id": "sawppy.screws",
+   "name": "LaskaKit M3 hex screw, nut and washer set, 1290 pcs",
+   "name_cs": "LaskaKit sada imbus šroubů, matic a podložek M3, 1290 ks",
+   "specs": {
+    "code": "LA180065B"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/laskakit-sada-imbus-sroubu--matic-a-podlozek-m3-1290ks/",
+     "price": 19.1,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (15 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "430 screws M3×4–40 (40× M3×8), 430 nuts, 430 washers.",
+     "note_cs": "430 šroubů M3×4–40 (40× M3×8), 430 matic, 430 podložek."
+    }
+   ],
+   "group": "Hardware",
+   "role": "M3 screws, nuts, washers",
+   "role_cs": "Šrouby, matice, podložky M3",
+   "part": "m3-hex-screw-set-1290"
+  },
+  {
+   "id": "sawppy.inserts",
+   "name": "LaskaKit threaded inserts M2/M2.5/M3, 500 pcs, brass",
+   "name_cs": "LaskaKit závitové vložky M2/M2,5/M3, 500 ks, mosaz",
+   "specs": {
+    "code": "LA180015"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/laskakit-zavitove-vlozky--sada-m2-m2-5-m3-500ks--mosaz/",
+     "price": 18.29,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (71 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "200 of them are M3.",
+     "note_cs": "Z toho 200 ks M3."
+    }
+   ],
+   "group": "Hardware",
+   "role": "100 M3 heat-set inserts",
+   "role_cs": "100 závitových vložek M3",
+   "part": "threaded-insert-set-m2-m3-500"
+  },
+  {
+   "id": "sawppy.bearing",
+   "name": "Ball bearing 608ZZ (8 × 22 × 7 mm)",
+   "name_cs": "Kuličkové ložisko 608ZZ (8 × 22 × 7 mm)",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 0.4,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate per piece.",
+     "note_cs": "Náš odhad za kus."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Joints and wheels",
+   "role_cs": "Klouby a kola",
+   "part": "bearing-608zz"
+  },
+  {
+   "id": "sawppy.extrusion",
+   "name": "Aluminium extrusion 15 mm slot 3 (HFS3), Sawppy cut list",
+   "name_cs": "Hliníkový profil 15 mm, drážka 3 (HFS3), řezy pro Sawppy",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 45,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the project budget ($45 for Misumi cut-to-length). Cuts: 4× 385, 4× 245, 1× 238, 2× 182, 2× 161, 2× 122, 2× 117 mm.",
+     "note_cs": "Náš odhad podle rozpočtu projektu (45 $ za řezání u Misumi). Řezy: 4× 385, 4× 245, 1× 238, 2× 182, 2× 161, 2× 122, 2× 117 mm."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Body and suspension frame",
+   "role_cs": "Rám těla a zavěšení",
+   "part": "sawppy-extrusions-15mm"
+  },
+  {
+   "id": "sawppy.shafts",
+   "name": "8 mm steel shafts with grooves for E-clips (Sawppy set)",
+   "name_cs": "Ocelové hřídele 8 mm s drážkami na pojistky (sada Sawppy)",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 12,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate. 2× 500 mm + 1× 300 mm rod, cut and grooved: 6× 50, 4× 61, 2× 66.5, 2× 84 mm and the 300 mm differential shaft; plus 100 E-clips 5/16″.",
+     "note_cs": "Náš odhad. Tyč 2× 500 mm + 1× 300 mm, nařezat a vydrážkovat: 6× 50, 4× 61, 2× 66,5, 2× 84 mm a hřídel diferenciálu 300 mm; k tomu 100 pojistek 5/16″."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Axles and pivots",
+   "role_cs": "Osy a čepy",
+   "part": "sawppy-shafts-8mm"
+  },
+  {
+   "id": "sawppy.turnbuckle",
+   "name": "Turnbuckles for the Sawppy differential (pair)",
+   "name_cs": "Napínáky pro diferenciál Sawppy (pár)",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 10,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the project budget.",
+     "note_cs": "Náš odhad podle rozpočtu projektu."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Differential links",
+   "role_cs": "Táhla diferenciálu",
+   "part": "sawppy-turnbuckles"
+  }
+ ]
+}

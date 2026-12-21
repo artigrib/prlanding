@@ -1,0 +1,858 @@
+{
+ "meta": {
+  "robot": "spot",
+  "generated": "2026-12-18",
+  "fx_czk_per_eur": 24.2,
+  "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
+  "source": "Parts from the SpotMicroAI getting-started list (12× MG996R, PCA9685, Raspberry Pi 4, sensors, hardware). Shop pages opened 2026-12-18. We are not a seller.",
+  "status_legend": {
+   "verified": "seen on the source page on the checked date",
+   "carried": "from an earlier check, not re-opened",
+   "unverified": "not seen; inferred or page silent",
+   "estimate": "our assumption"
+  },
+  "oss_vat_uplift": 0,
+  "affiliate_links": false,
+  "license": {
+   "hw": "CC-BY (per our catalogue)",
+   "status": "unverified",
+   "checked": "2026-12-18",
+   "sources": [
+    "https://www.thingiverse.com/thing:3445283"
+   ]
+  },
+  "project": {
+   "name": "SpotMicro",
+   "author": "Deok-yeon Kim (KDY0523), SpotMicroAI community",
+   "url": "https://www.thingiverse.com/thing:3445283"
+  }
+ },
+ "suppliers": {
+  "laskakit": {
+   "name": "LaskaKit",
+   "country": "CZ",
+   "url": "https://www.laskakit.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.8
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Published CZ rates: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD to the door 103–115 Kč; pickup points free from 1,000 Kč, door delivery free from 2,000 Kč. Order by 11:00 on a working day for same-day dispatch from Rychnov nad Kněžnou.",
+   "shipping_note_cs": "Zveřejněné sazby v ČR: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD na adresu 103–115 Kč; na výdejní místo zdarma od 1 000 Kč, na adresu zdarma od 2 000 Kč. Objednávky do 11:00 v pracovní den odcházejí z Rychnova nad Kněžnou týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.laskakit.cz/en/shipping-and-payment/",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "rpishop": {
+   "name": "RPishop.cz",
+   "country": "CZ",
+   "url": "https://rpishop.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.1
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Balíkovna 69 Kč, PPL pickup 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD to the door 99 Kč; free from 2,000 Kč. Most carriers deliver in 1–2 business days.",
+   "shipping_note_cs": "Balíkovna 69 Kč, PPL výdejní místo 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD na adresu 99 Kč; zdarma od 2 000 Kč. Většina dopravců doručí za 1–2 pracovní dny.",
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.rpishop.cz/doprava-a-platba",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "gensace_de": {
+   "name": "Gens ace DE",
+   "country": "DE",
+   "url": "https://www.gensace.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    5,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "rotorama": {
+   "name": "Rotorama",
+   "country": "CZ",
+   "url": "https://www.rotorama.com/",
+   "vat": "cz",
+   "shipping_eur": [
+    3,
+    5
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
+  },
+  "prusa": {
+   "name": "Prusa Center (Praha)",
+   "country": "CZ",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    4
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "99 Kč CZ shipping (verified 2026-10-29)"
+  },
+  "craftcloud": {
+   "name": "Craftcloud",
+   "country": "DE",
+   "url": "https://craftcloud3d.com",
+   "vat": "per_vendor",
+   "shipping_eur": [
+    0,
+    15
+   ],
+   "shipping_status": "estimate"
+  },
+  "botland_cz": {
+   "name": "Botland CZ",
+   "country": "PL (CZ shop)",
+   "url": "https://botland.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    3.1,
+    6.7
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "From 75 CZK (Balík Do balíkovny, 2–4 days) to 162 CZK (cash on delivery); free from 2 000 CZK. Prices in CZK with Czech VAT; sells to private customers.",
+   "shipping_note_cs": "Od 75 Kč (Balík Do balíkovny, 2–4 dny) do 162 Kč (dobírka); od 2 000 Kč zdarma. Ceny v Kč s českou DPH; prodává i soukromým zákazníkům.",
+   "shipping_source": {
+    "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    6
+   ]
+  }
+ },
+ "variants": {
+  "checks": {},
+  "rules": [],
+  "rules_cs": [],
+  "how_to_verify": [],
+  "how_to_verify_cs": []
+ },
+ "configs": {
+  "robot": {
+   "name": "SpotMicro with Raspberry Pi 4",
+   "name_cs": "SpotMicro s Raspberry Pi 4",
+   "print_units": 1,
+   "print_grams": 1200,
+   "lines": [
+    {
+     "component": "spot.servo",
+     "qty": 12,
+     "source": "laskakit"
+    },
+    {
+     "component": "spot.pi",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "spot.pwm",
+     "qty": 1,
+     "source": "rpishop"
+    },
+    {
+     "component": "spot.sonar",
+     "qty": 2,
+     "source": "laskakit"
+    },
+    {
+     "component": "spot.imu",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "spot.lcd",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "spot.switch",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "spot.lipo",
+     "qty": 1,
+     "source": "gensace_de"
+    },
+    {
+     "component": "spot.xt60",
+     "qty": 1,
+     "source": "rotorama"
+    },
+    {
+     "component": "spot.buck",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "spot.m3",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "spot.bearing",
+     "qty": 8,
+     "source": "estimate"
+    },
+    {
+     "component": "spot.m4",
+     "qty": 1,
+     "source": "estimate"
+    }
+   ]
+  }
+ },
+ "printing": {
+  "self": {
+   "filament_czk_per_kg": 450,
+   "material": "PLA + TPU (paws)",
+   "status": "estimate",
+   "stl_url": "https://www.thingiverse.com/thing:3445283",
+   "note": "Body and legs in PLA, paws in flexible filament; grams are our estimate. Print the horns that match your servo.",
+   "note_cs": "Tělo a nohy z PLA, tlapky z pružného filamentu; gramáž je náš odhad. Tiskněte páky odpovídající vašemu servu."
+  },
+  "service": {
+   "price_eur_per_unit": [
+    80,
+    180
+   ],
+   "status": "estimate",
+   "eta_days": [
+    7,
+    21
+   ],
+   "sources": [
+    "prusa",
+    "craftcloud"
+   ],
+   "line_name": "Printed parts, 1 robot (estimate)",
+   "line_name_cs": "Tištěné díly, 1 robot (odhad)",
+   "note": "No published price for this part set: upload the STLs for a quote. Range is our estimate.",
+   "note_cs": "Cena pro tuto sadu dílů není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
+  }
+ },
+ "tools": [
+  {
+   "id": "drivers",
+   "name": "Phillips screwdriver, hex keys",
+   "name_cs": "Křížový šroubovák, imbusy",
+   "required": true
+  },
+  {
+   "id": "glue",
+   "name": "CA or hot glue",
+   "name_cs": "Vteřinové nebo tavné lepidlo",
+   "required": true
+  },
+  {
+   "id": "solder",
+   "name": "Soldering iron, wire for the servo power rail",
+   "name_cs": "Páječka, kabel pro napájení serv",
+   "required": true
+  },
+  {
+   "id": "sd",
+   "name": "microSD card 16 GB+",
+   "name_cs": "Karta microSD 16 GB+",
+   "required": true
+  },
+  {
+   "id": "charger",
+   "name": "LiPo balance charger and fireproof bag",
+   "name_cs": "Balanční nabíječka LiPo a ohnivzdorný vak",
+   "required": true
+  },
+  {
+   "id": "printer",
+   "name": "3D printer for PLA and TPU",
+   "name_cs": "3D tiskárna na PLA a TPU",
+   "required": true,
+   "only_print": "self"
+  }
+ ],
+ "build_time": {
+  "status": "estimate",
+  "note": "Stage estimates for a first build, not measurements.",
+  "guide": {
+   "cs": "https://spotmicroai.readthedocs.io/en/next/gettingStarted/",
+   "en": "https://spotmicroai.readthedocs.io/en/next/gettingStarted/"
+  },
+  "guide_label": "SpotMicroAI docs",
+  "printer_h_per_unit": 60,
+  "printer_status": "estimate",
+  "stages": [
+   {
+    "id": "e1",
+    "name": "Printing clean-up",
+    "name_cs": "Začištění výtisků",
+    "h_per_unit": [
+     1,
+     2
+    ],
+    "printer": true,
+    "only_print": "self"
+   },
+   {
+    "id": "e2",
+    "name": "Centre the servos, legs and shoulders",
+    "name_cs": "Vystředění serv, nohy a ramena",
+    "h": [
+     4,
+     8
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Body, electronics, wiring",
+    "name_cs": "Tělo, elektronika, kabeláž",
+    "h": [
+     3,
+     6
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Software, calibration, first steps",
+    "name_cs": "Software, kalibrace, první kroky",
+    "h": [
+     3,
+     6
+    ]
+   }
+  ]
+ },
+ "arrivals": [
+  {
+   "id": "servos",
+   "name": "12 servos of the same model (horns must match the printed ones)",
+   "name_cs": "12 serv stejného typu (páky musí sedět na tištěné)",
+   "needed_for_wizard": true,
+   "link": {
+    "url": "https://spotmicroai.readthedocs.io/en/next/gettingStarted/",
+    "label": "SpotMicroAI docs",
+    "label_cs": "dokumentace SpotMicroAI"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "id": "power",
+   "level": "verify",
+   "title": "Servo power",
+   "title_cs": "Napájení serv",
+   "text": "MG996 servos are rated 4.8–7.2 V; a full 2S pack gives 8.4 V. Feed the servo rail through a regulator rated for the current of 12 servos, not through the LM2596 (that one is for the Pi).",
+   "text_cs": "Serva MG996 jsou na 4,8–7,2 V; plně nabitá 2S dává 8,4 V. Napájejte serva přes regulátor dimenzovaný na proud 12 serv, ne přes LM2596 (ten je pro Pi)."
+  },
+  {
+   "id": "lic",
+   "level": "info",
+   "title": "Licence not confirmed",
+   "title_cs": "Licence neověřena",
+   "text": "We could not open the Thingiverse page to confirm its licence.",
+   "text_cs": "Stránku na Thingiverse se nám nepodařilo otevřít a licenci ověřit."
+  }
+ ],
+ "safety": [
+  {
+   "id": "lipo",
+   "title": "LiPo battery",
+   "title_cs": "Akumulátor LiPo",
+   "text": "Charge in a fireproof bag under supervision.",
+   "text_cs": "Nabíjejte v ohnivzdorném vaku pod dohledem."
+  }
+ ],
+ "components": [
+  {
+   "id": "spot.servo",
+   "name": "MG996 servo 180°, metal gears",
+   "name_cs": "Servo MG996 180°, kovové převody",
+   "specs": {
+    "code": "LA143023N",
+    "torque": "9.4 kg·cm at 4.8 V, 11 kg·cm at 6 V",
+    "voltage": "4.8–7.2 V"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/servo-mg996-s-kovovymi-prevody-180---extra-silne/",
+     "price": 5.63,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (91 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Motion",
+   "role": "3 per leg",
+   "role_cs": "3 na nohu",
+   "part": "mg996-servo-180-metal"
+  },
+  {
+   "id": "spot.pi",
+   "name": "Raspberry Pi 4 Model B, 2 GB",
+   "name_cs": "Raspberry Pi 4 Model B, 2 GB",
+   "specs": {
+    "code": "RPI402",
+    "ram": "2 GB",
+    "cpu": "BCM2711, 1.8 GHz"
+   },
+   "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland CZ",
+     "url": "https://botland.cz/moduly-a-sady-raspberry-pi-4b/28652-raspberry-pi-4-model-b-wifi-dualband-bluetooth-2gb-ram-18ghz-verze-s-dualni-ram.html",
+     "price": 1840,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (from an incoming delivery)",
+     "eta_days": [
+      2,
+      6
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    },
+    {
+     "id": "rpishop",
+     "supplier": "rpishop",
+     "label": "RPishop.cz",
+     "url": "https://rpishop.cz/raspberry-pi-4/1599-raspberry-pi-4-model-b-2gb-ram.html",
+     "price": 1769,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (5+ pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Main computer",
+   "role_cs": "Hlavní počítač",
+   "part": "raspberry-pi-4b-2gb"
+  },
+  {
+   "id": "spot.pwm",
+   "name": "PCA9685 16-channel I²C servo driver module",
+   "name_cs": "Modul PCA9685, 16kanálový I²C driver serv",
+   "specs": {
+    "code": "TIB255"
+   },
+   "sources": [
+    {
+     "id": "rpishop",
+     "supplier": "rpishop",
+     "label": "RPishop.cz",
+     "url": "https://rpishop.cz/moduly/1326-i2c-modulovy-driver-servomotoru-pca9685.html",
+     "price": 192,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (5+ pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    },
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/16-kanalovy-12-bit-pwm-servo-mini-shield-i2c-pca9685/",
+     "price": 5.23,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Sold out",
+     "eta_days": null,
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": false,
+     "flag": "out_of_stock",
+     "flag_reason": "Sold out on LaskaKit on 2026-12-18.",
+     "flag_reason_cs": "Na LaskaKitu 18. 12. 2026 vyprodáno."
+    }
+   ],
+   "group": "Electronics",
+   "role": "PWM for 12 servos",
+   "role_cs": "PWM pro 12 serv",
+   "part": "pca9685-servo-driver-module"
+  },
+  {
+   "id": "spot.sonar",
+   "name": "HC-SR04 ultrasonic distance sensor",
+   "name_cs": "Ultrazvukový senzor vzdálenosti HC-SR04",
+   "specs": {
+    "code": "LA131000",
+    "range": "2–400 cm"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/arduino-ultrazvukovy-meric-vzdalenosti-hc-sr04/",
+     "price": 1.55,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (397 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Front distance sensors",
+   "role_cs": "Přední senzory vzdálenosti",
+   "part": "hc-sr04-ultrasonic"
+  },
+  {
+   "id": "spot.imu",
+   "name": "GY-521 MPU-6050 gyroscope and accelerometer",
+   "name_cs": "Gyroskop a akcelerometr GY-521 MPU-6050",
+   "specs": {
+    "code": "LA131009"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/arduino-gyroskop-a-akcelerometr-gy-521--mpu6050/",
+     "price": 4,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (176 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Balance (IMU)",
+   "role_cs": "Rovnováha (IMU)",
+   "part": "mpu6050-gy521"
+  },
+  {
+   "id": "spot.lcd",
+   "name": "LCD 16×2 (1602) blue with I²C converter",
+   "name_cs": "LCD 16×2 (1602) modrý s převodníkem I²C",
+   "specs": {
+    "code": "LA141001BL"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/16x2-lcd-displej-1602-i2c-prevodnik/",
+     "price": 3.92,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (59 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Status display",
+   "role_cs": "Stavový displej",
+   "part": "lcd-1602-i2c-blue"
+  },
+  {
+   "id": "spot.switch",
+   "name": "Small rocker switch ON-OFF, 3 A",
+   "name_cs": "Malý kolébkový vypínač ON-OFF, 3 A",
+   "specs": {
+    "code": "LA215005",
+    "contacts": "2, ON-OFF"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/prepinac-kolebkovy-3a-250vac/",
+     "price": 0.2,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (638 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Check the size against the cover cutout (KCD1 type).",
+     "note_cs": "Velikost ověřte podle výřezu ve víku (typ KCD1)."
+    }
+   ],
+   "group": "Power",
+   "role": "Power switch",
+   "role_cs": "Vypínač",
+   "part": "rocker-switch-3a-small"
+  },
+  {
+   "id": "spot.lipo",
+   "name": "LiPo 2S 7.4 V 5000 mAh, XT60, hard case (Gens ace)",
+   "name_cs": "LiPo 2S 7,4 V 5000 mAh, XT60, pevné pouzdro (Gens ace)",
+   "specs": {
+    "size": "133 × 42 × 20 mm",
+    "weight": "247 g"
+   },
+   "sources": [
+    {
+     "id": "gensace_de",
+     "supplier": "gensace_de",
+     "label": "Gens ace DE",
+     "url": "https://gensace.de/products/gens-ace-5000mah-7-4v-60c-2s1p-lipo-pc-material-case-with-xt60-plug",
+     "price": 47.99,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Not stated",
+     "eta_days": [
+      3,
+      7
+     ],
+     "checked": "2026-12-18",
+     "status": "unverified",
+     "recommend": true,
+     "note": "Price from a stored copy of the page (date unknown); the live page did not load for us.",
+     "note_cs": "Cena z uložené kopie stránky (datum neznámé); živá stránka se nám nenačetla."
+    }
+   ],
+   "group": "Power",
+   "role": "Battery 7.4 V",
+   "role_cs": "Baterie 7,4 V",
+   "part": "lipo-2s-5000-xt60"
+  },
+  {
+   "id": "spot.xt60",
+   "name": "XT60 connector pair (Amass)",
+   "name_cs": "Konektory XT60, pár (Amass)",
+   "sources": [
+    {
+     "id": "rotorama",
+     "supplier": "rotorama",
+     "label": "Rotorama",
+     "url": "https://www.rotorama.com/product/xt60-konektory-10-paru",
+     "price": 1.39,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "On the way (1 Jan 2027)",
+     "eta_days": [
+      7,
+      14
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Power",
+   "role": "Battery connector",
+   "role_cs": "Konektor baterie",
+   "part": "xt60-pair"
+  },
+  {
+   "id": "spot.buck",
+   "name": "LM2596 step-down module, adjustable (set to 5 V)",
+   "name_cs": "Step-down modul LM2596, nastavitelný (nastavit na 5 V)",
+   "specs": {
+    "code": "LA122003"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/step-down-menic-s-lm2596/",
+     "price": 1.47,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (313 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "Input 4.5–35 V, 2 A continuous (3 A max): set 5 V with the trimmer before connecting.",
+     "note_cs": "Vstup 4,5–35 V, trvale 2 A (max. 3 A): před zapojením nastavte trimrem 5 V."
+    }
+   ],
+   "group": "Power",
+   "role": "5 V for the Pi",
+   "role_cs": "5 V pro Pi",
+   "part": "buck-lm2596-adjustable"
+  },
+  {
+   "id": "spot.m3",
+   "name": "LaskaKit M3 hex screw, nut and washer set, 1290 pcs",
+   "name_cs": "LaskaKit sada imbus šroubů, matic a podložek M3, 1290 ks",
+   "specs": {
+    "code": "LA180065B"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/laskakit-sada-imbus-sroubu--matic-a-podlozek-m3-1290ks/",
+     "price": 19.1,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (15 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "430 screws M3×4–40 (40× M3×8), 430 nuts, 430 washers.",
+     "note_cs": "430 šroubů M3×4–40 (40× M3×8), 430 matic, 430 podložek."
+    }
+   ],
+   "group": "Hardware",
+   "role": "M3 screws and nuts",
+   "role_cs": "Šrouby a matice M3",
+   "part": "m3-hex-screw-set-1290"
+  },
+  {
+   "id": "spot.bearing",
+   "name": "Flanged ball bearing F625ZZ (5 × 16 × 5 mm)",
+   "name_cs": "Přírubové kuličkové ložisko F625ZZ (5 × 16 × 5 mm)",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 0.6,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate per piece. LaskaKit sells the 625 without a flange (€0.98).",
+     "note_cs": "Náš odhad za kus. LaskaKit prodává 625 bez příruby (0,98 €)."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Shoulder bearings",
+   "role_cs": "Ložiska ramen",
+   "part": "bearing-f625zz"
+  },
+  {
+   "id": "spot.m4",
+   "name": "SpotMicro M4/M5 screws and nuts",
+   "name_cs": "Šrouby a matice M4/M5 pro SpotMicro",
+   "sources": [
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 8,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate: 40× M4×20, 8× M4×15, 48× M4 nuts, 8× M5×15.",
+     "note_cs": "Náš odhad: 40× M4×20, 8× M4×15, 48× matic M4, 8× M5×15."
+    }
+   ],
+   "group": "Hardware",
+   "role": "M4/M5 screws and nuts",
+   "role_cs": "Šrouby a matice M4/M5",
+   "part": "spot-m4-m5-hardware"
+  }
+ ]
+}

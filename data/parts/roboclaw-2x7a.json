@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "roboclaw-2x7a",
+ "name": "Basicmicro RoboClaw 2x7A motor controller",
+ "name_cs": "Řadič motorů Basicmicro RoboClaw 2x7A",
+ "specs": {
+  "mpn": "IMC404",
+  "sku": "RB-Bat-22"
+ },
+ "sources": [
+  {
+   "id": "robotshop_eu",
+   "supplier": "robotshop_eu",
+   "label": "RobotShop EU",
+   "url": "https://eu.robotshop.com/products/roboclaw-2x7a-6-34vdc-regenerative-motor-controller",
+   "price": 90.41,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Out of stock (re-stocking soon)",
+   "eta_days": [
+    4,
+    10
+   ],
+   "checked": "2026-12-20",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price with tax. Out of stock on the checked date; Pololu lists Eckstein (DE), Opencircuit (NL) and Electrokit (SE) as EU distributors.",
+   "note_cs": "Cena s daní. V den kontroly nebylo skladem; Pololu uvádí jako distributory v EU Eckstein (DE), Opencircuit (NL) a Electrokit (SE)."
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "rocker-switch-3a-small",
+ "name": "Small rocker switch ON-OFF, 3 A",
+ "name_cs": "Malý kolébkový vypínač ON-OFF, 3 A",
+ "specs": {
+  "code": "LA215005",
+  "contacts": "2, ON-OFF"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/prepinac-kolebkovy-3a-250vac/",
+   "price": 0.2,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (638 pcs)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Check the size against the cover cutout (KCD1 type).",
+   "note_cs": "Velikost ověřte podle výřezu ve víku (typ KCD1)."
+  }
+ ]
+}

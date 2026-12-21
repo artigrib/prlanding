@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "bhl-aluminium-extrusions",
+ "name": "Berkeley Humanoid Lite aluminium extrusions, cut to length",
+ "name_cs": "Hliníkové profily Berkeley Humanoid Lite, nařezané na délku",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 33,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate from the paper ($39). Converted at our assumption 1 EUR = 1.17 USD.",
+   "note_cs": "Náš odhad podle článku (39 USD). Přepočteno podle našeho předpokladu 1 EUR = 1,17 USD."
+  }
+ ]
+}

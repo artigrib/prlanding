@@ -1,0 +1,28 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "carson-1-8-wheels-4",
+ "name": "Carson 1:8 buggy wheels, set of 4, 17 mm hex",
+ "name_cs": "Kola Carson 1:8 buggy, sada 4 ks, šestihran 17 mm",
+ "specs": {
+  "mfr": "500900138"
+ },
+ "sources": [
+  {
+   "id": "lindinger",
+   "supplier": "lindinger",
+   "label": "Modellbau Lindinger",
+   "url": "https://lindinger.at/en/CARS-BOATS/CAR-SPARE-PARTS-AND-TUNING/CARSON-1-8-Raeder-4-Virus-Race-Beat-Warrior/9801636",
+   "price": 45.99,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Special order, about 7–21 business days",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

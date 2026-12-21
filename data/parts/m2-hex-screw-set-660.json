@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "m2-hex-screw-set-660",
+ "name": "LaskaKit M2 hex screw, nut and washer set, 660 pcs",
+ "name_cs": "LaskaKit sada imbus šroubů, matic a podložek M2, 660 ks",
+ "specs": {
+  "code": "LA180065A"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/laskakit-sada-imbus-sroubu--matic-a-podlozek-m2-660ks/",
+   "price": 9.31,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Sold out",
+   "eta_days": [
+    7,
+    21
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "240 screws M2×4–16, 220 nuts, 220 washers.",
+   "note_cs": "240 šroubů M2×4–16, 220 matic, 220 podložek."
+  }
+ ]
+}

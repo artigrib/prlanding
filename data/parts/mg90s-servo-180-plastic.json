@@ -1,0 +1,33 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "mg90s-servo-180-plastic",
+ "name": "MG90S micro servo 180°, plastic gears (SG90 size)",
+ "name_cs": "Mikroservo MG90S 180°, plastové převody (velikost SG90)",
+ "specs": {
+  "rotation": "180°",
+  "gears": "plastic",
+  "size": "SG90 / 9 g class",
+  "code": "LA143001B"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/mini-servo-mg90s-plastove-prevody/",
+   "price": 3.18,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (184 pcs)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Includes horns and screws. Same mounting size as the SG90.",
+   "note_cs": "S páčkami a šroubky. Stejné uchycení jako SG90."
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "bms-2s-20a",
+ "name": "Li-ion protection and balancer board 2S, 20 A",
+ "name_cs": "Ochrana a balancer Li-ion 2S, 20 A",
+ "specs": {
+  "code": "LA123112"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/ochrana-li-ion-baterie-2s-20a/",
+   "price": 1.55,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (153 pcs)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

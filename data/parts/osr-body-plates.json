@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "osr-body-plates",
+ "name": "Open Source Rover body plates, laser-cut 3 mm acrylic or MDF",
+ "name_cs": "Desky těla Open Source Rover, laserem řezaný akrylát nebo MDF 3 mm",
+ "sources": [
+  {
+   "id": "estimate",
+   "supplier": "aliexpress",
+   "label": "AliExpress (our estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 40,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-20",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate: cut the DXF files at a makerspace or order from a laser cutting service.",
+   "note_cs": "Náš odhad: vyřežte soubory DXF v makerspace nebo objednejte u služby laserového řezání."
+  }
+ ]
+}
