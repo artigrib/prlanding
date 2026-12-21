@@ -317,7 +317,12 @@ input[aria-invalid=true]{border-color:var(--accent-text)!important;box-shadow:in
 .reads a>span:last-child{display:flex;flex-direction:column;gap:4px;font-size:15px}
 .reads b{font-size:17px;font-weight:500}
 .reads a:hover b{text-decoration:underline;text-underline-offset:3px}
-@media (max-width:860px){.vids{grid-template-columns:minmax(0,1fr)}.reads a{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media (max-width:860px){.reads a{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* phones: videos and related robots scroll sideways instead of stacking into a very long page */
+@media (max-width:860px){
+  .vids,.rel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(-1*var(--pad));padding:0 var(--pad) 8px;scroll-padding:0 var(--pad);scrollbar-width:thin}
+  .vid,.rel>a{flex:0 0 min(82%,340px);scroll-snap-align:start}
+}
 
 /* audit fixes */
 html:has(body.has-sbar){scroll-padding-bottom:110px}
