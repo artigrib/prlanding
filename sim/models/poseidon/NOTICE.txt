@@ -9,6 +9,6 @@ Redistributed under the BSD 2-Clause License; its full text, with the copyright 
 and the disclaimer, is in LICENSE next to this file.
 
 Changes: converted from the authors' CAD (HARDWARE/pump/step/Pump Base.step, HARDWARE/pump/step/Pump Carriage.step) by tools/robots-cad/cad2mjcf.py
-with tools/robots-cad/poseidon-joints.json: tessellated, simplified, parts grouped into links with joints
+with tools/robots-cad/poseidon-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints
 and actuators, masses and inertias estimated from volumes, recoloured, one pump of the authors' design (base and carriage sled in the positions of their STEP files); the syringe brace, the cover slide, the stepper motor, lead screw, rods, bearings, syringe and screws are not modelled.
-Modified 2026-12-18 by printedrobotics.cz. This derivative is shared under the same licence, BSD-2-Clause.
+Modified 2026-12-21 by printedrobotics.cz. This derivative is shared under the same licence, BSD-2-Clause.

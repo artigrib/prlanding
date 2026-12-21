@@ -63,6 +63,9 @@
     "elevation": 20,
     "follow": "base_footprint"
   },
+  "render": {
+    "visual": "visual.glb"
+  },
   "tasks": {
     "missions": [
       "drive"

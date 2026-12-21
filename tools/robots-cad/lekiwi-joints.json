@@ -14,7 +14,7 @@
   "license": "Apache-2.0",
   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
   "license_file": "LICENSE.txt",
-  "modified": "2026-12-18",
+  "modified": "2026-12-21",
   "urdf": "URDF/LeKiwi.urdf",
   "changes": "masses and inertias estimated from the part volumes (the URDF export carries solid-density masses, 17 kg in total); arm limits from the SO-101 MuJoCo model (MuJoCo Menagerie) because the URDF leaves them unlimited; omni wheels as a driven hub with a free-rolling sphere (rollers not modelled)",
   "yaw": -90

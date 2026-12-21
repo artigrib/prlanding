@@ -6,7 +6,6 @@
     "cs": "AmazingHand",
     "en": "AmazingHand"
   },
-  "page": "/sim/tasks/?id=hand",
   "model": "robot.xml",
   "files": {
     "robot.xml": "robot.xml",
@@ -104,6 +103,7 @@
       "group": "f4"
     }
   ],
+  "page": "/sim/tasks/?id=hand",
   "groups": [
     {
       "id": "f1",
@@ -186,6 +186,9 @@
         "finger4_motor2": "finger4_motor2"
       }
     }
+  },
+  "render": {
+    "visual": "visual.glb"
   },
   "source": {
     "cad": "https://github.com/pollen-robotics/AmazingHand",

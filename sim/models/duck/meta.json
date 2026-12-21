@@ -210,7 +210,8 @@
   "render": {
     "materials": {
       "print": "#F2F2EE"
-    }
+    },
+    "visual": "visual.glb"
   },
   "source": {
     "cad": "https://github.com/apirrone/Open_Duck_Mini",

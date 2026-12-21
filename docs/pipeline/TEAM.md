@@ -117,3 +117,18 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
   `tasks` (sesame also `gait`). Schema gains `gait` and `tasks.sample`.
 - `data/pipeline/targets.json` (A): hand and sesame S3.
 - duck and bhl stay S2 (an open-loop gait does not keep a biped up), reason in `docs/pipeline/sim-tasks.md`.
+
+## 2026-12-21 · Detailed meshes for drawing (all converted models)
+
+- Why: the page drew the `.msh` physics meshes (2–6 k faces per link) and robots looked crumpled. Now it draws
+  `sim/models/<id>/visual.glb`, made from the authors' full CAD. `robot.xml` and `meshes/` are untouched, so physics,
+  gaits and missions behave as before.
+- `tools/robots-cad/cad2mjcf.py` (F1): writes `visual.glb` (`write_visual`, needs `npx gltfpack`) and `render.visual`;
+  `--no-visual` skips it. `modified` in the rules is the new date.
+- `sim/core/` (E): new `visual.js`; `render.js`, `engine.js`, `meta.js` and the schema know `render.visual`.
+- `sim/robot/app.js`: test hook `state().detailed`. New `tests/sim-visual.test.mjs`, `tests/sim-glb.mjs`.
+- Bipeds (duck, bhl): a change to `robot.xml` that keeps mesh names needs nothing new here; keep `render.visual`
+  in `meta.json` when editing it by hand.
+- Load speed: `visual.glb` loads beside the MuJoCo wasm (0.4 MB on average, largest 1.4 MB for bhl).
+- Found on the way, not changed: the physics budget dropped whole pieces from some `.msh` (koch `upper_arm_servo`: one of
+  two servos; sesame `hip_*_servo`; bhl `arm_*_elbow_roll_print`: the lowest 5 cm). They matter for contacts only.

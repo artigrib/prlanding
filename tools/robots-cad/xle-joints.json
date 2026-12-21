@@ -14,7 +14,7 @@
   "license": "Apache-2.0",
   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
   "license_file": "LICENSE",
-  "modified": "2026-12-18",
+  "modified": "2026-12-21",
   "urdf": "simulation/xlerobot/xlerobot.urdf",
   "changes": "joint limits, masses and inertias are the authors' URDF values; wheel joints driven by velocity actuators"
  },

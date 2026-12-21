@@ -11,6 +11,6 @@ Input files: the authors' UC2 v2 STL files (TheBOX/SimpleBOX/BUILD_ME/STL) place
 tools/lab-cad/uc2_glb.py --stl (one STL per placed part, named after its node) in https://github.com/artigrib/prlanding.
 
 Changes: converted from the authors' CAD (baseplate_4x1.stl, baseplate_puzzle_top.stl, mod_eyepiece_cube.stl, mod_eyepiece_insert.stl, mod_eyepiece_lid.stl, mod_mirror_1_cube.stl, mod_mirror_1_insert.stl, mod_mirror_1_lid.stl, mod_mirror_2_cube.stl, mod_mirror_2_insert.stl, mod_mirror_2_lid.stl, mod_sample_clamp.stl, mod_sample_cube.stl, mod_sample_insert.stl, mod_sample_lid.stl, mod_support_1_cube.stl, mod_support_1_lid.stl, mod_support_2_cube.stl, mod_support_2_lid.stl, mod_zstage_cube.stl, mod_zstage_gear.stl, mod_zstage_insert.stl, mod_zstage_lid.stl, mod_zstage_objective_mount.stl, smartphone_holder.stl) by tools/robots-cad/cad2mjcf.py
-with tools/robots-cad/uc2-joints.json: tessellated, simplified, parts grouped into links with joints
+with tools/robots-cad/uc2-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints
 and actuators, masses and inertias estimated from volumes, recoloured, arranged into the assembly following the authors' guide and photos (APPLICATIONS/APP_SIMPLE-Smartphone_Microscope/mechanical/Readme.md; the authors publish no assembled CAD); optics, magnets, screws and the phone are not modelled; the focus travel of the Z-stage flexure (+-1 mm) is our estimate, the gear ratio assumes the guide's M3 screw (0.5 mm per turn).
-Modified 2026-12-18 by printedrobotics.cz. This derivative is shared under the same licence, CERN-OHL-1.2.
+Modified 2026-12-21 by printedrobotics.cz. This derivative is shared under the same licence, CERN-OHL-1.2.

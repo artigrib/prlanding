@@ -109,7 +109,8 @@ async function start() {
       drive: sim.drive ? { fwd: sim.drive.fwd, turn: sim.drive.turn, strafe: sim.drive.strafe, omni: sim.drive.holonomic } : null,
       root: sim.view.followBody >= 0 ? Array.from(sim.d.xpos.subarray(3 * sim.view.followBody, 3 * sim.view.followBody + 3)) : null,
       camTarget: sim.view.controls.target.toArray(),
-      joints: J.list.map((j, i) => ({ name: j.name, q: J.q(i), target: J.target(i), lo: j.lo, hi: j.hi })), geoms: sim.view.geoms.length })
+      joints: J.list.map((j, i) => ({ name: j.name, q: J.q(i), target: J.target(i), lo: j.lo, hi: j.hi })), geoms: sim.view.geoms.length,
+      detailed: sim.view.geoms.filter((x) => x[2]).length })
   });
   $('loader').hidden = true;
   api.ready = true;

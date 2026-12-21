@@ -57,7 +57,8 @@
     "materials": {
       "print": "#F2F2EE",
       "accent": "#7A7A76"
-    }
+    },
+    "visual": "visual.glb"
   },
   "source": {
     "cad": "https://github.com/openUC2/UC2-GIT",

@@ -8,6 +8,7 @@ the MJCF frames and joints in MuJoCo (python), and the contract with the browser
 """
 import json
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -101,6 +102,31 @@ class Cad2Mjcf(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_visual(self):
+        # normals: flat on a box (90 degree edges stay sharp), shared across the facets of a sphere
+        V, F = c2m.primitive_mesh('box', [2, 2, 2])
+        n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+        n = n / np.linalg.norm(n, axis=1)[:, None]
+        np.testing.assert_allclose(c2m.corner_normals(V, F), np.repeat(n, 3, axis=0), atol=1e-9)
+        V, F = c2m.primitive_mesh('sphere', radius=1)
+        out = np.einsum('ij,ij->i', c2m.corner_normals(V, F), V[F.reshape(-1)])
+        self.assertGreater(abs(out).min(), 0.97)
+        # visual.glb: one node per drawn mesh, listed in meta.json, the CAD surface kept
+        rules, d = json.loads(json.dumps(RULES)), os.path.join(self.tmp, 'visual')
+        parts = c2m.assign(rules, c2m.load_parts(rules, self.src) + c2m.primitive_parts(rules))
+        c2m.build(rules, parts, d, visual=parts)
+        with open(os.path.join(d, 'meta.json')) as f:
+            self.assertEqual(json.load(f)['render']['visual'], 'visual.glb')
+        glb = os.path.join(d, 'visual.glb')
+        with open(glb, 'rb') as f:
+            b = f.read()
+        nodes = {x.get('name') for x in json.loads(b[20:20 + int.from_bytes(b[12:16], 'little')])['nodes']}
+        with open(os.path.join(d, 'robot.xml')) as f:
+            drawn = set(re.findall(r'class="visual" mesh="([^"]+)"', f.read()))
+        self.assertTrue(drawn and drawn <= nodes, (drawn, nodes))
+        r = subprocess.run(['node', os.path.join(HERE, '..', '..', 'tests', 'sim-glb.mjs'), glb], capture_output=True, text=True)
+        self.assertIn(' 0.0 % crumpled', r.stdout, r.stderr)
 
     def test_rules(self):
         names = {p.path: (p.link, p.material) for p in self.parts}
