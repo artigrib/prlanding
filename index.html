@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SO-101: simulace, díly a návod | printedrobotics.cz</title>
-<meta name="description" content="Robotickou ruku SO-101 si vyzkoušíte v simulaci v prohlížeči. Díly na pár za 369–390 € s dopravou koupíte sami u dodavatelů, stavbou vás provede návod.">
+<title>Open-source roboti: simulace zdarma | printedrobotics.cz</title>
+<meta name="description" content="Open-source roboty vyzkoušíte zdarma v simulaci v prohlížeči. U ruky SO-101 vás provedeme nákupem dílů (pár za 369–390 € s dopravou) i stavbou.">
 <link rel="canonical" href="https://printedrobotics.cz/">
 <link rel="alternate" hreflang="cs" href="https://printedrobotics.cz/">
 <link rel="alternate" hreflang="en" href="https://printedrobotics.cz/en/">
@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="printedrobotics.cz">
-<meta property="og:title" content="Vyzkoušejte robota v prohlížeči, pak si ho postavte">
-<meta property="og:description" content="Robotickou ruku SO-101 si zdarma vyzkoušíte v simulaci v prohlížeči. Pak zjistíte, které díly koupit a kde, a postavíte ji podle návodu.">
+<meta property="og:title" content="Postavte si open-source robota. Nejdřív ho vyzkoušejte v prohlížeči">
+<meta property="og:description" content="Ruce, kráčející roboti, vozítka i bojoví roboti: každého zdarma vyzkoušíte v simulaci v prohlížeči, pak zjistíte, které díly koupit, a postavíte ho.">
 <meta property="og:url" content="https://printedrobotics.cz/">
 <meta property="og:image" content="https://printedrobotics.cz/assets/media/og-home.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -28,6 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/i18n.css">
+<link rel="stylesheet" href="assets/home.css">
 <link rel="preload" as="image" href="assets/media/so101-poster.jpg" fetchpriority="high">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"printedrobotics.cz","url":"https://printedrobotics.cz/",
@@ -47,92 +48,89 @@
 </div></div>
 </header>
 
-<main id="obsah">
-<section id="top" class="wrap hero" aria-labelledby="hero-h">
-<div class="hero-grid">
-<div class="hero-text">
-<h1 class="hero-h1" id="hero-h">
-<span>Postavte si robotickou ruku SO-101.</span>
-<span class="hero-h1-3">Nejdřív ji vyzkoušejte v prohlížeči.</span>
-</h1>
-<p class="hero-lead">Simulaci spustíte zdarma a bez registrace. Až budete chtít skutečnou ruku, řekneme vám, které díly koupit a ve kterém obchodě, a provedeme vás stavbou. Díly kupujete sami, my nic neprodáváme.</p>
-<div class="hero-act">
-<span class="hero-cta"><code class="call" aria-hidden="true">sim.try()</code><a class="btn btn-act" href="sim/so101/" data-cta="hero-sim">Vyzkoušejte SO-101 v prohlížeči <span aria-hidden="true">→</span></a></span>
-<span class="hero-cta"><code class="call" aria-hidden="true">plan.parts()</code><a class="btn btn-o" href="plan/so101/" data-cta="hero-plan">Zjistit, co koupit a za kolik <span aria-hidden="true">→</span></a></span>
-<span class="mono-s hero-note">Zdarma, bez registrace. Funguje i na telefonu.</span>
-<!--hero-facts--><dl class="hero-facts" aria-label="SO-101 v kostce"><div><dt>Díly</dt><dd>369–390 € za pár rukou s dopravou, díly tisknete sami; jedna ruka 191–209 €</dd></div><div><dt>Ceny ověřené</dt><dd>30. 10. – 7. 11. 2026</dd></div><div><dt>Dodání</dt><dd>≈ 21 dní</dd></div><div><dt>Čas</dt><dd>tiskárna ≈ 16,5 h, vaše práce 10–19 h</dd></div><div><dt>Potřebujete</dt><dd>3D tiskárnu (nebo tiskový servis) a počítač s Pythonem</dd></div></dl><!--/hero-facts-->
+<main id="obsah" class="hx">
+<section id="top" class="wrap hx-hero" aria-labelledby="hero-h">
+<div class="hx-hero-grid">
+<div class="hx-hero-text">
+<p class="hx-kicker"><span class="hx-dot" aria-hidden="true"></span>Open-source roboti, simulace zdarma</p>
+<h1 class="hx-h1" id="hero-h">Postavte si vlastního robota. <span class="hx-h1-2">Nejdřív ho vyzkoušejte v prohlížeči.</span></h1>
+<p class="hx-lead">Ruce, kráčející roboti, vozítka i bojoví roboti. Každého spustíte v simulaci zdarma a bez registrace, než za něj utratíte korunu.</p>
+<div class="hx-act">
+<a class="btn btn-act hx-btn" href="#roboti" data-cta="hero-pick">Vybrat robota <span aria-hidden="true">↓</span></a>
+<a class="btn btn-o hx-btn" href="sim/so101/" data-cta="hero-sim">Vyzkoušejte SO-101 v prohlížeči <span aria-hidden="true">→</span></a>
 </div>
+<p class="hero-note hx-note">Funguje i na telefonu. Nic neprodáváme, díly koupíte sami u dodavatelů.</p>
 </div>
-<figure class="hero-fig">
+<figure class="hx-fig">
 <a class="hero-media" href="sim/so101/" data-cta="hero-preview" tabindex="-1" aria-hidden="true">
 <img src="assets/media/so101-poster.jpg" width="960" height="540" alt="" fetchpriority="high">
 <video class="hero-video" muted loop playsinline preload="none" tabindex="-1" data-webm="assets/media/so101-loop.webm" data-mp4="assets/media/so101-loop.mp4" width="960" height="540"></video>
 </a>
-<figcaption class="hero-bar"><span class="mono">Obr. 1 — Záznam ze simulace SO-101: ruka sama vezme kostku a položí ji do misky. Fyzika MuJoCo, běží v prohlížeči.</span></figcaption>
+<figcaption class="hx-badge"><span class="hx-live" aria-hidden="true"></span>Záznam ze simulace SO-101 v prohlížeči</figcaption>
 </figure>
 </div>
-</section>
-
-<section id="vyzkousejte" class="wrap section" aria-labelledby="vyzk-h">
-<div class="g rule">
-<div class="a1 mono">N° 01 — Vyzkoušejte, než koupíte<code class="sec-k">sim.try()</code></div>
-<h2 class="a4 h2" id="vyzk-h" style="max-width:52rem">Tři kroky k vlastní ruce. Simulace je zdarma, platíte až za díly.</h2>
-</div>
-<div class="g">
-<div class="a1 hide-s"></div>
-<ol class="a4 path" aria-label="Cesta k vlastní SO-101">
-<li><a href="sim/so101/"><code>sim.try()</code><span>Vyzkoušet v simulaci</span></a></li>
-<li><a href="plan/so101/"><code>plan.parts()</code><span>Koupit díly podle plánu</span></a></li>
-<li><a href="#stavba"><code>build.arm()</code><span>Postavit podle návodu</span></a></li>
-</ol>
-</div>
-<div class="g" style="margin-top:clamp(24px,5vw,80px)">
-<div class="a1 hide-s"></div>
-<ol class="a4 steps steps4">
-<li class="step"><span class="mono step-k"><span>01</span><code>sim.try()</code></span><h3>Vyzkoušejte</h3><p>Táhnete modrou kouli a ruka ji sleduje, kliknete na kostku a ruka ji vezme. Pak projdete deset misí od přenesení kostky po laboratoř: pohyb nahrajete a ruka ho zopakuje, podobně jako při teleoperaci skutečné SO-101 v LeRobotu.</p><a class="step-a" href="sim/so101/">Spustit simulaci</a></li>
-<li class="step"><span class="mono step-k"><span>02</span><code>plan.parts()</code></span><h3>Nakupte díly</h3><p>SO-101 se staví jako pár: ovládací rukou (leader) hýbete vy a výkonná ruka (follower) ji kopíruje. Díly koupíte přímo u dodavatelů podle našeho plánu. U každé ceny je datum ověření a plán vám pomůže zkontrolovat variantu serv.</p><a class="step-a" href="plan/so101/" data-cta="plan">Otevřít plán nákupu</a></li>
-<li class="step"><span class="mono step-k"><span>03</span><code>build.arm()</code></span><h3>Postavte</h3><p>Rozložený pohled z originálních STL ukáže každý díl. ID serv, kalibraci a test si projdete na virtuální ruce, ještě než díly dorazí.</p><span class="step-links"><a class="step-a" href="navody/so101-sestaveni/">Otevřít návod ke stavbě</a><a class="step-a" href="sim/so101/nastaveni/">Nastavení serv nanečisto</a></span></li>
-</ol>
-</div>
-<div class="g feat-row">
-<figure class="feat-fig">
-<a href="sim/so101/" class="feat-shot" tabindex="-1" aria-hidden="true"><img src="assets/media/sim-objects.jpg" width="1100" height="530" alt="" loading="lazy" decoding="async"></a>
-<figcaption class="mono">Obr. 2 — Mise 07 Snídaně: jablko, banán a muffin na talíř. Předměty z knihoven NVIDIA SimReady a Google Scanned Objects (CC BY 4.0).</figcaption>
-</figure>
-<div class="feat-txt">
-<h3 class="feat-h">Mise 06–10: skutečné předměty s fyzikou</h3>
-<ul class="ticks ticks-light">
-<li>59 naskenovaných předmětů s hmotností a třením: jídlo, nádobí, nářadí, laboratorní sklo.</li>
-<li>Ruku chytíte tahem za kterýkoli článek, klepnutím na čelisti otevřete nebo zavřete chapadlo.</li>
-<li>V misi s perem kreslíte prstem nebo myší, pomáhá pohled shora.</li>
+<!--sim-cards--><div class="hx-pick" id="roboti">
+<div class="hx-pick-h"><h2 class="hx-h2s">Vyberte robota a vyzkoušejte ho</h2>
+<a class="hx-a" href="katalog/">Všech 24 robotů se simulací</a></div>
+<ul class="hx-cards">
+<li><a class="hx-card" href="sim/so101/" data-cta="pick-so101"><span class="hx-card-img"><img src="img/so101_white.jpg" width="1200" height="900" alt="" loading="lazy" decoding="async"></span><span class="hx-card-b"><b>SO-101</b><span>Robotická ruka</span></span><span class="hx-tag">10 misí</span></a></li>
+<li><a class="hx-card" href="sim/robot/?id=lekiwi" data-cta="pick-lekiwi"><span class="hx-card-img"><img src="img/lekiwi_white.jpg" width="1200" height="900" alt="" loading="lazy" decoding="async"></span><span class="hx-card-b"><b>LeKiwi</b><span>Mobilní manipulátor</span></span><span class="hx-tag">Řídíte ho</span></a></li>
+<li><a class="hx-card" href="sim/robot/?id=duck" data-cta="pick-duck"><span class="hx-card-img"><img src="img/duck_white.jpg" width="1200" height="900" alt="" loading="lazy" decoding="async"></span><span class="hx-card-b"><b>Open Duck Mini v2</b><span>Dvounohý robot</span></span><span class="hx-tag">Hýbete klouby</span></a></li>
+<li><a class="hx-card" href="sim/origin/" data-cta="pick-origin"><span class="hx-card-img"><img src="img/origin_poster.jpg" width="1200" height="900" alt="" loading="lazy" decoding="async"></span><span class="hx-card-b"><b>ROBOTO ORIGIN</b><span>Humanoidní robot · ukázka</span></span><span class="hx-tag">Chodí sám</span></a></li>
+<li><a class="hx-card" href="sim/arena/?robot=svrn" data-cta="pick-svrn"><span class="hx-card-img"><img src="img/svrn_white.jpg" width="1200" height="900" alt="" loading="lazy" decoding="async"></span><span class="hx-card-b"><b>Project SVRN</b><span>Bojový robot 150 g</span></span><span class="hx-tag">Zápas v aréně</span></a></li>
+<li><a class="hx-card" href="sim/robot/?id=bhl" data-cta="pick-bhl"><span class="hx-card-img"><img src="img/bhl_white.jpg" width="1200" height="900" alt="" loading="lazy" decoding="async"></span><span class="hx-card-b"><b>Berkeley Humanoid Lite</b><span>Humanoid</span></span><span class="hx-tag">Hýbete klouby</span></a></li>
+<li><a class="hx-card" href="sim/robot/?id=hand" data-cta="pick-hand"><span class="hx-card-img"><img src="img/hand_white.jpg" width="1200" height="900" alt="" loading="lazy" decoding="async"></span><span class="hx-card-b"><b>AmazingHand</b><span>Robotická dlaň</span></span><span class="hx-tag">Hýbete klouby</span></a></li>
+<li><a class="hx-card" href="sim/robot/?id=exomy" data-cta="pick-exomy"><span class="hx-card-img"><img src="img/exomy_white.jpg" width="1200" height="900" alt="" loading="lazy" decoding="async"></span><span class="hx-card-b"><b>ExoMy</b><span>Rover</span></span><span class="hx-tag">Řídíte ho</span></a></li>
 </ul>
-<a class="btn btn-act" href="sim/so101/" data-cta="features-sim">Vyzkoušejte SO-101 v prohlížeči <span aria-hidden="true">→</span></a>
+</div><!--/sim-cards-->
+</section>
+
+<section id="vyzkousejte" class="wrap hx-sec" aria-labelledby="vyzk-h">
+<div class="hx-head">
+<p class="hx-kicker"><span class="hx-dot" aria-hidden="true"></span>Nejlépe připravená cesta</p>
+<h2 class="hx-h2" id="vyzk-h">Začněte s robotickou rukou SO-101</h2>
+<p class="hx-sub">U ní vás provedeme celou cestou: simulace s misemi, plán nákupu dílů a návod ke stavbě.</p>
+</div>
+<!--hero-facts--><dl class="hero-facts hx-facts" aria-label="SO-101 v kostce"><div><dt>za díly na pár rukou</dt><dd>369–390 €</dd></div><div><dt>vaší práce</dt><dd>10–19 h</dd></div><div><dt>než dorazí díly</dt><dd>≈ 21 dní</dd></div><div><dt>nebo tiskový servis a počítač</dt><dd>3D tiskárna</dd></div></dl><p class="hx-facts-note">Ceny s dopravou ověřené 30. 10. – 7. 11. 2026. Díly tisknete sami (tiskárna ≈ 16,5 h), jedna ruka 191–209 €.</p><!--/hero-facts-->
+<ol class="hx-steps">
+<li class="hx-step"><span class="hx-num" aria-hidden="true">1</span><h3>Vyzkoušejte</h3><p>Ruku řídíte myší nebo prstem a projdete deset misí, od přenesení kostky po laboratoř.</p><a class="hx-a" href="sim/so101/">Spustit simulaci</a></li>
+<li class="hx-step"><span class="hx-num" aria-hidden="true">2</span><h3>Nakupte díly</h3><p>Plán ukáže, co koupit, u kterého dodavatele a za kolik. U každé ceny je datum ověření.</p><a class="hx-a" href="plan/so101/" data-cta="plan">Otevřít plán nákupu</a></li>
+<li class="hx-step"><span class="hx-num" aria-hidden="true">3</span><h3>Postavte</h3><p>Návod vás provede krok za krokem. Serva si nastavíte nanečisto, ještě než díly dorazí.</p><a class="hx-a" href="navody/so101-sestaveni/">Otevřít návod ke stavbě</a></li>
+</ol>
+<div class="hx-feat">
+<figure class="hx-feat-fig">
+<a href="sim/so101/" tabindex="-1" aria-hidden="true"><img src="assets/media/sim-objects.jpg" width="1100" height="530" alt="" loading="lazy" decoding="async"></a>
+<figcaption>Předměty: NVIDIA SimReady a Google Scanned Objects (CC BY 4.0).</figcaption>
+</figure>
+<div class="hx-feat-txt">
+<h3 class="hx-h3">Deset misí, 59 skutečných předmětů</h3>
+<p>Jídlo, nádobí, nářadí i laboratorní sklo s hmotností a třením. Pohyb nahrajete a ruka ho zopakuje, jako při učení skutečné SO-101.</p>
+<a class="btn btn-act hx-btn" href="sim/so101/" data-cta="features-sim">Vyzkoušejte SO-101 v prohlížeči <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </section>
 
-<section id="stavba" class="wrap section" aria-labelledby="stavba-h">
+<section id="stavba" class="wrap hx-sec hx-build" aria-labelledby="stavba-h">
 <!--build-tl-->
-<div class="g rule">
-<div class="a1 mono">N° 02 — Stavba SO-101<code class="sec-k">build.arm()</code></div>
-<h2 class="a4 h2" id="stavba-h" style="max-width:52rem">Sedm etap, odhad 10 až 19 hodin práce.</h2>
+<div class="hx-head">
+<h2 class="hx-h2" id="stavba-h">Sedm etap, odhad 10 až 19 hodin práce.</h2>
+<p class="hx-sub">Odhad pro pár rukou. Kliknutím otevřete etapu v návodu.</p>
 </div>
 <div class="g tl-row">
 <div class="tl-main">
-<p class="mono tl-meta">odhad pro pár rukou (ovládací + výkonná), díly tisknete sami</p>
 <ol class="tl">
-<li><a class="tl-i" href="navody/so101-sestaveni/#e0"><code class="tl-k">stage_0</code><span class="tl-n"><b>Před stavbou</b><span>Nářadí, místo a kontrola serv</span></span><span class="tl-h">1–2 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:12.5%"></i><i class="tl-r" style="left:12.5%;width:12.5%"></i></span></a></li>
-<li><a class="tl-i" href="navody/so101-sestaveni/#e1"><code class="tl-k">stage_1</code><span class="tl-n"><b>Tisk</b><span>Tisk dílů a odstranění podpor</span></span><span class="tl-h">1,5–3 h<span class="tl-x">+ tiskárna ≈ 16,5 h</span></span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:18.8%"></i><i class="tl-r" style="left:18.8%;width:18.8%"></i></span></a></li>
-<li><a class="tl-i" href="navody/so101-sestaveni/#e2"><code class="tl-k">stage_2</code><span class="tl-n"><b>ID serv</b><span>Každé servo dostane vlastní ID, ještě před montáží</span></span><span class="tl-h">1–2 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:12.5%"></i><i class="tl-r" style="left:12.5%;width:12.5%"></i></span></a></li>
-<li><a class="tl-i" href="navody/so101-sestaveni/#e3"><code class="tl-k">stage_3</code><span class="tl-n"><b>Mechanika</b><span>Kloub po kloubu: základna, rameno, loket, zápěstí, chapadlo</span></span><span class="tl-h">4–8 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:50%"></i><i class="tl-r" style="left:50%;width:50%"></i></span></a></li>
-<li><a class="tl-i" href="navody/so101-sestaveni/#e4"><code class="tl-k">stage_4</code><span class="tl-n"><b>Elektronika</b><span>Řetěz serv, řídicí deska a napájení</span></span><span class="tl-h">0,5–1 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:6.3%"></i><i class="tl-r" style="left:6.3%;width:6.3%"></i></span></a></li>
-<li><a class="tl-i" href="navody/so101-sestaveni/#e5"><code class="tl-k">stage_5</code><span class="tl-n"><b>První pohyb</b><span>Kalibrace a teleoperace</span></span><span class="tl-h">1–2 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:12.5%"></i><i class="tl-r" style="left:12.5%;width:12.5%"></i></span></a></li>
-<li><a class="tl-i" href="navody/so101-sestaveni/#e6"><code class="tl-k">stage_6</code><span class="tl-n"><b>Simulace a realita</b><span>Co si dnes vyzkoušíte v simulaci a co ne</span></span><span class="tl-h">0,5–1 h<span class="tl-x">volitelné</span></span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:6.3%"></i><i class="tl-r" style="left:6.3%;width:6.3%"></i></span></a></li>
+<li><a class="tl-i" href="navody/so101-sestaveni/#e0"><span class="tl-k" aria-hidden="true">1</span><span class="tl-n"><b>Před stavbou</b><span>Nářadí, místo a kontrola serv</span></span><span class="tl-h">1–2 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:12.5%"></i><i class="tl-r" style="left:12.5%;width:12.5%"></i></span></a></li>
+<li><a class="tl-i" href="navody/so101-sestaveni/#e1"><span class="tl-k" aria-hidden="true">2</span><span class="tl-n"><b>Tisk</b><span>Tisk dílů a odstranění podpor</span></span><span class="tl-h">1,5–3 h<span class="tl-x">+ tiskárna ≈ 16,5 h</span></span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:18.8%"></i><i class="tl-r" style="left:18.8%;width:18.8%"></i></span></a></li>
+<li><a class="tl-i" href="navody/so101-sestaveni/#e2"><span class="tl-k" aria-hidden="true">3</span><span class="tl-n"><b>ID serv</b><span>Každé servo dostane vlastní ID, ještě před montáží</span></span><span class="tl-h">1–2 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:12.5%"></i><i class="tl-r" style="left:12.5%;width:12.5%"></i></span></a></li>
+<li><a class="tl-i" href="navody/so101-sestaveni/#e3"><span class="tl-k" aria-hidden="true">4</span><span class="tl-n"><b>Mechanika</b><span>Kloub po kloubu: základna, rameno, loket, zápěstí, chapadlo</span></span><span class="tl-h">4–8 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:50%"></i><i class="tl-r" style="left:50%;width:50%"></i></span></a></li>
+<li><a class="tl-i" href="navody/so101-sestaveni/#e4"><span class="tl-k" aria-hidden="true">5</span><span class="tl-n"><b>Elektronika</b><span>Řetěz serv, řídicí deska a napájení</span></span><span class="tl-h">0,5–1 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:6.3%"></i><i class="tl-r" style="left:6.3%;width:6.3%"></i></span></a></li>
+<li><a class="tl-i" href="navody/so101-sestaveni/#e5"><span class="tl-k" aria-hidden="true">6</span><span class="tl-n"><b>První pohyb</b><span>Kalibrace a teleoperace</span></span><span class="tl-h">1–2 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:12.5%"></i><i class="tl-r" style="left:12.5%;width:12.5%"></i></span></a></li>
+<li><a class="tl-i" href="navody/so101-sestaveni/#e6"><span class="tl-k" aria-hidden="true">7</span><span class="tl-n"><b>Simulace a realita</b><span>Co si dnes vyzkoušíte v simulaci a co ne</span></span><span class="tl-h">0,5–1 h<span class="tl-x">volitelné</span></span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:6.3%"></i><i class="tl-r" style="left:6.3%;width:6.3%"></i></span></a></li>
 </ol>
 <p class="tl-sum"><span class="mono">celkem</span><b>10–19 h práce</b><span class="mono">+ tiskárna ≈ 16,5 h</span></p>
 <a class="btn" href="navody/so101-sestaveni/" data-cta="build-guide">Otevřít návod ke stavbě <span aria-hidden="true">→</span></a>
 </div>
-<figure class="ph ph-empty hide-s" data-photo="so101-build"><span class="ph-img"><img src="img/so101_white.jpg" width="1200" height="900" alt="Robotická ruka SO-101, vizualizace z CAD projektu" loading="lazy" decoding="async"><span class="ph-tag">render</span></span><figcaption class="mono">Obr. 3 — Vizualizace SO-101 z CAD projektu. Fotku z vlastní stavby zatím nemáme.</figcaption></figure>
+<figure class="ph ph-empty hide-s" data-photo="so101-build"><span class="ph-img"><img src="img/so101_white.jpg" width="1200" height="900" alt="Robotická ruka SO-101, vizualizace z CAD projektu" loading="lazy" decoding="async"><span class="ph-tag">render</span></span><figcaption class="mono">Vizualizace SO-101 z CAD projektu. Fotku z vlastní stavby zatím nemáme.</figcaption></figure>
 </div>
 <!--/build-tl-->
 </section>

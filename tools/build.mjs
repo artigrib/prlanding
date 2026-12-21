@@ -466,20 +466,56 @@ function heroFacts(L) {
     : ck.oldest.slice(0, 4) === ck.newest.slice(0, 4) ? `${day(ck.oldest).replace(/ \d{4}$/, '')}\u00a0– ${day(ck.newest)}` : `${day(ck.oldest)}\u00a0– ${day(ck.newest)}`;
   const about = r => (r[0] === r[1] ? '≈\u00a0' : '');   // one number = an estimate, not a promise
   const bt = pair.build_time, pr = bt.print_hours;
-  const rows = en ? [
-    ['Parts', `${rng(pair.totals.landed_eur, '€')} for a pair with shipping, parts printed yourself; one arm ${rng(one.totals.landed_eur, '€')}`],
-    ['Prices checked', checked],
-    ['Delivery', about(pair.eta_days) + rng(pair.eta_days, 'days')],
-    ['Time', `printer ≈ ${nf.format(pr[0])} h, your work ${rng(bt.work_hours, 'h')}`],
-    ['You need', 'a 3D printer (or a print service) and a computer with Python']
+  // four big numbers people decide on, then one quiet line with the fine print
+  const big = en ? [
+    [rng(pair.totals.landed_eur, '€'), 'parts for a pair of arms'],
+    [rng(bt.work_hours, 'h'), 'of your work'],
+    [about(pair.eta_days) + rng(pair.eta_days, 'days'), 'for the parts to arrive'],
+    ['3D printer', 'or a print service, plus a computer']
   ] : [
-    ['Díly', `${rng(pair.totals.landed_eur, '€')} za pár rukou s dopravou, díly tisknete sami; jedna ruka ${rng(one.totals.landed_eur, '€')}`],
-    ['Ceny ověřené', checked],
-    ['Dodání', about(pair.eta_days) + rng(pair.eta_days, 'dní')],
-    ['Čas', `tiskárna ≈ ${nf.format(pr[0])} h, vaše práce ${rng(bt.work_hours, 'h')}`],
-    ['Potřebujete', '3D tiskárnu (nebo tiskový servis) a počítač s Pythonem']
+    [rng(pair.totals.landed_eur, '€'), 'za díly na pár rukou'],
+    [rng(bt.work_hours, 'h'), 'vaší práce'],
+    [about(pair.eta_days) + rng(pair.eta_days, 'dní'), 'než dorazí díly'],
+    ['3D tiskárna', 'nebo tiskový servis a počítač']
   ];
-  return `<dl class="hero-facts" aria-label="${en ? 'SO-101 at a glance' : 'SO-101 v kostce'}">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  const note = en
+    ? `Prices with shipping, checked ${checked}. Parts printed yourself (printer ≈ ${nf.format(pr[0])} h); one arm ${rng(one.totals.landed_eur, '€')}.`
+    : `Ceny s dopravou ověřené ${checked}. Díly tisknete sami (tiskárna ≈ ${nf.format(pr[0])} h), jedna ruka ${rng(one.totals.landed_eur, '€')}.`;
+  return `<dl class="hero-facts hx-facts" aria-label="${en ? 'SO-101 at a glance' : 'SO-101 v kostce'}">${big.map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` +
+    `<p class="hx-facts-note">${esc(note)}</p>`;
+}
+// home: "pick a robot" cards — robots that already have a simulation on the site, each card opens its sim.
+// Which sims exist comes from the files: sim/models/index.json (shared engine /sim/robot/?id=), the arena robots
+// (sim: 'arena' in data.js), the SO-101 sim and the showcases (PR_SHOWCASE). HOME_PICKS is only the order on the home page.
+const HOME_PICKS = ['so101', 'lekiwi', 'duck', 'origin', 'svrn', 'bhl', 'hand', 'exomy'];
+const SIM_MODELS = JSON.parse(read('sim/models/index.json')).models;
+const SIM_IDS = new Set([...SIM_MODELS, ...R.filter(r => r.sim === 'arena' || r.sim === 'so101').map(r => r.id)]);
+function simCards(L) {
+  const en = L === 'en', D = W[L], all = [...D.PR_ROBOTS, ...(D.PR_SHOWCASE || [])];
+  const nSim = SIM_IDS.size;
+  const cards = HOME_PICKS.map(id => {
+    const r = all.find(x => x.id === id);
+    if (!r) throw new Error(`HOME_PICKS: no robot ${id}`);
+    const show = (D.PR_SHOWCASE || []).some(x => x.id === id);
+    if (!show && !SIM_IDS.has(id)) throw new Error(`HOME_PICKS: ${id} has no simulation`);
+    const meta = SIM_MODELS.includes(id) ? JSON.parse(read(`sim/models/${id}/meta.json`)) : null;
+    const href = id === 'so101' ? 'sim/so101/' : r.sim === 'arena' ? `sim/arena/?robot=${id}` : show ? `sim/${r.sim}/` : `sim/robot/?id=${id}`;
+    const tag = id === 'so101' ? (en ? '10 missions' : '10 misí')
+      : r.sim === 'arena' ? (en ? 'Arena match' : 'Zápas v aréně')
+      : show ? (en ? 'Walks on its own' : 'Chodí sám')
+      : meta && meta.drive ? (en ? 'You drive it' : 'Řídíte ho')
+      : (en ? 'Move its joints' : 'Hýbete klouby');
+    const img = show ? `img/${id}_poster.jpg` : `img/${id}_white.jpg`;
+    return `<li><a class="hx-card" href="${href}" data-cta="pick-${id}"><span class="hx-card-img"><img src="${img}" width="1200" height="900" alt="" loading="lazy" decoding="async"></span>` +
+      `<span class="hx-card-b"><b>${esc(r.name)}</b><span>${esc(r.type)}${show ? (en ? ' · showcase' : ' · ukázka') : ''}</span></span><span class="hx-tag">${tag}</span></a></li>`;
+  }).join('\n');
+  return `<div class="hx-pick" id="roboti">
+<div class="hx-pick-h"><h2 class="hx-h2s">${en ? 'Pick a robot and try it' : 'Vyberte robota a vyzkoušejte ho'}</h2>
+<a class="hx-a" href="${en ? 'en/catalogue/' : 'katalog/'}">${en ? `All ${nSim} robots with a simulation` : `Všech ${nSim} robotů se simulací`}</a></div>
+<ul class="hx-cards">
+${cards}
+</ul>
+</div>`;
 }
 // {px:pair} / {px:one} in page titles and descriptions: SO-101 parts with shipping in €, the same numbers as heroFacts()
 function pxTokens(L) {
@@ -492,8 +528,8 @@ const PX = { cs: pxTokens('cs'), en: pxTokens('en') };
 const expandPx = (s, L, where) => String(s).replace(/\{px:([a-z]+)\}/g, (m, k) => { if (!(k in PX[L])) throw new Error(`${where}: unknown price token ${m}`); return PX[L][k]; });
 // home: search title + description (the hero shows the same price), and a WebSite entity next to the Organization
 const HOME_META = {
-  cs: { title: 'SO-101: simulace, díly a návod | printedrobotics.cz', description: 'Robotickou ruku SO-101 si vyzkoušíte v simulaci v prohlížeči. Díly na pár za {px:pair} s dopravou koupíte sami u dodavatelů, stavbou vás provede návod.' },
-  en: { title: 'SO-101 arm: simulation, parts, guide | printedrobotics.cz', description: 'Try the SO-101 robot arm in a browser simulation. Parts for a pair cost {px:pair} with shipping, bought from suppliers yourself; a guide covers the build.' }
+  cs: { title: 'Open-source roboti: simulace zdarma | printedrobotics.cz', description: 'Open-source roboty vyzkoušíte zdarma v simulaci v prohlížeči. U ruky SO-101 vás provedeme nákupem dílů (pár za {px:pair} s dopravou) i stavbou.' },
+  en: { title: 'Open-source robots: free simulations | printedrobotics.cz', description: 'Try open-source robots free in a browser simulation. For the SO-101 arm we guide you through the parts (a pair for {px:pair} with shipping) and the build.' }
 };
 function homeMeta(html, L) {
   const m = HOME_META[L], site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'printedrobotics.cz', url: SITE + PATH.home(L), inLanguage: L };
@@ -514,7 +550,7 @@ function photoSlot(id, L, fb) {
   }
   if (!fb.src) return '';  // no render that would be honest here (e.g. a meetup): the slot stays empty until the photo exists
   return `<figure class="ph ph-empty" data-photo="${id}"><span class="ph-img"><img src="${fb.src}" width="${fb.w}" height="${fb.h}" alt="${esc(fb.alt)}" loading="lazy" decoding="async"><span class="ph-tag">render</span></span>` +
-    `<figcaption class="mono">${esc(fb.no)} — ${esc(fb.cap)}</figcaption></figure>`;
+    `<figcaption class="mono">${fb.no ? esc(fb.no) + ' — ' : ''}${esc(fb.cap)}</figcaption></figure>`;
 }
 // photo slots marked in index.html as <!--photo:<id>--><!--/photo--> (the build timeline adds its own)
 const PHOTO_SLOTS = {
@@ -535,21 +571,20 @@ function buildTimeline(L) {
   const rows = st.map((s, i) => {
     const extra = [s.id === 'e1' ? (en ? `+ printer ≈ ${t.print} h` : `+ tiskárna ≈ ${t.print} h`) : '', s.optional ? (en ? 'optional' : 'volitelné') : ''].filter(Boolean)
       .map(x => `<span class="tl-x">${x}</span>`).join('');
-    return `<li><a class="tl-i" href="navody/so101-sestaveni/#${s.id}"><code class="tl-k">stage_${i}</code>` +
+    return `<li><a class="tl-i" href="navody/so101-sestaveni/#${s.id}"><span class="tl-k" aria-hidden="true">${i + 1}</span>` +
       `<span class="tl-n"><b>${esc(en ? s.name : s.name_cs)}</b><span>${esc(expandBt(head(s.id), L, 'assembly ' + s.id))}</span></span>` +
       `<span class="tl-h">${t[s.id]} h${extra}</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:${pct(s.hours[0])}%"></i><i class="tl-r" style="left:${pct(s.hours[0])}%;width:${pct(s.hours[1] - s.hours[0])}%"></i></span></a></li>`;
   }).join('\n');
   const fig = photoSlot('so101-build', L, en
-    ? { no: 'Fig. 3', src: 'img/so101_white.jpg', w: 1200, h: 900, alt: 'SO-101 robot arm, a render from the project CAD', cap: 'SO-101 rendered from the project CAD. We do not have a photo of our own build yet.', photoCap: 'Our SO-101 build.' }
-    : { no: 'Obr. 3', src: 'img/so101_white.jpg', w: 1200, h: 900, alt: 'Robotická ruka SO-101, vizualizace z CAD projektu', cap: 'Vizualizace SO-101 z CAD projektu. Fotku z vlastní stavby zatím nemáme.', photoCap: 'Naše stavba SO-101.' });
+    ? { no: '', src: 'img/so101_white.jpg', w: 1200, h: 900, alt: 'SO-101 robot arm, a render from the project CAD', cap: 'SO-101 rendered from the project CAD. We do not have a photo of our own build yet.', photoCap: 'Our SO-101 build.' }
+    : { no: '', src: 'img/so101_white.jpg', w: 1200, h: 900, alt: 'Robotická ruka SO-101, vizualizace z CAD projektu', cap: 'Vizualizace SO-101 z CAD projektu. Fotku z vlastní stavby zatím nemáme.', photoCap: 'Naše stavba SO-101.' });
   const figOut = fig.replace('<figure class="ph ph-empty"', '<figure class="ph ph-empty hide-s"');   // a real photo (assets/photos) shows on phones too
-  return `<div class="g rule">
-<div class="a1 mono">N° 02 — ${en ? 'Building the SO-101' : 'Stavba SO-101'}<code class="sec-k">build.arm()</code></div>
-<h2 class="a4 h2" id="stavba-h" style="max-width:52rem">${esc(intro)}.</h2>
+  return `<div class="hx-head">
+<h2 class="hx-h2" id="stavba-h">${esc(intro)}.</h2>
+<p class="hx-sub">${en ? 'Estimate for a pair of arms. Click a stage to open it in the guide.' : 'Odhad pro pár rukou. Kliknutím otevřete etapu v návodu.'}</p>
 </div>
 <div class="g tl-row">
 <div class="tl-main">
-<p class="mono tl-meta">${en ? 'estimate for a pair (leader + follower), parts printed yourself' : 'odhad pro pár rukou (ovládací + výkonná), díly tisknete sami'}</p>
 <ol class="tl">
 ${rows}
 </ol>
@@ -589,11 +624,12 @@ const FOOT = {
 const footLinks = (L, root) => `<nav class="foot-links" aria-label="${L === 'en' ? 'More pages' : 'Další stránky'}">${FOOT[L].map(([h, t]) => `<a href="${root}${h}">${t}</a>`).join('')}</nav>`;
 let home = read('index.html');
 home = home.replace(/<!--build-tl-->[\s\S]*?<!--\/build-tl-->/, `<!--build-tl-->\n${buildTimeline('cs')}\n<!--/build-tl-->`)
-  .replace(/<!--hero-facts-->[\s\S]*?<!--\/hero-facts-->/, () => `<!--hero-facts-->${heroFacts('cs')}<!--/hero-facts-->`);
+  .replace(/<!--hero-facts-->[\s\S]*?<!--\/hero-facts-->/, () => `<!--hero-facts-->${heroFacts('cs')}<!--/hero-facts-->`)
+  .replace(/<!--sim-cards-->[\s\S]*?<!--\/sim-cards-->/, () => `<!--sim-cards-->${simCards('cs')}<!--/sim-cards-->`);
 home = fillPhotos(home, 'cs');
 home = homeMeta(home, 'cs');
 home = home.replace(/<!--foot-links-->[\s\S]*?<!--\/foot-links-->/, () => `<!--foot-links-->${footLinks('cs', '')}<!--/foot-links-->`);
-if (!home.includes('<!--/build-tl-->') || !home.includes('<dl class="hero-facts"')) throw new Error('index.html: build-tl or hero-facts placeholder not found');
+if (!home.includes('<!--/build-tl-->') || !home.includes('<dl class="hero-facts') || !home.includes('<ul class="hx-cards">')) throw new Error('index.html: build-tl or hero-facts placeholder not found');
 // the home page carries only the SO-101 path; these blocks moved to novinky/, katalog/ and the footer
 for (const id of ['arena', 'ai', 'novinky', 'pripravujeme', 'katalog', 'skoly', 'komunita', 'licence']) if (home.includes(`<section id="${id}"`)) throw new Error(`index.html: section #${id} is back on the home page; it belongs off the main path`);
 // Czech home gets its hreflang pair + switcher; the English home is rendered from it
@@ -604,8 +640,8 @@ for (const id of ['arena', 'ai', 'novinky', 'pripravujeme', 'katalog', 'skoly', 
   let en = home
     .replace('<html lang="cs">', '<html lang="en">')
     .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE}en/">`)
-    .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Try a robot in your browser, then build it">')
-    .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Try the SO-101 robot arm free in a browser simulation. Then find out which parts to buy and where, and build it with the guide.">')
+    .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Build an open-source robot. Try it in your browser first">')
+    .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Arms, walking robots, rovers and combat robots: try each one free in a browser simulation, then find out which parts to buy and build it.">')
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${SITE}en/">`)
     .replace(/<meta property="og:image:alt" content="[^"]*">/, '<meta property="og:image:alt" content="The simulated SO-101 robot arm carrying a cube into a bowl">')
     .replace('<meta property="og:locale" content="cs_CZ">', '<meta property="og:locale" content="en_GB">')
@@ -615,7 +651,8 @@ for (const id of ['arena', 'ai', 'novinky', 'pripravujeme', 'katalog', 'skoly', 
   en = homeMeta(en, 'en');
   en = en.replace(/<!--foot-links-->[\s\S]*?<!--\/foot-links-->/, () => `<!--foot-links-->${footLinks('en', '../')}<!--/foot-links-->`);
   en = en.replace(/<!--build-tl-->[\s\S]*?<!--\/build-tl-->/, `<!--build-tl-->\n${buildTimeline('en')}\n<!--/build-tl-->`)
-    .replace(/<!--hero-facts-->[\s\S]*?<!--\/hero-facts-->/, () => `<!--hero-facts-->${heroFacts('en')}<!--/hero-facts-->`);
+    .replace(/<!--hero-facts-->[\s\S]*?<!--\/hero-facts-->/, () => `<!--hero-facts-->${heroFacts('en')}<!--/hero-facts-->`)
+    .replace(/<!--sim-cards-->[\s\S]*?<!--\/sim-cards-->/, () => `<!--sim-cards-->${simCards('en')}<!--/sim-cards-->`);
   en = wireI18n(en, 'en', page, '', page, '').replace(/<script src="assets\/data\.js"><\/script>/, m => m + '\n<script src="assets/data.en.js"></script>');
   en = enLinks(translateHtml(en), page, '');
   assertEnglish(en, page);
