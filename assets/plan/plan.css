@@ -33,7 +33,7 @@
 .plan-more>summary::-webkit-details-marker{display:none}
 .plan-vt caption{text-align:left;font-weight:500;padding:8px 0}
 .plan-flags li{line-height:1.45}
-.pb{display:inline-block;font-family:var(--mono);font-size:12px;line-height:1.4;padding:1px 6px;border:1px solid currentColor;white-space:nowrap}
+.pb{display:inline-block;font-family:var(--mono);font-size:13px;line-height:1.4;padding:1px 6px;border:1px solid currentColor;white-space:nowrap}
 .pb-verified{color:var(--ok);background:var(--ok-bg)}
 .pb-carried,.pb-estimate{color:var(--amber);background:var(--amber-bg)}
 .pb-unverified{color:var(--ink-2)}
@@ -70,7 +70,7 @@
 .pl-chk label{font-size:14px;color:var(--ink-2)}
 .pl-name{display:flex;flex-direction:column;gap:2px;min-width:0}
 .pl-name b{font-weight:500}
-.pl-name small{color:var(--mute);font-size:13px}
+.pl-name small{color:var(--mute);font-size:14px}
 .pl-src{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .pl-src a{display:inline-flex;align-items:center;min-height:24px;text-underline-offset:3px}
 .plan-alts{grid-column:2 / -1;font-size:14px}
@@ -88,7 +88,7 @@
 .plan-next{display:flex;flex-direction:column;gap:10px;max-width:46rem;border:2px solid var(--ok);background:var(--ok-bg);padding:16px}
 .plan-wait{margin:0;max-width:46rem}
 /* buyer reviews: our paraphrased signals per source */
-.plan-rv{display:block;color:var(--ink-2);font-size:13px;line-height:1.45}
+.plan-rv{display:block;color:var(--ink-2);font-size:14px;line-height:1.45}
 .plan-rv-warn{color:var(--warn)}
 .rv-sig{display:inline}
 .rv-variant_mismatch,.rv-missing_parts{color:var(--warn);font-weight:500}
@@ -98,7 +98,7 @@
 .plan-note-changed{border-color:var(--ok);background:var(--ok-bg)}
 .plan-note b{font-weight:500}
 .plan-note p{margin:0}
-.plan-src{font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.plan-src{font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
 .plan-safety{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
 .plan-safety b{font-weight:600}
 .plan-safety-box{border:2px solid var(--warn);padding:clamp(16px,2.4vw,28px);display:flex;flex-direction:column;gap:12px;max-width:52rem}
