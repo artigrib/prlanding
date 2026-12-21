@@ -40,7 +40,7 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
     const listed = await page.locator('#list-ul a').count();
     ok(listed >= IDS.length, `no id: list shows the robots with missions (${listed})`);
     await page.close();
-    page = await open('?id=hand&lang=en');
+    page = await open('?id=duck&lang=en');
     ok(await page.locator('#list').isVisible() && /no missions yet/.test(await page.textContent('#panel')), 'model without tasks: note + list');
     await page.close();
 

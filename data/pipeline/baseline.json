@@ -39,7 +39,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S2"
+      "sim": "S3"
     },
     "otto": {
       "card": true,
@@ -159,7 +159,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S2"
+      "sim": "S3"
     },
     "koch": {
       "card": true,

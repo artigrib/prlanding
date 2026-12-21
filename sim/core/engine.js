@@ -6,6 +6,7 @@ import { loadMujoco, mountModel, metaUrl, resetPose, fetchBytes } from './mujoco
 import { Joints } from './joints.js';
 import { Viewer } from './render.js';
 import { Drive } from './drive.js';
+import { Gait } from './gait.js';
 export { hasWebGL } from './webgl.js';
 
 
@@ -44,7 +45,8 @@ export class RobotSim {
   constructor({ THREE, OrbitControls, mj, model, data, meta }, opts) {
     Object.assign(this, { mj, m: model, d: data, meta, opts });
     this.joints = new Joints(mj, model, data, meta);
-    this.drive = meta.drive && this.joints.physics ? new Drive(mj, model, data, meta.drive) : null;
+    // wheels (meta.drive) or legs (meta.gait): both take fwd / turn / strafe commands
+    this.drive = !this.joints.physics ? null : meta.gait ? new Gait(this.joints, meta.gait) : meta.drive ? new Drive(mj, model, data, meta.drive) : null;
     this.view = new Viewer({ T: THREE, OrbitControls, canvas: opts.canvas, mj, model, data, meta,
       onInteract: opts.onInteract, onContextLost: opts.onContextLost, onContextRestored: opts.onContextRestored });
     this.resets = 0;
@@ -63,6 +65,7 @@ export class RobotSim {
   /** Advance dt seconds: input hooks, joints/physics, NaN guard. No drawing. */
   tick(dt) {
     this.opts.onFrame && this.opts.onFrame(dt);
+    if (this.drive && this.drive.tick) this.drive.tick(dt);
     this.joints.step(dt);
     if (this.joints.unstable()) { this.resets++; this.reset(); }
     this.opts.afterStep && this.opts.afterStep(dt);

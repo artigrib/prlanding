@@ -3,7 +3,7 @@
 // window.__sim.advance(sec) (software GL in CI is too slow for real time).
 
 import { pickLang, STRINGS } from '../core/i18n.js';
-import { tr } from '../core/meta.js';
+import { tr, strafes } from '../core/meta.js';
 import { hasWebGL, loadRobot, RobotSim } from '../core/engine.js';
 import { JointPanel } from '../core/panel.js';
 import { Input } from '../core/input.js';
@@ -76,7 +76,7 @@ async function start() {
   $('level-hint').textContent = S.levelHint[meta.level];
   if (meta.page) { $('tasks').href = new URL('../..' + meta.page + (lang === 'en' ? (meta.page.includes('?') ? '&' : '?') + 'lang=en' : ''), location.href).href; $('tasks-p').hidden = false; }
   const kit = $('kit'); kit.href = lang === 'en' ? `../../en/kit/${meta.id}/` : `../../sada/${meta.id}/`; kit.hidden = false;
-  if (meta.drive && meta.level !== 'S1') $('keys').textContent = (meta.joints.length ? S.keys + ' ' : '') + S.driveKeys + (meta.drive.omni ? ' ' + S.omniKeys : '');
+  if ((meta.drive || meta.gait) && meta.level !== 'S1') $('keys').textContent = (meta.joints.length ? S.keys + ' ' : '') + S.driveKeys + (strafes(meta) ? ' ' + S.omniKeys : '');
   if (!meta.joints.length) { $('joints-h').hidden = true; $('b-play').hidden = true; }
   const src = $('source'); src.textContent = '';
   const a = document.createElement('a'); a.href = meta.source.cad; a.rel = 'noopener'; a.textContent = S.source;

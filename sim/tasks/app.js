@@ -4,7 +4,7 @@
 // it through window.__sim.advance(sec).
 
 import { pickLang, STRINGS } from '../core/i18n.js';
-import { tr } from '../core/meta.js';
+import { tr, strafes } from '../core/meta.js';
 import { hasWebGL, loadRobot, loadMeta, RobotSim } from '../core/engine.js';
 import { JointPanel } from '../core/panel.js';
 import { Input } from '../core/input.js';
@@ -106,7 +106,7 @@ async function start() {
   $('c').setAttribute('aria-label', `${S.model} ${name}`);
   $('model-a').href = '../robot/' + q({ id });
   const kit = $('kit'); kit.href = lang === 'en' ? `../../en/kit/${meta.id}/` : `../../sada/${meta.id}/`; kit.hidden = false;
-  $('keys').textContent = (meta.joints.length ? S.keys : '') + (meta.drive ? ' ' + S.driveKeys + (meta.drive.omni ? ' ' + S.omniKeys : '') : '');
+  $('keys').textContent = (meta.joints.length ? S.keys : '') + ((meta.drive || meta.gait) ? ' ' + S.driveKeys + (strafes(meta) ? ' ' + S.omniKeys : '') : '');
   if (!meta.joints.length) { $('joints-h').hidden = true; $('b-home').hidden = true; }
   const src = $('source'); src.textContent = '';
   const a = document.createElement('a'); a.href = meta.source.cad; a.rel = 'noopener'; a.textContent = S.source;

@@ -1,11 +1,12 @@
 {
   "id": "sesame",
   "version": 1,
-  "level": "S2",
+  "level": "S3",
   "name": {
     "cs": "Sesame",
     "en": "Sesame"
   },
+  "page": "/sim/tasks/?id=sesame",
   "model": "robot.xml",
   "files": {
     "robot.xml": "robot.xml",
@@ -132,6 +133,114 @@
   "render": {
     "materials": {
       "print": "#F2F2EE"
+    }
+  },
+  "gait": {
+    "freq": 3.42,
+    "joints": [
+      {
+        "joint": "hip_fl",
+        "base": -0.2597,
+        "amp": 0.2813,
+        "phase": 0,
+        "wave": "sin",
+        "by": {
+          "fwd": -1,
+          "strafe": 1,
+          "turn": -1
+        }
+      },
+      {
+        "joint": "hip_fr",
+        "base": 0.2597,
+        "amp": 0.2813,
+        "phase": 3.1416,
+        "wave": "sin",
+        "by": {
+          "fwd": 1,
+          "strafe": 1,
+          "turn": -1
+        }
+      },
+      {
+        "joint": "hip_rr",
+        "base": 0.2597,
+        "amp": 0.2813,
+        "phase": 0,
+        "wave": "sin",
+        "by": {
+          "fwd": 1,
+          "strafe": -1,
+          "turn": 1
+        }
+      },
+      {
+        "joint": "hip_rl",
+        "base": -0.2597,
+        "amp": 0.2813,
+        "phase": 3.1416,
+        "wave": "sin",
+        "by": {
+          "fwd": -1,
+          "strafe": -1,
+          "turn": -1
+        }
+      },
+      {
+        "joint": "knee_fl",
+        "base": -0.1578,
+        "amp": 0.7671,
+        "phase": 4.7476,
+        "wave": "lift",
+        "by": "any"
+      },
+      {
+        "joint": "knee_fr",
+        "base": -0.1578,
+        "amp": 0.7671,
+        "phase": 7.8892,
+        "wave": "lift",
+        "by": "any"
+      },
+      {
+        "joint": "knee_rr",
+        "base": 0.1578,
+        "amp": -0.7671,
+        "phase": 4.7476,
+        "wave": "lift",
+        "by": "any"
+      },
+      {
+        "joint": "knee_rl",
+        "base": 0.1578,
+        "amp": -0.7671,
+        "phase": 7.8892,
+        "wave": "lift",
+        "by": "any"
+      }
+    ]
+  },
+  "tasks": {
+    "missions": [
+      "drive"
+    ],
+    "lerobot": {
+      "robot_type": "sesame",
+      "joints": {
+        "hip_fl": "hip_fl",
+        "knee_fl": "knee_fl",
+        "hip_fr": "hip_fr",
+        "knee_fr": "knee_fr",
+        "hip_rr": "hip_rr",
+        "knee_rr": "knee_rr",
+        "hip_rl": "hip_rl",
+        "knee_rl": "knee_rl"
+      },
+      "base": {
+        "x": 0.16,
+        "y": 0.09,
+        "theta": 20
+      }
     }
   },
   "source": {

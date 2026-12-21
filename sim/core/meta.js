@@ -6,12 +6,12 @@ export const CONTRACT_VERSION = 1;
 export const LEVELS = ['S1', 'S2', 'S3'];
 export const ID_RE = /^[a-z0-9][a-z0-9_-]*$/;
 
-const TOP = ['id', 'version', 'level', 'name', 'page', 'model', 'files', 'keyframe', 'joints', 'groups', 'view', 'render', 'drive', 'tasks', 'source'];
+const TOP = ['id', 'version', 'level', 'name', 'page', 'model', 'files', 'keyframe', 'joints', 'groups', 'view', 'render', 'drive', 'gait', 'tasks', 'source'];
 const JOINT = ['name', 'actuator', 'label', 'group', 'grip'];
 const RENDER = ['materials', 'hideBodies', 'floor'];
 const VIEW = ['target', 'distance', 'azimuth', 'elevation', 'follow'];
 const DRIVE = ['left', 'right', 'omni', 'speed', 'steer'];
-const TASKS = ['missions', 'tips', 'cube', 'lerobot'];
+const TASKS = ['missions', 'tips', 'cube', 'sample', 'lerobot'];
 const MISSION_KINDS = ['reach', 'push', 'drive'];
 const SOURCE = ['cad', 'authors', 'license', 'notice', 'joints'];
 
@@ -24,6 +24,8 @@ export const driveActuators = (dr) => [...(dr.left || []), ...(dr.right || []), 
   ...(Array.isArray(dr.omni) ? dr.omni.map((w) => w && w.actuator).filter(Boolean) : [])];
 
 /** Pick the language of a {cs, en} text. */
+/** Can the model move sideways (Q/E keys)? Omni wheels, or a gait with a strafe stride. */
+export const strafes = (meta) => !!((meta.drive && meta.drive.omni) || (meta.gait && meta.gait.joints.some((g) => g.by && g.by.strafe)));
 export const tr = (t, lang) => (t && (t[lang] || t.cs)) || '';
 
 /** Check meta.json against the contract (structure only, no MJCF). Returns a list of messages; [] = valid. */
@@ -138,6 +140,30 @@ export function validateMeta(meta, folder) {
       for (const a of driveActuators(dr)) if (panel.has(a)) err.push(`drive: actuator "${a}" is also a panel joint's actuator`);
     }
   }
+  if (meta.gait !== undefined) {
+    const g = meta.gait, names = new Set((meta.joints || []).map((j) => j && j.name));
+    if (!isObj(g)) err.push('gait: object');
+    else {
+      extra(g, ['freq', 'joints'], 'gait');
+      if (meta.level === 'S1') err.push('gait needs physics (level S2 or S3)');
+      if (meta.drive) err.push('gait: a model has wheels (drive) or legs (gait), not both');
+      if (!(isNum(g.freq) && g.freq > 0 && g.freq < 10)) err.push('gait.freq: 0–10 Hz');
+      if (!Array.isArray(g.joints) || !g.joints.length) err.push('gait.joints: at least one');
+      else {
+        const seen = new Set();
+        g.joints.forEach((x, i) => {
+          const w = `gait.joints[${i}]`;
+          if (!isObj(x)) { err.push(`${w}: object`); return; }
+          extra(x, ['joint', 'base', 'amp', 'phase', 'wave', 'by'], w);
+          if (!names.has(x.joint)) err.push(`${w}.joint: "${x.joint}" is not a panel joint`);
+          else if (seen.has(x.joint)) err.push(`${w}: "${x.joint}" twice`); else seen.add(x.joint);
+          for (const k of ['base', 'amp', 'phase']) if (!isNum(x[k])) err.push(`${w}.${k}: number`);
+          if (!['sin', 'lift'].includes(x.wave)) err.push(`${w}.wave: sin or lift`);
+          if (x.by !== 'any' && !(isObj(x.by) && Object.keys(x.by).length && Object.entries(x.by).every(([k, v]) => ['fwd', 'strafe', 'turn'].includes(k) && isNum(v)))) err.push(`${w}.by: "any" or {fwd, strafe, turn}`);
+        });
+      }
+    }
+  }
   if (meta.tasks !== undefined) {
     const t = meta.tasks, vec3 = (v) => Array.isArray(v) && v.length === 3 && v.every(isNum);
     if (!isObj(t)) err.push('tasks: object');
@@ -147,7 +173,7 @@ export function validateMeta(meta, folder) {
       if (!(Array.isArray(t.missions) && t.missions.length && t.missions.every((k) => MISSION_KINDS.includes(k)) && new Set(t.missions).size === t.missions.length)) {
         err.push(`tasks.missions: non-empty list of ${MISSION_KINDS.join(', ')}`);
       } else {
-        if (t.missions.includes('drive') && !meta.drive) err.push('tasks.missions: drive needs a drive block');
+        if (t.missions.includes('drive') && !meta.drive && !meta.gait) err.push('tasks.missions: drive needs a drive or gait block');
         if (t.missions.some((k) => k !== 'drive') && !(Array.isArray(t.tips) && t.tips.length)) err.push('tasks.tips: reach and push need at least one tip');
       }
       if (t.tips !== undefined) {
@@ -159,6 +185,7 @@ export function validateMeta(meta, folder) {
           if (!vec3(p.pos)) err.push(`tasks.tips[${i}].pos: [x, y, z] in m (body frame)`);
         });
       }
+      if (t.sample !== undefined && t.sample !== 'physics') err.push('tasks.sample: "physics" or absent');
       if (t.cube !== undefined && !(isNum(t.cube) && t.cube >= 0.005 && t.cube <= 0.05)) err.push('tasks.cube: half size 0.005–0.05 m');
       const lr = t.lerobot;
       if (!isObj(lr)) err.push('tasks.lerobot: {robot_type, joints, base?}');
@@ -176,7 +203,7 @@ export function validateMeta(meta, folder) {
           if (new Set(motors).size !== motors.length) err.push('tasks.lerobot.joints: duplicate motor names');
         }
         if (lr.base !== undefined) {
-          if (!meta.drive) err.push('tasks.lerobot.base needs a drive block');
+          if (!meta.drive && !meta.gait) err.push('tasks.lerobot.base needs a drive or gait block');
           if (!(isObj(lr.base) && ['x', 'y', 'theta'].every((k) => isNum(lr.base[k]) && lr.base[k] >= 0))) err.push('tasks.lerobot.base: {x, y (m/s), theta (deg/s)} >= 0');
           else {
             extra(lr.base, ['x', 'y', 'theta', 'forward'], 'tasks.lerobot.base');

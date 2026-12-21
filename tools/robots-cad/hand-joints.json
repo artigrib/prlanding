@@ -1,6 +1,7 @@
 {
   "id": "hand",
-  "level": "S2",
+  "level": "S3",
+  "page": "/sim/tasks/?id=hand",
   "name": { "cs": "AmazingHand", "en": "AmazingHand" },
   "source": {
     "url": "https://github.com/pollen-robotics/AmazingHand",
@@ -36,5 +37,58 @@
     { "name": "finger3_motor2", "group": "f3", "label": { "cs": "Prsteníček, servo 2", "en": "Ring finger, servo 2" } },
     { "name": "finger4_motor1", "group": "f4", "label": { "cs": "Palec, servo 1", "en": "Thumb, servo 1" } },
     { "name": "finger4_motor2", "group": "f4", "label": { "cs": "Palec, servo 2", "en": "Thumb, servo 2" } }
-  ]
+  ],
+  "tasks": {
+    "missions": [
+      "reach"
+    ],
+    "tips": [
+      {
+        "body": "parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999",
+        "pos": [
+          0.027,
+          -0.0245,
+          0.0062
+        ]
+      },
+      {
+        "body": "parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_2",
+        "pos": [
+          0.027,
+          -0.0245,
+          0.0069
+        ]
+      },
+      {
+        "body": "parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_3",
+        "pos": [
+          0.0271,
+          -0.0244,
+          0.0076
+        ]
+      },
+      {
+        "body": "parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_4",
+        "pos": [
+          0.0324,
+          -0.0239,
+          0.0022
+        ]
+      }
+    ],
+    "sample": "physics",
+    "lerobot": {
+      "robot_type": "amazing_hand",
+      "joints": {
+        "finger1_motor1": "finger1_motor1",
+        "finger1_motor2": "finger1_motor2",
+        "finger2_motor1": "finger2_motor1",
+        "finger2_motor2": "finger2_motor2",
+        "finger3_motor1": "finger3_motor1",
+        "finger3_motor2": "finger3_motor2",
+        "finger4_motor1": "finger4_motor1",
+        "finger4_motor2": "finger4_motor2"
+      }
+    }
+  }
 }
