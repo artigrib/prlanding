@@ -489,7 +489,8 @@ function heroFacts(L) {
 // (sim: 'arena' in data.js), the SO-101 sim and the showcases (PR_SHOWCASE). HOME_PICKS is only the order on the home page.
 const HOME_PICKS = ['so101', 'lekiwi', 'duck', 'origin', 'svrn', 'bhl', 'hand', 'exomy'];
 const SIM_MODELS = JSON.parse(read('sim/models/index.json')).models;
-const SIM_IDS = new Set([...SIM_MODELS, ...R.filter(r => r.sim === 'arena' || r.sim === 'so101').map(r => r.id)]);
+// r.sim is set from the pipeline status (tools/catalogue.mjs); the count matches the catalogue's "Se simulací" filter
+const SIM_IDS = new Set(R.filter(r => r.sim).map(r => r.id));
 function simCards(L) {
   const en = L === 'en', D = W[L], all = [...D.PR_ROBOTS, ...(D.PR_SHOWCASE || [])];
   const nSim = SIM_IDS.size;
@@ -511,7 +512,7 @@ function simCards(L) {
   }).join('\n');
   return `<div class="hx-pick" id="roboti">
 <div class="hx-pick-h"><h2 class="hx-h2s">${en ? 'Pick a robot and try it' : 'Vyberte robota a vyzkoušejte ho'}</h2>
-<a class="hx-a" href="${en ? 'en/catalogue/' : 'katalog/'}">${en ? `All ${nSim} robots with a simulation` : `Všech ${nSim} robotů se simulací`}</a></div>
+<a class="hx-a" href="${en ? 'en/catalogue/' : 'katalog/'}?typ=sim#katalog" data-cta="pick-all">${en ? `All ${nSim} robots with a simulation` : `Všech ${nSim} robotů se simulací`}</a></div>
 <ul class="hx-cards">
 ${cards}
 </ul>
