@@ -245,7 +245,7 @@ await check('en kit so101 links the buying plan', '/en/kit/so101/', async (p, e)
 });
 await check('en kit lekiwi: pipeline block in English', '/en/kit/lekiwi/', async (p, e) => {
   const b = p.locator('[data-testid="kit-pipeline"]');
-  if ((await b.locator('dt').allInnerTexts()).join('|') !== 'Simulation|Purchase plan|Prices checked') e.push('rows');
+  if ((await b.locator('dt').allInnerTexts()).join('|') !== 'Simulation|Buying plan|Prices checked') e.push('rows');
   const url = async k => { const u = new URL(await b.locator(`[data-pipe="${k}"]`).evaluate(a => a.href)); return u.pathname + u.search; };
   if (await url('sim') !== '/sim/robot/?id=lekiwi&lang=en') e.push('sim link: ' + await url('sim'));
   if (await url('plan') !== '/en/plan/lekiwi/') e.push('plan link: ' + await url('plan'));

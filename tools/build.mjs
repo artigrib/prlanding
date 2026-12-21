@@ -235,7 +235,7 @@ function assertEnglish(html, page) {
    path = the file being written (from the site root); root = '../' chain to the site root ('/' for 404.html). */
 const NAV = {
   cs: [['sim', 'sim/so101/', 'Simulace'], ['plan', 'plan/so101/', 'Plán nákupu'], ['stavba', 'navody/so101-sestaveni/', 'Návod ke stavbě']],
-  en: [['sim', 'sim/so101/?lang=en', 'Simulation'], ['plan', 'en/plan/so101/', 'Parts plan'], ['stavba', 'en/guides/so101-assembly/', 'Build guide']]
+  en: [['sim', 'sim/so101/?lang=en', 'Simulation'], ['plan', 'en/plan/so101/', 'Buying plan'], ['stavba', 'en/guides/so101-assembly/', 'Build guide']]
 };
 // the header menu carries only the SO-101 path (try -> buy -> build); everything else is linked from the footer
 function siteNav(path, root) {
@@ -268,9 +268,9 @@ const PIPE_T = {
     ship: 's dopravou', self: 'díly tisknete sami', service: 'tisk ve službě', noPlan: 'Plán nákupu zatím nemáme.',
     rows: (v, n) => `${v} z ${n} položek má cenu ověřenou přímo u dodavatele`, noDate: 'Ceny zatím nemají datum ověření.',
     stale: 'Ceny se od té doby mohly změnit, před nákupem je ověřte u dodavatele.' },
-  en: { h: 'Project status', sim: 'Simulation', plan: 'Purchase plan', fresh: 'Prices checked', open: 'Open', openPlan: 'Open the plan',
+  en: { h: 'Project status', sim: 'Simulation', plan: 'Buying plan', fresh: 'Prices checked', open: 'Open', openPlan: 'Open the plan',
     noSim: 'Only a 3D model without joints so far; view it above in the 3D model tab. No moving simulation yet.',
-    ship: 'with shipping', self: 'parts printed yourself', service: 'printed by a service', noPlan: 'No purchase plan yet.',
+    ship: 'with shipping', self: 'parts printed yourself', service: 'printed by a service', noPlan: 'No buying plan yet.',
     rows: (v, n) => `${v} of ${n} items have a price checked directly with the supplier`, noDate: 'Prices have no check date yet.',
     stale: 'Prices may have changed since; check them with the supplier before you buy.' }
 };
@@ -621,7 +621,7 @@ function pathPill(page, root, en) {
   const onPlan = /^(en\/)?plan\/so101\/$/.test(page);
   const [href, l, sh] = onPlan
     ? (en ? ['en/guides/so101-assembly/', 'SO-101 build guide', 'Build guide'] : ['navody/so101-sestaveni/', 'Návod ke stavbě SO-101', 'Návod ke stavbě'])
-    : (en ? ['en/plan/so101/', 'SO-101 parts plan', 'Parts plan'] : ['plan/so101/', 'Plán nákupu SO-101', 'Plán nákupu']);
+    : (en ? ['en/plan/so101/', 'SO-101 buying plan', 'Buying plan'] : ['plan/so101/', 'Plán nákupu SO-101', 'Plán nákupu']);
   return `<a class="pill" href="${root}${href}"><span class="pill-l">${l}</span><span class="pill-s">${sh}</span> <span aria-hidden="true">→</span></a>`;
 }
 
@@ -716,6 +716,18 @@ function kitsByLicence(L) {
   return '<dl class="doc-lic">' + Object.keys(groups).map(hw => `<div><dt>${esc(hw)}</dt><dd>${groups[hw].map(r => `<a href="{root}${kit(r.id)}">${esc(r.name)}</a> <span class="muted">(${esc(r.author)})</span>`).join(', ')}</dd></div>`).join('') + '</dl>';
 }
 // small card images: img/s/<id>_white.jpg (600 px, tools/thumbs.mjs) next to the 1200 px render, so phones fetch ~4× fewer bytes
+// fonts are self-hosted (assets/fonts/): no page outside sim/ may load them from Google again (privacy, one fewer blocking request)
+process.on('beforeExit', () => {
+  const bad = [];
+  (function walk(d) {
+    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = (d === '.' ? '' : d + '/') + f.name;
+      if (f.isDirectory()) { if (!/^(node_modules|\.git|backend|docs|tests|vendor|sim|en\/sim)$/.test(p)) walk(p); }
+      else if (p.endsWith('.html') && read(p).includes('fonts.googleapis.com')) bad.push(p);
+    }
+  })('.');
+  if (bad.length) { console.error('Google Fonts link in: ' + bad.join(', ') + ' — use assets/fonts/fonts.css'); process.exitCode = 1; }
+});
 function thumbSet(id, root, sizes) { return fs.existsSync(`img/s/${id}_white.jpg`) ? ` srcset="${root}img/s/${id}_white.jpg 600w, ${root}img/${id}_white.jpg 1200w" sizes="${sizes}"` : ''; }
 {
   const miss = fs.readdirSync('img').filter(f => /_white\.jpg$/.test(f) && !fs.existsSync('img/s/' + f));
@@ -801,9 +813,8 @@ ${alternates(c.cs, c.en)}
 <meta property="og:locale:alternate" content="${en ? 'cs_CZ' : 'en_GB'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23E8461E'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="${root}assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${root}assets/fonts/fonts.css">
 <link rel="stylesheet" href="${root}assets/site.css">
 <link rel="stylesheet" href="${root}assets/i18n.css">
 ${lds.map(l => `<script type="application/ld+json">${JSON.stringify(l).replace(/</g, '\\u003c')}</script>`).join('\n')}
