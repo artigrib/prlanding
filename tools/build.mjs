@@ -261,12 +261,12 @@ const PIPE_T = {
     noSim: 'Zatím jen 3D model bez kloubů, prohlédnete si ho nahoře v záložce 3D model. Simulaci s pohybem zatím nemáme.',
     ship: 's dopravou', self: 'díly tisknete sami', service: 'tisk ve službě', noPlan: 'Plán nákupu zatím nemáme.',
     rows: (v, n) => `${v} z ${n} položek má cenu ověřenou přímo u dodavatele`, noDate: 'Ceny zatím nemají datum ověření.',
-    stale: `Ceny starší než ${PIPE_STALE} dní se mohly změnit, před nákupem je zkontrolujte u dodavatele.` },
+    stale: 'Ceny se od té doby mohly změnit, před nákupem je ověřte u dodavatele.' },
   en: { h: 'Project status', sim: 'Simulation', plan: 'Purchase plan', fresh: 'Prices checked', open: 'Open', openPlan: 'Open the plan',
     noSim: 'Only a 3D model without joints so far; view it above in the 3D model tab. No moving simulation yet.',
     ship: 'with shipping', self: 'parts printed yourself', service: 'printed by a service', noPlan: 'No purchase plan yet.',
     rows: (v, n) => `${v} of ${n} items have a price checked directly with the supplier`, noDate: 'Prices have no check date yet.',
-    stale: `Prices older than ${PIPE_STALE} days may have changed; check them with the supplier before you buy.` }
+    stale: 'Prices may have changed since; check them with the supplier before you buy.' }
 };
 const czDay = iso => { const [y, m, d] = iso.split('-'); return `${+d}. ${+m}. ${y}`; };
 function pipelineBlock(r, L, root, simHref) {
@@ -276,7 +276,7 @@ function pipelineBlock(r, L, root, simHref) {
   const lvl = st.sim, lv = D.PR_SIM_LEVELS[lvl];
   if (lvl !== 'none' && !lv) throw new Error(`PR_SIM_LEVELS has no text for ${lvl} (${r.id})`);
   const simDd = simHref && lvl !== 'S0' && lvl !== 'none'
-    ? `<b>${esc(lv[0])}</b>${lvl === 'arena' ? '' : ` (${lvl})`}: ${esc(lv[1])} · <a href="${simHref}" data-pipe="sim">${T.open} <span aria-hidden="true">→</span></a>`
+    ? `<b>${esc(lv[0])}</b>: ${esc(lv[1])} · <a href="${simHref}" data-pipe="sim">${T.open} <span aria-hidden="true">→</span></a>`
     : esc(T.noSim);
   let planDd = esc(T.noPlan);
   if (PLAN[r.id]) {
