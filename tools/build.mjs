@@ -167,11 +167,11 @@ function translateHtml(html) {
 // `base` is where the source HTML's relative links were written for (defaults to `page`)
 function enLinks(html, page, base = page) {
   const up = '../'.repeat(page.split('/').length - 1);
-  // the language switcher must keep pointing at the other language: leave it untouched
-  return html.split(/(<!--lang-sw-->[\s\S]*?<!--\/lang-sw-->)/).map((part, i) => i % 2 ? part : part.replace(/(\s(?:href|src|data-webm|data-mp4)=")([^"]*)"/g, (m, a, href) => {
-    if (!href || /^(https?:|mailto:|data:|javascript:|#)/.test(href)) return m;
+  // one URL → its English counterpart, or null to leave it as written
+  const map = href => {
+    if (!href || /^(https?:|mailto:|data:|javascript:|#)/.test(href)) return null;
     const u = new URL(href, SITE + base);
-    if (u.origin + '/' !== SITE) return m;
+    if (u.origin + '/' !== SITE) return null;
     let p = u.pathname.slice(1), q = u.search;
     const k = /^sada\/([^/]+)\/?$/.exec(p);
     if (k) p = PATH.kit('en', k[1]);
@@ -180,9 +180,15 @@ function enLinks(html, page, base = page) {
     else if (p === 'sim/origin/') p = 'en/sim/origin/';   // the origin sim has its own English shell
     else if (p.startsWith('sim/')) { const sp = new URLSearchParams(q); sp.set('lang', 'en'); q = '?' + sp.toString(); }
     else if (CONTENT_EN[p]) p = CONTENT_EN[p];
-    else if (base === page) return m;
-    return a + ((up + p) || './') + q + u.hash + '"';
-  })).join('');
+    else if (base === page) return null;
+    return ((up + p) || './') + q + u.hash;
+  };
+  // the language switcher must keep pointing at the other language: leave it untouched
+  return html.split(/(<!--lang-sw-->[\s\S]*?<!--\/lang-sw-->)/).map((part, i) => i % 2 ? part : part
+    .replace(/(\s(?:href|src|data-webm|data-mp4)=")([^"]*)"/g, (m, a, href) => { const n = map(href); return n == null ? m : a + n + '"'; })
+    // srcset: "url 600w, url 1200w" — each URL moves the same way as src
+    .replace(/(\ssrcset=")([^"]*)"/g, (m, a, set) => a + set.split(/,\s*/).map(c => { const [u, w] = c.split(/\s+/); const n = map(u); return (n == null ? u : n) + (w ? ' ' + w : ''); }).join(', ') + '"')
+  ).join('');
 }
 function alternates(csPath, enPath) {
   return [`<link rel="alternate" hreflang="cs" href="${SITE}${csPath}">`, `<link rel="alternate" hreflang="en" href="${SITE}${enPath}">`, `<link rel="alternate" hreflang="x-default" href="${SITE}${csPath}">`].join('\n');
@@ -370,8 +376,9 @@ function kitPage(r0, L) {
     `<meta property="og:title" content="${esc(ogTitle)}">`,
     `<meta property="og:description" content="${esc(r.short)}">`,
     `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${img}">`,
-    `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="900">`,
+    // link preview: the 1200×630 card from tools/og-cards.mjs (name + render) where it exists, the 4:3 render otherwise
+    fs.existsSync(`img/og/${r.id}.${L}.jpg`) ? `<meta property="og:image" content="${SITE}img/og/${r.id}.${L}.jpg">\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`
+      : `<meta property="og:image" content="${img}">\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="900">`,
     `<meta property="og:image:alt" content="${esc(r.alt)}">`,
     `<meta property="og:locale" content="${L === 'en' ? 'en_GB' : 'cs_CZ'}">`,
     `<meta property="og:locale:alternate" content="${L === 'en' ? 'cs_CZ' : 'en_GB'}">`,
