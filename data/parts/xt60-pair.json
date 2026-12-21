@@ -12,12 +12,12 @@
    "price": 1.39,
    "currency": "EUR",
    "per": 1,
-   "stock": "On the way (1 Jan 2027)",
+   "stock": "Backorder",
    "eta_days": [
     7,
     14
    ],
-   "checked": "2026-12-18",
+   "checked": "2026-12-21",
    "status": "verified",
    "recommend": true
   }

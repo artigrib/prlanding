@@ -1,0 +1,2190 @@
+{
+ "date": "2026-12-21",
+ "results": [
+  {
+   "part": "a4988-driver",
+   "source": "berrybase",
+   "supplier": "berrybase",
+   "url": "https://www.berrybase.de/en/adafruit-a4988-stepper-motor-driver-stepper-motor-driver-microstep-mode-1-16-2a-8-35v",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "absima-s150mh-servo",
+   "source": "lindinger",
+   "supplier": "lindinger",
+   "url": "https://www.lindinger.at/en/RC-Electronics/RC-Systems/Servos/ABSIMA-SERVO-S150MH-15-KG-25Z-JR-METAL-GEARBOX/9774644",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "adafruit-bno085-imu",
+   "source": "digikey",
+   "supplier": "digikey",
+   "url": "https://www.digikey.cz/en/products/detail/adafruit-industries-llc/4754/13426653",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "adafruit-ina260",
+   "source": "digikey",
+   "supplier": "digikey",
+   "url": "https://www.digikey.cz/en/products/detail/adafruit-industries-llc/4226/10130492",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "ads1115-adc-module",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/4-kanalovy-i2c-adc-prevodnik--ads1115/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "aira-electronics",
+   "source": "botland",
+   "supplier": "botland",
+   "url": "https://botland.store/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "aira-hardware",
+   "source": "hornbach",
+   "supplier": "hornbach",
+   "url": "https://www.hornbach.cz/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "amazinghand-hardware",
+   "source": "hornbach",
+   "supplier": "hornbach",
+   "url": "https://www.hornbach.cz/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "anker-solix-c300-dc",
+   "source": "alza",
+   "supplier": "alza",
+   "url": "https://www.alza.cz/EN/anker-solix-c300x-dc-288wh-levne-d13083979.htm",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "arduino-mega-2560",
+   "source": "berrybase",
+   "supplier": "berrybase",
+   "url": "https://www.berrybase.de/en/arduino-mega-2560-rev3",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "arduino-nano-io-shield",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/arduino-nano-io-shield/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "arduino-nano-r3-clone",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/arduino-nano-r3--atmega328p-klon--nepripajene-piny/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "as5600-encoder-module",
+   "source": "tinytronics",
+   "supplier": "tinytronics",
+   "url": "https://www.tinytronics.nl/en/sensors/magnetic-field/as5600-magnetic-angle-sensor-encoder-module",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "b-g431b-esc1",
+   "source": "digikey",
+   "supplier": "digikey",
+   "url": "https://www.digikey.cz/en/products/detail/stmicroelectronics/B-G431B-ESC1/10321670",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "ball-magnet-5mm-n42",
+   "source": "magnetladen",
+   "supplier": "magnetladen",
+   "url": "https://www.magnetladen.de/kugelmagnet-5-mm-n42-nickel/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "bambu-14500-2s-800mah",
+   "source": "bambulab",
+   "supplier": "bambulab",
+   "url": "https://eu.store.bambulab.com/nl/products/14500-7-4v-800mah-li-ion-battery-1pcs",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "bambu-7v4-charger-xh",
+   "source": "bambulab",
+   "supplier": "bambulab",
+   "url": "https://eu.store.bambulab.com/en-gr/products/7-4v-lithium-battery-charger-with-xh2-54-connector-1pcs",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "battery-box-2x18650-2s",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/bateriovy-box-2x18650-dratove-vyvody/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "battery-holder-4xaa-leads",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/comf-bh-351a-drzak-baterie-5xaa-dratove-vyvody/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "bearing-608zz",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "bearing-6812",
+   "source": "loziska_policka",
+   "supplier": "loziska_policka",
+   "url": "https://www.loziska-policka.cz/en/bearings/bearing-f-565684-61812-fag/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "bearing-f625zz",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "bearing-mr105-traxxas-2",
+   "source": "lindinger",
+   "supplier": "lindinger",
+   "url": "https://www.lindinger.at/en/CARS-BOATS/ACCESSORIES/Car-Accessories/TRAXXAS-Ball-bearing-black-rubber-seal-5x10x4mm-2/9758844",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "bearing-mr63",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "bhl-actuator-hardware",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "bhl-aluminium-extrusions",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "bhl-gripper-parts",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "bhl-misc-parts",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "bldc-5010-drone-motor",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "bms-2s-20a",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/ochrana-li-ion-baterie-2s-20a/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "bno055-imu-module",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "brushless-1806-2400kv",
+   "source": "fls",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/engines/brushless-motor-1806-2400kv-cw",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 249,
+      "currency": "CZK",
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "page currency CZK ≠ EUR"
+  },
+  {
+   "part": "buck-lm2596-adjustable",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/step-down-menic-s-lm2596/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "bus-servo-driver-board",
+   "source": "eckstein",
+   "supplier": "eckstein",
+   "url": "https://eckstein-shop.de/WaveShare-Serial-Bus-Servo-Driver-Board-for-ST-SC-Serial-Bus-Servos-EN",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "bus-servo-driver-board",
+   "source": "aliexpress",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/item/1005012794471621.html",
+   "outcome": "manual",
+   "note": "variant prices are rendered by script on the page: check by hand"
+  },
+  {
+   "part": "buzzer-active-5v",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/yuexin-yx-yt9042--aktivni-bzucak-5v/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "carson-1-8-wheels-4",
+   "source": "lindinger",
+   "supplier": "lindinger",
+   "url": "https://lindinger.at/en/CARS-BOATS/CAR-SPARE-PARTS-AND-TUNING/CARSON-1-8-Raeder-4-Virus-Race-Beat-Warrior/9801636",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "cytron-md20a",
+   "source": "robotshop_eu",
+   "supplier": "robotshop_eu",
+   "url": "https://eu.robotshop.com/products/cytron-20a-6-30v-single-dc-motor-controller",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "damiao-dm-j4310-2ec",
+   "source": "openelab",
+   "supplier": "openelab",
+   "url": "https://openelab.io/products/damiao-brushless-servo-dm-j4310",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 153.28,
+      "currency": null,
+      "availability": "in_stock"
+     },
+     {
+      "price": 164.23,
+      "currency": null,
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "2 prices on the page (153.28, 164.23), none is ours (139.95)"
+  },
+  {
+   "part": "damiao-dm-j4340p-2ec",
+   "source": "openelab",
+   "supplier": "openelab",
+   "url": "https://openelab.io/products/damiao-brushlesdamiao-brushless-dm-j4340p",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 221.18,
+      "currency": null,
+      "availability": "in_stock"
+     },
+     {
+      "price": 233.23,
+      "currency": null,
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "2 prices on the page (221.18, 233.23), none is ours (201.95)"
+  },
+  {
+   "part": "damiao-dm-j8009p-2ec",
+   "source": "openelab",
+   "supplier": "openelab",
+   "url": "https://openelab.io/products/damiao-brushless-servo-dm-j8009p",
+   "outcome": "review",
+   "observed": {
+    "price": 477.47,
+    "currency": null,
+    "availability": "in_stock"
+   },
+   "note": "the page gives no currency and the price differs"
+  },
+  {
+   "part": "driver-drv8825-stepstick",
+   "source": "botland_cz",
+   "supplier": "botland_cz",
+   "url": "https://botland.cz/stepstick-ovladace-pro-krokove-motory/3739-ovladac-krokoveho-motoru-drv8825-stepstick-5904422332174.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "driver-tmc2209",
+   "source": "aliexpress",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "duck-small-parts",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "dupont-ff-10cm-40",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/dupont-propojovaci-kabely-40ks-f-f-samice-samice--10cm-/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "dynamixel-fpx330-h101",
+   "source": "generationrobots",
+   "supplier": "generationrobots",
+   "url": "https://www.generationrobots.com/en/403860-FPX330-H101-hinge-frame-and-idler-set-dynamixel-xl330.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "dynamixel-hn11-i101",
+   "source": "generationrobots",
+   "supplier": "generationrobots",
+   "url": "https://www.generationrobots.com/en/403206-hn11-i101-horn-set.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "dynamixel-xc330-t288-t",
+   "source": "mybotshop",
+   "supplier": "mybotshop",
+   "url": "https://www.mybotshop.de/DYNAMIXEL-XC330-T288-T_3",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "dynamixel-xc430-t240bb-t",
+   "source": "generationrobots",
+   "supplier": "generationrobots",
+   "url": "https://www.generationrobots.com/en/404125-dynamixel-xc430-t240bb-t-servomotor.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "dynamixel-xl330-m077-t",
+   "source": "generationrobots",
+   "supplier": "generationrobots",
+   "url": "https://www.generationrobots.com/en/403818-dynamixel-xl330-m077-t-servo-motor.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "dynamixel-xl330-m288-t",
+   "source": "generationrobots",
+   "supplier": "generationrobots",
+   "url": "https://www.generationrobots.com/en/403817-dynamixel-xl330-m288-t-servo-motor.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "dynamixel-xl430-w250-t",
+   "source": "generationrobots",
+   "supplier": "generationrobots",
+   "url": "https://www.generationrobots.com/en/402823-dynamixel-xl430-w250-t-servomotor.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "esc-brushed-mini-2s",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "esc-brushless-20a-blheli-s",
+   "source": "fls",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/speed-controllers/speed-controller-for-ac-motors-20a",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 199,
+      "currency": "CZK",
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "page currency CZK ≠ EUR"
+  },
+  {
+   "part": "esp32-wroom-32u-devkit",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "exomy-fasteners",
+   "source": "estimate",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/laskakit-sada-imbus-sroubu--matic-a-podlozek-m3-1290ks/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "eyepiece-20x",
+   "source": "aliexpress",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "feetech-scs0009",
+   "source": "openelab",
+   "supplier": "openelab",
+   "url": "https://openelab.io/products/feetech-scs0009-ultra-compact-servo",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 16.04,
+      "currency": null,
+      "availability": "in_stock"
+     },
+     {
+      "price": 17.19,
+      "currency": null,
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "2 prices on the page (16.04, 17.19), none is ours (14.65)"
+  },
+  {
+   "part": "feetech-sts3215-c001",
+   "source": "eckstein",
+   "supplier": "eckstein",
+   "url": "https://eckstein-shop.de/Feetech-STS3215-74V-19kgcm-plastic-case-metal-gear-magnetic-code-dual-shaft-TTL-serial-servo",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "feetech-sts3215-c001",
+   "source": "openelab",
+   "supplier": "openelab",
+   "url": "https://openelab.io/cs/collections/feetech-motor",
+   "outcome": "manual",
+   "note": "the URL is a category page with several products: point the source at the product page"
+  },
+  {
+   "part": "feetech-sts3215-c001",
+   "source": "sigmanortec",
+   "supplier": "sigmanortec",
+   "url": "https://sigmanortec.ro/en/servo-smart-serial-sts3215-360-degrees-19kg-12-bit-encoder-74v",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "feetech-sts3215-c001",
+   "source": "aliexpress",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/item/1005009355550327.html",
+   "outcome": "manual",
+   "note": "variant prices are rendered by script on the page: check by hand"
+  },
+  {
+   "part": "feetech-sts3215-c018",
+   "source": "eckstein",
+   "supplier": "eckstein",
+   "url": "https://eckstein-shop.de/feetech-st-3215-c018-servo-en",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "feetech-sts3215-c018",
+   "source": "openelab",
+   "supplier": "openelab",
+   "url": "https://openelab.io/cs/collections/feetech-motor",
+   "outcome": "manual",
+   "note": "the URL is a category page with several products: point the source at the product page"
+  },
+  {
+   "part": "feetech-sts3215-c018",
+   "source": "aliexpress",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/item/1005009214017320.html",
+   "outcome": "manual",
+   "note": "variant prices are rendered by script on the page: check by hand"
+  },
+  {
+   "part": "feetech-sts3215-c044",
+   "source": "openelab",
+   "supplier": "openelab",
+   "url": "https://openelab.io/cs/collections/feetech-motor",
+   "outcome": "manual",
+   "note": "the URL is a category page with several products: point the source at the product page"
+  },
+  {
+   "part": "feetech-sts3215-c044",
+   "source": "eckstein",
+   "supplier": "eckstein",
+   "url": "https://eckstein-shop.de/feetech-sts3215-so-arm101-servomotor-7v4-14kgcm-360grad-magnetencoder_1",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "feetech-sts3215-c044",
+   "source": "aliexpress",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/item/1005009355550327.html",
+   "outcome": "manual",
+   "note": "variant prices are rendered by script on the page: check by hand"
+  },
+  {
+   "part": "feetech-sts3215-c046",
+   "source": "eckstein",
+   "supplier": "eckstein",
+   "url": "https://eckstein-shop.de/feetech/servo-sts3215-C046-7-4v-19kg-0-360-magnetencoder_1",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "feetech-sts3215-c046",
+   "source": "openelab",
+   "supplier": "openelab",
+   "url": "https://openelab.io/cs/collections/feetech-motor",
+   "outcome": "manual",
+   "note": "the URL is a category page with several products: point the source at the product page"
+  },
+  {
+   "part": "feetech-sts3215-c046",
+   "source": "aliexpress",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/item/1005009355550327.html",
+   "outcome": "manual",
+   "note": "variant prices are rendered by script on the page: check by hand"
+  },
+  {
+   "part": "feetech-sts3235-c001",
+   "source": "waveshare",
+   "supplier": "waveshare",
+   "url": "https://waveshare.com/ST3235-Servo.htm",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "feetech-sts3250-c002",
+   "source": "openelab",
+   "supplier": "openelab",
+   "url": "https://openelab.io/products/feetech-sts3250-c002-servo-12v",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 102.35,
+      "currency": null,
+      "availability": "in_stock"
+     },
+     {
+      "price": 17.19,
+      "currency": null,
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "2 prices on the page (102.35, 17.19), none is ours (93.45)"
+  },
+  {
+   "part": "flysky-fs-i6x",
+   "source": "koptery",
+   "supplier": "koptery",
+   "url": "https://www.koptery.cz/radia/flysky-fs-i6x/",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "flysky-fs-i6x",
+   "source": "emotors",
+   "supplier": "emotors",
+   "url": "https://www.emotors.cz/p/fly-sky-fs-i6x-2-4ghz-afhds-2a-vysilac-m2-s-fs-ia6b-prijimacem",
+   "outcome": "unchanged",
+   "before": {
+    "price": 1990,
+    "currency": "CZK",
+    "stock": "",
+    "checked": "2026-10-29",
+    "status": "carried"
+   },
+   "after": {
+    "checked": "2026-12-21",
+    "stock": "In stock",
+    "status": "verified"
+   },
+   "observed": {
+    "price": 1990,
+    "currency": "CZK",
+    "availability": "in_stock"
+   }
+  },
+  {
+   "part": "gearbox-eg17-g10",
+   "source": "stepperonline",
+   "supplier": "stepperonline",
+   "url": "https://www.omc-stepperonline.com/eg-series-planetary-gearbox-gear-ratio-10-1-backlash-15-arc-min-for-nema-17-stepper-motor-eg17-g10",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "gearbox-eg17-g20",
+   "source": "stepperonline",
+   "supplier": "stepperonline",
+   "url": "https://www.omc-stepperonline.com/eg-series-planetary-gearbox-gear-ratio-20-1-backlash-20-arc-min-for-nema-17-stepper-motor-eg17-g20",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "gobilda-dual-mode-servo-25-2-torque",
+   "source": "gobilda",
+   "supplier": "gobilda",
+   "url": "https://www.gobilda.com/2000-series-dual-mode-servo-25-2-torque/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "gobilda-servoblock-25t",
+   "source": "gobilda",
+   "supplier": "gobilda",
+   "url": "https://www.gobilda.com/servoblock-standard-size-25-tooth-spline-hub-shaft/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "gobilda-wasteland-wheel-144",
+   "source": "gobilda",
+   "supplier": "gobilda",
+   "url": "https://www.gobilda.com/wasteland-wheel-144mm-diameter-52mm-width/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "gobilda-yellow-jacket-5203-223rpm",
+   "source": "gobilda",
+   "supplier": "gobilda",
+   "url": "https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-26-9-1-ratio-24mm-length-8mm-rex-shaft-223-rpm-3-3-5v-encoder/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "hc-sr04-ultrasonic",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/arduino-ultrazvukovy-meric-vzdalenosti-hc-sr04/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "hiwonder-lx-16a",
+   "source": "openelab",
+   "supplier": "openelab",
+   "url": "https://openelab.io/products/lx-16a-bus-servo",
+   "outcome": "review",
+   "observed": {
+    "price": 17.77,
+    "currency": null,
+    "availability": "in_stock"
+   },
+   "note": "the page gives no currency and the price differs"
+  },
+  {
+   "part": "hiwonder-ttl-usb-debug-board",
+   "source": "openelab",
+   "supplier": "openelab",
+   "url": "https://openelab.io/products/ttl-usb-servo-tester",
+   "outcome": "review",
+   "observed": {
+    "price": 4.89,
+    "currency": null,
+    "availability": "in_stock"
+   },
+   "note": "the page gives no currency and the price differs"
+  },
+  {
+   "part": "ikea-raskog-trolley",
+   "source": "ikea_cz",
+   "supplier": "ikea_cz",
+   "url": "https://www.ikea.com/cz/en/p/raskog-trolley-white-30586783/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "jst-syp-female",
+   "source": "fls",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/jst-syp-connector-female",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 9,
+      "currency": "CZK",
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "page currency CZK ≠ EUR"
+  },
+  {
+   "part": "jst-syp-male",
+   "source": "fls",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/jst-syp-connector-male",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 9,
+      "currency": "CZK",
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "page currency CZK ≠ EUR"
+  },
+  {
+   "part": "keyestudio-cnc-kit-uno",
+   "source": "eckstein",
+   "supplier": "eckstein",
+   "url": "https://eckstein-shop.de/KeyestudioCNCKitforArduinoUnoR3CNCShieldV32BA49882FGRBLCompatibleEN",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "koch-wiring-kit",
+   "source": "botland",
+   "supplier": "botland",
+   "url": "https://botland.store/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "lcd-1602-i2c-blue",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/16x2-lcd-displej-1602-i2c-prevodnik/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "lee-pump-lpma1250110l",
+   "source": "leeco",
+   "supplier": "leeco",
+   "url": "https://www.theleeco.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "lekiwi-power-12v",
+   "source": "botland",
+   "supplier": "botland",
+   "url": "https://botland.store/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "limit-switch-wk625-5pcs",
+   "source": "botland_cz",
+   "supplier": "botland_cz",
+   "url": "https://botland.cz/koncove-spinace/919-mini-koncovy-spinac-s-kladkou-wk625-5-ks-5904422372958.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "lipo-1s-400mah",
+   "source": "ampul",
+   "supplier": "ampul",
+   "url": "https://ampul.eu/en/battery/3182-li-pol-battery-400mah-37v-582728",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "lipo-2s-300mah-jst-syp",
+   "source": "airsoftshop",
+   "supplier": "airsoftshop",
+   "url": "https://airsoftshop.cz/en/gens-ace-battery-li-pol-7-4v-300mah-35c-jst",
+   "outcome": "failed",
+   "note": "no price on the page (no Product JSON-LD, microdata or product meta)"
+  },
+  {
+   "part": "lipo-2s-300mah-jst-syp",
+   "source": "gensace_de",
+   "supplier": "gensace_de",
+   "url": "https://www.gensace.de/gens-ace-300mah-7-4v-45c-2s1p-lipo-battery-pack-with-jst-syp-plug.html",
+   "outcome": "failed",
+   "note": "HTTP 404"
+  },
+  {
+   "part": "lipo-2s-5000-xt60",
+   "source": "gensace_de",
+   "supplier": "gensace_de",
+   "url": "https://gensace.de/products/gens-ace-5000mah-7-4v-60c-2s1p-lipo-pc-material-case-with-xt60-plug",
+   "outcome": "failed",
+   "note": "HTTP 404"
+  },
+  {
+   "part": "lipo-3s-2800-xt60",
+   "source": "rotorama",
+   "supplier": "rotorama",
+   "url": "https://www.rotorama.com/product/gnb-2800mah-3s-100c",
+   "outcome": "unchanged",
+   "before": {
+    "price": 30.79,
+    "currency": "EUR",
+    "stock": "In stock",
+    "checked": "2026-12-18",
+    "status": "verified"
+   },
+   "after": {
+    "checked": "2026-12-21"
+   },
+   "observed": {
+    "price": 30.79,
+    "currency": "EUR",
+    "availability": "in_stock"
+   }
+  },
+  {
+   "part": "lipo-3s-5000-xt60",
+   "source": "gensace_de",
+   "supplier": "gensace_de",
+   "url": "https://gensace.de/products/gens-ace-g-tech-5000mah-11-1v-60c-3s1p-lipo-with-xt60-plug",
+   "outcome": "unchanged",
+   "before": {
+    "price": 63.99,
+    "currency": "EUR",
+    "stock": "In stock (100+)",
+    "checked": "2026-12-18",
+    "status": "verified"
+   },
+   "after": {
+    "checked": "2026-12-21"
+   },
+   "observed": {
+    "price": 63.99,
+    "currency": "EUR",
+    "availability": "in_stock"
+   }
+  },
+  {
+   "part": "lipo-4s-5500-xt60",
+   "source": "rotorama",
+   "supplier": "rotorama",
+   "url": "https://www.rotorama.com/product/gnb-5500mah-4s-70c",
+   "outcome": "unchanged",
+   "before": {
+    "price": 67.89,
+    "currency": "EUR",
+    "stock": "On the way",
+    "checked": "2026-12-20",
+    "status": "verified"
+   },
+   "after": {
+    "checked": "2026-12-21",
+    "stock": "Backorder"
+   },
+   "observed": {
+    "price": 67.89,
+    "currency": "EUR",
+    "availability": "backorder"
+   }
+  },
+  {
+   "part": "lipo-6s-4500-xt90",
+   "source": "rotorama",
+   "supplier": "rotorama",
+   "url": "https://www.rotorama.com/product/gnb-4500mah-6s-120c-xt90",
+   "outcome": "unchanged",
+   "before": {
+    "price": 106.79,
+    "currency": "EUR",
+    "stock": "In stock",
+    "checked": "2026-12-18",
+    "status": "verified"
+   },
+   "after": {
+    "checked": "2026-12-21"
+   },
+   "observed": {
+    "price": 106.79,
+    "currency": "EUR",
+    "availability": "in_stock"
+   }
+  },
+  {
+   "part": "lipo-checker-1-8s",
+   "source": "rotorama",
+   "supplier": "rotorama",
+   "url": "https://www.rotorama.com/product/1-8s-li-xx-hlidac-napeti-s-pipakem",
+   "outcome": "unchanged",
+   "before": {
+    "price": 2.79,
+    "currency": "EUR",
+    "stock": "In stock",
+    "checked": "2026-12-18",
+    "status": "verified"
+   },
+   "after": {
+    "checked": "2026-12-21"
+   },
+   "observed": {
+    "price": 2.79,
+    "currency": "EUR",
+    "availability": "in_stock"
+   }
+  },
+  {
+   "part": "lizard-bearings",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "lizard-drive-motor-set",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "lizard-electronics-misc",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "lizard-mechanics-misc",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "lizard-pcbs-and-parts",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "lolin-s2-mini",
+   "source": "tinytronics",
+   "supplier": "tinytronics",
+   "url": "https://www.tinytronics.nl/en/development-boards/microcontroller-boards/with-wi-fi/wemos-s2-mini-esp32-s2-1",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "m2-hex-screw-set-660",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/laskakit-sada-imbus-sroubu--matic-a-podlozek-m2-660ks/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "m3-hex-screw-set-1290",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/laskakit-sada-imbus-sroubu--matic-a-podlozek-m3-1290ks/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "m5stack-core-basic",
+   "source": "botland_cz",
+   "supplier": "botland_cz",
+   "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "m5stack-core2",
+   "source": "botland_cz",
+   "supplier": "botland_cz",
+   "url": "https://botland.cz/core-serie/28723-m5stack-core2-v13-vyvojovy-modul-esp32-m5stack-k010-v13-6972934176387.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "mad-m6c12-150kv",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "malenki-nano-hv",
+   "source": "fls",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/controls/malenki-nano-hv",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 849,
+      "currency": "CZK",
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "page currency CZK ≠ EUR"
+  },
+  {
+   "part": "malenki-nano-hv",
+   "source": "fingertech",
+   "supplier": "fingertech",
+   "url": "https://www.fingertechrobotics.com/proddetail.php?prod=malenki-nano-hv",
+   "outcome": "failed",
+   "note": "no price on the page (no Product JSON-LD, microdata or product meta)"
+  },
+  {
+   "part": "malenki-nano",
+   "source": "fls",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/controls/malenki-nano",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 749,
+      "currency": "CZK",
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "page currency CZK ≠ EUR"
+  },
+  {
+   "part": "mg90s-servo-180-metal",
+   "source": "tinytronics",
+   "supplier": "tinytronics",
+   "url": "https://www.tinytronics.nl/en/mechanics-and-actuators/motors/servomotors/mg90s-mini-servo",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "mg90s-servo-180-metal",
+   "source": "sigmanortec",
+   "supplier": "sigmanortec",
+   "url": "https://sigmanortec.ro/en/mg90s-servo-motor-metal-gears",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "mg90s-servo-180-metal",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/mini-servo-mg90s-s-kovovymi-prevody/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "mg90s-servo-180-plastic",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/mini-servo-mg90s-plastove-prevody/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "mg996-servo-180-metal",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/servo-mg996-s-kovovymi-prevody-180---extra-silne/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "microsd-32gb",
+   "source": "berrybase",
+   "supplier": "berrybase",
+   "url": "https://www.berrybase.de/en/sandisk-ultra-microsdhc-a1-120mb-s-class-10-memory-card-adapter-32gb",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "mini-pc-intel-n95",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "mini-z-body-m",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "mirror-30x30-mm",
+   "source": "aliexpress",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "molicel-p30b-18650",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "motor-130-brushed-2s",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "motor-28byj-48",
+   "source": "taulab",
+   "supplier": "taulab",
+   "url": "https://taulab.eu/openflexure/9-stepper-motor.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "mpu6050-gy521",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/arduino-gyroskop-a-akcelerometr-gy-521--mpu6050/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "n10-gearmotor-6v",
+   "source": "fls",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/engines/n10-dc-motor-with-gearbox",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 189,
+      "currency": "CZK",
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "page currency CZK ≠ EUR"
+  },
+  {
+   "part": "n20-gearmotor-6v",
+   "source": "fls",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/engines/n20-dc-motor-with-6-v-gearbox",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 99,
+      "currency": "CZK",
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "page currency CZK ≠ EUR"
+  },
+  {
+   "part": "nema17-17hs08-1004s",
+   "source": "stepperonline",
+   "supplier": "stepperonline",
+   "url": "https://www.omc-stepperonline.com/nema-17-bipolar-1-8deg-16ncm-22-6oz-in-1a-3-7v-42x42x20mm-4-wires-17hs08-1004s",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "nema17-17hs16-2004s1",
+   "source": "stepperonline",
+   "supplier": "stepperonline",
+   "url": "https://www.omc-stepperonline.com/nema-17-bipolar-45ncm-64oz-in-2a-42x42x40mm-4-wires-w-1m-cable-connector-17hs16-2004s1",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "nema17-17hs24-2104s",
+   "source": "stepperonline",
+   "supplier": "stepperonline",
+   "url": "https://www.omc-stepperonline.com/nema-17-bipolar-1-8deg-65ncm-92oz-in-2-1a-3-36v-42x42x60mm-4-wires-17hs24-2104s",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "objective-10x-025-din160",
+   "source": "aliexpress",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "ofm-bag-of-bits",
+   "source": "taulab",
+   "supplier": "taulab",
+   "url": "https://taulab.eu/openflexure/3-ofmv7-bag-of-bits.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "ofm-illumination-kit",
+   "source": "taulab",
+   "supplier": "taulab",
+   "url": "https://taulab.eu/openflexure/4-ofmv7-illumination-kit.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "ofm-tube-lens-f50",
+   "source": "taulab",
+   "supplier": "taulab",
+   "url": "https://taulab.eu/openflexure/10-tube-lens.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "oled-096-i2c-128x64",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/laskakit-oled-displej-128x64-0-96-i2c/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "omni-wheel-100mm",
+   "source": "robotshop_eu",
+   "supplier": "robotshop_eu",
+   "url": "https://eu.robotshop.com/products/100mm-omnidirectional-wheel-brass-bearing-rollers",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "orca-mechanics",
+   "source": "hornbach",
+   "supplier": "hornbach",
+   "url": "https://www.hornbach.cz/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "orca-power-hub",
+   "source": "generationrobots",
+   "supplier": "generationrobots",
+   "url": "https://www.generationrobots.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "osr-board-components",
+   "source": "estimate",
+   "supplier": "digikey",
+   "url": "https://www.digikey.cz/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "osr-body-plates",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "osr-gobilda-structure-set",
+   "source": "estimate",
+   "supplier": "gobilda",
+   "url": "https://www.gobilda.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "osr-pcbs",
+   "source": "estimate",
+   "supplier": "jlcpcb",
+   "url": "https://jlcpcb.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "osr-wiring-kit",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "parallax-servo-continuous",
+   "source": "digikey",
+   "supplier": "digikey",
+   "url": "https://www.digikey.cz/en/products/detail/parallax-inc/900-00008/1774454",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "parallax-servo-continuous",
+   "source": "robotshop_eu",
+   "supplier": "robotshop_eu",
+   "url": "https://eu.robotshop.com/products/parallax-futaba-continuous-rotation-servo",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "parallax-servo-standard",
+   "source": "digikey",
+   "supplier": "digikey",
+   "url": "https://www.digikey.cz/en/products/detail/parallax-inc/900-00005/361277",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "parol6-control-board",
+   "source": "source_robotics",
+   "supplier": "source_robotics",
+   "url": "https://source-robotics.com/products/parol6-control-board",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "parol6-electrics",
+   "source": "botland",
+   "supplier": "botland",
+   "url": "https://botland.store/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "parol6-mechanics",
+   "source": "loziska_policka",
+   "supplier": "loziska_policka",
+   "url": "https://www.loziska-policka.cz/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "parol6-pneumatic",
+   "source": "botland",
+   "supplier": "botland",
+   "url": "https://botland.store/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "pca9685-servo-driver-module",
+   "source": "rpishop",
+   "supplier": "rpishop",
+   "url": "https://rpishop.cz/moduly/1326-i2c-modulovy-driver-servomotoru-pca9685.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "pca9685-servo-driver-module",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/16-kanalovy-12-bit-pwm-servo-mini-shield-i2c-pca9685/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "pololu-d24v150f5",
+   "source": "pololu",
+   "supplier": "pololu",
+   "url": "https://www.pololu.com/product/2881",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "pololu-d24v150f5",
+   "source": "robotshop_eu",
+   "supplier": "robotshop_eu",
+   "url": "https://eu.robotshop.com/products/5v-15a-step-down-voltage-regulator-d24v150f5",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "pololu-d24v22f12",
+   "source": "pololu",
+   "supplier": "pololu",
+   "url": "https://www.pololu.com/product/2855",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "poseidon-mechanics-per-pump",
+   "source": "aliexpress",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "protoboard-50x70",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/50x70mm-pcb-prototypova-deska/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "psu-12v-5a-dc5521",
+   "source": "eckstein",
+   "supplier": "eckstein",
+   "url": "https://eckstein-shop.de/sengoog-12v5a-wandnetzteil-eu-stecker-ce_1",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "psu-12v-5a-dc5521",
+   "source": "eckstein_gaofande",
+   "supplier": "eckstein",
+   "url": "https://eckstein-shop.de/gaofande-12v5a-eu-wandnetzteil-gfd-a9-ce_1",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "psu-5v-4a-dc5521",
+   "source": "eckstein_waveshare",
+   "supplier": "eckstein",
+   "url": "https://eckstein-shop.de/WaveShare-Power-Supply-5V-4A-for-Jetson-Nano-55x21mm-DC-Jack-EN",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "psu-5v-4a-dc5521",
+   "source": "eckstein",
+   "supplier": "eckstein",
+   "url": "https://eckstein-shop.de/boyaxuan-5v4a-eu-wandnetzteil-usb-hub-gs_1",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "psu-meanwell-edr-120-24",
+   "source": "stepperonline",
+   "supplier": "stepperonline",
+   "url": "https://www.omc-stepperonline.com/edr-120-24-mean-well-120w-24vdc-5a-115-230vac-din-rail-power-supply-edr-120-24",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "raspberry-pi-4b-2gb",
+   "source": "botland_cz",
+   "supplier": "botland_cz",
+   "url": "https://botland.cz/moduly-a-sady-raspberry-pi-4b/28652-raspberry-pi-4-model-b-wifi-dualband-bluetooth-2gb-ram-18ghz-verze-s-dualni-ram.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "raspberry-pi-4b-2gb",
+   "source": "rpishop",
+   "supplier": "rpishop",
+   "url": "https://rpishop.cz/raspberry-pi-4/1599-raspberry-pi-4-model-b-2gb-ram.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "raspberry-pi-5-4gb",
+   "source": "berrybase",
+   "supplier": "berrybase",
+   "url": "https://www.berrybase.de/en/raspberry-pi-5-4gb-ram",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "raspberry-pi-camera-3",
+   "source": "rpishop",
+   "supplier": "rpishop",
+   "url": "https://rpishop.cz/mipi-kamerove-moduly/5599-raspberry-pi-camera-3.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "raspberry-pi-pico-h",
+   "source": "botland_cz",
+   "supplier": "botland_cz",
+   "url": "https://botland.cz/moduly-a-soupravy-pro-raspberry-pi-pico/21573-raspberry-pi-pico-h-rp2040-arm-cortex-m0-s-konektory-5056561803180.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "raspberry-pi-zero-2w",
+   "source": "rpishop",
+   "supplier": "rpishop",
+   "url": "https://rpishop.cz/raspberry-pi-zero/4311-raspberry-pi-zero-2-w.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "rc-pistol-tx-rx-2ch",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "rc128-small-parts",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "rms-objective-40x-065",
+   "source": "taulab",
+   "supplier": "taulab",
+   "url": "https://taulab.eu/home/14-40x-objectve-for-openflexure-microscope.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "roboclaw-2x7a",
+   "source": "robotshop_eu",
+   "supplier": "robotshop_eu",
+   "url": "https://eu.robotshop.com/products/roboclaw-2x7a-6-34vdc-regenerative-motor-controller",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "robotis-u2d2",
+   "source": "openelab",
+   "supplier": "openelab",
+   "url": "https://openelab.io/products/u2d2-usb-ttl-rs485-converter",
+   "outcome": "review",
+   "observed": {
+    "price": 131.62,
+    "currency": null,
+    "availability": "in_stock"
+   },
+   "note": "the page gives no currency and the price differs"
+  },
+  {
+   "part": "rocker-switch-3a-small",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/prepinac-kolebkovy-3a-250vac/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "rpi-camera-v2",
+   "source": "rs_cz",
+   "supplier": "rs_cz",
+   "url": "https://cz.rs-online.com/web/p/kamery-raspberry-pi/9132664",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "rubber-wheel-34mm-n10",
+   "source": "fls",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/wheels/rubber-wheel-for-n10-n20-engines-2pcs",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 25,
+      "currency": "CZK",
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "page currency CZK ≠ EUR"
+  },
+  {
+   "part": "sangaboard-v5",
+   "source": "taulab",
+   "supplier": "taulab",
+   "url": "https://taulab.eu/openflexure/5-sangaboard-v5.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "sawppy-extrusions-15mm",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "sawppy-shafts-8mm",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "sawppy-turnbuckles",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "screw-assortment-m2-m3-m4",
+   "source": "hornbach",
+   "supplier": "hornbach",
+   "url": "https://www.hornbach.cz/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "screw-plastic-2-2x5",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/sroub-do-termoplastu-s-cockovou-hlavou-a-krizovou-drazkou-2-2x5-bn-82428-ocel/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "screw-set-m2-m3-350",
+   "source": "botland_cz",
+   "supplier": "botland_cz",
+   "url": "https://botland.cz/srouby-a-matice/23458-sada-sroubu-m2-m25-m3-350-ks-5904257801913.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "servo-extension-jr-30cm",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/prodluzovaci-kabel-jr-m-f-3pin-22-awg-pro-servo/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "servo-gh-s37d",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "servo-ptk-7462w-mg",
+   "source": "fls_ptk",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/serva/powerful-ptk-7462w-mg-servo-for-higher-voltage",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 249,
+      "currency": "CZK",
+      "availability": "in_stock",
+      "price_high": 269
+     }
+    ]
+   },
+   "note": "page currency CZK ≠ EUR"
+  },
+  {
+   "part": "servo-ptk-7462w-mg",
+   "source": "fls_mg90s",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/serva/mg90s-servo-with-metal-gears",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 79,
+      "currency": "CZK",
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "page currency CZK ≠ EUR"
+  },
+  {
+   "part": "servo-sg90",
+   "source": "botland_cz",
+   "supplier": "botland_cz",
+   "url": "https://botland.cz/mikro-serva/24405-towerpro-sg90-micro-digitalni-servo.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "sidekick-pcb",
+   "source": "jlcpcb",
+   "supplier": "jlcpcb",
+   "url": "https://jlcpcb.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "sidekick-small-parts",
+   "source": "aliexpress",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "silicone-wire-26awg",
+   "source": "fls",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/obchod",
+   "outcome": "manual",
+   "note": "the URL is a category page with several products: point the source at the product page"
+  },
+  {
+   "part": "skyrc-b6acneo",
+   "source": "rotorama",
+   "supplier": "rotorama",
+   "url": "https://www.rotorama.com/product/b6ac-nabijec-lipo-ac-dc-6a-200w",
+   "outcome": "unchanged",
+   "before": {
+    "price": 69.59,
+    "currency": "EUR",
+    "stock": "In stock",
+    "checked": "2026-10-30",
+    "status": "verified"
+   },
+   "after": {
+    "checked": "2026-12-21"
+   },
+   "observed": {
+    "price": 69.59,
+    "currency": "EUR",
+    "availability": "in_stock"
+   }
+  },
+  {
+   "part": "skyrc-b6acneo",
+   "source": "rotorama_c4",
+   "supplier": "rotorama",
+   "url": "https://www.rotorama.com/product/toolkitrc-c4-compact-ac-charger",
+   "outcome": "unchanged",
+   "before": {
+    "price": 28.69,
+    "currency": "EUR",
+    "stock": "Out of stock",
+    "checked": "2026-10-30",
+    "status": "verified"
+   },
+   "after": {
+    "checked": "2026-12-21",
+    "stock": "In stock"
+   },
+   "observed": {
+    "price": 28.69,
+    "currency": "EUR",
+    "availability": "in_stock"
+   }
+  },
+  {
+   "part": "skyrc-b6acneo",
+   "source": "rotorama_e3",
+   "supplier": "rotorama",
+   "url": "https://www.rotorama.com/nabijeni/skyrc-e3-15w-2-3s",
+   "outcome": "changed",
+   "before": {
+    "price": 24.69,
+    "currency": "EUR",
+    "stock": "In stock",
+    "checked": "2026-11-07",
+    "status": "verified"
+   },
+   "after": {
+    "checked": "2026-12-21",
+    "price": 26.59
+   },
+   "observed": {
+    "price": 26.59,
+    "currency": "EUR",
+    "availability": "in_stock"
+   }
+  },
+  {
+   "part": "slide-switch-ss12d10",
+   "source": "fls",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/slide-switch-ss12d10",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 14,
+      "currency": "CZK",
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "page currency CZK ≠ EUR"
+  },
+  {
+   "part": "so101-fasteners",
+   "source": "none",
+   "supplier": "none",
+   "url": "https://github.com/TheRobotStudio/SO-ARM100",
+   "outcome": "manual",
+   "note": "included with another part"
+  },
+  {
+   "part": "so101-printed-follower",
+   "source": "aliexpress_seeed_printed",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/item/1005008883199466.html",
+   "outcome": "manual",
+   "note": "variant prices are rendered by script on the page: check by hand"
+  },
+  {
+   "part": "so101-printed-follower",
+   "source": "openelab_printed",
+   "supplier": "openelab",
+   "url": "https://openelab.io/pl/products/seeed-studio-so-101-pro-servo-motor-kit-lerobot",
+   "outcome": "review",
+   "observed": {
+    "offers": [
+     {
+      "price": 356.44,
+      "currency": null,
+      "availability": "in_stock"
+     },
+     {
+      "price": 42.49,
+      "currency": null,
+      "availability": "in_stock"
+     }
+    ]
+   },
+   "note": "2 prices on the page (356.44, 42.49), none is ours (38.8)"
+  },
+  {
+   "part": "so101-printed-follower",
+   "source": "prusa",
+   "supplier": "prusa",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "outcome": "manual",
+   "note": "quote form, no listed price"
+  },
+  {
+   "part": "so101-printed-follower",
+   "source": "craftcloud",
+   "supplier": "craftcloud",
+   "url": "https://craftcloud3d.com",
+   "outcome": "manual",
+   "note": "quote form, no listed price"
+  },
+  {
+   "part": "so101-printed-follower",
+   "source": "eckstein",
+   "supplier": "eckstein",
+   "url": "https://eckstein-shop.de/the-robot-studio-so-arm-101-follower-3d-print-structural-parts_3",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "so101-printed-leader",
+   "source": "prusa",
+   "supplier": "prusa",
+   "url": "https://www.prusa3d.com/cs/stranka/zakazkovy-3d-tisk-na-miru_240720/",
+   "outcome": "manual",
+   "note": "quote form, no listed price"
+  },
+  {
+   "part": "so101-printed-leader",
+   "source": "craftcloud",
+   "supplier": "craftcloud",
+   "url": "https://craftcloud3d.com",
+   "outcome": "manual",
+   "note": "quote form, no listed price"
+  },
+  {
+   "part": "so101-printed-leader",
+   "source": "eckstein",
+   "supplier": "eckstein",
+   "url": "https://eckstein-shop.de/the-robot-studio-so-arm-101-leader-3d-print-structural-parts_3",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "so102-small-hardware",
+   "source": "hornbach",
+   "supplier": "hornbach",
+   "url": "https://www.hornbach.cz/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "spot-m4-m5-hardware",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "stackchan-servo-board",
+   "source": "jlcpcb",
+   "supplier": "jlcpcb",
+   "url": "https://jlcpcb.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "stepper-nema17-flat-09deg",
+   "source": "aliexpress",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "stepper-nema17-jk42hs40-0504",
+   "source": "botland_cz",
+   "supplier": "botland_cz",
+   "url": "https://botland.cz/krokove-motory/3610-krokovy-motor-jk42hs40-0504-200-kroku-ot-12v-05a-043nm-5904422332013.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "svrn-fasteners",
+   "source": "fls",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/kategorie-produktu/components/fasteners",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "table-clamps",
+   "source": "hornbach",
+   "supplier": "hornbach",
+   "url": "https://www.hornbach.cz/p/kutilske-sverky-sada-50-200-mm-2dilna/7472832/",
+   "outcome": "failed",
+   "note": "no price on the page (no Product JSON-LD, microdata or product meta)"
+  },
+  {
+   "part": "tamiya-hi-torque-servo-saver",
+   "source": "lindinger",
+   "supplier": "lindinger",
+   "url": "https://lindinger.at/en/CARS-BOATS/CAR-SPARE-PARTS-AND-TUNING/TAMIYA-Hi-Torque-Servosaver-Set-white/39882",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "thor-control-pcb",
+   "source": "botland",
+   "supplier": "botland",
+   "url": "https://botland.store/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "thor-mechanics",
+   "source": "botland",
+   "supplier": "botland",
+   "url": "https://botland.store/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "threaded-insert-set-m2-m3-500",
+   "source": "laskakit",
+   "supplier": "laskakit",
+   "url": "https://www.laskakit.cz/en/laskakit-zavitove-vlozky--sada-m2-m2-5-m3-500ks--mosaz/",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "ubec-5v-4a",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "uc2-screws-m3",
+   "source": "aliexpress",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "usb-c-data-cable-1m",
+   "source": "alza",
+   "supplier": "alza",
+   "url": "https://www.alza.cz/alzapower-core-usb-c-31-gen1-1m-white-d5472814.htm",
+   "outcome": "failed",
+   "note": "HTTP 403"
+  },
+  {
+   "part": "usb-c-data-cable-1m",
+   "source": "aliexpress",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/item/1005009819673094.html",
+   "outcome": "manual",
+   "note": "variant prices are rendered by script on the page: check by hand"
+  },
+  {
+   "part": "usb-camera-ov2735",
+   "source": "waveshare",
+   "supplier": "waveshare",
+   "url": "https://www.waveshare.com/product/ai/cameras/ai-usb-cameras/ov2735-2mp-usb-camera-a.htm",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "usb-can-adapter",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "usb-hub-4-port",
+   "source": "estimate",
+   "supplier": "aliexpress",
+   "url": "https://www.aliexpress.com/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "vert150-fasteners",
+   "source": "fls",
+   "supplier": "fls",
+   "url": "https://www.flsbattlebots.cz/en/kategorie-produktu/components/fasteners",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "waveshare-servo-driver-hat",
+   "source": "rpishop",
+   "supplier": "rpishop",
+   "url": "https://rpishop.cz/servo-drivery/1602-waveshare-servo-driver-hat-pro-raspberry-pi-16kanalovy-12bit-i2c.html",
+   "outcome": "manual",
+   "note": "no reader for this shop yet: check by hand"
+  },
+  {
+   "part": "xle-wiring",
+   "source": "botland",
+   "supplier": "botland",
+   "url": "https://botland.store/",
+   "outcome": "manual",
+   "note": "estimate: our assumption, not a shop price"
+  },
+  {
+   "part": "xt60-pair",
+   "source": "rotorama",
+   "supplier": "rotorama",
+   "url": "https://www.rotorama.com/product/xt60-konektory-10-paru",
+   "outcome": "unchanged",
+   "before": {
+    "price": 1.39,
+    "currency": "EUR",
+    "stock": "On the way (1 Jan 2027)",
+    "checked": "2026-12-18",
+    "status": "verified"
+   },
+   "after": {
+    "checked": "2026-12-21",
+    "stock": "Backorder"
+   },
+   "observed": {
+    "price": 1.39,
+    "currency": "EUR",
+    "availability": "backorder"
+   }
+  }
+ ]
+}

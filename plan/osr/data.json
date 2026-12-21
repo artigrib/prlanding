@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "osr",
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.17,
   "fx_note": "Assumption: CNB daily rate and USD rate not fetched; update before use.",
@@ -994,12 +994,12 @@
      "price": 67.89,
      "currency": "EUR",
      "per": 1,
-     "stock": "On the way",
+     "stock": "Backorder",
      "eta_days": [
       3,
       14
      ],
-     "checked": "2026-12-20",
+     "checked": "2026-12-21",
      "status": "verified",
      "recommend": true,
      "note": "The project recommends a 4S LiPo over 4,000 mAh with an XT30 lead to the board: use an XT60-to-XT30 adapter. In stock alternative: Tattu 3700 mAh 4S, €56.69.",
@@ -1029,7 +1029,7 @@
       1,
       3
      ],
-     "checked": "2026-12-18",
+     "checked": "2026-12-21",
      "status": "verified",
      "recommend": true
     }

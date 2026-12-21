@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "spot",
-  "generated": "2026-12-18",
+  "generated": "2026-12-21",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
   "source": "Parts from the SpotMicroAI getting-started list (12× MG996R, PCA9685, Raspberry Pi 4, sensors, hardware). Shop pages opened 2026-12-18. We are not a seller.",
@@ -713,12 +713,12 @@
      "price": 1.39,
      "currency": "EUR",
      "per": 1,
-     "stock": "On the way (1 Jan 2027)",
+     "stock": "Backorder",
      "eta_days": [
       7,
       14
      ],
-     "checked": "2026-12-18",
+     "checked": "2026-12-21",
      "status": "verified",
      "recommend": true
     }

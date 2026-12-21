@@ -38,10 +38,10 @@
    "price": 1990,
    "currency": "CZK",
    "per": 1,
-   "stock": "",
+   "stock": "In stock",
    "eta_days": null,
-   "checked": "2026-10-29",
-   "status": "carried",
+   "checked": "2026-12-21",
+   "status": "verified",
    "recommend": true
   }
  ]

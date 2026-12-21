@@ -289,7 +289,7 @@
           "other": 0
         },
         "oldest_checked": "2026-12-18",
-        "newest_checked": "2026-12-18"
+        "newest_checked": "2026-12-21"
       },
       "plan": true,
       "plan_pages": {
@@ -331,7 +331,7 @@
           "other": 0
         },
         "oldest_checked": "2026-12-18",
-        "newest_checked": "2026-12-18"
+        "newest_checked": "2026-12-21"
       },
       "plan": true,
       "plan_pages": {
@@ -415,7 +415,7 @@
           "other": 0
         },
         "oldest_checked": "2026-12-17",
-        "newest_checked": "2026-12-18"
+        "newest_checked": "2026-12-21"
       },
       "plan": true,
       "plan_pages": {
@@ -583,7 +583,7 @@
           "other": 0
         },
         "oldest_checked": "2026-12-18",
-        "newest_checked": "2026-12-18"
+        "newest_checked": "2026-12-21"
       },
       "plan": true,
       "plan_pages": {
@@ -625,7 +625,7 @@
           "other": 0
         },
         "oldest_checked": "2026-12-15",
-        "newest_checked": "2026-12-20"
+        "newest_checked": "2026-12-21"
       },
       "plan": true,
       "plan_pages": {
@@ -702,14 +702,14 @@
         "verified_share": 0.85,
         "sources": {
           "total": 19,
-          "verified": 15,
-          "carried": 3,
+          "verified": 16,
+          "carried": 2,
           "unverified": 0,
           "estimate": 1,
           "other": 0
         },
         "oldest_checked": "2026-10-29",
-        "newest_checked": "2026-11-07"
+        "newest_checked": "2026-12-21"
       },
       "plan": true,
       "plan_pages": {
@@ -744,14 +744,14 @@
         "verified_share": 0.85,
         "sources": {
           "total": 17,
-          "verified": 13,
-          "carried": 3,
+          "verified": 14,
+          "carried": 2,
           "unverified": 0,
           "estimate": 1,
           "other": 0
         },
         "oldest_checked": "2026-10-29",
-        "newest_checked": "2026-12-18"
+        "newest_checked": "2026-12-21"
       },
       "plan": true,
       "plan_pages": {
@@ -1129,7 +1129,7 @@
           "other": 0
         },
         "oldest_checked": "2026-11-02",
-        "newest_checked": "2026-12-18"
+        "newest_checked": "2026-12-21"
       },
       "plan": true,
       "plan_pages": {

@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "bhl",
-  "generated": "2026-12-18",
+  "generated": "2026-12-21",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD prices in estimates converted at 1 EUR = 1.17 USD (assumption).",
   "source": "Parts from the paper 'Demonstrating Berkeley Humanoid Lite' (Table III, US prices, total $4,312) and the project's actuator BOM sheet. Shop pages opened 2026-12-18. We are not a seller.",
@@ -705,7 +705,7 @@
       1,
       3
      ],
-     "checked": "2026-12-18",
+     "checked": "2026-12-21",
      "status": "verified",
      "recommend": true,
      "note": "The robot uses a 6S 4000 mAh pack; we found no 6S 4000 mAh LiPo in stock. Fit the robot's connector or use an adapter.",
@@ -735,7 +735,7 @@
       1,
       3
      ],
-     "checked": "2026-12-18",
+     "checked": "2026-12-21",
      "status": "verified",
      "recommend": true
     }
