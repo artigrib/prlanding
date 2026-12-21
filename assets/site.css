@@ -776,3 +776,8 @@ code.call,.path code,.step-k code,.tl-k,.tl-meta code{font-family:var(--mono);fo
 /* "SO-101" in headings and buttons never breaks at its hyphen (app.js typo()); last in the file so .hero-h1 span{display:block} cannot win */
 span.nwt{display:inline}
 span.nw{display:inline;white-space:nowrap}
+
+/* footer: secondary pages moved off the home page */
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px}
+.foot-links a{color:var(--mute);min-height:32px;display:inline-flex;align-items:center}
+.foot-links a:hover{color:var(--ink)}

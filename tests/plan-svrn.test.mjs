@@ -9,9 +9,12 @@ import { loadRobot, resolvedSchema } from '../tools/check-components.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const ROOT = new URL('../', import.meta.url).pathname;
-const data = loadRobot('svrn', ROOT);
+// Pinned totals, ETAs and dates read a frozen copy of the data (tools/track/freeze-plan-fixture.mjs): the price tracker
+// changes live prices in data/parts/. Checks against generated pages use the live data.
+const FROZEN = ROOT + 'tests/fixtures/plan-frozen/';
+const data = loadRobot('svrn', FROZEN);
 const schema = resolvedSchema(ROOT);
-const so101 = loadRobot('so101', ROOT);
+const so101 = loadRobot('so101', FROZEN);
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const lines = (p) => p.groups.flatMap((g) => g.lines);
 

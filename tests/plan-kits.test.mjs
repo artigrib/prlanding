@@ -8,10 +8,14 @@ import { loadRobot, resolvedSchema } from '../tools/check-components.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const ROOT = new URL('../', import.meta.url).pathname;
-const data = loadRobot('so101', ROOT);
+// Pinned totals, ETAs and dates read a frozen copy of the data (tools/track/freeze-plan-fixture.mjs): the price tracker
+// changes live prices in data/parts/. Checks against generated pages use the live data.
+const FROZEN = ROOT + 'tests/fixtures/plan-frozen/';
+const data = loadRobot('so101', FROZEN);
 const schema = resolvedSchema(ROOT);
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const kit = (id) => data.kits.find((k) => k.id === id);
+const live = loadRobot('so101', ROOT);   // what the build rendered into the kit pages
 
 test('kits data: dated https sources, known shops and parts, stored landed cost = computed', () => {
   assert.deepEqual(checkData(data, schema), []);
@@ -127,7 +131,7 @@ test('recommendation follows the data: a cheaper verified kit wins, a wrong serv
 test('kit page line: ready-made pair kits from the cheapest eligible landed price', () => {
   assert.equal(kitsFromEur(data, ['pair_74v', 'pair']), kitLanded(data, kit('eckstein_standard_pair')).eur[0]);
   const html = fs.readFileSync(new URL('../sada/so101/index.html', import.meta.url), 'utf8');
-  assert.match(html, new RegExp(`hotové sady od ${kitsFromEur(data, ['pair_74v', 'pair'])} € za pár`));
+  assert.match(html, new RegExp(`hotové sady od ${kitsFromEur(live, ['pair_74v', 'pair'])} € za pár`));
   assert.match(html, /id="plan-cta" href="\.\.\/\.\.\/plan\/so101\/"/);
   assert.match(fs.readFileSync(new URL('../en/kit/so101/index.html', import.meta.url), 'utf8'), /ready-made kits from \d+ € for a pair/);
 });

@@ -23,6 +23,20 @@ Owners of these paths: no area of the pipeline plan; the changes keep behaviour 
   every map. In `tools/build.mjs` the CONTENT list gets one plan entry per map and `contentPage()` accepts a generated
   source (`gen`, `from`) besides a tools/content file. Output of both pages is unchanged except `data-robot="so101"`.
 
+## 2026-12-18 · C (price tracker) · plan date and pinned tests
+
+The tracker (`tools/track/`) writes only `data/parts/` (plus what `node tools/build.mjs` regenerates from it). Two
+changes in area B's paths make that possible; B is finished and merged, agreed with the coordinator:
+
+- `assets/plan/plan-data.mjs` `resolveRobot`: the resolved `meta.generated` is the newer of the map's own date and its
+  newest part source `checked`, so a source re-checked today does not fail `checked … is after meta.generated`.
+  Output for so101 and svrn is unchanged (their maps are newer than every source). Maps of new robots need nothing.
+- `tests/plan-core`, `plan-kits`, `plan-svrn`: values pinned to today's prices (totals, ETAs, oldest check) now read a
+  frozen copy of the so101 and svrn data in `tests/fixtures/plan-frozen/` (made by
+  `node tools/track/freeze-plan-fixture.mjs`). Checks against generated pages and the schema keep the live data.
+- `assets/plan/plan-core.mjs` `stockText`: Czech form for the plain `Backorder` the tracker writes when a shop shows a
+  backorder without a date (`na objednávku`). The build copies it to `backend/bridge/src/plan/plan-core.mjs`.
+
 ## 2026-12-18 · D3 (components: desk, combat, lab)
 
 - `tests/pipeline.test.mjs` (area A): two tests used `vert150` as the example of a robot *without* a component map.

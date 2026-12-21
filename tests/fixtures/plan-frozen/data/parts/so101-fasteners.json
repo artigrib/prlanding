@@ -1,0 +1,35 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "so101-fasteners",
+ "name": "Screws M2×6 and M3×6 (see the screw table) and servo horns",
+ "name_cs": "Šrouby M2×6 a M3×6 (viz tabulka šroubů) a horny serv",
+ "specs": {
+  "note": "The official bill of materials lists no screws; counts per arm in data.screws (from the official assembly guide). Horns come with each STS3215. Seeed kit lists 8 screws + 8 pins."
+ },
+ "constraints": [
+  "No bearings in the official SO-101 BOM (the servos carry the joints)."
+ ],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "none",
+   "supplier": "none",
+   "label": "Included with the servos? Not confirmed",
+   "country": "—",
+   "url": "https://github.com/TheRobotStudio/SO-ARM100",
+   "price": 0,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "—",
+   "delivery": "—",
+   "eta_days": null,
+   "vat_customs": "—",
+   "checked": "2026-10-30",
+   "status": "unverified",
+   "recommend": true,
+   "reviews": null,
+   "note": "Not confirmed: check the servo boxes; otherwise buy an M2/M3 assortment (see tools)",
+   "note_cs": "Neověřeno: zkontrolujte krabičky serv; jinak kupte sortiment M2/M3 (viz nářadí)"
+  }
+ ]
+}
