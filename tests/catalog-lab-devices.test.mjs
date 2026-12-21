@@ -21,7 +21,7 @@ test('Sidekick and Poseidon are lab kits with model, renders, credit and verifie
   const notice = read('models/NOTICE.txt');
   for (const [id, cls] of Object.entries(IDS)) {
     const r = CS.PR_ROBOTS.find((x) => x.id === id);
-    assert.ok(r, id); assert.equal(r.cat, 'lab'); assert.ok(!r.sim, id + ': no simulation');
+    assert.ok(r, id); assert.equal(r.cat, 'lab'); assert.ok(!r.sim || r.sim === 'robot', id + ': only the shared-engine model (sim/robot), no game sim');
     assert.ok(r.glb && exists(`models/${id}.glb`), id + ' glb');
     for (const c of CS.PR_COLORS) assert.ok(exists(`img/${id}_${c.id}.jpg`), `${id}_${c.id}.jpg`);
     assert.equal(r.license.status, 'verified'); assert.equal(r.rights.class, cls, id);

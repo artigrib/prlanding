@@ -12,7 +12,15 @@ window.PR_EN = {
   values: { 'Robotická ruka': 'Robot arm', 'Rover': 'Rover', 'LeRobot (Python)': 'LeRobot (Python)', 'Python / Arduino': 'Python / Arduino', 'ROS / Python': 'ROS / Python', 'GRBL, ROS 2': 'GRBL, ROS 2', 'LeRobot, ManiSkill': 'LeRobot, ManiSkill', 'Isaac Lab, MuJoCo (Python)': 'Isaac Lab, MuJoCo (Python)', 'ROS 2 (Python), Raspberry Pi': 'ROS 2 (Python), Raspberry Pi', 'PAROL6 Commander, Python API, ROS 2 / MoveIt': 'PAROL6 Commander, Python API, ROS 2 / MoveIt' },
   sims: {
     arena: { label: 'Try it in the arena', note: 'Browser game · free · ≈ 3.5 MB' },
-    so101: { label: 'Try it in the simulator', note: 'Browser simulation · free · ≈ 8.4 MB' }
+    so101: { label: 'Try it in the simulator', note: 'Browser simulation · free · ≈ 8.4 MB' },
+    robot: { label: 'Try it in the simulator', note: 'Jointed model in your browser · free' }
+  },
+  simLevels: {
+    S0: ['3D preview', 'model without joints'],
+    S1: ['Kinematics', 'joints, motion and their limits'],
+    S2: ['Physics', 'motors, contacts and controls'],
+    S3: ['Tasks', 'missions and demo recording for LeRobot'],
+    arena: ['Arena', 'combat game for robots up to 150 g']
   },
   // showcases (data.js PR_SHOWCASE): translated fields only; sources and licences stay as in data.js
   showcase: {}, // @showcase: replaced by tools/build.mjs with the "en" blocks of the showcase entries
@@ -51,6 +59,7 @@ window.PR_EN_APPLY = function () {
     r.license = Object.assign({}, r.license, { notes: e.licenseNotes });
   });
   Object.keys(EN.sims).forEach(function (k) { if (W.PR_SIMS[k]) { W.PR_SIMS[k].label = EN.sims[k].label; W.PR_SIMS[k].note = EN.sims[k].note; } });
+  W.PR_SIM_LEVELS = EN.simLevels;
   W.PR_LICENSES = EN.licenses;
   // same rules as data.js, tested against the Czech originals so both languages agree
   W.PR_SAFETY = function (r) {

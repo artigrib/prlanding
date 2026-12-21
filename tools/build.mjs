@@ -14,7 +14,7 @@ import { planPageSource, planPaths } from '../assets/plan/plan-page.mjs';
 import { buildTime, screwTable, kitsFromEur, buildPlan } from '../assets/plan/plan-core.mjs';
 import { loadRegistry, checkRegistry, renderRegistry, renderGaps, checkedDate } from './registry.mjs';
 import { generateData, OUT_CS, OUT_EN } from './catalogue.mjs';
-import { writePipeline } from './pipeline.mjs';
+import { writePipeline, computeStatus } from './pipeline.mjs';
 
 // component data (purchase plans): fail the build on a source without URL/date/status. Every robot map
 // (data/components/<id>.json) is resolved with the parts library (data/parts/) into plan/<id>/data.json, the one
@@ -250,6 +250,60 @@ function writePage(path, html) {
   fs.writeFileSync(path, withNav(path, html));
 }
 
+/* ---------- pipeline block on every kit page: Simulation · Purchase plan · Data freshness ----------
+   Same numbers as data/pipeline/status.json (tools/pipeline.mjs computeStatus, run here so a PR never waits for the
+   regenerated status file) and the plan page (plan-core buildPlan of the default configuration). The age of the
+   oldest price check depends on today's date, so assets/app.js adds it in the browser (same rule as /stav/). */
+const PIPE = Object.fromEntries(computeStatus('.').robots.map(x => [x.id, x]));
+const PIPE_STALE = JSON.parse(read('data/pipeline/targets.json')).stale_days;
+const PIPE_T = {
+  cs: { h: 'Stav projektu', sim: 'Simulace', plan: 'Plán nákupu', fresh: 'Ověření cen', open: 'Otevřít', openPlan: 'Otevřít plán',
+    noSim: 'Zatím jen 3D model bez kloubů, prohlédnete si ho nahoře v záložce 3D model. Simulaci s pohybem zatím nemáme.',
+    ship: 's dopravou', self: 'díly tisknete sami', service: 'tisk ve službě', noPlan: 'Plán nákupu zatím nemáme.',
+    rows: (v, n) => `${v} z ${n} položek má cenu ověřenou přímo u dodavatele`, noDate: 'Ceny zatím nemají datum ověření.',
+    stale: `Ceny starší než ${PIPE_STALE} dní se mohly změnit, před nákupem je zkontrolujte u dodavatele.` },
+  en: { h: 'Project status', sim: 'Simulation', plan: 'Purchase plan', fresh: 'Prices checked', open: 'Open', openPlan: 'Open the plan',
+    noSim: 'Only a 3D model without joints so far; view it above in the 3D model tab. No moving simulation yet.',
+    ship: 'with shipping', self: 'parts printed yourself', service: 'printed by a service', noPlan: 'No purchase plan yet.',
+    rows: (v, n) => `${v} of ${n} items have a price checked directly with the supplier`, noDate: 'Prices have no check date yet.',
+    stale: `Prices older than ${PIPE_STALE} days may have changed; check them with the supplier before you buy.` }
+};
+const czDay = iso => { const [y, m, d] = iso.split('-'); return `${+d}. ${+m}. ${y}`; };
+function pipelineBlock(r, L, root, simHref) {
+  const st = PIPE[r.id], T = PIPE_T[L], D = W[L], en = L === 'en';
+  if (!st) throw new Error(`pipeline status: no entry for ${r.id}`);
+  const nf = new Intl.NumberFormat(en ? 'en-GB' : 'cs-CZ', { maximumFractionDigits: 0 });
+  const lvl = st.sim, lv = D.PR_SIM_LEVELS[lvl];
+  if (lvl !== 'none' && !lv) throw new Error(`PR_SIM_LEVELS has no text for ${lvl} (${r.id})`);
+  const simDd = simHref && lvl !== 'S0' && lvl !== 'none'
+    ? `<b>${esc(lv[0])}</b>${lvl === 'arena' ? '' : ` (${lvl})`}: ${esc(lv[1])} · <a href="${simHref}" data-pipe="sim">${T.open} <span aria-hidden="true">→</span></a>`
+    : esc(T.noSim);
+  let planDd = esc(T.noPlan);
+  if (PLAN[r.id]) {
+    const p = buildPlan(PLAN[r.id]), e = p.totals.landed_eur;
+    const price = e[0] === e[1] ? `≈\u00a0${nf.format(e[0])}\u00a0€` : `${nf.format(e[0])}–${nf.format(e[1])}\u00a0€`;
+    const cfg = Object.keys(PLAN[r.id].configs || {}).length > 1 ? (en ? p.config.name : p.config.name_cs || p.config.name) : '';
+    planDd = `<b>${price}</b> ${T.ship}${cfg ? ' · ' + esc(cfg) : ''} · ${p.print === 'self' ? T.self : T.service} · <a href="${root}plan/${r.id}/" data-pipe="plan">${T.openPlan} <span aria-hidden="true">→</span></a>`;
+  }
+  const c = st.component_map;
+  let freshDd = esc(T.noDate), freshAttr = '';
+  if (c && c.oldest_checked) {
+    const day = iso => `<time datetime="${iso}">${czDay(iso)}</time>`;
+    const span = c.oldest_checked === c.newest_checked ? day(c.oldest_checked) : `${day(c.oldest_checked)} – ${day(c.newest_checked)}`;
+    freshDd = `<b>${span}</b><span class="pipe-age" data-checked="${c.oldest_checked}"></span><br><span class="muted">${esc(T.rows(c.verified_rows, c.buyable_rows))}.</span><span class="pipe-stale" hidden><br>${esc(T.stale)}</span>`;
+    freshAttr = ` data-checked="${c.oldest_checked}"`;
+  }
+  return `<section class="pipe" id="pipeline" data-testid="kit-pipeline" data-sim="${esc(lvl)}" data-stale-days="${PIPE_STALE}" aria-labelledby="pipe-h">
+<h2 class="mono pipe-h" id="pipe-h">${T.h}</h2>
+<dl class="pipe-l">
+<div data-k="sim"><dt>${T.sim}</dt><dd>${simDd}</dd></div>
+<div data-k="plan"><dt>${T.plan}</dt><dd>${planDd}</dd></div>
+<div data-k="fresh"${freshAttr}><dt>${T.fresh}</dt><dd>${freshDd}</dd></div>
+</dl>
+</section>
+`;
+}
+
 /* ---------- product pages ---------- */
 // search titles for kits people look up by name (≤ 60 chars; the rest use the generated "<name> – postavte si: <type>")
 const KIT_TITLE = { so101: { cs: 'SO-101: robotická ruka k 3D tisku | printedrobotics.cz', en: 'SO-101: a 3D-printable robot arm | printedrobotics.cz' } };
@@ -276,15 +330,17 @@ function kitPage(r0, L) {
   const H = root;
   // unknown values ('—') are omitted, same list as the runtime page
   const specs = D.PR_SPECS(r);
+  // simulation: r.sim (a PR_SIMS key) comes from the pipeline status for robots on the shared engine (tools/catalogue.mjs)
   const sim = r.sim && D.PR_SIMS[r.sim];
-  const simCta = sim ? `<a class="sim-cta" id="sim-cta" href="${root}${sim.path}${sim.robotParam ? '?robot=' + r.id : ''}"><span><b>${esc(sim.label)}</b><small>${esc(sim.note)}</small></span><span aria-hidden="true">→</span></a>\n` : '';
-  // SO-101, SVRN: purchase plan (the user buys from suppliers directly; the waitlist below stays)
+  const simHref = sim ? root + D.PR_SIM_HREF(r) : '';
+  const simCta = sim ? `<a class="sim-cta" id="sim-cta" href="${simHref}"><span><b>${esc(sim.label)}</b><small>${esc(sim.note)}</small></span><span aria-hidden="true">→</span></a>\n` : '';
+  // purchase plan: every robot with a component map has one (the user buys from suppliers directly; the waitlist below stays)
   // SO-101: "ready-made kits from X € for a pair" = the lowest landed cost of an eligible pair kit in data.kits (same rule as the plan page)
   const kitFrom = kitsFromEur(SO101, ['pair_74v', 'pair']);
   const PLAN_NOTE = { so101: 'Co koupit u kterých dodavatelů, ceny s dopravou a kontrola variant serv' + (kitFrom != null ? ` · hotové sady od ${kitFrom} € za pár` : ''), svrn: 'Co koupit u kterých dodavatelů, ceny s dopravou, kontrola desky, serva a LiPo' };
+  const planNote = PLAN[r.id] ? PLAN_NOTE[r.id] || 'Co koupit u kterých dodavatelů a ceny s dopravou' : null;
   // primary CTA: the buying plan where one exists, else the browser sim, else the project's own guide; the waitlist is a text link below
-  const planCta = PLAN_NOTE[r.id] ? `<a class="btn btn-act" id="plan-cta" href="${root}plan/${r.id}/">Plán nákupu dílů <span aria-hidden="true">→</span></a>\n<p class="mono" style="margin:-4px 0 0">${PLAN_NOTE[r.id]}</p>\n` : '';
-  const simHref = sim ? `${root}${sim.path}${sim.robotParam ? '?robot=' + r.id : ''}` : '';
+  const planCta = planNote ? `<a class="btn btn-act" id="plan-cta" href="${root}plan/${r.id}/">Plán nákupu dílů <span aria-hidden="true">→</span></a>\n<p class="mono" style="margin:-4px 0 0">${planNote}</p>\n` : '';
   const primaryCta = planCta || (sim ? `<a class="btn btn-act" id="sim-cta" href="${simHref}">${esc(sim.label)} <span aria-hidden="true">→</span></a>\n`
     : `<a class="btn btn-act" id="docs-cta" href="${esc(r.docs)}" rel="noopener">Návod projektu ↗</a>\n`);
   const noSw = D.PR_NO_SW(r);
@@ -359,7 +415,8 @@ function kitPage(r0, L) {
     // sticky bar repeats the primary CTA
     .replace('<a class="btn btn-act" href="#predobjednavka" tabindex="-1">Dejte mi vědět</a>', () => planCta ? `<a class="btn btn-act" href="${root}plan/${r.id}/" tabindex="-1">Plán nákupu dílů</a>`
       : sim ? `<a class="btn btn-act" href="${simHref}" tabindex="-1">${esc(sim.label)}</a>` : `<a class="btn btn-act" href="${esc(r.docs)}" rel="noopener" tabindex="-1">Návod projektu ↗</a>`)
-    .replace('<!--box-plan-->\n', PLAN_NOTE[r.id] ? `<p style="margin:16px 0 0"><a class="step-a" href="${root}plan/${r.id}/" id="box-plan">Plán nákupu: kde koupit, za kolik a na co si dát pozor</a></p>\n` : '')
+    .replace('<!--pipeline-->\n', () => pipelineBlock(r, L, root, simHref))
+    .replace('<!--box-plan-->\n', planNote ? `<p style="margin:16px 0 0"><a class="step-a" href="${root}plan/${r.id}/" id="box-plan">Plán nákupu: kde koupit, za kolik a na co si dát pozor</a></p>\n` : '')
     .replace('<b id="po-title" style="font-weight:500;font-size:19px;display:block"></b>', `<b id="po-title" style="font-weight:500;font-size:19px;display:block">${r.preparing ? 'Upozornění na dostupnost' : 'Hotová sada: dejte mi vědět'}</b>`)
     // hero, crumb and meta line so the page reads right without scripts (app.js rewrites the same nodes)
     .replace('<div class="tile" id="p-tile"></div>', `<div class="tile" id="p-tile"><img src="${root}img/${r.id}_white.jpg" alt="${esc(r.alt)}" fetchpriority="high" width="1200" height="900"></div>`)
@@ -384,7 +441,7 @@ function kitPage(r0, L) {
       .replace('placeholder="Co by v hotové sadě mělo být?"', 'placeholder="Na co se těšíte?"');
     if (!html.includes('Připravujeme · ověřujeme') || !html.includes('01 — Upozornění na dostupnost')) throw new Error('template changed (preparing): ' + r.id);
   }
-  if (!html.includes(`data-robot="${r.id}"`) || !html.includes('og:image') || html.includes('<!--sim-cta-->') || html.includes('<!--primary-cta-->') || !html.includes('id="l-hw">')) throw new Error('template changed: ' + r.id);
+  if (!html.includes(`data-robot="${r.id}"`) || !html.includes('og:image') || html.includes('<!--sim-cta-->') || html.includes('<!--primary-cta-->') || !html.includes('id="pipeline"') || !html.includes('id="l-hw">')) throw new Error('template changed: ' + r.id);
   html = wireI18n(html, L, page, PATH.kit('cs', r.id), PATH.kit('en', r.id), root);
   if (L === 'en') {
     html = enLinks(translateHtml(html.replace('<html lang="cs">', '<html lang="en">')), page);

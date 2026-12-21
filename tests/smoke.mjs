@@ -295,6 +295,33 @@ await check('kit so101 + home link the buying plan, waitlist stays', '/sada/so10
   const home = await (await p.request.get(BASE + '/')).text();
   if (!/href="plan\/so101\/" data-cta="plan">Otevřít plán nákupu</.test(home) || /href="sada\/so101\/">Stránka SO-101</.test(home)) throw new Error('home step 03 links');
 });
+// pipeline block (Simulation · Purchase plan · Prices checked) on robots of different classes: an arm with its own S3 sim,
+// a combat robot in the arena, an arm without a moving sim (CAD licence pending), a lab device in the shared engine
+const PIPE = [['so101', 'S3', '../../sim/so101/'], ['svrn', 'arena', '../../sim/arena/?robot=svrn'], ['aira', 'S0', null], ['uc2', 'S1', '../../sim/robot/?id=uc2']];
+for (const [id, lvl, simHref] of PIPE) await check(`kit ${id}: pipeline block (${lvl})`, `/sada/${id}/`, async p => {
+  const b = p.locator('[data-testid="kit-pipeline"]');
+  if ((await b.getAttribute('data-sim')) !== lvl) throw new Error('sim level: ' + await b.getAttribute('data-sim'));
+  if ((await b.locator('dt').allInnerTexts()).join('|') !== 'Simulace|Plán nákupu|Ověření cen') throw new Error('rows');
+  const sim = b.locator('[data-pipe="sim"]');
+  if (simHref ? (await sim.getAttribute('href')) !== simHref : await sim.count()) throw new Error('sim link: ' + (await sim.count() ? await sim.getAttribute('href') : 'none'));
+  if (!simHref && !/3D model/.test(await b.locator('[data-k="sim"] dd').innerText())) throw new Error('no-sim text');
+  if ((await b.locator('[data-pipe="plan"]').getAttribute('href')) !== `../../plan/${id}/`) throw new Error('plan link');
+  if (!/\d\u00a0€/.test(await b.locator('[data-k="plan"] dd').innerText())) throw new Error('plan price');
+  // the age of the oldest check is added in the browser; past the threshold the row says so
+  const checked = await b.locator('[data-k="fresh"]').getAttribute('data-checked');
+  const days = Math.floor((Date.now() - Date.parse(checked + 'T00:00:00Z')) / 864e5);
+  if (!new RegExp(`nejstarší před ${days} (dnem|dny)`).test(await b.locator('.pipe-age').innerText())) throw new Error('age: ' + await b.locator('.pipe-age').innerText());
+  if ((await b.locator('.pipe-stale').isVisible()) !== days > 30) throw new Error('stale note for ' + days + ' days');
+  if (await b.locator('a[href]').evaluateAll(as => as.some(a => !a.href.startsWith(location.origin)))) throw new Error('external link in the block');
+  for (const a of await b.locator('a[href]').evaluateAll(as => as.map(a => a.href))) if (!(await p.request.get(a.split('?')[0])).ok()) throw new Error('broken link ' + a);
+});
+await check('catalogue filter: with simulation', '/katalog/?typ=sim', async p => {
+  await p.waitForSelector('#filters .filter[data-f="sim"][aria-pressed="true"]');
+  const ids = await p.locator('#cards a.card').evaluateAll(as => as.map(a => (/sada\/([^/]+)\//.exec(a.getAttribute('href')) || [])[1]).filter(Boolean));
+  const want = await p.evaluate(() => window.PR_ROBOTS.filter(r => r.sim).map(r => r.id));
+  if (ids.join() !== want.join() || ids.includes('aira') || !ids.includes('lekiwi') || !ids.includes('svrn')) throw new Error('sim cards: ' + ids.join(','));
+  if (!(await p.locator('#cards a.card[data-showcase="origin"]').count())) throw new Error('origin showcase (has a sim) missing');
+});
 await check('legacy sada.html redirects', '/sada.html?r=svrn', async p => {
   await p.waitForURL(/\/sada\/svrn\/$/);
   await p.goto(BASE + '/sada.html'); await p.waitForURL(/\/katalog\/$/);
@@ -314,19 +341,19 @@ await check('catalog lab filter', '/?typ=lab', async p => {
   const LAB = /sada\/(uc2|sidekick|poseidon|openflexure)\/$/;
   if (!hrefs.length || !hrefs.every(h => LAB.test(h) || !/sada\//.test(h)) || !['uc2', 'sidekick', 'poseidon', 'openflexure'].every(id => hrefs.some(h => h.endsWith('sada/' + id + '/')))) throw new Error('lab cards: ' + hrefs.join(', '));
 });
-await check('kit uc2: lab crumb, no sim, axe', '/sada/uc2/', async p => {
+await check('kit uc2: lab crumb, kinematic model in the shared engine, axe', '/sada/uc2/', async p => {
   await p.waitForSelector('h1');
   if ((await p.locator('#crumb-cat').innerText()).trim() !== 'Laboratoř') throw new Error('crumb');
-  if (await p.locator('#sim-cta').count()) throw new Error('lab device must not link a simulation');
+  if ((await p.locator('#sim-cta').getAttribute('href')) !== '../../sim/robot/?id=uc2') throw new Error('lab device links its S1 model only');
   await p.addScriptTag({ content: AXE });
   const r = await p.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
   const bad = r.violations.filter(v => v.impact === 'critical' || v.impact === 'serious');
   if (bad.length) throw new Error('axe: ' + bad.map(v => `${v.id} (${v.nodes.length}) ${v.nodes[0].target}`).join('; '));
 });
-await check('kit openflexure: lab crumb, no sim, axe', '/sada/openflexure/', async p => {
+await check('kit openflexure: lab crumb, kinematic model in the shared engine, axe', '/sada/openflexure/', async p => {
   await p.waitForSelector('h1');
   if ((await p.locator('#crumb-cat').innerText()).trim() !== 'Laboratoř') throw new Error('crumb');
-  if (await p.locator('#sim-cta').count()) throw new Error('lab device must not link a simulation');
+  if ((await p.locator('#sim-cta').getAttribute('href')) !== '../../sim/robot/?id=openflexure') throw new Error('lab device links its S1 model only');
   await p.addScriptTag({ content: AXE });
   const r = await p.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
   const bad = r.violations.filter(v => v.impact === 'critical' || v.impact === 'serious');

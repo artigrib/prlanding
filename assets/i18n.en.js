@@ -75,7 +75,7 @@
       'Vyberte, co chcete připojit.': 'Choose what you want to connect.',
       'Vizualizace se připravuje': 'Render in progress',
       /* catalogue */
-      'Postavte si': 'Build it yourself', 'Připravujeme': 'Coming soon', 'Detail projektu': 'Project details', 'Vše': 'All',
+      'Postavte si': 'Build it yourself', 'Připravujeme': 'Coming soon', 'Detail projektu': 'Project details', 'Se simulací': 'With simulation', 'Vše': 'All',
       'Filtr podle typu': 'Filter by type', 'Tabulka licencí': 'Licence table',
       'Licence hardwaru': 'Hardware licence', 'Prodej sady': 'Selling a kit', 'Naše povinnost': 'Our obligation',
       /* product page: static template */
@@ -237,7 +237,7 @@
       'Naučte se': 'Learn', 'Pět misí, od přenesení kostky po kreslení perem. Pohyb nahrajete a ruka ho zopakuje, stejně jako při učení skutečné SO-101 s LeRobotem.': 'Five missions, from moving a cube to drawing with a pen. Record a motion and the arm repeats it — just like teaching a real SO-101 with LeRobot.',
       'Předměty s fyzikou': 'Objects with physics',
       'Stránka SO-101': 'SO-101 page', 'Postavte': 'Build',
-      'Plán nákupu dílů': 'Parts buying plan', 'Co koupit u kterých dodavatelů, ceny s dopravou a kontrola variant serv': 'What to buy from which supplier, prices with shipping and a servo variant check',
+      'Plán nákupu dílů': 'Parts buying plan', 'Co koupit u kterých dodavatelů a ceny s dopravou': 'What to buy from which supplier and prices with shipping', 'Co koupit u kterých dodavatelů, ceny s dopravou a kontrola variant serv': 'What to buy from which supplier, prices with shipping and a servo variant check',
       'Co koupit u kterých dodavatelů, ceny s dopravou, kontrola desky, serva a LiPo': 'What to buy from which supplier, prices with shipping, controller, servo and LiPo checks',
       'Rozložený pohled z originálních STL ukáže každý díl. ID serv, kalibraci a test si projdete na virtuální ruce, ještě než díly dorazí.': 'An exploded view from the original STLs shows every part. Walk through servo IDs, calibration and testing on a virtual arm before the parts arrive.',
       'Nastavení serv nanečisto': 'Servo setup dry run',

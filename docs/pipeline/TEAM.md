@@ -75,3 +75,12 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
 - `tools/lab-cad/openflexure/ofm_assembly.scad`: two new PART values, `main_body_stage` and `main_body_frame`, that
   cut the one-piece main body by a box around the XY stage so the sim model can move the stage. Existing PART values
   and the catalogue GLB are unchanged.
+
+## 2026-12-21 · H (site output) · sim data from the status
+
+- `tools/catalogue.mjs` (no owner area; generates `assets/data.js`): adds `simLevel` and, for robots with a model in
+  `sim/models/` and no sim of their own, `sim: 'robot'`, both from `tools/pipeline.mjs simStatus`. Card files unchanged.
+- `tests/catalog-cats.test.mjs`, `tests/catalog-lab-devices.test.mjs`, `tests/catalog-openflexure.test.mjs`: the rule
+  "lab devices have no simulation" predates F3; it now reads "no game sim, only the shared-engine model (sim/robot)".
+- Kit pages: every robot has a plan, so the plan button is the primary call to action on all 28 (it was SO-101 and SVRN only).
+- See `docs/pipeline/site.md`.

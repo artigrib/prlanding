@@ -33,7 +33,7 @@ test('lab category: UC2 with model, renders and verified licence', () => {
   const lab = CS.PR_ROBOTS.filter((r) => r.cat === 'lab');
   assert.ok(lab.some((r) => r.id === 'uc2'));
   for (const r of lab) {
-    assert.ok(!r.sim, r.id + ': lab devices have no simulation');
+    assert.ok(!r.sim || r.sim === 'robot', r.id + ': a lab device has no game sim, only its model in the shared engine (sim/robot)');
     assert.ok(r.glb && exists(`models/${r.id}.glb`), r.id + ' glb');
     for (const c of CS.PR_COLORS) assert.ok(exists(`img/${r.id}_${c.id}.jpg`), `${r.id}_${c.id}.jpg`);
     assert.equal(r.license.status, 'verified', r.id);

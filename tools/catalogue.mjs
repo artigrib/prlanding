@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { simStatus } from './pipeline.mjs';
 
 const ROBOTS_DIR = 'data/robots', ORDER = '_order.json';
 const MOD_CS = 'data/catalogue/catalogue.js', MOD_EN = 'data/catalogue/catalogue.en.js';
@@ -138,10 +139,17 @@ export function generateData(root = '.') {
   const { robots, showcase, errors } = loadRobots(root);
   if (errors.length) throw new Error('data/robots check failed:\n  ' + errors.join('\n  '));
   const rd = f => fs.readFileSync(path.join(root, f), 'utf8');
+  // simulation from the pipeline status (tools/pipeline.mjs), not by hand: simLevel = the level the robot reaches,
+  // and a robot with a model in sim/models/<id>/ but no sim of its own (card "sim") opens the shared engine (PR_SIMS.robot)
+  const withSim = r => {
+    const s = simStatus(root, r), o = { ...r, simLevel: s.level };
+    if (!r.sim && s.page && s.page.startsWith('sim/robot/')) o.sim = 'robot';
+    return o;
+  };
   const list = rs => rs.map(r => '  ' + js(czech(r))).join(',\n');
   const map = rs => rs.filter(r => r.en && Object.keys(r.en).length).map(r => '    ' + jsKey(r.id) + ': ' + js(r.en)).join(',\n');
   const cs = HEADER.replace('%MOD%', MOD_CS) + fill(rd(MOD_CS), MOD_CS, {
-    robots: `window.PR_ROBOTS = [\n${list(robots)}\n];`,
+    robots: `window.PR_ROBOTS = [\n${list(robots.map(withSim))}\n];`,
     showcase: `window.PR_SHOWCASE = [\n${list(showcase)}\n];`
   });
   const en = HEADER.replace('%MOD%', MOD_EN) + fill(rd(MOD_EN), MOD_EN, {
