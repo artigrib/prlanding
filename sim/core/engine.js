@@ -22,9 +22,10 @@ export async function loadMeta(id) {
 
 /**
  * Load everything for one model. onProgress(0..1): wasm ~70 %, model files ~25 %.
+ * opts.reader(meta, metaUrl) -> read: serve changed model files (the task page adds its cube, sim/core/tasks.js).
  * Returns the ingredients for new RobotSim().
  */
-export async function loadRobot(id, onProgress = () => {}) {
+export async function loadRobot(id, onProgress = () => {}, opts = {}) {
   const prog = { wasm: 0, files: 0 };
   const paint = () => onProgress(Math.min(1, 0.05 + prog.wasm * 0.7 + prog.files * 0.25));
   const [{ meta, url }, THREE, OC, mj] = await Promise.all([
@@ -33,13 +34,13 @@ export async function loadRobot(id, onProgress = () => {}) {
     import('three/addons/controls/OrbitControls.js'),
     loadMujoco({ onProgress: (f) => { prog.wasm = f; paint(); } })
   ]);
-  const { model, data } = await mountModel(mj, meta, url, { read: fetchBytes, onProgress: (f) => { prog.files = f; paint(); } });
+  const { model, data } = await mountModel(mj, meta, url, { read: opts.reader ? opts.reader(meta, url) : fetchBytes, onProgress: (f) => { prog.files = f; paint(); } });
   onProgress(1);
   return { THREE, OrbitControls: OC.OrbitControls, mj, model, data, meta };
 }
 
 export class RobotSim {
-  /** parts: loadRobot() result. opts: { canvas, onFrame(dt), onContextLost, onContextRestored, onInteract } */
+  /** parts: loadRobot() result. opts: { canvas, onFrame(dt) (before the step), afterStep(dt), onContextLost, onContextRestored, onInteract } */
   constructor({ THREE, OrbitControls, mj, model, data, meta }, opts) {
     Object.assign(this, { mj, m: model, d: data, meta, opts });
     this.joints = new Joints(mj, model, data, meta);
@@ -64,6 +65,7 @@ export class RobotSim {
     this.opts.onFrame && this.opts.onFrame(dt);
     this.joints.step(dt);
     if (this.joints.unstable()) { this.resets++; this.reset(); }
+    this.opts.afterStep && this.opts.afterStep(dt);
   }
 
   loop(now) {

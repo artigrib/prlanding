@@ -12,122 +12,122 @@
     "lekiwi": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S3"
     },
     "xle": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S3"
     },
     "duck": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S2"
     },
     "hand": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S2"
     },
     "otto": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
       "sim": "S0"
     },
     "spot": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
       "sim": "S0"
     },
     "sawppy": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
       "sim": "S0"
     },
     "thor": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S2"
     },
     "exomy": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S2"
     },
     "so102": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S3"
     },
     "aira": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
       "sim": "S0"
     },
     "parol6": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S2"
     },
     "bhl": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S2"
     },
     "osr": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S2"
     },
     "stackchan": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S1"
     },
     "svrn": {
       "card": true,
@@ -140,90 +140,90 @@
     "vert150": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
       "sim": "arena"
     },
     "orca": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S2"
     },
     "sesame": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S2"
     },
     "koch": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S3"
     },
     "uc2": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S1"
     },
     "sidekick": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S1"
     },
     "poseidon": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S1"
     },
     "rc128": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S2"
     },
     "zcar2": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S2"
     },
     "lizard": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S2"
     },
     "openflexure": {
       "card": true,
       "model": true,
-      "components": false,
-      "plan": false,
+      "components": true,
+      "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S1"
     }
   }
 }

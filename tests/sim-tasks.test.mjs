@@ -1,0 +1,198 @@
+// S3 of the shared engine (sim/core/tasks.js, sim/core/lerobot.js) for every model with meta.tasks: the task scene
+// compiles, missions place reachable targets and detect success, the recorder and the LeRobot export agree with the
+// robot's LeRobot naming. docs/pipeline/sim-tasks.md.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { validateMeta, checkModel } from '../sim/core/meta.js';
+import { Joints } from '../sim/core/joints.js';
+import { Drive } from '../sim/core/drive.js';
+import { mountModel, MODELS_DIR } from '../sim/core/mujoco.js';
+import { taskXml, taskReader, workspace, Mission, Recorder, rootBody, MISSIONS, CUBE } from '../sim/core/tasks.js';
+import { buildDataset, specFromMeta, parseDemo, toUnit, BASE_NAMES } from '../sim/core/lerobot.js';
+import { metaOf, modelIds, mujoco, read } from './sim-node.mjs';
+
+const WITH_TASKS = modelIds().filter((id) => metaOf(id).tasks);
+const FIRST_ARMS = ['koch', 'lekiwi', 'so102', 'xle'];   // wave 4, first group (pipeline/PLAN.md 3.3)
+
+async function loadTask(id) {
+  const mj = await mujoco(), meta = metaOf(id), base = new URL(id + '/meta.json', MODELS_DIR);
+  const { model: m, data: d } = await mountModel(mj, meta, base, { read: taskReader(read, meta, new URL(meta.files[meta.model], base)) });
+  const J = new Joints(mj, m, d, meta), drive = meta.drive ? new Drive(mj, m, d, meta.drive) : null;
+  return { mj, meta, m, d, J, drive, ws: workspace(mj, m, d, meta), free: () => { m.delete(); d.delete(); } };
+}
+const run = (J, sec, each) => { for (let t = 0; t < sec - 1e-9; t += 1 / 60) { J.step(1 / 60); if (each) each(1 / 60); } };
+/** Move the listed joints to their goal like a steady hand would (2 s ramp), stepping the mission. */
+function rampTo(J, q, ms, sec = 2) {
+  const goals = q.map(([jid, v]) => [J.list.findIndex((x) => x.jid === jid), v]).filter(([i]) => i >= 0);
+  const from = goals.map(([i]) => J.target(i));
+  let t = 0;
+  run(J, sec, (dt) => { t += dt; const f = Math.min(1, t / sec); goals.forEach(([i, v], k) => J.set(i, from[k] + (v - from[k]) * f)); ms && ms.update(dt); });
+}
+
+test('the first group of wave 4 has tasks: koch, lekiwi, so102, xle', () => {
+  for (const id of FIRST_ARMS) assert.ok(WITH_TASKS.includes(id), id);
+});
+
+for (const id of WITH_TASKS) {
+  test(`${id}: tasks keep the contract and the task scene compiles`, async () => {
+    const meta = metaOf(id);
+    assert.deepEqual(validateMeta(meta, id), []);
+    assert.equal(meta.level, 'S3');
+    assert.equal(meta.page, `/sim/tasks/?id=${id}`);
+    const { mj, m, free } = await loadTask(id);
+    assert.deepEqual(checkModel(meta, mj, m), []);
+    const cube = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY.value, CUBE);
+    assert.equal(cube >= 0, meta.tasks.missions.includes('push'), 'the cube exists exactly when there is a push mission');
+    free();
+  });
+
+  test(`${id}: the robot without the cube is the robot (rootBody, follow)`, async () => {
+    const { mj, m, meta, free } = await loadTask(id);
+    const r = rootBody(mj, m);
+    if (meta.drive) assert.notEqual(mj.mj_id2name(m, mj.mjtObj.mjOBJ_BODY.value, r), CUBE);
+    else assert.equal(r, -1);
+    free();
+  });
+
+  test(`${id}: missions are seeded, complete and solvable`, async () => {
+    const L = await loadTask(id), { mj, m, d, J, meta, ws } = L;
+    assert.ok(ws.points.length > 100, 'workspace too small: ' + ws.points.length);
+    for (const kind of meta.tasks.missions) {
+      for (const seed of [1, 2, 3]) {
+        const a = new Mission({ mj, m, d, meta, ws }, kind, seed).start(), b = new Mission({ mj, m, d, meta, ws }, kind, seed).start();
+        assert.deepEqual(a.targets.map((t) => t.pos), b.targets.map((t) => t.pos), `${kind} ${seed}: same seed, same targets`);
+        assert.equal(a.targets.length, kind === 'push' ? 1 : 3, `${kind} ${seed}: target count`);
+      }
+    }
+    if (meta.tasks.missions.includes('reach')) {
+      for (const seed of [1, 2, 3]) {
+        L.free(); Object.assign(L, await loadTask(id));
+        const ms = new Mission({ mj: L.mj, m: L.m, d: L.d, meta, ws: L.ws }, 'reach', seed).start();
+        for (const t of ms.targets) { rampTo(L.J, t.q, ms); run(L.J, 4, (dt) => ms.update(dt)); }
+        assert.ok(ms.done, `reach seed ${seed}: reached ${ms.k} of ${ms.total} by driving the joints to the sampled poses`);
+      }
+    }
+    L.free();
+  });
+
+  if (metaOf(id).tasks.missions.includes('push')) {
+    test(`${id}: push: the cube rests by itself, collides with the robot and counts only on the pad`, async () => {
+      const { mj, m, d, J, meta, ws, free } = await loadTask(id);
+      const ms = new Mission({ mj, m, d, meta, ws }, 'push', 1).start();
+      const c0 = ms.cubePos();
+      run(J, 2, (dt) => ms.update(dt));
+      assert.ok(Math.hypot(ms.cubePos()[0] - c0[0], ms.cubePos()[1] - c0[1]) < 0.005, 'the cube stays put when untouched');
+      assert.ok(!ms.done, 'not done off the pad');
+      // the cube dropped onto the gripper lands on it (robot collision geoms are contype 2 / conaffinity 1)
+      const hand = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY.value, meta.tasks.tips[0].body);
+      let g = -1; for (let i = 0; i < m.ngeom; i++) if (m.geom_bodyid[i] === hand && m.geom_contype[i]) { g = i; break; }
+      assert.ok(g >= 0, 'the gripper has a collision geom');
+      const above = Array.from(d.geom_xpos.subarray(3 * g, 3 * g + 3)); above[2] += m.geom_rbound[g] + 0.03;
+      ms.placeCube(above);
+      let hit = false; run(J, 0.5, () => { hit = hit || ms.cubeTouchesRobot(); });
+      assert.ok(hit, 'cube dropped on the gripper touches it');
+      ms.start();
+      const pad = ms.targets[0].pos;
+      ms.placeCube([pad[0], pad[1], ms.cube.h]);
+      run(J, 1.5, (dt) => ms.update(dt));
+      assert.ok(ms.done, 'cube resting on the pad completes the mission');
+      free();
+    });
+  }
+
+  if (metaOf(id).tasks.missions.includes('drive')) {
+    test(`${id}: drive: the base moves on command and the rings count in order`, async () => {
+      const { mj, m, d, J, drive, meta, ws, free } = await loadTask(id);
+      const ms = new Mission({ mj, m, d, meta, ws }, 'drive', 1).start(), r = ms.root, q = m.jnt_qposadr[m.body_jntadr[r]];
+      const p0 = Array.from(d.xpos.subarray(3 * r, 3 * r + 2));
+      drive.set(1, 0); run(J, 1.5, (dt) => ms.update(dt)); drive.stop(); run(J, 0.5);
+      assert.ok(Math.hypot(d.xpos[3 * r] - p0[0], d.xpos[3 * r + 1] - p0[1]) > 0.1, 'forward command moves the base');
+      ms.update(0);
+      const order = [2, 0, 1];                                     // out of order: only the active ring counts
+      d.qpos[q] = ms.targets[order[0]].pos[0]; d.qpos[q + 1] = ms.targets[order[0]].pos[1]; mj.mj_forward(m, d);
+      assert.equal(ms.update(1 / 60).k, 0);
+      for (const t of ms.targets) { d.qpos[q] = t.pos[0]; d.qpos[q + 1] = t.pos[1]; mj.mj_forward(m, d); ms.update(1 / 60); }
+      assert.ok(ms.done);
+      free();
+    });
+  }
+
+  test(`${id}: the recorder writes LeRobot rows that the exporter turns into a v2.1 dataset`, async () => {
+    const { mj, m, d, J, drive, meta, ws, free } = await loadTask(id);
+    const kind = meta.tasks.missions[0], ms = new Mission({ mj, m, d, meta, ws }, kind, 1).start();
+    const rec = new Recorder({ mj, m, d, joints: J, drive }, meta), spec = rec.spec;
+    assert.equal(spec.robotType, meta.tasks.lerobot.robot_type);
+    assert.deepEqual(spec.names, Object.values(meta.tasks.lerobot.joints).map((n) => n + '.pos').concat(meta.tasks.lerobot.base ? BASE_NAMES : []));
+    rec.start(ms);
+    const g = J.list.findIndex((j) => j.grip);
+    if (g >= 0) J.set(g, J.list[g].hi);
+    if (drive) drive.set(1, 0);
+    run(J, 2, () => rec.tick());
+    if (drive) drive.stop();
+    const demo = rec.stop(false);
+    assert.ok(demo.episodes[0].frames.length >= 59 && demo.episodes[0].frames.length <= 62, 'about 30 fps of simulated time: ' + demo.episodes[0].frames.length);
+    const ts = demo.episodes[0].frames.map((f) => f.timestamp);
+    ts.slice(1).forEach((t, i) => assert.ok(Math.abs(t - ts[i] - 1 / 30) < 0.02, 'frame spacing'));
+    const last = demo.episodes[0].frames.at(-1);
+    if (g >= 0) {
+      const k = spec.joints.findIndex((j) => j.joint === J.list[g].name);
+      assert.equal(spec.joints[k].unit, 'pct');
+      assert.ok(Math.abs(last.action[k] - 100) < 1e-6, 'gripper target fully open = 100 %');
+      assert.ok(last['observation.state'][k] > 50, 'gripper opened: ' + last['observation.state'][k]);
+    }
+    if (spec.base) {
+      const vx = last['observation.state'][spec.names.indexOf('x.vel')];
+      assert.ok(vx > 0.3 * spec.base.x && vx < 1.6 * spec.base.x, `measured forward speed ${vx} vs nominal ${spec.base.x}`);
+      assert.equal(last.action[spec.names.indexOf('x.vel')], spec.base.x);
+    }
+    const ep = parseDemo(demo, spec);
+    assert.equal(ep.task, demo.episodes[0].task);
+    const files = await buildDataset([demo, demo], spec);
+    const info = JSON.parse(files['meta/info.json']);
+    assert.equal(info.codebase_version, 'v2.1');
+    assert.equal(info.robot_type, meta.tasks.lerobot.robot_type);
+    assert.equal(info.total_episodes, 2);
+    assert.deepEqual(info.features.action.names, spec.names);
+    assert.deepEqual(info.features['observation.state'].shape, [spec.names.length]);
+    assert.ok(files['data/chunk-000/episode_000001.parquet'] instanceof Uint8Array);
+    const st = JSON.parse(files['meta/stats.json']);
+    assert.equal(st.action.mean.length, spec.names.length);
+    assert.match(files['README.md'], new RegExp('robot_type `' + spec.robotType + '`'));
+    assert.throws(() => parseDemo({ ...demo, robot: 'other' }, spec), /not of/);
+    assert.throws(() => parseDemo({ ...demo, names: demo.names.slice(1) }, spec), /names/);
+    free();
+  });
+}
+
+test('tasks contract: errors are reported', () => {
+  const base = metaOf('koch');
+  const v = (patch) => validateMeta({ ...base, ...patch }, 'koch');
+  assert.ok(v({ level: 'S2' }).some((e) => /tasks needs level S3/.test(e)));
+  assert.ok(v({ tasks: { ...base.tasks, missions: ['fly'] } }).some((e) => /tasks.missions/.test(e)));
+  assert.ok(v({ tasks: { ...base.tasks, missions: ['drive'] } }).some((e) => /drive needs a drive block/.test(e)));
+  assert.ok(v({ tasks: { ...base.tasks, tips: [] } }).some((e) => /tips/.test(e)));
+  assert.ok(v({ tasks: { ...base.tasks, lerobot: { robot_type: 'koch_follower', joints: { nope: 'x' } } } }).some((e) => /not a panel joint/.test(e)));
+  assert.ok(v({ tasks: { ...base.tasks, lerobot: { ...base.tasks.lerobot, base: { x: 1, y: 1, theta: 1 } } } }).some((e) => /needs a drive block/.test(e)));
+  assert.ok(v({ tasks: { ...base.tasks, cube: 0.5 } }).some((e) => /cube/.test(e)));
+});
+
+test('taskXml appends the cube to the worldbody and to every keyframe', () => {
+  const xml = '<mujoco><worldbody><body name="a"/></worldbody><keyframe><key name="home" qpos="0 1" ctrl="0"/><key name="b" qpos=" 2 3 "/></keyframe></mujoco>';
+  const out = taskXml(xml, { id: 't', tasks: { missions: ['push'], cube: 0.02 } });
+  assert.match(out, /<body name="task_cube" pos="0.25 0 0.02">/);
+  assert.match(out, /qpos="0 1 0.25 0 0.02 1 0 0 0"/);
+  assert.match(out, /qpos="2 3 0.25 0 0.02 1 0 0 0"/);
+  assert.ok(out.indexOf('task_cube') < out.indexOf('</worldbody>'));
+  assert.equal(taskXml(xml, { id: 't', tasks: { missions: ['reach'] } }), xml);
+});
+
+test('LeRobot units: degrees, gripper percent of the range, millimetres', () => {
+  assert.equal(toUnit('deg', Math.PI / 2), 90);
+  assert.equal(toUnit('pct', 0.5, 0, 2), 25);
+  assert.equal(toUnit('mm', 0.0415), 41.5);
+  assert.deepEqual(MISSIONS, ['reach', 'push', 'drive']);
+  const spec = specFromMeta(metaOf('xle'));
+  assert.equal(spec.robotType, 'xlerobot');
+  assert.equal(spec.names[0], 'left_arm_shoulder_pan.pos');
+  assert.deepEqual(spec.names.slice(-3), BASE_NAMES);
+});

@@ -1,6 +1,7 @@
 {
   "id": "so102",
-  "level": "S2",
+  "level": "S3",
+  "page": "/sim/tasks/?id=so102",
   "name": { "cs": "SO-ARM 102", "en": "SO-ARM 102" },
   "source": {
     "url": "https://github.com/roboninecom/SO-ARM-102",
@@ -40,5 +41,32 @@
     { "id": "arm", "label": { "cs": "Ruka", "en": "Arm" } },
     { "id": "hand", "label": { "cs": "Zápěstí a chapadlo", "en": "Wrist and gripper" } }
   ],
-  "mesh": { "faces": 5000 }
+  "mesh": { "faces": 5000 },
+  "tasks": {
+    "missions": [
+      "reach",
+      "push"
+    ],
+    "tips": [
+      {
+        "body": "gripper",
+        "pos": [
+          0.115,
+          0.0105,
+          0.0
+        ]
+      }
+    ],
+    "lerobot": {
+      "robot_type": "so_arm102_follower",
+      "joints": {
+        "shoulder_pan": "shoulder_pan",
+        "shoulder_lift": "shoulder_lift",
+        "elbow_flex": "elbow_flex",
+        "wrist_flex": "wrist_flex",
+        "wrist_roll": "wrist_roll",
+        "gripper": "gripper"
+      }
+    }
+  }
 }

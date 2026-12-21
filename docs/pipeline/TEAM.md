@@ -84,3 +84,18 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
   "lab devices have no simulation" predates F3; it now reads "no game sim, only the shared-engine model (sim/robot)".
 - Kit pages: every robot has a plan, so the plan button is the primary call to action on all 28 (it was SO-101 and SVRN only).
 - See `docs/pipeline/site.md`.
+
+## 2026-12-21 · Wave 4 (S3, first group: koch, so102, lekiwi, xle) · shared missions and LeRobot export
+
+- `sim/core/` (E): new `tasks.js`, `lerobot.js`, `dataset.js`; `meta.js` validates the new optional `tasks` block;
+  `engine.js` gets `loadRobot(…, { reader })` and an `afterStep` hook; `render.js` never follows the task cube.
+  Contract and schema (`sim/models/_schema/meta.schema.json`) gain `tasks`; nothing changes for models without it.
+- `sim/so101/src/export/lerobot.js`: stats, numpy-typed JSON, the Parquet writer and the zip now come from
+  `sim/core/dataset.js` (same code moved, SO-101 export tests unchanged and green).
+- `sim/robot/app.js`: the task button keeps `?id=` when it adds `lang=en` (pages like `/sim/tasks/?id=koch`).
+- `tools/robots-cad/cad2mjcf.py` (F1): copies `tasks` (and `page` in the URDF path) from the rules into `meta.json`;
+  `koch`, `so102`, `lekiwi`, `xle` rules: `level` S3, `page`, `tasks`.
+- `.github/workflows/site-tests.yml` (A): e2e matrix suite `sim-tasks` (`tests/sim-tasks-e2e.cjs`).
+- `data/pipeline/baseline.json` (A): raised with `--update-baseline` to the current status (it still held the
+  first-wave levels), so the four S3 levels and every robot's components/plan cannot regress.
+- See `docs/pipeline/sim-tasks.md`.

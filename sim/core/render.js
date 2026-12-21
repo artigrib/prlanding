@@ -97,8 +97,9 @@ export class Viewer {
     const { mj, m, meta } = this;
     if (meta.view && meta.view.follow) return mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY.value, meta.view.follow);
     const FREE = mj.mjtJoint && mj.mjtJoint.mjJNT_FREE ? mj.mjtJoint.mjJNT_FREE.value : 0;
+    const cube = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY.value, 'task_cube');   // the task page's loose cube (sim/core/tasks.js)
     for (let b = 1; b < m.nbody; b++) {
-      if (m.body_parentid[b] === 0 && m.body_jntnum[b] > 0 && m.jnt_type[m.body_jntadr[b]] === FREE) return b;
+      if (b !== cube && m.body_parentid[b] === 0 && m.body_jntnum[b] > 0 && m.jnt_type[m.body_jntadr[b]] === FREE) return b;
     }
     return -1;
   }
