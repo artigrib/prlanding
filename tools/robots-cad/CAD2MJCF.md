@@ -11,7 +11,7 @@ git clone <репозиторий автора> /tmp/src && git -C /tmp/src chec
 # 1. посмотреть детали: материал, звено, габариты в координатах CAD
 python3 tools/robots-cad/cad2mjcf.py tools/robots-cad/<id>-joints.json --src /tmp/src --inspect
 
-# 2. собрать sim/models/<id>/ (robot.xml, meshes/*.msh, meta.json, NOTICE.txt, LICENSE)
+# 2. собрать sim/models/<id>/ (robot.xml, meshes/*.msh, visual.glb, meta.json, NOTICE.txt, LICENSE)
 python3 tools/robots-cad/cad2mjcf.py tools/robots-cad/<id>-joints.json --src /tmp/src
 
 # 3. проверить браузерной сборкой MuJoCo: контракт, поза, суставы, демонстрация с контактами
@@ -40,6 +40,10 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
 6. Сетки: одна на звено и материал, упрощённая до бюджета `mesh.faces` (или `faces` у звена), формат `.msh`.
    Видимые геомы — группа 2 без контактов; те же сетки группой 3 — столкновения (выпуклые оболочки) с полом и
    предметами, звенья между собой не сталкиваются (как у SO-101; исключения — `exclude`).
+   То, что видит посетитель, — отдельный `visual.glb`: те же сетки под теми же именами, но из полного CAD.
+   STEP и FreeCAD для него тесселируются мельче, нормали считаются до упрощения, упрощение ограничено ошибкой
+   (0,1–0,4 % размера сетки), упаковка meshopt (`npx gltfpack`, нужен node). Цель 900 КБ, жёсткий предел 1,5 МБ.
+   На физику файл не влияет. `--no-visual` пропускает его, но без него модель не пройдёт `tests/sim-visual.test.mjs`.
 7. Приводы: position-актуатор на каждый сустав с `servo` из `servos.json` (момент → `forcerange`, `kp`;
    `kv`, `damping`, `armature`, `frictionloss` → сустав). Сустав с `follow` повторяет другой через equality
    (вторая губка, связанные фаланги) и не показывается на панели. Сустав с `"passive": true` (свободное колесо,

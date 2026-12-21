@@ -133,7 +133,8 @@
   "render": {
     "materials": {
       "print": "#F2F2EE"
-    }
+    },
+    "visual": "visual.glb"
   },
   "gait": {
     "freq": 3.42,

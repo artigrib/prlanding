@@ -277,7 +277,8 @@
   "render": {
     "materials": {
       "print": "#F2F2EE"
-    }
+    },
+    "visual": "visual.glb"
   },
   "source": {
     "cad": "https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets",

@@ -162,6 +162,11 @@
         "floor": {
           "type": "boolean",
           "description": "Draw a grid floor at z = 0. Default true."
+        },
+        "visual": {
+          "type": "string",
+          "pattern": "^[\\w.-]+\\.glb$",
+          "description": "Detailed meshes drawn in place of the MJCF meshes: one node per mesh, named like it. Written by the converter."
         }
       }
     },

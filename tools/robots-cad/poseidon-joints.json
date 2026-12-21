@@ -9,7 +9,7 @@
     "authors": "the Pachter Lab, Caltech",
     "license": "BSD-2-Clause",
     "license_file": "LICENSE",
-    "modified": "2026-12-18",
+    "modified": "2026-12-21",
     "files": ["HARDWARE/pump/step/Pump Base.step", "HARDWARE/pump/step/Pump Carriage.step"],
     "up": "y", "units": "mm", "yaw": 0,
     "notice": ["Copyright (c) 2018, Pachter Lab. All rights reserved.",

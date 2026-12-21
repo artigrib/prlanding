@@ -10,7 +10,7 @@
     "license": "CERN-OHL-S-2.0",
     "license_url": "https://ohwr.org/cern_ohl_s_v2.txt",
     "license_file": "license.txt",
-    "modified": "2026-12-18",
+    "modified": "2026-12-21",
     "files": [
       "3D_Assets/MainBody/Base.step", "3D_Assets/MainBody/PCB Tray.step",
       "3D_Assets/MainBody/Button Housing.step", "3D_Assets/MainBody/Button Housing Front.step",

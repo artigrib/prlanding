@@ -3,14 +3,16 @@
 // MuJoCo is z-up, three is y-up: everything physics-driven lives in `world`, rotated -90° about x.
 
 import { creasedGeometry } from './geometry.js';
+import { compiledFrame } from './visual.js';
 
 const G = { PLANE: 0, HFIELD: 1, SPHERE: 2, CAPSULE: 3, ELLIPSOID: 4, CYLINDER: 5, BOX: 6, MESH: 7 };
 const VISUAL_MAX_GROUP = 2;    // Menagerie convention: groups 0–2 visual, 3+ collision only
 
 export class Viewer {
-  /** T: three module, OrbitControls: class, canvas: element, mj/model/data: MuJoCo, meta: model contract. */
-  constructor({ T, OrbitControls, canvas, mj, model, data, meta, onInteract, onContextLost, onContextRestored }) {
-    Object.assign(this, { T, mj, m: model, d: data, meta });
+  /** T: three module, OrbitControls: class, canvas: element, mj/model/data: MuJoCo, meta: model contract,
+   *  visual: drawn meshes by MuJoCo mesh name (visual.js); a mesh without one is drawn from the model itself. */
+  constructor({ T, OrbitControls, canvas, mj, model, data, meta, visual, onInteract, onContextLost, onContextRestored }) {
+    Object.assign(this, { T, mj, m: model, d: data, meta, visual });
     const r = this.renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(max-width:860px)').matches ? 1.75 : 2));
     r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
@@ -60,11 +62,15 @@ export class Viewer {
                         : [rgba[4 * g], rgba[4 * g + 1], rgba[4 * g + 2], rgba[4 * g + 3]];
       if (c[3] <= 0.01) continue;                               // invisible helpers
       const sx = size[3 * g], sy = size[3 * g + 1], sz = size[3 * g + 2];
-      let geo;
+      let geo, local = null;                                    // local: geometry -> geom frame (visual meshes)
       if (type === G.MESH) {
         const k = dataid[g];
-        if (!meshCache.has(k)) meshCache.set(k, creasedGeometry(T, vert.subarray(3 * vadr[k], 3 * (vadr[k] + vnum[k])), face.subarray(3 * fadr[k], 3 * (fadr[k] + fnum[k])), 0.6));
-        geo = meshCache.get(k);
+        if (!meshCache.has(k)) {
+          const v = this.visual && this.visual.get(mj.mj_id2name(m, mj.mjtObj.mjOBJ_MESH.value, k));
+          meshCache.set(k, v ? { geo: v.geometry, local: compiledFrame(T, m, k).multiply(v.matrix) }
+            : { geo: creasedGeometry(T, vert.subarray(3 * vadr[k], 3 * (vadr[k] + vnum[k])), face.subarray(3 * fadr[k], 3 * (fadr[k] + fnum[k])), 0.6) });
+        }
+        ({ geo, local } = meshCache.get(k));
       } else if (type === G.BOX) geo = new T.BoxGeometry(2 * sx, 2 * sy, 2 * sz);
       else if (type === G.SPHERE) geo = new T.SphereGeometry(sx, 24, 16);
       else if (type === G.ELLIPSOID) { geo = new T.SphereGeometry(1, 24, 16); geo.scale(sx, sy, sz); }
@@ -78,7 +84,7 @@ export class Viewer {
       const mesh = new T.Mesh(geo, mat);
       mesh.matrixAutoUpdate = false; mesh.castShadow = true; mesh.receiveShadow = true;
       this.world.add(mesh);
-      this.geoms.push([g, mesh]);
+      this.geoms.push([g, mesh, local]);
     }
     this.materials = mats;
     if (render.floor !== false) {
@@ -189,12 +195,13 @@ export class Viewer {
   /** Copy MuJoCo geom poses into the three meshes. */
   sync() {
     const xp = this.d.geom_xpos, xm = this.d.geom_xmat;
-    for (const [g, mesh] of this.geoms) {
+    for (const [g, mesh, local] of this.geoms) {
       const p = 3 * g, r = 9 * g, e = mesh.matrix.elements;
       e[0] = xm[r]; e[4] = xm[r + 1]; e[8] = xm[r + 2]; e[12] = xp[p];
       e[1] = xm[r + 3]; e[5] = xm[r + 4]; e[9] = xm[r + 5]; e[13] = xp[p + 1];
       e[2] = xm[r + 6]; e[6] = xm[r + 7]; e[10] = xm[r + 8]; e[14] = xp[p + 2];
       e[3] = 0; e[7] = 0; e[11] = 0; e[15] = 1;
+      if (local) mesh.matrix.multiply(local);
       mesh.matrixWorldNeedsUpdate = true;
     }
   }

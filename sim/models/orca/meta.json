@@ -6,7 +6,6 @@
     "cs": "ORCA Hand",
     "en": "ORCA Hand"
   },
-  "page": "/sim/tasks/?id=orca",
   "model": "robot.xml",
   "files": {
     "robot.xml": "robot.xml",
@@ -238,6 +237,7 @@
       "group": "pinky"
     }
   ],
+  "page": "/sim/tasks/?id=orca",
   "groups": [
     {
       "id": "wrist",
@@ -350,6 +350,9 @@
         "right_pinky_pip": "right_pinky_pip"
       }
     }
+  },
+  "render": {
+    "visual": "visual.glb"
   },
   "source": {
     "cad": "https://github.com/orcahand/orcahand_description",

@@ -14,7 +14,7 @@
     "license": "MIT",
     "license_url": "https://opensource.org/license/mit",
     "license_file": "LICENSE",
-    "modified": "2026-12-18",
+    "modified": "2026-12-21",
     "mjcf": [
       "v2/models/assets/options.xml",
       "v2/models/mjcf/orcahand_right.mjcf"

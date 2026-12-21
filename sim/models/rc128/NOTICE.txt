@@ -6,6 +6,6 @@ Licence: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 
 
 Changes: converted from the authors' CAD (modular_car/19_PanChassisSinglePiece.FCStd, modular_car/01_PanChassisTwoPiece.FCStd, modular_car/01_PanChassisTwoPiece.FCStd, modular_car/01_PanChassisTwoPiece.FCStd, modular_car/03_Servo.FCStd, modular_car/03_Servo.FCStd, modular_car/11_130MotorTiltedRearEnd.FCStd, modular_car/11_130MotorTiltedRearEnd.FCStd, modular_car/11_130MotorTiltedRearEnd.FCStd, modular_car/11_130MotorTiltedRearEnd.FCStd, modular_car/13_ThreadedRearAxle.FCStd, modular_car/13_ThreadedRearAxle.FCStd, modular_car/08_Wheels.FCStd, modular_car/08_Wheels.FCStd, modular_car/08_Wheels.FCStd, modular_car/08_Wheels.FCStd, modular_car/08_Wheels.FCStd, modular_car/08_Wheels.FCStd, modular_car/08_Wheels.FCStd, modular_car/08_Wheels.FCStd) by tools/robots-cad/cad2mjcf.py
-with tools/robots-cad/rc128-joints.json: tessellated, simplified, parts grouped into links with joints
+with tools/robots-cad/rc128-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints
 and actuators, masses and inertias estimated from volumes, recoloured, part set close to the author's "most basic car" (doc/gettingstarted.md); the left steering knuckle moved +64 mm in y from the author's print layout into the mirror position of the right one; wheels, tyres and the M3 rod placed by us on the author's wheel proxies (02_WheelProxies.FCStd) and the main-gear axis; joint axes, limits and the servo are estimates.
-Modified 2026-12-19 by printedrobotics.cz. This derivative is shared under the same licence, CC-BY-4.0.
+Modified 2026-12-21 by printedrobotics.cz. This derivative is shared under the same licence, CC-BY-4.0.

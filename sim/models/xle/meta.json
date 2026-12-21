@@ -229,7 +229,8 @@
   "render": {
     "materials": {
       "print": "#F2F2EE"
-    }
+    },
+    "visual": "visual.glb"
   },
   "tasks": {
     "missions": [

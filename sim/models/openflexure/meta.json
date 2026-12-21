@@ -80,7 +80,8 @@
   "render": {
     "materials": {
       "print": "#F2F2EE"
-    }
+    },
+    "visual": "visual.glb"
   },
   "source": {
     "cad": "https://gitlab.com/openflexure/openflexure-microscope",
