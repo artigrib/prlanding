@@ -109,6 +109,12 @@ await check('home robot cards open sims', '/', async p => {
     const id = u.searchParams.get('id');
     if (id && !(await p.request.get(BASE + '/sim/models/' + id + '/meta.json')).ok()) throw new Error('no sim model for ' + id);
   }
+  // "all robots with a simulation" opens the catalogue on its sim filter, with as many cards as the link promises
+  const all = p.locator('a[data-cta="pick-all"]'), n = +(/\d+/.exec(await all.innerText()) || [0])[0];
+  await Promise.all([p.waitForURL('**/katalog/?typ=sim**'), all.click()]);
+  await p.waitForSelector('#cards .card');
+  const shown = await p.locator('#cards .card:visible:not(.card-show)').count();
+  if (!n || shown !== n) throw new Error(`sim filter shows ${shown} robots, the home link says ${n}`);
 });
 
 await check('home preview stays light', '/', async p => {
