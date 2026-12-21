@@ -1,11 +1,12 @@
 {
   "id": "koch",
   "version": 1,
-  "level": "S2",
+  "level": "S3",
   "name": {
     "cs": "Koch v1.1",
     "en": "Koch v1.1"
   },
+  "page": "/sim/tasks/?id=koch",
   "model": "robot.xml",
   "files": {
     "robot.xml": "robot.xml",
@@ -100,6 +101,33 @@
   "render": {
     "materials": {
       "print": "#F2F2EE"
+    }
+  },
+  "tasks": {
+    "missions": [
+      "reach",
+      "push"
+    ],
+    "tips": [
+      {
+        "body": "gripper",
+        "pos": [
+          -0.0052,
+          -0.0099,
+          -0.0799
+        ]
+      }
+    ],
+    "lerobot": {
+      "robot_type": "koch_follower",
+      "joints": {
+        "shoulder_pan": "shoulder_pan",
+        "shoulder_lift": "shoulder_lift",
+        "elbow_flex": "elbow_flex",
+        "wrist_flex": "wrist_flex",
+        "wrist_roll": "wrist_roll",
+        "gripper": "gripper"
+      }
     }
   },
   "source": {

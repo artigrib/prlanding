@@ -1255,6 +1255,8 @@ def build(rules, parts, out, presets=None, inertials=None):
     render.update(rules.get('render', {}))
     if render:
         meta['render'] = render
+    if rules.get('tasks'):
+        meta['tasks'] = rules['tasks']      # S3: missions, gripper tips, LeRobot naming (docs/pipeline/sim-tasks.md)
     meta['source'] = {'cad': src['url'], 'authors': src['authors'], 'license': src['license'], 'notice': 'NOTICE.txt',
                       'joints': f'tools/robots-cad/{rid}-joints.json'}
     with open(os.path.join(out, 'meta.json'), 'w') as f:
@@ -1388,7 +1390,9 @@ def build_mjcf(rules, src, out):
         mj.append(e)
     meta = {'id': rid, 'version': 1, 'level': rules.get('level', 'S2'), 'name': rules['name'], 'model': 'robot.xml',
             'files': files, 'joints': mj}
-    for k in ('groups', 'view', 'render'):
+    if rules.get('page'):
+        meta['page'] = rules['page']
+    for k in ('groups', 'view', 'render', 'tasks'):
         if rules.get(k):
             meta[k] = rules[k]
     meta['source'] = {'cad': srcd['url'], 'authors': srcd['authors'], 'license': srcd['license'], 'notice': 'NOTICE.txt',

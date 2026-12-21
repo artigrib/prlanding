@@ -1,6 +1,7 @@
 {
  "id": "xle",
- "level": "S2",
+ "level": "S3",
+ "page": "/sim/tasks/?id=xle",
  "name": {
   "cs": "XLeRobot",
   "en": "XLeRobot"
@@ -238,5 +239,53 @@
  ],
  "urdf_collision": [
   "chassis"
- ]
+ ],
+ "tasks": {
+  "missions": [
+   "reach",
+   "drive"
+  ],
+  "tips": [
+   {
+    "body": "Fixed_Jaw",
+    "pos": [
+     0.0001,
+     -0.0918,
+     0.0073
+    ]
+   },
+   {
+    "body": "Fixed_Jaw_2",
+    "pos": [
+     -0.0001,
+     0.0918,
+     0.0073
+    ]
+   }
+  ],
+  "lerobot": {
+   "robot_type": "xlerobot",
+   "joints": {
+    "rotation_l": "left_arm_shoulder_pan",
+    "pitch_l": "left_arm_shoulder_lift",
+    "elbow_l": "left_arm_elbow_flex",
+    "wrist_pitch_l": "left_arm_wrist_flex",
+    "wrist_roll_l": "left_arm_wrist_roll",
+    "jaw_l": "left_arm_gripper",
+    "rotation_r": "right_arm_shoulder_pan",
+    "pitch_r": "right_arm_shoulder_lift",
+    "elbow_r": "right_arm_elbow_flex",
+    "wrist_pitch_r": "right_arm_wrist_flex",
+    "wrist_roll_r": "right_arm_wrist_roll",
+    "jaw_r": "right_arm_gripper",
+    "head_pan": "head_motor_1",
+    "head_tilt": "head_motor_2"
+   },
+   "base": {
+    "x": 0.22,
+    "y": 0,
+    "theta": 17.8
+   }
+  }
+ }
 }

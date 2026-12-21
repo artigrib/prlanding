@@ -6,11 +6,13 @@ export const CONTRACT_VERSION = 1;
 export const LEVELS = ['S1', 'S2', 'S3'];
 export const ID_RE = /^[a-z0-9][a-z0-9_-]*$/;
 
-const TOP = ['id', 'version', 'level', 'name', 'page', 'model', 'files', 'keyframe', 'joints', 'groups', 'view', 'render', 'drive', 'source'];
+const TOP = ['id', 'version', 'level', 'name', 'page', 'model', 'files', 'keyframe', 'joints', 'groups', 'view', 'render', 'drive', 'tasks', 'source'];
 const JOINT = ['name', 'actuator', 'label', 'group', 'grip'];
 const RENDER = ['materials', 'hideBodies', 'floor'];
 const VIEW = ['target', 'distance', 'azimuth', 'elevation', 'follow'];
 const DRIVE = ['left', 'right', 'omni', 'speed', 'steer'];
+const TASKS = ['missions', 'tips', 'cube', 'lerobot'];
+const MISSION_KINDS = ['reach', 'push', 'drive'];
 const SOURCE = ['cad', 'authors', 'license', 'notice', 'joints'];
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -136,6 +138,50 @@ export function validateMeta(meta, folder) {
       for (const a of driveActuators(dr)) if (panel.has(a)) err.push(`drive: actuator "${a}" is also a panel joint's actuator`);
     }
   }
+  if (meta.tasks !== undefined) {
+    const t = meta.tasks, vec3 = (v) => Array.isArray(v) && v.length === 3 && v.every(isNum);
+    if (!isObj(t)) err.push('tasks: object');
+    else {
+      extra(t, TASKS, 'tasks');
+      if (meta.level !== 'S3') err.push('tasks needs level S3');
+      if (!(Array.isArray(t.missions) && t.missions.length && t.missions.every((k) => MISSION_KINDS.includes(k)) && new Set(t.missions).size === t.missions.length)) {
+        err.push(`tasks.missions: non-empty list of ${MISSION_KINDS.join(', ')}`);
+      } else {
+        if (t.missions.includes('drive') && !meta.drive) err.push('tasks.missions: drive needs a drive block');
+        if (t.missions.some((k) => k !== 'drive') && !(Array.isArray(t.tips) && t.tips.length)) err.push('tasks.tips: reach and push need at least one tip');
+      }
+      if (t.tips !== undefined) {
+        if (!Array.isArray(t.tips)) err.push('tasks.tips: array');
+        else t.tips.forEach((p, i) => {
+          if (!isObj(p)) { err.push(`tasks.tips[${i}]: object`); return; }
+          extra(p, ['body', 'pos'], `tasks.tips[${i}]`);
+          if (!isStr(p.body)) err.push(`tasks.tips[${i}].body: body name`);
+          if (!vec3(p.pos)) err.push(`tasks.tips[${i}].pos: [x, y, z] in m (body frame)`);
+        });
+      }
+      if (t.cube !== undefined && !(isNum(t.cube) && t.cube >= 0.005 && t.cube <= 0.05)) err.push('tasks.cube: half size 0.005–0.05 m');
+      const lr = t.lerobot;
+      if (!isObj(lr)) err.push('tasks.lerobot: {robot_type, joints, base?}');
+      else {
+        extra(lr, ['robot_type', 'joints', 'base'], 'tasks.lerobot');
+        if (!(isStr(lr.robot_type) && /^[a-z0-9_]+$/.test(lr.robot_type))) err.push('tasks.lerobot.robot_type: LeRobot robot name');
+        const names = new Set((meta.joints || []).map((j) => j && j.name));
+        if (!isObj(lr.joints) || !Object.keys(lr.joints).length) err.push('tasks.lerobot.joints: {MJCF joint: LeRobot motor}');
+        else {
+          const motors = Object.values(lr.joints);
+          for (const [j, mo] of Object.entries(lr.joints)) {
+            if (!names.has(j)) err.push(`tasks.lerobot.joints: "${j}" is not a panel joint`);
+            if (!(isStr(mo) && /^[a-z0-9_]+$/.test(mo))) err.push(`tasks.lerobot.joints["${j}"]: motor name`);
+          }
+          if (new Set(motors).size !== motors.length) err.push('tasks.lerobot.joints: duplicate motor names');
+        }
+        if (lr.base !== undefined) {
+          if (!meta.drive) err.push('tasks.lerobot.base needs a drive block');
+          if (!(isObj(lr.base) && ['x', 'y', 'theta'].every((k) => isNum(lr.base[k]) && lr.base[k] >= 0) && Object.keys(lr.base).length === 3)) err.push('tasks.lerobot.base: {x, y (m/s), theta (deg/s)} >= 0');
+        }
+      }
+    }
+  }
   if (!isObj(meta.source)) err.push('source: {cad, authors, license, notice}');
   else {
     extra(meta.source, SOURCE, 'source');
@@ -184,6 +230,7 @@ export function checkModel(meta, mj, m) {
       else if (m.actuator_trntype[ai] !== TRN_JOINT) err.push(`drive: actuator "${a}" must drive a joint`);
     }
   }
+  for (const t of (meta.tasks && meta.tasks.tips) || []) if (id('mjOBJ_BODY', t.body) < 0) err.push(`tasks.tips: body "${t.body}" is not in the MJCF`);
   if (meta.keyframe && id('mjOBJ_KEY', meta.keyframe) < 0) err.push(`keyframe "${meta.keyframe}" is not in the MJCF`);
   for (const b of (meta.render && meta.render.hideBodies) || []) if (id('mjOBJ_BODY', b) < 0) err.push(`render.hideBodies: body "${b}" is not in the MJCF`);
   for (const mat of Object.keys((meta.render && meta.render.materials) || {})) if (id('mjOBJ_MATERIAL', mat) < 0) err.push(`render.materials: material "${mat}" is not in the MJCF`);

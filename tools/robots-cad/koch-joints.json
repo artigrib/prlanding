@@ -1,6 +1,7 @@
 {
   "id": "koch",
-  "level": "S2",
+  "level": "S3",
+  "page": "/sim/tasks/?id=koch",
   "name": { "cs": "Koch v1.1", "en": "Koch v1.1" },
   "source": {
     "url": "https://github.com/jess-moss/koch-v1-1",
@@ -51,5 +52,32 @@
     { "id": "arm", "label": { "cs": "Ruka", "en": "Arm" } },
     { "id": "hand", "label": { "cs": "Zápěstí a chapadlo", "en": "Wrist and gripper" } }
   ],
-  "mesh": { "faces": 4000, "tol": 0.15, "ang": 0.4 }
+  "mesh": { "faces": 4000, "tol": 0.15, "ang": 0.4 },
+  "tasks": {
+    "missions": [
+      "reach",
+      "push"
+    ],
+    "tips": [
+      {
+        "body": "gripper",
+        "pos": [
+          -0.0052,
+          -0.0099,
+          -0.0799
+        ]
+      }
+    ],
+    "lerobot": {
+      "robot_type": "koch_follower",
+      "joints": {
+        "shoulder_pan": "shoulder_pan",
+        "shoulder_lift": "shoulder_lift",
+        "elbow_flex": "elbow_flex",
+        "wrist_flex": "wrist_flex",
+        "wrist_roll": "wrist_roll",
+        "gripper": "gripper"
+      }
+    }
+  }
 }

@@ -1,0 +1,306 @@
+// sim/core — S3 tasks for any model of sim/models/ with a meta.tasks block: the task scene (a cube added to the MJCF),
+// the reachable workspace, missions (reach, push, drive) and the demonstration recorder. No DOM, no three.js: the
+// task page (sim/tasks/) draws the markers and runs the UI; tests run all of it in node. docs/pipeline/sim-tasks.md.
+//
+// meta.tasks = {
+//   missions: ['reach' | 'push' | 'drive', …]   which missions the page offers, in this order
+//   tips:     [{ body, pos: [x, y, z] }]         gripper points (body frame, m); reach and push use the nearest one
+//   cube:     0.015                              optional half size of the push cube (m)
+//   lerobot:  { robot_type, joints, base }       LeRobot naming (sim/core/lerobot.js)
+// }
+
+import { specFromMeta, toUnit, FPS, DEMO_FORMAT } from './lerobot.js';
+
+export const MISSIONS = ['reach', 'push', 'drive'];
+export const CUBE = 'task_cube';
+const DEFAULT_CUBE = 0.015;
+
+/** Mission names, goals and the English LeRobot task strings. */
+export const MISSION_TEXT = {
+  reach: { cs: 'Dotkni se bodů', en: 'Touch the points', goalCs: 'Dojeďte chapadlem ke třem svítícím bodům, jeden po druhém.',
+    goalEn: 'Bring the gripper to the three glowing points, one after another.', task: 'Touch the three target points with the gripper' },
+  push: { cs: 'Kostka na terč', en: 'Cube on the target', goalCs: 'Dostaňte kostku na kruhový terč a nechte ji tam ležet.',
+    goalEn: 'Get the cube onto the round target and leave it there.', task: 'Push the cube onto the round target' },
+  drive: { cs: 'Projeď branky', en: 'Drive the gates', goalCs: 'Dojeďte postupně do tří kruhů na podlaze.',
+    goalEn: 'Drive into the three rings on the floor, one after another.', task: 'Drive through the three rings in order' }
+};
+
+/** Small seeded PRNG (mulberry32): a mission with the same seed places the same targets. */
+export function rng(seed) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+/**
+ * The task scene: the robot's MJCF text with the push cube added at the end of the worldbody (a free body, so its
+ * 7 qpos values are appended to every keyframe). Collides with the floor and with the robot's collision geoms
+ * (the converter's contype 2 / conaffinity 1), not with the visual ones.
+ */
+export function taskXml(xml, meta) {
+  const t = meta.tasks;
+  if (!t || !t.missions.includes('push')) return xml;
+  const h = t.cube || DEFAULT_CUBE, m = 0.03 * (h / DEFAULT_CUBE) ** 3, I = (m * (2 * h) ** 2 / 6).toExponential(3);
+  const body = `  <body name="${CUBE}" pos="0.25 0 ${h}">
+      <freejoint name="${CUBE}"/>
+      <inertial pos="0 0 0" mass="${m.toFixed(4)}" diaginertia="${I} ${I} ${I}"/>
+      <geom name="${CUBE}" type="box" size="${h} ${h} ${h}" rgba="0.91 0.27 0.12 1" contype="1" conaffinity="3" condim="4" friction="1 0.01 0.001" group="0"/>
+    </body>
+  `;
+  const at = xml.lastIndexOf('</worldbody>');
+  if (at < 0) throw new Error('no </worldbody> in ' + meta.id);
+  const out = xml.slice(0, at) + body + xml.slice(at);
+  return out.replace(/(<key\b[^>]*\bqpos=")([^"]*)(")/g, (_, a, q, b) => `${a}${q.trim()} 0.25 0 ${h} 1 0 0 0${b}`);
+}
+
+/** A `read` for mountModel that serves the task scene instead of the model file. */
+export function taskReader(read, meta, modelUrl) {
+  return async (url, onProgress) => {
+    const b = await read(url, onProgress);
+    if (String(url) !== String(modelUrl)) return b;
+    return new TextEncoder().encode(taskXml(new TextDecoder().decode(b), meta));
+  };
+}
+
+const sub = (a, i, n = 3) => Array.from(a.subarray(n * i, n * i + n));
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const dist2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+
+/** World position of a tip ({ body, pos }) in data d. */
+export function tipPos(mj, m, d, tip) {
+  const b = typeof tip.b === 'number' ? tip.b : mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY.value, tip.body);
+  const R = d.xmat.subarray(9 * b, 9 * b + 9), p = d.xpos.subarray(3 * b, 3 * b + 3), q = tip.pos;
+  return [0, 1, 2].map((r) => p[r] + R[3 * r] * q[0] + R[3 * r + 1] * q[1] + R[3 * r + 2] * q[2]);
+}
+
+/** The free root body of a mobile robot (-1 for a fixed arm). */
+export function rootBody(mj, m) {
+  const FREE = mj.mjtJoint && mj.mjtJoint.mjJNT_FREE ? mj.mjtJoint.mjJNT_FREE.value : 0;
+  const cube = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY.value, CUBE);
+  for (let b = 1; b < m.nbody; b++) {
+    if (b !== cube && m.body_parentid[b] === 0 && m.body_jntnum[b] > 0 && m.jnt_type[m.body_jntadr[b]] === FREE) return b;
+  }
+  return -1;
+}
+
+/**
+ * Where the tips can go, from the start pose: random poses of each tip's joint chain (85 % of every range),
+ * forward kinematics on a scratch MjData. Returns { points: [{ p, tip, base, q: [[joint id, value]] }], home: [tip positions], reach }.
+ */
+export function workspace(mj, m, d, meta, { samples = 500, seed = 1 } = {}) {
+  const O = mj.mjtObj, r = rng(seed), scratch = new mj.MjData(m);
+  const tips = meta.tasks.tips.map((t) => ({ ...t, b: mj.mj_name2id(m, O.mjOBJ_BODY.value, t.body) }));
+  const HINGE = mj.mjtJoint && mj.mjtJoint.mjJNT_HINGE ? mj.mjtJoint.mjJNT_HINGE.value : 3;
+  const SLIDE = mj.mjtJoint && mj.mjtJoint.mjJNT_SLIDE ? mj.mjtJoint.mjJNT_SLIDE.value : 2;
+  const chain = (b) => { const js = []; for (let x = b; x > 0; x = m.body_parentid[x]) for (let k = 0; k < m.body_jntnum[x]; k++) {
+    const j = m.body_jntadr[x] + k; if ((m.jnt_type[j] === HINGE || m.jnt_type[j] === SLIDE) && m.jnt_limited[j]) js.push(j); } return js; };
+  const points = [], home = [];
+  // static load of each chain joint (mj_inverse with qvel = qacc = 0) against its position actuator: under 70 % of the
+  // force limit and a steady error (load / kp) under 0.03 rad, or the arm sags away from the target
+  const act = new Map(); for (let a = 0; a < m.nu; a++) act.set(m.actuator_trnid[2 * a], a);
+  const holds = (dd, js) => {
+    dd.qvel.fill(0); dd.qacc.fill(0); mj.mj_inverse(m, dd);
+    for (const j of js) {
+      const a = act.get(j); if (a === undefined) continue;
+      const tau = Math.abs(dd.qfrc_inverse[m.jnt_dofadr[j]]), kp = m.actuator_gainprm[10 * a];
+      const fmax = m.actuator_forcelimited[a] ? Math.max(Math.abs(m.actuator_forcerange[2 * a]), Math.abs(m.actuator_forcerange[2 * a + 1])) : Infinity;
+      if (tau > 0.7 * fmax || (kp > 0 && tau / kp > 0.03)) return false;
+    }
+    return true;
+  };
+  // the joint's range as the panel uses it (sim/core/joints.js): the actuator's ctrlrange wins where it is narrower
+  const range = (j) => {
+    let lo = m.jnt_range[2 * j], hi = m.jnt_range[2 * j + 1]; const a = act.get(j);
+    if (a !== undefined && m.actuator_ctrllimited[a]) { lo = Math.max(lo, m.actuator_ctrlrange[2 * a]); hi = Math.min(hi, m.actuator_ctrlrange[2 * a + 1]); }
+    return [lo, hi];
+  };
+  const touchesFloor = (dd, arm) => {
+    for (let i = 0; i < dd.ncon; i++) {
+      const c = dd.contact.get ? dd.contact.get(i) : dd.contact[i], b1 = m.geom_bodyid[c.geom1], b2 = m.geom_bodyid[c.geom2];
+      if ((b1 === 0 && arm.has(b2)) || (b2 === 0 && arm.has(b1))) return true;
+    }
+    return false;
+  };
+  try {
+    scratch.qpos.set(d.qpos); mj.mj_kinematics(m, scratch);
+    tips.forEach((t) => home.push(tipPos(mj, m, scratch, t)));
+    const base = tips.map((t) => { const js = chain(t.b); const top = js.length ? m.jnt_bodyid[js[js.length - 1]] : t.b; return sub(scratch.xpos, top); });
+    tips.forEach((t, ti) => {
+      const js = chain(t.b);
+      const top = js.length ? m.jnt_bodyid[js[js.length - 1]] : t.b;
+      const arm = new Set(); for (let b = 1; b < m.nbody; b++) for (let x = b; x > 0; x = m.body_parentid[x]) if (x === top) { arm.add(b); break; }
+      for (let s = 0; s < samples; s++) {
+        scratch.qpos.set(d.qpos);
+        const q = js.map((j) => { const [lo, hi] = range(j), v = (lo + hi) / 2 + (r() - 0.5) * 0.85 * (hi - lo); scratch.qpos[m.jnt_qposadr[j]] = v; return [j, v]; });
+        mj.mj_forward(m, scratch);
+        if (touchesFloor(scratch, arm)) continue;          // a link in the floor: not a pose the robot can take
+        if (!holds(scratch, js)) continue;                 // the servos cannot hold it against gravity
+        points.push({ p: tipPos(mj, m, scratch, t), tip: ti, base: base[ti], q });
+      }
+    });
+  } finally { scratch.delete(); }
+  const reach = Math.max(...points.map((q) => dist2(q.p, q.base)));
+  return { points, home, reach };
+}
+
+/**
+ * One mission. env: { mj, m, d, meta, ws (workspace()) }. start() places targets (and the cube) for the current
+ * pose, update() checks progress after every physics frame.
+ */
+export class Mission {
+  constructor(env, kind, seed = 1) {
+    if (!MISSIONS.includes(kind)) throw new Error('unknown mission ' + kind);
+    Object.assign(this, env, { kind, seed });
+    const O = this.mj.mjtObj;
+    this.tips = this.meta.tasks.tips.map((t) => ({ ...t, b: this.mj.mj_name2id(this.m, O.mjOBJ_BODY.value, t.body) }));
+    this.root = rootBody(this.mj, this.m);
+    const cj = this.mj.mj_name2id(this.m, O.mjOBJ_JOINT.value, CUBE);
+    this.cube = cj >= 0 ? { qadr: this.m.jnt_qposadr[cj], dof: this.m.jnt_dofadr[cj], h: this.meta.tasks.cube || DEFAULT_CUBE,
+      geom: this.mj.mj_name2id(this.m, O.mjOBJ_GEOM.value, CUBE) } : null;
+    this.radius = Math.min(0.045, Math.max(0.025, 0.08 * this.ws.reach));
+  }
+
+  get text() { return MISSION_TEXT[this.kind]; }
+
+  /** Place the targets (the robot is in its start pose). Returns this. */
+  start() {
+    const r = rng(this.seed), pick = (list) => list[Math.floor(r() * list.length)];
+    this.k = 0; this.time = 0; this.done = false; this.hold = 0;
+    this.parkCube();
+    if (this.kind === 'reach') {
+      const pts = this.ws.points.filter((q) => q.p[2] > 0.04 && this.ws.home.every((h) => dist(h, q.p) > 0.06));
+      this.targets = [];
+      for (let tries = 0; this.targets.length < 3 && tries < 500; tries++) {
+        const q = pick(pts); if (this.targets.every((t) => dist(t.pos, q.p) > 0.07)) this.targets.push({ pos: q.p, r: this.radius, shape: 'ball', q: q.q, tip: q.tip });
+      }
+    } else if (this.kind === 'push') {
+      const h = this.cube.h, R = this.ws.reach;
+      // floor points the tip reaches with room around them, not under the robot
+      const low = this.ws.points.filter((q) => q.p[2] < 0.1 && dist2(q.p, q.base) > 0.4 * R && dist2(q.p, q.base) < 0.85 * R);
+      let cube = null, pad = null;
+      for (let tries = 0; tries < 400 && !pad; tries++) {
+        const a = pick(low), b = pick(low), sep = dist2(a.p, b.p);
+        if (a.tip !== b.tip || sep < Math.max(0.08, 0.3 * R) || sep > Math.max(0.16, 0.6 * R)) continue;
+        this.placeCube([a.p[0], a.p[1], h]);
+        if (this.cubeTouchesRobot()) continue;
+        cube = [a.p[0], a.p[1], h]; pad = [b.p[0], b.p[1], 0]; this.via = [a.q, b.q];
+      }
+      if (!pad) throw new Error(`${this.meta.id}: no place for the push mission`);
+      this.cubeStart = cube;
+      this.targets = [{ pos: pad, r: Math.max(0.04, 2.6 * h), shape: 'pad' }];
+    } else {
+      const s = this.root >= 0 ? sub(this.d.xpos, this.root) : [0, 0, 0];
+      this.targets = []; let prev = s;
+      for (let tries = 0; this.targets.length < 3 && tries < 500; tries++) {
+        const ang = r() * 2 * Math.PI, rad = 0.5 + 0.5 * r(), p = [s[0] + rad * Math.cos(ang), s[1] + rad * Math.sin(ang), 0];
+        if (dist2(p, prev) > 0.45 && this.targets.every((t) => dist2(t.pos, p) > 0.45)) { this.targets.push({ pos: p, r: 0.16, shape: 'ring' }); prev = p; }
+      }
+    }
+    this.total = this.targets.length;
+    return this;
+  }
+
+  /** The cube waits off-stage (far away, resting) in missions that do not use it. */
+  parkCube() { if (this.cube) this.placeCube([5, 5, this.cube.h]); }
+  placeCube(p) {
+    const { qpos, qvel } = this.d, c = this.cube; if (!c) return;
+    qpos.set([p[0], p[1], p[2], 1, 0, 0, 0], c.qadr);
+    for (let i = 0; i < 6; i++) qvel[c.dof + i] = 0;
+    this.mj.mj_forward(this.m, this.d);
+  }
+  cubePos() { return this.cube ? Array.from(this.d.qpos.subarray(this.cube.qadr, this.cube.qadr + 3)) : null; }
+  cubeTouchesRobot() {
+    const { d, m, cube } = this;
+    for (let i = 0; i < d.ncon; i++) {
+      const c = d.contact.get ? d.contact.get(i) : d.contact[i];
+      const g1 = c.geom1, g2 = c.geom2;
+      if ((g1 === cube.geom || g2 === cube.geom) && m.geom_bodyid[g1 === cube.geom ? g2 : g1] !== 0) return true;
+    }
+    return false;
+  }
+
+  /** Tip positions now. */
+  tipsNow() { return this.tips.map((t) => tipPos(this.mj, this.m, this.d, t)); }
+
+  /** Check progress after dt seconds of simulation. Returns { done, k, total, event: 'hit' | 'done' | null }. */
+  update(dt) {
+    if (this.done) return { done: true, k: this.k, total: this.total, event: null };
+    this.time += dt;
+    let event = null;
+    const t = this.targets[this.k];
+    if (this.kind === 'reach') {
+      if (this.tipsNow().some((p) => dist(p, t.pos) < t.r)) { this.k++; event = 'hit'; }
+    } else if (this.kind === 'drive') {
+      const p = sub(this.d.xpos, this.root);
+      if (dist2(p, t.pos) < t.r) { this.k++; event = 'hit'; }
+    } else {
+      const p = this.cubePos(), v = Math.hypot(...Array.from(this.d.qvel.subarray(this.cube.dof, this.cube.dof + 3)));
+      const on = dist2(p, t.pos) < t.r - 0.3 * this.cube.h && p[2] < 1.6 * this.cube.h && v < 0.05;
+      this.hold = on ? this.hold + dt : 0;
+      if (this.hold >= 0.5) { this.k++; event = 'hit'; }
+    }
+    if (this.k >= this.total) { this.done = true; event = 'done'; }
+    return { done: this.done, k: this.k, total: this.total, event };
+  }
+}
+
+/**
+ * Records one demonstration: at 30 fps of simulated time, observation.state (measured) and action (targets, and
+ * the drive command) in LeRobot units. sim: { mj, m, d, joints (sim/core/joints.js), drive }.
+ */
+export class Recorder {
+  constructor(sim, meta) {
+    this.sim = sim; this.meta = meta;
+    const J = sim.joints;
+    this.spec = specFromMeta(meta, (name) => { const i = J.index(name); const j = J.list[i]; return { grip: j.grip, slide: j.slide }; });
+    this.idx = this.spec.joints.map((j) => { const i = J.index(j.joint); if (i < 0) throw new Error(`lerobot joint ${j.joint} is not a panel joint`); return i; });
+    this.root = this.spec.base ? rootBody(sim.mj, sim.m) : -1;
+    if (this.spec.base && this.root < 0) throw new Error('lerobot.base needs a free root body');
+    this.rootDof = this.root >= 0 ? sim.m.jnt_dofadr[sim.m.body_jntadr[this.root]] : -1;
+    this.rootQ = this.root >= 0 ? sim.m.jnt_qposadr[sim.m.body_jntadr[this.root]] : -1;
+    this.frames = null;
+  }
+
+  get recording() { return !!this.frames; }
+  start(mission) { this.mission = mission || null; this.frames = []; this.t0 = this.sim.d.time; this.next = 0; this.tick(); }
+
+  row(target) {
+    const { joints: J, d, drive } = this.sim, out = this.idx.map((i, k) => {
+      const j = J.list[i];
+      return toUnit(this.spec.joints[k].unit, target ? J.target(i) : J.q(i), j.lo, j.hi);
+    });
+    if (this.spec.base) {
+      const b = this.spec.base;
+      if (target) out.push((drive ? drive.fwd : 0) * b.x, (drive ? drive.strafe : 0) * b.y, (drive ? drive.turn : 0) * b.theta);
+      else {
+        const q = d.qpos.subarray(this.rootQ + 3, this.rootQ + 7), v = d.qvel.subarray(this.rootDof, this.rootDof + 6);
+        const yaw = Math.atan2(2 * (q[0] * q[3] + q[1] * q[2]), 1 - 2 * (q[2] * q[2] + q[3] * q[3]));
+        const c = Math.cos(yaw), s = Math.sin(yaw);
+        out.push(c * v[0] + s * v[1], -s * v[0] + c * v[1], v[5] * 180 / Math.PI);
+      }
+    }
+    return out;
+  }
+
+  /** Call after every physics advance: samples a frame whenever simulated time passes the next 1/30 s. */
+  tick() {
+    if (!this.frames) return;
+    const t = this.sim.d.time - this.t0;
+    if (t + 1e-9 < this.next) return;
+    if (this.frames.length >= 180 * FPS) return;
+    this.frames.push({ timestamp: Math.round(t * 10000) / 10000, 'observation.state': this.row(false), action: this.row(true) });
+    this.next = Math.floor(t * FPS + 1e-6) / FPS + 1 / FPS;
+  }
+
+  /** Stop and return the demo JSON (null when shorter than a few frames). */
+  stop(success = false) {
+    const frames = this.frames; this.frames = null;
+    if (!frames || frames.length < 3) return null;
+    const kind = this.mission ? this.mission.kind : null;
+    return {
+      format: DEMO_FORMAT, robot: this.meta.id, robot_type: this.spec.robotType, fps: FPS, names: this.spec.names.slice(),
+      mission: kind, seed: this.mission ? this.mission.seed : null,
+      episodes: [{ episode_index: 0, task: kind ? MISSION_TEXT[kind].task : `${this.meta.id} free teleoperation`, success: !!success,
+        length: frames.length, frames }]
+    };
+  }
+}

@@ -1,11 +1,12 @@
 {
   "id": "so102",
   "version": 1,
-  "level": "S2",
+  "level": "S3",
   "name": {
     "cs": "SO-ARM 102",
     "en": "SO-ARM 102"
   },
+  "page": "/sim/tasks/?id=so102",
   "model": "robot.xml",
   "files": {
     "robot.xml": "robot.xml",
@@ -95,6 +96,33 @@
   "render": {
     "materials": {
       "print": "#F2F2EE"
+    }
+  },
+  "tasks": {
+    "missions": [
+      "reach",
+      "push"
+    ],
+    "tips": [
+      {
+        "body": "gripper",
+        "pos": [
+          0.0704,
+          0.0192,
+          0.0332
+        ]
+      }
+    ],
+    "lerobot": {
+      "robot_type": "so_arm102_follower",
+      "joints": {
+        "shoulder_pan": "shoulder_pan",
+        "shoulder_lift": "shoulder_lift",
+        "elbow_flex": "elbow_flex",
+        "wrist_flex": "wrist_flex",
+        "wrist_roll": "wrist_roll",
+        "gripper": "gripper"
+      }
     }
   },
   "source": {
