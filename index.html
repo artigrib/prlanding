@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="printedrobotics.cz">
 <meta property="og:title" content="Vyzkoušejte robota v prohlížeči, pak si ho postavte">
-<meta property="og:description" content="Simulace ruky SO-101 a bojová aréna zdarma v prohlížeči. Open-source roboty: co koupit a kde, návod ke stavbě a nácvik s LeRobotem na virtuální ruce.">
+<meta property="og:description" content="Robotickou ruku SO-101 si zdarma vyzkoušíte v simulaci v prohlížeči. Pak zjistíte, které díly koupit a kde, a postavíte ji podle návodu.">
 <meta property="og:url" content="https://printedrobotics.cz/">
 <meta property="og:image" content="https://printedrobotics.cz/assets/media/og-home.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -42,7 +42,7 @@
 <header class="site-h" id="site-h">
 <div class="wrap"><div class="hbar">
 <div class="brand"><i aria-hidden="true"></i><a href="./">printedrobotics</a><!--lang-sw--><span class="lang-sw"><span aria-current="true" lang="cs" title="Čeština">CZ</span><span class="sep" aria-hidden="true">/</span><a href="en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a></span><!--/lang-sw--></div>
-<nav class="nav" aria-label="Hlavní menu"><a href="sim/so101/">Simulace</a><a href="plan/so101/">Plán nákupu</a><a href="#katalog" data-sec="katalog">Katalog</a><a href="navody/">Návody</a><a href="pro-skoly/">Pro školy</a></nav>
+<nav class="nav" aria-label="Hlavní menu"><a href="sim/so101/">Simulace</a><a href="plan/so101/">Plán nákupu</a><a href="navody/so101-sestaveni/">Návod ke stavbě</a></nav>
 <a class="pill" href="plan/so101/"><span class="pill-l">Plán nákupu SO-101</span><span class="pill-s">Plán nákupu</span> <span aria-hidden="true">→</span></a>
 </div></div>
 </header>
@@ -51,7 +51,6 @@
 <section id="top" class="wrap hero" aria-labelledby="hero-h">
 <div class="hero-grid">
 <div class="hero-text">
-<!--hero-new--><a class="hero-new" href="sim/so101/" data-cta="hero-new"><span class="hero-new-k">Novinka</span><time datetime="2026-10-29">29. 10. 2026</time><b>Ovládejte simulaci přes AI</b><span aria-hidden="true">→</span></a><!--/hero-new-->
 <h1 class="hero-h1" id="hero-h">
 <span>Postavte si robotickou ruku SO-101.</span>
 <span class="hero-h1-3">Nejdřív ji vyzkoušejte v prohlížeči.</span>
@@ -138,155 +137,12 @@
 <!--/build-tl-->
 </section>
 
-
-<section id="arena" class="band band-s section-band" aria-labelledby="arena-h">
-<div class="wrap">
-<div class="g rule rule-inv">
-<div class="a1 mono">N° 03 — Bojoví roboti<code class="sec-k">arena.fight()</code></div>
-<h2 class="a4 h2" id="arena-h">Bojová aréna v prohlížeči.</h2>
-</div>
-<div class="g arena-row arena-tease">
-<div class="arena-txt">
-<p class="lead">Robota do 150 g si upravíte v garáži a pošlete ho do zápasu proti počítači nebo kamarádovi na jedné klávesnici.</p>
-<a class="btn btn-o" href="sim/arena/" data-cta="arena">Spustit bojovou arénu <span aria-hidden="true">→</span></a>
-</div>
-<a href="sim/arena/" class="arena-shot arena-thumb" data-cta="arena-shot" tabindex="-1" aria-hidden="true"><img src="assets/media/arena.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></a>
-</div>
-</div>
-</section>
-<section id="ai" class="wrap section" aria-labelledby="ai-h">
-<div class="g rule">
-<div class="a1 mono">N° 04 — Připojte svou AI<code class="sec-k">ai.connect()</code></div>
-<h2 class="a4 h2" id="ai-h" style="max-width:52rem">Ruku v simulaci může řídit váš Claude.</h2>
-</div>
-<div class="g feat-row feat-row-solo">
-<div class="a1 hide-s"></div>
-<div class="feat-txt">
-<p class="lead">Claude nebo jiný asistent s podporou MCP dostane nástroje k ovládání simulované SO-101: pohyb kloubů, chapadlo, snímek kamery a mise. Ruka se hýbe ve vaší záložce, i když je na pozadí.</p>
-<ol class="ai-steps">
-<li>Jednou přidejte server do Claude Code:<span class="code"><code id="mcp-cmd">claude mcp add --transport http printedrobotics https://mcp.printedrobotics.cz/mcp</code></span><button type="button" class="linkbtn copy-btn" data-copy="mcp-cmd" hidden>Kopírovat příkaz</button></li>
-<li>Otevřete simulaci a v panelu klikněte na Připojit AI. Zobrazí se kód.</li>
-<li>Řekněte Claudovi kód a v záložce povolte připojení.</li>
-</ol>
-<a class="btn btn-act" href="sim/so101/" data-cta="ai-sim">Otevřít simulaci <span aria-hidden="true">→</span></a>
-<span class="mono-s">Jen simulace: skutečnou ruku AI neovládá. Server zprávy jen přeposílá a nic neukládá. Kdykoli zastavíte tlačítkem STOP.</span>
-</div>
-</div>
-</section>
-
-<section id="novinky" class="wrap section" aria-labelledby="nov-h">
-<div class="g rule">
-<div class="a1 mono">N° 05 — Co je nového<code class="sec-k">log.latest()</code></div>
-<h2 class="a4 h2" id="nov-h">Co jsme přidali.</h2>
-</div>
-<div class="g" style="margin-top:clamp(24px,4vw,56px)">
-<div class="a1 hide-s"></div>
-<!--news-->
-<details class="a4 news-more"><summary>Všechny novinky (9)</summary>
-<ol class="news" reversed>
-<li><time datetime="2026-10-30">30. 10. 2026</time><span><b>Humanoid ROBOTO ORIGIN v prohlížeči</b>Otevřený humanoid od RoboParty chodí v simulaci podle politiky, kterou autoři natrénovali a zveřejnili. Řídíte ho klávesami nebo joystickem a můžete do něj strčit. Je to ukázka: díly neprodáváme a s RoboParty nejsme spojeni.</span><a href="sim/origin/">Simulace</a></li>
-<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Ovládejte simulaci přes AI</b>Claude nebo jiný klient MCP ovládá simulovanou SO-101 ve vaší záložce, i když je na pozadí. V panelu klikněte na Připojit AI a pošlete AI zobrazený kód.</span><a href="sim/so101/">Simulace</a></li>
-<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Mise 06–10 s předměty</b>Třídicí linka, snídaně, uklizený stůl, dílna a laboratoř. 59 naskenovaných předmětů s fyzikou (NVIDIA SimReady a Google Scanned Objects, CC BY 4.0).</span><a href="sim/so101/objects.html">Předměty</a></li>
-<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Web v angličtině</b>Katalog, stránky sad, kvíz, návody i obě simulace jsou i anglicky. Jazyk přepnete v záhlaví.</span><a href="en/">English</a></li>
-<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Pro školy a návody</b>45minutová hodina se simulací SO-101, pracovní list k tisku a hodnoticí tabulka. K tomu návody česky: SO-101 a LeRobot, bojoví roboti 150 g, licence.</span><a href="pro-skoly/">Pro školy</a></li>
-<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Project SVRN s výměnnými moduly</b>V aréně má SVRN vpředu flipper, klín nebo chapadlo. Modul vyberete v garáži, fyzika se mění s ním.</span><a href="sim/arena/">Aréna</a></li>
-<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Záznamy zápasů v aréně</b>Opakování zásahu, zpomalení, uložení zápasu a krátký klip k odeslání.</span><a href="sim/arena/">Aréna</a></li>
-<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Aréna: zvuk a první zápas</b>Motory, rotující zbraně a zásahy mají nový zvuk. První zápas provede krátký průvodce, soupeř Začátečník reaguje pomaleji.</span><a href="sim/arena/">Aréna</a></li>
-<li><time datetime="2026-10-29">29. 10. 2026</time><span><b>Ruka na dotek</b>Táhnete za libovolný článek a otáčí se jeho kloub. Klepnutím na čelisti chapadlo otevřete nebo zavřete, v misi s perem kreslíte prstem.</span><a href="sim/so101/">Simulace</a></li>
-</ol>
-</details>
-<!--/news-->
-</div>
-</section>
-
-<section id="pripravujeme" class="wrap section" aria-labelledby="prip-h">
-<div class="g rule">
-<div class="a1 mono">N° 06 — Připravujeme<code class="sec-k">roadmap.next()</code></div>
-<h2 class="a4 h2" id="prip-h" style="max-width:52rem">Na čem pracujeme. Zatím to vyzkoušet nejde.</h2>
-</div>
-<div class="g prep-row">
-<div class="a1 hide-s"></div>
-<ul class="a4 soon">
-<li><span class="soon-t">Připravujeme</span><h3>Skutečná ruka podle simulace</h3><p>Digitální dvojče v prohlížeči bude řídit vaši skutečnou SO-101. Chceme, aby limity kloubů a rychlosti hlídal software.</p></li>
-<li><span class="soon-t">Připravujeme</span><h3>Konstruktor bojových robotů</h3><p>Robota navrhnete v prohlížeči a otestujete v aréně.</p></li>
-</ul>
-</div>
-<div class="g">
-<div class="a1 hide-s"></div>
-<form class="a4 soft waitlist" novalidate data-soft="waitlist" id="waitlist" aria-labelledby="wl-h">
-<b id="wl-h">Připojte svou skutečnou SO-101</b>
-<span class="muted">Napíšeme jednou, až půjde skutečnou ruku řídit ze simulace.</span>
-<input type="hidden" name="want" value="so101">
-<span class="soft-row"><label class="sr-only" for="soft-waitlist">E-mail</label><input id="soft-waitlist" type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" inputmode="email" placeholder="vas@email.cz" required><button type="submit" class="btn" data-cta="waitlist">Poslat mi upozornění</button></span>
-<span class="mono soft-note">Odesláním souhlasíte se zasláním tohoto e-mailu. Adresu nikomu nepředáme. <a href="soukromi/">Jak s adresou nakládáme <span aria-hidden="true">→</span></a></span>
-<span class="soft-msg" role="status" aria-live="polite"></span>
-</form>
-</div>
-</section>
-
-<section id="katalog" class="wrap section">
-<div class="g rule" style="align-items:start">
-<div class="a1 mono">N° 07 — Katalog<code class="sec-k">kits.list()</code></div>
-<h2 class="a4s h2"><!--cat-h-->24 robotů a 4 laboratorní přístroje.<!--/cat-h--></h2>
-</div>
-<div class="cards" id="cards">
-<a class="card" href="sada/so101/"><div class="tile"><span class="tag">Postavte si</span><img src="img/so101_white.jpg" alt="Robotická ruka SO-101" loading="lazy" width="1200" height="900"></div><span class="card-meta"><span class="mono" style="color:var(--ink)">01</span><span class="mono">Začátečník</span></span><span><h3>SO-101</h3><span class="type">Robotická ruka</span></span><span class="spec1">5 + chapadlo · LeRobot</span><p class="desc">Ruka s pěti osami a chapadlem pro AI a teleoperaci s knihovnou LeRobot. Pár ovládací + výkonná ruka.</p><span class="go">Detail projektu <span aria-hidden="true">→</span></span></a>
-<a class="card" href="sada/lekiwi/"><div class="tile"><span class="tag">Postavte si</span><img src="img/lekiwi_white.jpg" alt="Mobilní robot LeKiwi s omni koly a rukou SO-101" loading="lazy" width="1200" height="900"></div><span class="card-meta"><span class="mono" style="color:var(--ink)">02</span><span class="mono">Střední</span></span><span><h3>LeKiwi</h3><span class="type">Mobilní manipulátor</span></span><span class="spec1">3× omni kolo · Raspberry Pi 5</span><p class="desc">Holonomní tříkolová základna s rukou SO-101, Raspberry Pi 5 a dvěma kamerami.</p><span class="go">Detail projektu <span aria-hidden="true">→</span></span></a>
-<a class="card" href="sada/so102/"><div class="tile"><span class="tag">Postavte si</span><img src="img/so102_white.jpg" alt="Robotická ruka SO-ARM 102 s paralelním chapadlem" loading="lazy" width="1200" height="900"></div><span class="card-meta"><span class="mono" style="color:var(--ink)">11</span><span class="mono">Střední</span></span><span><h3>SO-ARM 102</h3><span class="type">Robotická ruka</span></span><span class="spec1">300 g · 483 mm</span><p class="desc">Tužší a rychlejší nástupce SO-101. Paralelní chapadlo, díly z PET-CF a stejná kinematika pro LeRobot.</p><span class="go">Detail projektu <span aria-hidden="true">→</span></span></a>
-</div><!--/cards-->
-<!--cat-all--><p class="cat-all"><a class="btn btn-o" href="katalog/" data-cta="catalogue">Celý katalog (28) <span aria-hidden="true">→</span></a></p><!--/cat-all-->
-<!--registry-link--><p class="reg-link"><a href="katalog/rejstrik/" data-cta="registry">Všech 309 tisknutelných projektů v rejstříku <span aria-hidden="true">→</span></a></p><!--/registry-link-->
-<a class="quiz-cta" href="kviz.html" style="margin-top:56px"><span><b>Nevíte, kterého vybrat?</b><span class="muted">Tři otázky a doporučíme robota podle zkušeností a cíle, nově i pro souboje robotů.</span></span><span class="btn">Najít robota ve 3 otázkách <span aria-hidden="true">→</span></span></a>
-</section>
-
-
-<section id="skoly" class="wrap section" aria-labelledby="skoly-h">
-<div class="g rule">
-<div class="a1 mono">N° 08 — Pro školy a návody<code class="sec-k">docs.read()</code></div>
-<h2 class="a4 h2" id="skoly-h" style="max-width:52rem">Hodina robotiky zdarma a návody česky.</h2>
-</div>
-<div class="g" style="margin-top:clamp(24px,4vw,56px)">
-<div class="a1 hide-s"></div>
-<ul class="a4 duo">
-<li><h3>Pro školy</h3><p>Hotová 45minutová hodina se simulací SO-101, pracovní list k tisku a hodnoticí tabulka. Zdarma, v prohlížeči, bez účtů a instalace.</p><a class="step-a" href="pro-skoly/">Hodina a pracovní list</a></li>
-<li><h3>Návody</h3><p>SO-101 a LeRobot: první kroky. Jak začít s bojovými roboty 150 g. Licence open-source hardwaru srozumitelně.</p><a class="step-a" href="navody/">Všechny návody</a></li>
-</ul>
-</div>
-</section>
-
-<section id="komunita" class="wrap section" aria-labelledby="proto-h">
-<div class="g rule">
-<div class="a1 mono">N° 09 — Komunita<code class="sec-k">meetup.join()</code></div>
-<div class="a4 proto">
-<h2 class="h2" id="proto-h">PROTO ROBOT</h2>
-<p class="lead">Pražské setkání o robotice a fyzické AI: přednášky, živé ukázky a lidé, kteří roboty staví nebo chtějí začít. První proběhlo 23. 10. 2026, další připravujeme.</p>
-<a class="btn btn-o" href="https://protorobot.cz/">Program na protorobot.cz <span aria-hidden="true">↗</span></a>
-<!--photo:meetup--><!--/photo-->
-</div>
-</div>
-</section>
-
-<section id="licence" class="wrap section">
-<div class="g rule">
-<div class="a1 mono">N° 10 — Licence<code class="sec-k">license.check()</code></div>
-<h2 class="a4s h2">Hotovou sadu jen tam, kde to licence dovoluje.</h2>
-<p class="a10 ink2" style="margin:0;font-size:16px">Licenci konstrukčních souborů ověřujeme zvlášť od licence softwaru. Kdybychom hotovou sadu někdy nabídli, projekty s doložkou NC jen s písemným souhlasem autorů.</p>
-</div>
-<div class="g" style="margin-top:clamp(24px,5vw,80px)">
-<div class="a1 hide-s"></div>
-<details class="a4 lic-more"><summary>Tabulka licencí</summary>
-<div class="lic-wrap" style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabulka licencí">
-<table class="lic"><thead><tr><th scope="col">Licence hardwaru</th><th scope="col">Prodej sady</th><th scope="col">Naše povinnost</th></tr></thead><tbody id="lic-body"></tbody></table>
-</div>
-</details>
-</div>
-</section>
 </main>
 
 <footer class="wrap site-f">
 <div class="g">
 <div class="a1" style="color:var(--ink)">printedrobotics.cz</div>
-<div class="a4s">Praha · Nic neprodáváme, díly koupíte u dodavatelů <span id="footer-contact"></span></div>
+<div class="a4s">Praha · Nic neprodáváme, díly koupíte u dodavatelů <span id="footer-contact"></span><!--foot-links--><nav class="foot-links" aria-label="Další stránky"><a href="katalog/">Katalog projektů</a><a href="pro-skoly/">Pro školy</a><a href="navody/">Návody</a><a href="novinky/">Novinky a plány</a><a href="sim/arena/">Bojová aréna</a><a href="navody/licence-open-source-hardwaru/">Licence</a></nav><!--/foot-links--></div>
 <div class="a10">Vizualizace z otevřených CAD modelů projektů (Sawppy podle modelu Curio, ExoMy podle simulačního modelu ESA). Záznamy na této stránce pocházejí z našich simulací v prohlížeči. Všechny projekty patří svým autorům.</div>
 </div>
 </footer>
