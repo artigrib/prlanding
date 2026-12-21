@@ -83,21 +83,33 @@ await check('catalog filter', '/katalog/', async p => {
   if (after >= before) throw new Error(`filter did not narrow (${before} -> ${after})`);
 });
 
-// home v2: one-click try (primary) + the parts plan (secondary). CTAs in the first screen, preview never pulls the sims' engines onto the home page
+// home v4: the hook is "build an open-source robot": pick a robot (primary, first screen) → cards that open each robot's sim;
+// the SO-101 sim stays one click away. The preview never pulls the sims' engines onto the home page
 for (const vp of [{ width: 360, height: 780 }, { width: 1440, height: 900 }]) {
   await check(`home CTAs ${vp.width}px`, '/', async p => {
     await p.setViewportSize(vp);
-    const sim = p.locator('a[data-cta="hero-sim"]'), plan = p.locator('a[data-cta="hero-plan"]');
+    const pick = p.locator('a[data-cta="hero-pick"]'), sim = p.locator('a[data-cta="hero-sim"]');
     const txt = async l => (await l.innerText()).replace(/\s+/g, ' ');  // app.js glues short words with nbsp
-    if (!/Vyzkoušejte SO-101 v prohlížeči/.test(await txt(sim))) throw new Error('primary CTA text');
-    if (!/Zjistit, co koupit a za kolik/.test(await txt(plan))) throw new Error('secondary CTA text');
-    const u1 = await sim.evaluate(a => new URL(a.href).pathname), u2 = await plan.evaluate(a => new URL(a.href).pathname);
-    if (u1 !== '/sim/so101/' || u2 !== '/plan/so101/') throw new Error(`CTA targets ${u1} ${u2}`);
-    const box = await sim.boundingBox();
+    if (!/Vybrat robota/.test(await txt(pick))) throw new Error('primary CTA text');
+    if (!/Vyzkoušejte SO-101 v prohlížeči/.test(await txt(sim))) throw new Error('secondary CTA text');
+    if ((await pick.getAttribute('href')) !== '#roboti' || !(await p.locator('#roboti .hx-card').count())) throw new Error('primary CTA does not lead to the robot cards');
+    if ((await sim.evaluate(a => new URL(a.href).pathname)) !== '/sim/so101/') throw new Error('SO-101 CTA target');
+    const box = await pick.boundingBox();
     if (!box || box.y + box.height > vp.height) throw new Error('primary CTA below the first screen');
-    if (vp.width > 400 && (await p.evaluate(() => document.documentElement.scrollWidth)) > vp.width) throw new Error('horizontal scroll');
+    if ((await p.evaluate(() => document.documentElement.scrollWidth)) > vp.width) throw new Error('horizontal scroll');
   });
 }
+// every robot card opens a simulation that exists on the site
+await check('home robot cards open sims', '/', async p => {
+  const hrefs = await p.locator('#roboti .hx-card').evaluateAll(as => as.map(a => a.href));
+  if (hrefs.length < 8) throw new Error('cards: ' + hrefs.length);
+  for (const h of hrefs) {
+    const u = new URL(h);
+    if (!/^\/sim\/(so101|robot|arena|origin)\/$/.test(u.pathname)) throw new Error('card target ' + u.pathname);
+    const id = u.searchParams.get('id');
+    if (id && !(await p.request.get(BASE + '/sim/models/' + id + '/meta.json')).ok()) throw new Error('no sim model for ' + id);
+  }
+});
 
 await check('home preview stays light', '/', async p => {
   const heavy = [];
