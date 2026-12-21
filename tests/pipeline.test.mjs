@@ -12,7 +12,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const order = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/robots/_order.json'), 'utf8')).robots;
 const clone = o => JSON.parse(JSON.stringify(o));
 
-test('status.json is up to date and the repository is not below the baseline', () => {
+test('the repository is not below the baseline (status computed fresh, not the committed status.json)', () => {
   const { errors } = check(ROOT);
   assert.deepEqual(errors, []);
 });
@@ -32,7 +32,6 @@ test('status reads the existing stages: so101 plan + S3 sim + guide, svrn arena 
   assert.equal(by('svrn').sim, 'arena');
   assert.equal(by('svrn').plan, true);
   assert.equal(by('vert150').sim, 'arena');
-  assert.equal(by('vert150').components, false);
   const c = by('so101').component_map;
   assert.ok(c.rows > 0 && c.buyable_rows <= c.rows && c.verified_rows <= c.buyable_rows);
   assert.ok(c.verified_share >= 0 && c.verified_share <= 1);
@@ -63,7 +62,7 @@ test('gate: a robot new in _order.json needs a component map; a dropped robot mu
   const s = computeStatus(ROOT);
   const base = raiseBaseline(s, {});
   const more = clone(s);
-  more.robots.push({ ...clone(s.robots.find(r => r.id === 'vert150')), id: 'newbot' });
+  more.robots.push({ ...clone(s.robots.find(r => r.id === 'vert150')), id: 'newbot', components: false });
   assert.ok(checkRegression(more, base).some(x => /newbot: new robot without a component map/.test(x)));
   more.robots.at(-1).components = true;
   assert.deepEqual(checkRegression(more, base), []);
@@ -128,12 +127,11 @@ test('sim level: sim/models/<id>/meta.json wins, then the card sim, then the GLB
   assert.throws(() => simStatus(dir, { id: 'y', sim: 'brandnew' }), /LEGACY_SIMS/);
 });
 
-test('/stav/ board: noindex, one row per robot, matches the committed page', () => {
+test('/stav/ board: noindex, one row per robot, out of the sitemap', () => {
   const s = computeStatus(ROOT);
   const html = renderBoard(s);
   assert.match(html, /<meta name="robots" content="noindex,nofollow">/);
   assert.equal((html.match(/<tr data-id=/g) || []).length, order.length);
-  assert.equal(fs.readFileSync(path.join(ROOT, 'stav/index.html'), 'utf8'), html);
   assert.ok(!fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').includes('/stav/'), '/stav/ must stay out of the sitemap');
 });
 

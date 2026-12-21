@@ -1,0 +1,48 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "flysky-fs-i6x",
+ "name": "FlySky FS-i6X transmitter, Mode 2, AFHDS 2A (TX only)",
+ "name_cs": "Vysílač FlySky FS-i6X, Mode 2, AFHDS 2A (bez přijímače)",
+ "sources": [
+  {
+   "id": "koptery",
+   "supplier": "koptery",
+   "label": "Koptery.cz (TX only)",
+   "url": "https://www.koptery.cz/radia/flysky-fs-i6x/",
+   "price": 1499,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": [
+    2,
+    5
+   ],
+   "checked": "2026-10-30",
+   "status": "verified",
+   "recommend": true,
+   "note": "No receiver needed (it is on the Malenki); 4× AA not included.",
+   "note_cs": "Přijímač nepotřebujete (je na Malenki); 4× AA nejsou v balení.",
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.koptery.cz/radia/flysky-fs-i6x/"
+   }
+  },
+  {
+   "id": "emotors",
+   "supplier": "emotors",
+   "label": "eMotors.cz (TX + FS-iA6B receiver you do not need)",
+   "url": "https://www.emotors.cz/p/fly-sky-fs-i6x-2-4ghz-afhds-2a-vysilac-m2-s-fs-ia6b-prijimacem",
+   "price": 1990,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "",
+   "eta_days": null,
+   "checked": "2026-10-29",
+   "status": "carried",
+   "recommend": true
+  }
+ ]
+}

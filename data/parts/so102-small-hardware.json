@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "so102-small-hardware",
+ "name": "SO-ARM 102 small hardware: screws M2/M3 (DIN 912/7991/913), nuts, 2× MF106ZZ, 2× rod Ø6 × 125 mm, 10× O-ring 8 × 2 mm",
+ "name_cs": "Drobný materiál SO-ARM 102: šrouby M2/M3 (DIN 912/7991/913), matice, 2× MF106ZZ, 2× tyč Ø6 × 125 mm, 10× O-kroužek 8 × 2 mm",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "hornbach",
+   "supplier": "hornbach",
+   "label": "Hardware store (screw and bearing assortment), estimate",
+   "country": "CZ",
+   "url": "https://www.hornbach.cz/",
+   "price": 16,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    1,
+    3
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "BOM totals: fasteners $11.2, MF106ZZ $1.2, rods $4.8, O-rings $2.3 (US prices). Buy in any hardware/bearing shop.",
+   "note_cs": "Součty z BOM: spojovací materiál 11,2 $, MF106ZZ 1,2 $, tyče 4,8 $, O-kroužky 2,3 $ (ceny v USA). Koupíte v železářství či obchodě s ložisky."
+  }
+ ]
+}

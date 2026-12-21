@@ -1,0 +1,19 @@
+Sidekick liquid handler simulation model (sim/models/sidekick/)
+
+Source: Sidekick: a low-cost open-source 3D printed liquid dispensing robot by Rodolfo Keesey, Robert LeSuer, Joshua Schrier
+        https://github.com/rodolfokeesey/Liquid-Handler @ f799c0fc02f25e881068667a643e6f726c8fddff
+Licence: CERN-OHL-S-2.0 (https://ohwr.org/cern_ohl_s_v2.txt)
+
+Copyright Rodolfo Keesey 2022.
+This source describes Open Hardware and is licensed under the CERN-OHL-S v2.
+This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY,
+SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.
+Upstream source location: https://github.com/rodolfokeesey/Liquid-Handler
+Source location of this modified model: https://github.com/artigrib/prlanding/tree/main/sim/models/sidekick
+(built with tools/robots-cad/cad2mjcf.py and tools/robots-cad/sidekick-joints.json in the same repository).
+Described in R. Keesey, R. LeSuer, J. Schrier, HardwareX 12, e00319 (2022), doi:10.1016/j.ohx.2022.e00319.
+
+Changes: converted from the authors' CAD (3D_Assets/MainBody/Base.step, 3D_Assets/MainBody/PCB Tray.step, 3D_Assets/MainBody/Button Housing.step, 3D_Assets/MainBody/Button Housing Front.step, 3D_Assets/MotorMounts/Lower Motor Mount.step, 3D_Assets/MotorMounts/Upper Motor Mount.step, 3D_Assets/MotorMounts/Motor Cap.step, 3D_Assets/MotorMounts/Front Switch Mount.step, 3D_Assets/MotorMounts/Rear Switch Mount.step, 3D_Assets/Pumps/Pump Mount.step, 3D_Assets/Pumps/Front Adapter Clamp.step, 3D_Assets/Pumps/Rear Adapter Clamp.step, 3D_Assets/96WellTrayHolder_Reservoir/96 Well Holder.step, 3D_Assets/Armature/Arm One.step, 3D_Assets/Armature/Arm Two.step, 3D_Assets/Armature/Arm Three.step, 3D_Assets/Armature/Arm Four.step) by tools/robots-cad/cad2mjcf.py
+with tools/robots-cad/sidekick-joints.json: tessellated, simplified, parts grouped into links with joints
+and actuators, masses and inertias estimated from volumes, recoloured, parts kept in the positions of the authors' per-part STEP files; the feet (only one of eight is placed in the files), the unvalidated motor cap variant and the 50 ml tube holder left out; motors, pumps, tubing, circuit board and screws are not modelled; joint ranges from the authors' well-plate angle table (Pico_Snapshot/kinematicsfunctions.py).
+Modified 2026-12-18 by printedrobotics.cz. This derivative is shared under the same licence, CERN-OHL-S-2.0.

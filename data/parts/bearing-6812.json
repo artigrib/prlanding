@@ -1,0 +1,36 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "bearing-6812",
+ "name": "Ball bearing 6812 / 61812, 60 × 78 × 10 mm",
+ "name_cs": "Kuličkové ložisko 6812 / 61812, 60 × 78 × 10 mm",
+ "specs": {
+  "d": "60 mm",
+  "D": "78 mm",
+  "B": "10 mm"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "loziska_policka",
+   "supplier": "loziska_policka",
+   "label": "Ložiska Polička – FAG 61812 (F 565684), open",
+   "url": "https://www.loziska-policka.cz/en/bearings/bearing-f-565684-61812-fag/",
+   "price": 24.46,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "256 pcs in stock",
+   "delivery": "Shown 22 Dec 2026; holiday orders ship from 4 Jan 2027",
+   "eta_days": [
+    2,
+    5
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "Open bearing (no seals). Branded FAG; no-name 6812-2RS from marketplaces cost a fraction (not checked).",
+   "note_cs": "Otevřené ložisko (bez těsnění). Značkové FAG; neznačková 6812-2RS z tržišť stojí zlomek (neověřeno)."
+  }
+ ]
+}

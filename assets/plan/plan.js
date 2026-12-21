@@ -248,7 +248,7 @@ ${alts}</li>`;
 function renderGroups(p) {
   const groups = p.groups.filter((g) => g.supplier !== 'none');
   $('plan-groups').innerHTML = groups.map((g, gi) => `<section class="plan-grp" aria-labelledby="g-${gi}">
-<header><h3 id="g-${gi}">${esc(pick(g, 'name'))}${g.country !== '—' ? ` <span class="muted">${esc(g.country)}</span>` : ''}</h3>
+<header><h3 id="g-${gi}">${esc(pick(g, 'name'))}${g.country && g.country !== '—' && !String(pick(g, 'name')).endsWith(' ' + g.country) ? ` <span class="muted">${esc(g.country)}</span>` : ''}</h3>
 <dl class="pg-meta"><div><dt>${S.subtotal}</dt><dd>${rng(g.goods_eur.map((x) => Math.round(x * 100) / 100), ' €')}</dd></div>
 <div><dt>${S.ship}</dt><dd>${rng(g.shipping_eur, ' €')} <span class="muted">(${S.status[g.shipping_status] || S.est})</span></dd></div>
 ${g.eta_days[1] ? `<div><dt>${S.eta}</dt><dd>${rng(g.eta_days)} ${S.days}</dd></div>` : ''}

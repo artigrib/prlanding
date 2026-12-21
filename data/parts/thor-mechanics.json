@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "thor-mechanics",
+ "name": "Thor mechanics: GT2 belts and pulleys, bearings (624/625/608 class), 6 mm balls for joint 4, shafts, M3/M4 screws and nuts, optical endstops, gripper servo",
+ "name_cs": "Mechanika Thor: řemeny a řemenice GT2, ložiska (třída 624/625/608), kuličky 6 mm pro kloub 4, hřídele, šrouby a matice M3/M4, optické koncové spínače, servo chapadla",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "botland",
+   "supplier": "botland",
+   "label": "Belts, bearings, screws and sensors, estimate",
+   "url": "https://botland.store/",
+   "price": 90,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    3,
+    10
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate; the project keeps its BOM on its website without prices.",
+   "note_cs": "Náš odhad; projekt má BOM na svém webu bez cen."
+  }
+ ]
+}

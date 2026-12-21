@@ -1,0 +1,107 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "feetech-sts3215-c018",
+ "name": "Feetech STS3215-C018, 12 V, 1/345, 30 kg·cm",
+ "name_cs": "Servo Feetech STS3215-C018, 12 V, 1/345, 30 kg·cm",
+ "specs": {
+  "voltage": "12 V nominal",
+  "gear_ratio": "1/345",
+  "stall_torque": "30 kg·cm (README)",
+  "bus": "TTL half-duplex serial bus, 3-pin, daisy-chain",
+  "encoder": "12-bit magnetic, 360°",
+  "default_id": 1
+ },
+ "constraints": [
+  "Never mix 12 V and 7.4 V servos on one bus/PSU: the 12 V PSU would overdrive 7.4 V servos.",
+  "Needs 12 V ≥5 A PSU (README: '12V 5A+').",
+  "C047 is also sold as a 12 V 1/345 variant; treat C018/C047 as interchangeable only after checking the datasheet (unverified).",
+  "Leader is always 7.4 V (README) – a 12 V set alone cannot build a leader."
+ ],
+ "substitutes": [
+  "so101.servo.c001 ×6 (7.4 V follower, 16.5 kg·cm at 6 V; README calls it sufficient) with a 5 V PSU"
+ ],
+ "sources": [
+  {
+   "id": "eckstein",
+   "supplier": "eckstein",
+   "label": "Eckstein – Feetech STS3215 12 V 30 kg (HAN ST-3215-C018)",
+   "country": "DE",
+   "url": "https://eckstein-shop.de/feetech-st-3215-c018-servo-en",
+   "price": 26.45,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Available",
+   "delivery": "1–3 days",
+   "eta_days": [
+    1,
+    3
+   ],
+   "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+   "checked": "2026-11-07",
+   "status": "verified",
+   "recommend": true,
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://eckstein-shop.de/feetech-st-3215-c018-servo-en"
+   }
+  },
+  {
+   "id": "openelab",
+   "supplier": "openelab",
+   "label": "OpenELAB (EU tag; China warehouse if out of stock)",
+   "country": "DE/CN",
+   "url": "https://openelab.io/cs/collections/feetech-motor",
+   "price": 27.25,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Out of stock",
+   "delivery": "Pre-order (China warehouse); time not stated",
+   "eta_days": null,
+   "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+   "checked": "2026-11-07",
+   "status": "verified",
+   "recommend": true,
+   "note": "Warehouse not stated on listing",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://openelab.io/cs/products/feetech-sts3215-c018-servo-12v"
+   }
+  },
+  {
+   "id": "aliexpress",
+   "supplier": "aliexpress",
+   "label": "AliExpress (6-pc 12 V set, check listing is C018/C047 1/345)",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/item/1005009214017320.html",
+   "price": 2845.99,
+   "currency": "CZK",
+   "per": 6,
+   "stock": "115 sold",
+   "delivery": "2–3 weeks",
+   "eta_days": [
+    14,
+    21
+   ],
+   "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+   "checked": "2026-10-27",
+   "status": "carried",
+   "recommend": true,
+   "flag": "check_label",
+   "flag_reason": "Multi-variant listing: pick 12 V, 1/345 (C018/C047).",
+   "flag_reason_cs": "Inzerát s více variantami: vyberte 12 V, 1/345 (C018/C047).",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.aliexpress.com/item/1005009214017320.html"
+   }
+  }
+ ]
+}

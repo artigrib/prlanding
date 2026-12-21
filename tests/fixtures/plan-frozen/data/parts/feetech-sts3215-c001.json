@@ -1,0 +1,137 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "feetech-sts3215-c001",
+ "name": "Feetech STS3215-C001, 7.4 V, 1/345, ~19 kg·cm",
+ "name_cs": "Servo Feetech STS3215-C001, 7,4 V, 1/345, ~19 kg·cm",
+ "specs": {
+  "voltage": "7.4 V nominal (run from 5 V PSU in SO-101)",
+  "gear_ratio": "1/345",
+  "stall_torque": "16.5 kg·cm at 6 V (README)"
+ },
+ "constraints": [
+  "Gear ratio is printed only on the label/listing – OpenELAB's listing shows C001 as '1/191' (data error seen 2026-10-29); confirm C001 = 1/345 on the label before assembly."
+ ],
+ "substitutes": [
+  "Seeed SO-ARM101 kit bundles (contain the right mix)"
+ ],
+ "sources": [
+  {
+   "id": "eckstein",
+   "supplier": "eckstein",
+   "label": "Eckstein – Feetech STS3215 7.4 V 19 kg (HAN STS3215-C001)",
+   "country": "DE",
+   "url": "https://eckstein-shop.de/Feetech-STS3215-74V-19kgcm-plastic-case-metal-gear-magnetic-code-dual-shaft-TTL-serial-servo",
+   "price": 24.35,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Available",
+   "delivery": "1–3 days",
+   "eta_days": [
+    1,
+    3
+   ],
+   "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+   "checked": "2026-11-07",
+   "status": "verified",
+   "recommend": true,
+   "note": "C001 identified by the manufacturer number on the product page (seen again 7 Nov 2026)",
+   "flag": "check_label",
+   "flag_reason": "The product page names STS3215-C001 (manufacturer number) but no gear ratio: check 1/345 on the box or label.",
+   "flag_reason_cs": "Stránka produktu uvádí STS3215-C001 (číslo výrobce), ale ne převod: ověřte 1/345 na krabičce nebo štítku.",
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://eckstein-shop.de/Feetech-STS3215-74V-19kgcm-plastic-case-metal-gear-magnetic-code-dual-shaft-TTL-serial-servo"
+   },
+   "note_cs": "C001 podle čísla výrobce na stránce produktu (znovu ověřeno 7. 11. 2026)"
+  },
+  {
+   "id": "openelab",
+   "supplier": "openelab",
+   "label": "OpenELAB",
+   "country": "DE/CN",
+   "url": "https://openelab.io/cs/collections/feetech-motor",
+   "price": 24.1,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Out of stock",
+   "delivery": "Pre-order (China warehouse); time not stated",
+   "eta_days": null,
+   "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+   "checked": "2026-11-07",
+   "status": "verified",
+   "recommend": false,
+   "note": "Listing text says 1/191 – contradicts C001 spec",
+   "flag": "mislabeled",
+   "flag_reason": "Listing title shows C001 as 1/191 (C001 is 1/345; the description says 1/345). Seen again 2026-11-07.",
+   "flag_reason_cs": "Nadpis inzerátu uvádí C001 jako 1/191 (C001 má 1/345; popis uvádí 1/345). Znovu ověřeno 7. 11. 2026.",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://openelab.io/cs/products/feetech-sts3215-c001-servo"
+   }
+  },
+  {
+   "id": "sigmanortec",
+   "supplier": "sigmanortec",
+   "label": "Sigmanortec",
+   "country": "RO",
+   "url": "https://sigmanortec.ro/en/servo-smart-serial-sts3215-360-degrees-19kg-12-bit-encoder-74v",
+   "price": 197.29,
+   "currency": "RON",
+   "per": 1,
+   "stock": "In stock (page)",
+   "delivery": "1–2 days RO; CZ unverified",
+   "eta_days": [
+    1,
+    2
+   ],
+   "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+   "checked": "2026-11-07",
+   "status": "verified",
+   "recommend": true,
+   "note": "≈39 € – expensive; page date stamp looked stale",
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://sigmanortec.ro/en/servo-smart-serial-sts3215-360-degrees-19kg-12-bit-encoder-74v"
+   }
+  },
+  {
+   "id": "aliexpress",
+   "supplier": "aliexpress",
+   "label": "AliExpress (choose variant per piece)",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/item/1005009355550327.html",
+   "price": 614.26,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "77 sold",
+   "delivery": "2–3 weeks",
+   "eta_days": [
+    14,
+    21
+   ],
+   "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+   "checked": "2026-10-27",
+   "status": "carried",
+   "recommend": true,
+   "flag": "check_label",
+   "flag_reason": "Variant selector: choose the exact code per piece.",
+   "flag_reason_cs": "Výběr varianty: zvolte přesný kód pro každý kus.",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.aliexpress.com/item/1005009355550327.html"
+   }
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "feetech-sts3215-c046",
+ "name": "Feetech STS3215-C046, 7.4 V, 1/147",
+ "name_cs": "Servo Feetech STS3215-C046, 7,4 V, 1/147",
+ "specs": {
+  "voltage": "7.4 V",
+  "gear_ratio": "1/147"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "eckstein",
+   "supplier": "eckstein",
+   "label": "Eckstein",
+   "country": "DE",
+   "url": "https://eckstein-shop.de/feetech/servo-sts3215-C046-7-4v-19kg-0-360-magnetencoder_1",
+   "price": 22.35,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Backorder: 38 expected 2026-11-04",
+   "delivery": "9–11 days",
+   "eta_days": [
+    9,
+    11
+   ],
+   "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+   "checked": "2026-11-07",
+   "status": "verified",
+   "recommend": true,
+   "reviews": {
+    "rating": null,
+    "count": 0,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://eckstein-shop.de/feetech/servo-sts3215-C046-7-4v-19kg-0-360-magnetencoder_1"
+   },
+   "note": "On 7 Nov 2026 the shop still showed “38 expected on 04.11.2026”, a date already past: ask the shop for the current date.",
+   "note_cs": "Obchod 7. 11. 2026 stále uváděl „38 ks očekáváno 04.11.2026“, tedy datum, které už uplynulo: aktuální termín ověřte u obchodu."
+  },
+  {
+   "id": "openelab",
+   "supplier": "openelab",
+   "label": "OpenELAB",
+   "country": "DE/CN",
+   "url": "https://openelab.io/cs/collections/feetech-motor",
+   "price": 24.1,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Out of stock",
+   "delivery": "Pre-order (China warehouse); time not stated",
+   "eta_days": null,
+   "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
+   "checked": "2026-11-07",
+   "status": "verified",
+   "recommend": true,
+   "flag": "check_label",
+   "flag_reason": "Same shop mislabels C001; check that the ratio on the listing and the label matches.",
+   "flag_reason_cs": "Stejný obchod má chybný popis u C001; zkontrolujte převod v inzerátu i na štítku.",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-11-07",
+    "signals": [],
+    "url": "https://openelab.io/cs/products/feetech-sts3215-c046-servo"
+   }
+  },
+  {
+   "id": "aliexpress",
+   "supplier": "aliexpress",
+   "label": "AliExpress (variant selector)",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/item/1005009355550327.html",
+   "price": 614.26,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "77 sold",
+   "delivery": "2–3 weeks",
+   "eta_days": [
+    14,
+    21
+   ],
+   "vat_customs": "Non-EU (China) via AliExpress: VAT collected at checkout through IOSS (parcel ≤150 €). Since 1 Jul 2026 an EU flat customs duty of 3 € per tariff line applies to ≤150 € parcels (to Jul 2028); whether AliExpress shows it in the price is unverified. Over 150 €: normal import duty + VAT + carrier clearance fee.",
+   "checked": "2026-10-27",
+   "status": "carried",
+   "recommend": true,
+   "flag": "check_label",
+   "flag_reason": "Variant selector: choose the exact code per piece.",
+   "flag_reason_cs": "Výběr varianty: zvolte přesný kód pro každý kus.",
+   "reviews": {
+    "rating": null,
+    "count": null,
+    "checked": "2026-10-30",
+    "signals": [],
+    "url": "https://www.aliexpress.com/item/1005009355550327.html"
+   }
+  }
+ ]
+}

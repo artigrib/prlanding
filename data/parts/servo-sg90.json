@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "servo-sg90",
+ "name": "TowerPro SG90 micro servo, 180°",
+ "name_cs": "Mikroservo TowerPro SG90, 180°",
+ "specs": {
+  "voltage": "4.0–6.0 V",
+  "torque": "1.8 kg·cm at 4.8 V",
+  "range": "0–180°"
+ },
+ "sources": [
+  {
+   "id": "botland_cz",
+   "supplier": "botland_cz",
+   "label": "Botland CZ",
+   "url": "https://botland.cz/mikro-serva/24405-towerpro-sg90-micro-digitalni-servo.html",
+   "price": 218,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": [
+    2,
+    6
+   ],
+   "checked": "2026-11-12",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

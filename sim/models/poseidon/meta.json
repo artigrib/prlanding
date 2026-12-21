@@ -1,0 +1,57 @@
+{
+  "id": "poseidon",
+  "version": 1,
+  "level": "S1",
+  "name": {
+    "cs": "Poseidon – stříkačková pumpa",
+    "en": "Poseidon syringe pump"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/base_print.msh": "meshes/base_print.msh",
+    "meshes/carriage_print.msh": "meshes/carriage_print.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "carriage",
+      "label": {
+        "cs": "Posuv vozíku (píst stříkačky)",
+        "en": "Carriage travel (syringe plunger)"
+      },
+      "group": "pump"
+    }
+  ],
+  "groups": [
+    {
+      "id": "pump",
+      "label": {
+        "cs": "Pumpa",
+        "en": "Pump"
+      }
+    }
+  ],
+  "view": {
+    "target": [
+      0,
+      0,
+      0.04
+    ],
+    "distance": 0.45,
+    "azimuth": 150,
+    "elevation": 30
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/pachterlab/poseidon",
+    "authors": "the Pachter Lab, Caltech",
+    "license": "BSD-2-Clause",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/poseidon-joints.json"
+  }
+}

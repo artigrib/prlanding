@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "stepper-nema17-flat-09deg",
+ "name": "Flat NEMA 17 stepper, 0.9° (pancake, ~25 mm)",
+ "name_cs": "Plochý krokový motor NEMA 17, 0,9° (pancake, ~25 mm)",
+ "specs": {
+  "step": "0.9° (400 steps / rev)",
+  "frame": "NEMA 17, flat"
+ },
+ "sources": [
+  {
+   "id": "aliexpress",
+   "supplier": "aliexpress",
+   "label": "AliExpress (search, estimate)",
+   "url": "https://www.aliexpress.com/",
+   "price": 14,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    10,
+    25
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate. Search “NEMA 17 0.9° pancake” (e.g. LDO 42STH25 class); check the length against the arm STEP files.",
+   "note_cs": "Náš odhad. Hledejte „NEMA 17 0.9° pancake“ (např. třída LDO 42STH25); délku ověřte podle STEP souborů ramene."
+  }
+ ]
+}

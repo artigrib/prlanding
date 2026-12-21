@@ -1,0 +1,33 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "rms-objective-40x-065",
+ "name": "Microscope objective 40×, NA 0.65, plan, RMS thread, 160 mm tube length",
+ "name_cs": "Objektiv mikroskopu 40×, NA 0,65, planachromát, závit RMS, tubus 160 mm",
+ "specs": {
+  "magnification": "40×",
+  "na": "0.65",
+  "tube_length": "160 mm",
+  "thread": "RMS"
+ },
+ "sources": [
+  {
+   "id": "taulab",
+   "supplier": "taulab",
+   "label": "TauLab",
+   "url": "https://taulab.eu/home/14-40x-objectve-for-openflexure-microscope.html",
+   "price": 45,
+   "currency": "GBP",
+   "per": 1,
+   "stock": "In stock (13 pcs)",
+   "eta_days": [
+    5,
+    15
+   ],
+   "checked": "2026-10-23",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price on the page is without tax; Czech import VAT applies (see the shop note).",
+   "note_cs": "Cena na stránce je bez daně; připočtěte českou dovozní DPH (viz poznámka k obchodu)."
+  }
+ ]
+}

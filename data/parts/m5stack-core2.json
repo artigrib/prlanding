@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "m5stack-core2",
+ "name": "M5Stack Core2 v1.3 (ESP32, touch screen)",
+ "name_cs": "M5Stack Core2 v1.3 (ESP32, dotykový displej)",
+ "specs": {
+  "mcu": "ESP32-D0WDQ6-V3",
+  "display": "2.0 in touch",
+  "sku": "M5Stack K010-V13"
+ },
+ "sources": [
+  {
+   "id": "botland_cz",
+   "supplier": "botland_cz",
+   "label": "Botland CZ",
+   "url": "https://botland.cz/core-serie/28723-m5stack-core2-v13-vyvojovy-modul-esp32-m5stack-k010-v13-6972934176387.html",
+   "price": 1186,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (from an incoming delivery)",
+   "eta_days": [
+    2,
+    6
+   ],
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

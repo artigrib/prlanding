@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "aira-electronics",
+ "name": "AIRA follower electronics: USB-CAN adapter (CANable), 24 V ≥ 10 A supply, 2× 120 Ω CAN terminators, CAN wiring",
+ "name_cs": "Elektronika followeru AIRA: adaptér USB-CAN (CANable), zdroj 24 V ≥ 10 A, 2× zakončovací rezistor CAN 120 Ω, kabeláž CAN",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "botland",
+   "supplier": "botland",
+   "label": "USB-CAN adapter, 24 V supply and CAN parts, estimate",
+   "url": "https://botland.store/",
+   "price": 90,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    3,
+    7
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Our estimate: the project lists the parts without prices.",
+   "note_cs": "Náš odhad: projekt uvádí díly bez cen."
+  }
+ ]
+}

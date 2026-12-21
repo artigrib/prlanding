@@ -1,0 +1,417 @@
+{
+  "id": "openflexure",
+  "level": "S1",
+  "name": {
+    "cs": "OpenFlexure Microscope",
+    "en": "OpenFlexure Microscope"
+  },
+  "source": {
+    "title": "OpenFlexure Microscope v7 (motorised, RMS optics)",
+    "url": "https://gitlab.com/openflexure/openflexure-microscope",
+    "commit": "v7.0.0-beta5",
+    "authors": "the OpenFlexure project (Richard Bowman, Julian Stirling et al.)",
+    "license": "CERN-OHL-S-2.0",
+    "license_url": "https://ohwr.org/cern_ohl_s_v2.txt",
+    "license_file": "License",
+    "modified": "2026-12-18",
+    "files": [
+      "camera.stl",
+      "camera_cover.stl",
+      "condenser.stl",
+      "condenser_lid.stl",
+      "condenser_thumbscrew.stl",
+      "electronics_drawer.stl",
+      "foot_x.stl",
+      "foot_y.stl",
+      "foot_z.stl",
+      "illumination_dovetail.stl",
+      "large_gear_x.stl",
+      "large_gear_y.stl",
+      "large_gear_z.stl",
+      "main_body_frame.stl",
+      "main_body_stage.stl",
+      "motor_x.stl",
+      "motor_y.stl",
+      "motor_z.stl",
+      "objective.stl",
+      "optics_module.stl",
+      "raspberry_pi.stl",
+      "sample_clip_1.stl",
+      "sample_clip_2.stl",
+      "sangaboard.stl",
+      "small_gear_x.stl",
+      "small_gear_y.stl",
+      "small_gear_z.stl",
+      "stand.stl"
+    ],
+    "up": "z",
+    "units": "mm",
+    "yaw": 0,
+    "notice": [
+      "Copyright notices in the sources: \"(c) Richard Bowman, January 2016\" (openscad/main_body.scad and other part files),",
+      "\"Copyright Richard Bowman, 2022\" (openscad/libs/rms_thread.scad); for copyright and authorship information see the",
+      "Git history at https://gitlab.com/openflexure/openflexure-microscope.",
+      "Licensed under the CERN Open Hardware Licence v2 - Strongly Reciprocal (CERN-OHL-S-2.0), https://ohwr.org/cern_ohl_s_v2.txt.",
+      "This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY",
+      "AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.",
+      "Upstream source location: https://gitlab.com/openflexure/openflexure-microscope/-/tree/v7.0.0-beta5",
+      "Source location of this modified model: https://github.com/artigrib/prlanding/tree/main/sim/models/openflexure",
+      "(input STLs exported part by part with tools/lab-cad/openflexure/ofm_assembly.scad, also CERN-OHL-S-2.0;",
+      "third-party notices of the OpenSCAD libraries used are listed in models/NOTICE.txt of the same repository)."
+    ],
+    "changes": "same assembly as the catalogue model (models/NOTICE.txt, openflexure.glb); the one-piece main body is cut by a box around the XY stage (z 59-76 mm) so the stage can move; the flexures are shown rigid, the stage and objective translate instead; stage +-6 mm and focus +-2 mm are kept inside the design's flexure limits (flex_a = 0.15 rad: +-9.0 mm stage, +-2.9 mm z, openscad/libs/microscope_parameters.scad); gears follow at 0.5 mm per turn of the M3 lead screws, the xy lever ratio 4/7 and the gear ratio 2"
+  },
+  "materials": [
+    [
+      "optics_module",
+      "accent"
+    ],
+    [
+      "camera\\.|camera$|raspberry|sangaboard",
+      "pcb"
+    ],
+    [
+      "motor|objective",
+      "metal"
+    ]
+  ],
+  "default": "print",
+  "links": [
+    {
+      "name": "base",
+      "parts": [
+        "main_body_frame",
+        "foot_",
+        "motor_",
+        "illumination",
+        "condenser",
+        "stand",
+        "electronics_drawer",
+        "raspberry",
+        "sangaboard"
+      ],
+      "faces": 40000
+    },
+    {
+      "name": "stage_x",
+      "parts": []
+    },
+    {
+      "name": "stage",
+      "parts": [
+        "main_body_stage",
+        "sample_clip"
+      ],
+      "faces": 3000
+    },
+    {
+      "name": "optics",
+      "parts": [
+        "optics_module",
+        "objective",
+        "camera"
+      ],
+      "faces": 5000
+    },
+    {
+      "name": "large_gear_x",
+      "parts": [
+        "large_gear_x"
+      ],
+      "faces": 500
+    },
+    {
+      "name": "small_gear_x",
+      "parts": [
+        "small_gear_x"
+      ],
+      "faces": 500
+    },
+    {
+      "name": "large_gear_y",
+      "parts": [
+        "large_gear_y"
+      ],
+      "faces": 500
+    },
+    {
+      "name": "small_gear_y",
+      "parts": [
+        "small_gear_y"
+      ],
+      "faces": 500
+    },
+    {
+      "name": "large_gear_z",
+      "parts": [
+        "large_gear_z"
+      ],
+      "faces": 500
+    },
+    {
+      "name": "small_gear_z",
+      "parts": [
+        "small_gear_z"
+      ],
+      "faces": 500
+    }
+  ],
+  "joints": [
+    {
+      "name": "stage_x",
+      "parent": "base",
+      "child": "stage_x",
+      "type": "slide",
+      "axis": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0
+      ],
+      "pos": {
+        "part": "main_body_stage",
+        "at": "center"
+      },
+      "range": [
+        -6,
+        6
+      ],
+      "home": 0,
+      "label": {
+        "cs": "Stolek X",
+        "en": "Stage X"
+      },
+      "group": "stage"
+    },
+    {
+      "name": "stage_y",
+      "parent": "stage_x",
+      "child": "stage",
+      "type": "slide",
+      "axis": [
+        -0.7071067811865476,
+        0.7071067811865476,
+        0
+      ],
+      "pos": {
+        "part": "main_body_stage",
+        "at": "center"
+      },
+      "range": [
+        -6,
+        6
+      ],
+      "home": 0,
+      "label": {
+        "cs": "Stolek Y",
+        "en": "Stage Y"
+      },
+      "group": "stage"
+    },
+    {
+      "name": "focus",
+      "parent": "base",
+      "child": "optics",
+      "type": "slide",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "pos": {
+        "part": "optics_module",
+        "at": "center"
+      },
+      "range": [
+        -2,
+        2
+      ],
+      "home": 0,
+      "label": {
+        "cs": "Ostření (osa Z)",
+        "en": "Focus (Z axis)"
+      },
+      "group": "focus"
+    },
+    {
+      "name": "large_gear_x",
+      "parent": "base",
+      "child": "large_gear_x",
+      "type": "hinge",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "pos": {
+        "part": "large_gear_x",
+        "at": "center"
+      },
+      "range": [
+        -7200,
+        7200
+      ],
+      "home": 0,
+      "follow": {
+        "joint": "stage_x",
+        "ratio": 7180.8,
+        "offset": 0
+      }
+    },
+    {
+      "name": "small_gear_x",
+      "parent": "base",
+      "child": "small_gear_x",
+      "type": "hinge",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "pos": {
+        "part": "small_gear_x",
+        "at": "center"
+      },
+      "range": [
+        -7200,
+        7200
+      ],
+      "home": 0,
+      "follow": {
+        "joint": "stage_x",
+        "ratio": -14361.6,
+        "offset": 0
+      }
+    },
+    {
+      "name": "large_gear_y",
+      "parent": "base",
+      "child": "large_gear_y",
+      "type": "hinge",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "pos": {
+        "part": "large_gear_y",
+        "at": "center"
+      },
+      "range": [
+        -7200,
+        7200
+      ],
+      "home": 0,
+      "follow": {
+        "joint": "stage_y",
+        "ratio": 7180.8,
+        "offset": 0
+      }
+    },
+    {
+      "name": "small_gear_y",
+      "parent": "base",
+      "child": "small_gear_y",
+      "type": "hinge",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "pos": {
+        "part": "small_gear_y",
+        "at": "center"
+      },
+      "range": [
+        -7200,
+        7200
+      ],
+      "home": 0,
+      "follow": {
+        "joint": "stage_y",
+        "ratio": -14361.6,
+        "offset": 0
+      }
+    },
+    {
+      "name": "large_gear_z",
+      "parent": "base",
+      "child": "large_gear_z",
+      "type": "hinge",
+      "axis": [
+        0,
+        0.4103,
+        0.912
+      ],
+      "pos": {
+        "part": "large_gear_z",
+        "at": "center"
+      },
+      "range": [
+        -7200,
+        7200
+      ],
+      "home": 0,
+      "follow": {
+        "joint": "focus",
+        "ratio": 12566.4,
+        "offset": 0
+      }
+    },
+    {
+      "name": "small_gear_z",
+      "parent": "base",
+      "child": "small_gear_z",
+      "type": "hinge",
+      "axis": [
+        0,
+        0.4103,
+        0.912
+      ],
+      "pos": {
+        "part": "small_gear_z",
+        "at": "center"
+      },
+      "range": [
+        -7200,
+        7200
+      ],
+      "home": 0,
+      "follow": {
+        "joint": "focus",
+        "ratio": -25132.7,
+        "offset": 0
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "stage",
+      "label": {
+        "cs": "Stolek",
+        "en": "Stage"
+      }
+    },
+    {
+      "id": "focus",
+      "label": {
+        "cs": "Optika",
+        "en": "Optics"
+      }
+    }
+  ],
+  "view": {
+    "target": [
+      0,
+      0,
+      0.06
+    ],
+    "distance": 0.5,
+    "azimuth": 20,
+    "elevation": 22
+  },
+  "mesh": {
+    "faces": 3000,
+    "tol": 0.1,
+    "ang": 0.4
+  }
+}

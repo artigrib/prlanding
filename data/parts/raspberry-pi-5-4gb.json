@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "raspberry-pi-5-4gb",
+ "name": "Raspberry Pi 5, 4 GB RAM",
+ "name_cs": "Raspberry Pi 5, 4 GB RAM",
+ "specs": {},
+ "constraints": [],
+ "substitutes": [],
+ "sources": [
+  {
+   "id": "berrybase",
+   "supplier": "berrybase",
+   "label": "BerryBase – Raspberry Pi 5, 4GB RAM",
+   "url": "https://www.berrybase.de/en/raspberry-pi-5-4gb-ram",
+   "price": 127.9,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Available, 100+ pcs, 1–3 days",
+   "eta_days": [
+    3,
+    7
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-18",
+   "status": "verified",
+   "recommend": true,
+   "note": "LeKiwi BOM (2025) lists €57; RAM prices rose since.",
+   "note_cs": "BOM LeKiwi (2025) uvádí 57 €; ceny pamětí od té doby vzrostly."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lee-pump-lpma1250110l",
+ "name": "The Lee Company solenoid pump LPMA1250110L (10 µl per stroke)",
+ "name_cs": "Solenoidová pumpa The Lee Company LPMA1250110L (10 µl na zdvih)",
+ "specs": {
+  "type": "positive-displacement solenoid pump",
+  "dose": "10 µl"
+ },
+ "sources": [
+  {
+   "id": "leeco",
+   "supplier": "leeco",
+   "label": "The Lee Company (quote)",
+   "url": "https://www.theleeco.com/",
+   "price": 100,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    10,
+    40
+   ],
+   "checked": "2026-12-18",
+   "status": "estimate",
+   "recommend": true,
+   "note": "No public price: request a quote from Lee. 100 € per pump is our estimate (the authors give about $710 for the whole build).",
+   "note_cs": "Veřejná cena není: vyžádejte si nabídku od Lee. 100 € za pumpu je náš odhad (autoři uvádějí zhruba 710 $ za celou stavbu)."
+  }
+ ]
+}
