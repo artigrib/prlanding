@@ -507,7 +507,7 @@ function simCards(L) {
       : meta && meta.drive ? (en ? 'You drive it' : 'Řídíte ho')
       : (en ? 'Move its joints' : 'Hýbete klouby');
     const img = show ? `img/${id}_poster.jpg` : `img/${id}_white.jpg`;
-    return `<li><a class="hx-card" href="${href}" data-cta="pick-${id}"><span class="hx-card-img"><img src="${img}" width="1200" height="900" alt="" loading="lazy" decoding="async"></span>` +
+    return `<li><a class="hx-card" href="${href}" data-cta="pick-${id}"><span class="hx-card-img"><img src="${img}"${show ? '' : thumbSet(id, '', '(max-width:860px) 50vw, 25vw')} width="1200" height="900" alt="" loading="lazy" decoding="async"></span>` +
       `<span class="hx-card-b"><b>${esc(r.name)}</b><span>${esc(r.type)}${show ? (en ? ' · showcase' : ' · ukázka') : ''}</span></span><span class="hx-tag">${tag}</span></a></li>`;
   }).join('\n');
   return `<div class="hx-pick" id="roboti">
@@ -708,9 +708,15 @@ function kitsByLicence(L) {
   const kit = id => (L === 'en' ? `en/kit/${id}/` : `sada/${id}/`);
   return '<dl class="doc-lic">' + Object.keys(groups).map(hw => `<div><dt>${esc(hw)}</dt><dd>${groups[hw].map(r => `<a href="{root}${kit(r.id)}">${esc(r.name)}</a> <span class="muted">(${esc(r.author)})</span>`).join(', ')}</dd></div>`).join('') + '</dl>';
 }
+// small card images: img/s/<id>_white.jpg (600 px, tools/thumbs.mjs) next to the 1200 px render, so phones fetch ~4× fewer bytes
+function thumbSet(id, root, sizes) { return fs.existsSync(`img/s/${id}_white.jpg`) ? ` srcset="${root}img/s/${id}_white.jpg 600w, ${root}img/${id}_white.jpg 1200w" sizes="${sizes}"` : ''; }
+{
+  const miss = fs.readdirSync('img').filter(f => /_white\.jpg$/.test(f) && !fs.existsSync('img/s/' + f));
+  if (miss.length) throw new Error('img/s/: no small copy of ' + miss.join(', ') + ' — run node tools/thumbs.mjs');
+}
 function catalogBlock(L) {
   const D = W[L], kit = id => (L === 'en' ? `en/kit/${id}/` : `sada/${id}/`);
-  const html = D.PR_ROBOTS.map((r, i) => `<a class="card" href="{root}${kit(r.id)}"><div class="tile"><span class="tag${r.preparing ? ' tag-p' : ''}">${r.preparing ? 'Připravujeme' : 'Postavte si'}</span><img src="{root}img/${r.id}_white.jpg" alt="${esc(r.alt)}" loading="lazy" width="1200" height="900"></div>` +
+  const html = D.PR_ROBOTS.map((r, i) => `<a class="card" href="{root}${kit(r.id)}"><div class="tile"><span class="tag${r.preparing ? ' tag-p' : ''}">${r.preparing ? 'Připravujeme' : 'Postavte si'}</span><img src="{root}img/${r.id}_white.jpg"${thumbSet(r.id, '{root}', '(max-width:860px) 50vw, 33vw')} alt="${esc(r.alt)}" loading="lazy" width="1200" height="900"></div>` +
     `<span class="card-meta"><span class="mono" style="color:var(--ink)">${no(i)}</span><span class="mono">${esc(r.preparing ? 'Připravujeme' : r.level)}</span></span>` +
     `<span><h3>${esc(r.name)}</h3><span class="type">${esc(r.type)}</span></span><span class="spec1">${r.card.map(x => esc(x[1])).join(' · ')}</span>` +
     `<p class="desc">${esc(r.short)}</p><span class="go">Detail projektu <span aria-hidden="true">→</span></span></a>`).join('\n') + '\n' +
