@@ -80,9 +80,19 @@
 </div>
 <div style="display:flex;flex-direction:column;gap:12px">
 <p class="status" id="p-status"><i aria-hidden="true"></i><span>Nic neprodáváme · díly koupíte přímo u dodavatelů</span></p>
-<a class="btn btn-act" id="docs-cta" href="https://github.com/rodolfokeesey/Liquid-Handler/blob/main/Supporting_Documentation/assembly_guide.pdf" rel="noopener">Návod projektu ↗</a>
+<a class="btn btn-act" id="plan-cta" href="../../plan/sidekick/">Plán nákupu dílů <span aria-hidden="true">→</span></a>
+<p class="mono" style="margin:-4px 0 0">Co koupit u kterých dodavatelů a ceny s dopravou</p>
+<a class="sim-cta" id="sim-cta" href="../../sim/robot/?id=sidekick"><span><b>Vyzkoušejte v simulaci</b><small>Model s klouby v prohlížeči · zdarma</small></span><span aria-hidden="true">→</span></a>
 <a class="step-a" id="top-cta" href="#predobjednavka" style="gap:6px">Dejte mi vědět, až bude hotová sada <span aria-hidden="true">↓</span></a>
 </div>
+<section class="pipe" id="pipeline" data-testid="kit-pipeline" data-sim="S1" data-stale-days="30" aria-labelledby="pipe-h">
+<h2 class="mono pipe-h" id="pipe-h">Stav projektu</h2>
+<dl class="pipe-l">
+<div data-k="sim"><dt>Simulace</dt><dd><b>Kinematika</b> (S1): klouby, pohyb a jejich rozsahy · <a href="../../sim/robot/?id=sidekick" data-pipe="sim">Otevřít <span aria-hidden="true">→</span></a></dd></div>
+<div data-k="plan"><dt>Plán nákupu</dt><dd><b>525–596 €</b> s dopravou · díly tisknete sami · <a href="../../plan/sidekick/" data-pipe="plan">Otevřít plán <span aria-hidden="true">→</span></a></dd></div>
+<div data-k="fresh" data-checked="2026-11-07"><dt>Ověření cen</dt><dd><b><time datetime="2026-11-07">7. 11. 2026</time> – <time datetime="2026-12-18">18. 12. 2026</time></b><span class="pipe-age" data-checked="2026-11-07"></span><br><span class="muted">4 z 9 položek má cenu ověřenou přímo u dodavatele.</span><span class="pipe-stale" hidden><br>Ceny starší než 30 dní se mohly změnit, před nákupem je zkontrolujte u dodavatele.</span></dd></div>
+</dl>
+</section>
 </div>
 </div>
 <nav class="jump" aria-label="Obsah stránky">
@@ -96,6 +106,7 @@
 <div class="g" style="margin-top:24px"><div class="a1 hide-s"></div><div class="a4">
 <ol class="box" id="box"><li><span class="n">01</span><span>Tištěné díly podle STL projektu</span><span class="q">1 sada</span><span class="t">Tisk</span></li><li><span class="n">02</span><span>Pumpa The Lee Company LPMA1250110L (10 µl)</span><span class="q">4×</span><span class="t">Hardware</span></li><li><span class="n">03</span><span>Plochý krokový motor NEMA 17, 0,9°</span><span class="q">2×</span><span class="t">Hardware</span></li><li><span class="n">04</span><span>Driver krokového motoru TMC2209</span><span class="q">2×</span><span class="t">Hardware</span></li><li><span class="n">05</span><span>Raspberry Pi Pico</span><span class="q">1×</span><span class="t">Hardware</span></li><li><span class="n">06</span><span>Darlingtonovo pole ULN2803A</span><span class="q">1×</span><span class="t">Hardware</span></li><li><span class="n">07</span><span>Deska plošných spojů Sidekick (výroba podle souborů projektu)</span><span class="q">1×</span><span class="t">Hardware</span></li><li><span class="n">08</span><span>Ložisko 623-2Z (3 × 10 × 4 mm)</span><span class="q">3×</span><span class="t">Hardware</span></li><li><span class="n">09</span><span>Koncový spínač</span><span class="q">2×</span><span class="t">Hardware</span></li><li><span class="n">10</span><span>Tlačítko</span><span class="q">1×</span><span class="t">Hardware</span></li><li><span class="n">11</span><span>Zdroj 12 V</span><span class="q">1×</span><span class="t">Hardware</span></li><li><span class="n">12</span><span>PTFE hadičky 1/16″ a 1/8″</span><span class="q">1 sada</span><span class="t">Hardware</span></li><li><span class="n">13</span><span>Šrouby M2–M4</span><span class="q">1 sada</span><span class="t">Hardware</span></li><li><span class="n">14</span><span>Filament PETG</span><span class="q">1 kg</span><span class="t">Hardware</span></li><li><span class="n">15</span><span>Spojovací materiál podle návodu projektu</span><span class="q">—</span><span class="t">Hardware</span></li></ol>
 <p class="mono" id="box-note" style="margin:16px 0 0">Položky dle kusovníku projektu; přesné počty a varianty ověřte v jeho dokumentaci.</p>
+<p style="margin:16px 0 0"><a class="step-a" href="../../plan/sidekick/" id="box-plan">Plán nákupu: kde koupit, za kolik a na co si dát pozor</a></p>
 </div></div>
 </details>
 </section>
@@ -219,7 +230,7 @@
 
 <aside class="sbar" id="sbar" aria-label="Další krok" aria-hidden="true">
 <div style="min-width:0"><b id="sb-name"></b><span id="sb-sum"></span></div>
-<a class="btn btn-act" href="https://github.com/rodolfokeesey/Liquid-Handler/blob/main/Supporting_Documentation/assembly_guide.pdf" rel="noopener" tabindex="-1">Návod projektu ↗</a>
+<a class="btn btn-act" href="../../plan/sidekick/" tabindex="-1">Plán nákupu dílů</a>
 </aside>
 
 <script src="../../assets/config.js"></script>

@@ -15,7 +15,28 @@ window.PR_ROBOTS = []; // @robots: replaced by tools/build.mjs with data/robots/
 // re-measure when sim/** changes.
 window.PR_SIMS = {
   arena: { path: 'sim/arena/', robotParam: true, colorParam: true, label: 'Vyzkoušejte v aréně', note: 'Hra v prohlížeči · zdarma · ≈\u00A03,5\u00A0MB' },
-  so101: { path: 'sim/so101/', label: 'Vyzkoušejte v simulaci', note: 'Simulace v prohlížeči · zdarma · ≈\u00A08,4\u00A0MB' }
+  so101: { path: 'sim/so101/', label: 'Vyzkoušejte v simulaci', note: 'Simulace v prohlížeči · zdarma · ≈\u00A08,4\u00A0MB' },
+  // the shared engine (sim/core) for every model of sim/models/<id>/. Robots get r.sim = 'robot' and r.simLevel from
+  // the pipeline status (tools/pipeline.mjs simStatus) when tools/build.mjs generates data.js: no hand-kept list.
+  robot: { path: 'sim/robot/', idParam: true, label: 'Vyzkoušejte v simulaci', note: 'Model s klouby v prohlížeči · zdarma' }
+};
+// What each simulation level means (docs/pipeline/PLAN.md 3.3): [name, detail], shown on kit pages.
+window.PR_SIM_LEVELS = {
+  S0: ['3D náhled', 'model bez kloubů'],
+  S1: ['Kinematika', 'klouby, pohyb a jejich rozsahy'],
+  S2: ['Fyzika', 'motory, kontakty a ovládání'],
+  S3: ['Úkoly', 'mise a záznam ukázek pro LeRobot'],
+  arena: ['Aréna', 'bojová hra pro roboty do 150 g']
+};
+// Link to a robot's simulation (r.sim = a PR_SIMS key) from the site root; same rule in app.js and tools/build.mjs.
+window.PR_SIM_HREF = function (r, color, lang) {
+  var S = window.PR_SIMS[r.sim], q = [];
+  if (!S) return null;
+  if (S.idParam) q.push('id=' + r.id);
+  if (S.robotParam) q.push('robot=' + r.id);
+  if (S.colorParam && color) q.push('color=' + color);
+  if (lang === 'en') q.push('lang=en');
+  return S.path + (q.length ? '?' + q.join('&') : '');
 };
 // Robot without its own software (RC-controlled); same test in app.js and tools/build.mjs.
 window.PR_NO_SW = function (r) { return !r.sw || String(r.sw).trim() === '—'; };

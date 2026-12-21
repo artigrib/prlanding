@@ -166,17 +166,19 @@
      selection; an old shared link /?typ=… goes to the full catalogue with that filter ---------- */
   if (page === 'home' && qs('typ')) location.replace(ROOT + (document.documentElement.lang === 'en' ? 'en/catalogue/' : 'katalog/') + '?typ=' + encodeURIComponent(qs('typ')) + '#katalog');
   if ($('#filters') && $('#cards')) {
-    var FILTERS = [['all', 'Vše'], ['arm', 'Ruce a dlaně'], ['mobile', 'Mobilní'], ['legged', 'Kráčející'], ['desk', 'Stolní'], ['combat', 'Bojoví roboti'], ['lab', 'Laboratoř']];
+    // 'sim' = has a browser simulation (r.sim, set from the pipeline status by tools/build.mjs); the rest are categories
+    var FILTERS = [['all', 'Vše'], ['sim', 'Se simulací'], ['arm', 'Ruce a dlaně'], ['mobile', 'Mobilní'], ['legged', 'Kráčející'], ['desk', 'Stolní'], ['combat', 'Bojoví roboti'], ['lab', 'Laboratoř']];
+    function inFilter(r, f) { return f === 'all' || (f === 'sim' ? !!r.sim : r.cat === f); }
     var filter = qs('typ'); if (!FILTERS.some(function (f) { return f[0] === filter; })) filter = 'all';
     function renderFilters() {
       $('#filters').innerHTML = FILTERS.map(function (f) {
-        var n = f[0] === 'all' ? R.length : R.filter(function (r) { return r.cat === f[0]; }).length;
+        var n = R.filter(function (r) { return inFilter(r, f[0]); }).length;
         if (!n) return '';
         return '<button type="button" class="filter" data-f="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '"><i aria-hidden="true"></i>' + f[1] + '<small>' + n + '</small></button>';
       }).join('');
     }
     function renderCards() {
-      var list = R.filter(function (r) { return filter === 'all' || r.cat === filter; });
+      var list = R.filter(function (r) { return inFilter(r, filter); });
       $('#count').textContent = list.length + (list.length === 1 ? ' sada' : list.length < 5 ? ' sady' : ' sad');
       $('#cards').innerHTML = list.map(function (r) {
         return '<a class="card" href="' + href(r.id) + '">' + tile(r, 'white', '<span class="tag' + (r.preparing ? ' tag-p' : '') + '">' + status(r) + '</span>') +
@@ -186,7 +188,7 @@
           '<p class="desc">' + esc(r.short) + '</p>' +
           '<dl class="dl2">' + r.card.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl>' +
           '<span class="go">Detail projektu <span aria-hidden="true">→</span></span></a>';
-      }).join('') + (window.PR_SHOWCASE || []).filter(function (r) { return filter === 'all' || r.cat === filter; }).map(showCard).join('');
+      }).join('') + (window.PR_SHOWCASE || []).filter(function (r) { return inFilter(r, filter); }).map(showCard).join('');
     }
     // showcases: open projects we present but do not sell; the card opens the simulation (no kit page, no order form)
     function showCard(r) {
@@ -346,10 +348,16 @@
     /* browser demo (sim/arena): prerendered by tools/build.mjs; the chosen colour follows the visitor where the sim reads ?color= */
     var SIM = r.sim && (window.PR_SIMS || {})[r.sim], simA = $('#sim-cta'), colorChosen = !!qs('color');
     function simHref() {
-      var q = [];
-      if (SIM.robotParam) q.push('robot=' + r.id);
-      if (SIM.colorParam && !r.preparing && colorChosen) q.push('color=' + st.color);
-      return ROOT + SIM.path + (q.length ? '?' + q.join('&') : '');
+      return ROOT + window.PR_SIM_HREF(r, !r.preparing && colorChosen ? st.color : null, document.documentElement.lang === 'en' ? 'en' : null);
+    }
+    /* pipeline block (prerendered by tools/build.mjs): the age of the oldest price check depends on today's date */
+    var pipe = $('#pipeline'), age = pipe && pipe.querySelector('.pipe-age[data-checked]');
+    if (age) {
+      var days = Math.floor((Date.now() - Date.parse(age.getAttribute('data-checked') + 'T00:00:00Z')) / 864e5), en = document.documentElement.lang === 'en';
+      if (days >= 0) {
+        age.textContent = en ? ' · oldest ' + days + (days === 1 ? ' day' : ' days') + ' ago' : ' · nejstarší před ' + days + (days === 1 ? ' dnem' : ' dny');
+        if (days > (+pipe.getAttribute('data-stale-days') || 30)) { pipe.querySelector('[data-k="fresh"]').classList.add('stale'); pipe.querySelector('.pipe-stale').hidden = false; }
+      }
     }
     if (SIM && !simA) {
       simA = document.createElement('a'); simA.className = 'sim-cta'; simA.id = 'sim-cta';

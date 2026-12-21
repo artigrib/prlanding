@@ -17,7 +17,7 @@ const CS = load('cs'), EN = load('en');
 const cs = CS.PR_ROBOTS.find((x) => x.id === 'openflexure'), en = EN.PR_ROBOTS.find((x) => x.id === 'openflexure');
 
 test('OpenFlexure is a lab kit with model, renders, copyleft licence and translated copy', () => {
-  assert.ok(cs && en); assert.equal(cs.cat, 'lab'); assert.ok(!cs.sim, 'no simulation');
+  assert.ok(cs && en); assert.equal(cs.cat, 'lab'); assert.ok(!cs.sim || cs.sim === 'robot', 'only the shared-engine model (sim/robot), no game sim');
   assert.ok(cs.glb && exists('models/openflexure.glb'));
   assert.ok(fs.statSync(new URL('../models/openflexure.glb', import.meta.url)).size < 600 * 1024, 'GLB under 600 KB');
   for (const c of CS.PR_COLORS) assert.ok(exists(`img/openflexure_${c.id}.jpg`), c.id);

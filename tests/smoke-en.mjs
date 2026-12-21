@@ -243,6 +243,19 @@ await check('en kit so101 links the buying plan', '/en/kit/so101/', async (p, e)
   if (!/What you’ll need/.test(await p.locator('#obsah summary').innerText()) || !/en\/plan\/so101\/$/.test(await p.locator('#box-plan').getAttribute('href') || '')) e.push('what-you-need section / plan link');
   if (/We print|pre-order/i.test(home)) e.push('home still claims we print / take pre-orders');
 });
+await check('en kit lekiwi: pipeline block in English', '/en/kit/lekiwi/', async (p, e) => {
+  const b = p.locator('[data-testid="kit-pipeline"]');
+  if ((await b.locator('dt').allInnerTexts()).join('|') !== 'Simulation|Purchase plan|Prices checked') e.push('rows');
+  const url = async k => { const u = new URL(await b.locator(`[data-pipe="${k}"]`).evaluate(a => a.href)); return u.pathname + u.search; };
+  if (await url('sim') !== '/sim/robot/?id=lekiwi&lang=en') e.push('sim link: ' + await url('sim'));
+  if (await url('plan') !== '/en/plan/lekiwi/') e.push('plan link: ' + await url('plan'));
+  if (!/oldest \d+ days? ago/.test(await b.locator('.pipe-age').innerText())) e.push('age: ' + await b.locator('.pipe-age').innerText());
+  await noCzech(p, e);
+});
+await check('en catalogue: with simulation filter', '/en/catalogue/?typ=sim', async (p, e) => {
+  await p.waitForSelector('#filters .filter[data-f="sim"]');
+  if (!/With simulation/.test(await p.locator('#filters .filter[data-f="sim"]').innerText())) e.push('filter label');
+});
 await check('en for-schools pilot form messages are English', '/en/for-schools/', async (p, e) => {
   await p.locator('#pilot-form [name=email]').fill('teacher@example.com');
   await p.locator('#pilot-form button[type=submit]').click(); await p.waitForTimeout(300);

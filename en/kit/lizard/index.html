@@ -80,9 +80,19 @@
 </div>
 <div style="display:flex;flex-direction:column;gap:12px">
 <p class="status" id="p-status"><i aria-hidden="true"></i><span>We sell nothing · you buy the parts directly from suppliers</span></p>
-<a class="btn btn-act" id="docs-cta" href="https://www.instructables.com/Lizard-3D-Printed-RC-Race-Car/" rel="noopener">Project guide ↗</a>
+<a class="btn btn-act" id="plan-cta" href="../../../en/plan/lizard/">Parts buying plan <span aria-hidden="true">→</span></a>
+<p class="mono" style="margin:-4px 0 0">What to buy from which supplier and prices with shipping</p>
+<a class="sim-cta" id="sim-cta" href="../../../sim/robot/?id=lizard&lang=en"><span><b>Try it in the simulator</b><small>Jointed model in your browser · free</small></span><span aria-hidden="true">→</span></a>
 <a class="step-a" id="top-cta" href="#predobjednavka" style="gap:6px">Let me know when a ready-made kit is available <span aria-hidden="true">↓</span></a>
 </div>
+<section class="pipe" id="pipeline" data-testid="kit-pipeline" data-sim="S2" data-stale-days="30" aria-labelledby="pipe-h">
+<h2 class="mono pipe-h" id="pipe-h">Project status</h2>
+<dl class="pipe-l">
+<div data-k="sim"><dt>Simulation</dt><dd><b>Physics</b> (S2): motors, contacts and controls · <a href="../../../sim/robot/?id=lizard&lang=en" data-pipe="sim">Open <span aria-hidden="true">→</span></a></dd></div>
+<div data-k="plan"><dt>Purchase plan</dt><dd><b>765–823 €</b> with shipping · parts printed yourself · <a href="../../../en/plan/lizard/" data-pipe="plan">Open the plan <span aria-hidden="true">→</span></a></dd></div>
+<div data-k="fresh" data-checked="2026-11-02"><dt>Prices checked</dt><dd><b><time datetime="2026-11-02">2 Nov 2026</time> – <time datetime="2026-12-21">21 Dec 2026</time></b><span class="pipe-age" data-checked="2026-11-02"></span><br><span class="muted">10 of 16 items have a price checked directly with the supplier.</span><span class="pipe-stale" hidden><br>Prices older than 30 days may have changed; check them with the supplier before you buy.</span></dd></div>
+</dl>
+</section>
 </div>
 </div>
 <nav class="jump" aria-label="On this page">
@@ -96,6 +106,7 @@
 <div class="g" style="margin-top:24px"><div class="a1 hide-s"></div><div class="a4">
 <ol class="box" id="box"><li><span class="n">01</span><span>Printed parts from the project’s STL files</span><span class="q">1 set</span><span class="t">Print</span></li><li><span class="n">02</span><span>775 motor, 12 V, 150 W</span><span class="q">1×</span><span class="t">Hardware</span></li><li><span class="n">03</span><span>Motor cooler 40–45 mm</span><span class="q">1×</span><span class="t">Hardware</span></li><li><span class="n">04</span><span>Cytron MD20A motor driver</span><span class="q">1×</span><span class="t">Hardware</span></li><li><span class="n">05</span><span>Graupner DES 708 BB MG servo + Tamiya servo saver</span><span class="q">1×</span><span class="t">Hardware</span></li><li><span class="n">06</span><span>Carson 1:8 buggy wheels</span><span class="q">2 sets</span><span class="t">Hardware</span></li><li><span class="n">07</span><span>3S LiPo battery 5000 mAh (car)</span><span class="q">1×</span><span class="t">Hardware</span></li><li><span class="n">08</span><span>NiMH AA cells (transmitter)</span><span class="q">6×</span><span class="t">Hardware</span></li><li><span class="n">09</span><span>ESP32 with external antenna</span><span class="q">2×</span><span class="t">Hardware</span></li><li><span class="n">10</span><span>Car and transmitter circuit boards (Gerbers in the repo)</span><span class="q">2×</span><span class="t">Hardware</span></li><li><span class="n">11</span><span>50 mm 12 V fan</span><span class="q">2×</span><span class="t">Hardware</span></li><li><span class="n">12</span><span>Bearings (683ZZ, 6802ZZ, 6804ZZ, 608ZZ, 605ZZ, MR85ZZ, sleeve)</span><span class="q">per BOM</span><span class="t">Hardware</span></li><li><span class="n">13</span><span>M3 screws, nuts, threaded inserts</span><span class="q">per BOM</span><span class="t">Hardware</span></li><li><span class="n">14</span><span>PETG + TPU filament</span><span class="q">≈ 3 kg + 0.75 kg</span><span class="t">Hardware</span></li><li><span class="n">15</span><span>Fasteners per the project guide</span><span class="q">—</span><span class="t">Hardware</span></li></ol>
 <p class="mono" id="box-note" style="margin:16px 0 0">Items per the project’s bill of materials; check exact quantities and variants in its documentation.</p>
+<p style="margin:16px 0 0"><a class="step-a" href="../../../en/plan/lizard/" id="box-plan">Buying plan: where to buy, what it costs and what to watch for</a></p>
 </div></div>
 </details>
 </section>
@@ -219,7 +230,7 @@
 
 <aside class="sbar" id="sbar" aria-label="Next step" aria-hidden="true">
 <div style="min-width:0"><b id="sb-name"></b><span id="sb-sum"></span></div>
-<a class="btn btn-act" href="https://www.instructables.com/Lizard-3D-Printed-RC-Race-Car/" rel="noopener" tabindex="-1">Project guide ↗</a>
+<a class="btn btn-act" href="../../../en/plan/lizard/" tabindex="-1">Parts buying plan</a>
 </aside>
 
 <script src="../../../assets/config.js"></script>
