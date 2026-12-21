@@ -1,6 +1,7 @@
 {
   "id": "parol6",
-  "level": "S2",
+  "level": "S3",
+  "page": "/sim/tasks/?id=parol6",
   "name": {
     "cs": "PAROL6",
     "en": "PAROL6"
@@ -120,5 +121,32 @@
   ],
   "mesh": {
     "faces": 6000
+  },
+  "tasks": {
+    "missions": [
+      "reach",
+      "push"
+    ],
+    "tips": [
+      {
+        "body": "L6",
+        "pos": [
+          0.0,
+          0.0111,
+          -0.0021
+        ]
+      }
+    ],
+    "lerobot": {
+      "robot_type": "parol6",
+      "joints": {
+        "joint1": "joint1",
+        "joint2": "joint2",
+        "joint3": "joint3",
+        "joint4": "joint4",
+        "joint5": "joint5",
+        "joint6": "joint6"
+      }
+    }
   }
 }

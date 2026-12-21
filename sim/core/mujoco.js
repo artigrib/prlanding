@@ -45,10 +45,23 @@ export async function mountModel(mj, meta, base, opts = {}) {
   };
   mj.FS.mkdir(dir);
   for (const [p, b] of files) { mkdirs(p); mj.FS.writeFile(dir + '/' + p, b); }
-  const model = mj.MjModel.from_xml_path(dir + '/' + meta.model);
+  let model;
+  try { model = mj.MjModel.from_xml_path(dir + '/' + meta.model); } finally { removeTree(mj.FS, dir); }   // compiled: the files are in the model
   const data = new mj.MjData(model);
   resetPose(mj, model, data, meta);
   return { model, data, dir };
+}
+
+/** Delete a folder of MuJoCo's virtual FS (the mounted model files would otherwise stay in wasm memory). */
+function removeTree(FS, dir) {
+  try {
+    for (const n of FS.readdir(dir)) {
+      if (n === '.' || n === '..') continue;
+      const p = dir + '/' + n;
+      if (FS.isDir(FS.stat(p).mode)) removeTree(FS, p); else FS.unlink(p);
+    }
+    FS.rmdir(dir);
+  } catch (e) { /* best effort */ }
 }
 
 /** Start pose: the meta keyframe if any, else qpos0. */

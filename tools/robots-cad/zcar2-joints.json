@@ -1,6 +1,7 @@
 {
  "id": "zcar2",
- "level": "S2",
+ "level": "S3",
+ "page": "/sim/tasks/?id=zcar2",
  "name": {
   "cs": "zcar2",
   "en": "zcar2"
@@ -233,5 +234,23 @@
   "azimuth": 135,
   "elevation": 25,
   "follow": "chassis"
+ },
+ "tasks": {
+  "missions": [
+   "drive"
+  ],
+  "lerobot": {
+   "robot_type": "zcar2",
+   "joints": {},
+   "base": {
+    "x": 0.69,
+    "y": 0,
+    "theta": 185,
+    "forward": [
+     0,
+     1
+    ]
+   }
+  }
  }
 }

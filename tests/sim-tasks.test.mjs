@@ -6,16 +6,19 @@ import assert from 'node:assert/strict';
 import { validateMeta, checkModel } from '../sim/core/meta.js';
 import { Joints } from '../sim/core/joints.js';
 import { Drive } from '../sim/core/drive.js';
-import { mountModel, MODELS_DIR } from '../sim/core/mujoco.js';
+import { mountModel, loadMujoco, MODELS_DIR } from '../sim/core/mujoco.js';
 import { taskXml, taskReader, workspace, Mission, Recorder, rootBody, MISSIONS, CUBE } from '../sim/core/tasks.js';
 import { buildDataset, specFromMeta, parseDemo, toUnit, BASE_NAMES } from '../sim/core/lerobot.js';
-import { metaOf, modelIds, mujoco, read } from './sim-node.mjs';
+import { metaOf, modelIds, read } from './sim-node.mjs';
 
 const WITH_TASKS = modelIds().filter((id) => metaOf(id).tasks);
 const FIRST_ARMS = ['koch', 'lekiwi', 'so102', 'xle'];   // wave 4, first group (pipeline/PLAN.md 3.3)
 
+// one MuJoCo instance per robot: a wasm heap that has compiled a dozen big models in a row runs out of memory
+const instances = new Map();
+const mujocoFor = (id) => { if (!instances.has(id)) { instances.clear(); instances.set(id, loadMujoco({ read })); } return instances.get(id); };
 async function loadTask(id) {
-  const mj = await mujoco(), meta = metaOf(id), base = new URL(id + '/meta.json', MODELS_DIR);
+  const mj = await mujocoFor(id), meta = metaOf(id), base = new URL(id + '/meta.json', MODELS_DIR);
   const { model: m, data: d } = await mountModel(mj, meta, base, { read: taskReader(read, meta, new URL(meta.files[meta.model], base)) });
   const J = new Joints(mj, m, d, meta), drive = meta.drive ? new Drive(mj, m, d, meta.drive) : null;
   return { mj, meta, m, d, J, drive, ws: workspace(mj, m, d, meta), free: () => { m.delete(); d.delete(); } };
@@ -29,8 +32,10 @@ function rampTo(J, q, ms, sec = 2) {
   run(J, sec, (dt) => { t += dt; const f = Math.min(1, t / sec); goals.forEach(([i, v], k) => J.set(i, from[k] + (v - from[k]) * f)); ms && ms.update(dt); });
 }
 
-test('the first group of wave 4 has tasks: koch, lekiwi, so102, xle', () => {
-  for (const id of FIRST_ARMS) assert.ok(WITH_TASKS.includes(id), id);
+// wave 4, second group: the other arms with a model and the wheeled robots (docs/pipeline/sim-tasks.md lists who waits and why)
+const SECOND = ['parol6', 'thor', 'orca', 'exomy', 'lizard', 'osr', 'rc128', 'zcar2'];
+test('wave 4 robots have tasks', () => {
+  for (const id of [...FIRST_ARMS, ...SECOND]) assert.ok(WITH_TASKS.includes(id), id);
 });
 
 for (const id of WITH_TASKS) {
@@ -56,7 +61,7 @@ for (const id of WITH_TASKS) {
 
   test(`${id}: missions are seeded, complete and solvable`, async () => {
     const L = await loadTask(id), { mj, m, d, J, meta, ws } = L;
-    assert.ok(ws.points.length > 100, 'workspace too small: ' + ws.points.length);
+    if ((meta.tasks.tips || []).length) assert.ok(ws.points.length > 100, 'workspace too small: ' + ws.points.length);
     for (const kind of meta.tasks.missions) {
       for (const seed of [1, 2, 3]) {
         const a = new Mission({ mj, m, d, meta, ws }, kind, seed).start(), b = new Mission({ mj, m, d, meta, ws }, kind, seed).start();
@@ -174,6 +179,10 @@ test('tasks contract: errors are reported', () => {
   assert.ok(v({ tasks: { ...base.tasks, lerobot: { robot_type: 'koch_follower', joints: { nope: 'x' } } } }).some((e) => /not a panel joint/.test(e)));
   assert.ok(v({ tasks: { ...base.tasks, lerobot: { ...base.tasks.lerobot, base: { x: 1, y: 1, theta: 1 } } } }).some((e) => /needs a drive block/.test(e)));
   assert.ok(v({ tasks: { ...base.tasks, cube: 0.5 } }).some((e) => /cube/.test(e)));
+  assert.ok(v({ tasks: { ...base.tasks, lerobot: { ...base.tasks.lerobot, joints: {} } } }).some((e) => /only with base/.test(e)));
+  const car = metaOf('zcar2');
+  assert.deepEqual(validateMeta(car, 'zcar2'), []);
+  assert.ok(validateMeta({ ...car, tasks: { ...car.tasks, lerobot: { ...car.tasks.lerobot, base: { ...car.tasks.lerobot.base, forward: [0, 0] } } } }, 'zcar2').some((e) => /forward/.test(e)));
 });
 
 test('taskXml appends the cube to the worldbody and to every keyframe', () => {

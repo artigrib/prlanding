@@ -1,11 +1,12 @@
 {
   "id": "parol6",
   "version": 1,
-  "level": "S2",
+  "level": "S3",
   "name": {
     "cs": "PAROL6",
     "en": "PAROL6"
   },
+  "page": "/sim/tasks/?id=parol6",
   "model": "robot.xml",
   "files": {
     "robot.xml": "robot.xml",
@@ -93,6 +94,33 @@
   "render": {
     "materials": {
       "print": "#F2F2EE"
+    }
+  },
+  "tasks": {
+    "missions": [
+      "reach",
+      "push"
+    ],
+    "tips": [
+      {
+        "body": "L6",
+        "pos": [
+          0.0,
+          0.0111,
+          -0.0021
+        ]
+      }
+    ],
+    "lerobot": {
+      "robot_type": "parol6",
+      "joints": {
+        "joint1": "joint1",
+        "joint2": "joint2",
+        "joint3": "joint3",
+        "joint4": "joint4",
+        "joint5": "joint5",
+        "joint6": "joint6"
+      }
     }
   },
   "source": {

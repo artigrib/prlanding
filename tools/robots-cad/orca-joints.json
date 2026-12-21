@@ -1,6 +1,7 @@
 {
   "id": "orca",
-  "level": "S2",
+  "level": "S3",
+  "page": "/sim/tasks/?id=orca",
   "name": {
     "cs": "ORCA Hand",
     "en": "ORCA Hand"
@@ -242,5 +243,74 @@
         "en": "Little finger, middle joint"
       }
     }
-  ]
+  ],
+  "tasks": {
+    "missions": [
+      "reach"
+    ],
+    "tips": [
+      {
+        "body": "right_thumb_dp",
+        "pos": [
+          0.0036,
+          -0.0026,
+          0.0238
+        ]
+      },
+      {
+        "body": "right_index_dp",
+        "pos": [
+          -0.0041,
+          -0.0019,
+          0.039
+        ]
+      },
+      {
+        "body": "right_middle_dp",
+        "pos": [
+          -0.0044,
+          0.0016,
+          0.0391
+        ]
+      },
+      {
+        "body": "right_ring_dp",
+        "pos": [
+          -0.0044,
+          0.0016,
+          0.0391
+        ]
+      },
+      {
+        "body": "right_pinky_dp",
+        "pos": [
+          -0.005,
+          -0.0007,
+          0.0324
+        ]
+      }
+    ],
+    "lerobot": {
+      "robot_type": "orca_hand",
+      "joints": {
+        "right_wrist": "right_wrist",
+        "right_thumb_cmc": "right_thumb_cmc",
+        "right_thumb_abd": "right_thumb_abd",
+        "right_thumb_mcp": "right_thumb_mcp",
+        "right_thumb_dip": "right_thumb_dip",
+        "right_index_abd": "right_index_abd",
+        "right_index_mcp": "right_index_mcp",
+        "right_index_pip": "right_index_pip",
+        "right_middle_abd": "right_middle_abd",
+        "right_middle_mcp": "right_middle_mcp",
+        "right_middle_pip": "right_middle_pip",
+        "right_ring_abd": "right_ring_abd",
+        "right_ring_mcp": "right_ring_mcp",
+        "right_ring_pip": "right_ring_pip",
+        "right_pinky_abd": "right_pinky_abd",
+        "right_pinky_mcp": "right_pinky_mcp",
+        "right_pinky_pip": "right_pinky_pip"
+      }
+    }
+  }
 }

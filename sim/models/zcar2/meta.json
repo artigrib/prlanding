@@ -1,11 +1,12 @@
 {
   "id": "zcar2",
   "version": 1,
-  "level": "S2",
+  "level": "S3",
   "name": {
     "cs": "zcar2",
     "en": "zcar2"
   },
+  "page": "/sim/tasks/?id=zcar2",
   "model": "robot.xml",
   "files": {
     "robot.xml": "robot.xml",
@@ -50,6 +51,24 @@
   "render": {
     "materials": {
       "print": "#F2F2EE"
+    }
+  },
+  "tasks": {
+    "missions": [
+      "drive"
+    ],
+    "lerobot": {
+      "robot_type": "zcar2",
+      "joints": {},
+      "base": {
+        "x": 0.69,
+        "y": 0,
+        "theta": 185,
+        "forward": [
+          0,
+          1
+        ]
+      }
     }
   },
   "source": {

@@ -71,7 +71,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S2"
+      "sim": "S3"
     },
     "exomy": {
       "card": true,
@@ -79,7 +79,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S2"
+      "sim": "S3"
     },
     "so102": {
       "card": true,
@@ -103,7 +103,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S2"
+      "sim": "S3"
     },
     "bhl": {
       "card": true,
@@ -119,7 +119,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S2"
+      "sim": "S3"
     },
     "stackchan": {
       "card": true,
@@ -151,7 +151,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S2"
+      "sim": "S3"
     },
     "sesame": {
       "card": true,
@@ -199,7 +199,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S2"
+      "sim": "S3"
     },
     "zcar2": {
       "card": true,
@@ -207,7 +207,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S2"
+      "sim": "S3"
     },
     "lizard": {
       "card": true,
@@ -215,7 +215,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S2"
+      "sim": "S3"
     },
     "openflexure": {
       "card": true,

@@ -1,6 +1,7 @@
 {
  "id": "rc128",
- "level": "S2",
+ "level": "S3",
+ "page": "/sim/tasks/?id=rc128",
  "name": {
   "cs": "Open 1:28 RC car",
   "en": "Open 1:28 RC car"
@@ -550,5 +551,19 @@
   "azimuth": 135,
   "elevation": 25,
   "follow": "chassis"
+ },
+ "tasks": {
+  "missions": [
+   "drive"
+  ],
+  "lerobot": {
+   "robot_type": "rc128",
+   "joints": {},
+   "base": {
+    "x": 0.63,
+    "y": 0,
+    "theta": 142
+   }
+  }
  }
 }

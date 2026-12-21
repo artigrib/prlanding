@@ -166,7 +166,7 @@ export function validateMeta(meta, folder) {
         extra(lr, ['robot_type', 'joints', 'base'], 'tasks.lerobot');
         if (!(isStr(lr.robot_type) && /^[a-z0-9_]+$/.test(lr.robot_type))) err.push('tasks.lerobot.robot_type: LeRobot robot name');
         const names = new Set((meta.joints || []).map((j) => j && j.name));
-        if (!isObj(lr.joints) || !Object.keys(lr.joints).length) err.push('tasks.lerobot.joints: {MJCF joint: LeRobot motor}');
+        if (!isObj(lr.joints) || (!Object.keys(lr.joints).length && !lr.base)) err.push('tasks.lerobot.joints: {MJCF joint: LeRobot motor} (may be empty only with base)');
         else {
           const motors = Object.values(lr.joints);
           for (const [j, mo] of Object.entries(lr.joints)) {
@@ -177,7 +177,12 @@ export function validateMeta(meta, folder) {
         }
         if (lr.base !== undefined) {
           if (!meta.drive) err.push('tasks.lerobot.base needs a drive block');
-          if (!(isObj(lr.base) && ['x', 'y', 'theta'].every((k) => isNum(lr.base[k]) && lr.base[k] >= 0) && Object.keys(lr.base).length === 3)) err.push('tasks.lerobot.base: {x, y (m/s), theta (deg/s)} >= 0');
+          if (!(isObj(lr.base) && ['x', 'y', 'theta'].every((k) => isNum(lr.base[k]) && lr.base[k] >= 0))) err.push('tasks.lerobot.base: {x, y (m/s), theta (deg/s)} >= 0');
+          else {
+            extra(lr.base, ['x', 'y', 'theta', 'forward'], 'tasks.lerobot.base');
+            const f = lr.base.forward;
+            if (f !== undefined && !(Array.isArray(f) && f.length === 2 && f.every(isNum) && Math.hypot(...f) > 0)) err.push('tasks.lerobot.base.forward: [x, y] heading in the body frame, not zero');
+          }
         }
       }
     }
