@@ -129,6 +129,6 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
 - `sim/robot/app.js`: test hook `state().detailed`. New `tests/sim-visual.test.mjs`, `tests/sim-glb.mjs`.
 - Bipeds (duck, bhl): a change to `robot.xml` that keeps mesh names needs nothing new here; keep `render.visual`
   in `meta.json` when editing it by hand.
-- Load speed: `visual.glb` loads beside the MuJoCo wasm (median about 0.4 MB, largest 1.4 MB for bhl).
+- Load speed: `visual.glb` loads beside the MuJoCo wasm (0.4 MB on average, largest 1.4 MB for bhl).
 - Found on the way, not changed: the physics budget dropped whole pieces from some `.msh` (koch `upper_arm_servo`: one of
   two servos; sesame `hip_*_servo`; bhl `arm_*_elbow_roll_print`: the lowest 5 cm). They matter for contacts only.
