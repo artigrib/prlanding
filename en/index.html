@@ -29,6 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/i18n.css">
+<link rel="stylesheet" href="../assets/home.css">
 <link rel="preload" as="image" href="../assets/media/so101-poster.jpg" fetchpriority="high">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"printedrobotics.cz","url":"https://printedrobotics.cz/",
@@ -48,92 +49,74 @@
 </div></div>
 </header>
 
-<main id="obsah">
-<section id="top" class="wrap hero" aria-labelledby="hero-h">
-<div class="hero-grid">
-<div class="hero-text">
-<h1 class="hero-h1" id="hero-h">
-<span>Build your own SO-101 robot arm.</span>
-<span class="hero-h1-3">Try it in your browser first.</span>
-</h1>
-<p class="hero-lead">Run the simulation free, no sign-up. When you want the real arm, we tell you which parts to buy from which shop and guide you through the build. You buy the parts yourself; we sell nothing.</p>
-<div class="hero-act">
-<span class="hero-cta"><code class="call" aria-hidden="true">sim.try()</code><a class="btn btn-act" href="../sim/so101/?lang=en" data-cta="hero-sim">Try the SO-101 in your browser <span aria-hidden="true">→</span></a></span>
-<span class="hero-cta"><code class="call" aria-hidden="true">plan.parts()</code><a class="btn btn-o" href="../en/plan/so101/" data-cta="hero-plan">See what to buy and what it costs <span aria-hidden="true">→</span></a></span>
-<span class="mono-s hero-note">Free, no sign-up. Works on phones too.</span>
-<!--hero-facts--><dl class="hero-facts" aria-label="SO-101 at a glance"><div><dt>Parts</dt><dd>369–390 € for a pair with shipping, parts printed yourself; one arm 191–209 €</dd></div><div><dt>Prices checked</dt><dd>30 Oct – 7 Nov 2026</dd></div><div><dt>Delivery</dt><dd>≈ 21 days</dd></div><div><dt>Time</dt><dd>printer ≈ 16.5 h, your work 10–19 h</dd></div><div><dt>You need</dt><dd>a 3D printer (or a print service) and a computer with Python</dd></div></dl><!--/hero-facts-->
+<main id="obsah" class="hx">
+<section id="top" class="wrap hx-hero" aria-labelledby="hero-h">
+<div class="hx-hero-grid">
+<div class="hx-hero-text">
+<p class="hx-kicker"><span class="hx-dot" aria-hidden="true"></span>SO-101, an open-source robot arm</p>
+<h1 class="hx-h1" id="hero-h">Build your own robot arm. <span class="hx-h1-2">Try it in your browser first.</span></h1>
+<p class="hx-lead">The simulation is free, no sign-up. When you want the real arm, we show you which parts to buy and where, and guide you through the build.</p>
+<div class="hx-act">
+<a class="btn btn-act hx-btn" href="../sim/so101/?lang=en" data-cta="hero-sim">Try the SO-101 in your browser <span aria-hidden="true">→</span></a>
+<a class="btn btn-o hx-btn" href="../en/plan/so101/" data-cta="hero-plan">See what to buy and what it costs <span aria-hidden="true">→</span></a>
 </div>
+<p class="hero-note hx-note">Works on phones too. We sell nothing; you buy the parts from suppliers yourself.</p>
 </div>
-<figure class="hero-fig">
+<figure class="hx-fig">
 <a class="hero-media" href="../sim/so101/?lang=en" data-cta="hero-preview" tabindex="-1" aria-hidden="true">
 <img src="../assets/media/so101-poster.jpg" width="960" height="540" alt="" fetchpriority="high">
 <video class="hero-video" muted loop playsinline preload="none" tabindex="-1" data-webm="../assets/media/so101-loop.webm" data-mp4="../assets/media/so101-loop.mp4" width="960" height="540"></video>
 </a>
-<figcaption class="hero-bar"><span class="mono">Fig. 1 — Recording from the SO-101 simulation: the arm picks up the cube and puts it in the bowl on its own. MuJoCo physics, running in the browser.</span></figcaption>
+<figcaption class="hx-badge"><span class="hx-live" aria-hidden="true"></span>Recorded in the browser simulation</figcaption>
 </figure>
 </div>
+<!--hero-facts--><dl class="hero-facts hx-facts" aria-label="SO-101 at a glance"><div><dt>parts for a pair of arms</dt><dd>369–390 €</dd></div><div><dt>of your work</dt><dd>10–19 h</dd></div><div><dt>for the parts to arrive</dt><dd>≈ 21 days</dd></div><div><dt>or a print service, plus a computer</dt><dd>3D printer</dd></div></dl><p class="hx-facts-note">Prices with shipping, checked 30 Oct – 7 Nov 2026. Parts printed yourself (printer ≈ 16.5 h); one arm 191–209 €.</p><!--/hero-facts-->
 </section>
 
-<section id="vyzkousejte" class="wrap section" aria-labelledby="vyzk-h">
-<div class="g rule">
-<div class="a1 mono">N° 01 — Try before you buy<code class="sec-k">sim.try()</code></div>
-<h2 class="a4 h2" id="vyzk-h" style="max-width:52rem">Three steps to your own arm. The simulation is free; you only pay for parts.</h2>
+<section id="vyzkousejte" class="wrap hx-sec" aria-labelledby="vyzk-h">
+<div class="hx-head">
+<h2 class="hx-h2" id="vyzk-h">Three steps to your own arm</h2>
+<p class="hx-sub">The simulation is free. You only pay for parts.</p>
 </div>
-<div class="g">
-<div class="a1 hide-s"></div>
-<ol class="a4 path" aria-label="The path to your own SO-101">
-<li><a href="../sim/so101/?lang=en"><code>sim.try()</code><span>Try it in the simulation</span></a></li>
-<li><a href="../en/plan/so101/"><code>plan.parts()</code><span>Buy the parts with the plan</span></a></li>
-<li><a href="#stavba"><code>build.arm()</code><span>Build it with the guide</span></a></li>
+<ol class="hx-steps">
+<li class="hx-step"><span class="hx-num" aria-hidden="true">1</span><h3>Try it</h3><p>Steer the arm with a mouse or a finger and play ten missions, from moving a cube to a lab.</p><a class="hx-a" href="../sim/so101/?lang=en">Start the simulation</a></li>
+<li class="hx-step"><span class="hx-num" aria-hidden="true">2</span><h3>Buy the parts</h3><p>The plan shows what to buy, from which supplier and for how much. Every price carries the date it was checked.</p><a class="hx-a" href="../en/plan/so101/" data-cta="plan">Open the buying plan</a></li>
+<li class="hx-step"><span class="hx-num" aria-hidden="true">3</span><h3>Build</h3><p>The guide takes you step by step. You can rehearse the servo setup before the parts arrive.</p><a class="hx-a" href="../en/guides/so101-assembly/">Open the build guide</a></li>
 </ol>
-</div>
-<div class="g" style="margin-top:clamp(24px,5vw,80px)">
-<div class="a1 hide-s"></div>
-<ol class="a4 steps steps4">
-<li class="step"><span class="mono step-k"><span>01</span><code>sim.try()</code></span><h3>Try it</h3><p>Drag the blue ball and the arm follows it; click a cube and the arm picks it up. Then play ten missions, from moving a cube to a lab: record a motion and the arm repeats it, much like teleoperating a real SO-101 in LeRobot.</p><a class="step-a" href="../sim/so101/?lang=en">Start the simulation</a></li>
-<li class="step"><span class="mono step-k"><span>02</span><code>plan.parts()</code></span><h3>Buy the parts</h3><p>The SO-101 is built as a pair: you move the leader arm and the follower arm copies it. You buy the parts directly from suppliers using our plan. Every price shows when we checked it, and the plan helps you check the servo variant.</p><a class="step-a" href="../en/plan/so101/" data-cta="plan">Open the buying plan</a></li>
-<li class="step"><span class="mono step-k"><span>03</span><code>build.arm()</code></span><h3>Build</h3><p>An exploded view from the original STLs shows every part. Walk through servo IDs, calibration and testing on a virtual arm before the parts arrive.</p><span class="step-links"><a class="step-a" href="../en/guides/so101-assembly/">Open the build guide</a><a class="step-a" href="../sim/so101/nastaveni/?lang=en">Servo setup dry run</a></span></li>
-</ol>
-</div>
-<div class="g feat-row">
-<figure class="feat-fig">
-<a href="../sim/so101/?lang=en" class="feat-shot" tabindex="-1" aria-hidden="true"><img src="../assets/media/sim-objects.jpg" width="1100" height="530" alt="" loading="lazy" decoding="async"></a>
-<figcaption class="mono">Fig. 2 — Mission 07 Breakfast: an apple, a banana and a muffin onto the plate. Objects from NVIDIA SimReady and Google Scanned Objects (CC BY 4.0).</figcaption>
+<div class="hx-feat">
+<figure class="hx-feat-fig">
+<a href="../sim/so101/?lang=en" tabindex="-1" aria-hidden="true"><img src="../assets/media/sim-objects.jpg" width="1100" height="530" alt="" loading="lazy" decoding="async"></a>
+<figcaption>Objects: NVIDIA SimReady and Google Scanned Objects (CC BY 4.0).</figcaption>
 </figure>
-<div class="feat-txt">
-<h3 class="feat-h">Missions 06–10: real objects with physics</h3>
-<ul class="ticks ticks-light">
-<li>59 scanned objects with mass and friction: food, dishes, tools, lab glassware.</li>
-<li>Grab the arm by any link and pull; tap the jaws to open or close the gripper.</li>
-<li>In the pen mission you draw with a finger or the mouse, helped by a top view.</li>
-</ul>
-<a class="btn btn-act" href="../sim/so101/?lang=en" data-cta="features-sim">Try the SO-101 in your browser <span aria-hidden="true">→</span></a>
+<div class="hx-feat-txt">
+<h3 class="hx-h3">Ten missions, 59 real objects</h3>
+<p>Food, dishes, tools and lab glassware with mass and friction. Record a motion and the arm repeats it, just like teaching a real SO-101.</p>
+<a class="btn btn-act hx-btn" href="../sim/so101/?lang=en" data-cta="features-sim">Try the SO-101 in your browser <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </section>
 
-<section id="stavba" class="wrap section" aria-labelledby="stavba-h">
+<section id="stavba" class="wrap hx-sec hx-build" aria-labelledby="stavba-h">
 <!--build-tl-->
-<div class="g rule">
-<div class="a1 mono">N° 02 — Building the SO-101<code class="sec-k">build.arm()</code></div>
-<h2 class="a4 h2" id="stavba-h" style="max-width:52rem">Seven stages, an estimated 10 to 19 hours of work.</h2>
+<div class="hx-head">
+<h2 class="hx-h2" id="stavba-h">Seven stages, an estimated 10 to 19 hours of work.</h2>
+<p class="hx-sub">Estimate for a pair of arms. Click a stage to open it in the guide.</p>
 </div>
 <div class="g tl-row">
 <div class="tl-main">
-<p class="mono tl-meta">estimate for a pair (leader + follower), parts printed yourself</p>
 <ol class="tl">
-<li><a class="tl-i" href="../en/guides/so101-assembly/#e0"><code class="tl-k">stage_0</code><span class="tl-n"><b>Before you build</b><span>Tools, workspace and a servo check</span></span><span class="tl-h">1–2 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:12.5%"></i><i class="tl-r" style="left:12.5%;width:12.5%"></i></span></a></li>
-<li><a class="tl-i" href="../en/guides/so101-assembly/#e1"><code class="tl-k">stage_1</code><span class="tl-n"><b>Printing</b><span>Printing the parts and removing supports</span></span><span class="tl-h">1.5–3 h<span class="tl-x">+ printer ≈ 16.5 h</span></span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:18.8%"></i><i class="tl-r" style="left:18.8%;width:18.8%"></i></span></a></li>
-<li><a class="tl-i" href="../en/guides/so101-assembly/#e2"><code class="tl-k">stage_2</code><span class="tl-n"><b>Servo IDs</b><span>Every servo gets its own ID, before assembly</span></span><span class="tl-h">1–2 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:12.5%"></i><i class="tl-r" style="left:12.5%;width:12.5%"></i></span></a></li>
-<li><a class="tl-i" href="../en/guides/so101-assembly/#e3"><code class="tl-k">stage_3</code><span class="tl-n"><b>Mechanics</b><span>Joint by joint: base, shoulder, elbow, wrist, gripper</span></span><span class="tl-h">4–8 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:50%"></i><i class="tl-r" style="left:50%;width:50%"></i></span></a></li>
-<li><a class="tl-i" href="../en/guides/so101-assembly/#e4"><code class="tl-k">stage_4</code><span class="tl-n"><b>Electronics</b><span>Servo chain, driver board and power</span></span><span class="tl-h">0.5–1 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:6.3%"></i><i class="tl-r" style="left:6.3%;width:6.3%"></i></span></a></li>
-<li><a class="tl-i" href="../en/guides/so101-assembly/#e5"><code class="tl-k">stage_5</code><span class="tl-n"><b>First motion</b><span>Calibration and teleoperation</span></span><span class="tl-h">1–2 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:12.5%"></i><i class="tl-r" style="left:12.5%;width:12.5%"></i></span></a></li>
-<li><a class="tl-i" href="../en/guides/so101-assembly/#e6"><code class="tl-k">stage_6</code><span class="tl-n"><b>Simulation and reality</b><span>What you can try in the simulation today, and what you can’t</span></span><span class="tl-h">0.5–1 h<span class="tl-x">optional</span></span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:6.3%"></i><i class="tl-r" style="left:6.3%;width:6.3%"></i></span></a></li>
+<li><a class="tl-i" href="../en/guides/so101-assembly/#e0"><span class="tl-k" aria-hidden="true">1</span><span class="tl-n"><b>Before you build</b><span>Tools, workspace and a servo check</span></span><span class="tl-h">1–2 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:12.5%"></i><i class="tl-r" style="left:12.5%;width:12.5%"></i></span></a></li>
+<li><a class="tl-i" href="../en/guides/so101-assembly/#e1"><span class="tl-k" aria-hidden="true">2</span><span class="tl-n"><b>Printing</b><span>Printing the parts and removing supports</span></span><span class="tl-h">1.5–3 h<span class="tl-x">+ printer ≈ 16.5 h</span></span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:18.8%"></i><i class="tl-r" style="left:18.8%;width:18.8%"></i></span></a></li>
+<li><a class="tl-i" href="../en/guides/so101-assembly/#e2"><span class="tl-k" aria-hidden="true">3</span><span class="tl-n"><b>Servo IDs</b><span>Every servo gets its own ID, before assembly</span></span><span class="tl-h">1–2 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:12.5%"></i><i class="tl-r" style="left:12.5%;width:12.5%"></i></span></a></li>
+<li><a class="tl-i" href="../en/guides/so101-assembly/#e3"><span class="tl-k" aria-hidden="true">4</span><span class="tl-n"><b>Mechanics</b><span>Joint by joint: base, shoulder, elbow, wrist, gripper</span></span><span class="tl-h">4–8 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:50%"></i><i class="tl-r" style="left:50%;width:50%"></i></span></a></li>
+<li><a class="tl-i" href="../en/guides/so101-assembly/#e4"><span class="tl-k" aria-hidden="true">5</span><span class="tl-n"><b>Electronics</b><span>Servo chain, driver board and power</span></span><span class="tl-h">0.5–1 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:6.3%"></i><i class="tl-r" style="left:6.3%;width:6.3%"></i></span></a></li>
+<li><a class="tl-i" href="../en/guides/so101-assembly/#e5"><span class="tl-k" aria-hidden="true">6</span><span class="tl-n"><b>First motion</b><span>Calibration and teleoperation</span></span><span class="tl-h">1–2 h</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:12.5%"></i><i class="tl-r" style="left:12.5%;width:12.5%"></i></span></a></li>
+<li><a class="tl-i" href="../en/guides/so101-assembly/#e6"><span class="tl-k" aria-hidden="true">7</span><span class="tl-n"><b>Simulation and reality</b><span>What you can try in the simulation today, and what you can’t</span></span><span class="tl-h">0.5–1 h<span class="tl-x">optional</span></span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:6.3%"></i><i class="tl-r" style="left:6.3%;width:6.3%"></i></span></a></li>
 </ol>
 <p class="tl-sum"><span class="mono">total</span><b>10–19 h of work</b><span class="mono">+ printer ≈ 16.5 h</span></p>
 <a class="btn" href="../en/guides/so101-assembly/" data-cta="build-guide">Open the assembly guide <span aria-hidden="true">→</span></a>
 </div>
-<figure class="ph ph-empty hide-s" data-photo="so101-build"><span class="ph-img"><img src="../img/so101_white.jpg" width="1200" height="900" alt="SO-101 robot arm, a render from the project CAD" loading="lazy" decoding="async"><span class="ph-tag">render</span></span><figcaption class="mono">Fig. 3 — SO-101 rendered from the project CAD. We do not have a photo of our own build yet.</figcaption></figure>
+<figure class="ph ph-empty hide-s" data-photo="so101-build"><span class="ph-img"><img src="../img/so101_white.jpg" width="1200" height="900" alt="SO-101 robot arm, a render from the project CAD" loading="lazy" decoding="async"><span class="ph-tag">render</span></span><figcaption class="mono">SO-101 rendered from the project CAD. We do not have a photo of our own build yet.</figcaption></figure>
 </div>
 <!--/build-tl-->
 </section>

@@ -409,20 +409,23 @@ function heroFacts(L) {
     : ck.oldest.slice(0, 4) === ck.newest.slice(0, 4) ? `${day(ck.oldest).replace(/ \d{4}$/, '')}\u00a0– ${day(ck.newest)}` : `${day(ck.oldest)}\u00a0– ${day(ck.newest)}`;
   const about = r => (r[0] === r[1] ? '≈\u00a0' : '');   // one number = an estimate, not a promise
   const bt = pair.build_time, pr = bt.print_hours;
-  const rows = en ? [
-    ['Parts', `${rng(pair.totals.landed_eur, '€')} for a pair with shipping, parts printed yourself; one arm ${rng(one.totals.landed_eur, '€')}`],
-    ['Prices checked', checked],
-    ['Delivery', about(pair.eta_days) + rng(pair.eta_days, 'days')],
-    ['Time', `printer ≈ ${nf.format(pr[0])} h, your work ${rng(bt.work_hours, 'h')}`],
-    ['You need', 'a 3D printer (or a print service) and a computer with Python']
+  // four big numbers people decide on, then one quiet line with the fine print
+  const big = en ? [
+    [rng(pair.totals.landed_eur, '€'), 'parts for a pair of arms'],
+    [rng(bt.work_hours, 'h'), 'of your work'],
+    [about(pair.eta_days) + rng(pair.eta_days, 'days'), 'for the parts to arrive'],
+    ['3D printer', 'or a print service, plus a computer']
   ] : [
-    ['Díly', `${rng(pair.totals.landed_eur, '€')} za pár rukou s dopravou, díly tisknete sami; jedna ruka ${rng(one.totals.landed_eur, '€')}`],
-    ['Ceny ověřené', checked],
-    ['Dodání', about(pair.eta_days) + rng(pair.eta_days, 'dní')],
-    ['Čas', `tiskárna ≈ ${nf.format(pr[0])} h, vaše práce ${rng(bt.work_hours, 'h')}`],
-    ['Potřebujete', '3D tiskárnu (nebo tiskový servis) a počítač s Pythonem']
+    [rng(pair.totals.landed_eur, '€'), 'za díly na pár rukou'],
+    [rng(bt.work_hours, 'h'), 'vaší práce'],
+    [about(pair.eta_days) + rng(pair.eta_days, 'dní'), 'než dorazí díly'],
+    ['3D tiskárna', 'nebo tiskový servis a počítač']
   ];
-  return `<dl class="hero-facts" aria-label="${en ? 'SO-101 at a glance' : 'SO-101 v kostce'}">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  const note = en
+    ? `Prices with shipping, checked ${checked}. Parts printed yourself (printer ≈ ${nf.format(pr[0])} h); one arm ${rng(one.totals.landed_eur, '€')}.`
+    : `Ceny s dopravou ověřené ${checked}. Díly tisknete sami (tiskárna ≈ ${nf.format(pr[0])} h), jedna ruka ${rng(one.totals.landed_eur, '€')}.`;
+  return `<dl class="hero-facts hx-facts" aria-label="${en ? 'SO-101 at a glance' : 'SO-101 v kostce'}">${big.map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` +
+    `<p class="hx-facts-note">${esc(note)}</p>`;
 }
 // {px:pair} / {px:one} in page titles and descriptions: SO-101 parts with shipping in €, the same numbers as heroFacts()
 function pxTokens(L) {
@@ -457,7 +460,7 @@ function photoSlot(id, L, fb) {
   }
   if (!fb.src) return '';  // no render that would be honest here (e.g. a meetup): the slot stays empty until the photo exists
   return `<figure class="ph ph-empty" data-photo="${id}"><span class="ph-img"><img src="${fb.src}" width="${fb.w}" height="${fb.h}" alt="${esc(fb.alt)}" loading="lazy" decoding="async"><span class="ph-tag">render</span></span>` +
-    `<figcaption class="mono">${esc(fb.no)} — ${esc(fb.cap)}</figcaption></figure>`;
+    `<figcaption class="mono">${fb.no ? esc(fb.no) + ' — ' : ''}${esc(fb.cap)}</figcaption></figure>`;
 }
 // photo slots marked in index.html as <!--photo:<id>--><!--/photo--> (the build timeline adds its own)
 const PHOTO_SLOTS = {
@@ -478,21 +481,20 @@ function buildTimeline(L) {
   const rows = st.map((s, i) => {
     const extra = [s.id === 'e1' ? (en ? `+ printer ≈ ${t.print} h` : `+ tiskárna ≈ ${t.print} h`) : '', s.optional ? (en ? 'optional' : 'volitelné') : ''].filter(Boolean)
       .map(x => `<span class="tl-x">${x}</span>`).join('');
-    return `<li><a class="tl-i" href="navody/so101-sestaveni/#${s.id}"><code class="tl-k">stage_${i}</code>` +
+    return `<li><a class="tl-i" href="navody/so101-sestaveni/#${s.id}"><span class="tl-k" aria-hidden="true">${i + 1}</span>` +
       `<span class="tl-n"><b>${esc(en ? s.name : s.name_cs)}</b><span>${esc(expandBt(head(s.id), L, 'assembly ' + s.id))}</span></span>` +
       `<span class="tl-h">${t[s.id]} h${extra}</span><span class="tl-bar" aria-hidden="true"><i style="left:0;width:${pct(s.hours[0])}%"></i><i class="tl-r" style="left:${pct(s.hours[0])}%;width:${pct(s.hours[1] - s.hours[0])}%"></i></span></a></li>`;
   }).join('\n');
   const fig = photoSlot('so101-build', L, en
-    ? { no: 'Fig. 3', src: 'img/so101_white.jpg', w: 1200, h: 900, alt: 'SO-101 robot arm, a render from the project CAD', cap: 'SO-101 rendered from the project CAD. We do not have a photo of our own build yet.', photoCap: 'Our SO-101 build.' }
-    : { no: 'Obr. 3', src: 'img/so101_white.jpg', w: 1200, h: 900, alt: 'Robotická ruka SO-101, vizualizace z CAD projektu', cap: 'Vizualizace SO-101 z CAD projektu. Fotku z vlastní stavby zatím nemáme.', photoCap: 'Naše stavba SO-101.' });
+    ? { no: '', src: 'img/so101_white.jpg', w: 1200, h: 900, alt: 'SO-101 robot arm, a render from the project CAD', cap: 'SO-101 rendered from the project CAD. We do not have a photo of our own build yet.', photoCap: 'Our SO-101 build.' }
+    : { no: '', src: 'img/so101_white.jpg', w: 1200, h: 900, alt: 'Robotická ruka SO-101, vizualizace z CAD projektu', cap: 'Vizualizace SO-101 z CAD projektu. Fotku z vlastní stavby zatím nemáme.', photoCap: 'Naše stavba SO-101.' });
   const figOut = fig.replace('<figure class="ph ph-empty"', '<figure class="ph ph-empty hide-s"');   // a real photo (assets/photos) shows on phones too
-  return `<div class="g rule">
-<div class="a1 mono">N° 02 — ${en ? 'Building the SO-101' : 'Stavba SO-101'}<code class="sec-k">build.arm()</code></div>
-<h2 class="a4 h2" id="stavba-h" style="max-width:52rem">${esc(intro)}.</h2>
+  return `<div class="hx-head">
+<h2 class="hx-h2" id="stavba-h">${esc(intro)}.</h2>
+<p class="hx-sub">${en ? 'Estimate for a pair of arms. Click a stage to open it in the guide.' : 'Odhad pro pár rukou. Kliknutím otevřete etapu v návodu.'}</p>
 </div>
 <div class="g tl-row">
 <div class="tl-main">
-<p class="mono tl-meta">${en ? 'estimate for a pair (leader + follower), parts printed yourself' : 'odhad pro pár rukou (ovládací + výkonná), díly tisknete sami'}</p>
 <ol class="tl">
 ${rows}
 </ol>
@@ -536,7 +538,7 @@ home = home.replace(/<!--build-tl-->[\s\S]*?<!--\/build-tl-->/, `<!--build-tl-->
 home = fillPhotos(home, 'cs');
 home = homeMeta(home, 'cs');
 home = home.replace(/<!--foot-links-->[\s\S]*?<!--\/foot-links-->/, () => `<!--foot-links-->${footLinks('cs', '')}<!--/foot-links-->`);
-if (!home.includes('<!--/build-tl-->') || !home.includes('<dl class="hero-facts"')) throw new Error('index.html: build-tl or hero-facts placeholder not found');
+if (!home.includes('<!--/build-tl-->') || !home.includes('<dl class="hero-facts')) throw new Error('index.html: build-tl or hero-facts placeholder not found');
 // the home page carries only the SO-101 path; these blocks moved to novinky/, katalog/ and the footer
 for (const id of ['arena', 'ai', 'novinky', 'pripravujeme', 'katalog', 'skoly', 'komunita', 'licence']) if (home.includes(`<section id="${id}"`)) throw new Error(`index.html: section #${id} is back on the home page; it belongs off the main path`);
 // Czech home gets its hreflang pair + switcher; the English home is rendered from it
