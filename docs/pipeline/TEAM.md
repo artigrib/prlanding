@@ -106,3 +106,14 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
 - `data/pipeline/targets.json` (A): S3 target for every robot that has tasks, so the status reads them at target.
 - `sim/core/mujoco.js` (E): `mountModel` deletes the mounted files from MuJoCo's virtual FS after compiling.
 - Who waits and why (hand, aira, legged, lab, stackchan): `docs/pipeline/sim-tasks.md`.
+
+## 2026-12-21 · Wave 4, third group (hand, sesame) · physics workspace and the first gait
+
+- `sim/core/` (E): new `gait.js` (open-loop gait, same interface as `Drive`); `engine.js` uses it for models with
+  `meta.gait` and ticks it before each step; `meta.js` validates `gait` and `tasks.sample`, adds `strafes()`;
+  `tasks.js` samples the workspace through physics for closed linkages and scales reach spacing to the robot.
+- `sim/robot/app.js`, `sim/tasks/app.js`: key hints for walking robots (Q/E when the gait strafes).
+- `tools/robots-cad/cad2mjcf.py` (F1): copies `gait` from the rules; `hand`, `sesame` rules: `level` S3, `page`,
+  `tasks` (sesame also `gait`). Schema gains `gait` and `tasks.sample`.
+- `data/pipeline/targets.json` (A): hand and sesame S3.
+- duck and bhl stay S2 (an open-loop gait does not keep a biped up), reason in `docs/pipeline/sim-tasks.md`.

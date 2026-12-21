@@ -6,6 +6,7 @@
 //   missions: ['reach' | 'push' | 'drive', …]   which missions the page offers, in this order
 //   tips:     [{ body, pos: [x, y, z] }]         gripper points (body frame, m); reach and push use the nearest one
 //   cube:     0.015                              optional half size of the push cube (m)
+//   sample:   'physics'                          optional: find target poses by simulation (tips on closed linkages)
 //   lerobot:  { robot_type, joints, base }       LeRobot naming (sim/core/lerobot.js); robots LeRobot has no driver for
 //                                                 use their own robot_type and joint names
 // }
@@ -125,6 +126,11 @@ export function workspace(mj, m, d, meta, { samples = 500, seed = 1 } = {}) {
     scratch.qpos.set(d.qpos); mj.mj_kinematics(m, scratch);
     tips.forEach((t) => home.push(tipPos(mj, m, scratch, t)));
     const base = tips.map((t) => { const js = chain(t.b); const top = js.length ? m.jnt_bodyid[js[js.length - 1]] : t.b; return sub(scratch.xpos, top); });
+    if (meta.tasks.sample === 'physics') {
+      physicsSamples(mj, m, d, meta, scratch, tips, r, Math.ceil(samples / 8)).forEach(({ ps, q }) =>
+        ps.forEach((p, ti) => points.push({ p, tip: ti, base: rootOf(mj, m, scratch, tips[ti].b), q })));
+      return { points, home, reach: points.length ? Math.max(...points.map((q) => dist2(q.p, q.base))) : 0 };
+    }
     tips.forEach((t, ti) => {
       const js = chain(t.b);
       const top = js.length ? m.jnt_bodyid[js[js.length - 1]] : t.b;
@@ -143,6 +149,47 @@ export function workspace(mj, m, d, meta, { samples = 500, seed = 1 } = {}) {
   return { points, home, reach };
 }
 
+/** Position of the topmost body above b (a child of the world). */
+function rootOf(mj, m, d, b) { let x = b; while (m.body_parentid[x] > 0) x = m.body_parentid[x]; return sub(d.xpos, x); }
+
+/**
+ * Poses for models whose tips hang on closed linkages (equality constraints: kinematics alone puts the links in wrong
+ * places). Random targets (85 % of each panel actuator's range), simulated 0.3 s twice: from the start pose and from
+ * the previous sample's pose. A linkage can fold two ways; only poses both runs agree on (5 mm) are kept, so the visitor
+ * gets there whichever way they come. Returns [{ ps: tip positions, q: [[joint id, target]] }].
+ */
+function physicsSamples(mj, m, d, meta, s, tips, r, n) {
+  const O = mj.mjtObj, out = [];
+  const acts = meta.joints.filter((j) => j.actuator).map((j) => {
+    const a = mj.mj_name2id(m, O.mjOBJ_ACTUATOR.value, j.actuator), jid = mj.mj_name2id(m, O.mjOBJ_JOINT.value, j.name);
+    let lo = m.jnt_range[2 * jid], hi = m.jnt_range[2 * jid + 1];
+    if (m.actuator_ctrllimited[a]) { lo = Math.max(lo, m.actuator_ctrlrange[2 * a]); hi = Math.min(hi, m.actuator_ctrlrange[2 * a + 1]); }
+    return { a, jid, lo, hi };
+  });
+  const steps = Math.round(0.3 / m.opt.timestep), nq = m.nq, nv = m.nv;
+  const home = () => { s.qpos.set(d.qpos); s.qvel.fill(0); s.act && s.act.fill && s.act.fill(0); s.ctrl.set(d.ctrl); mj.mj_forward(m, s); };
+  const settle = (ctrl) => {
+    for (const [i, x] of acts.entries()) s.ctrl[x.a] = ctrl[i];
+    for (let i = 0; i < steps; i++) mj.mj_step(m, s);
+    for (let i = 0; i < nq; i++) if (!Number.isFinite(s.qpos[i])) return null;
+    let v = 0; for (let i = 0; i < nv; i++) v = Math.max(v, Math.abs(s.qvel[i]));
+    return v > 0.5 ? null : tips.map((t) => tipPos(mj, m, s, t));
+  };
+  home();
+  let prevQ = Float64Array.from(s.qpos), prevV = Float64Array.from(s.qvel), prevC = Float64Array.from(s.ctrl);
+  for (let k = 0; k < n; k++) {
+    const ctrl = acts.map((x) => (x.lo + x.hi) / 2 + (r() - 0.5) * 0.85 * (x.hi - x.lo));
+    home(); const a = settle(ctrl);
+    s.qpos.set(prevQ); s.qvel.set(prevV); s.ctrl.set(prevC); mj.mj_forward(m, s);
+    const b = settle(ctrl);
+    if (!b) { home(); } 
+    prevQ = Float64Array.from(s.qpos); prevV = Float64Array.from(s.qvel); prevC = Float64Array.from(s.ctrl);
+    if (!a || !b || a.some((p, i) => dist(p, b[i]) > 0.005)) continue;
+    out.push({ ps: a, q: acts.map((x, i) => [x.jid, ctrl[i]]) });
+  }
+  return out;
+}
+
 /**
  * One mission. env: { mj, m, d, meta, ws (workspace()) }. start() places targets (and the cube) for the current
  * pose, update() checks progress after every physics frame.
@@ -157,7 +204,7 @@ export class Mission {
     const cj = this.mj.mj_name2id(this.m, O.mjOBJ_JOINT.value, CUBE);
     this.cube = cj >= 0 ? { qadr: this.m.jnt_qposadr[cj], dof: this.m.jnt_dofadr[cj], h: this.meta.tasks.cube || DEFAULT_CUBE,
       geom: this.mj.mj_name2id(this.m, O.mjOBJ_GEOM.value, CUBE) } : null;
-    this.radius = Math.min(0.045, Math.max(0.025, 0.08 * this.ws.reach));
+    this.radius = Math.min(0.045, Math.max(0.012, 0.08 * this.ws.reach));
   }
 
   get text() { return MISSION_TEXT[this.kind]; }
@@ -168,10 +215,12 @@ export class Mission {
     this.k = 0; this.time = 0; this.done = false; this.hold = 0;
     this.parkCube();
     if (this.kind === 'reach') {
-      const pts = this.ws.points.filter((q) => q.p[2] > 0.04 && this.ws.home.every((h) => dist(h, q.p) > 0.06));
+      // spacing scales with the reach (a hand's fingertips move centimetres, an arm's tip decimetres)
+      const R = this.ws.reach, away = Math.min(0.06, Math.max(0.015, 0.25 * R)), apart = Math.min(0.07, Math.max(0.02, 0.3 * R));
+      const pts = this.ws.points.filter((q) => q.p[2] > 0.04 && this.ws.home.every((h) => dist(h, q.p) > away));
       this.targets = [];
       for (let tries = 0; this.targets.length < 3 && tries < 500; tries++) {
-        const q = pick(pts); if (this.targets.every((t) => dist(t.pos, q.p) > 0.07)) this.targets.push({ pos: q.p, r: this.radius, shape: 'ball', q: q.q, tip: q.tip });
+        const q = pick(pts); if (this.targets.every((t) => dist(t.pos, q.p) > apart)) this.targets.push({ pos: q.p, r: this.radius, shape: 'ball', q: q.q, tip: q.tip });
       }
     } else if (this.kind === 'push') {
       const h = this.cube.h, R = this.ws.reach;

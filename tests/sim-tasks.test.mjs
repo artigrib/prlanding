@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { validateMeta, checkModel } from '../sim/core/meta.js';
 import { Joints } from '../sim/core/joints.js';
 import { Drive } from '../sim/core/drive.js';
+import { Gait } from '../sim/core/gait.js';
 import { mountModel, loadMujoco, MODELS_DIR } from '../sim/core/mujoco.js';
 import { taskXml, taskReader, workspace, Mission, Recorder, rootBody, MISSIONS, CUBE } from '../sim/core/tasks.js';
 import { buildDataset, specFromMeta, parseDemo, toUnit, BASE_NAMES } from '../sim/core/lerobot.js';
@@ -20,7 +21,8 @@ const mujocoFor = (id) => { if (!instances.has(id)) { instances.clear(); instanc
 async function loadTask(id) {
   const mj = await mujocoFor(id), meta = metaOf(id), base = new URL(id + '/meta.json', MODELS_DIR);
   const { model: m, data: d } = await mountModel(mj, meta, base, { read: taskReader(read, meta, new URL(meta.files[meta.model], base)) });
-  const J = new Joints(mj, m, d, meta), drive = meta.drive ? new Drive(mj, m, d, meta.drive) : null;
+  const J = new Joints(mj, m, d, meta), drive = meta.gait ? new Gait(J, meta.gait) : meta.drive ? new Drive(mj, m, d, meta.drive) : null;
+  if (meta.gait) { const step = J.step.bind(J); J.step = (dt) => { drive.tick(dt); step(dt); }; }   // as RobotSim.tick does
   return { mj, meta, m, d, J, drive, ws: workspace(mj, m, d, meta), free: () => { m.delete(); d.delete(); } };
 }
 const run = (J, sec, each) => { for (let t = 0; t < sec - 1e-9; t += 1 / 60) { J.step(1 / 60); if (each) each(1 / 60); } };
@@ -34,8 +36,10 @@ function rampTo(J, q, ms, sec = 2) {
 
 // wave 4, second group: the other arms with a model and the wheeled robots (docs/pipeline/sim-tasks.md lists who waits and why)
 const SECOND = ['parol6', 'thor', 'orca', 'exomy', 'lizard', 'osr', 'rc128', 'zcar2'];
+// third group: the hand (workspace from physics, its fingers are closed linkages) and the first walking robot
+const THIRD = ['hand', 'sesame'];
 test('wave 4 robots have tasks', () => {
-  for (const id of [...FIRST_ARMS, ...SECOND]) assert.ok(WITH_TASKS.includes(id), id);
+  for (const id of [...FIRST_ARMS, ...SECOND, ...THIRD]) assert.ok(WITH_TASKS.includes(id), id);
 });
 
 for (const id of WITH_TASKS) {
@@ -54,7 +58,7 @@ for (const id of WITH_TASKS) {
   test(`${id}: the robot without the cube is the robot (rootBody, follow)`, async () => {
     const { mj, m, meta, free } = await loadTask(id);
     const r = rootBody(mj, m);
-    if (meta.drive) assert.notEqual(mj.mj_id2name(m, mj.mjtObj.mjOBJ_BODY.value, r), CUBE);
+    if (meta.drive || meta.gait) assert.notEqual(mj.mj_id2name(m, mj.mjtObj.mjOBJ_BODY.value, r), CUBE);
     else assert.equal(r, -1);
     free();
   });
@@ -174,15 +178,52 @@ test('tasks contract: errors are reported', () => {
   const v = (patch) => validateMeta({ ...base, ...patch }, 'koch');
   assert.ok(v({ level: 'S2' }).some((e) => /tasks needs level S3/.test(e)));
   assert.ok(v({ tasks: { ...base.tasks, missions: ['fly'] } }).some((e) => /tasks.missions/.test(e)));
-  assert.ok(v({ tasks: { ...base.tasks, missions: ['drive'] } }).some((e) => /drive needs a drive block/.test(e)));
+  assert.ok(v({ tasks: { ...base.tasks, missions: ['drive'] } }).some((e) => /drive needs a drive or gait block/.test(e)));
   assert.ok(v({ tasks: { ...base.tasks, tips: [] } }).some((e) => /tips/.test(e)));
   assert.ok(v({ tasks: { ...base.tasks, lerobot: { robot_type: 'koch_follower', joints: { nope: 'x' } } } }).some((e) => /not a panel joint/.test(e)));
-  assert.ok(v({ tasks: { ...base.tasks, lerobot: { ...base.tasks.lerobot, base: { x: 1, y: 1, theta: 1 } } } }).some((e) => /needs a drive block/.test(e)));
+  assert.ok(v({ tasks: { ...base.tasks, lerobot: { ...base.tasks.lerobot, base: { x: 1, y: 1, theta: 1 } } } }).some((e) => /needs a drive or gait block/.test(e)));
   assert.ok(v({ tasks: { ...base.tasks, cube: 0.5 } }).some((e) => /cube/.test(e)));
   assert.ok(v({ tasks: { ...base.tasks, lerobot: { ...base.tasks.lerobot, joints: {} } } }).some((e) => /only with base/.test(e)));
   const car = metaOf('zcar2');
   assert.deepEqual(validateMeta(car, 'zcar2'), []);
   assert.ok(validateMeta({ ...car, tasks: { ...car.tasks, lerobot: { ...car.tasks.lerobot, base: { ...car.tasks.lerobot.base, forward: [0, 0] } } } }, 'zcar2').some((e) => /forward/.test(e)));
+});
+
+test('gait contract: errors are reported', () => {
+  const base = metaOf('sesame'), g = base.gait;
+  assert.deepEqual(validateMeta(base, 'sesame'), []);
+  const v = (gait, patch = {}) => validateMeta({ ...base, gait, ...patch }, 'sesame');
+  const j0 = g.joints[0];
+  assert.ok(v({ ...g, freq: 0 }).some((e) => /gait.freq/.test(e)));
+  assert.ok(v({ ...g, joints: [] }).some((e) => /gait.joints/.test(e)));
+  assert.ok(v({ ...g, joints: [{ ...j0, joint: 'nope' }] }).some((e) => /not a panel joint/.test(e)));
+  assert.ok(v({ ...g, joints: [j0, j0] }).some((e) => /twice/.test(e)));
+  assert.ok(v({ ...g, joints: [{ ...j0, wave: 'square' }] }).some((e) => /wave/.test(e)));
+  assert.ok(v({ ...g, joints: [{ ...j0, by: { up: 1 } }] }).some((e) => /\.by/.test(e)));
+  assert.ok(v(g, { drive: metaOf('exomy').drive }).some((e) => /not both/.test(e)));
+  assert.ok(validateMeta({ ...metaOf('hand'), tasks: { ...metaOf('hand').tasks, sample: 'random' } }, 'hand').some((e) => /sample/.test(e)));
+});
+
+test('sesame: the gait walks forward, back, sideways and turns, upright, and eases back to the stance', async () => {
+  const yaw = (d) => 2 * Math.atan2(d.qpos[6], d.qpos[3]);
+  const walk = async (cmd, sec = 4) => {
+    const { d, J, drive, free } = await loadTask('sesame');
+    let up = 1, y0 = yaw(d), turned = 0, prev = y0;
+    drive.set(...cmd);
+    run(J, sec, () => { const y = yaw(d); turned += Math.atan2(Math.sin(y - prev), Math.cos(y - prev)); prev = y; up = Math.min(up, 1 - 2 * (d.qpos[4] ** 2 + d.qpos[5] ** 2)); });
+    const out = { x: d.qpos[0], y: d.qpos[1], turned, up, J, drive };
+    drive.stop(); run(J, 0.5);
+    out.stance = drive.list.every((g) => Math.abs(J.target(g.i) - g.base) < 0.01);
+    free();
+    return out;
+  };
+  const f = await walk([1, 0, 0]), b = await walk([-1, 0, 0]), l = await walk([0, 0, 1]), r = await walk([0, 0, -1]), t = await walk([0, -1, 0]);
+  for (const w of [f, b, l, r, t]) assert.ok(w.up > 0.9, 'stays upright');
+  assert.ok(f.x > 0.4, `forward ${f.x}`);
+  assert.ok(b.x < -0.4, `back ${b.x}`);
+  assert.ok(l.y > 0.2 && r.y < -0.2, `sideways ${l.y} ${r.y}`);
+  assert.ok(t.turned < -0.6, `turns ${t.turned}`);
+  assert.ok(f.stance, 'the legs return to the stance');
 });
 
 test('taskXml appends the cube to the worldbody and to every keyframe', () => {
