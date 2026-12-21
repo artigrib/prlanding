@@ -1,0 +1,162 @@
+{
+  "id": "lekiwi",
+  "version": 1,
+  "level": "S2",
+  "name": {
+    "cs": "LeKiwi",
+    "en": "LeKiwi"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/base_plate_layer1-v5_accent.msh": "meshes/base_plate_layer1-v5_accent.msh",
+    "meshes/base_plate_layer1-v5_metal.msh": "meshes/base_plate_layer1-v5_metal.msh",
+    "meshes/base_plate_layer1-v5_print.msh": "meshes/base_plate_layer1-v5_print.msh",
+    "meshes/base_plate_layer1-v5_servo.msh": "meshes/base_plate_layer1-v5_servo.msh",
+    "meshes/omni_wheel_mount-v5-2_print.msh": "meshes/omni_wheel_mount-v5-2_print.msh",
+    "meshes/omni_wheel_mount-v5-2_rubber.msh": "meshes/omni_wheel_mount-v5-2_rubber.msh",
+    "meshes/omni_wheel_mount-v5-1_print.msh": "meshes/omni_wheel_mount-v5-1_print.msh",
+    "meshes/omni_wheel_mount-v5-1_rubber.msh": "meshes/omni_wheel_mount-v5-1_rubber.msh",
+    "meshes/omni_wheel_mount-v5_print.msh": "meshes/omni_wheel_mount-v5_print.msh",
+    "meshes/omni_wheel_mount-v5_rubber.msh": "meshes/omni_wheel_mount-v5_rubber.msh",
+    "meshes/Rotation_Pitch_08i-v1_print.msh": "meshes/Rotation_Pitch_08i-v1_print.msh",
+    "meshes/Rotation_Pitch_08i-v1_servo.msh": "meshes/Rotation_Pitch_08i-v1_servo.msh",
+    "meshes/SO_ARM100_08k_116_Square-v1_print.msh": "meshes/SO_ARM100_08k_116_Square-v1_print.msh",
+    "meshes/SO_ARM100_08k_116_Square-v1_servo.msh": "meshes/SO_ARM100_08k_116_Square-v1_servo.msh",
+    "meshes/SO_ARM100_08k_Mirror-v1_print.msh": "meshes/SO_ARM100_08k_Mirror-v1_print.msh",
+    "meshes/SO_ARM100_08k_Mirror-v1_servo.msh": "meshes/SO_ARM100_08k_Mirror-v1_servo.msh",
+    "meshes/Wrist_Roll_Pitch_08i-v1_print.msh": "meshes/Wrist_Roll_Pitch_08i-v1_print.msh",
+    "meshes/Wrist_Roll_Pitch_08i-v1_servo.msh": "meshes/Wrist_Roll_Pitch_08i-v1_servo.msh",
+    "meshes/Wrist_Roll_08c-v1_accent.msh": "meshes/Wrist_Roll_08c-v1_accent.msh",
+    "meshes/Wrist_Roll_08c-v1_print.msh": "meshes/Wrist_Roll_08c-v1_print.msh",
+    "meshes/Wrist_Roll_08c-v1_servo.msh": "meshes/Wrist_Roll_08c-v1_servo.msh",
+    "meshes/Moving_Jaw_08d-v1_print.msh": "meshes/Moving_Jaw_08d-v1_print.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "arm_shoulder_pan",
+      "actuator": "arm_shoulder_pan",
+      "label": {
+        "cs": "Otočení základny",
+        "en": "Base rotation"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "arm_shoulder_lift",
+      "actuator": "arm_shoulder_lift",
+      "label": {
+        "cs": "Rameno",
+        "en": "Shoulder"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "arm_elbow_flex",
+      "actuator": "arm_elbow_flex",
+      "label": {
+        "cs": "Loket",
+        "en": "Elbow"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "arm_wrist_flex",
+      "actuator": "arm_wrist_flex",
+      "label": {
+        "cs": "Zápěstí – náklon",
+        "en": "Wrist pitch"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "arm_wrist_roll",
+      "actuator": "arm_wrist_roll",
+      "label": {
+        "cs": "Zápěstí – rotace",
+        "en": "Wrist roll"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "arm_gripper",
+      "actuator": "arm_gripper",
+      "label": {
+        "cs": "Chapadlo",
+        "en": "Gripper"
+      },
+      "group": "arm",
+      "grip": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "arm",
+      "label": {
+        "cs": "Ruka",
+        "en": "Arm"
+      }
+    }
+  ],
+  "drive": {
+    "speed": 6.0,
+    "omni": [
+      {
+        "actuator": "base_back_wheel",
+        "dir": [
+          0.0,
+          1.0
+        ],
+        "pos": [
+          -0.124642,
+          -0.00061
+        ]
+      },
+      {
+        "actuator": "base_right_wheel",
+        "dir": [
+          -0.866025,
+          -0.5
+        ],
+        "pos": [
+          0.045086,
+          -0.086298
+        ]
+      },
+      {
+        "actuator": "base_left_wheel",
+        "dir": [
+          0.866025,
+          -0.5
+        ],
+        "pos": [
+          0.04363,
+          0.086215
+        ]
+      }
+    ]
+  },
+  "view": {
+    "target": [
+      0,
+      0,
+      0.15
+    ],
+    "distance": 1.0,
+    "azimuth": 30,
+    "elevation": 20
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/SIGRobotics-UIUC/LeKiwi",
+    "authors": "SIGRobotics UIUC and contributors; SO-ARM100 arm by TheRobotStudio",
+    "license": "Apache-2.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/lekiwi-joints.json"
+  }
+}

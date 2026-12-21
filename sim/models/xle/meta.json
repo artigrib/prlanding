@@ -1,0 +1,240 @@
+{
+  "id": "xle",
+  "version": 1,
+  "level": "S2",
+  "name": {
+    "cs": "XLeRobot",
+    "en": "XLeRobot"
+  },
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/chassis_metal_visual.msh": "meshes/chassis_metal_visual.msh",
+    "meshes/chassis_print.msh": "meshes/chassis_print.msh",
+    "meshes/chassis_print_collision0.msh": "meshes/chassis_print_collision0.msh",
+    "meshes/chassis_print_collision1.msh": "meshes/chassis_print_collision1.msh",
+    "meshes/chassis_print_collision2.msh": "meshes/chassis_print_collision2.msh",
+    "meshes/chassis_print_collision3.msh": "meshes/chassis_print_collision3.msh",
+    "meshes/chassis_print_collision4.msh": "meshes/chassis_print_collision4.msh",
+    "meshes/chassis_print_collision5.msh": "meshes/chassis_print_collision5.msh",
+    "meshes/chassis_print_collision6.msh": "meshes/chassis_print_collision6.msh",
+    "meshes/chassis_print_collision7.msh": "meshes/chassis_print_collision7.msh",
+    "meshes/chassis_print_collision8.msh": "meshes/chassis_print_collision8.msh",
+    "meshes/chassis_print_collision9.msh": "meshes/chassis_print_collision9.msh",
+    "meshes/chassis_rubber_visual.msh": "meshes/chassis_rubber_visual.msh",
+    "meshes/chassis_servo.msh": "meshes/chassis_servo.msh",
+    "meshes/left_wheel_rubber.msh": "meshes/left_wheel_rubber.msh",
+    "meshes/right_wheel_rubber.msh": "meshes/right_wheel_rubber.msh",
+    "meshes/Rotation_Pitch_print.msh": "meshes/Rotation_Pitch_print.msh",
+    "meshes/Rotation_Pitch_servo.msh": "meshes/Rotation_Pitch_servo.msh",
+    "meshes/Upper_Arm_print.msh": "meshes/Upper_Arm_print.msh",
+    "meshes/Upper_Arm_servo.msh": "meshes/Upper_Arm_servo.msh",
+    "meshes/Lower_Arm_print.msh": "meshes/Lower_Arm_print.msh",
+    "meshes/Lower_Arm_servo.msh": "meshes/Lower_Arm_servo.msh",
+    "meshes/Wrist_Pitch_Roll_print.msh": "meshes/Wrist_Pitch_Roll_print.msh",
+    "meshes/Wrist_Pitch_Roll_servo.msh": "meshes/Wrist_Pitch_Roll_servo.msh",
+    "meshes/Fixed_Jaw_accent.msh": "meshes/Fixed_Jaw_accent.msh",
+    "meshes/Fixed_Jaw_print.msh": "meshes/Fixed_Jaw_print.msh",
+    "meshes/Fixed_Jaw_servo.msh": "meshes/Fixed_Jaw_servo.msh",
+    "meshes/Moving_Jaw_print.msh": "meshes/Moving_Jaw_print.msh",
+    "meshes/Rotation_Pitch_2_print.msh": "meshes/Rotation_Pitch_2_print.msh",
+    "meshes/Rotation_Pitch_2_servo.msh": "meshes/Rotation_Pitch_2_servo.msh",
+    "meshes/Upper_Arm_2_print.msh": "meshes/Upper_Arm_2_print.msh",
+    "meshes/Upper_Arm_2_servo.msh": "meshes/Upper_Arm_2_servo.msh",
+    "meshes/Lower_Arm_2_print.msh": "meshes/Lower_Arm_2_print.msh",
+    "meshes/Lower_Arm_2_servo.msh": "meshes/Lower_Arm_2_servo.msh",
+    "meshes/Wrist_Pitch_Roll_2_print.msh": "meshes/Wrist_Pitch_Roll_2_print.msh",
+    "meshes/Wrist_Pitch_Roll_2_servo.msh": "meshes/Wrist_Pitch_Roll_2_servo.msh",
+    "meshes/Fixed_Jaw_2_accent.msh": "meshes/Fixed_Jaw_2_accent.msh",
+    "meshes/Fixed_Jaw_2_print.msh": "meshes/Fixed_Jaw_2_print.msh",
+    "meshes/Fixed_Jaw_2_servo.msh": "meshes/Fixed_Jaw_2_servo.msh",
+    "meshes/Moving_Jaw_2_print.msh": "meshes/Moving_Jaw_2_print.msh",
+    "meshes/head_pan_link_print.msh": "meshes/head_pan_link_print.msh",
+    "meshes/head_tilt_link_print.msh": "meshes/head_tilt_link_print.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "rotation_l",
+      "actuator": "rotation_l",
+      "label": {
+        "cs": "Levá ruka: otočení ramene",
+        "en": "Left arm: shoulder pan"
+      },
+      "group": "arm_l"
+    },
+    {
+      "name": "pitch_l",
+      "actuator": "pitch_l",
+      "label": {
+        "cs": "Levá ruka: rameno",
+        "en": "Left arm: shoulder lift"
+      },
+      "group": "arm_l"
+    },
+    {
+      "name": "elbow_l",
+      "actuator": "elbow_l",
+      "label": {
+        "cs": "Levá ruka: loket",
+        "en": "Left arm: elbow"
+      },
+      "group": "arm_l"
+    },
+    {
+      "name": "wrist_pitch_l",
+      "actuator": "wrist_pitch_l",
+      "label": {
+        "cs": "Levá ruka: zápěstí – náklon",
+        "en": "Left arm: wrist pitch"
+      },
+      "group": "arm_l"
+    },
+    {
+      "name": "wrist_roll_l",
+      "actuator": "wrist_roll_l",
+      "label": {
+        "cs": "Levá ruka: zápěstí – rotace",
+        "en": "Left arm: wrist roll"
+      },
+      "group": "arm_l"
+    },
+    {
+      "name": "jaw_l",
+      "actuator": "jaw_l",
+      "label": {
+        "cs": "Levá ruka: chapadlo",
+        "en": "Left arm: gripper"
+      },
+      "group": "arm_l",
+      "grip": true
+    },
+    {
+      "name": "rotation_r",
+      "actuator": "rotation_r",
+      "label": {
+        "cs": "Pravá ruka: otočení ramene",
+        "en": "Right arm: shoulder pan"
+      },
+      "group": "arm_r"
+    },
+    {
+      "name": "pitch_r",
+      "actuator": "pitch_r",
+      "label": {
+        "cs": "Pravá ruka: rameno",
+        "en": "Right arm: shoulder lift"
+      },
+      "group": "arm_r"
+    },
+    {
+      "name": "elbow_r",
+      "actuator": "elbow_r",
+      "label": {
+        "cs": "Pravá ruka: loket",
+        "en": "Right arm: elbow"
+      },
+      "group": "arm_r"
+    },
+    {
+      "name": "wrist_pitch_r",
+      "actuator": "wrist_pitch_r",
+      "label": {
+        "cs": "Pravá ruka: zápěstí – náklon",
+        "en": "Right arm: wrist pitch"
+      },
+      "group": "arm_r"
+    },
+    {
+      "name": "wrist_roll_r",
+      "actuator": "wrist_roll_r",
+      "label": {
+        "cs": "Pravá ruka: zápěstí – rotace",
+        "en": "Right arm: wrist roll"
+      },
+      "group": "arm_r"
+    },
+    {
+      "name": "jaw_r",
+      "actuator": "jaw_r",
+      "label": {
+        "cs": "Pravá ruka: chapadlo",
+        "en": "Right arm: gripper"
+      },
+      "group": "arm_r",
+      "grip": true
+    },
+    {
+      "name": "head_pan",
+      "actuator": "head_pan",
+      "label": {
+        "cs": "Hlava – otočení",
+        "en": "Head pan"
+      },
+      "group": "head"
+    },
+    {
+      "name": "head_tilt",
+      "actuator": "head_tilt",
+      "label": {
+        "cs": "Hlava – náklon",
+        "en": "Head tilt"
+      },
+      "group": "head"
+    }
+  ],
+  "groups": [
+    {
+      "id": "arm_l",
+      "label": {
+        "cs": "Levá ruka",
+        "en": "Left arm"
+      }
+    },
+    {
+      "id": "arm_r",
+      "label": {
+        "cs": "Pravá ruka",
+        "en": "Right arm"
+      }
+    },
+    {
+      "id": "head",
+      "label": {
+        "cs": "Hlava",
+        "en": "Head"
+      }
+    }
+  ],
+  "drive": {
+    "left": [
+      "wheel_left"
+    ],
+    "right": [
+      "wheel_right"
+    ],
+    "speed": 8.0
+  },
+  "view": {
+    "target": [
+      0,
+      0,
+      0.55
+    ],
+    "distance": 2.6,
+    "azimuth": 35,
+    "elevation": 15
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    }
+  },
+  "source": {
+    "cad": "https://github.com/Vector-Wangel/XLeRobot",
+    "authors": "Gaotian Wang (Vector-Wangel) and XLeRobot contributors; SO-ARM100 arms by TheRobotStudio",
+    "license": "Apache-2.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/xle-joints.json"
+  }
+}
