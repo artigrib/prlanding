@@ -664,4 +664,28 @@
     });
     render();
   }
+
+  /* long guides: on wide screens the contents list follows in the empty left column and marks the current section.
+     A visual aid only (aria-hidden, not focusable): keyboard and screen-reader users have the list at the top. */
+  (function () {
+    var toc = document.querySelector('main.doc ol.toc'); if (!toc) return;
+    var links = [].slice.call(toc.querySelectorAll('a[href^="#"]')), secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    if (links.length < 4 || secs.some(function (s) { return !s; })) return;
+    var side = document.createElement('nav'); side.className = 'toc-side'; side.setAttribute('aria-hidden', 'true');
+    var list = toc.cloneNode(true); list.className = 'toc-side-l'; list.removeAttribute('aria-label');
+    [].forEach.call(list.querySelectorAll('a'), function (a) { a.tabIndex = -1; });
+    side.appendChild(list); document.body.appendChild(side);
+    var items = [].slice.call(list.querySelectorAll('a')), foot = document.querySelector('footer'), mq = window.matchMedia('(min-width:1100px)'), raf = 0;
+    function update() {
+      raf = 0;
+      var on = mq.matches && toc.getBoundingClientRect().bottom < 0 && (!foot || foot.getBoundingClientRect().top > window.innerHeight * 0.6);
+      side.classList.toggle('on', on); document.body.classList.toggle('toc-side-on', on);
+      if (!on) return;
+      var cur = 0, line = window.innerHeight * 0.35;
+      secs.forEach(function (s, i) { if (s.getBoundingClientRect().top < line) cur = i; });
+      items.forEach(function (a, i) { a.classList.toggle('cur', i === cur); });
+    }
+    function req() { if (!raf) raf = requestAnimationFrame(update); }
+    window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req); update();
+  })();
 })();
