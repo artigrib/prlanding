@@ -25,7 +25,7 @@ export const driveActuators = (dr) => [...(dr.left || []), ...(dr.right || []), 
 
 /** Pick the language of a {cs, en} text. */
 /** Can the model move sideways (Q/E keys)? Omni wheels, or a gait with a strafe stride. */
-export const strafes = (meta) => !!((meta.drive && meta.drive.omni) || (meta.gait && meta.gait.joints.some((g) => g.by && g.by.strafe)));
+export const strafes = (meta) => !!((meta.drive && meta.drive.omni) || (meta.gait && meta.gait.joints.some((g) => (g.waves || []).some((w) => w.by && w.by.strafe))));
 export const tr = (t, lang) => (t && (t[lang] || t.cs)) || '';
 
 /** Check meta.json against the contract (structure only, no MJCF). Returns a list of messages; [] = valid. */
@@ -154,12 +154,20 @@ export function validateMeta(meta, folder) {
         g.joints.forEach((x, i) => {
           const w = `gait.joints[${i}]`;
           if (!isObj(x)) { err.push(`${w}: object`); return; }
-          extra(x, ['joint', 'base', 'amp', 'phase', 'wave', 'by'], w);
+          extra(x, ['joint', 'base', 'waves', 'fb'], w);
           if (!names.has(x.joint)) err.push(`${w}.joint: "${x.joint}" is not a panel joint`);
           else if (seen.has(x.joint)) err.push(`${w}: "${x.joint}" twice`); else seen.add(x.joint);
-          for (const k of ['base', 'amp', 'phase']) if (!isNum(x[k])) err.push(`${w}.${k}: number`);
-          if (!['sin', 'lift'].includes(x.wave)) err.push(`${w}.wave: sin or lift`);
-          if (x.by !== 'any' && !(isObj(x.by) && Object.keys(x.by).length && Object.entries(x.by).every(([k, v]) => ['fwd', 'strafe', 'turn'].includes(k) && isNum(v)))) err.push(`${w}.by: "any" or {fwd, strafe, turn}`);
+          if (!isNum(x.base)) err.push(`${w}.base: number`);
+          if (!Array.isArray(x.waves)) err.push(`${w}.waves: list (may be empty)`);
+          else x.waves.forEach((v, k) => {
+            const wv = `${w}.waves[${k}]`;
+            if (!isObj(v)) { err.push(`${wv}: object`); return; }
+            extra(v, ['amp', 'phase', 'wave', 'by'], wv);
+            for (const n of ['amp', 'phase']) if (!isNum(v[n])) err.push(`${wv}.${n}: number`);
+            if (!['sin', 'lift'].includes(v.wave)) err.push(`${wv}.wave: sin or lift`);
+            if (v.by !== 'any' && !(isObj(v.by) && Object.keys(v.by).length && Object.entries(v.by).every(([n, c]) => ['fwd', 'strafe', 'turn'].includes(n) && isNum(c)))) err.push(`${wv}.by: "any" or {fwd, strafe, turn}`);
+          });
+          if (x.fb !== undefined && !(isObj(x.fb) && Object.keys(x.fb).length && Object.entries(x.fb).every(([n, c]) => ['pitch', 'roll', 'dpitch', 'droll'].includes(n) && isNum(c)))) err.push(`${w}.fb: {pitch, roll, dpitch, droll} gains`);
         });
       }
     }

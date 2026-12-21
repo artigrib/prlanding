@@ -117,3 +117,12 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
   `tasks` (sesame also `gait`). Schema gains `gait` and `tasks.sample`.
 - `data/pipeline/targets.json` (A): hand and sesame S3.
 - duck and bhl stay S2 (an open-loop gait does not keep a biped up), reason in `docs/pipeline/sim-tasks.md`.
+
+## 2026-12-21 · Wave 4, two legs (duck) · gait with balance feedback
+
+- `sim/core/gait.js` (E): `meta.gait` joints now carry `waves` (summed) and optional `fb` (feedback on the body
+  tilt); a start blends in over 0.5 s, command changes fade over ~1 s, with feedback the stance stays balanced 2 s
+  after a stop. sesame's gait rewritten in the new form (same motion). `meta.js` and the schema follow.
+- `tools/sim-gait/` (new, no owner area): the search and check scripts and the parameter files.
+- `duck`: rules and `meta.json` S3 with `gait` and `tasks` (drive); `targets.json` duck S3.
+- bhl stays S2: falls from pushes, no turn yet; reason in `docs/pipeline/sim-tasks.md`.

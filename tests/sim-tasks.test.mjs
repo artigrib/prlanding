@@ -36,8 +36,8 @@ function rampTo(J, q, ms, sec = 2) {
 
 // wave 4, second group: the other arms with a model and the wheeled robots (docs/pipeline/sim-tasks.md lists who waits and why)
 const SECOND = ['parol6', 'thor', 'orca', 'exomy', 'lizard', 'osr', 'rc128', 'zcar2'];
-// third group: the hand (workspace from physics, its fingers are closed linkages) and the first walking robot
-const THIRD = ['hand', 'sesame'];
+// third group: the hand (workspace from physics, its fingers are closed linkages) and the walking robots
+const THIRD = ['hand', 'sesame', 'duck'];
 test('wave 4 robots have tasks', () => {
   for (const id of [...FIRST_ARMS, ...SECOND, ...THIRD]) assert.ok(WITH_TASKS.includes(id), id);
 });
@@ -198,8 +198,12 @@ test('gait contract: errors are reported', () => {
   assert.ok(v({ ...g, joints: [] }).some((e) => /gait.joints/.test(e)));
   assert.ok(v({ ...g, joints: [{ ...j0, joint: 'nope' }] }).some((e) => /not a panel joint/.test(e)));
   assert.ok(v({ ...g, joints: [j0, j0] }).some((e) => /twice/.test(e)));
-  assert.ok(v({ ...g, joints: [{ ...j0, wave: 'square' }] }).some((e) => /wave/.test(e)));
-  assert.ok(v({ ...g, joints: [{ ...j0, by: { up: 1 } }] }).some((e) => /\.by/.test(e)));
+  const w0 = j0.waves[0];
+  assert.ok(v({ ...g, joints: [{ ...j0, waves: [{ ...w0, wave: 'square' }] }] }).some((e) => /wave/.test(e)));
+  assert.ok(v({ ...g, joints: [{ ...j0, waves: [{ ...w0, by: { up: 1 } }] }] }).some((e) => /\.by/.test(e)));
+  assert.ok(v({ ...g, joints: [{ ...j0, waves: undefined }] }).some((e) => /waves/.test(e)));
+  assert.ok(v({ ...g, joints: [{ ...j0, fb: { yaw: 1 } }] }).some((e) => /\.fb/.test(e)));
+  assert.deepEqual(validateMeta(metaOf('duck'), 'duck'), []);
   assert.ok(v(g, { drive: metaOf('exomy').drive }).some((e) => /not both/.test(e)));
   assert.ok(validateMeta({ ...metaOf('hand'), tasks: { ...metaOf('hand').tasks, sample: 'random' } }, 'hand').some((e) => /sample/.test(e)));
 });
@@ -224,6 +228,32 @@ test('sesame: the gait walks forward, back, sideways and turns, upright, and eas
   assert.ok(l.y > 0.2 && r.y < -0.2, `sideways ${l.y} ${r.y}`);
   assert.ok(t.turned < -0.6, `turns ${t.turned}`);
   assert.ok(f.stance, 'the legs return to the stance');
+});
+
+test('duck: the gait with balance feedback walks forward, back and turns, and takes a side push that fells it open loop', async () => {
+  const up = (d) => 1 - 2 * (d.qpos[4] ** 2 + d.qpos[5] ** 2), yaw = (d) => 2 * Math.atan2(d.qpos[6], d.qpos[3]);
+  const walk = async (cmd, sec = 8, gait = null, push = null) => {
+    const { d, J, drive: G0, meta, free } = await loadTask('duck');
+    const drive = gait ? new Gait(J, gait) : G0;
+    if (gait) { const step = J.step.bind(J); J.step = (dt) => { drive.tick(dt); step(dt); }; }   // loadTask's G0 ticks too: harmless, its command is zero
+    drive.set(...cmd);
+    let u = 1, turned = 0, prev = yaw(d);
+    let t = 0;
+    run(J, sec, (dt) => { t += dt; if (push && Math.abs(t - push.t) < dt / 2) { d.qvel[0] += push.v[0]; d.qvel[1] += push.v[1]; } u = Math.min(u, up(d)); const y = yaw(d); turned += Math.atan2(Math.sin(y - prev), Math.cos(y - prev)); prev = y; });
+    const out = { x: d.qpos[0], turned, up: u };
+    drive.stop(); run(J, 2); out.after = up(d);
+    free();
+    return out;
+  };
+  const f = await walk([1, 0, 0]), b = await walk([-1, 0, 0]), l = await walk([0, 1, 0]), r = await walk([0, -1, 0]);
+  for (const w of [f, b, l, r]) { assert.ok(w.up > 0.9, `upright while walking (${w.up})`); assert.ok(w.after > 0.9, 'still standing after the stop'); }
+  assert.ok(f.x > 1, `forward ${f.x}`);
+  assert.ok(b.x < -1, `back ${b.x}`);
+  assert.ok(l.turned > 2 && r.turned < -2, `turns ${l.turned} ${r.turned}`);
+  const open = metaOf('duck').gait, noFb = { ...open, joints: open.joints.map(({ fb, ...j }) => j) };
+  const push = { t: 4, v: [0.02, 0.25] };                       // 0.25 m/s sideways, mid-stride
+  assert.ok((await walk([1, 0, 0], 8, null, push)).up > 0.9, 'the push is taken with the feedback');
+  assert.ok((await walk([1, 0, 0], 8, noFb, push)).up < 0.8, 'the same push fells the gait without the feedback');
 });
 
 test('taskXml appends the cube to the worldbody and to every keyframe', () => {
