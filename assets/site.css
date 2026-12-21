@@ -110,7 +110,7 @@ button{font-family:inherit}
 .crumb{padding-top:20px}
 .crumb a{color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .p-top{margin-top:32px;row-gap:28px;align-items:start}
-.gal{grid-column:1 / span 7;display:flex;flex-direction:column;gap:12px}
+.gal{grid-column:1 / span 7;display:flex;flex-direction:column;gap:12px;position:sticky;top:110px}
 .buy{grid-column:9 / span 4;display:flex;flex-direction:column;gap:28px;position:sticky;top:110px}
 .p-name{margin:0;font-size:clamp(40px,5.4vw,88px);font-weight:500;letter-spacing:-.05em;line-height:.95}
 .status{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--ink-2)}
@@ -251,7 +251,8 @@ legend{padding:0 0 10px;font-family:var(--mono);font-size:13px;color:var(--mute)
   .card-meta{padding-top:8px}
   /* product */
   .p-top{margin-top:12px;row-gap:24px}
-  .buy{position:static;gap:24px}
+  .gal,.buy{position:static}
+  .buy{gap:24px}
   .jump{margin-top:32px}
   .box li{grid-template-columns:32px minmax(0,1fr) auto}.box .t{display:none}
   .box li>span{min-width:0;overflow-wrap:anywhere}.box .q{max-width:9ch}

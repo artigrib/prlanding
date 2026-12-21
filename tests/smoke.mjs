@@ -193,10 +193,10 @@ await check('plan so101: totals, variant guard, checker, local state', '/plan/so
   await p.check('input[name=robot][value=pair]');
   if (await total() !== '384–405 €') throw new Error('pair total ' + await total());
   // a backordered line can be swapped to another recommended source and back
-  await p.locator('.plan-line', { hasText: 'C018' }).locator('summary').first().click();
+  await p.locator('.plan-line', { hasText: 'C018' }).locator('.plan-alts summary').click();
   await p.locator('.plan-line', { hasText: 'C018' }).locator('button[data-swap]').first().click();
   if (!(await p.locator('[data-testid=plan-swapped]').count())) throw new Error('source swap');
-  await p.locator('.plan-line', { hasText: 'C018' }).locator('summary').first().click();
+  await p.locator('.plan-line', { hasText: 'C018' }).locator('.plan-alts summary').click();
   await p.locator('.plan-line', { hasText: 'C018' }).locator('button[data-swap][data-src=""]').click();
   if (await p.locator('[data-testid=plan-swapped]').count() || await total() !== '384–405 €') throw new Error('swap back');
   if (!/OpenELAB[\s\S]*1\/191/.test(await p.locator('#variant-flags').innerText()) || !(await p.locator('#variant-flags .pb-no').count())) throw new Error('OpenELAB C001 not flagged nedoporučujeme');
