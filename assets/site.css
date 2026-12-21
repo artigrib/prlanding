@@ -807,3 +807,10 @@ span.nw{display:inline;white-space:nowrap}
 .pipe-l dd a{white-space:nowrap}
 .pipe-stale{color:var(--mute)}
 @media (max-width:560px){.pipe-l>div{grid-template-columns:1fr}}
+
+/* one shape language with the home page (assets/home.css): rounded buttons, image tiles and form fields */
+:root{--r-s:14px;--r-in:10px}
+.btn,.sim-cta,.card .go,.opt,.tier,.q-opt,.ws-box,.hero-fig{border-radius:var(--r-s)}
+.tag,.bot-st,.soon-t,.ph-tag,.reg-b{border-radius:6px}
+.tile,.vid-frame,.doc-fig img{border-radius:var(--r-s)}
+.soft-row input,.field input,.field textarea,input[type=email],input[type=text],input[type=search],input[type=url],textarea,select{border-radius:var(--r-in)}
