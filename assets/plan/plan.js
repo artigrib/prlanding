@@ -26,7 +26,7 @@ const S = {
     flagsH: 'Zdroje, které nedoporučujeme nebo kde je třeba dát pozor', allJoints: 'všechny klouby', jointN: (a, j, n) => `${a}, kloub ${j} (${n})`, joints1: 'kloub', joints: 'klouby', and: 'a',
     verdict: { match: 'Sedí', likely: 'Pravděpodobně sedí', check_selection: 'Zkontrolujte vybranou variantu', mismatch: 'Nesedí', inconsistent: 'Nedoporučujeme: inzerát si odporuje', unknown: 'Nelze určit' },
     found: 'V textu', none: 'nic', tools: 'Šrouby a horny serv: viz tabulka šroubů.', time: (p, w) => `${p ? `Tisk ${p} h (tiskárna běží sama) a ` : ''}${w} h práce podle etap návodu. Je to odhad, ne slib.`, guide: 'Návod na sestavení', stage: 'Etapa', optStage: 'volitelné', guideFor: 'v návodu: etapa',
-    printNote: 'Tisk', track: 'Číslo zásilky', trackHint: 'jen u vás v prohlížeči', optional: 'volitelné',
+    printNote: 'Tisk', more: 'Podrobnosti', track: 'Číslo zásilky', trackHint: 'jen u vás v prohlížeči', optional: 'volitelné',
     altH: 'Alternativa pro pár', altNote: 'Cena bez dopravy a cla, převzato', service: 'Nabídku udělá', checked: 'ověřeno',
     req: 'nutné', opt: 'volitelné', backorder: 'Sklad', printed_by_you: 'Soubory STL', fx: 'Kurz',
     part: 'Díl', need: 'Co hledat', avoid: 'Čemu se vyhnout', partFor: 'Který díl', srcs: 'Zdroje', checkedOn: 'ověřeno',
@@ -70,7 +70,7 @@ const S = {
     flagsH: 'Sources we do not recommend or that need care', allJoints: 'all joints', jointN: (a, j, n) => `${a}, joint ${j} (${n})`, joints1: 'joint', joints: 'joints', and: 'and',
     verdict: { match: 'Matches', likely: 'Probably matches', check_selection: 'Check the selected variant', mismatch: 'Does not match', inconsistent: 'Not recommended: the listing contradicts itself', unknown: 'Cannot tell' },
     found: 'Found', none: 'nothing', tools: 'Servo screws and horns: see the screw table.', time: (p, w) => `${p ? `Printing ${p} h (unattended) and ` : ''}${w} h of work across the guide’s stages. This is an estimate, not a promise.`, guide: 'Assembly guide', stage: 'Stage', optStage: 'optional', guideFor: 'guide: stage',
-    printNote: 'Print', track: 'Tracking number', trackHint: 'stored only in your browser', optional: 'optional',
+    printNote: 'Print', more: 'Details', track: 'Tracking number', trackHint: 'stored only in your browser', optional: 'optional',
     altH: 'Alternative for a pair', altNote: 'Price without shipping and duty, carried', service: 'Get a quote from', checked: 'checked',
     req: 'required', opt: 'optional', backorder: 'Stock', printed_by_you: 'STL files', fx: 'FX',
     part: 'Part', need: 'Look for', avoid: 'Avoid', partFor: 'Which part', srcs: 'Sources', checkedOn: 'checked',
@@ -226,6 +226,12 @@ function roleOf(l) {
 // "check this" notes stay neutral; red only for sources we do not recommend
 const flagCls = (x) => `plan-flag${x.recommend === false ? ' plan-flag-no' : ''}`;
 const backorder = (t) => { const st = stockState(t, TODAY); return !st.backorder ? null : st.expected && !st.past ? date(st.expected) : ''; };
+// secondary notes (print time, how the variant was checked) fold under one summary so each line reads as name, qty, price
+window.addEventListener('beforeprint', () => { for (const d of document.querySelectorAll('.pl-more')) d.open = true; });
+const lineMore = (l) => {
+  const t = (l.print_hours ? `<small>${S.printNote}: ${rng(l.print_hours)} ${S.h} (${S.est})</small>` : '') + (l.note_cs ? `<small>${esc(pick(l, 'note'))}</small>` : '');
+  return t ? `<details class="pl-more"><summary>${S.more}</summary>${t}</details>` : '';
+};
 function line(l, gi) {
   const k = `${current.robot}|${l.component}|${l.source}`;
   const id = `ord-${gi}-${l.component.replace(/[^a-z0-9]/gi, '-')}`;
@@ -238,7 +244,7 @@ function line(l, gi) {
   const bo = backorder(l.stock);
   return `<li class="plan-line" id="pl-${esc(l.component.replace(/[^a-z0-9]/gi, '-'))}">
 <span class="pl-chk"><input type="checkbox" id="${id}" data-k="${esc(k)}"${state.ordered[k] ? ' checked' : ''}><label for="${id}">${S.ordered}</label></span>
-<span class="pl-name"><b>${esc(pick(l, 'name'))}</b>${roleOf(l) ? `<span class="pl-role" data-testid="plan-role">${esc(roleOf(l))}</span>` : ''}${l.stock ? `<small>${S.backorder}: ${esc(stock(l.stock, l.checked))}</small>` : ''}${bo != null && l.alternatives.some((a) => a.selectable) ? `<span class="plan-flag" data-testid="plan-backorder">${esc(S.backorderNote(bo))}</span>` : ''}${l.swapped ? `<small data-testid="plan-swapped">${S.swapped}</small>` : ''}${l.flag ? `<span class="${flagCls(l)}">${esc(L === 'cs' ? l.flag_reason_cs : l.flag_reason)}</span>` : ''}${l.print_hours ? `<small>${S.printNote}: ${rng(l.print_hours)} ${S.h} (${S.est})</small>` : ''}${l.note_cs ? `<small>${esc(pick(l, 'note'))}</small>` : ''}${reviews(l.reviews)}</span>
+<span class="pl-name"><b>${esc(pick(l, 'name'))}</b>${roleOf(l) ? `<span class="pl-role" data-testid="plan-role">${esc(roleOf(l))}</span>` : ''}${l.stock ? `<small>${S.backorder}: ${esc(stock(l.stock, l.checked))}</small>` : ''}${bo != null && l.alternatives.some((a) => a.selectable) ? `<span class="plan-flag" data-testid="plan-backorder">${esc(S.backorderNote(bo))}</span>` : ''}${l.swapped ? `<small data-testid="plan-swapped">${S.swapped}</small>` : ''}${l.flag ? `<span class="${flagCls(l)}">${esc(L === 'cs' ? l.flag_reason_cs : l.flag_reason)}</span>` : ''}${lineMore(l)}${reviews(l.reviews)}</span>
 <span class="pl-qty">${qty}</span>
 <span class="pl-price">${price}</span>
 <span class="pl-src">${badge(l.status, l.checked)} <a href="${esc(l.url)}" rel="noopener">${l.source === 'filament' ? S.printed_by_you : S.open}<span class="sr-only"> (${esc(pick(l, 'name'))})</span></a></span>

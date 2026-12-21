@@ -71,6 +71,8 @@
 .pl-name{display:flex;flex-direction:column;gap:2px;min-width:0}
 .pl-name b{font-weight:500}
 .pl-name small{color:var(--mute);font-size:14px}
+.pl-more summary{cursor:pointer;width:max-content;font-size:14px;color:var(--ink-2);min-height:24px}
+.pl-more small{display:block;margin-top:4px}
 .pl-src{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .pl-src a{display:inline-flex;align-items:center;min-height:24px;text-underline-offset:3px}
 .plan-alts{grid-column:2 / -1;font-size:14px}
@@ -121,6 +123,7 @@
   .plan-opt:not(:has(input:checked)){display:none}
   .plan-line{grid-template-columns:70px minmax(0,1fr) 60px minmax(0,1fr) 140px;font-size:10pt;break-inside:avoid}
   .plan-alts{display:none}
+  .pl-more summary{display:none}
   .pl-src a::after{content:" " attr(href);font-size:8pt;word-break:break-all}
   .plan-grp{break-inside:auto}
 }
