@@ -47,7 +47,7 @@ button{font-family:inherit}
 .jrow{padding:6px 8px;margin:0 -8px;border-left:3px solid transparent}
 .jrow.sel{border-left-color:var(--accent);background:var(--sand)}
 .jrow label{display:flex;justify-content:space-between;gap:8px;font-size:14px}
-.jval{font-family:var(--mono);font-size:13px}
+.jval{white-space:nowrap;font-family:var(--mono);font-size:13px}
 .jrow input{width:100%;accent-color:var(--accent);margin:4px 0 0}
 .jrange{font-family:var(--mono);font-size:11px;color:var(--mute)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}

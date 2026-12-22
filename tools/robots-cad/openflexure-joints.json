@@ -399,6 +399,7 @@
       }
     }
   ],
+  "tip": {"body": "stage", "pos": [0, 0, 0.027], "label": {"cs": "Stolek se vzorkem", "en": "Sample stage"}},
   "view": {
     "target": [
       0,

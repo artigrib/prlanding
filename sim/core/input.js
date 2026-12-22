@@ -9,6 +9,7 @@
 // Keys go by their place on the keyboard (e.code): WASD works on Czech, Russian and French layouts alike.
 
 import { ArmIK } from './ik.js';
+import { Axes } from './axes.js';
 import { modesOf, keyCode, asMove, heading, MOVE_CODES } from './scheme.js';
 
 const DEAD = 0.15;
@@ -25,6 +26,7 @@ export class Input {
     const m = sim.meta, tips = (m.tasks && m.tasks.tips) || [];
     this.modes = modesOf(m, this.J.list, !!sim.drive);
     for (const x of this.modes) if (x.kind === 'arm') x.ik = new ArmIK(sim.mj, sim.m, sim.d, this.J, tips[x.tip]);
+    for (const x of this.modes) if (x.kind === 'axes') x.axes = new Axes(sim.mj, sim.m, sim.d, this.J, m);
     this.mode = this.modes[0] || { kind: 'none', id: 'none' };
     this.down = (e) => this.key(e, true); this.up = (e) => this.key(e, false);
     this.clear = () => this.release();
@@ -34,7 +36,7 @@ export class Input {
   dispose() {
     this.target.removeEventListener('keydown', this.down); this.target.removeEventListener('keyup', this.up);
     window.removeEventListener('blur', this.clear); document.removeEventListener('visibilitychange', this.clear);
-    for (const x of this.modes) if (x.ik) x.ik.dispose();
+    for (const x of this.modes) { if (x.ik) x.ik.dispose(); if (x.axes) x.axes.dispose(); }
   }
   release() { this.held.clear(); this.stick.x = this.stick.y = 0; this.slow = false; }
 
@@ -123,7 +125,7 @@ export class Input {
     const a = this.axes(dt), { J, mode } = this;
     let fwd = 0, turn = 0, strafe = 0, arm = false;
     if (this.byJoint) {
-      if (a.x && J.count) { J.byHand(this.sel); J.nudge(this.sel, a.x * JOINT_SPEED * (J.list[this.sel].slide ? 0.1 : 1) * dt); this.used.add('joint'); }
+      if (a.x && J.count) { J.byHand(this.sel); const j = J.list[this.sel]; J.nudge(this.sel, a.x * (j.slide ? Math.min(0.1 * JOINT_SPEED, (j.hi - j.lo) / 2.5) : JOINT_SPEED) * dt); this.used.add('joint'); }
     } else if (mode.kind === 'drive') {
       fwd = a.y; turn = -a.x; strafe = this.drive.holonomic ? a.z : 0;
       if (fwd || turn || strafe) this.used.add('move');
@@ -139,10 +141,7 @@ export class Input {
       }
       if (a.w && ik.roll >= 0) { J.playing = false; J.nudge(ik.roll, a.w * WRIST_SPEED * dt); this.used.add('wrist'); }
     } else if (mode.kind === 'axes') {
-      [a.x, a.y, a.z].forEach((v, i) => {
-        if (!v || i >= J.count) return;
-        const j = J.list[i]; J.playing = false; J.nudge(i, v * (j.hi - j.lo) / 2.5 * dt); this.used.add('move');
-      });
+      if ((a.x || a.y || a.z) && mode.axes.keys(a, heading({ target: this.sim.view.controls.target, position: this.sim.view.camera.position }), dt)) this.used.add('move');
     }
     this.moving = arm;
     if (this.drive) this.drive.set(fwd, turn, strafe);

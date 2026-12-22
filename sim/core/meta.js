@@ -6,9 +6,9 @@ export const CONTRACT_VERSION = 1;
 export const LEVELS = ['S1', 'S2', 'S3'];
 export const ID_RE = /^[a-z0-9][a-z0-9_-]*$/;
 
-const TOP = ['id', 'version', 'level', 'name', 'page', 'model', 'files', 'keyframe', 'joints', 'groups', 'view', 'render', 'drive', 'gait', 'stand', 'tasks', 'source'];
+const TOP = ['id', 'version', 'level', 'name', 'page', 'model', 'files', 'keyframe', 'joints', 'groups', 'tip', 'view', 'render', 'drive', 'gait', 'stand', 'tasks', 'source'];
 const JOINT = ['name', 'actuator', 'label', 'group', 'grip'];
-const RENDER = ['materials', 'hideBodies', 'floor', 'visual'];
+const RENDER = ['materials', 'hideBodies', 'floor', 'visual', 'face'];
 const VIEW = ['target', 'distance', 'azimuth', 'elevation', 'follow'];
 const DRIVE = ['left', 'right', 'omni', 'speed', 'steer'];
 const TASKS = ['missions', 'tips', 'cube', 'sample', 'lerobot'];
@@ -85,6 +85,12 @@ export function validateMeta(meta, folder) {
     });
   }
 
+  if (meta.tip !== undefined) {
+    const t = meta.tip;
+    if (!isObj(t) || !isStr(t.body) || !(Array.isArray(t.pos) && t.pos.length === 3 && t.pos.every(isNum))) err.push('tip: { body, pos: [x, y, z], label }');
+    else { extra(t, ['body', 'pos', 'label'], 'tip'); text(t.label, 'tip.label'); }
+    if ((meta.joints || []).length > 3 || meta.tasks) err.push('tip: for machines with up to three axes; arms name theirs in tasks.tips');
+  }
   if (meta.view !== undefined) {
     if (!isObj(meta.view)) err.push('view: object');
     else {
@@ -107,6 +113,11 @@ export function validateMeta(meta, folder) {
       }
       if (r.hideBodies !== undefined && !(Array.isArray(r.hideBodies) && r.hideBodies.every(isStr))) err.push('render.hideBodies: list of body names');
       if (r.visual !== undefined && !(isStr(r.visual) && /^[\w.-]+\.glb$/.test(r.visual))) err.push('render.visual: a .glb next to meta.json');
+      if (r.face !== undefined) {
+        const v = r.face, nums = (a, n) => Array.isArray(a) && a.length === n && a.every(isNum);
+        if (!isObj(v) || !isStr(v.body) || !nums(v.pos, 3) || !nums(v.size, 2)) err.push('render.face: { body, pos: [x, y, z], size: [w, h] }');
+        else extra(v, ['body', 'pos', 'size'], 'render.face');
+      }
       if (r.floor !== undefined && typeof r.floor !== 'boolean') err.push('render.floor: boolean');
     }
   }
@@ -274,6 +285,9 @@ export function checkModel(meta, mj, m) {
     }
   }
   for (const t of (meta.tasks && meta.tasks.tips) || []) if (id('mjOBJ_BODY', t.body) < 0) err.push(`tasks.tips: body "${t.body}" is not in the MJCF`);
+  if (meta.tip && id('mjOBJ_BODY', meta.tip.body) < 0) err.push(`tip: body "${meta.tip.body}" is not in the MJCF`);
+  const face = meta.render && meta.render.face;
+  if (face && id('mjOBJ_BODY', face.body) < 0) err.push(`render.face: body "${face.body}" is not in the MJCF`);
   if (meta.keyframe && id('mjOBJ_KEY', meta.keyframe) < 0) err.push(`keyframe "${meta.keyframe}" is not in the MJCF`);
   for (const b of (meta.render && meta.render.hideBodies) || []) if (id('mjOBJ_BODY', b) < 0) err.push(`render.hideBodies: body "${b}" is not in the MJCF`);
   for (const mat of Object.keys((meta.render && meta.render.materials) || {})) if (id('mjOBJ_MATERIAL', mat) < 0) err.push(`render.materials: material "${mat}" is not in the MJCF`);

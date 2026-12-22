@@ -2,9 +2,7 @@
 // Sliders set targets; the readout shows where the joint really is (physics may lag or be blocked).
 
 import { tr } from './meta.js';
-
-const deg = (v) => Math.round((v * 180) / Math.PI);
-const mm = (v) => Math.round(v * 1000);
+import { valueText } from './joints.js';
 
 export class JointPanel {
   constructor(el, joints, meta, lang) {
@@ -23,7 +21,7 @@ export class JointPanel {
   }
 
   row(i, lang) {
-    const j = this.J.list[i], unit = j.slide ? 'mm' : '°', fmt = j.slide ? mm : deg;
+    const j = this.J.list[i], unit = j.slide ? 'mm' : '°', fmt = (v) => valueText(j, v, lang, false);
     const wrap = document.createElement('div'); wrap.className = 'jrow'; wrap.dataset.joint = j.name;
     const id = 'j-' + j.name;
     const label = document.createElement('label'); label.htmlFor = id;

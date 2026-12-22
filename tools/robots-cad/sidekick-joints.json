@@ -36,7 +36,7 @@
     "changes": "parts kept in the positions of the authors' per-part STEP files; the feet (only one of eight is placed in the files), the unvalidated motor cap variant and the 50 ml tube holder left out; motors, pumps, tubing, circuit board and screws are not modelled; joint ranges from the authors' well-plate angle table (Pico_Snapshot/kinematicsfunctions.py)"
   },
   "links": [
-    { "name": "base", "parts": ["^Base", "PCB Tray", "Button Housing", "Motor Mount", "^Motor Cap", "Switch Mount", "Pump Mount", "Adapter Clamp", "96 Well"], "faces": 20000 },
+    { "name": "base", "parts": ["^Base", "PCB Tray", "Button Housing", "Motor Mount", "^Motor Cap", "Switch Mount", "Pump Mount", "Adapter Clamp", "96 Well"], "faces": 20000, "pieces": 40 },
     { "name": "arm_one", "parts": ["Arm One"], "faces": 800 },
     { "name": "arm_two", "parts": ["Arm Two"], "faces": 800 },
     { "name": "arm_three", "parts": ["Arm Three"], "faces": 800 },
@@ -46,29 +46,30 @@
     {
       "name": "swing", "parent": "base", "child": "arm_one", "type": "hinge",
       "axis": [0, 0, 1], "pos": [-843, 270, -10],
-      "range": [-75, 35], "home": 0,
+      "range": [-75, 35], "home": -45,
       "label": { "cs": "Otočení ramene (motor 1)", "en": "Arm swing (motor 1)" }, "group": "arm"
     },
     {
       "name": "spread", "parent": "arm_one", "child": "arm_two", "type": "hinge",
       "axis": [0, 0, 1], "pos": [-843, 270, -10],
-      "range": [-55, 25], "home": 0,
+      "range": [-55, 25], "home": -15,
       "label": { "cs": "Rozevření ramene (motor 2 proti 1)", "en": "Arm spread (motor 2 vs 1)" }, "group": "arm"
     },
     {
       "name": "link_three", "parent": "arm_two", "child": "arm_three", "type": "hinge",
-      "axis": [0, 0, 1], "pos": [-873, 270, -10], "range": [-35, 65], "home": 0,
+      "axis": [0, 0, 1], "pos": [-873, 270, -10], "range": [-35, 65], "home": 15,
       "follow": { "joint": "spread", "ratio": -1, "offset": 0 },
       "label": { "cs": "Táhlo", "en": "Link" }
     },
     {
       "name": "link_four", "parent": "arm_one", "child": "arm_four", "type": "hinge",
-      "axis": [0, 0, 1], "pos": [-843, 340, -10], "range": [-65, 35], "home": 0,
+      "axis": [0, 0, 1], "pos": [-843, 340, -10], "range": [-65, 35], "home": -15,
       "follow": { "joint": "spread", "ratio": 1, "offset": 0 },
       "label": { "cs": "Výložník", "en": "Boom" }
     }
   ],
   "groups": [{ "id": "arm", "label": { "cs": "Rameno", "en": "Arm" } }],
+  "tip": {"body": "arm_four", "pos": [0.1026, 0, -0.005], "label": {"cs": "Tryska nad destičkou", "en": "Nozzle over the plate"}},
   "view": { "target": [0, 0, 0.06], "distance": 0.55, "azimuth": 60, "elevation": 35 },
   "mesh": { "faces": 3000, "tol": 0.15, "ang": 0.4 }
 }
