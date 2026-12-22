@@ -212,13 +212,16 @@ test('Drive: differential car goes forward on W and turns left on A', async () =
   c.model.delete(); c.data.delete();
 });
 
-test('Drive with steer: wheels get speed*fwd, the steering joint turns by turn*max', async () => {
+test('Drive with steer: straight ahead all wheels run alike, in a curve the outer ones faster; the steering joint turns by turn*max', async () => {
   const c = await car(true);
   c.D.set(0.5, 1);
   const a = (n) => c.mj.mj_name2id(c.model, c.mj.mjtObj.mjOBJ_ACTUATOR.value, n);
-  assert.equal(c.data.ctrl[a('vl')], 7.5); assert.equal(c.data.ctrl[a('vr')], 7.5); assert.equal(c.data.ctrl[a('vf')], 7.5);
+  const v = (n) => c.data.ctrl[a(n)];
+  assert.ok(v('vl') > 0 && v('vl') < v('vr') && Math.max(v('vl'), v('vr'), v('vf')) <= 7.5 + 1e-9, `left turn: ${v('vl')} ${v('vr')} ${v('vf')}`);
   assert.equal(c.data.ctrl[a('steer')], 0.5);
-  c.run(1);
+  c.D.set(0.5, 0); assert.deepEqual([v('vl'), v('vr'), v('vf')], [7.5, 7.5, 7.5]);
+  c.D.set(0, 1); assert.equal(c.D.cmd.turn, 0, 'a standing car does not turn');
+  c.D.set(0.5, 1); c.run(1);
   const st = c.data.qpos[c.model.jnt_qposadr[c.mj.mj_name2id(c.model, c.mj.mjtObj.mjOBJ_JOINT.value, 'st')]];
   assert.ok(Math.abs(st - 0.5) < 0.1, `steering angle ${st}`);
   assert.ok(!c.J.unstable());

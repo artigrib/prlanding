@@ -7,7 +7,7 @@ import { validateMeta, checkModel } from '../sim/core/meta.js';
 import { Joints } from '../sim/core/joints.js';
 import { Drive } from '../sim/core/drive.js';
 import { Gait } from '../sim/core/gait.js';
-import { mountModel, loadMujoco, MODELS_DIR } from '../sim/core/mujoco.js';
+import { mountModel, loadMujoco, resetPose, MODELS_DIR } from '../sim/core/mujoco.js';
 import { taskXml, taskReader, workspace, Mission, Recorder, rootBody, MISSIONS, CUBE } from '../sim/core/tasks.js';
 import { buildDataset, specFromMeta, parseDemo, toUnit, BASE_NAMES } from '../sim/core/lerobot.js';
 import { metaOf, modelIds, read } from './sim-node.mjs';
@@ -112,11 +112,11 @@ for (const id of WITH_TASKS) {
   if (metaOf(id).tasks.missions.includes('drive')) {
     test(`${id}: drive: the base moves on command and the rings count in order`, async () => {
       const { mj, m, d, J, drive, meta, ws, free } = await loadTask(id);
-      const ms = new Mission({ mj, m, d, meta, ws }, 'drive', 1).start(), r = ms.root, q = m.jnt_qposadr[m.body_jntadr[r]];
+      let ms = new Mission({ mj, m, d, meta, ws }, 'drive', 1).start(); const r = ms.root, q = m.jnt_qposadr[m.body_jntadr[r]];
       const p0 = Array.from(d.xpos.subarray(3 * r, 3 * r + 2));
       drive.set(1, 0); run(J, 1.5, (dt) => ms.update(dt)); drive.stop(); run(J, 0.5);
       assert.ok(Math.hypot(d.xpos[3 * r] - p0[0], d.xpos[3 * r + 1] - p0[1]) > 0.1, 'forward command moves the base');
-      ms.update(0);
+      ms = new Mission({ mj, m, d, meta, ws }, 'drive', 1).start();
       const order = [2, 0, 1];                                     // out of order: only the active ring counts
       d.qpos[q] = ms.targets[order[0]].pos[0]; d.qpos[q + 1] = ms.targets[order[0]].pos[1]; mj.mj_forward(m, d);
       assert.equal(ms.update(1 / 60).k, 0);
@@ -169,6 +169,23 @@ for (const id of WITH_TASKS) {
     assert.match(files['README.md'], new RegExp('robot_type `' + spec.robotType + '`'));
     assert.throws(() => parseDemo({ ...demo, robot: 'other' }, spec), /not of/);
     assert.throws(() => parseDemo({ ...demo, names: demo.names.slice(1) }, spec), /names/);
+    free();
+  });
+}
+
+for (const id of ['rc128', 'zcar2', 'lizard']) {
+  test(`${id}: a car reaches the rings of any round driving forward only`, async () => {
+    const { mj, meta, m, d, J, drive, ws, free } = await loadTask(id), f = meta.tasks.lerobot.base.forward || [1, 0];
+    for (let seed = 1; seed <= 8; seed++) {
+      resetPose(mj, m, d, meta); J.resetTargets();
+      const ms = new Mission({ mj, m, d, meta, ws }, 'drive', seed).start(), b = 9 * ms.root;
+      for (let t = 0; t < 15 && !ms.done; t += 1 / 60) {
+        const x = d.xpos, R = d.xmat, g = ms.targets[ms.k].pos, yaw = Math.atan2(R[b + 3] * f[0] + R[b + 4] * f[1], R[b] * f[0] + R[b + 1] * f[1]);
+        let e = Math.atan2(g[1] - x[3 * ms.root + 1], g[0] - x[3 * ms.root]) - yaw; e = Math.atan2(Math.sin(e), Math.cos(e));
+        drive.set(1, Math.abs(e) > 0.12 ? Math.sign(e) : 0); J.step(1 / 60); ms.update(1 / 60);
+      }
+      assert.ok(ms.done, `seed ${seed}: ${ms.k} of 3 rings`);
+    }
     free();
   });
 }
