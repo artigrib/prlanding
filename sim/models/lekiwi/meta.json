@@ -181,9 +181,9 @@
         "arm_gripper": "arm_gripper"
       },
       "base": {
-        "x": 0.14,
-        "y": 0.17,
-        "theta": 186
+        "x": 0.29,
+        "y": 0.29,
+        "theta": 155
       }
     }
   },

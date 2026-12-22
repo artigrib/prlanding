@@ -14,7 +14,7 @@
     "license": "CC-BY-SA-4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "license_file": "ws_thor/src/thor_urdf/LICENSE",
-    "modified": "2026-12-21",
+    "modified": "2026-12-22",
     "urdf": "ws_thor/src/thor_urdf/urdf/thor.urdf.xacro",
     "notice": [
       "Thor - Open Source, 3D printable Robotic Arm, (c) Ángel L. M. (AngelLM), https://github.com/AngelLM/Thor,",

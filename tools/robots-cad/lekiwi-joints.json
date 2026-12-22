@@ -14,9 +14,9 @@
   "license": "Apache-2.0",
   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
   "license_file": "LICENSE.txt",
-  "modified": "2026-12-21",
+  "modified": "2026-12-22",
   "urdf": "URDF/LeKiwi.urdf",
-  "changes": "masses and inertias estimated from the part volumes (the URDF export carries solid-density masses, 17 kg in total); arm limits from the SO-101 MuJoCo model (MuJoCo Menagerie) because the URDF leaves them unlimited; omni wheels as a driven hub with a free-rolling sphere (rollers not modelled)",
+  "changes": "masses and inertias estimated from the part volumes (the URDF export carries solid-density masses, 17 kg in total); arm limits: the travel of the SO-101 MuJoCo model (MuJoCo Menagerie), set against the stops in the CAD, because the URDF leaves them unlimited; omni wheels as capsules that slide freely along the axle (rollers not modelled)",
   "yaw": -90
  },
  "joints": [
@@ -39,8 +39,8 @@
    "name": "arm_shoulder_lift",
    "servo": "sts3215",
    "range": [
-    -100,
-    100
+    -174,
+    26
    ],
    "label": {
     "cs": "Rameno",
@@ -53,8 +53,8 @@
    "name": "arm_elbow_flex",
    "servo": "sts3215",
    "range": [
-    -97,
-    97
+    -6,
+    180
    ],
    "label": {
     "cs": "Loket",
@@ -67,8 +67,8 @@
    "name": "arm_wrist_flex",
    "servo": "sts3215",
    "range": [
-    -95,
-    95
+    -48,
+    142
    ],
    "label": {
     "cs": "Zápěstí – náklon",
@@ -94,6 +94,7 @@
    "urdf": "arm_gripper",
    "name": "arm_gripper",
    "servo": "sts3215",
+   "reverse": true,
    "range": [
     -10,
     100
@@ -215,9 +216,9 @@
     "arm_gripper": "arm_gripper"
    },
    "base": {
-    "x": 0.14,
-    "y": 0.17,
-    "theta": 186
+    "x": 0.29,
+    "y": 0.29,
+    "theta": 155
    }
   }
  }

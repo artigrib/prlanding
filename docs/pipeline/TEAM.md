@@ -146,3 +146,17 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
 
 - Docs only (`docs/pipeline/sim-tasks.md`): turning and swing-leg foot placement tried for bhl; the hard set still
   fails 17–26 of 57, so bhl stays S2. No code change.
+
+## 2026-12-22 · Physics: links stop at each other, robots do not turn by themselves
+
+- `tools/robots-cad/collide.py` (new, F1): adds self-collision pieces to `robot.xml`. Run it after every `cad2mjcf.py`.
+  All converted S2/S3 models and sidekick, stackchan have them; orca keeps its authors' own; openflexure, poseidon and
+  uc2 have no links that can meet. Geoms for floor and cube are unchanged, so gaits behave as before.
+- `cad2mjcf.py` (F1): rules `reverse`, `shift`, `glide`, passive joints without `range`; omni wheels are a capsule with
+  a sliding floor pair (the old sphere lost its grip after a quarter turn, LeKiwi turned while driving straight).
+- Rules: ranges of koch, lekiwi, stackchan end where the CAD parts meet; the jaw of koch and lekiwi opens away from the
+  fixed finger; free wheels of lizard and rc128 have no end stop; XLeRobot's casters stand on the floor and slide.
+  `lerobot.base` of lekiwi and xle measured again (faster): old recordings of these two used other nominal speeds.
+- `sim/core/joints.js` (E): S1 joints stop before links meet; the demo holds a free robot as on a stand; home and demo
+  pick up a fallen robot. `sim/core/tasks.js`: no targets in folded or tipping poses.
+- New `tests/sim-collide.test.mjs`.

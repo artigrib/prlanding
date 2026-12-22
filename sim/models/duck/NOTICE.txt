@@ -8,4 +8,5 @@ Licence: Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0)
 Changes: converted from the authors' CAD (mini_bdx/robots/open_duck_mini_v2/robot.urdf) by tools/robots-cad/cad2mjcf.py
 with tools/robots-cad/duck-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints
 and actuators, masses and inertias estimated from volumes, recoloured, joint limits, masses and inertias are the authors' URDF values; servo gains and joint damping from the authors' MJCF (robot.xml next to the URDF).
-Modified 2026-12-21 by printedrobotics.cz. This derivative is shared under the same licence, Apache-2.0.
+Convex pieces for contact between the links added from visual.glb by tools/robots-cad/collide.py.
+Modified 2026-12-22 by printedrobotics.cz. This derivative is shared under the same licence, Apache-2.0.
