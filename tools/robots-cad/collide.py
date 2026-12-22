@@ -96,6 +96,11 @@ class Robot:
         self.xml = strip(self.source)
         with open(os.path.join(self.folder, 'meta.json')) as f:
             self.meta = json.load(f)
+        rules = os.path.join(REPO, 'tools', 'robots-cad', rid + '-joints.json')
+        self.pieces = {}                 # links[].pieces of the rules: more than HULLS for a housing with links inside
+        if os.path.exists(rules):
+            with open(rules) as f:
+                self.pieces = {l['name']: l['pieces'] for l in json.load(f).get('links', []) if 'pieces' in l}
         self.m = self.compile(self.xml)
         self.shapes = self.drawn()
 
@@ -151,9 +156,9 @@ class Robot:
         return d
 
 
-def pieces(V, F):
+def pieces(V, F, n=HULLS):
     s = np.ptp(V, 0).max()
-    out = vhacdx.compute_vhacd(V / s, np.c_[np.full(len(F), 3), F].astype(np.uint32).ravel(), maxConvexHulls=HULLS, resolution=100000,
+    out = vhacdx.compute_vhacd(V / s, np.c_[np.full(len(F), 3), F].astype(np.uint32).ravel(), maxConvexHulls=n, resolution=100000 if n == HULLS else 400000,
                                minimumVolumePercentErrorAllowed=1.0, maxRecursionDepth=10, shrinkWrap=True, fillMode='flood',
                                maxNumVerticesPerCH=VERTS, asyncACD=False, minEdgeLength=2, findBestPlane=False)
     return [np.asarray(v) * s for v, _ in out if len(v) >= 4 and np.ptp(np.asarray(v) * s, 0).min() > 0.0005]
@@ -191,6 +196,16 @@ def relative(d, a, b):
     return Rb.T @ Ra, Rb.T @ (d.xpos[a] - d.xpos[b])
 
 
+def follow(m, d):
+    """Joint equalities (gears, parallelogram links) by hand: nothing integrates them on S1 (Joints.applyFollowers)."""
+    for _ in range(2):
+        for e in range(m.neq):
+            if m.eq_type[e] == mujoco.mjtEq.mjEQ_JOINT and m.eq_active0[e]:
+                a, b = (m.jnt_qposadr[i] if i >= 0 else -1 for i in (m.eq_obj1id[e], m.eq_obj2id[e]))
+                x = d.qpos[b] - m.qpos0[b] if b >= 0 else 0
+                d.qpos[a] = m.qpos0[a] + np.polyval(m.eq_data[e][:5][::-1], x)
+
+
 def poses(R):
     """Random reachable poses: joint targets simulated without self-collision (S1: set directly)."""
     m, r = R.m, np.random.default_rng(3)
@@ -206,6 +221,7 @@ def poses(R):
                 i = m.joint(j).id
                 d.qpos[m.jnt_qposadr[i]] = r.uniform(*m.jnt_range[i])
         if R.meta['level'] == 'S1':
+            follow(m, d)
             mujoco.mj_forward(m, d)
         else:
             free = m.njnt and m.jnt_type[0] == 0
@@ -238,7 +254,7 @@ def collide(rid):
             c = (h.min() + h.max()) / 2
             hulls[b] = [('cylinder', rad.max(), np.ptp(h) / 2, a * c, a)]
         else:
-            hulls[b] = [('mesh', v) for v in pieces(V, F)]
+            hulls[b] = [('mesh', v) for v in pieces(V, F, R.pieces.get(m.body(b).name, HULLS))]
     body = lambda b: re.sub(r'[^A-Za-z0-9]+', '_', m.body(b).name)
 
     def write(drop=(), excluded=(), pairs=()):

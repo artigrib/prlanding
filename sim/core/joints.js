@@ -5,6 +5,7 @@
 //   S2 / S3 (physics): targets are the position actuators' ctrl, mj_step integrates the dynamics.
 
 const KIN_SPEED = { hinge: 1.5, slide: 0.15 };   // S1 joint speed: rad/s or m/s
+const SLIDE_TIME = 1.5;                           // s: S1 slides take at least this for their whole range (a focus drive has 2 mm)
 const MAX_SUBSTEPS = 200;                         // physics: at most this many mj_step per call (slow frames)
 const SELF = 4;                                   // contype of the self-collision pieces (tools/robots-cad/collide.py)
 const TOUCH = 0.0005;                             // m: S1 links may press this deep into each other
@@ -30,15 +31,16 @@ export class Joints {
       if (act >= 0 && model.actuator_ctrllimited[act]) {     // the actuator's range wins where it is narrower
         lo = Math.max(lo, model.actuator_ctrlrange[2 * act]); hi = Math.min(hi, model.actuator_ctrlrange[2 * act + 1]);
       }
-      return { name: j.name, label: j.label, group: j.group || null, grip: !!j.grip, jid, act,
-        qadr: model.jnt_qposadr[jid], dof: model.jnt_dofadr[jid], slide: model.jnt_type[jid] === SLIDE, lo, hi };
+      const slide = model.jnt_type[jid] === SLIDE;
+      return { name: j.name, speed: slide ? Math.min(KIN_SPEED.slide, (hi - lo) / SLIDE_TIME) : KIN_SPEED.hinge, label: j.label, group: j.group || null, grip: !!j.grip, jid, act,
+        qadr: model.jnt_qposadr[jid], dof: model.jnt_dofadr[jid], slide, lo, hi };
     });
     this.light = !!(meta.drive && meta.drive.omni);   // a small omni base with an arm: reachTick
     this.follow = this.followers();
     if (!this.physics && this.follow.length) { this.applyFollowers(); mj.mj_forward(model, data); }
     this.targets = this.list.map((j, i) => this.q(i));
     this.captureHome();
-    this.acc = 0;
+    this.acc = 0; this.stuck = new Set();           // S1: joints that met another link and stopped short of their target
     this.playing = false; this.playT = 0;
     this.root = this.freeRoot(); this.stand = null;
   }
@@ -56,7 +58,9 @@ export class Joints {
   }
 
   set(i, v) { this.targets[i] = this.clamp(i, v); this.apply(i, this.targets[i]); return this.targets[i]; }
-  nudge(i, dv) { return this.set(i, this.targets[i] + dv); }
+  /** Move the target by dv. From a joint that met another link it goes on from where the joint is, so the way back
+   *  starts at once instead of first unwinding a target that was pushed deep into the other link. */
+  nudge(i, dv) { if (this.stuck.delete(i)) this.targets[i] = this.q(i); return this.set(i, this.targets[i] + dv); }
   apply(i, v) { const j = this.list[i]; if (this.physics && j.act >= 0 && !this.light) this.d.ctrl[j.act] = v; }
   goHome() {
     this.playing = false;
@@ -66,7 +70,7 @@ export class Joints {
   }
 
   /** Reset the whole state to the start pose (the engine calls resetPose first). */
-  resetTargets() { this.acc = 0; this.stand = null; this.playing = false; this.targets = this.list.map((j, i) => this.q(i)); this.captureHome(); }
+  resetTargets() { this.acc = 0; this.stuck.clear(); this.stand = null; this.playing = false; this.targets = this.list.map((j, i) => this.q(i)); this.captureHome(); }
 
   /** Demo motion: every joint sweeps through 70 % of its range, phase-shifted. */
   play(on = !this.playing) {
@@ -155,15 +159,19 @@ export class Joints {
     const { mj, m, d } = this;
     if (!this.physics) {
       const before = Float64Array.from(d.qpos), was = this.selfDepth();
-      const move = (j, i) => {
-        const v = (j.slide ? KIN_SPEED.slide : KIN_SPEED.hinge) * dt, q = d.qpos[j.qadr], t = this.targets[i];
-        d.qpos[j.qadr] = Math.abs(t - q) <= v ? t : q + Math.sign(t - q) * v;
+      const move = (j, i, part = 1) => {
+        const v = j.speed * dt, q = d.qpos[j.qadr], t = this.targets[i];
+        d.qpos[j.qadr] = q + Math.max(-v, Math.min(v, t - q)) * part;
       };
       const blocked = () => { this.applyFollowers(); mj.mj_forward(m, d); const now = this.selfDepth(); return now > TOUCH && now > was + 1e-6; };
-      this.list.forEach(move);
+      this.stuck.clear();
+      this.list.forEach((j, i) => move(j, i));
       if (blocked()) {                               // links met: move the joints one by one, those that can
         d.qpos.set(before);
-        this.list.forEach((j, i) => { const q = Float64Array.from(d.qpos); move(j, i); if (blocked()) d.qpos.set(q); });
+        this.list.forEach((j, i) => {
+          const q = Float64Array.from(d.qpos);
+          for (const part of [1, 0.5, 0.25, 0.1, 0]) { d.qpos.set(q); move(j, i, part); if (!blocked()) break; this.stuck.add(i); }   // up to the contact
+        });
         this.applyFollowers(); mj.mj_forward(m, d);
       }
       return;
@@ -228,8 +236,8 @@ export class Joints {
 
   /** MuJoCo's joint equality: y - y0 = c0 + c1 (x - x0) + … + c4 (x - x0)^4; without joint2: y = y0 + c0.
    *  Two passes so a follower of a follower (declared later or earlier) settles too. */
-  applyFollowers() {
-    const q = this.d.qpos, act = this.d.eq_active;
+  applyFollowers(d = this.d) {
+    const q = d.qpos, act = this.d.eq_active;
     for (let pass = 0; pass < 2; pass++) {
       for (const f of this.follow) {
         if (act && !act[f.e]) continue;
@@ -241,6 +249,13 @@ export class Joints {
 
   /** True when the state blew up (NaN): the engine resets the pose. */
   unstable() { for (let i = 0; i < this.m.nq; i++) if (!Number.isFinite(this.d.qpos[i])) return true; return false; }
+}
+
+/** A joint value for people: 12° · 34 mm, with decimals where the whole range is a few millimetres (focus drives). */
+export function valueText(j, v, lang = 'en', unit = true) {
+  const n = j.slide ? v * 1000 : v * 180 / Math.PI, span = (j.hi - j.lo) * 1000, d = !j.slide || span > 30 ? 0 : span > 3 ? 1 : 2;
+  const s = (Math.round(n * 10 ** d) / 10 ** d + 0).toFixed(d), t = lang === 'cs' ? s.replace('.', ',') : s;
+  return t + (unit ? (j.slide ? ' mm' : '°') : '');
 }
 
 /** fn(geom1, geom2, dist) for every contact in data d. The wasm wrappers are freed: without that a page that looks at

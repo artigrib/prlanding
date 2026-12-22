@@ -109,6 +109,33 @@
         }
       }
     },
+    "tip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "body",
+        "pos",
+        "label"
+      ],
+      "description": "Machines with up to three axes: the point that WASD move over the table (a microscope stage, a dispensing nozzle), in the body's frame.",
+      "properties": {
+        "body": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pos": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
     "view": {
       "type": "object",
       "additionalProperties": false,
@@ -167,6 +194,38 @@
           "type": "string",
           "pattern": "^[\\w.-]+\\.glb$",
           "description": "Detailed meshes drawn in place of the MJCF meshes: one node per mesh, named like it. Written by the converter."
+        },
+        "face": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "body",
+            "pos",
+            "size"
+          ],
+          "description": "A blinking face on the robot's display: centre of its front in the body's frame (facing -y) and size, in m.",
+          "properties": {
+            "body": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pos": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
         }
       }
     },

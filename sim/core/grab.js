@@ -3,14 +3,17 @@
 // Empty space and parts without a joint stay with the camera (OrbitControls). Mouse, pen and touch.
 
 import { ancestors } from './ik.js';
+import { share } from './axes.js';
+import { valueText } from './joints.js';
 
 const TAP = 6;             // px a press may wander and still be a tap
 const HOVER_MS = 60;
+const PULL = 120;          // px: pulling an axis through its whole range takes at least this much, however short it looks
 
 export class Grab {
   /** opts: { input, label(i) -> joint name, onHint({ x, y, text } | null) } */
-  constructor(sim, { input, label, onHint }) {
-    Object.assign(this, { sim, input, label, onHint });
+  constructor(sim, { input, label, onHint, lang }) {
+    Object.assign(this, { sim, input, label, onHint, lang });
     const T = this.T = sim.view.T, cv = this.cv = sim.view.renderer.domElement;
     this.ray = new T.Raycaster(); this.hot = null; this.drag = null; this.last = 0;
     this.meshes = sim.view.geoms.map(([g, mesh]) => { mesh.userData.geom = g; return mesh; });
@@ -36,6 +39,11 @@ export class Grab {
     const h = this.ray.intersectObjects(this.meshes, false)[0]; if (!h) return null;
     const { m, joints: J } = this.sim, body = m.geom_bodyid[h.object.userData.geom], up = ancestors(m, body);
     if (this.sim.drive && this.sim.meta.gait && this.sim.drive.idle === 0) return null;     // walking: the gait has the legs
+    const axes = this.input.mode.axes;
+    if (axes) {                                             // a machine: every axis that moves this part answers the pull
+      const on = axes.movers(body); if (!on.length) return null;
+      return { body, p: this.toMj(h.point), kind: 'axes', on, joint: on[on.length - 1] };
+    }
     let joint = -1;
     for (const b of up) { for (let i = J.count - 1; i >= 0; i--) if (m.jnt_bodyid[J.list[i].jid] === b) { joint = i; break; } if (joint >= 0) break; }
     if (joint < 0) return null;
@@ -50,14 +58,14 @@ export class Grab {
 
   /** Light up the part that would move (orange tint). */
   heat(h) {
-    const { m } = this.sim, key = h ? (h.kind === 'tip' ? 'tip' + h.mode.id : 'j' + h.joint) : null;
+    const { m } = this.sim, key = h ? (h.kind === 'tip' ? 'tip' + h.mode.id : h.kind === 'axes' ? 'x' + h.on : 'j' + h.joint) : null;
     if (key === this.hot) return;
     this.hot = key;
     this.cv.style.cursor = h ? 'grab' : '';
     for (const mesh of this.meshes) if (mesh.userData.cold) { mesh.material = mesh.userData.cold; mesh.userData.cold = null; }
     if (!h) return;
     const root = h.kind === 'tip' ? h.mode.ik.chain[Math.max(0, h.mode.ik.chain.length - 2)].body : m.jnt_bodyid[this.sim.joints.list[h.joint].jid];
-    const own = (b) => (h.kind === 'tip' ? ancestors(m, b).includes(root) : this.jointOf(b) === h.joint);
+    const own = (b) => (h.kind === 'axes' ? String(this.input.mode.axes.movers(b)) === String(h.on) : h.kind === 'tip' ? ancestors(m, b).includes(root) : this.jointOf(b) === h.joint);
     for (const mesh of this.meshes) {
       if (!own(m.geom_bodyid[mesh.userData.geom])) continue;
       const cold = mesh.material;
@@ -107,7 +115,7 @@ export class Grab {
     if (!d.moved) {
       if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < TAP) return;
       d.moved = true; if (d.kind === 'tip') d.start = d.mode.ik.begin().slice();
-      d.x = e.clientX; d.y = e.clientY;
+      if (d.kind !== 'axes') { d.x = e.clientX; d.y = e.clientY; }     // a machine part stays under the pointer from the first pixel
     }
     if (d.kind === 'tip') {
       this.aim(e); const q = this.ray.ray.intersectPlane(d.plane, new this.T.Vector3());
@@ -116,6 +124,7 @@ export class Grab {
       this.onHint && this.onHint(null);
       return;
     }
+    if (d.kind === 'axes') { this.pullAxes(d, e); return; }
     // a joint: how far the grabbed point travels on the screen per radian (or metre) of the joint
     const { joints: J, d: data } = this.sim, j = J.list[d.joint], p = this.toWorld(d.body, d.local);
     const ax = data.xaxis.subarray(3 * j.jid, 3 * j.jid + 3), an = data.xanchor.subarray(3 * j.jid, 3 * j.jid + 3);
@@ -128,7 +137,25 @@ export class Grab {
     J.nudge(d.joint, g2 > min ? (dx * gx + dy * gy) / g2 : dx / 160 * (j.slide ? 0.05 : 1));
     d.x = e.clientX; d.y = e.clientY;
     this.input.used.add('drag');
-    const val = J.target(d.joint), text = this.label(d.joint) + ' ' + (j.slide ? Math.round(val * 1000) + ' mm' : Math.round(val * 180 / Math.PI) + '°');
+    const val = J.target(d.joint), text = this.label(d.joint) + ' ' + valueText(j, val, this.lang);
+    this.onHint && this.onHint({ x: e.clientX - d.at.left, y: e.clientY - d.at.top, text });
+  }
+
+  /** The grabbed point follows the pointer on every axis that moves it. */
+  pullAxes(d, e) {
+    const J = this.sim.joints, axes = this.input.mode.axes, p = this.toWorld(d.body, d.local), a = this.toPx(p), eps = 1e-3;
+    const cols = d.on.map((i) => {
+      const t = axes.travel(i, d.body, d.local), n = Math.hypot(...t), b = this.toPx(p.map((v, k) => v + eps * t[k] / n));
+      if (n < 1e-7) return [PULL, 0];
+      const c = [(b[0] - a[0]) * n / eps, (b[1] - a[1]) * n / eps], px = Math.hypot(...c);     // px over the whole range
+      if (px > PULL) return c;
+      return px > 1 ? c.map((v) => v * PULL / px) : [PULL, 0];       // seen end-on: a sideways pull moves it
+    });
+    const s = share(cols, [e.clientX - d.x, e.clientY - d.y], PULL / 10);
+    d.on.forEach((i, k) => axes.by(i, s[k]));
+    d.x = e.clientX; d.y = e.clientY;
+    this.input.used.add('drag');
+    const text = d.on.map((i) => this.label(i) + ' ' + valueText(J.list[i], J.target(i), this.lang)).join(' · ');
     this.onHint && this.onHint({ x: e.clientX - d.at.left, y: e.clientY - d.at.top, text });
   }
 
@@ -144,7 +171,7 @@ export class Grab {
     e.stopImmediatePropagation();
     if (!d.moved && e.type === 'pointerup') {
       if (d.kind === 'tip' && d.jaw && this.input.hasGrip) this.input.grip();
-      else if (d.kind === 'joint') { this.input.pick(d.joint); this.input.act('pick'); }
+      else if (d.kind !== 'tip') { this.input.pick(d.joint); this.input.act('pick'); }
     }
     this.finish();
   }

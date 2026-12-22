@@ -127,6 +127,25 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
     await p.keyboard.press('Space'); await p.keyboard.press('Digit2'); await adv(p, 1);
     const q2 = await state(p); ok(q2.joints.filter((j) => Math.abs(j.q) > 0.6).every((j) => /index/.test(j.name)), 'orca: 2 bends the index finger only');
     await p.context().close();
+
+    // machines with one to three axes: a pull moves every axis of the grabbed part, the keys say what they move
+    p = await open('robot/?id=stackchan&lang=en');
+    ok(/Head pan/.test(await p.textContent('.ctl-list')), 'stackchan: the keys are named after what they move');
+    const pullAt = async (body, dx, dy) => { const [x, y] = await at(p, body); await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x + dx, y + dy, { steps: 8 }); await adv(p, 1); await p.mouse.up(); return (await state(p)).joints; };
+    let js = await pullAt('head', 60, 0); ok(js[0].q > 0.4, `stackchan: pulling the face sideways turns the head (${js[0].q.toFixed(2)} rad)`);
+    js = await pullAt('head', 0, 40); ok(js[1].q < -0.08, `stackchan: pulling the face down tilts it (${js[1].q.toFixed(2)} rad)`);
+    ok(!p.errs.length, 'stackchan: no page errors ' + p.errs.join(' | ')); await p.context().close();
+    p = await open('robot/?id=sidekick&lang=en');
+    const nozzle = () => p.evaluate(() => { const S = window.__sim, A = S.input.mode.axes; A.pose(); return S.controls.grab.toPx(A.at(A.tip.b, A.tip.pos)); });
+    let n0 = await nozzle(); const cv = await p.locator('#c').boundingBox(); await p.mouse.move(cv.x + n0[0], cv.y + n0[1] - 4); await p.mouse.down(); await p.mouse.move(cv.x + n0[0] + 40, cv.y + n0[1] + 21, { steps: 10 }); await adv(p, 1.5); await p.mouse.up();
+    let n1 = await nozzle(); ok(Math.hypot(n1[0] - n0[0] - 40, n1[1] - n0[1] - 25) < 8, `sidekick: the nozzle follows the mouse (${(n1[0] - n0[0]).toFixed(0)}, ${(n1[1] - n0[1]).toFixed(0)} px of 40, 25)`);
+    await p.screenshot({ path: path.join(OUT, 'sidekick.png') }); await p.context().close();
+    for (const id of ['poseidon', 'uc2', 'openflexure', 'sidekick', 'stackchan']) {
+      p = await open(`robot/?id=${id}&lang=cs`, true);
+      const x = await p.evaluate(() => { const V = window.__sim.sim.view; return Math.max(...V.corners.map((c) => Math.abs(new V.T.Vector3(c[0], c[2], -c[1]).project(V.camera).x))); });
+      ok(x <= 1, `${id}: the whole machine fits a phone (${x.toFixed(2)})`);
+      await p.screenshot({ path: path.join(OUT, `phone-${id}.png`) }); await p.context().close();
+    }
   } finally { await browser.close(); srv.kill(); }
   console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');
   process.exit(fails ? 1 : 0);

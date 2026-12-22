@@ -1402,6 +1402,8 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
                 mx = min(min(abs(x) for x in joint_of[l]['range']) for l in steer)
             drive['steer'] = {'actuators': [joint_of[l]['name'] for l in steer], 'max': round(math.radians(mx), 6)}
         meta['drive'] = drive
+    if rules.get('tip'):
+        meta['tip'] = rules['tip']          # machines with up to three axes: the point WASD move (sim/core/axes.js)
     if rules.get('view'):
         meta['view'] = rules['view']        # may carry "follow": "<body>" for mobile robots
     render = {'materials': {'print': rules.get('colour', PRINT_COLOUR)}} if 'print' in used else {}
@@ -1555,7 +1557,7 @@ def build_mjcf(rules, src, out, visual=False):
             'files': files, 'joints': mj}
     if rules.get('page'):
         meta['page'] = rules['page']
-    for k in ('groups', 'view', 'render', 'gait', 'tasks'):
+    for k in ('groups', 'tip', 'view', 'render', 'gait', 'tasks'):
         if rules.get(k):
             meta[k] = rules[k]
     if drawn:
