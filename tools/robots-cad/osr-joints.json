@@ -197,7 +197,7 @@
  ],
  "drive": {
   "speed": 6,
-  "steer_max": 35
+  "steer_max": 40
  },
  "view": {
   "target": [
@@ -267,9 +267,9 @@
    "robot_type": "osr",
    "joints": {},
    "base": {
-    "x": 0.45,
+    "x": 0.47,
     "y": 0,
-    "theta": 33.3
+    "theta": 31
    }
   }
  }

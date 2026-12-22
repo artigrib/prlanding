@@ -1200,6 +1200,17 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
                 V = np.concatenate([p.V for p in parts if p.link == l]) - anchor[l]
                 r = float(np.max(np.linalg.norm(V - np.outer(V @ a, a), axis=1)))
             omni[l] = (r, a, float(o.get('slide', 0.01)))
+    # other wheels: a cylinder around the axle touches the floor. The hull of a tyre mesh is a polygon and makes the robot hop
+    tyre = {}
+    for l, j in joint_of.items():
+        if l in omni or not (j.get('wheel') or (j.get('passive') and 'range' not in j)) or l in parent.values():
+            continue
+        a = np.asarray(axis[l], float)
+        a = a / np.linalg.norm(a)
+        V = np.concatenate([p.V for p in parts if p.link == l]) - anchor[l]
+        h, rad = V @ a, np.linalg.norm(V - np.outer(V @ a, a), axis=1)
+        if rad.max() > np.ptp(h) / 2:              # a ball caster or a roller is no wheel
+            tyre[l] = (float(rad.max()), float(np.ptp(h) / 2), a * float((h.max() + h.min()) / 2), a)
     ts = rules.get('timestep', 0.002)
     for l, s in servo.items():
         # once forcerange clips the actuator force, its kv acts explicitly: kv * dt must stay well below the
@@ -1262,12 +1273,15 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
             if vis:
                 xml.append(f'{pad}  <geom class="visual" mesh="{name}" material="{mat}"/>')
             nocol = rules.get('nocollide', {})
-            if coll and not (isinstance(nocol, dict) and nocol.get(l)) and l not in omni:
+            if coll and not (isinstance(nocol, dict) and nocol.get(l)) and l not in omni and l not in tyre:
                 slip = f' priority="1" friction="{fmt(glide[name])} 0.005 0.0001"' if name in glide else ''
                 xml.append(f'{pad}  <geom class="collision" mesh="{name}"{slip}/>')
         if l in omni:
             r, a, _ = omni[l]
             xml.append(f'{pad}  <geom name="{joint_of[l]["name"]}_floor" class="collision" type="capsule" size="{fmt(r)} 0.004" zaxis="{fmt(a)}"/>')
+        if l in tyre:
+            r, half, mid, a = tyre[l]
+            xml.append(f'{pad}  <geom name="{joint_of[l]["name"]}_floor" class="collision" type="cylinder" size="{fmt(r)} {fmt(half)}" pos="{fmt(mid)}" zaxis="{fmt(a)}"/>')
         for c in children[l]:
             body(c, depth + 1, anchor[l])
         xml.append(f'{pad}</body>')

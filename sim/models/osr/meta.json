@@ -49,7 +49,7 @@
         "steer_fr",
         "steer_rr"
       ],
-      "max": 0.610865
+      "max": 0.698132
     }
   },
   "view": {
@@ -74,9 +74,9 @@
       "robot_type": "osr",
       "joints": {},
       "base": {
-        "x": 0.45,
+        "x": 0.47,
         "y": 0,
-        "theta": 33.3
+        "theta": 31
       }
     }
   },
