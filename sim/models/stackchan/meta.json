@@ -56,7 +56,19 @@
     "materials": {
       "print": "#F2F2EE"
     },
-    "visual": "visual.glb"
+    "visual": "visual.glb",
+    "face": {
+      "body": "head",
+      "pos": [
+        0,
+        -0.0346,
+        -0.0035
+      ],
+      "size": [
+        0.054,
+        0.054
+      ]
+    }
   },
   "source": {
     "cad": "https://github.com/stack-chan/stack-chan",
