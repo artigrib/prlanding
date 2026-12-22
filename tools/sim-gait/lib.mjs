@@ -1,7 +1,7 @@
 // tools/sim-gait — searching a gait for a two-legged model of sim/models/ (duck, bhl) in MuJoCo under node.
 // gaitOf(P) turns a few physical parameters into a meta.gait block (sim/core/gait.js): crouch a, stride s with ankle
 // share c, lift l at phase pl, lateral sway r at phase pr, turn yaw, and balance feedback gains on the body tilt
-// (hip kh/kdh, ankle ka/kda, hip roll kr/kdr, ankle roll kar/kdar). run() walks it from the stance; seq() plays a
+// (hip kh/kdh, ankle ka/kda, hip roll kr/kdr, ankle roll kar/kdar), heading hold = { rate, k }. run() walks it from the stance; seq() plays a
 // list of commands. ROBOT=duck|bhl. Docs: docs/pipeline/sim-tasks.md, "Походка".
 import { load } from '../../tests/sim-node.mjs';
 import { Joints } from '../../sim/core/joints.js';
@@ -37,7 +37,7 @@ export function gaitOf(P) {
     if (CFG.n(side, 'aroll')) joints.push({ joint: N(side, 'aroll'), base: 0, waves: [{ amp: r4(P.ar || 0), phase: r4(P.pr), wave: 'sin', by: 'any' }], fb: { roll: r4(P.kar || 0), droll: r4(P.kdar || 0) } });
     if (P.yaw) joints.push({ joint: N(side, 'yaw'), base: 0, waves: [{ amp: r4(P.yaw), phase: r4(off), wave: 'sin', by: { turn: 1 } }] });
   }
-  return { freq: r4(P.f), joints };
+  return { freq: r4(P.f), ...(P.hold ? { yaw: P.hold } : null), joints };
 }
 const up = () => 1 - 2 * (d.qpos[4] ** 2 + d.qpos[5] ** 2);
 /** run: settle 1 s in the stance, then cmd for secs; returns displacement, yaw, min upright. */

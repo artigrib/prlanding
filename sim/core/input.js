@@ -122,7 +122,7 @@ export class Input {
     const a = this.axes(dt), { J, mode } = this;
     let fwd = 0, turn = 0, strafe = 0, arm = false;
     if (this.byJoint) {
-      if (a.x && J.count) { J.playing = false; J.nudge(this.sel, a.x * JOINT_SPEED * (J.list[this.sel].slide ? 0.1 : 1) * dt); this.used.add('joint'); }
+      if (a.x && J.count) { J.byHand(this.sel); J.nudge(this.sel, a.x * JOINT_SPEED * (J.list[this.sel].slide ? 0.1 : 1) * dt); this.used.add('joint'); }
     } else if (mode.kind === 'drive') {
       fwd = a.y; turn = -a.x; strafe = this.drive.holonomic ? a.z : 0;
       if (fwd || turn || strafe) this.used.add('move');

@@ -34,7 +34,7 @@ export class Joints {
     if (!this.physics && this.follow.length) { this.applyFollowers(); mj.mj_forward(model, data); }
     this.targets = this.list.map((j, i) => this.q(i));
     this.captureHome();
-    this.acc = 0;
+    this.acc = 0; this.homes = 0;
     this.playing = false; this.playT = 0;
     this.root = this.freeRoot(); this.stand = null;
   }
@@ -55,10 +55,13 @@ export class Joints {
   nudge(i, dv) { return this.set(i, this.targets[i] + dv); }
   apply(i, v) { const j = this.list[i]; if (this.physics && j.act >= 0) this.d.ctrl[j.act] = v; }
   goHome() {
-    this.playing = false;
-    if (this.stand && this.stand.lift) return;        // standTick brings it home
-    this.home.forEach((v, i) => this.set(i, v));
+    this.playing = false; this.homes++;
+    if (this.stand) this.stand.hand = false;
+    if (this.stand && !this.meta.drive) return;       // standTick brings it home
     if (!this.stand) this.pickUp();
+    // a biped that snaps from the crouch of its gait into the start pose falls: held, it gets there in LIFT_TIME
+    if (this.meta.stand && this.root && this.physics && this.home.some((v, i) => Math.abs(v - this.targets[i]) > 0.02)) { this.stand = this.newStand(); this.raise(() => 0); return; }
+    this.home.forEach((v, i) => this.set(i, v));
   }
 
   /** Reset the whole state to the start pose (the engine calls resetPose first). */
@@ -70,9 +73,47 @@ export class Joints {
     if (!on) return;
     this.pickUp();
     this.from = this.targets.slice();
-    if (this.root && this.physics && !this.stand) this.stand = { at: Array.from(this.d.qpos.subarray(this.root.q, this.root.q + 7)), h: 0, lift: this.liftNeeded(), down: 0 };
-    if (this.stand) { this.stand.down = 0; this.stand.legs = false; }
+    if (this.root && this.physics && !this.stand) this.stand = this.newStand();
+    if (this.stand) { this.raise(this.liftNeeded); this.stand.hand = false; }
   }
+
+  /** A joint moved by hand (slider, keys, mouse). A biped (meta.stand) would topple at once: its body is held as on a
+   *  stand, raised when a leg moves, until "home" or a walking command puts it down (standTick). */
+  byHand(i) {
+    this.playing = false;
+    if (!this.meta.stand || !this.root || !this.physics) return;
+    if (!this.stand) { this.pickUp(); this.stand = this.newStand(); }
+    this.stand.hand = true;
+    this.raise(() => (this.standing(i) ? this.liftNeeded() : 0));
+  }
+  /** Where the body is held: a wheeled robot as it is, a legged one level and at the height of its start pose (h: how
+   *  far it is from there now, a walker crouches). */
+  newStand() {
+    const { m, d, root: r } = this, at = Array.from(d.qpos.subarray(r.q, r.q + 7)), s = { at, h: 0, lift: 0 };
+    if (this.meta.drive) return s;
+    const [x, y, z, qw, qx, qy, qz] = at, yaw = Math.atan2(2 * (qw * qz + qx * qy), 1 - 2 * (qy * qy + qz * qz)), key = this.homeKey();
+    const z0 = key >= 0 ? m.key_qpos[key * m.nq + r.q + 2] : m.qpos0[r.q + 2];
+    s.at = [x, y, z0, Math.cos(yaw / 2), 0, 0, Math.sin(yaw / 2)]; s.h = Math.min(0, z - z0);
+    return s;
+  }
+  homeKey() { const { mj, m, meta } = this; return meta.keyframe ? mj.mj_name2id(m, mj.mjtObj.mjOBJ_KEY.value, meta.keyframe) : -1; }
+  raise(lift) { const s = this.stand; s.lift ||= lift.call(this); s.down = 0; s.legs = s.fast = false; s.from = null; }
+  /** Does joint i carry a part that stands on the floor in the start pose? */
+  standing(i) {
+    this.feet ||= this.footBodies();
+    return this.feet.some((b) => { for (; b > 0; b = this.m.body_parentid[b]) if (b === this.m.jnt_bodyid[this.list[i].jid]) return true; return false; });
+  }
+  footBodies() {
+    const { mj, m } = this, s = new mj.MjData(m), out = new Set(), key = this.homeKey();
+    try {
+      if (key >= 0) mj.mj_resetDataKeyframe(m, s, key); else mj.mj_resetData(m, s);
+      s.qpos[this.root.q + 2] -= 0.01; mj.mj_forward(m, s);
+      eachContact(s, (a, b) => { for (const g of [a, b]) if (m.geom_bodyid[g] > 0 && m.geom_contype[g] === 2) out.add(m.geom_bodyid[g]); });
+    } finally { s.delete(); }
+    return [...out];
+  }
+  /** Off the stand, quickly: the visitor wants to walk. */
+  stepDown() { this.playing = false; if (this.stand) { this.stand.hand = false; this.stand.fast = true; } }
   playTick(dt) {
     this.playT += dt;
     const ramp = Math.min(1, this.playT / 1.5);       // ease in from the current pose
@@ -95,7 +136,7 @@ export class Joints {
     const { mj, m, d } = this, r = this.root, [w, x, y, z] = d.qpos.subarray(r.q + 3, r.q + 7);
     if (1 - 2 * (x * x + y * y) > 0.7) return;
     const yaw = Math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z)), at = [d.qpos[r.q], d.qpos[r.q + 1]];
-    const key = this.meta.keyframe ? mj.mj_name2id(m, mj.mjtObj.mjOBJ_KEY.value, this.meta.keyframe) : -1;
+    const key = this.homeKey();
     d.qpos[r.q] = at[0]; d.qpos[r.q + 1] = at[1]; d.qpos[r.q + 2] = key >= 0 ? m.key_qpos[key * m.nq + r.q + 2] : m.qpos0[r.q + 2];
     d.qpos.set([Math.cos(yaw / 2), 0, 0, Math.sin(yaw / 2)], r.q + 3);
     this.list.forEach((j, i) => { d.qpos[j.qadr] = this.home[i]; this.set(i, this.home[i]); });
@@ -127,13 +168,15 @@ export class Joints {
   /** While the demo plays the body is held, as on a stand: sweeping legs or a long arm would throw the robot around.
    *  Afterwards a raised robot takes its start pose and is lowered, then stands by itself again. */
   standTick(dt) {
-    const s = this.stand, dh = s.lift * dt / LIFT_TIME;
-    if (this.playing) { s.h = Math.min(s.lift, s.h + dh); s.from = null; return; }
-    if (!s.lift) { this.stand = null; return; }       // on its wheels all the time
-    s.from ||= this.targets.slice();
+    const s = this.stand; if (s.fast) dt *= 2.5;
+    const dh = Math.max(s.lift, 0.03) * dt / LIFT_TIME;
+    if (this.playing || s.hand) { s.h = Math.min(s.lift, s.h + dh); s.from = null; return; }
+    if (this.meta.drive) { this.stand = null; return; }       // on its wheels all the time
+    if (!s.from) { s.from = this.targets.slice(); s.h0 = s.h; }
     s.down += dt;
     const f = Math.min(1, s.down / LIFT_TIME);        // eased, so that the feet do not swing into each other
     this.home.forEach((v, i) => this.set(i, s.from[i] + (v - s.from[i]) * f));
+    if (s.h < 0) s.h = s.h0 * (1 - f);                // out of a crouch as the legs straighten
     if (f < 1) return;
     if (s.down > 3 + LIFT_TIME || this.list.every((j, i) => Math.abs(this.q(i) - this.home[i]) < 0.05)) s.legs = true;   // in the start pose
     if (s.legs) s.h = Math.max(0, s.h - dh);

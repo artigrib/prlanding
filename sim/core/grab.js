@@ -125,7 +125,7 @@ export class Grab {
     const gx = (b[0] - a[0]) / eps, gy = (b[1] - a[1]) / eps, g2 = gx * gx + gy * gy, dx = e.clientX - d.x, dy = e.clientY - d.y;
     // seen almost end-on the point barely moves: then a sideways pull turns the joint at a steady rate
     const min = j.slide ? 1 : 45 ** 2;
-    J.nudge(d.joint, g2 > min ? (dx * gx + dy * gy) / g2 : dx / 160 * (j.slide ? 0.05 : 1));
+    J.byHand(d.joint); J.nudge(d.joint, g2 > min ? (dx * gx + dy * gy) / g2 : dx / 160 * (j.slide ? 0.05 : 1));
     d.x = e.clientX; d.y = e.clientY;
     this.input.used.add('drag');
     const val = J.target(d.joint), text = this.label(d.joint) + ' ' + (j.slide ? Math.round(val * 1000) + ' mm' : Math.round(val * 180 / Math.PI) + '°');

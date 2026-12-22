@@ -34,7 +34,7 @@ export class JointPanel {
     Object.assign(input, { type: 'range', id, min: String(j.lo), max: String(j.hi), step: String((j.hi - j.lo) / 400) });
     input.value = String(this.J.target(i));
     input.setAttribute('aria-valuetext', '');
-    input.addEventListener('input', () => { this.J.playing = false; this.J.set(i, +input.value); });
+    input.addEventListener('input', () => { this.J.byHand(i); this.J.set(i, +input.value); });
     // picked with the mouse or a finger the slider gives the arrows back when let go; reached with Tab it keeps them
     input.addEventListener('pointerup', () => input.blur());
     const range = document.createElement('div'); range.className = 'jrange';

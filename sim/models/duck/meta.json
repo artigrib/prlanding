@@ -198,6 +198,7 @@
       }
     }
   ],
+  "stand": true,
   "view": {
     "target": [
       0,
@@ -216,6 +217,10 @@
   },
   "gait": {
     "freq": 4.5966,
+    "yaw": {
+      "rate": 0.7,
+      "k": 2
+    },
     "joints": [
       {
         "joint": "left_hip_pitch",
@@ -424,9 +429,9 @@
         "right_antenna": "right_antenna"
       },
       "base": {
-        "x": 0.27,
+        "x": 0.26,
         "y": 0,
-        "theta": 36
+        "theta": 34
       }
     }
   },

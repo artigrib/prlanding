@@ -137,79 +137,83 @@
     "visual": "visual.glb"
   },
   "gait": {
-    "freq": 3.42,
+    "freq": 3.4534,
+    "yaw": {
+      "rate": 0.9,
+      "k": 1.46
+    },
     "joints": [
       {
         "joint": "hip_fl",
-        "base": -0.2597,
+        "base": 0.1016,
         "waves": [
           {
-            "amp": 0.2813,
+            "amp": 0.4108,
             "phase": 0,
             "wave": "sin",
             "by": {
-              "fwd": -1,
-              "strafe": 1,
-              "turn": -1
+              "fwd": 1,
+              "strafe": -1.177,
+              "turn": -1.4128
             }
           }
         ]
       },
       {
         "joint": "hip_fr",
-        "base": 0.2597,
+        "base": -0.1016,
         "waves": [
           {
-            "amp": 0.2813,
+            "amp": 0.4108,
             "phase": 3.1416,
             "wave": "sin",
             "by": {
-              "fwd": 1,
-              "strafe": 1,
-              "turn": -1
+              "fwd": -1,
+              "strafe": -1.177,
+              "turn": -1.4128
             }
           }
         ]
       },
       {
         "joint": "hip_rr",
-        "base": 0.2597,
+        "base": 0.0554,
         "waves": [
           {
-            "amp": 0.2813,
+            "amp": 0.4108,
             "phase": 0,
             "wave": "sin",
             "by": {
-              "fwd": 1,
-              "strafe": -1,
-              "turn": 1
+              "fwd": -1,
+              "strafe": 1.177,
+              "turn": -1.4128
             }
           }
         ]
       },
       {
         "joint": "hip_rl",
-        "base": -0.2597,
+        "base": -0.0554,
         "waves": [
           {
-            "amp": 0.2813,
+            "amp": 0.4108,
             "phase": 3.1416,
             "wave": "sin",
             "by": {
-              "fwd": -1,
-              "strafe": -1,
-              "turn": -1
+              "fwd": 1,
+              "strafe": 1.177,
+              "turn": -1.4128
             }
           }
         ]
       },
       {
         "joint": "knee_fl",
-        "base": -0.1578,
+        "base": -0.096,
         "waves": [
           {
-            "amp": 0.7671,
-            "phase": 4.7476,
+            "amp": 0.8555,
+            "phase": 4.6097,
             "wave": "lift",
             "by": "any"
           }
@@ -217,11 +221,11 @@
       },
       {
         "joint": "knee_fr",
-        "base": -0.1578,
+        "base": -0.096,
         "waves": [
           {
-            "amp": 0.7671,
-            "phase": 7.8892,
+            "amp": 0.8555,
+            "phase": 1.4681,
             "wave": "lift",
             "by": "any"
           }
@@ -229,11 +233,11 @@
       },
       {
         "joint": "knee_rr",
-        "base": 0.1578,
+        "base": 0.096,
         "waves": [
           {
-            "amp": -0.7671,
-            "phase": 4.7476,
+            "amp": -0.8555,
+            "phase": 4.6097,
             "wave": "lift",
             "by": "any"
           }
@@ -241,11 +245,11 @@
       },
       {
         "joint": "knee_rl",
-        "base": 0.1578,
+        "base": 0.096,
         "waves": [
           {
-            "amp": -0.7671,
-            "phase": 7.8892,
+            "amp": -0.8555,
+            "phase": 1.4681,
             "wave": "lift",
             "by": "any"
           }
@@ -270,9 +274,13 @@
         "knee_rl": "knee_rl"
       },
       "base": {
-        "x": 0.16,
-        "y": 0.09,
-        "theta": 20
+        "x": 0.21,
+        "y": 0.16,
+        "theta": 60,
+        "forward": [
+          -1,
+          0
+        ]
       }
     }
   },

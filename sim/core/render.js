@@ -123,6 +123,8 @@ export class Viewer {
     // MuJoCo (x, y, z) -> three (x, z, -y)
     this.controls.target.x += dx; this.controls.target.y += dz; this.controls.target.z -= dy;
     this.camera.position.x += dx; this.camera.position.y += dz; this.camera.position.z -= dy;
+    this.sun.position.x += dx; this.sun.position.z -= dy;          // the light goes along, or the shadow stays behind
+    this.sun.target.position.x += dx; this.sun.target.position.z -= dy;
     if (this.grid) {                      // the floor grid travels with the robot in whole cells so it looks fixed
       const cell = this.grid.scale.x * 2 / 40;
       this.grid.position.x = this.gridAt[0] + Math.round((x[3 * b] - this.gridAt[0]) / cell) * cell;
@@ -168,7 +170,7 @@ export class Viewer {
   lights() {
     const { T, scene } = this, { center: c, radius: r } = this.bounds;
     scene.add(new T.HemisphereLight(0xffffff, 0xd8d8d2, 1.6));
-    const sun = new T.DirectionalLight(0xffffff, 2.2);
+    const sun = this.sun = new T.DirectionalLight(0xffffff, 2.2);
     // three coords: (x, z_mj, -y_mj)
     sun.position.set(c[0] + 1.2 * r, c[2] + 3 * r, -c[1] + 1.5 * r); sun.target.position.set(c[0], 0, -c[1]);
     sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
