@@ -13,7 +13,7 @@
   "license": "CC-BY-SA-4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "license_file": "LICENCE",
-  "modified": "2026-12-21",
+  "modified": "2026-12-22",
   "urdf": "data/robots/berkeley_humanoid/berkeley_humanoid_lite/urdf/berkeley_humanoid_lite.urdf",
   "changes": "joint limits, masses and inertias are the authors' URDF values; position gains and joint friction from the authors' MJCF (mjcf/berkeley_humanoid_lite.xml)"
  },

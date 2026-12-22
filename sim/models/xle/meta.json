@@ -274,9 +274,9 @@
         "head_tilt": "head_motor_2"
       },
       "base": {
-        "x": 0.22,
+        "x": 0.38,
         "y": 0,
-        "theta": 17.8
+        "theta": 89
       }
     }
   },

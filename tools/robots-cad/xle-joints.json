@@ -14,9 +14,9 @@
   "license": "Apache-2.0",
   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
   "license_file": "LICENSE",
-  "modified": "2026-12-21",
+  "modified": "2026-12-22",
   "urdf": "simulation/xlerobot/xlerobot.urdf",
-  "changes": "joint limits, masses and inertias are the authors' URDF values; wheel joints driven by velocity actuators"
+  "changes": "joint limits, masses and inertias are the authors' URDF values; wheel joints driven by velocity actuators; drive wheels and front contact spheres 8.5 mm lower, level with the casters, which otherwise sank into the floor; the contact spheres stand for the casters and slide"
  },
  "joints": [
   {
@@ -163,12 +163,22 @@
   },
   {
    "urdf": "left_wheel_joint",
+   "shift": [
+    0,
+    0,
+    -0.0085
+   ],
    "name": "wheel_left",
    "wheel": "left",
    "torque": 3.0
   },
   {
    "urdf": "right_wheel_joint",
+   "shift": [
+    0,
+    0,
+    -0.0085
+   ],
    "name": "wheel_right",
    "wheel": "right",
    "torque": 3.0
@@ -237,6 +247,27 @@
  "nocollide": [
   "raskog"
  ],
+ "glide": [
+  "/collision\\d+_sphere"
+ ],
+ "shift": [
+  [
+   "(left|right)_wheel/",
+   [
+    0,
+    0,
+    -0.0085
+   ]
+  ],
+  [
+   "/collision\\d+_sphere",
+   [
+    0,
+    0,
+    -0.0085
+   ]
+  ]
+ ],
  "urdf_collision": [
   "chassis"
  ],
@@ -282,9 +313,9 @@
     "head_tilt": "head_motor_2"
    },
    "base": {
-    "x": 0.22,
+    "x": 0.38,
     "y": 0,
-    "theta": 17.8
+    "theta": 89
    }
   }
  }

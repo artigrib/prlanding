@@ -14,7 +14,11 @@ python3 tools/robots-cad/cad2mjcf.py tools/robots-cad/<id>-joints.json --src /tm
 # 2. собрать sim/models/<id>/ (robot.xml, meshes/*.msh, visual.glb, meta.json, NOTICE.txt, LICENSE)
 python3 tools/robots-cad/cad2mjcf.py tools/robots-cad/<id>-joints.json --src /tmp/src
 
-# 3. проверить браузерной сборкой MuJoCo: контракт, поза, суставы, демонстрация с контактами
+# 3. добавить столкновения звеньев между собой (повторять после каждой сборки; см. «Столкновения звеньев»)
+pip install -r tools/robots-cad/requirements-collide.txt
+python3 tools/robots-cad/collide.py <id>
+
+# 4. проверить браузерной сборкой MuJoCo: контракт, поза, суставы, демонстрация с контактами
 node tools/robots-cad/check-model.mjs sim/models/<id>
 ```
 
@@ -85,13 +89,15 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
     "pos": [0, 0, 52.5],                                // точка на оси, CAD; или по детали:
     // "pos": { "part": "XL430.*#1/Horn", "at": "center" | "min" | "max" | ["center", "max", "center"], "offset": [0, 0, 0] },
     "range": [-150, 150],                               // градусы (slide: единицы CAD)
+    // "reverse": true — положительный угол в другую сторону; "shift": [x, y, z] — сдвинуть точку на оси (единицы CAD)
     "home": 0, "servo": "xl430",                        // пресет из servos.json; "torque", "kp", … переопределяют
     "label": { "cs": "Otočení základny", "en": "Base rotation" }, "group": "arm", "grip": false
     // "follow": { "joint": "gripper", "ratio": -1, "offset": 0 }  — без привода, повторяет другой сустав
     // "passive": true, "damping": 0.01, "frictionloss": 0.001        — без привода (колесо, балансир)
     // "wheel": "left" | "right" | "<id>" (не left/right — только с omni), "torque": 1, "kv": 1                 — ведущее колесо: velocity-привод, в meta.drive
-    // "omni": true | {"radius": мм}                                  — омни-колесо: ось ведущая, ролики — сфера радиуса
-    //                                                                колеса на двух свободных шарнирах; в meta.drive.omni:
+    // "omni": true | {"radius": мм}                                  — омни-колесо: ось ведущая, с полом касается капсула
+    //                                                                вдоль оси: держит по ходу, скользит вбок ("slide": 0.01);
+    //                                                                в meta.drive.omni:
     //                                                                {actuator, dir: [x, y] (ось × верх), pos: [x, y] от корня}
     // "steer": true (+ "servo")                                         — рулевой сустав: в meta.drive.steer, не на панели
   }],
@@ -101,12 +107,30 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
   "primitives": [{ "name": "m5stack", "link": "head", "type": "box", "center": [0, 0, 60], "size": [54, 54, 16],
                    "material": "accent", "mass": 0.05 }],  // покупная деталь, которой нет в CAD: box или cylinder
                                                         // ("radius", "length", "axis"); в NOTICE — как упрощённая замена
-  "exclude": [["link_a", "link_b"]],                    // не нужен по умолчанию: звенья не сталкиваются
+  "exclude": [["link_a", "link_b"]],                    // пары, которые не сталкиваются никогда; обычно не нужен (collide.py)
+  "shift": [["_wheel/", [0, 0, -0.0085]]],              // сдвинуть детали, которые автор поставил неточно (единицы CAD)
+  "glide": ["collision\\d+_sphere"],                    // деталь из urdf_collision — шариковая опора: скользит по полу
   "free": null,                                         // { "height": 0.05 } — свободное тело (мобильные, F2)
   "drive": { "speed": 12, "steer_max": 30 }             // скорость колёс, рад/с; предел руля, ° (по умолчанию из range)
   // "view": { …, "follow": "chassis" } — камера следует за телом
 }
 ```
+
+У `passive` (свободное колесо) `range` можно не задавать: крутится без конца. Широкий предел вроде ±36000° — упор.
+
+## Столкновения звеньев
+
+`cad2mjcf.py` сталкивает звенья только с полом и кубиком. `collide.py <id>` дописывает в `robot.xml` выпуклые куски
+каждого звена (V-HACD по `visual.glb`, то есть по той форме, которую видно). Куски (`class="self"`, группа 4, биты 4)
+встречают только друг друга, поэтому колёса, походка и захват кубика работают как раньше.
+
+- Соседние звенья (общий сустав) перекрываются в шарнире и исключены: их останавливает `range`. Где кончается ход,
+  показывает `collide.py --limits <id> [сустав]`: глубина перекрытия CAD по всему ходу, мм.
+- Звенья, которые касаются в стартовой позе или связаны передачей, исключены целиком, но их далёкие друг от друга
+  куски сталкиваются (`<pair>`).
+- Куски грубее CAD: пара, которая чаще мешает там, где у CAD зазор, отбрасывается.
+
+Проверка: `node --test tests/sim-collide.test.mjs`.
 
 FreeCAD: `{"file": "car/Chassis.FCStd", "object": "Body071"}` (объект из Document.xml, его BREP). Собранный
 одним файлом STL: `{"file": "car.stl", "split": true}` — каждая связная часть становится деталью `car/part_<n>`,

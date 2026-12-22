@@ -8,4 +8,5 @@ Licence: CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
 Changes: converted from the authors' CAD (data/robots/berkeley_humanoid/berkeley_humanoid_lite/urdf/berkeley_humanoid_lite.urdf) by tools/robots-cad/cad2mjcf.py
 with tools/robots-cad/bhl-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints
 and actuators, masses and inertias estimated from volumes, recoloured, joint limits, masses and inertias are the authors' URDF values; position gains and joint friction from the authors' MJCF (mjcf/berkeley_humanoid_lite.xml).
-Modified 2026-12-21 by printedrobotics.cz. This derivative is shared under the same licence, CC-BY-SA-4.0.
+Convex pieces for contact between the links added from visual.glb by tools/robots-cad/collide.py.
+Modified 2026-12-22 by printedrobotics.cz. This derivative is shared under the same licence, CC-BY-SA-4.0.
