@@ -189,13 +189,14 @@ export class Controls {
   stick(h = true, v = true) {
     const base = el('div', 'ctl-stick'), knob = el('i'); base.append(knob); base.setAttribute('role', 'img'); base.setAttribute('aria-label', this.S.stick);
     for (const c of [...(v ? 'ns' : ''), ...(h ? 'ew' : '')]) base.append(el('b', 'st-' + c));
-    let id = null; const s = this.input.stick;
+    let id = null; const s = this.input.stick, drv = this.sim.meta.drive, car = this.input.mode.kind === 'drive' && drv && drv.steer;
     const put = (e) => {
       const r = base.getBoundingClientRect(), R = r.width * 0.36;
       let x = (e.clientX - r.left - r.width / 2) / R, y = (e.clientY - r.top - r.height / 2) / R; if (!h) x = 0; if (!v) y = 0; const n = Math.hypot(x, y);
       if (n > 1) { x /= n; y /= n; }
       knob.style.transform = `translate(${x * R}px,${y * R}px)`;
       const curve = (v) => (Math.abs(v) < 0.12 ? 0 : Math.sign(v) * ((Math.abs(v) - 0.12) / 0.88) ** 1.4);    // fine near the centre
+      if (car) { const k = Math.hypot(x, y) / (Math.max(Math.abs(x), Math.abs(y)) || 1); x *= k; y *= k; }      // a corner of the stick: full speed and full lock
       s.x = curve(x); s.y = -curve(y);
     };
     const off = (e) => { if (e.pointerId !== id) return; id = null; s.x = s.y = 0; knob.style.transform = ''; base.classList.remove('on'); };

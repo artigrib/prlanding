@@ -72,9 +72,9 @@
       "robot_type": "lizard",
       "joints": {},
       "base": {
-        "x": 1.5,
+        "x": 1.58,
         "y": 0,
-        "theta": 104,
+        "theta": 107,
         "forward": [
           0,
           -1

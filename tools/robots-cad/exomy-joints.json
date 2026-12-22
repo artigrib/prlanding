@@ -703,7 +703,7 @@
  ],
  "drive": {
   "speed": 5,
-  "steer_max": 35
+  "steer_max": 45
  },
  "view": {
   "target": [
@@ -735,9 +735,9 @@
     "steer_mr": "steer_mr"
    },
    "base": {
-    "x": 0.2,
+    "x": 0.23,
     "y": 0,
-    "theta": 31.9
+    "theta": 31.5
    }
   }
  }

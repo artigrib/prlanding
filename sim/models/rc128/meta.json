@@ -38,7 +38,7 @@
       "actuators": [
         "steer"
       ],
-      "max": 0.436332
+      "max": 0.349066
     }
   },
   "view": {
@@ -66,9 +66,9 @@
       "robot_type": "rc128",
       "joints": {},
       "base": {
-        "x": 0.63,
+        "x": 0.67,
         "y": 0,
-        "theta": 142
+        "theta": 117
       }
     }
   },

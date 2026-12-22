@@ -75,7 +75,8 @@ export class Input {
   bend(f, on) { this.J.playing = false; for (const [n, v] of Object.entries(f.pose)) { const i = this.J.index(n); this.J.set(i, on ? v : this.J.home[i]); } }
   finger(k) { const f = this.mode.fingers && this.mode.fingers[k]; if (f) { this.bend(f, !this.bent(f)); this.act('finger'); } }
   fist() { const F = this.mode.fingers, on = !F.every((f) => this.bent(f)); F.forEach((f) => this.bend(f, on)); this.act('grip'); }
-  home() { this.release(); this.J.goHome(); this.pick(-1); this.act('home'); }
+  /** Home pose; a car without joints goes back to its start (the page restarts). */
+  home() { this.release(); if (!this.J.count) { this.act('restart'); return; } this.J.goHome(); this.pick(-1); this.act('home'); }
   play() { this.J.play(); this.act('play'); }
 
   key(e, down) {

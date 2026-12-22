@@ -444,6 +444,8 @@
     -25,
     25
    ],
+   "damping": 0.005,
+   "armature": 0.0002,
    "follow": {
     "joint": "steer",
     "ratio": 1
@@ -528,7 +530,7 @@
  ],
  "drive": {
   "speed": 60,
-  "steer_max": 25
+  "steer_max": 20
  },
  "free": {
   "height": 0.002
@@ -552,9 +554,9 @@
    "robot_type": "rc128",
    "joints": {},
    "base": {
-    "x": 0.63,
+    "x": 0.67,
     "y": 0,
-    "theta": 142
+    "theta": 117
    }
   }
  }

@@ -177,9 +177,8 @@
             <inertial pos="2.450022e-05 -3.186513e-05 -1.700289e-06" mass="0.1410556" fullinertia="0.00010181 0.00014991 0.00010181 0 0 0"/>
             <joint name="wheel_rl" type="hinge" axis="0 1 0" damping="0.05" armature="0.001"/>
             <geom class="visual" mesh="wheel_rl_rubber" material="rubber"/>
-            <geom class="collision" mesh="wheel_rl_rubber"/>
+            <geom name="wheel_rl_floor" class="collision" type="cylinder" size="0.04762 0.02399" pos="0 -0.00002 0" zaxis="0 1 0"/>
             <geom class="visual" mesh="wheel_rl_servo" material="servo"/>
-            <geom class="collision" mesh="wheel_rl_servo"/>
             <geom name="self_wheel_rl_0" class="self" type="cylinder" size="0.04762 0.02399" pos="0 -0.00002 0" zaxis="0 1 0"/>
           </body>
           <geom name="self_knuckle_rl_0" class="self" mesh="self_knuckle_rl_0"/>
@@ -204,9 +203,8 @@
             <inertial pos="2.450037e-05 3.186516e-05 -1.700289e-06" mass="0.1410556" fullinertia="0.00010181 0.00014991 0.00010181 0 0 0"/>
             <joint name="wheel_rr" type="hinge" axis="0 1 0" damping="0.05" armature="0.001"/>
             <geom class="visual" mesh="wheel_rr_rubber" material="rubber"/>
-            <geom class="collision" mesh="wheel_rr_rubber"/>
+            <geom name="wheel_rr_floor" class="collision" type="cylinder" size="0.04761 0.02399" pos="0 0.00001 0" zaxis="0 1 0"/>
             <geom class="visual" mesh="wheel_rr_servo" material="servo"/>
-            <geom class="collision" mesh="wheel_rr_servo"/>
             <geom name="self_wheel_rr_0" class="self" type="cylinder" size="0.04761 0.02399" pos="0 0.00001 0" zaxis="0 1 0"/>
           </body>
           <geom name="self_knuckle_rr_0" class="self" mesh="self_knuckle_rr_0"/>
@@ -249,9 +247,8 @@
             <inertial pos="-7.929385e-11 -3.636543e-05 -1.700289e-06" mass="0.1410556" fullinertia="0.00010181 0.00014991 0.00010181 0 0 0"/>
             <joint name="wheel_fl" type="hinge" axis="0 1 0" damping="0.05" armature="0.001"/>
             <geom class="visual" mesh="wheel_fl_rubber" material="rubber"/>
-            <geom class="collision" mesh="wheel_fl_rubber"/>
+            <geom name="wheel_fl_floor" class="collision" type="cylinder" size="0.04759 0.02399" pos="0 -0.00002 0" zaxis="0 1 0"/>
             <geom class="visual" mesh="wheel_fl_servo" material="servo"/>
-            <geom class="collision" mesh="wheel_fl_servo"/>
             <geom name="self_wheel_fl_0" class="self" type="cylinder" size="0.04759 0.02399" pos="0 -0.00002 0" zaxis="0 1 0"/>
           </body>
           <geom name="self_knuckle_fl_0" class="self" mesh="self_knuckle_fl_0"/>
@@ -276,9 +273,8 @@
             <inertial pos="-4.426151e-11 -3.636541e-05 -1.700289e-06" mass="0.1410556" fullinertia="0.00010181 0.00014991 0.00010181 0 0 0"/>
             <joint name="wheel_ml" type="hinge" axis="0 1 0" damping="0.05" armature="0.001"/>
             <geom class="visual" mesh="wheel_ml_rubber" material="rubber"/>
-            <geom class="collision" mesh="wheel_ml_rubber"/>
+            <geom name="wheel_ml_floor" class="collision" type="cylinder" size="0.0476 0.02399" pos="0 -0.00002 0" zaxis="0 1 0"/>
             <geom class="visual" mesh="wheel_ml_servo" material="servo"/>
-            <geom class="collision" mesh="wheel_ml_servo"/>
             <geom name="self_wheel_ml_0" class="self" type="cylinder" size="0.0476 0.02399" pos="0 -0.00002 0" zaxis="0 1 0"/>
           </body>
           <geom name="self_knuckle_ml_0" class="self" mesh="self_knuckle_ml_0"/>
@@ -321,9 +317,8 @@
             <inertial pos="4.426498e-11 3.636541e-05 -1.700289e-06" mass="0.1410556" fullinertia="0.00010181 0.00014991 0.00010181 0 0 0"/>
             <joint name="wheel_fr" type="hinge" axis="0 1 0" damping="0.05" armature="0.001"/>
             <geom class="visual" mesh="wheel_fr_rubber" material="rubber"/>
-            <geom class="collision" mesh="wheel_fr_rubber"/>
+            <geom name="wheel_fr_floor" class="collision" type="cylinder" size="0.04759 0.02399" pos="0 0.00001 0" zaxis="0 1 0"/>
             <geom class="visual" mesh="wheel_fr_servo" material="servo"/>
-            <geom class="collision" mesh="wheel_fr_servo"/>
             <geom name="self_wheel_fr_0" class="self" type="cylinder" size="0.04759 0.02399" pos="0 0.00001 0" zaxis="0 1 0"/>
           </body>
           <geom name="self_knuckle_fr_0" class="self" mesh="self_knuckle_fr_0"/>
@@ -348,9 +343,8 @@
             <inertial pos="7.929784e-11 3.636543e-05 -1.700289e-06" mass="0.1410556" fullinertia="0.00010181 0.00014991 0.00010181 0 0 0"/>
             <joint name="wheel_mr" type="hinge" axis="0 1 0" damping="0.05" armature="0.001"/>
             <geom class="visual" mesh="wheel_mr_rubber" material="rubber"/>
-            <geom class="collision" mesh="wheel_mr_rubber"/>
+            <geom name="wheel_mr_floor" class="collision" type="cylinder" size="0.0476 0.02399" pos="0 0.00001 0" zaxis="0 1 0"/>
             <geom class="visual" mesh="wheel_mr_servo" material="servo"/>
-            <geom class="collision" mesh="wheel_mr_servo"/>
             <geom name="self_wheel_mr_0" class="self" type="cylinder" size="0.0476 0.02399" pos="0 0.00001 0" zaxis="0 1 0"/>
           </body>
           <geom name="self_knuckle_mr_0" class="self" mesh="self_knuckle_mr_0"/>

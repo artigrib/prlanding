@@ -267,6 +267,7 @@ export class Mission {
     } else {
       const s = this.root >= 0 ? sub(this.d.xpos, this.root) : [0, 0, 0];
       this.targets = []; let prev = s;
+      if (this.carGates(s, r)) { this.total = 3; return this; }
       for (let tries = 0; this.targets.length < 3 && tries < 500; tries++) {
         const ang = r() * 2 * Math.PI, rad = 0.5 + 0.5 * r(), p = [s[0] + rad * Math.cos(ang), s[1] + rad * Math.sin(ang), 0];
         if (dist2(p, prev) > 0.45 && this.targets.every((t) => dist2(t.pos, p) > 0.45)) { this.targets.push({ pos: p, r: 0.16, shape: 'ring' }); prev = p; }
@@ -274,6 +275,22 @@ export class Mission {
     }
     this.total = this.targets.length;
     return this;
+  }
+
+  /** Rings for a car (steered wheels, cannot turn on the spot): each one lies on an arc the car can drive forward from the
+   *  one before, and rings and distances follow its turning circle. False for robots that turn on the spot. */
+  carGates(at, r) {
+    const drv = this.meta.drive, b = this.meta.tasks.lerobot && this.meta.tasks.lerobot.base;
+    if (!drv || !drv.steer || drv.steer.actuators.length > 1 || !b) return false;
+    const R = b.x / (b.theta * Math.PI / 180), ring = Math.min(0.3, Math.max(0.12, 0.55 * R)), f = b.forward || [1, 0], q = 9 * this.root, M = this.d.xmat;
+    let p = at, yaw = Math.atan2(M[q + 3] * f[0] + M[q + 4] * f[1], M[q] * f[0] + M[q + 1] * f[1]), side = r() < 0.5 ? -1 : 1;
+    for (let k = 0; k < 3; k++) {
+      const turn = side * (0.25 + 0.4 * r()), far = Math.max(0.5, 1.5 * R) * (1 + 0.5 * r());       // rad off the nose; the arc turns the car by twice that
+      p = [p[0] + far * Math.cos(yaw + turn), p[1] + far * Math.sin(yaw + turn), 0];
+      this.targets.push({ pos: p, r: ring, shape: 'ring' });
+      yaw += 2 * turn; if (r() < 0.6) side = -side;
+    }
+    return true;
   }
 
   /** True when a straight move of the joints from one sampled pose (null: the start pose) to another keeps the links
@@ -378,7 +395,10 @@ export class Recorder {
     });
     if (this.spec.base) {
       const b = this.spec.base;
-      if (target) out.push((drive ? drive.fwd : 0) * b.x, (drive ? drive.strafe : 0) * b.y, (drive ? drive.turn : 0) * b.theta);
+      if (target) {
+        const c = (drive && (drive.cmd || drive)) || { fwd: 0, strafe: 0, turn: 0 };      // a steered car does not turn while it stands
+        out.push(c.fwd * b.x, c.strafe * b.y, c.turn * b.theta);
+      }
       else {
         const q = d.qpos.subarray(this.rootQ + 3, this.rootQ + 7), v = d.qvel.subarray(this.rootDof, this.rootDof + 6);
         // heading = the body's yaw plus the model's forward direction (lerobot.base.forward, default +x)

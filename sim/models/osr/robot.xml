@@ -152,7 +152,7 @@
               <inertial pos="3.124949e-07 -0.006507483 -5.567754e-06" mass="0.55" fullinertia="0.0014932 0.0022265 0.0014932 -2.9406e-08 4.8084e-08 6.2289e-07"/>
               <joint name="wheel_front_left" type="hinge" axis="0 1 0" damping="0.05" armature="0.001"/>
               <geom class="visual" mesh="front_wheel_link_left_rubber" material="rubber"/>
-              <geom class="collision" mesh="front_wheel_link_left_rubber"/>
+              <geom name="wheel_front_left_floor" class="collision" type="cylinder" size="0.08219 0.05035" pos="0 -0.0076 0" zaxis="0 1 0"/>
               <geom name="self_front_wheel_link_left_0" class="self" type="cylinder" size="0.08219 0.05035" pos="0 -0.0076 0" zaxis="0 1 0"/>
             </body>
             <geom name="self_front_wheel_link_L_0" class="self" mesh="self_front_wheel_link_L_0"/>
@@ -170,7 +170,7 @@
             <inertial pos="3.124949e-07 -0.006507483 -5.567754e-06" mass="0.55" fullinertia="0.0014932 0.0022265 0.0014932 -2.9406e-08 4.8084e-08 6.2289e-07"/>
             <joint name="wheel_middle_left" type="hinge" axis="0 1 0" damping="0.05" armature="0.001"/>
             <geom class="visual" mesh="middle_wheel_link_left_rubber" material="rubber"/>
-            <geom class="collision" mesh="middle_wheel_link_left_rubber"/>
+            <geom name="wheel_middle_left_floor" class="collision" type="cylinder" size="0.08219 0.05035" pos="0 -0.0076 0" zaxis="0 1 0"/>
             <geom name="self_middle_wheel_link_left_0" class="self" type="cylinder" size="0.08219 0.05035" pos="0 -0.0076 0" zaxis="0 1 0"/>
           </body>
           <geom name="self_rocker_bogie_link_L_2_0" class="self" mesh="self_rocker_bogie_link_L_2_0"/>
@@ -193,7 +193,7 @@
             <inertial pos="3.124949e-07 -0.006507483 -5.567754e-06" mass="0.55" fullinertia="0.0014932 0.0022265 0.0014932 -2.9406e-08 4.8084e-08 6.2289e-07"/>
             <joint name="wheel_rear_left" type="hinge" axis="0 1 0" damping="0.05" armature="0.001"/>
             <geom class="visual" mesh="rear_wheel_link_left_rubber" material="rubber"/>
-            <geom class="collision" mesh="rear_wheel_link_left_rubber"/>
+            <geom name="wheel_rear_left_floor" class="collision" type="cylinder" size="0.08219 0.05035" pos="0 -0.0076 0" zaxis="0 1 0"/>
             <geom name="self_rear_wheel_link_left_0" class="self" type="cylinder" size="0.08219 0.05035" pos="0 -0.0076 0" zaxis="0 1 0"/>
           </body>
           <geom name="self_rear_wheel_link_L_0" class="self" mesh="self_rear_wheel_link_L_0"/>
@@ -239,7 +239,7 @@
               <inertial pos="1.005167e-05 0.006507475 -5.567754e-06" mass="0.55" fullinertia="0.0014932 0.0022265 0.0014932 1.1383e-06 -4.9076e-08 -6.2281e-07"/>
               <joint name="wheel_front_right" type="hinge" axis="0 1 0" damping="0.05" armature="0.001"/>
               <geom class="visual" mesh="front_wheel_link_right_rubber" material="rubber"/>
-              <geom class="collision" mesh="front_wheel_link_right_rubber"/>
+              <geom name="wheel_front_right_floor" class="collision" type="cylinder" size="0.08219 0.05033" pos="0 0.00755 0" zaxis="0 1 0"/>
               <geom name="self_front_wheel_link_right_0" class="self" type="cylinder" size="0.08219 0.05033" pos="0 0.00755 0" zaxis="0 1 0"/>
             </body>
             <geom name="self_front_wheel_link_R_0" class="self" mesh="self_front_wheel_link_R_0"/>
@@ -257,7 +257,7 @@
             <inertial pos="1.005167e-05 0.006507475 -5.567754e-06" mass="0.55" fullinertia="0.0014932 0.0022265 0.0014932 1.1383e-06 -4.9076e-08 -6.2281e-07"/>
             <joint name="wheel_middle_right" type="hinge" axis="0 1 0" damping="0.05" armature="0.001"/>
             <geom class="visual" mesh="middle_wheel_link_right_rubber" material="rubber"/>
-            <geom class="collision" mesh="middle_wheel_link_right_rubber"/>
+            <geom name="wheel_middle_right_floor" class="collision" type="cylinder" size="0.08219 0.05033" pos="0 0.00755 0" zaxis="0 1 0"/>
             <geom name="self_middle_wheel_link_right_0" class="self" type="cylinder" size="0.08219 0.05033" pos="0 0.00755 0" zaxis="0 1 0"/>
           </body>
           <geom name="self_rocker_bogie_link_R_2_0" class="self" mesh="self_rocker_bogie_link_R_2_0"/>
@@ -280,7 +280,7 @@
             <inertial pos="1.005167e-05 0.006507475 -5.567754e-06" mass="0.55" fullinertia="0.0014932 0.0022265 0.0014932 1.1383e-06 -4.9076e-08 -6.2281e-07"/>
             <joint name="wheel_rear_right" type="hinge" axis="0 1 0" damping="0.05" armature="0.001"/>
             <geom class="visual" mesh="rear_wheel_link_right_rubber" material="rubber"/>
-            <geom class="collision" mesh="rear_wheel_link_right_rubber"/>
+            <geom name="wheel_rear_right_floor" class="collision" type="cylinder" size="0.08219 0.05033" pos="0 0.00755 0" zaxis="0 1 0"/>
             <geom name="self_rear_wheel_link_right_0" class="self" type="cylinder" size="0.08219 0.05033" pos="0 0.00755 0" zaxis="0 1 0"/>
           </body>
           <geom name="self_rear_wheel_link_R_0" class="self" mesh="self_rear_wheel_link_R_0"/>

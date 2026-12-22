@@ -236,14 +236,14 @@
         <inertial pos="0 0 0" mass="1" fullinertia="0.01 0.01 0.01 0 0 0"/>
         <joint name="wheel_left" type="hinge" axis="-4.641021e-08 1 2.67949e-08" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="left_wheel_rubber" material="rubber"/>
-        <geom class="collision" mesh="left_wheel_rubber"/>
+        <geom name="wheel_left_floor" class="collision" type="cylinder" size="0.05003 0.01998" pos="0 -0.00002 0" zaxis="0 1 0"/>
         <geom name="self_left_wheel_0" class="self" type="cylinder" size="0.05003 0.01998" pos="0 -0.00002 0" zaxis="0 1 0"/>
       </body>
       <body name="right_wheel" pos="-0.148894 -0.225 0.05001427">
         <inertial pos="0 0 0" mass="1" fullinertia="0.01 0.01 0.01 0 0 0"/>
         <joint name="wheel_right" type="hinge" axis="-4.641021e-08 1 2.67949e-08" damping="0.05" armature="0.001"/>
         <geom class="visual" mesh="right_wheel_rubber" material="rubber"/>
-        <geom class="collision" mesh="right_wheel_rubber"/>
+        <geom name="wheel_right_floor" class="collision" type="cylinder" size="0.05003 0.01998" pos="0 -0.00002 0" zaxis="0 1 0"/>
         <geom name="self_right_wheel_0" class="self" type="cylinder" size="0.05003 0.01998" pos="0 -0.00002 0" zaxis="0 1 0"/>
       </body>
       <body name="Rotation_Pitch" pos="-0.088894 -0.1552 0.7900143">
