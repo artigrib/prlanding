@@ -3,6 +3,7 @@
 // Steered robots: every wheel gets the speed and, with a servo of its own, the angle of its own circle around the turning
 // centre, so that no tyre is dragged. A rover steered at both ends also turns on the spot.
 
+const RAMP = 0.35;     // s from standing to full speed: an omni base that jerks throws its own arm over
 const SPIN = 0.7;      // wheel speed when turning on the spot: faster folds the bogies of a light rover
 
 export class Drive {
@@ -72,12 +73,21 @@ export class Drive {
     this.apply();
   }
 
+  /** Called before every physics advance on a page: an omni base speeds up and slows down gently. Without it (tests, scripts)
+   *  commands act at once. */
+  tick(dt) {
+    if (!this.omni) return;
+    const g = this.soft ||= { fwd: 0, strafe: 0, turn: 0 }, v = dt / RAMP;
+    for (const k of ['fwd', 'strafe', 'turn']) g[k] += Math.max(-v, Math.min(v, this[k] - g[k]));
+    this.apply();
+  }
+
   /** Omni wheel speeds in [-1, 1]: rolling direction · (fwd, strafe) + turn · (pos × dir)_z / |pos|, scaled down so
    *  that no wheel exceeds 1. */
   omniSpeeds() {
-    const w = this.omni.map((o) => o.dx * this.fwd + o.dy * this.strafe + this.turn * o.k);
+    const { fwd, strafe, turn } = this.soft || this, w = this.omni.map((o) => o.dx * fwd + o.dy * strafe + turn * o.k);
     const max = Math.max(1, ...w.map(Math.abs));
-    this.cmd = { fwd: this.fwd / max, strafe: this.strafe / max, turn: this.turn / max };
+    this.cmd = { fwd: fwd / max, strafe: strafe / max, turn: turn / max };
     return w.map((v) => v / max);
   }
 

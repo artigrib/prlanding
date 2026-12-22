@@ -114,3 +114,22 @@ for (const id of STEERED) {
     s.end();
   });
 }
+
+test('lekiwi: any moves of the arm, standing or driving, leave the robot on its wheels', async () => {
+  const s = await setup('lekiwi'), { rng } = await import('../sim/core/tasks.js'), { resetPose } = await import('../sim/core/mujoco.js');
+  for (const driving of [false, true]) for (let seed = 1; seed <= 4; seed++) {
+    resetPose(s.mj, s.m, s.d, s.meta); s.J.resetTargets(); s.drive.stop(); s.drive.soft = null;
+    const r = rng(seed); let goal = s.J.targets.slice(), up = 1;
+    for (let f = 0; f < 600; f++) {
+      if (f % 60 === 0) {
+        goal = s.J.list.map((j) => (r() < 0.5 ? (r() < 0.5 ? j.lo : j.hi) : j.lo + (j.hi - j.lo) * r()));
+        if (driving) s.drive.set(Math.round(r() * 2 - 1), Math.round(r() * 2 - 1), Math.round(r() * 2 - 1));
+      }
+      s.J.list.forEach((j, i) => s.J.nudge(i, Math.max(-0.015, Math.min(0.015, goal[i] - s.J.target(i)))));
+      s.drive.tick(1 / 60); s.J.step(1 / 60);
+      const [, x, y] = s.d.qpos.subarray(3, 7); up = Math.min(up, 1 - 2 * (x * x + y * y));
+    }
+    assert.ok(up > 0.9, `seed ${seed}${driving ? ', driving' : ''}: leans to ${(Math.acos(up) * 180 / Math.PI).toFixed(0)}°`);
+  }
+  s.J.dispose(); s.end();
+});
