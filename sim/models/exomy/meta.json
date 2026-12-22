@@ -92,7 +92,7 @@
         "steer_fl",
         "steer_fr"
       ],
-      "max": 0.610865
+      "max": 0.785398
     }
   },
   "view": {
@@ -123,9 +123,9 @@
         "steer_mr": "steer_mr"
       },
       "base": {
-        "x": 0.2,
+        "x": 0.23,
         "y": 0,
-        "theta": 31.9
+        "theta": 31.5
       }
     }
   },

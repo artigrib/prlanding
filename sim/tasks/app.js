@@ -108,7 +108,7 @@ async function start() {
   $('c').setAttribute('aria-label', `${S.model} ${name}`);
   $('model-a').href = '../robot/' + q({ id });
   const kit = $('kit'); kit.href = lang === 'en' ? `../../en/kit/${meta.id}/` : `../../sada/${meta.id}/`; kit.hidden = false;
-  $('keys').textContent = S.keys;
+  $('keys').textContent = meta.joints.length ? S.keys : S.keysCar;
   if (!meta.joints.length) { $('joints-d').hidden = true; $('b-home').hidden = true; }
   const src = $('source'); src.textContent = '';
   const a = document.createElement('a'); a.href = meta.source.cad; a.rel = 'noopener'; a.textContent = S.source;

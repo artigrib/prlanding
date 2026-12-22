@@ -76,7 +76,7 @@ async function start() {
   $('level-hint').textContent = S.levelHint[meta.level];
   if (meta.page) { $('tasks').href = new URL('../..' + meta.page + (lang === 'en' ? (meta.page.includes('?') ? '&' : '?') + 'lang=en' : ''), location.href).href; $('tasks-p').hidden = false; }
   const kit = $('kit'); kit.href = lang === 'en' ? `../../en/kit/${meta.id}/` : `../../sada/${meta.id}/`; kit.hidden = false;
-  if (!meta.joints.length) { $('joints-h').hidden = true; $('b-play').hidden = true; }
+  if (!meta.joints.length) { $('joints-h').hidden = true; $('b-play').hidden = true; $('keys').textContent = S.keysCar; $('b-home').textContent = S.homeCar; }
   const src = $('source'); src.textContent = '';
   const a = document.createElement('a'); a.href = meta.source.cad; a.rel = 'noopener'; a.textContent = S.source;
   src.append(a, ` · ${meta.source.authors} · ${S.licence} ${meta.source.license}`);
@@ -95,14 +95,14 @@ async function start() {
   const view = () => sim.view.setChase(controls.input.mode.kind === 'drive' ? forward : null);
   controls = new Controls(sim, {
     stage: $('c').parentElement, lang, panel, coach: !TEST || params.get('guide') === '1',
-    onAction: (name) => { if (name === 'camera') sim.view.resetView(); syncPlay(); },
+    onAction: (name) => { if (name === 'restart') sim.reset(); if (name === 'camera' || name === 'restart') sim.view.resetView(); syncPlay(); },
     onMode: view
   });
   const { input } = controls;
   view();
   const play = $('b-play');
   const syncPlay = () => { play.setAttribute('aria-pressed', String(J.playing)); play.textContent = J.playing ? S.stop : S.play; };
-  $('b-home').addEventListener('click', () => { J.goHome(); syncPlay(); });
+  $('b-home').addEventListener('click', () => { if (J.count) J.goHome(); else input.home(); syncPlay(); });
   play.addEventListener('click', () => { J.play(); syncPlay(); });
   $('b-view').addEventListener('click', () => sim.view.resetView());
   const draw = () => { if (sim.disposed) return; panel.update(); controls.paint(); if (!J.playing && play.getAttribute('aria-pressed') === 'true') syncPlay(); requestAnimationFrame(draw); };

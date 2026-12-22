@@ -81,6 +81,7 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
         const x0 = S.sim.d.xpos.slice(3 * V.followBody, 3 * V.followBody + 2), y0 = V.yaw();
         held.add('KeyW'); S.advance(1); held.clear();
         const x1 = S.sim.d.xpos.slice(3 * V.followBody, 3 * V.followBody + 2), fwd = (x1[0] - x0[0]) * Math.cos(y0) + (x1[1] - x0[1]) * Math.sin(y0);
+        S.mission('drive'); S.advance(0.1);                  // the second of blind driving is not part of the round
         for (let i = 0; i < 1500 && !S.state().done; i++) {
           const t = S.targets()[S.state().k].pos, x = S.sim.d.xpos, b = 3 * V.followBody;
           let e = Math.atan2(t[1] - x[b + 1], t[0] - x[b]) - V.yaw(); e = Math.atan2(Math.sin(e), Math.cos(e));
