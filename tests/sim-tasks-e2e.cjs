@@ -78,16 +78,18 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
           await page.click('#tabs button[data-mission="reach"]');
           await page.click('#b-rec');
           const solved = await page.evaluate(() => {
-            const S = window.__sim, J = S.joints;
+            const S = window.__sim, J = S.joints, two = S.meta.tasks.tips.length === 2; let wrong = 0;
             for (const t of S.targets()) {
+              if (two && S.state().mode !== 'arm' + (t.tip + 1)) wrong++;
               const goals = t.q.map(([jid, v]) => [J.list.findIndex((x) => x.jid === jid), v]).filter(([i]) => i >= 0);
               const from = goals.map(([i]) => J.target(i));
               for (let k = 1; k <= 60; k++) { goals.forEach(([i, v], n) => J.set(i, from[n] + (v - from[n]) * k / 60)); S.advance(1 / 30); }
               S.advance(4);
               if (S.state().done) break;
             }
-            return S.state();
+            return { ...S.state(), wrong };
           });
+          ok(solved.wrong === 0, `${id}: the arm that reaches the target is the one in hand`);
           ok(solved.done && solved.episodes === 1 && !solved.recording, `${id}: reach completed and recorded (${solved.k}/${solved.total}, ${solved.episodes} demo)`);
           ok(await page.locator('#win').isVisible() && !(await page.locator('#b-zip').isDisabled()), `${id}: result card, dataset button enabled`);
           const z = await page.evaluate(() => window.__sim.exportZip());

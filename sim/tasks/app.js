@@ -215,12 +215,17 @@ async function start() {
     if (recOn) rec.start(mission);
     syncRec(); hud();
   }
+  /** Two arms: the next target may be one that only the other arm reaches, so put that arm in the visitor's hands. */
+  function rightArm() {
+    const t = mission.targets[mission.k], arm = t && input.modes.find((x) => x.kind === 'arm' && x.tip === t.tip);
+    if (arm && input.mode.kind === 'arm') input.setMode(arm);
+  }
   function step(dt) {
     if (!mission) return;
     rec.tick();
     if (mission.done) return;
     const r = mission.update(dt);
-    if (r.event) { hit(); input.open(); }
+    if (r.event) { hit(); input.open(); rightArm(); }
     if (r.event === 'done') finish();
   }
   function hit() {
@@ -279,7 +284,7 @@ async function start() {
     },
     mission: (k, s) => { kind = k; begin(s ?? seed); },
     record: (on) => { if (on !== recOn) $('b-rec').click(); },
-    targets: () => mission.targets.map((t) => ({ pos: t.pos, r: t.r, shape: t.shape, q: t.q || null })),
+    targets: () => mission.targets.map((t) => ({ pos: t.pos, r: t.r, shape: t.shape, q: t.q || null, tip: t.tip })),
     exportZip: async () => { const z = await exportZip(); return { name: z.name, size: z.bytes.length, files: Object.keys(z.files), info: JSON.parse(z.files['meta/info.json']) }; },
     state: () => ({ id: meta.id, mode: input.mode.id, mission: mission.kind, seed, k: mission.k, total: mission.total, done: mission.done, recording: rec.recording,
       episodes: episodes.length, cube: mission.cubePos(), tips: mission.tipsNow(), resets: sim.resets, time: d.time })
