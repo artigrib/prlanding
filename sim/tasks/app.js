@@ -172,7 +172,7 @@ async function start() {
       if (mission.targets[i].shape === 'ball') mesh.scale.setScalar(pulse);
     });
     if (tips.length) mission.tipsNow().forEach((p, i) => tips[i].position.set(p[0], p[1], p[2]));
-    guide.update(mission, time);
+    guide.update(mission, time, input.mode.tip);
   }
 
   /* ---------- missions ---------- */
@@ -195,7 +195,7 @@ async function start() {
     if (rec.recording) rec.stop(false);                 // a restarted round is not a demonstration
     sim.reset(); input.release(); input.pick(-1);
     mission = new Mission({ mj, m, d, meta, ws }, kind, seed).start();
-    input.setMode(modeFor(input.modes, kind));
+    input.setMode(modeFor(input.modes, kind)); rightArm();
     sim.view.sync(); sim.view.resetView();
     buildMarkers();
     tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mission === kind)));
@@ -204,12 +204,17 @@ async function start() {
     if (recOn) rec.start(mission);
     syncRec(); hud();
   }
+  /** On a robot with two arms only one may reach the next target: put that one in the visitor's hands. */
+  function rightArm() {
+    const t = mission.targets[mission.k], arm = t && t.tip != null && input.modes.find((x) => x.kind === 'arm' && x.tip === t.tip);
+    if (arm && input.mode.kind === 'arm' && arm !== input.mode) input.setMode(arm);
+  }
   function step(dt) {
     if (!mission) return;
     rec.tick();
     if (mission.done) return;
     const r = mission.update(dt);
-    if (r.event) hit();
+    if (r.event) { hit(); rightArm(); }
     if (r.event === 'done') finish();
   }
   function hit() {
@@ -268,7 +273,7 @@ async function start() {
     },
     mission: (k, s) => { kind = k; begin(s ?? seed); },
     record: (on) => { if (on !== recOn) $('b-rec').click(); },
-    targets: () => mission.targets.map((t) => ({ pos: t.pos, r: t.r, shape: t.shape, q: t.q || null })),
+    targets: () => mission.targets.map((t) => ({ pos: t.pos, r: t.r, shape: t.shape, q: t.q || null, tip: t.tip })),
     exportZip: async () => { const z = await exportZip(); return { name: z.name, size: z.bytes.length, files: Object.keys(z.files), info: JSON.parse(z.files['meta/info.json']) }; },
     state: () => ({ id: meta.id, mode: input.mode.id, mission: mission.kind, seed, k: mission.k, total: mission.total, done: mission.done, recording: rec.recording,
       episodes: episodes.length, cube: mission.cubePos(), tips: mission.tipsNow(), resets: sim.resets, time: d.time })
