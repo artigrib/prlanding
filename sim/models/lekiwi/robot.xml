@@ -115,7 +115,7 @@
     <geom name="floor" type="plane" size="2 2 0.05" group="3" contype="1" conaffinity="1"/>
     <body name="base_plate_layer1-v5" pos="0 0 0.005">
       <freejoint name="root"/>
-      <inertial pos="-0.005566332 0.01562513 0.06460574" mass="1.269046" fullinertia="0.0042502 0.0047088 0.0062236 0.00041018 -0.0004254 0.00032096"/>
+      <inertial pos="-0.005566332 0.01562513 0.06460574" mass="1.67" fullinertia="0.005593 0.0061965 0.0081899 0.00053978 -0.0005598 0.00042237"/>
       <geom class="visual" mesh="base_plate_layer1-v5_accent" material="accent"/>
       <geom class="collision" mesh="base_plate_layer1-v5_accent"/>
       <geom class="visual" mesh="base_plate_layer1-v5_metal" material="metal"/>
