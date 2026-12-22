@@ -38,11 +38,12 @@
     {
       "name": "tilt", "parent": "bracket", "child": "head", "type": "hinge",
       "axis": [-1, 0, 0], "pos": [0, 17.5, 3.5],
-      "range": [-19, 10], "home": 0,
+      "range": [-11, 10], "home": 0,
       "label": { "cs": "Náklon hlavy", "en": "Head tilt" }, "group": "head"
     }
   ],
   "groups": [{ "id": "head", "label": { "cs": "Hlava", "en": "Head" } }],
+  "render": { "face": {"body": "head", "pos": [0, -0.0346, -0.0035], "size": [0.054, 0.054]} },
   "view": { "target": [0, 0, 0.045], "distance": 0.32, "azimuth": 35, "elevation": 18 },
   "mesh": { "faces": 3000, "tol": 0.1, "ang": 0.3 }
 }

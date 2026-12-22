@@ -29,6 +29,6 @@
     "group": "pump"
   }],
   "groups": [{ "id": "pump", "label": { "cs": "Pumpa", "en": "Pump" } }],
-  "view": { "target": [0, 0, 0.04], "distance": 0.45, "azimuth": 150, "elevation": 30 },
+  "view": { "target": [0, 0, 0.04], "distance": 0.45, "azimuth": -30, "elevation": 30 },
   "mesh": { "faces": 4000, "tol": 0.15, "ang": 0.4 }
 }
