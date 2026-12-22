@@ -16,8 +16,9 @@
   "license_file": "LICENSE",
   "modified": "2026-12-22",
   "urdf": "simulation/xlerobot/xlerobot.urdf",
-  "changes": "joint limits, masses and inertias are the authors' URDF values; wheel joints driven by velocity actuators; drive wheels and front contact spheres 8.5 mm lower, level with the casters, which otherwise sank into the floor; the contact spheres stand for the casters and slide"
+  "changes": "joint limits, masses and inertias are the authors' URDF values; wheel joints driven by velocity actuators; drive wheels and front contact spheres 8.5 mm lower, level with the casters, which otherwise sank into the floor; the contact spheres stand for the casters and slide; the 0.1 kg m2 that the URDF puts on weightless helper links left out for the arms and the head (it made them a thousand times too heavy to turn)"
  },
+ "urdf_skip_inertial": "^(?!chassis|Base|top_base).*_geom_1$",
  "joints": [
   {
    "urdf": "Rotation_L",
@@ -32,6 +33,7 @@
   {
    "urdf": "Pitch_L",
    "name": "pitch_l",
+   "home": 55,
    "servo": "sts3215",
    "label": {
     "cs": "Levá ruka: rameno",
@@ -42,6 +44,7 @@
   {
    "urdf": "Elbow_L",
    "name": "elbow_l",
+   "home": 70,
    "servo": "sts3215",
    "label": {
     "cs": "Levá ruka: loket",
@@ -52,6 +55,7 @@
   {
    "urdf": "Wrist_Pitch_L",
    "name": "wrist_pitch_l",
+   "home": -15,
    "servo": "sts3215",
    "label": {
     "cs": "Levá ruka: zápěstí – náklon",
@@ -93,6 +97,7 @@
   {
    "urdf": "Pitch_R",
    "name": "pitch_r",
+   "home": 55,
    "servo": "sts3215",
    "label": {
     "cs": "Pravá ruka: rameno",
@@ -103,6 +108,7 @@
   {
    "urdf": "Elbow_R",
    "name": "elbow_r",
+   "home": 70,
    "servo": "sts3215",
    "label": {
     "cs": "Pravá ruka: loket",
@@ -113,6 +119,7 @@
   {
    "urdf": "Wrist_Pitch_R",
    "name": "wrist_pitch_r",
+   "home": -15,
    "servo": "sts3215",
    "label": {
     "cs": "Pravá ruka: zápěstí – náklon",

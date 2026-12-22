@@ -17,6 +17,7 @@ import { specFromMeta, toUnit, FPS, DEMO_FORMAT } from './lerobot.js';
 export const MISSIONS = ['reach', 'push', 'drive'];
 export const CUBE = 'task_cube';
 const DEFAULT_CUBE = 0.015;
+const FLOOR_POINTS = 60;
 
 /** Mission names, goals and the English LeRobot task strings. */
 export const MISSION_TEXT = {
@@ -89,7 +90,7 @@ export function rootBody(mj, m) {
  * Where the tips can go, from the start pose: random poses of each tip's joint chain (85 % of every range),
  * forward kinematics on a scratch MjData. Returns { points: [{ p, tip, base, q: [[joint id, value]] }], home: [tip positions], reach }.
  */
-export function workspace(mj, m, d, meta, { samples = 500, seed = 1 } = {}) {
+export function workspace(mj, m, d, meta, { samples = 800, seed = 1 } = {}) {
   const O = mj.mjtObj, r = rng(seed), scratch = new mj.MjData(m);
   const tips = (meta.tasks.tips || []).map((t) => ({ ...t, b: mj.mj_name2id(m, O.mjOBJ_BODY.value, t.body) }));
   const HINGE = mj.mjtJoint && mj.mjtJoint.mjJNT_HINGE ? mj.mjtJoint.mjJNT_HINGE.value : 3;
@@ -137,16 +138,28 @@ export function workspace(mj, m, d, meta, { samples = 500, seed = 1 } = {}) {
       const js = chain(t.b);
       const top = js.length ? m.jnt_bodyid[js[js.length - 1]] : t.b;
       const arm = new Set(); for (let b = 1; b < m.nbody; b++) for (let x = b; x > 0; x = m.body_parentid[x]) if (x === top) { arm.add(b); break; }
-      for (let s = 0; s < samples; s++) {
+      // every second pose leaves the forearm and wrist rolls as they are, the way the visitor moves the arm (ik.js)
+      scratch.qpos.set(d.qpos); mj.mj_kinematics(m, scratch);
+      const axis = (j) => sub(scratch.xaxis, j), bend = js.length > 1 ? axis(js[js.length - 2]) : null;
+      const rolls = new Set(js.slice(0, -2).filter((j) => m.jnt_type[j] === HINGE && Math.abs(axis(j).reduce((v, x, k) => v + x * bend[k], 0)) < 0.9));
+      // the cube needs places on the floor: a tall arm gets there in few random poses, so go on looking for those
+      let floor = meta.tasks.missions.includes('push') ? FLOOR_POINTS : 0;
+      for (let s = 0; s < samples || (floor > 0 && s < 12 * samples); s++) {
         scratch.qpos.set(d.qpos);
-        const q = js.map((j) => { const [lo, hi] = range(j), v = (lo + hi) / 2 + (r() - 0.5) * 0.85 * (hi - lo); scratch.qpos[m.jnt_qposadr[j]] = v; return [j, v]; });
+        const q = js.map((j) => { const [lo, hi] = range(j), v = s % 2 && rolls.has(j) ? d.qpos[m.jnt_qposadr[j]] : (lo + hi) / 2 + (r() - 0.5) * 0.85 * (hi - lo); scratch.qpos[m.jnt_qposadr[j]] = v; return [j, v]; });
+        if (s >= samples) { mj.mj_kinematics(m, scratch); if (tipPos(mj, m, scratch, t)[2] > 0.1) continue; }
         mj.mj_forward(m, scratch);
         if (touchesFloor(scratch, arm)) continue;          // a link in the floor: not a pose the robot can take
         if (selfDepth(m, scratch) > 0.001) continue;       // nor one with a link inside another
         if (topples(scratch)) continue;                      // nor one that tips a mobile base over
         if (!holds(scratch, js)) continue;                 // the servos cannot hold it against gravity
-        points.push({ p: tipPos(mj, m, scratch, t), tip: ti, base: base[ti], q });
+        // side: how far the tip is in front of the arm (its bending plane), negative when it reaches back over its shoulder
+        const p = tipPos(mj, m, scratch, t), n = js.length > 1 ? scratch.xaxis.subarray(3 * js[js.length - 2], 3 * js[js.length - 2] + 2) : [0, 0];
+        if (p[2] < 0.1) floor--;
+        points.push({ p, tip: ti, base: base[ti], q, side: (p[1] - base[ti][1]) * n[0] - (p[0] - base[ti][0]) * n[1] });
       }
+      const mine = points.filter((q) => q.tip === ti), front = Math.sign(mine.reduce((v, q) => v + q.side, 0));
+      for (const q of mine) q.side *= front;
     });
   } finally { scratch.delete(); }
   const reach = points.length ? Math.max(...points.map((q) => dist2(q.p, q.base))) : 0;
@@ -154,7 +167,7 @@ export function workspace(mj, m, d, meta, { samples = 500, seed = 1 } = {}) {
 }
 
 /** Convex hull (counter-clockwise xy points) of what stands on the floor: the lowest 8 mm of the collision geoms. */
-function support(m, d) {
+export function support(m, d) {
   const P = []; let low = Infinity;
   for (let g = 0; g < m.ngeom; g++) {
     if (m.geom_bodyid[g] === 0 || m.geom_contype[g] !== 2) continue;
@@ -242,7 +255,9 @@ export class Mission {
     if (this.kind === 'reach') {
       // spacing scales with the reach (a hand's fingertips move centimetres, an arm's tip decimetres)
       const R = this.ws.reach, away = Math.min(0.06, Math.max(0.015, 0.25 * R)), apart = Math.min(0.07, Math.max(0.02, 0.3 * R));
-      const pts = this.ws.points.filter((q) => q.p[2] > 0.04 && this.ws.home.every((h) => dist(h, q.p) > away));
+      // an arm cannot be led to a point close above its own base or behind its shoulder: it folds onto itself there
+      const arm = this.tips.length < 3;
+      const pts = this.ws.points.filter((q) => q.p[2] > 0.04 && (!arm || (dist2(q.p, q.base) > 0.3 * R && q.side > 0)) && this.ws.home.every((h) => dist(h, q.p) > away));
       this.targets = [];
       let from = null;                                     // straight joint moves from target to target stay clear
       for (let tries = 0; this.targets.length < 3 && tries < 500; tries++) {
@@ -251,7 +266,7 @@ export class Mission {
     } else if (this.kind === 'push') {
       const h = this.cube.h, R = this.ws.reach;
       // floor points the tip reaches with room around them, not under the robot
-      const low = this.ws.points.filter((q) => q.p[2] < 0.1 && dist2(q.p, q.base) > 0.4 * R && dist2(q.p, q.base) < 0.85 * R);
+      const low = this.ws.points.filter((q) => q.p[2] < 0.1 && !(q.side < 0) && dist2(q.p, q.base) > 0.4 * R && dist2(q.p, q.base) < 0.8 * R);
       let cube = null, pad = null;
       for (let tries = 0; tries < 400 && !pad; tries++) {
         const a = pick(low), b = pick(low), sep = dist2(a.p, b.p);
@@ -277,12 +292,15 @@ export class Mission {
   }
 
   /** True when a straight move of the joints from one sampled pose (null: the start pose) to another keeps the links
-   *  off the floor and out of each other. A strong arm that pushes against the floor tips a light mobile base. */
+   *  off the floor and out of each other, and a mobile base on its wheels: an arm that reaches far on the way, or pushes
+   *  against the floor, tips a light one. */
   pathClear(a, b) {
     if (this.meta.tasks.sample === 'physics') return true;   // closed linkages: joint values alone do not give the pose
     const { mj, m, d } = this, s = new mj.MjData(m), moving = new Set(b.map(([j]) => m.jnt_bodyid[j]));
     const moves = (g) => { for (let x = m.geom_bodyid[g]; x > 0; x = m.body_parentid[x]) if (moving.has(x)) return true; return false; };
     try {
+      s.qpos.set(d.qpos); mj.mj_kinematics(m, s);
+      const root = this.root, feet = root >= 0 ? support(m, s) : null;
       const start = new Map((a || []).map(([j, v]) => [j, v]));
       for (let k = 1; k <= 8; k++) {
         s.qpos.set(d.qpos);
@@ -291,7 +309,7 @@ export class Mission {
         mj.mj_forward(m, s);
         let hit = selfDepth(m, s) > 0.001;
         eachContact(s, (g1, g2) => { hit = hit || (m.geom_bodyid[g1] === 0 && moves(g2)) || (m.geom_bodyid[g2] === 0 && moves(g1)); });
-        if (hit) return false;
+        if (hit || (feet && !inside(feet, [s.subtree_com[3 * root], s.subtree_com[3 * root + 1]], 0.005))) return false;
       }
       return true;
     } finally { s.delete(); }

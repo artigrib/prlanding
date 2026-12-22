@@ -247,35 +247,35 @@
         <geom name="self_right_wheel_0" class="self" type="cylinder" size="0.05003 0.01998" pos="0 -0.00002 0" zaxis="0 1 0"/>
       </body>
       <body name="Rotation_Pitch" pos="-0.088894 -0.1552 0.7900143">
-        <inertial pos="-0.0307604 0.0252713 -1.660717e-05" mass="0.100006" fullinertia="0.10008 0.10002 0.10008 1.2e-06 1e-07 -2.0021e-07"/>
+        <inertial pos="-0.0307604 0.0252713 -1.660717e-05" mass="0.100006" fullinertia="8.38e-05 2.4e-05 8.1e-05 1.2e-06 1e-07 -2.0021e-07"/>
         <joint name="rotation_l" type="hinge" axis="0 3.673205e-06 -1" range="-2.16 2.16" damping="0.6" armature="0.028" frictionloss="0.052"/>
         <geom class="visual" mesh="Rotation_Pitch_print" material="print"/>
         <geom class="collision" mesh="Rotation_Pitch_print"/>
         <geom class="visual" mesh="Rotation_Pitch_servo" material="servo"/>
         <geom class="collision" mesh="Rotation_Pitch_servo"/>
         <body name="Upper_Arm" pos="0 -0.03060038 0.1024999">
-          <inertial pos="-0.0898471 0.008382335 -0.01840884" mass="0.103" fullinertia="0.10004 0.10015 0.10014 1.98e-05 1.4546e-10 3.5263e-11"/>
+          <inertial pos="-0.0898471 0.008382335 -0.01840884" mass="0.103" fullinertia="4.08e-05 0.0001473 0.0001425 1.98e-05 1.4546e-10 3.5263e-11"/>
           <joint name="pitch_l" type="hinge" axis="-1 0 0" range="-0.22 3.37" damping="0.6" armature="0.028" frictionloss="0.052"/>
           <geom class="visual" mesh="Upper_Arm_print" material="print"/>
           <geom class="collision" mesh="Upper_Arm_print"/>
           <geom class="visual" mesh="Upper_Arm_servo" material="servo"/>
           <geom class="collision" mesh="Upper_Arm_servo"/>
           <body name="Lower_Arm" pos="0 -0.1125698 -0.02800083">
-            <inertial pos="-0.0980701 -0.01828311 0.003243733" mass="0.104" fullinertia="0.10003 0.10015 0.10016 -1.3e-06 7.4e-06 -5.3261e-11"/>
+            <inertial pos="-0.0980701 -0.01828311 0.003243733" mass="0.104" fullinertia="2.87e-05 0.0001453 0.0001598 -1.3e-06 7.4e-06 -5.3261e-11"/>
             <joint name="elbow_l" type="hinge" axis="1 0 0" range="-0.22 3.14" damping="0.6" armature="0.028" frictionloss="0.052"/>
             <geom class="visual" mesh="Lower_Arm_print" material="print"/>
             <geom class="collision" mesh="Lower_Arm_print"/>
             <geom class="visual" mesh="Lower_Arm_servo" material="servo"/>
             <geom class="collision" mesh="Lower_Arm_servo"/>
             <body name="Wrist_Pitch_Roll" pos="0 -0.1349 0.005199504">
-              <inertial pos="-0.0001033 -0.0386143 0.0281156" mass="0.079" fullinertia="0.10004 0.10003 0.10002 0 -1e-07 3.6e-06"/>
+              <inertial pos="-0.0001033 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68e-05 2.54e-05 2.1e-05 0 -1e-07 3.6e-06"/>
               <joint name="wrist_pitch_l" type="hinge" axis="1 0 0" range="-1.658063 1.658063" damping="0.6" armature="0.028" frictionloss="0.052"/>
               <geom class="visual" mesh="Wrist_Pitch_Roll_print" material="print"/>
               <geom class="collision" mesh="Wrist_Pitch_Roll_print"/>
               <geom class="visual" mesh="Wrist_Pitch_Roll_servo" material="servo"/>
               <geom class="collision" mesh="Wrist_Pitch_Roll_servo"/>
               <body name="Fixed_Jaw" pos="0 -0.0601 0">
-                <inertial pos="-0.025187 0.0002451 -0.0002136913" mass="0.087" fullinertia="0.20003 0.20004 0.20003 -1e-07 5.7e-06 3e-07"/>
+                <inertial pos="-0.025187 0.0002451 -0.0002136913" mass="0.087" fullinertia="3.45e-05 4.34e-05 2.75e-05 -1e-07 5.7e-06 3e-07"/>
                 <joint name="wrist_roll_l" type="hinge" axis="0 -1 0" range="-2.743847 2.841206" damping="0.6" armature="0.028" frictionloss="0.052"/>
                 <geom class="visual" mesh="Fixed_Jaw_accent" material="accent"/>
                 <geom class="collision" mesh="Fixed_Jaw_accent"/>
@@ -355,35 +355,35 @@
         <geom name="self_Rotation_Pitch_9" class="self" mesh="self_Rotation_Pitch_9"/>
       </body>
       <body name="Rotation_Pitch_2" pos="-0.088894 0.1552 0.7900143">
-        <inertial pos="0.0307604 -0.0252713 -1.660717e-05" mass="0.100006" fullinertia="0.10008 0.10002 0.10008 1.2e-06 -1e-07 2.0021e-07"/>
+        <inertial pos="0.0307604 -0.0252713 -1.660717e-05" mass="0.100006" fullinertia="8.38e-05 2.4e-05 8.1e-05 1.2e-06 -1e-07 2.0021e-07"/>
         <joint name="rotation_r" type="hinge" axis="0 -3.673205e-06 -1" range="-2.16 2.16" damping="0.6" armature="0.028" frictionloss="0.052"/>
         <geom class="visual" mesh="Rotation_Pitch_2_print" material="print"/>
         <geom class="collision" mesh="Rotation_Pitch_2_print"/>
         <geom class="visual" mesh="Rotation_Pitch_2_servo" material="servo"/>
         <geom class="collision" mesh="Rotation_Pitch_2_servo"/>
         <body name="Upper_Arm_2" pos="-1.42017e-09 0.03060038 0.1024999">
-          <inertial pos="0.0898471 -0.008382331 -0.01840884" mass="0.103" fullinertia="0.10004 0.10015 0.10014 1.98e-05 -1.4546e-10 -3.5263e-11"/>
+          <inertial pos="0.0898471 -0.008382331 -0.01840884" mass="0.103" fullinertia="4.08e-05 0.0001473 0.0001425 1.98e-05 -1.4546e-10 -3.5263e-11"/>
           <joint name="pitch_r" type="hinge" axis="1 4.641021e-08 0" range="-0.22 3.37" damping="0.6" armature="0.028" frictionloss="0.052"/>
           <geom class="visual" mesh="Upper_Arm_2_print" material="print"/>
           <geom class="collision" mesh="Upper_Arm_2_print"/>
           <geom class="visual" mesh="Upper_Arm_2_servo" material="servo"/>
           <geom class="collision" mesh="Upper_Arm_2_servo"/>
           <body name="Lower_Arm_2" pos="-5.224387e-09 0.1125698 -0.02800083">
-            <inertial pos="0.0980701 0.01828312 0.003243733" mass="0.104" fullinertia="0.10003 0.10015 0.10016 -1.3e-06 -7.4e-06 5.2918e-11"/>
+            <inertial pos="0.0980701 0.01828312 0.003243733" mass="0.104" fullinertia="2.87e-05 0.0001453 0.0001598 -1.3e-06 -7.4e-06 5.2918e-11"/>
             <joint name="elbow_r" type="hinge" axis="-1 -4.641021e-08 0" range="-0.22 3.14" damping="0.6" armature="0.028" frictionloss="0.052"/>
             <geom class="visual" mesh="Lower_Arm_2_print" material="print"/>
             <geom class="collision" mesh="Lower_Arm_2_print"/>
             <geom class="visual" mesh="Lower_Arm_2_servo" material="servo"/>
             <geom class="collision" mesh="Lower_Arm_2_servo"/>
             <body name="Wrist_Pitch_Roll_2" pos="-6.260738e-09 0.1349 0.005199504">
-              <inertial pos="0.0001032982 0.0386143 0.0281156" mass="0.079" fullinertia="0.10004 0.10003 0.10002 0 1e-07 -3.6e-06"/>
+              <inertial pos="0.0001032982 0.0386143 0.0281156" mass="0.079" fullinertia="3.68e-05 2.54e-05 2.1e-05 0 1e-07 -3.6e-06"/>
               <joint name="wrist_pitch_r" type="hinge" axis="-1 -4.641021e-08 0" range="-1.658063 1.658063" damping="0.6" armature="0.028" frictionloss="0.052"/>
               <geom class="visual" mesh="Wrist_Pitch_Roll_2_print" material="print"/>
               <geom class="collision" mesh="Wrist_Pitch_Roll_2_print"/>
               <geom class="visual" mesh="Wrist_Pitch_Roll_2_servo" material="servo"/>
               <geom class="collision" mesh="Wrist_Pitch_Roll_2_servo"/>
               <body name="Fixed_Jaw_2" pos="-2.789253e-09 0.0601 0">
-                <inertial pos="0.025187 -0.0002450988 -0.0002136913" mass="0.087" fullinertia="0.20003 0.20004 0.20003 -1e-07 -5.7e-06 -3e-07"/>
+                <inertial pos="0.025187 -0.0002450988 -0.0002136913" mass="0.087" fullinertia="3.45e-05 4.34e-05 2.75e-05 -1e-07 -5.7e-06 -3e-07"/>
                 <joint name="wrist_roll_r" type="hinge" axis="-4.641021e-08 1 0" range="-2.743847 2.841206" damping="0.6" armature="0.028" frictionloss="0.052"/>
                 <geom class="visual" mesh="Fixed_Jaw_2_accent" material="accent"/>
                 <geom class="collision" mesh="Fixed_Jaw_2_accent"/>
@@ -463,12 +463,12 @@
         <geom name="self_Rotation_Pitch_2_9" class="self" mesh="self_Rotation_Pitch_2_9"/>
       </body>
       <body name="head_pan_link" pos="-0.101894 0 1.051514">
-        <inertial pos="0 0 0" mass="0.2556" fullinertia="0.1129 0.1095 0.1184 0 0 0"/>
+        <inertial pos="0 0 0" mass="0.2556" fullinertia="0.0129 0.0095 0.0184 0 0 0"/>
         <joint name="head_pan" type="hinge" axis="0 0 1" range="-3.2 3.2" damping="0.6" armature="0.028" frictionloss="0.052"/>
         <geom class="visual" mesh="head_pan_link_print" material="print"/>
         <geom class="collision" mesh="head_pan_link_print"/>
         <body name="head_tilt_link" pos="0.001 0.002 0.09815">
-          <inertial pos="0 0 0" mass="0.02087" fullinertia="0.1061 0.1014 0.1061 2.1813e-10 0 0"/>
+          <inertial pos="0 0 0" mass="0.02087" fullinertia="0.0061 0.0014 0.0061 2.1813e-10 0 0"/>
           <joint name="head_tilt" type="hinge" axis="4.641021e-08 -1 0" range="-0.76 1.45" damping="0.6" armature="0.028" frictionloss="0.052"/>
           <geom class="visual" mesh="head_tilt_link_print" material="print"/>
           <geom class="collision" mesh="head_tilt_link_print"/>
@@ -525,7 +525,7 @@
     <velocity name="wheel_right" joint="wheel_right" kv="1" forcerange="-3 3" ctrlrange="-8 8"/>
   </actuator>
   <keyframe>
-    <key name="home" qpos="0 0 0.005 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/>
+    <key name="home" qpos="0 0 0.005 1 0 0 0 0 0 0 0.9599311 1.22173 -0.2617994 0 0 0 0.9599311 1.22173 -0.2617994 0 0 0 0" ctrl="0 0.9599311 1.22173 -0.2617994 0 0 0 0.9599311 1.22173 -0.2617994 0 0 0 0 0 0"/>
   </keyframe>
   <contact><exclude name="self_x0" body1="chassis" body2="left_wheel"/></contact>
   <contact><exclude name="self_x1" body1="chassis" body2="right_wheel"/></contact>

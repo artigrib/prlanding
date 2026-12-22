@@ -7,6 +7,6 @@ Licence: Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0)
 
 Changes: converted from the authors' CAD (simulation/xlerobot/xlerobot.urdf) by tools/robots-cad/cad2mjcf.py
 with tools/robots-cad/xle-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints
-and actuators, masses and inertias estimated from volumes, recoloured, joint limits, masses and inertias are the authors' URDF values; wheel joints driven by velocity actuators; drive wheels and front contact spheres 8.5 mm lower, level with the casters, which otherwise sank into the floor; the contact spheres stand for the casters and slide.
+and actuators, masses and inertias estimated from volumes, recoloured, joint limits, masses and inertias are the authors' URDF values; wheel joints driven by velocity actuators; drive wheels and front contact spheres 8.5 mm lower, level with the casters, which otherwise sank into the floor; the contact spheres stand for the casters and slide; the 0.1 kg m2 that the URDF puts on weightless helper links left out for the arms and the head (it made them a thousand times too heavy to turn).
 Convex pieces for contact between the links added from visual.glb by tools/robots-cad/collide.py.
 Modified 2026-12-22 by printedrobotics.cz. This derivative is shared under the same licence, Apache-2.0.
