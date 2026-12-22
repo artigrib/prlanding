@@ -262,7 +262,10 @@ async function start() {
   $('tasks-ui').hidden = false;
   Object.assign(api, {
     sim, meta, joints: J, input, controls, guide, ws, episodes,
-    advance: (sec) => { sim.advance(sec); panel.update(); controls.paint(); paintMarkers(clock); hud(); sim.view.render(); },
+    advance: (sec) => {                                  // like sim.advance, with the markers in place before the one drawing
+      for (let t = 0; t < sec - 1e-9; t += 1 / 60) sim.tick(Math.min(1 / 60, sec - t));
+      panel.update(); controls.paint(); paintMarkers(clock); hud(); sim.view.sync(); sim.view.render();
+    },
     mission: (k, s) => { kind = k; begin(s ?? seed); },
     record: (on) => { if (on !== recOn) $('b-rec').click(); },
     targets: () => mission.targets.map((t) => ({ pos: t.pos, r: t.r, shape: t.shape, q: t.q || null })),
