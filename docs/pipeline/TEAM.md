@@ -141,3 +141,8 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
 - `tools/sim-gait/` (new, no owner area): the search and check scripts and the parameter files.
 - `duck`: rules and `meta.json` S3 with `gait` and `tasks` (drive); `targets.json` duck S3.
 - bhl stays S2: falls from pushes, no turn yet; reason in `docs/pipeline/sim-tasks.md`.
+
+## 2026-12-22 · Wave 4, bhl second try · not shipped
+
+- Docs only (`docs/pipeline/sim-tasks.md`): turning and swing-leg foot placement tried for bhl; the hard set still
+  fails 17–26 of 57, so bhl stays S2. No code change.
