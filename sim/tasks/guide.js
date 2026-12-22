@@ -46,8 +46,8 @@ export class Guide {
       return;
     }
     const far = (p) => Math.hypot(p[0] - t[0], p[1] - t[1], p[2] - t[2]);
-    // the cube has to travel in "push"; in "reach" the nearest gripper point does
-    const p = mission.kind === 'push' ? mission.cubePos() : mission.tipsNow().sort((a, b) => far(a) - far(b))[0];
+    // the cube has to travel in "push"; in "reach" the gripper (or finger) the target was placed for
+    const p = mission.kind === 'push' ? mission.cubePos() : mission.tipsNow()[mission.targets[mission.k].tip || 0];
     this.distance = Math.max(0, far(p) - mission.targets[mission.k].r);
     this.span(this.path, p, t, this.w);
     this.span(this.dropA, p, [p[0], p[1], 0], this.w * 0.7); this.span(this.dropB, t, [t[0], t[1], 0], this.w * 0.7);

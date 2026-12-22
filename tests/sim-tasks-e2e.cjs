@@ -61,6 +61,18 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
         }
         if (lang === 'cs') { ok(page.errs.length === 0, `${id} cs: no console errors ${page.errs.join(' | ')}`); await page.close(); continue; }
 
+        // every target of a reach or push round starts inside the picture, clear of the mission text and the controls
+        for (const k of meta.tasks.missions.filter((x) => x !== 'drive')) {
+          await page.click(`#tabs button[data-mission="${k}"]`);
+          const out = await page.evaluate(() => {
+            const S = window.__sim, v = S.sim.view, c = document.getElementById('c').getBoundingClientRect(), hud = document.getElementById('hud').getBoundingClientRect();
+            const low = document.querySelector('.stage .ctl').getBoundingClientRect(); v.camera.updateMatrixWorld();
+            return S.targets().map((t) => { const q = new v.T.Vector3(t.pos[0], t.pos[2], -t.pos[1]).project(v.camera); return [c.x + (q.x + 1) / 2 * c.width, c.y + (1 - q.y) / 2 * c.height]; })
+              .filter(([x, y]) => x < c.left || x > c.right || y < hud.bottom || y > low.top).length;
+          });
+          ok(out === 0, `${id} ${k}: every target is in view`);
+        }
+
         // a recorded reach round, solved by moving the joints the way the test of sim/core does (2 s ramps)
         if (meta.tasks.missions.includes('reach')) {
           await page.click('#tabs button[data-mission="reach"]');

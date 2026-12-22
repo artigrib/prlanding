@@ -12,6 +12,7 @@
 // }
 
 import { selfDepth, eachContact } from './joints.js';
+import { FISTS } from './scheme.js';
 import { specFromMeta, toUnit, FPS, DEMO_FORMAT } from './lerobot.js';
 
 export const MISSIONS = ['reach', 'push', 'drive'];
@@ -22,7 +23,9 @@ const FLOOR_POINTS = 60;
 /** Mission names, goals and the English LeRobot task strings. */
 export const MISSION_TEXT = {
   reach: { cs: 'Dotkni se bodů', en: 'Touch the points', goalCs: 'Dojeďte chapadlem ke třem svítícím bodům, jeden po druhém.',
-    goalEn: 'Bring the gripper to the three glowing points, one after another.', task: 'Touch the three target points with the gripper' },
+    goalEn: 'Bring the gripper to the three glowing points, one after another.', task: 'Touch the three target points with the gripper',
+    handCs: 'Dotkněte se prsty tří svítících bodů. Každý bod patří jinému prstu.',
+    handEn: 'Touch the three glowing points with the fingertips. Each point belongs to a different finger.' },
   push: { cs: 'Kostka na terč', en: 'Cube on the target', goalCs: 'Dostaňte kostku na kruhový terč a nechte ji tam ležet.',
     goalEn: 'Get the cube onto the round target and leave it there.', task: 'Push the cube onto the round target' },
   drive: { cs: 'Projeď branky', en: 'Drive the gates', goalCs: 'Dojeďte postupně do tří kruhů na podlaze.',
@@ -129,6 +132,11 @@ export function workspace(mj, m, d, meta, { samples = 800, seed = 1 } = {}) {
     const topples = (dd) => feet && !inside(feet, [dd.subtree_com[3 * root], dd.subtree_com[3 * root + 1]], 0.01);
     tips.forEach((t) => home.push(tipPos(mj, m, scratch, t)));
     const base = tips.map((t) => { const js = chain(t.b); const top = js.length ? m.jnt_bodyid[js[js.length - 1]] : t.b; return sub(scratch.xpos, top); });
+    if (FISTS[meta.id]) {
+      fingerSamples(mj, m, d, scratch, tips, FISTS[meta.id].map(([, pose]) => pose)).forEach(({ p, tip, q }) =>
+        points.push({ p, tip, base: rootOf(mj, m, scratch, tips[tip].b), q }));
+      return { points, home, reach: points.length ? Math.max(...points.map((q) => dist2(q.p, q.base))) : 0 };
+    }
     if (meta.tasks.sample === 'physics') {
       physicsSamples(mj, m, d, meta, scratch, tips, r, Math.ceil(samples / 8)).forEach(({ ps, q }) =>
         ps.forEach((p, ti) => points.push({ p, tip: ti, base: rootOf(mj, m, scratch, tips[ti].b), q })));
@@ -189,6 +197,38 @@ const inside = (H, p, margin) => H.every((a, i) => { const b = H[(i + 1) % H.len
 
 /** Position of the topmost body above b (a child of the world). */
 function rootOf(mj, m, d, b) { let x = b; while (m.body_parentid[x] > 0) x = m.body_parentid[x]; return sub(d.xpos, x); }
+
+/**
+ * A hand is played finger by finger (scheme.js FISTS: a key bends one finger, the rest stay), so its targets lie on the
+ * way each fingertip takes from the start pose to the bent one: simulated over 1.5 s, the second half of the way kept
+ * where the quick move after a key press (a second simulation, 3.5 rad/s as in input.js) passes within 4 mm.
+ * q holds every joint of the poses, the other fingers at the start. Returns [{ p, tip, q: [[joint id, target]] }].
+ */
+function fingerSamples(mj, m, d, s, tips, poses) {
+  const O = mj.mjtObj, jid = (n) => mj.mj_name2id(m, O.mjOBJ_JOINT.value, n), out = [];
+  const act = new Map(); for (let a = 0; a < m.nu; a++) act.set(m.actuator_trnid[2 * a], a);
+  const all = poses.map((p) => Object.entries(p).map(([n, v]) => { const j = jid(n), a = act.get(j); return { j, a, from: d.ctrl[a], to: Math.min(m.actuator_ctrlrange[2 * a + 1], Math.max(m.actuator_ctrlrange[2 * a], v)) }; }));
+  const steps = Math.round(1.5 / m.opt.timestep), every = Math.max(1, Math.floor(steps / 80));
+  for (const [f, finger] of all.entries()) {
+    s.qpos.set(d.qpos); s.qvel.fill(0); s.ctrl.set(d.ctrl); mj.mj_forward(m, s);
+    const start = tips.map((t) => tipPos(mj, m, s, t)), way = [], quick = [];
+    for (let k = 1; k <= steps; k++) {
+      const v = 3.5 * k * m.opt.timestep;
+      for (const x of finger) s.ctrl[x.a] = x.from + Math.sign(x.to - x.from) * Math.min(v, Math.abs(x.to - x.from));
+      mj.mj_step(m, s); if (k % 4 === 0) quick.push(tips.map((t) => tipPos(mj, m, s, t)));
+    }
+    s.qpos.set(d.qpos); s.qvel.fill(0); s.ctrl.set(d.ctrl); mj.mj_forward(m, s);
+    for (let k = 1; k <= steps; k++) {
+      for (const x of finger) s.ctrl[x.a] = x.from + (x.to - x.from) * k / steps;
+      mj.mj_step(m, s);
+      if (k > steps / 2 && k % every === 0) way.push({ ps: tips.map((t) => tipPos(mj, m, s, t)), q: all.flatMap((g, i) => g.map((x) => [x.j, i === f ? s.ctrl[x.a] : x.from])) });
+    }
+    if (!way.length || way[way.length - 1].ps.flat().some((v) => !Number.isFinite(v))) continue;
+    const moved = way[way.length - 1].ps.map((p, i) => dist(p, start[i])), tip = moved.indexOf(Math.max(...moved));
+    for (const w of way) if (quick.some((p) => dist(p[tip], w.ps[tip]) < 0.004)) out.push({ p: w.ps[tip], tip, q: w.q });
+  }
+  return out;
+}
 
 /**
  * Poses for models whose tips hang on closed linkages (equality constraints: kinematics alone puts the links in wrong
@@ -256,12 +296,12 @@ export class Mission {
       // spacing scales with the reach (a hand's fingertips move centimetres, an arm's tip decimetres)
       const R = this.ws.reach, away = Math.min(0.06, Math.max(0.015, 0.25 * R)), apart = Math.min(0.07, Math.max(0.02, 0.3 * R));
       // an arm cannot be led to a point close above its own base or behind its shoulder: it folds onto itself there
-      const arm = this.tips.length < 3;
+      const arm = this.tips.length < 3, fingers = !!FISTS[this.meta.id];
       const pts = this.ws.points.filter((q) => q.p[2] > 0.04 && (!arm || (dist2(q.p, q.base) > 0.3 * R && q.side > 0)) && this.ws.home.every((h) => dist(h, q.p) > away));
       this.targets = [];
       let from = null;                                     // straight joint moves from target to target stay clear
       for (let tries = 0; this.targets.length < 3 && tries < 500; tries++) {
-        const q = pick(pts); if (this.targets.every((t) => dist(t.pos, q.p) > apart) && (tries > 300 || this.pathClear(from, q.q)) && (from = q.q)) this.targets.push({ pos: q.p, r: this.radius, shape: 'ball', q: q.q, tip: q.tip });
+        const q = pick(pts); if (this.targets.every((t) => dist(t.pos, q.p) > (fingers ? 0.5 * apart : apart) && !(fingers && t.tip === q.tip)) && (tries > 300 || this.pathClear(from, q.q)) && (from = q.q)) this.targets.push({ pos: q.p, r: this.radius, shape: 'ball', q: q.q, tip: q.tip });
       }
     } else if (this.kind === 'push') {
       const h = this.cube.h, R = this.ws.reach;
@@ -312,7 +352,7 @@ export class Mission {
    *  off the floor and out of each other, and a mobile base on its wheels: an arm that reaches far on the way, or pushes
    *  against the floor, tips a light one. */
   pathClear(a, b) {
-    if (this.meta.tasks.sample === 'physics') return true;   // closed linkages: joint values alone do not give the pose
+    if (this.meta.tasks.sample === 'physics' || FISTS[this.meta.id]) return true;   // simulated on the way there; closed linkages: joint values alone do not give the pose
     const { mj, m, d } = this, s = new mj.MjData(m), moving = new Set(b.map(([j]) => m.jnt_bodyid[j]));
     const moves = (g) => { for (let x = m.geom_bodyid[g]; x > 0; x = m.body_parentid[x]) if (moving.has(x)) return true; return false; };
     try {

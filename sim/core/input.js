@@ -15,12 +15,13 @@ const DEAD = 0.15;
 const SLOW = 0.3;
 const JOINT_SPEED = 0.9;     // rad/s for a picked joint
 const WRIST_SPEED = 1.6;
+const BEND = 3.5;            // rad/s for a finger of a hand
 
 export class Input {
   /** sim: RobotSim. onSelect(i | -1), onMode(mode), onAction(name) tell the page what changed. */
   constructor(sim, { onSelect, onMode, onAction, target = window } = {}) {
     Object.assign(this, { sim, J: sim.joints, drive: sim.drive, onSelect, onMode, onAction, target });
-    this.held = new Set(); this.stick = { x: 0, y: 0 }; this.slow = false;
+    this.held = new Set(); this.bends = new Map(); this.stick = { x: 0, y: 0 }; this.slow = false;
     this.sel = 0; this.picked = false; this.padPrev = {}; this.used = new Set(); this.moving = false;
     const m = sim.meta, tips = (m.tasks && m.tasks.tips) || [];
     this.modes = modesOf(m, this.J.list, !!sim.drive);
@@ -69,10 +70,20 @@ export class Input {
     J.playing = false; J.set(g, open ? j.hi : j.lo); this.act('grip');
   }
   get hasGrip() { return this.mode.kind === 'hand' || (this.mode.kind === 'arm' && this.mode.ik.grip >= 0); }
-  bent(f) { return Object.entries(f.pose).every(([n, v]) => { const i = this.J.index(n); return Math.abs(this.J.target(i) - this.J.clamp(i, v)) < Math.abs(v - this.J.home[i]) / 2; }); }
-  bend(f, on) { this.J.playing = false; for (const [n, v] of Object.entries(f.pose)) { const i = this.J.index(n); this.J.set(i, on ? v : this.J.home[i]); } }
+  bent(f) { return Object.entries(f.pose).every(([n, v]) => { const i = this.J.index(n), to = this.bends.has(i) ? this.bends.get(i).to : this.J.target(i); return Math.abs(to - this.J.clamp(i, v)) < Math.abs(v - this.J.home[i]) / 2; }); }
+  bend(f, on) { this.J.playing = false; for (const [n, v] of Object.entries(f.pose)) { const i = this.J.index(n); this.bends.set(i, { to: this.J.clamp(i, on ? v : this.J.home[i]), at: this.J.target(i) }); } }
+  /** Fingers bend at a speed the eye can follow; a joint that something else moved meanwhile (slider, reset) is let go. */
+  bendTick(dt) {
+    for (const [i, b] of this.bends) {
+      if (Math.abs(this.J.target(i) - b.at) > 1e-6) { this.bends.delete(i); continue; }
+      const e = b.to - b.at, v = BEND * dt; this.J.set(i, Math.abs(e) <= v ? b.to : b.at + Math.sign(e) * v); b.at = this.J.target(i);
+      if (Math.abs(e) <= v) this.bends.delete(i);
+    }
+  }
   finger(k) { const f = this.mode.fingers && this.mode.fingers[k]; if (f) { this.bend(f, !this.bent(f)); this.act('finger'); } }
   fist() { const F = this.mode.fingers, on = !F.every((f) => this.bent(f)); F.forEach((f) => this.bend(f, on)); this.act('grip'); }
+  /** Straighten every finger (after a touched target: a bent finger is in the way of the next one). */
+  open() { if (this.mode.kind === 'hand') this.mode.fingers.forEach((f) => this.bend(f, false)); }
   /** Home pose; a car without joints goes back to its start (the page restarts). */
   home() { this.release(); if (!this.J.count) { this.act('restart'); return; } this.J.goHome(); this.pick(-1); this.act('home'); }
   play() { this.J.play(); this.act('play'); }
@@ -119,7 +130,7 @@ export class Input {
   }
 
   /** Called by the page before every physics advance. */
-  tick(dt) {
+  tick(dt) { if (this.bends.size) this.bendTick(dt);
     const a = this.axes(dt), { J, mode } = this;
     let fwd = 0, turn = 0, strafe = 0, arm = false;
     if (this.byJoint) {

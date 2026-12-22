@@ -286,6 +286,14 @@ async function touchDrag(page, from, to, steps = 8) {
     {
       await S(p, () => window.__sim.reset());
       const c0 = await S(p, () => window.__sim.state().ctrl);
+      {                                            // held against the edge of reach, the opposite key still answers at once
+        const hold = async (k, sec) => { await p.keyboard.down(k); await S(p, (x) => window.__sim.advance(x), sec); await p.keyboard.up(k); };
+        await p.keyboard.press('h'); await S(p, () => window.__sim.advance(2));
+        await hold('a', 5); const a = (await ux(p)).tip; await hold('d', 0.6); const b = (await ux(p)).tip;
+        const mm = 1000 * Math.hypot(...a.map((v, i) => v - b[i]));
+        ok(mm > 25, `keys: back from the edge of reach at once (${mm.toFixed(0)} mm in 0.6 s)`);
+        await p.keyboard.press('h'); await S(p, () => window.__sim.advance(2));
+      }
       await p.keyboard.press('3'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('Escape');
       const c1 = await S(p, () => window.__sim.state().ctrl);
       ok(Math.abs(c1[2] - c0[2] - 4 * Math.PI / 180) < 1e-3 && Math.abs(c1[1] - c0[1]) < 1e-9, 'keys 3 + → → turn the elbow by 4°, nothing else');

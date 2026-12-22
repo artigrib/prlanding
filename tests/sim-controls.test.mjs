@@ -7,6 +7,7 @@ import { mountModel, MODELS_DIR } from '../sim/core/mujoco.js';
 import { Mission, workspace, taskReader } from '../sim/core/tasks.js';
 import { Joints } from '../sim/core/joints.js';
 import { ArmIK } from '../sim/core/ik.js';
+import { Input } from '../sim/core/input.js';
 import { modesOf, modeFor, keyCode, asMove, heading, FISTS } from '../sim/core/scheme.js';
 
 const canDrive = (m) => m.level !== 'S1' && !!(m.drive || m.gait);
@@ -103,5 +104,35 @@ for (const id of ARMS) {
       assert.ok(ms.done, `seed ${seed}: ${ms.k} of ${ms.total} targets reached in 60 s`);
     }
     iks.forEach((x) => x.dispose()); m.delete(); d.delete();
+  });
+}
+
+for (const id of Object.keys(FISTS)) {
+  test(`${id}: the reach mission can be finished with the finger keys`, async () => {
+    const meta = metaOf(id), mj = await mujoco(), url = new URL(id + '/meta.json', MODELS_DIR), had = [globalThis.window, globalThis.document];
+    const { model: m, data: d } = await mountModel(mj, meta, url, { read: taskReader(read, meta, new URL(meta.files[meta.model], url)) });
+    const q0 = Float64Array.from(d.qpos), c0 = Float64Array.from(d.ctrl), J = new Joints(mj, m, d, meta), ws = workspace(mj, m, d, meta);
+    globalThis.window = { addEventListener() {} }; globalThis.document = { addEventListener() {}, hidden: false };
+    try {
+      const input = new Input({ mj, m, d, meta, joints: J, drive: null, view: null });
+      const all = new Set();
+      for (let seed = 1; seed <= 6; seed++) {
+        d.qpos.set(q0); d.ctrl.set(c0); d.qvel.fill(0); mj.mj_forward(m, d); J.resetTargets();
+        const ms = new Mission({ mj, m, d, meta, ws }, 'reach', seed).start();
+        assert.equal(new Set(ms.targets.map((t) => t.tip)).size, 3, 'three different fingers');
+        ms.targets.forEach((t) => all.add(t.tip));
+        const press = (f) => { input.finger(f); for (let t = 0; t < 1; t += 1 / 60) { input.tick(1 / 60); J.step(1 / 60); if (ms.update(1 / 60).event) { input.open(); return true; } } return false; };
+        while (!ms.done) {                                     // one press of the right finger per target
+          const k = ms.k; let hit = false;
+          for (let f = 0; f < input.mode.fingers.length && !hit; f++) {
+            hit = press(f);
+            if (!hit) input.open();
+            for (let t = 0; t < 1; t += 1 / 60) { input.tick(1 / 60); J.step(1 / 60); }
+          }
+          assert.ok(hit, `seed ${seed}: no finger touches target ${k + 1}`);
+        }
+      }
+      assert.ok(all.size >= 4, 'the fingers take turns');
+    } finally { [globalThis.window, globalThis.document] = had; m.delete(); d.delete(); }
   });
 }

@@ -190,17 +190,28 @@ async function start() {
     const txt = mission.done ? L.time(mission.time) : `${L.goalN(mission.k, mission.total)}${togo} · ${L.time(mission.time)}`;
     if ($('hud-p').textContent !== txt) $('hud-p').textContent = txt;
   }
+  /** Pixels of the 3D view under the mission text and the controls. */
+  function covered() {
+    const s = $('c').parentElement.getBoundingClientRect(), box = (q) => { const e = s.height && document.querySelector(q); return e ? e.getBoundingClientRect() : null; };
+    const top = box('#hud'), low = box('.stage .ctl');
+    return { top: top ? Math.max(0, top.bottom - s.top) : 0, right: 0, bottom: low ? Math.max(0, s.bottom - low.top) : 0, left: 0 };
+  }
   function begin(nextSeed = seed) {
     seed = nextSeed;
     if (rec.recording) rec.stop(false);                 // a restarted round is not a demonstration
     sim.reset(); input.release(); input.pick(-1);
     mission = new Mission({ mj, m, d, meta, ws }, kind, seed).start();
-    input.setMode(modeFor(input.modes, kind));
+    const tip = kind === 'drive' ? null : mission.targets[0].tip;      // two arms: start with the one the first point belongs to
+    input.setMode(input.modes.find((x) => x.kind === 'arm' && x.tip === tip) || modeFor(input.modes, kind));
+    const t = mission.text, hand = input.mode.kind === 'hand' && t.handEn;
+    $('goal').textContent = lang === 'en' ? hand ? t.handEn : t.goalEn : hand ? t.handCs : t.goalCs;
+    $('win').hidden = true; $('hud').hidden = false;
+    const seen = mission.targets.flatMap((t) => [{ p: t.pos, r: t.r }, { p: [t.pos[0], t.pos[1], 0] }]), cube = kind === 'push' && mission.cubePos();
+    if (cube) seen.push({ p: cube, r: 2 * mission.cube.h });
+    sim.view.setScene(kind === 'drive' ? null : { points: seen, free: covered });
     sim.view.sync(); sim.view.resetView();
     buildMarkers();
     tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mission === kind)));
-    $('goal').textContent = lang === 'en' ? mission.text.goalEn : mission.text.goalCs;
-    $('win').hidden = true; $('hud').hidden = false;
     if (recOn) rec.start(mission);
     syncRec(); hud();
   }
@@ -209,7 +220,7 @@ async function start() {
     rec.tick();
     if (mission.done) return;
     const r = mission.update(dt);
-    if (r.event) hit();
+    if (r.event) { hit(); input.open(); }
     if (r.event === 'done') finish();
   }
   function hit() {

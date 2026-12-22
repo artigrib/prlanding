@@ -82,6 +82,7 @@ function hostFor(page) {
 }
 
 const PREVIEW_S = 0.6;     // path preview before the arm starts moving
+const KEY_LEAD = 0.03;     // m the target may be ahead of the gripper beyond the edge of reach (moving keys)
 
 class UX {
   constructor(app, { THREE, mj, TEST, objects, ObjectView }) {
@@ -821,7 +822,12 @@ class UX {
     if (!this.moveKeys.size || this.mode !== 'smart') return;
     let x = 0, y = 0, z = 0;
     for (const m of this.moveKeys.values()) { m.t += dt; if (m.t < 0.15) continue; const v = (m.fast ? 0.35 : 0.16) * dt; x += m.d[0] * v; y += m.d[1] * v; z += m.d[2] * v; }
-    if (x || y || z) this.moveTarget(x, y, z);
+    if (!x && !y && !z) return;
+    this.moveTarget(x, y, z);
+    // past the edge of reach the target waits just ahead of the gripper: the opposite key works at once
+    const c = this.ctl, t = c.target; if (c.reachable) return;
+    const tip = c.actualTip(this.tipNow = this.tipNow || new Float64Array(3)), n = Math.hypot(t[0] - tip[0], t[1] - tip[1], t[2] - tip[2]);
+    if (n > KEY_LEAD) this.userSetTarget(...[0, 1, 2].map((i) => tip[i] + (t[i] - tip[i]) * KEY_LEAD / n));
   }
 
   keys() {
