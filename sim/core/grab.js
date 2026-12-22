@@ -114,7 +114,13 @@ export class Grab {
     e.stopImmediatePropagation();
     if (!d.moved) {
       if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < TAP) return;
-      d.moved = true; if (d.kind === 'tip') d.start = d.mode.ik.begin().slice();
+      d.moved = true;
+      if (d.kind === 'tip') {
+        // a gripper held up by the table is not where its servos were sent: pull from where it is, or the first
+        // centimetres of the pull are lost. A few millimetres of sag stay as they are.
+        const ik = d.mode.ik, goal = ik.begin().slice(), now = this.toWorld(ik.tip.b, ik.tip.pos);
+        d.start = Math.hypot(...goal.map((v, k) => v - now[k])) > 0.01 ? now : goal;
+      }
       if (d.kind !== 'axes') { d.x = e.clientX; d.y = e.clientY; }     // a machine part stays under the pointer from the first pixel
     }
     if (d.kind === 'tip') {
