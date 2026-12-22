@@ -132,6 +132,24 @@ export class Viewer {
     this.refollow();
   }
 
+  /** Behind the robot, turning with it (driving), or null for the free view. forward: driving direction in the root
+   *  body's frame. The visitor can still orbit: the camera keeps whatever angle to the robot they chose. */
+  setChase(forward) {
+    const was = !!this.chase;
+    this.chase = forward && this.followBody >= 0 ? { a0: Math.atan2(forward[1], forward[0]), yaw: null } : null;
+    if (this.chase || was) this.resetView();
+  }
+  /** Heading of the followed body on the floor (rad, MuJoCo). */
+  yaw() { const R = this.d.xmat, b = 9 * this.followBody, c = this.chase.a0; const x = Math.cos(c), y = Math.sin(c); return Math.atan2(R[b + 3] * x + R[b + 4] * y, R[b] * x + R[b + 1] * y); }
+  chaseTurn(dt) {
+    const c = this.chase; if (!c) return;
+    let e = this.yaw() - c.yaw; e = Math.atan2(Math.sin(e), Math.cos(e));
+    const a = e * Math.min(1, 3.5 * dt); if (Math.abs(a) < 1e-6) return;         // smoothed: a walking robot sways
+    c.yaw += a;
+    // turning by a about MuJoCo z = about three's y
+    const o = this.camera.position.sub(this.controls.target).applyAxisAngle(this.camera.up, a); o.add(this.controls.target);
+  }
+
   /** Bounding sphere of the drawn robot in its start pose (MuJoCo coords): centre + radius. Sizes the camera and the grid. */
   frame() {
     const T = this.T, box = new T.Box3();
@@ -169,8 +187,9 @@ export class Viewer {
       const x = this.d.xpos, f = 3 * this.followBody, s0 = this.followStart;
       t = [t[0] + x[f] - s0[0], t[1] + x[f + 1] - s0[1], t[2] + x[f + 2] - s0[2]];
     }
-    const dist = v.distance || b.radius * 3.2;
-    const az = ((v.azimuth != null ? v.azimuth : -135) * Math.PI) / 180, el = ((v.elevation != null ? v.elevation : 25) * Math.PI) / 180;
+    let dist = v.distance || b.radius * 3.2;
+    let az = ((v.azimuth != null ? v.azimuth : -135) * Math.PI) / 180, el = ((v.elevation != null ? v.elevation : 25) * Math.PI) / 180;
+    if (this.chase) { this.chase.yaw = this.yaw(); az = this.chase.yaw - Math.PI / 2; el = 0.5; dist *= 1.25; }
     // MuJoCo direction from target to camera: azimuth around z (0 = camera on -y looking along +y)
     const dx = Math.sin(az) * Math.cos(el), dy = -Math.cos(az) * Math.cos(el), dz = Math.sin(el);
     const p = [t[0] + dist * dx, t[1] + dist * dy, t[2] + dist * dz];
@@ -206,5 +225,9 @@ export class Viewer {
     }
   }
 
-  render() { if (this.lost) return; this.follow(); this.controls.update(); this.renderer.render(this.scene, this.camera); }
+  render() {
+    if (this.lost) return;
+    const now = performance.now(), dt = this.at ? Math.min(0.1, (now - this.at) / 1000) : 0; this.at = now;
+    this.follow(); this.chaseTurn(dt); this.controls.update(); this.renderer.render(this.scene, this.camera);
+  }
 }

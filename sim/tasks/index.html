@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../robot/robot.css">
+<link rel="stylesheet" href="../core/controls.css">
 <link rel="stylesheet" href="tasks.css">
 <script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js","three/addons/":"../../vendor/three/addons/"}}</script>
 </head>
@@ -29,14 +30,18 @@
   <section class="stage" aria-label="3D simulace">
     <canvas id="c"></canvas>
     <div class="hud" id="hud" hidden>
-      <p class="hud-t" id="hud-t"></p>
-      <p class="mono hud-p" id="hud-p" aria-live="polite"></p>
+      <div class="tabs" id="tabs" role="group" aria-labelledby="missions-h"></div>
+      <h2 class="sr-only" id="missions-h">Mise</h2>
+      <p class="goal" id="goal"></p>
+      <p class="hud-p" id="hud-p"></p>
+      <button type="button" class="hud-b" id="b-restart">Znovu</button>
+      <p class="sr-only" id="hud-live" role="status"></p>
       <p class="rec" id="rec-dot" hidden><i aria-hidden="true"></i> <span id="rec-t">Nahrávám</span></p>
     </div>
     <div class="win" id="win" role="status" hidden>
       <p class="win-h" id="win-h">Hotovo</p>
       <p class="mono" id="win-p"></p>
-      <button type="button" class="btn btn-act" id="b-next"><span id="b-next-t">Další kolo</span> <span aria-hidden="true">→</span></button>
+      <button type="button" class="btn btn-act" id="b-next"><span id="b-next-t">Další kolo</span> <span class="win-k" aria-hidden="true">Enter</span> <span aria-hidden="true">→</span></button>
     </div>
     <div class="loader" id="loader">
       <p class="mono" role="status" id="loader-t">Načítám simulaci…</p>
@@ -48,14 +53,10 @@
     <h1 id="robot-h">Mise a LeRobot</h1>
     <p class="level"><span class="badge" id="level">S3 · Úlohy</span> <a class="muted" id="model-a" href="../robot/">Jen model</a></p>
     <div id="tasks-ui" hidden>
-      <h2 class="mono" id="missions-h">Mise</h2>
-      <div class="tabs" id="tabs" role="group"></div>
-      <p class="goal" id="goal"></p>
+      <h2 class="mono" id="data-h">Dataset LeRobot</h2>
       <div class="acts">
-        <button type="button" class="btn btn-o" id="b-restart">Znovu</button>
         <button type="button" class="btn btn-o" id="b-rec" aria-pressed="false"><span id="b-rec-t">Nahrávat ukázku</span></button>
       </div>
-      <h2 class="mono" id="data-h">Dataset LeRobot</h2>
       <p class="mono-s muted" id="eps">Zatím žádné ukázky.</p>
       <div class="acts">
         <button type="button" class="btn btn-act" id="b-zip" disabled><span id="b-zip-t">Stáhnout dataset (.zip)</span></button>
@@ -63,8 +64,9 @@
         <button type="button" class="btn btn-o" id="b-clear" disabled><span id="b-clear-t">Smazat</span></button>
       </div>
       <p class="mono-s muted" id="data-note"></p>
-      <h2 class="mono" id="joints-h">Klouby</h2>
-      <div id="joints"></div>
+      <details class="jd" id="joints-d"><summary id="joints-h">Klouby</summary>
+        <div id="joints"></div>
+      </details>
       <div class="acts">
         <button type="button" class="btn btn-o" id="b-home">Výchozí poloha</button>
         <button type="button" class="btn btn-o" id="b-view">Pohled</button>

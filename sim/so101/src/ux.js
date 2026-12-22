@@ -27,6 +27,7 @@ import { calmMode } from './ui/calm.js';
 import { DropWatch } from './touch.js';
 import { sideTarget } from './sidegeom.js';
 import { beltSolve } from './objects/beltpick.js';
+import { latinKey } from './latinkey.js';
 import { WASTE } from './objects/wastebatch.js';
 import { BeltView } from './ui/beltview.js';
 import { PolicyUI } from './ui/policy.js';
@@ -156,6 +157,7 @@ class UX {
     document.getElementById('joints').addEventListener('input', () => {
       this.ctl.cancel(); this.teach.stopReplay(); this.pending = null; this.runner.start(); this.runner.manual.joints = true;
     });
+    this.moveKeys = new Map();
     this.keysOn = store.get('keys-on', true) !== false;
     this.keys();
     // the visual HUD changes every frame (timer, %, mm): take it out of the live region, announce via #sr
@@ -213,6 +215,7 @@ class UX {
       if (this.pending.t <= 0) { const p = this.pending.plan; this.pending = null; this.ctl.run(p); }
     }
     this.teach.pre();
+    this.keyMove(dt);
     this.grab.apply(dt);       // pull spring + compliant servos while a link is held, stiffness blend after release
     // drawing mission: the marker follows the (magnet-assisted, speed-limited) pointer in the paper plane
     if (this.draw.active && this.drawMode() && !this.ctl.busy() && !this.teach.replaying) {
@@ -549,7 +552,7 @@ class UX {
     this.onboarding.notify('dragend-' + kind);
     if (!this.touch && !store.get('tip-keys', false) && !this.onboarding.active()) {
       store.set('tip-keys', true);
-      this.panel.toast('Tip: šipky posouvají cíl, mezerník ovládá chapadlo, ? ukáže zkratky');
+      this.panel.toast('Tip: W A S D nebo šipky posouvají cíl, mezerník ovládá chapadlo, ? ukáže zkratky');
     }
   }
 
@@ -804,12 +807,29 @@ class UX {
   }
 
   // ================= keyboard =================
+  /** Move the target by camera-relative (dx right, dy away, dz up), m. */
+  moveTarget(dx, dy, dz) {
+    if (!this.ctl.active) this.ctl.begin();
+    const cam = this.app.camera, tg = this.app.controls.target;
+    const fx = tg.x - cam.position.x, fy = -(tg.z - cam.position.z), L = Math.hypot(fx, fy) || 1;
+    const ux = fx / L, uy = fy / L;           // forward in MuJoCo xy
+    const t = this.ctl.target;
+    this.userSetTarget(t[0] + ux * dy + uy * dx, t[1] + uy * dy - ux * dx, t[2] + dz);
+  }
+  /** Held moving keys: after 0.15 s the target glides at 16 cm/s (Shift 35 cm/s). */
+  keyMove(dt) {
+    if (!this.moveKeys.size || this.mode !== 'smart') return;
+    let x = 0, y = 0, z = 0;
+    for (const m of this.moveKeys.values()) { m.t += dt; if (m.t < 0.15) continue; const v = (m.fast ? 0.35 : 0.16) * dt; x += m.d[0] * v; y += m.d[1] * v; z += m.d[2] * v; }
+    if (x || y || z) this.moveTarget(x, y, z);
+  }
+
   keys() {
     addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const tg = e.target, tag = tg && tg.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      const k = e.key;
+      const k = latinKey(e);
       if (k === 'Escape') {
         if (this.panel.modalOpen()) { this.panel.closeModals(); return; }
         if (this.panel.winOpen()) { this.panel.closeWin(true); return; }
@@ -842,28 +862,27 @@ class UX {
       if (this.links.sel >= 0 && (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'ArrowUp' || k === 'ArrowDown')) {
         this.links.nudge(k === 'ArrowRight' || k === 'ArrowUp' ? 1 : -1, e.shiftKey); e.preventDefault(); return;
       }
-      const step = e.shiftKey ? 0.02 : 0.008;
+      // moving keys: one step at once, then smoothly for as long as the key is held (keyMove in pre), not in the
+      // jerks of the system's key repeat
       const move = (dx, dy, dz) => {
+        this.moveKeys.set(e.code || k, { d: [dx, dy, dz], fast: e.shiftKey, t: 0 });
+        if (e.repeat) return;
+        this.links.deselect();
         if (this.mode !== 'smart') this.setMode('smart');
-        if (!this.ctl.active) this.ctl.begin();
-        // arrows are relative to the camera heading (projected on the table)
-        const cam = this.app.camera, tg2 = this.app.controls.target;
-        const fx = tg2.x - cam.position.x, fy = -(tg2.z - cam.position.z), L = Math.hypot(fx, fy) || 1;
-        const ux = fx / L, uy = fy / L;           // forward in MuJoCo xy
-        const t = this.ctl.target;
-        this.userSetTarget(t[0] + ux * dy + uy * dx, t[1] + uy * dy - ux * dx, t[2] + dz);
+        const step = e.shiftKey ? 0.02 : 0.008;
+        this.moveTarget(dx * step, dy * step, dz * step);
         this.onUserMove('key');
       };
       let used = true;
       switch (k) {
-        case 'ArrowUp': move(0, step, 0); break;
-        case 'ArrowDown': move(0, -step, 0); break;
-        case 'ArrowLeft': move(-step, 0, 0); break;
-        case 'ArrowRight': move(step, 0, 0); break;
-        case 'PageUp': case 'q': case 'Q': move(0, 0, step); break;
-        case 'PageDown': case 'e': case 'E': move(0, 0, -step); break;
-        case 'a': case 'A': this.setRoll(this.ctl.roll + 0.1); break;
-        case 'd': case 'D': this.setRoll(this.ctl.roll - 0.1); break;
+        case 'ArrowUp': case 'w': case 'W': move(0, 1, 0); break;
+        case 'ArrowDown': case 's': case 'S': move(0, -1, 0); break;
+        case 'ArrowLeft': case 'a': case 'A': move(-1, 0, 0); break;
+        case 'ArrowRight': case 'd': case 'D': move(1, 0, 0); break;
+        case 'PageUp': case 'q': case 'Q': move(0, 0, 1); break;
+        case 'PageDown': case 'e': case 'E': move(0, 0, -1); break;
+        case ',': this.setRoll(this.ctl.roll + 0.1); break;
+        case '.': this.setRoll(this.ctl.roll - 0.1); break;
         case ' ': case 'g': case 'G': this.toggleGrip(); break;
         case 'm': case 'M': this.setMode(this.mode === 'smart' ? 'joints' : 'smart'); break;
         case 'p': case 'P': if (this.runner.m.draw) this.togglePenUp(); else this.togglePen(); break;
@@ -876,7 +895,7 @@ class UX {
         case 'h': case 'H': this.ctl.cancel(); this.pending = null; this.app.goHome(); this.ctl.syncFromCtrl(); break;
         case 'r': case 'R': this.app.reset(); break;
         case 'b': case 'B': if (this.runner.m.belt) this.toggleBelt(); else used = false; break;
-        case 's': case 'S': this.setSound(!this.sound.on); break;
+        case 'n': case 'N': this.setSound(!this.sound.on); break;
         case '?': this.panel.openHelp(); break;
         default:
           // 1–6 = joints (Shift+1–5 = missions; e.code keeps working on Czech layouts)
@@ -887,6 +906,8 @@ class UX {
       }
       if (used) e.preventDefault();
     });
+    addEventListener('keyup', (e) => this.moveKeys.delete(e.code || latinKey(e)));
+    for (const [t, n] of [[window, 'blur'], [document, 'visibilitychange']]) t.addEventListener(n, () => this.moveKeys.clear());
     // the button default fires on keyup in some browsers: swallow the keyup of a Space that toggled the gripper
     addEventListener('keyup', (e) => { if (e.key === ' ' && this.spaceEaten) { this.spaceEaten = false; e.preventDefault(); } });
   }

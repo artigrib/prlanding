@@ -3,10 +3,10 @@
 // window.__sim.advance(sec) (software GL in CI is too slow for real time).
 
 import { pickLang, STRINGS } from '../core/i18n.js';
-import { tr, strafes } from '../core/meta.js';
+import { tr } from '../core/meta.js';
 import { hasWebGL, loadRobot, RobotSim } from '../core/engine.js';
 import { JointPanel } from '../core/panel.js';
-import { Input } from '../core/input.js';
+import { Controls } from '../core/controls.js';
 import { MODELS_DIR } from '../core/mujoco.js';
 
 const params = new URLSearchParams(location.search);
@@ -76,38 +76,46 @@ async function start() {
   $('level-hint').textContent = S.levelHint[meta.level];
   if (meta.page) { $('tasks').href = new URL('../..' + meta.page + (lang === 'en' ? (meta.page.includes('?') ? '&' : '?') + 'lang=en' : ''), location.href).href; $('tasks-p').hidden = false; }
   const kit = $('kit'); kit.href = lang === 'en' ? `../../en/kit/${meta.id}/` : `../../sada/${meta.id}/`; kit.hidden = false;
-  if ((meta.drive || meta.gait) && meta.level !== 'S1') $('keys').textContent = (meta.joints.length ? S.keys + ' ' : '') + S.driveKeys + (strafes(meta) ? ' ' + S.omniKeys : '');
   if (!meta.joints.length) { $('joints-h').hidden = true; $('b-play').hidden = true; }
   const src = $('source'); src.textContent = '';
   const a = document.createElement('a'); a.href = meta.source.cad; a.rel = 'noopener'; a.textContent = S.source;
   src.append(a, ` · ${meta.source.authors} · ${S.licence} ${meta.source.license}`);
 
-  let input;
+  let controls;
   const sim = new RobotSim(parts, {
     canvas: $('c'),
-    onFrame: (dt) => input.tick(dt),
+    onFrame: (dt) => controls.tick(dt),
     onContextLost: () => fail(S.failed),
     onContextRestored: () => { $('err').hidden = true; api.error = null; }
   });
   const J = sim.joints;
-  const panel = new JointPanel($('joints'), J, meta, lang, { onSelect: (i) => input.select(i) });
-  input = new Input(J, { drive: sim.drive, onSelect: (i) => panel.select(i), onAction: () => syncPlay() });
-  input.select(0);
+  const panel = new JointPanel($('joints'), J, meta, lang);
+  // driving: the camera sits behind the robot and turns with it; otherwise the view of meta.view
+  const forward = (meta.tasks && meta.tasks.lerobot && meta.tasks.lerobot.base && meta.tasks.lerobot.base.forward) || [1, 0];
+  const view = () => sim.view.setChase(controls.input.mode.kind === 'drive' ? forward : null);
+  controls = new Controls(sim, {
+    stage: $('c').parentElement, lang, panel, coach: !TEST || params.get('guide') === '1',
+    onAction: (name) => { if (name === 'camera') sim.view.resetView(); syncPlay(); },
+    onMode: view
+  });
+  const { input } = controls;
+  view();
   const play = $('b-play');
   const syncPlay = () => { play.setAttribute('aria-pressed', String(J.playing)); play.textContent = J.playing ? S.stop : S.play; };
   $('b-home').addEventListener('click', () => { J.goHome(); syncPlay(); });
   play.addEventListener('click', () => { J.play(); syncPlay(); });
   $('b-view').addEventListener('click', () => sim.view.resetView());
-  const draw = () => { if (sim.disposed) return; panel.update(); if (!J.playing && play.getAttribute('aria-pressed') === 'true') syncPlay(); requestAnimationFrame(draw); };
+  const draw = () => { if (sim.disposed) return; panel.update(); controls.paint(); if (!J.playing && play.getAttribute('aria-pressed') === 'true') syncPlay(); requestAnimationFrame(draw); };
   requestAnimationFrame(draw);
 
   sim.paused = TEST;
   Object.assign(api, {
-    sim, meta, joints: J, input,
-    advance: (sec) => { sim.advance(sec); panel.update(); },
+    sim, meta, joints: J, input, controls,
+    advance: (sec) => { sim.advance(sec); panel.update(); controls.paint(); },
     state: () => ({ id: meta.id, level: meta.level, physics: J.physics, time: sim.d.time, resets: sim.resets,
       drive: sim.drive ? { fwd: sim.drive.fwd, turn: sim.drive.turn, strafe: sim.drive.strafe, omni: sim.drive.holonomic } : null,
       root: sim.view.followBody >= 0 ? Array.from(sim.d.xpos.subarray(3 * sim.view.followBody, 3 * sim.view.followBody + 3)) : null,
+      mode: input.mode.id, picked: input.picked ? input.sel : -1,
       camTarget: sim.view.controls.target.toArray(),
       joints: J.list.map((j, i) => ({ name: j.name, q: J.q(i), target: J.target(i), lo: j.lo, hi: j.hi })), geoms: sim.view.geoms.length,
       detailed: sim.view.geoms.filter((x) => x[2]).length })

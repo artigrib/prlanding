@@ -142,6 +142,17 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
 - `duck`: rules and `meta.json` S3 with `gait` and `tasks` (drive); `targets.json` duck S3.
 - bhl stays S2: falls from pushes, no turn yet; reason in `docs/pipeline/sim-tasks.md`.
 
+## 2026-12-22 · Controls (all simulations)
+
+- `sim/core/` (E): new `scheme.js`, `ik.js`, `grab.js`, `controls.js`, `controls.css`; `input.js` rewritten (takes the
+  `RobotSim`, keys by `e.code`); `render.js` gets `setChase` (camera behind a driving robot). Space is the gripper now,
+  the demo motion moved to P; arrows move the robot, a joint is picked with 1–9 first.
+- `sim/robot/`, `sim/tasks/`: both use `Controls`; missions, goal and restart sit over the scene, `tasks/guide.js` is new;
+  on phones the scene fills the screen and the panel follows below.
+- `sim/so101/`: W A S D move the target like the arrows and glide while held, wrist `,` `.` (was A / D), sound N (was S).
+- `.github/workflows/site-tests.yml` (A): `tests/sim-controls-e2e.cjs` runs in the `sim-tasks` suite.
+- See `docs/pipeline/sim-controls.md`.
+
 ## 2026-12-22 · Wave 4, bhl second try · not shipped
 
 - Docs only (`docs/pipeline/sim-tasks.md`): turning and swing-leg foot placement tried for bhl; the hard set still

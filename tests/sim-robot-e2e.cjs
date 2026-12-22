@@ -66,17 +66,19 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
           ok(Math.abs(s.joints[0].q - goal) < 0.08 * (s0.hi - s0.lo), `${id}: slider moves ${s0.name} to ${goal.toFixed(2)} (got ${s.joints[0].q.toFixed(2)})`);
           ok(!st.physics || s.time > st.time, `${id}: physics clock runs at ${st.level}`);
 
-          // keyboard: ↓ selects joint 2 (a one-joint model keeps joint 1), → held moves it
+          // keyboard: a picked joint takes the arrows (key 2; hands use the numbers for fingers, there ↓ picks)
           const k = s.joints.length > 1 ? 1 : 0;
           await page.locator('#c').click({ position: { x: 20, y: 20 } });
-          if (k) await page.keyboard.press('ArrowDown');
+          if (s.mode === 'hand') for (let n = 0; n <= k; n++) await page.keyboard.press('ArrowDown'); else await page.keyboard.press(k ? 'Digit2' : 'Digit1');
           const t1 = s.joints[k].target;
           await page.keyboard.down('ArrowRight');
           await page.evaluate(() => window.__sim.advance(0.5));
           await page.keyboard.up('ArrowRight');
           s = await page.evaluate(() => window.__sim.state());
           ok(s.joints[k].target > t1 || s.joints[k].target === s.joints[k].hi, `${id}: arrow keys move joint ${k + 1} (${t1.toFixed(2)} -> ${s.joints[k].target.toFixed(2)})`);
+          ok(await page.locator('.ctl-joint').isVisible(), `${id}: the picked joint has its bar over the scene`);
           ok(await page.locator('.jrow').nth(k).evaluate((el) => el.classList.contains('sel')), `${id}: selected joint is highlighted`);
+          await page.keyboard.press('Escape');
         }
 
         // a mobile robot: W drives it, the camera follows (orbit target moves with the root body)
