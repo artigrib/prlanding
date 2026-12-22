@@ -366,7 +366,7 @@ export class Mission {
         mj.mj_forward(m, s);
         let hit = selfDepth(m, s) > 0.001;
         eachContact(s, (g1, g2) => { hit = hit || (m.geom_bodyid[g1] === 0 && moves(g2)) || (m.geom_bodyid[g2] === 0 && moves(g1)); });
-        if (hit || (feet && !inside(feet, [s.subtree_com[3 * root], s.subtree_com[3 * root + 1]], 0.005))) return false;
+        if (hit || (feet && !inside(feet, [s.subtree_com[3 * root], s.subtree_com[3 * root + 1]], this.meta.drive && this.meta.drive.omni ? 0.02 : 0.005))) return false;
       }
       return true;
     } finally { s.delete(); }

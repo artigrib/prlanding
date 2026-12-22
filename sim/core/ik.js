@@ -3,7 +3,7 @@
 // without per-robot formulas. The point comes first, the gripper's pitch second: it is kept where the reach allows and
 // given up near the floor, where a level gripper would lie on it. No DOM: runs in node tests.
 
-import { eachContact } from './joints.js';
+import { eachContact, BALANCE } from './joints.js';
 import { support, rootBody } from './tasks.js';
 
 const DAMP = 0.01;         // damping, scaled by the arm's length
@@ -40,6 +40,7 @@ export class ArmIK {
   /** joints: Joints; tip: { body, pos } of meta.tasks.tips. */
   constructor(mj, m, d, joints, tip) {
     Object.assign(this, { mj, m, d, J: joints });
+    this.stand = joints.light ? BALANCE + 0.002 : STAND;       // just inside what the balance guard of a light base allows
     this.s = new mj.MjData(m);
     this.tip = { ...tip, b: mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY.value, tip.body) };
     const up = ancestors(m, this.tip.b);
@@ -81,7 +82,7 @@ export class ArmIK {
     if (!this.feet) return 0;
     this.mj.mj_comPos(this.m, this.s);
     const c = this.local(this.s.subtree_com.subarray(3 * this.root, 3 * this.root + 2)), H = this.feet; let out = 0;
-    H.forEach((a, i) => { const b = H[(i + 1) % H.length], x = b[0] - a[0], y = b[1] - a[1]; out = Math.max(out, STAND - (x * (c[1] - a[1]) - y * (c[0] - a[0])) / Math.hypot(x, y)); });
+    H.forEach((a, i) => { const b = H[(i + 1) % H.length], x = b[0] - a[0], y = b[1] - a[1]; out = Math.max(out, this.stand - (x * (c[1] - a[1]) - y * (c[0] - a[0])) / Math.hypot(x, y)); });
     return out;
   }
   dispose() { this.s.delete(); }
