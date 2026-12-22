@@ -48,6 +48,7 @@
       "urdf": "joint_2",
       "name": "art2",
       "servo": "stepper",
+      "home": -25,
       "torque": 12,
       "kp": 250,
       "label": {
@@ -60,6 +61,7 @@
       "urdf": "joint_3",
       "name": "art3",
       "servo": "stepper",
+      "home": -75,
       "torque": 8,
       "kp": 160,
       "label": {
@@ -87,6 +89,7 @@
       "urdf": "joint_5",
       "name": "art5",
       "servo": "stepper",
+      "home": -60,
       "torque": 2,
       "kp": 40,
       "armature": 0.02,

@@ -11,7 +11,7 @@ const SELF = 4;                                   // contype of the self-collisi
 const TOUCH = 0.0005;                             // m: S1 links may press this deep into each other
 const REACH_SPEED = 1.5;                           // rad/s: how fast the commands of the arm on an omni base run after the targets
 const TIP = 0.02;                                 // rad: a mobile base leaning more than this from where it stood is being pushed over
-const BALANCE = 0.015;                            // m: how far inside the wheels the weight of an omni base stays
+export const BALANCE = 0.015;                            // m: how far inside the wheels the weight of an omni base stays
 const LIFT_TIME = 1;                              // s: the demo raises a legged robot onto its stand, and lowers it
 
 export class Joints {
@@ -191,9 +191,13 @@ export class Joints {
   reachTick(dt) {
     const { d, root: r } = this, [, x, y] = d.qpos.subarray(r.q + 3, r.q + 7), lean = 2 * Math.hypot(x, y) > TIP;
     const J = this.list.filter((j) => j.act >= 0), now = J.map((j) => d.ctrl[j.act]);
-    const next = J.map((j, k) => {
-      const i = this.list.indexOf(j), v = (j.slide ? 0.1 : 1) * REACH_SPEED * dt, q = this.q(i);
-      return this.clamp(i, lean ? q + Math.max(-0.02, Math.min(0.02, now[k] - q)) : now[k] + Math.max(-v, Math.min(v, this.targets[i] - now[k])));
+    // all joints at one pace, the way the gripper was led: each at its own would take it off its path, into the floor
+    const step = J.map((j, k) => this.targets[this.list.indexOf(j)] - now[k]);
+    const f = Math.min(1, REACH_SPEED * dt / Math.max(1e-9, ...step.map((v, k) => Math.abs(v) * (J[k].slide ? 10 : 1))));
+    const ahead = J.map((j, k) => this.clamp(this.list.indexOf(j), now[k] + step[k] * f));
+    // leaning on the arm: the servos give way, but a command that lifts the arm off the floor is what ends it
+    const next = !lean || (this.balance(J, ahead) > BALANCE && this.lowest(J, ahead) > this.lowest(J, now) + 1e-5) ? ahead : J.map((j, k) => {
+      const i = this.list.indexOf(j), q = this.q(i); return this.clamp(i, q + Math.max(-0.02, Math.min(0.02, now[k] - q)));
     });
     if (!lean && next.some((v, k) => v !== now[k])) {
       const was = this.balance(J, now), ok = (c) => { const b = this.balance(J, c); return b > BALANCE || b > was; };
@@ -214,6 +218,18 @@ export class Joints {
     const x = R[0] * v[0] + R[3] * v[1] + R[6] * v[2], y = R[1] * v[0] + R[4] * v[1] + R[7] * v[2];
     const W = this.wheels ||= this.meta.drive.omni.map((w) => w.pos).sort((a, c) => Math.atan2(a[1], a[0]) - Math.atan2(c[1], c[0]));
     return Math.min(...W.map((a, k) => { const c = W[(k + 1) % W.length]; return ((c[0] - a[0]) * (y - a[1]) - (c[1] - a[1]) * (x - a[0])) / Math.hypot(c[0] - a[0], c[1] - a[1]); }));
+  }
+  /** Height over the base's own floor of the lowest corner of the arm at q (m). */
+  lowest(J, q) {
+    const { mj, m, d, root: r } = this, s = this.scratch ||= new mj.MjData(m), b = m.jnt_bodyid[r.j], arm = new Set(J.map((j) => m.jnt_bodyid[j.jid]));
+    s.qpos.set(d.qpos); s.qpos.set([1, 0, 0, 0], r.q + 3); J.forEach((j, k) => { s.qpos[j.qadr] = q[k]; }); mj.mj_kinematics(m, s);
+    let low = Infinity;
+    for (let g = 0; g < m.ngeom; g++) {
+      if (!m.geom_contype[g] || !arm.has(m.geom_bodyid[g])) continue;
+      const R = s.geom_xmat.subarray(9 * g + 6, 9 * g + 9), A = m.geom_aabb.subarray(6 * g, 6 * g + 6);
+      low = Math.min(low, s.geom_xpos[3 * g + 2] + R[0] * A[0] + R[1] * A[1] + R[2] * A[2] - Math.abs(R[0]) * A[3] - Math.abs(R[1]) * A[4] - Math.abs(R[2]) * A[5]);
+    }
+    return low - s.xpos[3 * b + 2];
   }
   dispose() { if (this.scratch) { this.scratch.delete(); this.scratch = null; } }
 

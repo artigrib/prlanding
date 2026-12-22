@@ -551,9 +551,10 @@ def load_urdf(rules, src):
         out_joints.append(e)
 
     inertials = {}
+    skip = rules.get('urdf_skip_inertial')       # regex: URDF links whose inertial is a placeholder
     for name, el in links.items():
         ine = el.find('inertial')
-        if ine is None or ine.find('mass') is None:
+        if ine is None or ine.find('mass') is None or (skip and re.search(skip, name)):
             continue
         m = float(ine.find('mass').get('value'))
         i = ine.find('inertia')
@@ -1333,6 +1334,9 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
         xml.append('  </actuator>')
 
     def home(j):
+        f = j.get('follow')
+        if f:               # a follower starts where its joint equality puts it (SI units, like the polycoef above)
+            return f.get('offset', 0) + f.get('ratio', 1) * home(next(joint_of[l] for l in order if joint_of[l]['name'] == f['joint']))
         h = j.get('home', 0)
         return h * (math.pi / 180 if j.get('type', 'hinge') == 'hinge' else scale)
 

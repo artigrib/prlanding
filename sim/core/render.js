@@ -168,7 +168,7 @@ export class Viewer {
     }
     if (box.isEmpty()) box.set(new T.Vector3(-0.1, -0.1, 0), new T.Vector3(0.1, 0.1, 0.2));
     const c = box.getCenter(new T.Vector3()), r = Math.max(0.05, box.getSize(new T.Vector3()).length() / 2);
-    this.bounds = { center: [c.x, c.y, c.z], radius: r };
+    this.bounds = { center: [c.x, c.y, c.z], radius: r, min: box.min.toArray(), max: box.max.toArray() };
     const g = Math.max(0.5, Math.ceil(r * 6 * 10) / 10);         // grid ~3 robot sizes wide, 5 cm cells for small robots
     if (this.grid) { this.grid.scale.setScalar(g / 2); this.grid.position.set(c.x, c.y, 0.0004); this.floor.scale.setScalar(g); this.floor.position.x = c.x; this.floor.position.y = c.y; this.gridAt = [c.x, c.y]; }
   }
@@ -187,20 +187,53 @@ export class Viewer {
     const fill = new T.DirectionalLight(0xffffff, 0.6); fill.position.set(c[0] - 2 * r, c[2] + r, -c[1] - 1.5 * r); scene.add(fill);
   }
 
-  /** meta.view if given, else a three-quarter view that fits the bounding sphere. */
+  /** What resetView() has to show besides the robot (the task page's targets): scene = { points: [{ p, r }] in MuJoCo
+   *  coordinates, free(): pixels covered on each side of the canvas { top, right, bottom, left } }, or null. */
+  setScene(scene) { this.sceneFit = scene; }
+
+  /** Distance and sideways shift that keep the start-pose box (moved by `move`) and the scene's points in the free
+   *  part of the canvas, looking along f. r, u: right and up of the view (MuJoCo axes), t: orbit centre. */
+  fitScene(t, r, u, f, move) {
+    const { min, max } = this.bounds, el = this.renderer.domElement, W = el.clientWidth || 1, H = el.clientHeight || 1;
+    const P = this.sceneFit.points.map(({ p, r: k }) => ({ p, k: k || 0 }));
+    for (let i = 0; i < 8; i++) P.push({ p: [i & 1 ? max[0] : min[0], i & 2 ? max[1] : min[1], i & 4 ? max[2] : min[2]].map((v, k) => v + move[k]), k: 0 });
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], c = this.sceneFit.free(), pad = 12;
+    const ty = Math.tan(this.camera.fov * Math.PI / 360), tx = ty * W / H;
+    // [lo, hi] of the free part in tangent units; never less than 38 % of the canvas, however much the controls cover
+    const span = (a, b, size, tan) => {
+      let lo = (a + pad) / size, hi = 1 - (b + pad) / size;
+      if (hi - lo < 0.38) { const m = Math.min(0.81, Math.max(0.19, (lo + hi) / 2)); lo = m - 0.19; hi = m + 0.19; }
+      return [(2 * lo - 1) * tan, (2 * hi - 1) * tan];
+    };
+    const axis = (dir, [lo, hi]) => {            // a point is seen at (x - shift) / (dist + depth)
+      let A = -Infinity, B = Infinity;
+      for (const { p, k } of P) { const q = p.map((v, i) => v - t[i]), x = dot(q, dir), z = dot(q, f); A = Math.max(A, x + k - hi * z); B = Math.min(B, x - k - lo * z); }
+      return { need: (A - B) / (hi - lo), shift: (d) => (A - hi * d + B - lo * d) / 2 };
+    };
+    const X = axis(r, span(c.left, c.right, W, tx)), Y = axis(u, span(c.bottom, c.top, H, ty)), dist = Math.max(X.need, Y.need);
+    return { dist, x: X.shift(dist), y: Y.shift(dist) };
+  }
+
+  /** meta.view if given, else a three-quarter view that fits the bounding sphere. With setScene() the direction stays
+   *  and the distance fits the robot and the scene between the controls. */
   resetView() {
     const v = this.meta.view || {}, b = this.bounds;
-    let t = v.target || b.center;
+    let t = v.target || b.center, move = [0, 0, 0];
     if (this.followStart) {             // a robot that drove away: the same view, around where it is now
       const x = this.d.xpos, f = 3 * this.followBody, s0 = this.followStart;
-      t = [t[0] + x[f] - s0[0], t[1] + x[f + 1] - s0[1], t[2] + x[f + 2] - s0[2]];
+      move = [x[f] - s0[0], x[f + 1] - s0[1], x[f + 2] - s0[2]];
+      t = t.map((q, i) => q + move[i]);
     }
     let dist = v.distance || b.radius * 3.2;
     let az = ((v.azimuth != null ? v.azimuth : -135) * Math.PI) / 180, el = ((v.elevation != null ? v.elevation : 25) * Math.PI) / 180;
     if (this.chase) { this.chase.yaw = this.yaw(); az = this.chase.yaw - Math.PI / 2; el = 0.4; dist *= 1.25; }
     // MuJoCo direction from target to camera: azimuth around z (0 = camera on -y looking along +y)
     const dx = Math.sin(az) * Math.cos(el), dy = -Math.cos(az) * Math.cos(el), dz = Math.sin(el);
-    if (!this.chase) dist *= this.fit(t, [dx, dy, dz], dist);
+    if (this.sceneFit && !this.chase) {
+      const r = [Math.cos(az), Math.sin(az), 0], u = [-Math.sin(az) * Math.sin(el), Math.cos(az) * Math.sin(el), Math.cos(el)];
+      const q = this.fitScene(t, r, u, [-dx, -dy, -dz], move);
+      dist = q.dist; t = t.map((w, i) => w + r[i] * q.x + u[i] * q.y);
+    } else if (!this.chase) dist *= this.fit(t, [dx, dy, dz], dist);
     const p = [t[0] + dist * dx, t[1] + dist * dy, t[2] + dist * dz];
     this.controls.target.set(t[0], t[2], -t[1]);
     this.camera.position.set(p[0], p[2], -p[1]);

@@ -385,7 +385,7 @@
     <position name="gripper" joint="gripper" kp="4" kv="0.05" forcerange="-0.25 0.25" ctrlrange="-1.570796 0"/>
   </actuator>
   <keyframe>
-    <key name="home" qpos="0 0 0 0 0 0 -0.5235988 0 0 0 0 0" ctrl="0 0 0 0 0 0 -0.5235988"/>
+    <key name="home" qpos="0 -0.4363323 -1.308997 0 -1.047198 0 -0.5235988 0.5235988 0.5235988 0.5235988 -0.5235988 0.5235988" ctrl="0 -0.4363323 -1.308997 0 -1.047198 0 -0.5235988"/>
   </keyframe>
   <contact><exclude name="self_x0" body1="base" body2="art1"/></contact>
   <contact><exclude name="self_x1" body1="art1" body2="art2"/></contact>

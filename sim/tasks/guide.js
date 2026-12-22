@@ -35,8 +35,7 @@ export class Guide {
     rod.quaternion.setFromUnitVectors(new this.T.Vector3(0, 0, 1), d.divideScalar(n)); rod.scale.set(w, w, n);
   }
 
-  /** tip: the gripper in the visitor's hands on a robot with two arms (index of meta.tasks.tips), else undefined. */
-  update(mission, time, tip) {
+  update(mission, time) {
     this.g.visible = !mission.done; if (mission.done) { this.distance = null; return; }
     const t = mission.targets[mission.k].pos;
     if (mission.kind === 'drive') {
@@ -47,9 +46,8 @@ export class Guide {
       return;
     }
     const far = (p) => Math.hypot(p[0] - t[0], p[1] - t[1], p[2] - t[2]);
-    // the cube has to travel in "push"; in "reach" the gripper that is being moved, or the nearest fingertip of a hand
-    const tips = mission.kind === 'push' ? [mission.cubePos()] : mission.tipsNow();
-    const p = tips[tip] || tips.sort((a, b) => far(a) - far(b))[0];
+    // the cube has to travel in "push"; in "reach" the gripper (or finger) the target was placed for
+    const p = mission.kind === 'push' ? mission.cubePos() : mission.tipsNow()[mission.targets[mission.k].tip || 0];
     this.distance = Math.max(0, far(p) - mission.targets[mission.k].r);
     this.span(this.path, p, t, this.w);
     this.span(this.dropA, p, [p[0], p[1], 0], this.w * 0.7); this.span(this.dropB, t, [t[0], t[1], 0], this.w * 0.7);
