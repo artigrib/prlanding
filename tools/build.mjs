@@ -287,7 +287,8 @@ function pipelineBlock(r, L, root, simHref) {
   let planDd = esc(T.noPlan);
   if (PLAN[r.id]) {
     const p = buildPlan(PLAN[r.id]), e = p.totals.landed_eur;
-    const price = e[0] === e[1] ? `≈\u00a0${nf.format(e[0])}\u00a0€` : `${nf.format(e[0])}–${nf.format(e[1])}\u00a0€`;
+    const num = e[0] === e[1] ? nf.format(e[0]) : `${nf.format(e[0])}–${nf.format(e[1])}`;
+    const price = (e[0] === e[1] ? '≈\u00a0' : '') + (en ? `€${num}` : `${num}\u00a0€`);
     const cfg = Object.keys(PLAN[r.id].configs || {}).length > 1 ? (en ? p.config.name : p.config.name_cs || p.config.name) : '';
     planDd = `<b>${price}</b> ${T.ship}${cfg ? ' · ' + esc(cfg) : ''} · ${p.print === 'self' ? T.self : T.service} · <a href="${root}plan/${r.id}/" data-pipe="plan">${T.openPlan} <span aria-hidden="true">→</span></a>`;
   }
@@ -465,7 +466,7 @@ for (const r of R) { kitPage(r, 'cs'); kitPage(r, 'en'); }
 function heroFacts(L) {
   const en = L === 'en';
   const nf = new Intl.NumberFormat(en ? 'en-GB' : 'cs-CZ', { maximumFractionDigits: 1 });
-  const rng = (r, u) => (r[0] === r[1] ? nf.format(r[0]) : `${nf.format(r[0])}–${nf.format(r[1])}`) + ' ' + u;
+  const rng = (r, u) => { const n = r[0] === r[1] ? nf.format(r[0]) : `${nf.format(r[0])}–${nf.format(r[1])}`; return en && u === '€' ? '€' + n : n + '\u00a0' + u; };
   const day = iso => { if (en) return enDate(iso); const [y, m, d] = iso.split('-'); return `${+d}. ${+m}. ${y}`; };
   const cfgs = Object.keys(SO101.configs), pair = buildPlan(SO101), one = buildPlan(SO101, { config: cfgs.find(c => !SO101.configs[c].arms.includes('leader')) });
   if (pair.print !== 'self' || !pair.config.arms.includes('leader')) throw new Error('so101.json: the default plan is no longer a self-printed pair; update heroFacts()');
@@ -528,7 +529,7 @@ ${cards}
 // {px:pair} / {px:one} in page titles and descriptions: SO-101 parts with shipping in €, the same numbers as heroFacts()
 function pxTokens(L) {
   const nf = new Intl.NumberFormat(L === 'en' ? 'en-GB' : 'cs-CZ', { maximumFractionDigits: 1 });
-  const rng = r => (r[0] === r[1] ? nf.format(r[0]) : `${nf.format(r[0])}–${nf.format(r[1])}`) + ' €';
+  const rng = r => { const n = r[0] === r[1] ? nf.format(r[0]) : `${nf.format(r[0])}–${nf.format(r[1])}`; return L === 'en' ? '€' + n : n + ' €'; };
   const cfgs = Object.keys(SO101.configs);
   return { pair: rng(buildPlan(SO101).totals.landed_eur), one: rng(buildPlan(SO101, { config: cfgs.find(c => !SO101.configs[c].arms.includes('leader')) }).totals.landed_eur) };
 }

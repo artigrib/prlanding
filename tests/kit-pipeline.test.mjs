@@ -34,7 +34,7 @@ test('every catalogue robot has the block on both kit pages, matching the comput
       }
       // purchase plan in the page's language, with a price
       assert.match(b, new RegExp(`href="[./]*${L === 'en' ? 'en/' : ''}plan/${st.id}/" data-pipe="plan"`), `${page}: plan link`);
-      assert.match(b, /<b>(≈\u00a0)?[\d\u00a0 ,]+(–[\d\u00a0 ,]+)?\u00a0€<\/b>/, `${page}: plan price`);
+      assert.match(b, L === 'en' ? /<b>(≈\u00a0)?€[\d,]+(–[\d,]+)?<\/b>/ : /<b>(≈\u00a0)?[\d\u00a0 ]+(–[\d\u00a0 ]+)?\u00a0€<\/b>/, `${page}: plan price`);
       // freshness: the oldest source check from the status (the browser adds the age)
       const c = st.component_map;
       assert.ok(c && c.oldest_checked, st.id + ': component map with check dates');

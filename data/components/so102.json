@@ -371,7 +371,7 @@
    "level": "info",
    "title": "Waveshare prices are in USD",
    "title_cs": "Ceny Waveshare jsou v USD",
-   "text": "Waveshare shows prices in USD and ships from China; the plan converts them to EUR. Import VAT and the 3 € per line duty may apply.",
+   "text": "Waveshare shows prices in USD and ships from China; the plan converts them to EUR. Import VAT and the €3 per line duty may apply.",
    "text_cs": "Waveshare uvádí ceny v USD a posílá z Číny; plán je přepočítává na EUR. Může přibýt DPH při dovozu a clo 3 € za položku."
   }
  ],
