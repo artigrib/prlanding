@@ -130,7 +130,7 @@ export function workspace(mj, m, d, meta, { samples = 500, seed = 1 } = {}) {
   try {
     scratch.qpos.set(d.qpos); mj.mj_kinematics(m, scratch);
     const feet = root >= 0 ? support(m, scratch) : null;
-    const topples = (dd) => feet && !inside(feet, [dd.subtree_com[3 * root], dd.subtree_com[3 * root + 1]], 0.01);
+    const topples = (dd) => feet && !inside(feet, [dd.subtree_com[3 * root], dd.subtree_com[3 * root + 1]], meta.drive && meta.drive.omni ? 0.02 : 0.01);
     tips.forEach((t) => home.push(tipPos(mj, m, scratch, t)));
     const base = tips.map((t) => { const js = chain(t.b); const top = js.length ? m.jnt_bodyid[js[js.length - 1]] : t.b; return sub(scratch.xpos, top); });
     if (meta.tasks.sample === 'physics') {
