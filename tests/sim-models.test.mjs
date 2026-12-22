@@ -66,4 +66,33 @@ for (const id of ids) {
     }
     model.delete(); data.delete();
   });
+
+  test(`${id}: coupled joints start where their coupling puts them`, async () => {
+    const { mj, model, data } = await load(id);
+    for (let e = 0; e < model.neq; e++) {
+      if (model.eq_type[e] !== mj.mjtEq.mjEQ_JOINT.value) continue;
+      const a = model.eq_obj1id[e], b = model.eq_obj2id[e], c = model.eq_data.subarray(e * (model.eq_data.length / model.neq));
+      const x = b >= 0 ? data.qpos[model.jnt_qposadr[b]] - model.qpos0[model.jnt_qposadr[b]] : 0;
+      const want = model.qpos0[model.jnt_qposadr[a]] + c[0] + c[1] * x + c[2] * x ** 2 + c[3] * x ** 3 + c[4] * x ** 4;
+      assert.ok(Math.abs(data.qpos[model.jnt_qposadr[a]] - want) < 1e-3, `equality ${e}: joint starts at ${data.qpos[model.jnt_qposadr[a]]}, its coupling wants ${want}`);
+    }
+    model.delete(); data.delete();
+  });
+}
+
+for (const id of ids.filter((x) => (metaOf(x).tasks?.tips || []).length && metaOf(x).tasks.tips.length < 3)) {
+  test(`${id}: the arm settles after a move instead of swinging on`, async () => {
+    const { mj, meta, model, data } = await load(id), J = new Joints(mj, model, data, meta);
+    model.opt.disableflags |= mj.mjtDisableBit ? mj.mjtDisableBit.mjDSBL_CONTACT.value : 16;
+    for (let i = 0; i < J.count; i++) {
+      const j = J.list[i]; if (j.type === 'slide' || j.grip) continue;
+      J.goHome(); for (let k = 0; k < 90; k++) J.step(1 / 60);
+      const goal = J.target(i) + (J.target(i) + 0.4 < j.hi ? 0.4 : -0.4), side = Math.sign(goal - J.target(i)); let over = 0;
+      J.set(i, goal);
+      for (let k = 0; k < 90; k++) { J.step(1 / 60); over = Math.max(over, (J.q(i) - goal) * side); }
+      const a = J.q(i); let swing = 0; for (let k = 0; k < 30; k++) { J.step(1 / 60); swing = Math.max(swing, Math.abs(J.q(i) - a)); }
+      assert.ok(over < 0.12 && swing < 0.02, `${j.name}: ${over.toFixed(3)} rad too far, still moving ${swing.toFixed(3)} rad after 1.5 s`);
+    }
+    model.delete(); data.delete();
+  });
 }
