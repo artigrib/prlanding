@@ -43,6 +43,18 @@
       }
     }
   ],
+  "tip": {
+    "body": "arm_four",
+    "pos": [
+      0.1026,
+      0,
+      -0.005
+    ],
+    "label": {
+      "cs": "Tryska nad destičkou",
+      "en": "Nozzle over the plate"
+    }
+  },
   "view": {
     "target": [
       0,

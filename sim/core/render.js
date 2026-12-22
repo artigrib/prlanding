@@ -4,6 +4,7 @@
 
 import { creasedGeometry } from './geometry.js';
 import { compiledFrame } from './visual.js';
+import { Face } from './face.js';
 
 const G = { PLANE: 0, HFIELD: 1, SPHERE: 2, CAPSULE: 3, ELLIPSOID: 4, CYLINDER: 5, BOX: 6, MESH: 7 };
 const VISUAL_MAX_GROUP = 2;    // Menagerie convention: groups 0–2 visual, 3+ collision only
@@ -31,6 +32,7 @@ export class Viewer {
     this.followStart = this.followBody >= 0 ? Array.from(this.d.xpos.subarray(3 * this.followBody, 3 * this.followBody + 3)) : null;
     this.frame();
     this.lights();
+    this.resize();                      // the first view must know the canvas shape
     this.resetView();
     this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(canvas.parentElement); this.ro.observe(canvas);
     this.resize();
@@ -87,6 +89,7 @@ export class Viewer {
       this.geoms.push([g, mesh, local]);
     }
     this.materials = mats;
+    if (render.face) { this.face = new Face(T, render.face, id('mjOBJ_BODY', render.face.body)); this.world.add(this.face.mesh); }
     if (render.floor !== false) {
       const grid = this.grid = new T.GridHelper(2, 40, 0xcfcfca, 0xe2e2de);
       grid.rotation.x = Math.PI / 2; grid.material.transparent = true; grid.material.opacity = 0.9;
@@ -154,9 +157,12 @@ export class Viewer {
   frame() {
     const T = this.T, box = new T.Box3();
     this.world.updateMatrixWorld(true);
+    this.corners = [];                                       // of every drawn part, for fit()
     for (const [, mesh] of this.geoms) {
       if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
-      box.union(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrix));   // matrix = MuJoCo frame
+      const b = mesh.geometry.boundingBox;
+      box.union(b.clone().applyMatrix4(mesh.matrix));        // matrix = MuJoCo frame
+      for (let k = 0; k < 8; k++) this.corners.push(new T.Vector3(k & 1 ? b.max.x : b.min.x, k & 2 ? b.max.y : b.min.y, k & 4 ? b.max.z : b.min.z).applyMatrix4(mesh.matrix).toArray());
     }
     if (box.isEmpty()) box.set(new T.Vector3(-0.1, -0.1, 0), new T.Vector3(0.1, 0.1, 0.2));
     const c = box.getCenter(new T.Vector3()), r = Math.max(0.05, box.getSize(new T.Vector3()).length() / 2);
@@ -192,6 +198,7 @@ export class Viewer {
     if (this.chase) { this.chase.yaw = this.yaw(); az = this.chase.yaw - Math.PI / 2; el = 0.5; dist *= 1.25; }
     // MuJoCo direction from target to camera: azimuth around z (0 = camera on -y looking along +y)
     const dx = Math.sin(az) * Math.cos(el), dy = -Math.cos(az) * Math.cos(el), dz = Math.sin(el);
+    if (!this.chase) dist *= this.fit(t, [dx, dy, dz], dist);
     const p = [t[0] + dist * dx, t[1] + dist * dy, t[2] + dist * dz];
     this.controls.target.set(t[0], t[2], -t[1]);
     this.camera.position.set(p[0], p[2], -p[1]);
@@ -199,6 +206,17 @@ export class Viewer {
     this.camera.near = dist / 100; this.camera.far = dist * 20; this.camera.updateProjectionMatrix();
     this.controls.update();
     this.refollow();
+  }
+
+  /** How much further the camera must stand so that no part of the robot leaves a narrow (phone) screen: >= 1. */
+  fit(t, dir, dist) {
+    if (!(this.camera.aspect < 1) || !this.corners) return 1;
+    const T = this.T, z = new T.Vector3(...dir), x = new T.Vector3(0, 0, 1).cross(z).normalize(), v = new T.Vector3();
+    const tan = Math.tan(this.camera.fov * Math.PI / 360) * this.camera.aspect * 0.94;
+    const s = this.followStart, f = 3 * this.followBody, off = s ? [0, 1, 2].map((k) => this.d.xpos[f + k] - s[k]) : [0, 0, 0];
+    let far = dist;
+    for (const c of this.corners) { v.set(c[0] + off[0] - t[0], c[1] + off[1] - t[1], c[2] + off[2] - t[2]); far = Math.max(far, v.dot(z) + Math.abs(v.dot(x)) / tan); }
+    return far / dist;
   }
 
   resize() {
@@ -213,6 +231,7 @@ export class Viewer {
 
   /** Copy MuJoCo geom poses into the three meshes. */
   sync() {
+    if (this.face) this.face.sync(this.d);
     const xp = this.d.geom_xpos, xm = this.d.geom_xmat;
     for (const [g, mesh, local] of this.geoms) {
       const p = 3 * g, r = 9 * g, e = mesh.matrix.elements;
@@ -228,6 +247,7 @@ export class Viewer {
   render() {
     if (this.lost) return;
     const now = performance.now(), dt = this.at ? Math.min(0.1, (now - this.at) / 1000) : 0; this.at = now;
+    if (this.face) this.face.tick(now);
     this.follow(); this.chaseTurn(dt); this.controls.update(); this.renderer.render(this.scene, this.camera);
   }
 }

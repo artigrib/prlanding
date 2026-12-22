@@ -7,37 +7,38 @@ import { Input } from './input.js';
 import { Grab } from './grab.js';
 import { asMove } from './scheme.js';
 import { tr } from './meta.js';
+import { valueText } from './joints.js';
 
 const T = {
   cs: {
-    controls: 'Ovládání', modes: 'Co ovládáte', move: { drive: 'Jízda', walk: 'Chůze', arm: 'Chapadlo po stole', axes: 'Pohyb' },
+    controls: 'Ovládání', modes: 'Co ovládáte', move: { drive: 'Jízda', walk: 'Chůze', arm: 'Chapadlo po stole' },
     updown: 'Nahoru / dolů', strafe: 'Bokem', grip: 'Chapadlo', fist: 'Sevřít ruku', finger: 'Prsty', wrist: 'Zápěstí', slow: 'Pomalu', pickJ: 'Vybrat kloub', turnJ: 'Otočit',
     space: 'Mezerník', camera: 'Pohled', home: 'Výchozí poloha', orbit: 'Tažením myší otáčíte pohled, kolečkem přibližujete.', mouse: 'Myší: táhněte za část robota. Tažením vedle otáčíte pohled.',
     stick: 'Páčka', up: 'Nahoru', down: 'Dolů', left: 'Vlevo', right: 'Vpravo', wl: 'Zápěstí doleva', wr: 'Zápěstí doprava', close: 'Pustit kloub', prev: 'Předchozí kloub', next: 'Další kloub', less: 'Otočit zpět', more: 'Otočit vpřed',
-    skip: 'Přeskočit', great: 'Výborně!',
+    or: 'nebo', skip: 'Přeskočit', great: 'Výborně!',
     coach: {
       drive: ['Rozjeďte robota', 'Držte W, zatáčejte A a D. Fungují i šipky.', 'Páčkou vlevo dole jeďte a zatáčejte.'],
       arm: ['Posuňte chapadlo', 'Držte W, A, S nebo D. Chapadlo jede po stole tím směrem, který vidíte.', 'Páčkou vlevo dole vedete chapadlo po stole.'],
       height: ['Teď výška', 'Q zvedá, E spouští.', 'Tlačítka se šipkami vpravo zvedají a spouštějí.'],
       grip: ['Zavřete chapadlo', 'Mezerník otevírá a zavírá.', 'Velké tlačítko vpravo otevírá a zavírá.'],
       fist: ['Sevřete ruku', 'Mezerník sevře a otevře celou ruku, čísla ohýbají jednotlivé prsty.', 'Tlačítko vpravo sevře a otevře celou ruku.'],
-      axes: ['Pohněte strojem', 'Držte A nebo D, případně W nebo S.', 'Použijte páčku vlevo dole.'],
+      axes: ['Pohněte strojem', 'Držte klávesy {keys}.', 'Použijte páčku vlevo dole.'],
       drag: ['Nebo robota prostě chyťte', 'Táhněte myší za kteroukoli jeho část.', 'Táhněte prstem za kteroukoli jeho část.']
     }
   },
   en: {
-    controls: 'Controls', modes: 'What you control', move: { drive: 'Drive', walk: 'Walk', arm: 'Gripper over the table', axes: 'Move' },
+    controls: 'Controls', modes: 'What you control', move: { drive: 'Drive', walk: 'Walk', arm: 'Gripper over the table' },
     updown: 'Up / down', strafe: 'Sideways', grip: 'Gripper', fist: 'Close the hand', finger: 'Fingers', wrist: 'Wrist', slow: 'Slowly', pickJ: 'Pick a joint', turnJ: 'Turn it',
     space: 'Space', camera: 'View', home: 'Home pose', orbit: 'Drag to turn the view, scroll to zoom.', mouse: 'Mouse: pull any part of the robot. Drag beside it to turn the view.',
     stick: 'Stick', up: 'Up', down: 'Down', left: 'Left', right: 'Right', wl: 'Wrist left', wr: 'Wrist right', close: 'Let go of the joint', prev: 'Previous joint', next: 'Next joint', less: 'Turn back', more: 'Turn forward',
-    skip: 'Skip', great: 'Nice!',
+    or: 'or', skip: 'Skip', great: 'Nice!',
     coach: {
       drive: ['Get the robot moving', 'Hold W, steer with A and D. The arrows work too.', 'Drive and steer with the stick at the bottom left.'],
       arm: ['Move the gripper', 'Hold W, A, S or D. The gripper goes the way you see it on the screen.', 'The stick at the bottom left moves the gripper over the table.'],
       height: ['Now the height', 'Q lifts, E lowers.', 'The arrow buttons on the right lift and lower it.'],
       grip: ['Close the gripper', 'Space opens and closes it.', 'The big button on the right opens and closes it.'],
       fist: ['Close the hand', 'Space closes and opens the whole hand, the numbers bend single fingers.', 'The button on the right closes and opens the whole hand.'],
-      axes: ['Move the machine', 'Hold A or D, or W and S.', 'Use the stick at the bottom left.'],
+      axes: ['Move the machine', 'Hold {keys}.', 'Use the stick at the bottom left.'],
       drag: ['Or simply grab the robot', 'Pull any part of it with the mouse.', 'Pull any part of it with your finger.']
     }
   }
@@ -60,7 +61,7 @@ export class Controls {
       onMode: (m) => { this.build(); this.startCoach(); onMode && onMode(m); },
       onAction
     });
-    this.grab = new Grab(sim, { input: this.input, label: (i) => tr(sim.joints.list[i].label, lang), onHint: (h) => this.hint(h) });
+    this.grab = new Grab(sim, { input: this.input, label: (i) => tr(sim.joints.list[i].label, lang), onHint: (h) => this.hint(h), lang });
     this.root = el('div', 'ctl'); this.root.setAttribute('role', 'group'); this.root.setAttribute('aria-label', this.S.controls);
     this.tip = el('p', 'ctl-tip'); this.tip.hidden = true;
     this.bubble = el('div', 'ctl-coach'); this.bubble.hidden = true; this.bubble.setAttribute('role', 'status');
@@ -105,6 +106,8 @@ export class Controls {
     const { S, input } = this, mode = input.mode, J = this.sim.joints, gait = !!this.sim.meta.gait;
     this.root.textContent = '';
     const kind = mode.kind, omni = kind === 'drive' && this.sim.drive.holonomic, n = J.count;
+    // machines: the joint of each key pair (axes.js), and what the four WASD keys move together
+    const ax = mode.axes, slot = ax ? ax.slot : {}, flat = !!(ax && ax.plane.length), name = (i) => tr(J.list[i].label, this.lang);
     const kbd = (t) => `<kbd>${t}</kbd>`;
 
     if (input.modes.length > 1) {
@@ -124,18 +127,21 @@ export class Controls {
       for (const [code, cap, fn] of codes) { const b = fn ? this.tapBtn(code, 'key', cap, label, fn) : this.holdBtn(code, 'key', cap, label); b.tabIndex = -1; caps.append(b); }
       g.append(caps, el('span', 'ctl-lab', label)); return g;
     };
-    if (kind !== 'joints' && kind !== 'hand' && kind !== 'none') {
+    if (kind === 'drive' || kind === 'arm' || flat) {
       const g = el('div', 'ctl-wasd');
       for (const [c, t, l] of [['KeyW', 'W', S.up], ['KeyA', 'A', S.left], ['KeyS', 'S', S.down], ['KeyD', 'D', S.right]]) {
-        if (kind === 'axes' && n < 2 && /[WS]$/.test(c)) continue;
         const b = this.holdBtn(c, 'key key-' + t.toLowerCase(), t, l); b.tabIndex = -1; g.append(b);
       }
-      g.append(el('span', 'ctl-lab', kind === 'drive' ? S.move[gait ? 'walk' : 'drive'] : S.move[kind]));
+      g.append(el('span', 'ctl-lab', kind === 'drive' ? S.move[gait ? 'walk' : 'drive'] : flat ? tr(ax.tip.label, this.lang) : S.move[kind]));
       keys.append(g);
     }
     const list = el('div', 'ctl-list');
     if (kind === 'joints') list.append(item([['ArrowUp', '↑'], ['ArrowDown', '↓']], S.pickJ), item([['ArrowLeft', '←'], ['ArrowRight', '→']], S.turnJ));
-    if (kind === 'arm' || (kind === 'axes' && n > 2)) list.append(item([['KeyQ', 'Q'], ['KeyE', 'E']], kind === 'axes' ? tr(J.list[2].label, this.lang) : S.updown));
+    if (kind === 'arm') list.append(item([['KeyQ', 'Q'], ['KeyE', 'E']], S.updown));
+    if (slot.x >= 0) list.append(item([['KeyA', 'A'], ['KeyD', 'D']], name(slot.x)));
+    if (slot.y >= 0) list.append(item([['KeyW', 'W'], ['KeyS', 'S']], name(slot.y)));
+    if (slot.z >= 0) list.append(item([['KeyQ', 'Q'], ['KeyE', 'E']], name(slot.z)));
+    if (ax && !flat) list.classList.add('ctl-list-1');
     if (omni) list.append(item([['KeyQ', 'Q'], ['KeyE', 'E']], S.strafe));
     if (input.hasGrip) list.append(item([['Space', S.space, () => input.grip()]], kind === 'hand' ? S.fist : S.grip));
     if (kind === 'hand') list.append(item(mode.fingers.map((f, i) => ['Digit' + (i + 1), String(i + 1), () => input.finger(i)]), S.finger));
@@ -146,15 +152,21 @@ export class Controls {
 
     /* touch */
     const pad = el('div', 'ctl-pad');
-    if (['drive', 'arm', 'axes'].includes(kind)) pad.append(this.stick());
+    if (kind === 'drive' || kind === 'arm') pad.append(this.stick());
+    if (ax && (flat || slot.x >= 0 || slot.y >= 0)) {
+      const box = el('div', 'ctl-named'), what = flat ? [tr(ax.tip.label, this.lang)] : [['↔', slot.x], ['↕', slot.y]].filter((x) => x[1] >= 0).map(([a, i]) => a + ' ' + name(i));
+      box.append(...what.map((t) => el('span', 'ctl-cap', t)), this.stick(flat || slot.x >= 0, flat || slot.y >= 0)); pad.append(box);
+    }
     const btns = el('div', 'ctl-btns');
     if (kind === 'arm') {
       if (mode.ik.roll >= 0) btns.append(this.holdBtn('Comma', 'tb', ICON.ccw, S.wl), this.holdBtn('Period', 'tb', ICON.cw, S.wr));
       const col = el('div', 'tb-col'); col.append(this.holdBtn('KeyQ', 'tb', '▲', S.up), this.holdBtn('KeyE', 'tb', '▼', S.down));
       btns.append(col);
       if (input.hasGrip) btns.append(this.tapBtn(null, 'tb tb-main', ICON.grip + `<span>${S.grip}</span>`, null, () => input.grip()));
-    } else if (kind === 'axes' && n > 2) btns.append(this.holdBtn('KeyQ', 'tb', '▲', S.up), this.holdBtn('KeyE', 'tb', '▼', S.down));
-    else if (omni) btns.append(this.holdBtn('KeyQ', 'tb', '◀', S.strafe + ': ' + S.left), this.holdBtn('KeyE', 'tb', '▶', S.strafe + ': ' + S.right));
+    } else if (slot.z >= 0) {
+      const box = el('div', 'ctl-named ctl-named-r'), col = el('div', 'tb-col'), t = name(slot.z);
+      col.append(this.holdBtn('KeyQ', 'tb', '▲', t + ': ' + S.up), this.holdBtn('KeyE', 'tb', '▼', t + ': ' + S.down)); box.append(el('span', 'ctl-cap', t), col); btns.append(box); btns.classList.add('ctl-btns-1');
+    } else if (omni) btns.append(this.holdBtn('KeyQ', 'tb', '◀', S.strafe + ': ' + S.left), this.holdBtn('KeyE', 'tb', '▶', S.strafe + ': ' + S.right));
     else if (kind === 'hand') {
       const f = el('div', 'tb-row'); mode.fingers.forEach((x, i) => { const b = this.tapBtn(null, 'tb tb-text', '', null, () => input.finger(i)); b.textContent = tr(x.label, this.lang); f.append(b); });
       pad.classList.add('ctl-pad-wide');
@@ -173,13 +185,14 @@ export class Controls {
     this.caps = [...this.root.querySelectorAll('[data-code]')];
   }
 
-  stick() {
+  /** h, v: directions that do something; the knob stays on that line. */
+  stick(h = true, v = true) {
     const base = el('div', 'ctl-stick'), knob = el('i'); base.append(knob); base.setAttribute('role', 'img'); base.setAttribute('aria-label', this.S.stick);
-    for (const c of ['n', 'e', 's', 'w']) base.append(el('b', 'st-' + c));
+    for (const c of [...(v ? 'ns' : ''), ...(h ? 'ew' : '')]) base.append(el('b', 'st-' + c));
     let id = null; const s = this.input.stick;
     const put = (e) => {
       const r = base.getBoundingClientRect(), R = r.width * 0.36;
-      let x = (e.clientX - r.left - r.width / 2) / R, y = (e.clientY - r.top - r.height / 2) / R; const n = Math.hypot(x, y);
+      let x = (e.clientX - r.left - r.width / 2) / R, y = (e.clientY - r.top - r.height / 2) / R; if (!h) x = 0; if (!v) y = 0; const n = Math.hypot(x, y);
       if (n > 1) { x /= n; y /= n; }
       knob.style.transform = `translate(${x * R}px,${y * R}px)`;
       const curve = (v) => (Math.abs(v) < 0.12 ? 0 : Math.sign(v) * ((Math.abs(v) - 0.12) / 0.88) ** 1.4);    // fine near the centre
@@ -204,7 +217,7 @@ export class Controls {
     const { input, sim } = this, show = input.picked || input.mode.kind === 'joints';
     this.bar.hidden = !show; this.root.classList.toggle('has-joint', show); if (!show) return;
     const j = sim.joints.list[input.sel], v = sim.joints.target(input.sel);
-    const name = tr(j.label, this.lang), val = j.slide ? Math.round(v * 1000) + ' mm' : Math.round(v * 180 / Math.PI) + '°';
+    const name = tr(j.label, this.lang), val = valueText(j, v, this.lang);
     if (this.barT.textContent !== name) this.barT.textContent = name;
     if (this.barV.textContent !== val) this.barV.textContent = val;
   }
@@ -225,7 +238,9 @@ export class Controls {
   paintCoach(done) {
     const { step, S, bubble } = this; if (!step) return;
     bubble.textContent = ''; this.showBubble(true);
-    const [title, keys, touch] = S.coach[step.steps[step.k][0]];
+    const [title, text, touch] = S.coach[step.steps[step.k][0]], ax = this.input.mode.axes;
+    const pairs = ax ? (ax.plane.length ? [`W, A, S ${S.or} D`] : [['x', 'A', 'D'], ['y', 'W', 'S']].filter(([k]) => ax.slot[k] >= 0).map(([, a, b]) => `${a} ${S.or} ${b}`)) : [];
+    const keys = text.replace('{keys}', pairs.join(', '));
     const h = el('p', 'ctl-coach-h', done ? S.great : title), p = el('p', 'ctl-coach-p', this.touch ? touch : keys);
     const foot = el('div', 'ctl-coach-f'), dots = el('span', 'ctl-dots'); dots.setAttribute('aria-hidden', 'true');
     step.steps.forEach((_, i) => dots.append(el('i', i < step.k + (done ? 1 : 0) ? 'on' : '')));

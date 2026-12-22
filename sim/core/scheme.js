@@ -3,7 +3,7 @@
 //   drive   wheels or legs                      WASD go and turn, Q/E sideways (bases that can)
 //   arm     one per gripper (xle has two)       WASD move the gripper over the table, Q/E up/down, Space gripper
 //   hand    hands with fingers                  Space closes and opens the hand, 1–5 one finger
-//   axes    1–3 joints (lab devices, a head)    A/D, W/S, Q/E move one joint each
+//   axes    1–3 joints (lab devices, a head)    A/D, W/S, Q/E move one joint each, or WASD the point meta.tip (axes.js)
 //   joints  anything else                       ↑/↓ pick a joint, ←/→ move it
 
 /** Closed-hand poses by robot: [finger label, { joint: value }] in the order of keys 1–5 (checked in the browser). */

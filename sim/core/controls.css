@@ -19,6 +19,7 @@
 .ctl-wasd .ctl-lab{grid-column:1/-1;text-align:center;margin-top:2px}
 .ctl-lab{font-size:13px;color:var(--ink-2)}
 .ctl-list{display:grid;grid-template-columns:repeat(2,auto);gap:8px 20px}
+.ctl-list-1{grid-template-columns:auto}
 .ctl-item{display:flex;align-items:center;gap:8px}.ctl-caps{display:flex;gap:4px}
 .ctl-mouse{flex-basis:100%;margin:0;font-size:13px;color:var(--mute)}
 .ctl-pad{display:none;width:100%;align-items:flex-end;justify-content:space-between;gap:12px}
@@ -33,6 +34,10 @@
 .ctl .tb.down,.ctl .tb:active{background:var(--accent)}
 .ctl .tb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tb-col{display:grid;gap:8px}
+.ctl-named{display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:200px}.ctl-named-r{align-items:flex-end;text-align:right;max-width:150px}.ctl-named-r .tb-col{width:76px}
+.ctl-cap{padding:2px 8px;background:rgba(255,255,255,.86);border-radius:6px;font-size:13px;line-height:1.3;color:var(--ink-2)}
+.ctl-named .ctl-stick,.ctl-named .tb-col{margin-top:4px}
+.ctl .ctl-btns-1{display:block}
 .ctl .tb-main{background:var(--ink);border-color:var(--ink);color:#fff;font-size:13px;font-weight:500;align-content:center;gap:4px;padding:8px 4px}
 .ctl-pad-wide .ctl-btns{display:flex;flex-direction:column;align-items:flex-end;width:100%}
 .ctl-pad-wide .tb-main{min-width:132px;min-height:64px}
