@@ -63,7 +63,7 @@ const S = {
     total: 'Total incl. VAT and shipping', goods: 'goods', eta: 'Delivery', days: 'days', slowest: 'set by the slowest line',
     build: 'Build time (estimate)', print: 'print', work: 'work', h: 'h', est: 'estimate', perPiece: '/ pc',
     qty: 'pcs', ordered: 'I’ve ordered this', open: 'Open at supplier', alt: 'Other sources', notRec: 'not recommended',
-    ship: 'Shipping', vat: { eu_oss: 'price incl. VAT (DE 19 %), up to +1.7 % with OSS', cz: 'price incl. 21 % VAT', cz_nonvat: 'final price (not a VAT payer)', cn_ioss: 'VAT via IOSS, 3 € duty per line', non_eu: 'non-EU import: VAT and 3 € duty per line', per_vendor: 'VAT depends on the vendor', none: '' },
+    ship: 'Shipping', vat: { eu_oss: 'price incl. VAT (DE 19 %), up to +1.7 % with OSS', cz: 'price incl. 21 % VAT', cz_nonvat: 'final price (not a VAT payer)', cn_ioss: 'VAT via IOSS, €3 duty per line', non_eu: 'non-EU import: VAT and €3 duty per line', per_vendor: 'VAT depends on the vendor', none: '' },
     landed: 'Landed', subtotal: 'Goods', status: { verified: 'verified', carried: 'copied from source', unverified: 'unverified', estimate: 'estimate' },
     joint: 'Joint', code: 'Code', volt: 'Voltage', ratio: 'Gear ratio', follower_12v: 'Follower 12 V', follower_74v: 'Follower 7.4 V', leader: 'Leader 7.4 V',
     jn: { shoulder_pan: 'base', shoulder_lift: 'shoulder', elbow_flex: 'elbow', wrist_flex: 'wrist', wrist_roll: 'wrist roll', gripper: 'gripper' },
@@ -94,7 +94,7 @@ const S = {
       noEligible: 'No kit we could recommend right now for this configuration (sold out, business only or not verified). Buy the parts from the plan below.',
       missing: 'You still need to buy', nothingMissing: 'Per the kit contents you need nothing else.', alsoCheck: 'Check', toPlan: 'in the plan',
       others: (n) => `All kits for this configuration (${n})`, open: 'Open at seller', landed: 'Landed in CZ', withMissing: 'including what is missing',
-      basis: { eu_oss: 'price incl. VAT, up to +1.7 % with OSS, shipping estimated', domestic: 'price incl. VAT, shipping estimated', ioss: 'VAT via IOSS, 3 € duty per line', import_vat: 'over 150 €: import VAT, duty and a clearance fee' },
+      basis: { eu_oss: 'price incl. VAT, up to +1.7 % with OSS, shipping estimated', domestic: 'price incl. VAT, shipping estimated', ioss: 'VAT via IOSS, €3 duty per line', import_vat: 'over €150: import VAT, duty and a clearance fee' },
       blockers: { not_verified: 'price and contents not re-checked', variant_mismatch: 'wrong servo mix', out_of_stock: 'sold out', business_only: 'business customers only', no_cz_shipping: 'does not ship to CZ' },
       shipsCz: { yes: '', unverified: 'Check delivery to CZ in the cart.', no: 'Does not ship to CZ.' }, assembled: { yes: 'assembled', no: 'to assemble', unknown: 'assembly not stated' },
       when: 'The parts plan below is for picking your own suppliers, other variants (e.g. another material, or 12 V for the follower only) and when kits are sold out.',
@@ -107,9 +107,12 @@ const S = {
 
 const nf = new Intl.NumberFormat(L === 'en' ? 'en-GB' : 'cs-CZ', { maximumFractionDigits: 2, minimumFractionDigits: 0 });
 const nf2 = new Intl.NumberFormat(L === 'en' ? 'en-GB' : 'cs-CZ', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
-const eur = (x) => `${nf2.format(x)} €`;
+const eur = (x) => L === 'en' ? `€${nf2.format(x)}` : `${nf2.format(x)} €`;
 const rng = (r, unit = '') => (r[0] === r[1] ? `${nf.format(r[0])}${unit}` : `${nf.format(r[0])}–${nf.format(r[1])}${unit}`);
-const date = (iso) => { const [y, m, d] = iso.split('-'); return `${d}.${m}.${y}`; };
+// euros: '369–390 €' in Czech, '€369–390' in English
+const rngE = (r) => L === 'en' ? '€' + rng(r) : rng(r, ' €');
+// '18.12.2026' in Czech, '18 Dec 2026' in English
+const date = (iso) => { if (L === 'en') return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); const [y, m, d] = iso.split('-'); return `${d}.${m}.${y}`; };
 const pick = (o, k) => (L === 'cs' && o[k + '_cs']) || o[k];
 const CZK = L === 'en' ? ' CZK' : ' Kč';
 const money = (price, cur) => cur === 'CZK' ? `${nf.format(price)}${CZK}` : cur === 'EUR' ? eur(price) : `${nf.format(price)} ${cur}`;
@@ -163,7 +166,7 @@ function renderSummary(p) {
   $('plan-stamp').title = (L === 'en' ? 'Oldest check in this plan; newest ' : 'Nejstarší ověření v tomto plánu; nejnovější ') + date(p.checked.newest);
   const b = p.build_time;
   $('plan-sum').innerHTML = `<dl class="plan-kpi">
-<div class="k-main"><dt>${S.total}</dt><dd><b data-testid="plan-total-eur">${rng(p.totals.landed_eur, ' €')}</b><span>≈ ${rng(p.totals.landed_czk, CZK)}</span></dd></div>
+<div class="k-main"><dt>${S.total}</dt><dd><b data-testid="plan-total-eur">${rngE(p.totals.landed_eur)}</b><span>≈ ${rng(p.totals.landed_czk, CZK)}</span></dd></div>
 <div><dt>${S.eta}</dt><dd><b>${rng(p.eta_days)} ${S.days}</b><span>${S.slowest}</span></dd></div>
 <div><dt>${S.build}</dt><dd><b>${b.print_hours[1] ? `${S.print} ${rng(b.print_hours)} ${S.h} · ` : ''}${S.work} ${rng(b.work_hours)} ${S.h}</b><span>${S.est} · <a href="${guideUrl()}" data-testid="plan-guide-link"${extGuide() ? ' rel="noopener"' : ''}>${extGuide() ? esc(data.build_time.guide_label || S.guide) : S.guide}</a></span></dd></div>
 </dl>
@@ -235,7 +238,7 @@ const lineMore = (l) => {
 function line(l, gi) {
   const k = `${current.robot}|${l.component}|${l.source}`;
   const id = `ord-${gi}-${l.component.replace(/[^a-z0-9]/gi, '-')}`;
-  const price = l.range_eur ? `${rng(l.range_eur, ' €')} <span class="muted">(${S.est})</span>`
+  const price = l.range_eur ? `${rngE(l.range_eur)} <span class="muted">(${S.est})</span>`
     : l.price == null ? eur(l.subtotal_eur)
     : `${money(l.price, l.currency)}${l.per > 1 ? ` / ${l.per} ${S.qty}` : ` ${S.perPiece}`} · <b>${eur(l.subtotal_eur)}</b>`;
   const qty = l.per > 1 ? `${l.qty} ${S.qty} <span class="muted">(${l.packs}× ${l.per})</span>` : `${l.qty} ${S.qty}`;
@@ -255,10 +258,10 @@ function renderGroups(p) {
   const groups = p.groups.filter((g) => g.supplier !== 'none');
   $('plan-groups').innerHTML = groups.map((g, gi) => `<section class="plan-grp" aria-labelledby="g-${gi}">
 <header><h3 id="g-${gi}">${esc(pick(g, 'name'))}${g.country && g.country !== '—' && !String(pick(g, 'name')).endsWith(' ' + g.country) ? ` <span class="muted">${esc(g.country)}</span>` : ''}</h3>
-<dl class="pg-meta"><div><dt>${S.subtotal}</dt><dd>${rng(g.goods_eur.map((x) => Math.round(x * 100) / 100), ' €')}</dd></div>
-<div><dt>${S.ship}</dt><dd>${rng(g.shipping_eur, ' €')} <span class="muted">(${S.status[g.shipping_status] || S.est})</span></dd></div>
+<dl class="pg-meta"><div><dt>${S.subtotal}</dt><dd>${rngE(g.goods_eur.map((x) => Math.round(x * 100) / 100))}</dd></div>
+<div><dt>${S.ship}</dt><dd>${rngE(g.shipping_eur)} <span class="muted">(${S.status[g.shipping_status] || S.est})</span></dd></div>
 ${g.eta_days[1] ? `<div><dt>${S.eta}</dt><dd>${rng(g.eta_days)} ${S.days}</dd></div>` : ''}
-<div class="pg-tot"><dt>${S.landed}</dt><dd><b>${rng([Math.floor(g.landed_eur[0]), Math.ceil(g.landed_eur[1])], ' €')}</b></dd></div></dl>
+<div class="pg-tot"><dt>${S.landed}</dt><dd><b>${rngE([Math.floor(g.landed_eur[0]), Math.ceil(g.landed_eur[1])])}</b></dd></div></dl>
 ${S.vat[g.vat] ? `<p class="pg-vat">${esc(S.vat[g.vat])}</p>` : ''}
 ${g.services ? `<p class="pg-vat">${S.service}: ${g.services.map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>`).join(' · ')}</p>` : ''}
 </header>
@@ -266,7 +269,7 @@ ${g.services ? `<p class="pg-vat">${S.service}: ${g.services.map((s) => `<a href
   const alts = p.alternatives || (p.alternative ? [p.alternative] : []);
   $('plan-alt').innerHTML = alts.length ? `<h3>${S.altsH}</h3>` + alts.map((a) => `<aside class="plan-altbox" data-testid="plan-alt"><b>${esc(pick(a, 'name'))}</b><p>${esc(pick(a, 'note'))}</p>
 <p>${S.from} ${money(a.price, a.currency)}${a.currency !== 'EUR' ? ` (≈ ${eur(a.price_eur)})` : ''} ${badge(a.status, a.checked)}${a.stock ? ` · ${S.backorder}: ${esc(stock(a.stock, a.checked))}` : ''} · <a href="${esc(a.url)}" rel="noopener">${esc(a.label)}</a></p>
-${a.landed ? `<p><b>${a.landed.note ? S.landedEst : S.landedEu}: ${rng(a.landed.eur, ' €')}</b>${a.landed.note ? ` · ${esc(pick(a.landed, 'note'))}` : ''}</p>` : ''}
+${a.landed ? `<p><b>${a.landed.note ? S.landedEst : S.landedEu}: ${rngE(a.landed.eur)}</b>${a.landed.note ? ` · ${esc(pick(a.landed, 'note'))}` : ''}</p>` : ''}
 ${a.still_needed.length ? `<p>${S.stillNeeded}:</p><ul>${(L === 'cs' ? a.still_needed_cs : a.still_needed).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
 ${a.contents_source ? `<p class="plan-src">${S.contents} <a href="${esc(a.contents_source.url)}" rel="noopener">${esc(a.contents_source.label)}</a> (${S.checkedOn} ${date(a.contents_source.checked)})</p>` : ''}</aside>`).join('') : '';
 }
@@ -280,7 +283,7 @@ function renderKits(p) {
   const K = S.kits, r = p.kits.recommendation, kits = p.kits.kits;
   const best = kits.find((k) => k.id === p.kits.best);
   const partsShops = p.groups.filter((g) => g.supplier !== 'none' && g.supplier !== 'self_print').length;
-  const E = (x) => rng(x, ' €');
+  const E = rngE;
   let rec;
   if (r.choice === 'kit') rec = `<b>${esc(K.recKit(pick(best, 'name')))}</b> ${esc(K.recKitWhy(E(best.total_eur), E(r.parts_eur)))}`;
   else if (r.reason === 'parts_cheaper') rec = `<b>${esc(K.recParts(p.print === 'self'))}</b> ${esc(K.recPartsWhy(E(r.parts_eur), E(best.total_eur), pick(best, 'name')))}`;

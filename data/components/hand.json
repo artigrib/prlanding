@@ -98,7 +98,7 @@
    "material": "PLA + TPU (finger tips)",
    "status": "estimate",
    "stl_url": "https://github.com/pollen-robotics/AmazingHand",
-   "note": "Grams are our estimate; the BOM counts printed parts at 15 €.",
+   "note": "Grams are our estimate; the BOM counts printed parts at €15.",
    "note_cs": "Gramáž je náš odhad; BOM počítá tištěné díly za 15 €."
   },
   "service": {

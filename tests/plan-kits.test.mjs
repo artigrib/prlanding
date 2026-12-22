@@ -133,7 +133,7 @@ test('kit page line: ready-made pair kits from the cheapest eligible landed pric
   const html = fs.readFileSync(new URL('../sada/so101/index.html', import.meta.url), 'utf8');
   assert.match(html, new RegExp(`hotové sady od ${kitsFromEur(live, ['pair_74v', 'pair'])} € za pár`));
   assert.match(html, /id="plan-cta" href="\.\.\/\.\.\/plan\/so101\/"/);
-  assert.match(fs.readFileSync(new URL('../en/kit/so101/index.html', import.meta.url), 'utf8'), /ready-made kits from \d+ € for a pair/);
+  assert.match(fs.readFileSync(new URL('../en/kit/so101/index.html', import.meta.url), 'utf8'), /ready-made kits from €\d+ for a pair/);
 });
 
 test('check_part_variant on kit listings: whole servo mix and follower voltage', () => {
