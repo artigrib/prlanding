@@ -7,6 +7,7 @@ Usage:
 use it while writing the joint rules. Without it the converter writes into --out (default sim/models/<id>/):
   robot.xml        MJCF: one body per link, hinge/slide joints, position actuators from servos.json, floor, keyframe
   meshes/*.msh     one mesh per link and material, simplified to the link's face budget
+  visual.glb       the same meshes in full detail, only for drawing (see write_visual); needs node (npx gltfpack)
   meta.json        the engine contract (docs/pipeline/sim-models.md), labels and groups from the rules
   NOTICE.txt       source, authors, licence, what was changed; LICENSE copied from the source if the rules name it
 
@@ -27,6 +28,7 @@ import os
 import re
 import shutil
 import struct
+import subprocess
 import sys
 import tempfile
 import zipfile
@@ -871,6 +873,123 @@ def write_msh(path, V, F):
         f.write(F.tobytes())
 
 
+# ---------------------------------------------------------------- what the page draws
+
+# The .msh meshes are a physics budget (a few thousand faces per link) and look crumpled when drawn. visual.glb holds
+# the same meshes, by the same names and in the same frames, from the full CAD: normals computed before simplification
+# (CREASE keeps CAD edges sharp), then simplified only as far as VIS_ERRORS of the mesh size allow, and packed with
+# meshopt. meta.render.visual points to it, the engine draws it in place of the .msh meshes.
+CREASE = 0.6                 # rad, as creasedGeometry() in sim/core/geometry.js
+VIS_TOL, VIS_ANG = 0.1, 0.25  # tessellation of STEP/FreeCAD shapes for drawing (CAD units, rad)
+VIS_ERRORS = (0.001, 0.002, 0.004)   # allowed deviation, share of the mesh size: the first that fits VIS_BYTES
+VIS_BYTES = 900_000           # wanted download size of visual.glb (hard limit: tests/sim-visual.test.mjs)
+VIS_FACES = 160_000           # target of the quadric decimation when the error steps are not enough
+VIS_RATIO = 0.02              # lower bound of the kept triangles: the error decides, not the ratio
+GLTFPACK = 'gltfpack@0.25.0'
+
+
+def corner_normals(V, F, crease=CREASE):
+    """Normal of every face corner: area-weighted over the faces around the vertex within `crease` of this face."""
+    n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+    unit = n / np.maximum(np.linalg.norm(n, axis=1), 1e-30)[:, None]
+    corner_v = F.reshape(-1)
+    order = np.argsort(corner_v, kind='stable')
+    face = order // 3                                       # incident faces, grouped by vertex
+    deg = np.bincount(corner_v, minlength=len(V))
+    start = np.concatenate([[0], np.cumsum(deg)])
+    out = np.zeros((len(corner_v), 3))
+    k = deg[corner_v]                                       # neighbours of each corner
+    ends = np.cumsum(k)
+    lo = 0
+    while lo < len(k):                                      # corner x incident-face pairs, in chunks
+        hi = max(lo + 1, int(np.searchsorted(ends, (ends[lo - 1] if lo else 0) + 4_000_000, 'right')))
+        c = np.repeat(np.arange(lo, hi), k[lo:hi])
+        first = np.repeat(ends[lo:hi] - k[lo:hi], k[lo:hi])
+        g = face[start[corner_v[c]] + np.arange(len(c)) + (ends[lo - 1] if lo else 0) - first]
+        ok = np.einsum('ij,ij->i', unit[g], unit[c // 3]) >= math.cos(crease)
+        for a in range(3):
+            out[lo:hi, a] = np.bincount(c[ok] - lo, weights=n[g[ok], a], minlength=hi - lo)
+        lo = hi
+    ln = np.linalg.norm(out, axis=1)
+    bad = ln < 1e-30
+    out[bad] = unit[np.nonzero(bad)[0] // 3]
+    return out / np.maximum(np.linalg.norm(out, axis=1), 1e-30)[:, None]
+
+
+def write_glb(path, meshes):
+    """Plain GLB: one node per {name: (V, F)} with positions and creased normals."""
+    chunks, views, acc, gm, nodes, at = [], [], [], [], [], 0
+
+    def add(a, target):
+        nonlocal at
+        b = a.tobytes()
+        b += b'\0' * (-len(b) % 4)
+        views.append({'buffer': 0, 'byteOffset': at, 'byteLength': len(b), 'target': target})
+        chunks.append(b)
+        at += len(b)
+        return len(views) - 1
+    for name, (V, F) in meshes.items():
+        N = corner_normals(V, F)
+        key = np.c_[F.reshape(-1), np.round(N * 1000).astype(np.int64)]
+        _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
+        P = np.asarray(V[F.reshape(-1)[first]], '<f4')
+        Q = np.asarray(N[first], '<f4')
+        i = len(acc)
+        acc += [{'bufferView': add(P, 34962), 'componentType': 5126, 'count': len(P), 'type': 'VEC3',
+                 'min': P.min(0).tolist(), 'max': P.max(0).tolist()},
+                {'bufferView': add(Q, 34962), 'componentType': 5126, 'count': len(Q), 'type': 'VEC3'},
+                {'bufferView': add(np.asarray(inv.reshape(-1), '<u4'), 34963), 'componentType': 5125, 'count': len(F) * 3, 'type': 'SCALAR'}]
+        gm.append({'name': name, 'primitives': [{'attributes': {'POSITION': i, 'NORMAL': i + 1}, 'indices': i + 2}]})
+        nodes.append({'name': name, 'mesh': len(gm) - 1})
+    doc = {'asset': {'version': '2.0', 'generator': 'cad2mjcf.py'}, 'scene': 0, 'scenes': [{'nodes': list(range(len(nodes)))}],
+           'nodes': nodes, 'meshes': gm, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': at}]}
+    j = json.dumps(doc).encode()
+    j += b' ' * (-len(j) % 4)
+    with open(path, 'wb') as f:
+        f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(j) + at))
+        f.write(struct.pack('<I4s', len(j), b'JSON') + j)
+        f.write(struct.pack('<I4s', at, b'BIN\0'))
+        for c in chunks:
+            f.write(c)
+
+
+def write_visual(out, meshes, want=VIS_BYTES):
+    """visual.glb from {mesh name: (V, F)} in full detail. A file over `want` bytes (a phone downloads it) is packed
+    again with a larger error; if thousands of small holes and bearings still keep it large, once more after quadric
+    decimation, which may close them. The first file that fits wins, else the smallest."""
+    best = None
+    with tempfile.TemporaryDirectory(prefix='cad2mjcf-') as tmp:
+        raw, packed = os.path.join(tmp, 'raw.glb'), os.path.join(tmp, 'packed.glb')
+
+        def pack(errors):
+            nonlocal best
+            for e in errors:
+                subprocess.run(['npx', '-y', GLTFPACK, '-i', raw, '-o', packed, '-kn', '-cc', '-vp', '14', '-vn', '8', '-sp',
+                                '-si', str(VIS_RATIO), '-se', str(e)], check=True, stdout=subprocess.DEVNULL)
+                with open(packed, 'rb') as f:
+                    b = f.read()
+                if best is None or len(b) < len(best):
+                    best = b
+                if len(b) <= want:
+                    return True
+            return False
+        write_glb(raw, meshes)
+        if not pack(VIS_ERRORS):
+            import fast_simplification
+            total, small = sum(len(F) for _, F in meshes.values()), {}
+            for name, (V, F) in meshes.items():
+                t = max(1500, int(VIS_FACES * len(F) / total))
+                if len(F) > t:
+                    lo, k = V.min(0), float(np.ptp(V, 0).max())
+                    V2, F2 = fast_simplification.simplify(((V - lo) / k).astype(np.float32), F.astype(np.int32), 1 - t / len(F), agg=3)
+                    V, F = weld(np.asarray(V2, float) * k + lo, np.asarray(F2, np.int64), 1e-6)
+                small[name] = (V, F)
+            write_glb(raw, small)
+            pack(VIS_ERRORS[:2])
+    with open(os.path.join(out, 'visual.glb'), 'wb') as f:
+        f.write(best)
+
+
 # ---------------------------------------------------------------- model
 
 def fmt(x, nd=7):
@@ -897,9 +1016,10 @@ def servo_of(j, presets):
     return base
 
 
-def build(rules, parts, out, presets=None, inertials=None):
+def build(rules, parts, out, presets=None, inertials=None, visual=None):
     """Write robot.xml, meshes, meta.json and NOTICE.txt for the assigned parts. Returns a summary dict.
-    inertials: link -> (mass, com, inertia about com) in CAD coordinates (the author's values) instead of estimates."""
+    inertials: link -> (mass, com, inertia about com) in CAD coordinates (the author's values) instead of estimates.
+    visual: None (no visual.glb), or the assigned parts to draw (`parts` itself, or the same parts tessellated finer)."""
     if presets is None:
         with open(SERVOS) as f:
             presets = json.load(f)
@@ -947,6 +1067,9 @@ def build(rules, parts, out, presets=None, inertials=None):
         origin = np.array([(rootv[:, 0].min() + rootv[:, 0].max()) / 2, (rootv[:, 1].min() + rootv[:, 1].max()) / 2, allv[:, 2].min()])
     for p in parts:
         p.V = p.V - origin
+    if visual is not None and visual is not parts:
+        for p in visual:
+            p.V = to_model(p.V) - origin
 
     # joint anchors: CAD point -> model coordinates
     anchor = {root: np.zeros(3)}
@@ -970,6 +1093,23 @@ def build(rules, parts, out, presets=None, inertials=None):
         if f.endswith('.msh'):
             os.remove(os.path.join(out, 'meshes', f))
     geoms = {l: [] for l in links}
+    nocol = rules.get('nocollide', {})
+
+    def by_material(ps):
+        out = {}
+        for k, p in enumerate(ps):
+            if isinstance(nocol, list) and p.role == 'both' and any(matches(x, p) for x in nocol):
+                p.role = 'visual'
+            # collision-only pieces stay separate geoms (MuJoCo collides a mesh as its convex hull)
+            out.setdefault((p.material, p.role, k if p.role == 'collision' else 0), []).append(p)
+        return out
+
+    def merged(ps, l):
+        V = np.concatenate([p.V for p in ps]) - anchor[l]
+        off = np.cumsum([0] + [len(p.V) for p in ps[:-1]])
+        return weld(V, np.concatenate([p.F + o for p, o in zip(ps, off)]), 1e-6)
+
+    drawn = {}
     inertial, summary = {}, {'links': {}, 'faces': 0, 'mass': 0.0}
     for l in links:
         mine = [p for p in parts if p.link == l]
@@ -999,29 +1139,25 @@ def build(rules, parts, out, presets=None, inertials=None):
         I = I + np.eye(3) * 1e-9
         inertial[l] = (m_tot, com - anchor[l], I)
         total = sum(len(p.F) for p in mine) or 1
-        by_mat = {}
-        nocol = rules.get('nocollide', {})
-        for k, p in enumerate(mine):
-            if isinstance(nocol, list) and p.role == 'both' and any(matches(x, p) for x in nocol):
-                p.role = 'visual'
-            # collision-only pieces stay separate geoms (MuJoCo collides a mesh as its convex hull)
-            by_mat.setdefault((p.material, p.role, k if p.role == 'collision' else 0), []).append(p)
-        for (mat, role, k), ps in sorted(by_mat.items()):
+        fine = by_material([p for p in visual if p.link == l]) if visual is not None and visual is not parts else None
+        for (mat, role, k), ps in sorted(by_material(mine).items()):
             nf = sum(len(p.F) for p in ps)
-            V = np.concatenate([p.V for p in ps]) - anchor[l]
-            off = np.cumsum([0] + [len(p.V) for p in ps[:-1]])
-            F = np.concatenate([p.F + o for p, o in zip(ps, off)])
-            V, F = weld(V, F, 1e-6)
+            V, F = full = merged(ps, l)
             V, F = simplify(V, F, max(200, int(budgets[l] * nf / total)))
             if len(F) < 4:
                 continue
             ext = np.ptp(V, 0)
             name = f'{l}_{mat}' + {'both': '', 'visual': '_visual', 'collision': f'_collision{k}'}[role]
             write_msh(os.path.join(out, 'meshes', name + '.msh'), V, F)
+            if visual is not None and role != 'collision':
+                drawn[name] = merged(fine[(mat, role, k)], l) if fine else full
             geoms[l].append((name, mat, role != 'visual' and bool(ext.min() > 0.0015), role != 'collision'))
             summary['faces'] += len(F)
         summary['links'][l] = {'parts': len(mine), 'mass_kg': round(m_tot, 4)}
         summary['mass'] += m_tot
+
+    if drawn:
+        write_visual(out, drawn)
 
     # MJCF
     for j in joints:
@@ -1253,6 +1389,8 @@ def build(rules, parts, out, presets=None, inertials=None):
         meta['view'] = rules['view']        # may carry "follow": "<body>" for mobile robots
     render = {'materials': {'print': rules.get('colour', PRINT_COLOUR)}} if 'print' in used else {}
     render.update(rules.get('render', {}))
+    if drawn:
+        render['visual'] = 'visual.glb'
     if render:
         meta['render'] = render
     if rules.get('gait'):
@@ -1275,7 +1413,7 @@ def build(rules, parts, out, presets=None, inertials=None):
                    + ', '.join(q['name'] for q in rules['primitives']) + '.']
     notice += ['', 'Changes: converted from the authors\' CAD (' + ', '.join(
         (e if isinstance(e, str) else e.get('member') or e.get('file') or e.get('assembly')) for e in (src.get('files') or [src['urdf']])) + ') by tools/robots-cad/cad2mjcf.py',
-               f'with tools/robots-cad/{rid}-joints.json: tessellated, simplified, parts grouped into links with joints',
+               f'with tools/robots-cad/{rid}-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints',
                'and actuators, masses and inertias estimated from volumes, recoloured' + (', ' + src['changes'] if src.get('changes') else '') + '.',
                f'Modified {src.get("modified", "")} by printedrobotics.cz. This derivative is shared under the same licence, {src["license"]}.']
     with open(os.path.join(out, 'NOTICE.txt'), 'w') as f:
@@ -1284,7 +1422,7 @@ def build(rules, parts, out, presets=None, inertials=None):
     return summary
 
 
-def build_mjcf(rules, src, out):
+def build_mjcf(rules, src, out, visual=False):
     """source.mjcf: the authors' own MJCF, exported from their CAD (e.g. onshape-to-robot), kept as it is
     (closed linkages, ball joints, equality constraints the converter does not model) with its meshes simplified
     to .msh, parts in rules.drop left out, a floor added and the model placed by rules.place
@@ -1335,7 +1473,11 @@ def build_mjcf(rules, src, out):
     os.makedirs(os.path.join(out, 'meshes'), exist_ok=True)
     for f in os.listdir(os.path.join(out, 'meshes')):
         os.remove(os.path.join(out, 'meshes', f))
-    dropped, files, faces = set(), {'robot.xml': 'robot.xml'}, 0
+    dropped, files, faces, drawn = set(), {'robot.xml': 'robot.xml'}, 0, {}
+    # meshes some geom draws: the rest (collision copies) stay out of visual.glb
+    group_of = {d.get('class'): g.get('group') for d in root.iter('default') for g in d.findall('geom') if g.get('group')}
+    shown = {g.get('mesh') for g in root.iter('geom') if g.get('mesh')
+             and int(g.get('group') or group_of.get(g.get('class')) or 0) <= 2}
     for asset in root.findall('asset'):
         for mesh in list(asset.findall('mesh')):
             name = mesh.get('name') or os.path.splitext(os.path.basename(mesh.get('file')))[0]
@@ -1346,6 +1488,8 @@ def build_mjcf(rules, src, out):
             V, F = read_stl(os.path.join(meshdir, mesh.get('file')))
             sc = np.array([float(x) for x in mesh.get('scale').split()]) if mesh.get('scale') else dscale
             V, F = weld(V * sc, F, 1e-7)
+            if visual and name in shown:
+                drawn[name] = (V, F)
             V, F = simplify(V, F, budget)
             fn = re.sub(r'[^A-Za-z0-9_.-]+', '_', name)[:60] + '.msh'
             write_msh(os.path.join(out, 'meshes', fn), V, F)
@@ -1397,6 +1541,9 @@ def build_mjcf(rules, src, out):
     for k in ('groups', 'view', 'render', 'gait', 'tasks'):
         if rules.get(k):
             meta[k] = rules[k]
+    if drawn:
+        write_visual(out, drawn)
+        meta['render'] = dict(meta.get('render', {}), visual='visual.glb')
     meta['source'] = {'cad': srcd['url'], 'authors': srcd['authors'], 'license': srcd['license'], 'notice': 'NOTICE.txt',
                       'joints': f'tools/robots-cad/{rid}-joints.json'}
     with open(os.path.join(out, 'meta.json'), 'w') as f:
@@ -1408,7 +1555,7 @@ def build_mjcf(rules, src, out):
               f'Licence: {srcd["license"]}' + (f' ({srcd["license_url"]})' if srcd.get('license_url') else ''), '']
     notice += srcd.get('notice', [])
     notice += ['', f'Changes: the authors\' MJCF ({", ".join(paths_rel)}) taken over by tools/robots-cad/cad2mjcf.py with',
-               f'tools/robots-cad/{rid}-joints.json: meshes simplified and converted to .msh'
+               f'tools/robots-cad/{rid}-joints.json: meshes simplified and converted to .msh (visual.glb: in full detail, for drawing)'
                + (', left out: ' + ', '.join(sorted(dropped)) if dropped else '') + ', floor added, model placed'
                + (', ' + srcd['changes'] if srcd.get('changes') else '') + '.',
                f'Modified {srcd.get("modified", "")} by printedrobotics.cz. This derivative is shared under the same licence, {srcd["license"]}.']
@@ -1433,6 +1580,7 @@ def main(argv=None):
     ap.add_argument('--inspect', action='store_true', help='list parts, materials, links and boxes; write nothing')
     ap.add_argument('--tol', type=float)
     ap.add_argument('--ang', type=float)
+    ap.add_argument('--no-visual', action='store_true', help='skip visual.glb (no node, or a quick look at the physics)')
     a = ap.parse_args(argv)
     with open(a.rules) as f:
         rules = json.load(f)
@@ -1440,7 +1588,7 @@ def main(argv=None):
         inertials = None
         if rules['source'].get('mjcf'):
             out = a.out or os.path.join(REPO, 'sim', 'models', rules['id'])
-            print(json.dumps(build_mjcf(rules, a.src, out)))
+            print(json.dumps(build_mjcf(rules, a.src, out, not a.no_visual)))
             lic = rules['source'].get('license_file')
             if lic:
                 shutil.copyfile(os.path.join(a.src, lic), os.path.join(out, 'LICENSE'))
@@ -1467,8 +1615,14 @@ def main(argv=None):
             print(inspect(parts))
             return 0
         parts = assign(rules, parts)
+        visual = None if a.no_visual else parts
+        if visual and any(re.search(r'\.(step|stp|fcstd)$', str(e if isinstance(e, str) else e.get('member') or e.get('file') or e.get('assembly')), re.I)
+                          for e in rules['source'].get('files', [])):      # B-rep sources: tessellate finer for drawing
+            m = rules.get('mesh', {})
+            visual = assign(rules, load_parts(rules, a.src, min(VIS_TOL, m.get('tol', 0.2)), min(VIS_ANG, m.get('ang', 0.4)))
+                            + primitive_parts(rules))
         out = a.out or os.path.join(REPO, 'sim', 'models', rules['id'])
-        print(json.dumps(build(rules, parts, out, inertials=inertials)))
+        print(json.dumps(build(rules, parts, out, inertials=inertials, visual=visual)))
         lic = rules['source'].get('license_file')
         if lic:
             shutil.copyfile(os.path.join(a.src, lic), os.path.join(out, 'LICENSE'))

@@ -49,6 +49,8 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
         if (err) { await page.close(); continue; }
         const st = await page.evaluate(() => window.__sim.state());
         ok(st.geoms > 0, `${id} ${lang}: ${st.geoms} geoms drawn`);
+        const visual = JSON.parse(fs.readFileSync(path.join(ROOT, `sim/models/${id}/meta.json`), 'utf8')).render?.visual;
+        ok(!visual || st.detailed === st.geoms, `${id} ${lang}: detailed meshes drawn, not the physics ones (${visual ? st.detailed : 'none'})`);
         ok((await page.locator('.jrow').count()) === st.joints.length, `${id} ${lang}: one slider per joint (${st.joints.length})`);
         ok(await page.evaluate((l) => document.documentElement.lang === l && !!document.querySelector('#kit[href*="' + (l === 'en' ? 'en/kit/' : 'sada/') + '"]'), lang), `${id} ${lang}: page language and kit link`);
         if (lang === 'en') { await page.close(); continue; }

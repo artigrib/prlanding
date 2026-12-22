@@ -13,10 +13,12 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function no(r) { return (r.idx < 9 ? '0' : '') + (r.idx + 1); }
   function src(r, color) { return r.render ? ROOT + 'img/' + r.id + '_' + (color || 'white') + '.jpg' : (r.photo || ''); }
-  function tile(r, color, extra, eager) {
+  function tile(r, color, extra, eager, sizes) {
     var s = src(r, color);
     var fb = r.render && color && color !== 'white' ? ' onerror="this.onerror=null;this.src=\'' + ROOT + 'img/' + r.id + '_white.jpg\'"' : '';
-    var inner = s ? '<img src="' + s + '" alt="' + esc(r.alt) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' width="1200" height="900"' + fb + '>'
+    // white renders have a 600 px copy in img/s/ (tools/thumbs.mjs; tools/build.mjs fails without it) for phones and card grids
+    var set = r.render && !eager && (!color || color === 'white') ? ' srcset="' + ROOT + 'img/s/' + r.id + '_white.jpg 600w, ' + s + ' 1200w" sizes="' + (sizes || '(max-width:860px) 82vw, 33vw') + '"' : '';
+    var inner = s ? '<img src="' + s + '"' + set + ' alt="' + esc(r.alt) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' width="1200" height="900"' + fb + '>'
       : '<div class="ph"><b>' + esc(r.name) + '</b><span class="mono-s">Vizualizace se připravuje</span></div>';
     return '<div class="tile">' + (extra || '') + inner + '</div>';
   }
@@ -181,7 +183,7 @@
       var list = R.filter(function (r) { return inFilter(r, filter); });
       $('#count').textContent = list.length + (list.length === 1 ? ' sada' : list.length < 5 ? ' sady' : ' sad');
       $('#cards').innerHTML = list.map(function (r) {
-        return '<a class="card" href="' + href(r.id) + '">' + tile(r, 'white', '<span class="tag' + (r.preparing ? ' tag-p' : '') + '">' + status(r) + '</span>') +
+        return '<a class="card" href="' + href(r.id) + '">' + tile(r, 'white', '<span class="tag' + (r.preparing ? ' tag-p' : '') + '">' + status(r) + '</span>', false, '(max-width:860px) 50vw, 33vw') +
           '<span class="card-meta"><span class="mono" style="color:var(--ink)">' + no(r) + '</span><span class="mono">' + (r.preparing ? 'Připravujeme' : esc(r.level)) + '</span></span>' +
           '<span><h3>' + esc(r.name) + '</h3><span class="type">' + esc(r.type) + '</span></span>' +
           '<span class="spec1">' + r.card.map(function (s) { return esc(s[1]); }).join(' · ') + '</span>' +

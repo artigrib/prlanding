@@ -6,6 +6,6 @@ Licence: Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0)
 
 
 Changes: converted from the authors' CAD (URDF/LeKiwi.urdf) by tools/robots-cad/cad2mjcf.py
-with tools/robots-cad/lekiwi-joints.json: tessellated, simplified, parts grouped into links with joints
+with tools/robots-cad/lekiwi-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints
 and actuators, masses and inertias estimated from volumes, recoloured, masses and inertias estimated from the part volumes (the URDF export carries solid-density masses, 17 kg in total); arm limits from the SO-101 MuJoCo model (MuJoCo Menagerie) because the URDF leaves them unlimited; omni wheels as a driven hub with a free-rolling sphere (rollers not modelled).
-Modified 2026-12-18 by printedrobotics.cz. This derivative is shared under the same licence, Apache-2.0.
+Modified 2026-12-21 by printedrobotics.cz. This derivative is shared under the same licence, Apache-2.0.

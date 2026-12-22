@@ -167,11 +167,11 @@ function translateHtml(html) {
 // `base` is where the source HTML's relative links were written for (defaults to `page`)
 function enLinks(html, page, base = page) {
   const up = '../'.repeat(page.split('/').length - 1);
-  // the language switcher must keep pointing at the other language: leave it untouched
-  return html.split(/(<!--lang-sw-->[\s\S]*?<!--\/lang-sw-->)/).map((part, i) => i % 2 ? part : part.replace(/(\s(?:href|src|data-webm|data-mp4)=")([^"]*)"/g, (m, a, href) => {
-    if (!href || /^(https?:|mailto:|data:|javascript:|#)/.test(href)) return m;
+  // one URL → its English counterpart, or null to leave it as written
+  const map = href => {
+    if (!href || /^(https?:|mailto:|data:|javascript:|#)/.test(href)) return null;
     const u = new URL(href, SITE + base);
-    if (u.origin + '/' !== SITE) return m;
+    if (u.origin + '/' !== SITE) return null;
     let p = u.pathname.slice(1), q = u.search;
     const k = /^sada\/([^/]+)\/?$/.exec(p);
     if (k) p = PATH.kit('en', k[1]);
@@ -180,9 +180,15 @@ function enLinks(html, page, base = page) {
     else if (p === 'sim/origin/') p = 'en/sim/origin/';   // the origin sim has its own English shell
     else if (p.startsWith('sim/')) { const sp = new URLSearchParams(q); sp.set('lang', 'en'); q = '?' + sp.toString(); }
     else if (CONTENT_EN[p]) p = CONTENT_EN[p];
-    else if (base === page) return m;
-    return a + ((up + p) || './') + q + u.hash + '"';
-  })).join('');
+    else if (base === page) return null;
+    return ((up + p) || './') + q + u.hash;
+  };
+  // the language switcher must keep pointing at the other language: leave it untouched
+  return html.split(/(<!--lang-sw-->[\s\S]*?<!--\/lang-sw-->)/).map((part, i) => i % 2 ? part : part
+    .replace(/(\s(?:href|src|data-webm|data-mp4)=")([^"]*)"/g, (m, a, href) => { const n = map(href); return n == null ? m : a + n + '"'; })
+    // srcset: "url 600w, url 1200w" — each URL moves the same way as src
+    .replace(/(\ssrcset=")([^"]*)"/g, (m, a, set) => a + set.split(/,\s*/).map(c => { const [u, w] = c.split(/\s+/); const n = map(u); return (n == null ? u : n) + (w ? ' ' + w : ''); }).join(', ') + '"')
+  ).join('');
 }
 function alternates(csPath, enPath) {
   return [`<link rel="alternate" hreflang="cs" href="${SITE}${csPath}">`, `<link rel="alternate" hreflang="en" href="${SITE}${enPath}">`, `<link rel="alternate" hreflang="x-default" href="${SITE}${csPath}">`].join('\n');
@@ -229,7 +235,7 @@ function assertEnglish(html, page) {
    path = the file being written (from the site root); root = '../' chain to the site root ('/' for 404.html). */
 const NAV = {
   cs: [['sim', 'sim/so101/', 'Simulace'], ['plan', 'plan/so101/', 'Plán nákupu'], ['stavba', 'navody/so101-sestaveni/', 'Návod ke stavbě']],
-  en: [['sim', 'sim/so101/?lang=en', 'Simulation'], ['plan', 'en/plan/so101/', 'Parts plan'], ['stavba', 'en/guides/so101-assembly/', 'Build guide']]
+  en: [['sim', 'sim/so101/?lang=en', 'Simulation'], ['plan', 'en/plan/so101/', 'Buying plan'], ['stavba', 'en/guides/so101-assembly/', 'Build guide']]
 };
 // the header menu carries only the SO-101 path (try -> buy -> build); everything else is linked from the footer
 function siteNav(path, root) {
@@ -262,9 +268,9 @@ const PIPE_T = {
     ship: 's dopravou', self: 'díly tisknete sami', service: 'tisk ve službě', noPlan: 'Plán nákupu zatím nemáme.',
     rows: (v, n) => `${v} z ${n} položek má cenu ověřenou přímo u dodavatele`, noDate: 'Ceny zatím nemají datum ověření.',
     stale: 'Ceny se od té doby mohly změnit, před nákupem je ověřte u dodavatele.' },
-  en: { h: 'Project status', sim: 'Simulation', plan: 'Purchase plan', fresh: 'Prices checked', open: 'Open', openPlan: 'Open the plan',
+  en: { h: 'Project status', sim: 'Simulation', plan: 'Buying plan', fresh: 'Prices checked', open: 'Open', openPlan: 'Open the plan',
     noSim: 'Only a 3D model without joints so far; view it above in the 3D model tab. No moving simulation yet.',
-    ship: 'with shipping', self: 'parts printed yourself', service: 'printed by a service', noPlan: 'No purchase plan yet.',
+    ship: 'with shipping', self: 'parts printed yourself', service: 'printed by a service', noPlan: 'No buying plan yet.',
     rows: (v, n) => `${v} of ${n} items have a price checked directly with the supplier`, noDate: 'Prices have no check date yet.',
     stale: 'Prices may have changed since; check them with the supplier before you buy.' }
 };
@@ -370,8 +376,9 @@ function kitPage(r0, L) {
     `<meta property="og:title" content="${esc(ogTitle)}">`,
     `<meta property="og:description" content="${esc(r.short)}">`,
     `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${img}">`,
-    `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="900">`,
+    // link preview: the 1200×630 card from tools/og-cards.mjs (name + render) where it exists, the 4:3 render otherwise
+    fs.existsSync(`img/og/${r.id}.${L}.jpg`) ? `<meta property="og:image" content="${SITE}img/og/${r.id}.${L}.jpg">\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`
+      : `<meta property="og:image" content="${img}">\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="900">`,
     `<meta property="og:image:alt" content="${esc(r.alt)}">`,
     `<meta property="og:locale" content="${L === 'en' ? 'en_GB' : 'cs_CZ'}">`,
     `<meta property="og:locale:alternate" content="${L === 'en' ? 'cs_CZ' : 'en_GB'}">`,
@@ -507,7 +514,7 @@ function simCards(L) {
       : meta && meta.drive ? (en ? 'You drive it' : 'Řídíte ho')
       : (en ? 'Move its joints' : 'Hýbete klouby');
     const img = show ? `img/${id}_poster.jpg` : `img/${id}_white.jpg`;
-    return `<li><a class="hx-card" href="${href}" data-cta="pick-${id}"><span class="hx-card-img"><img src="${img}" width="1200" height="900" alt="" loading="lazy" decoding="async"></span>` +
+    return `<li><a class="hx-card" href="${href}" data-cta="pick-${id}"><span class="hx-card-img"><img src="${img}"${show ? '' : thumbSet(id, '', '(max-width:860px) 50vw, 25vw')} width="1200" height="900" alt="" loading="lazy" decoding="async"></span>` +
       `<span class="hx-card-b"><b>${esc(r.name)}</b><span>${esc(r.type)}${show ? (en ? ' · showcase' : ' · ukázka') : ''}</span></span><span class="hx-tag">${tag}</span></a></li>`;
   }).join('\n');
   return `<div class="hx-pick" id="roboti">
@@ -614,7 +621,7 @@ function pathPill(page, root, en) {
   const onPlan = /^(en\/)?plan\/so101\/$/.test(page);
   const [href, l, sh] = onPlan
     ? (en ? ['en/guides/so101-assembly/', 'SO-101 build guide', 'Build guide'] : ['navody/so101-sestaveni/', 'Návod ke stavbě SO-101', 'Návod ke stavbě'])
-    : (en ? ['en/plan/so101/', 'SO-101 parts plan', 'Parts plan'] : ['plan/so101/', 'Plán nákupu SO-101', 'Plán nákupu']);
+    : (en ? ['en/plan/so101/', 'SO-101 buying plan', 'Buying plan'] : ['plan/so101/', 'Plán nákupu SO-101', 'Plán nákupu']);
   return `<a class="pill" href="${root}${href}"><span class="pill-l">${l}</span><span class="pill-s">${sh}</span> <span aria-hidden="true">→</span></a>`;
 }
 
@@ -708,9 +715,27 @@ function kitsByLicence(L) {
   const kit = id => (L === 'en' ? `en/kit/${id}/` : `sada/${id}/`);
   return '<dl class="doc-lic">' + Object.keys(groups).map(hw => `<div><dt>${esc(hw)}</dt><dd>${groups[hw].map(r => `<a href="{root}${kit(r.id)}">${esc(r.name)}</a> <span class="muted">(${esc(r.author)})</span>`).join(', ')}</dd></div>`).join('') + '</dl>';
 }
+// small card images: img/s/<id>_white.jpg (600 px, tools/thumbs.mjs) next to the 1200 px render, so phones fetch ~4× fewer bytes
+// fonts are self-hosted (assets/fonts/): no page outside sim/ may load them from Google again (privacy, one fewer blocking request)
+process.on('beforeExit', () => {
+  const bad = [];
+  (function walk(d) {
+    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = (d === '.' ? '' : d + '/') + f.name;
+      if (f.isDirectory()) { if (!/^(node_modules|\.git|backend|docs|tests|vendor|sim|en\/sim)$/.test(p)) walk(p); }
+      else if (p.endsWith('.html') && read(p).includes('fonts.googleapis.com')) bad.push(p);
+    }
+  })('.');
+  if (bad.length) { console.error('Google Fonts link in: ' + bad.join(', ') + ' — use assets/fonts/fonts.css'); process.exitCode = 1; }
+});
+function thumbSet(id, root, sizes) { return fs.existsSync(`img/s/${id}_white.jpg`) ? ` srcset="${root}img/s/${id}_white.jpg 600w, ${root}img/${id}_white.jpg 1200w" sizes="${sizes}"` : ''; }
+{
+  const miss = fs.readdirSync('img').filter(f => /_white\.jpg$/.test(f) && !fs.existsSync('img/s/' + f));
+  if (miss.length) throw new Error('img/s/: no small copy of ' + miss.join(', ') + ' — run node tools/thumbs.mjs');
+}
 function catalogBlock(L) {
   const D = W[L], kit = id => (L === 'en' ? `en/kit/${id}/` : `sada/${id}/`);
-  const html = D.PR_ROBOTS.map((r, i) => `<a class="card" href="{root}${kit(r.id)}"><div class="tile"><span class="tag${r.preparing ? ' tag-p' : ''}">${r.preparing ? 'Připravujeme' : 'Postavte si'}</span><img src="{root}img/${r.id}_white.jpg" alt="${esc(r.alt)}" loading="lazy" width="1200" height="900"></div>` +
+  const html = D.PR_ROBOTS.map((r, i) => `<a class="card" href="{root}${kit(r.id)}"><div class="tile"><span class="tag${r.preparing ? ' tag-p' : ''}">${r.preparing ? 'Připravujeme' : 'Postavte si'}</span><img src="{root}img/${r.id}_white.jpg"${thumbSet(r.id, '{root}', '(max-width:860px) 50vw, 33vw')} alt="${esc(r.alt)}" loading="lazy" width="1200" height="900"></div>` +
     `<span class="card-meta"><span class="mono" style="color:var(--ink)">${no(i)}</span><span class="mono">${esc(r.preparing ? 'Připravujeme' : r.level)}</span></span>` +
     `<span><h3>${esc(r.name)}</h3><span class="type">${esc(r.type)}</span></span><span class="spec1">${r.card.map(x => esc(x[1])).join(' · ')}</span>` +
     `<p class="desc">${esc(r.short)}</p><span class="go">Detail projektu <span aria-hidden="true">→</span></span></a>`).join('\n') + '\n' +
@@ -788,9 +813,8 @@ ${alternates(c.cs, c.en)}
 <meta property="og:locale:alternate" content="${en ? 'cs_CZ' : 'en_GB'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23E8461E'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="${root}assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${root}assets/fonts/fonts.css">
 <link rel="stylesheet" href="${root}assets/site.css">
 <link rel="stylesheet" href="${root}assets/i18n.css">
 ${lds.map(l => `<script type="application/ld+json">${JSON.stringify(l).replace(/</g, '\\u003c')}</script>`).join('\n')}

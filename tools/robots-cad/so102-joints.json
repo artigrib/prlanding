@@ -11,7 +11,7 @@
     "license": "CC-BY-4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "license_file": "DOCS-LICENSE.txt",
-    "modified": "2026-12-18",
+    "modified": "2026-12-21",
     "urdf": "simulation/urdf/so_arm_102.urdf",
     "notice": [
       "Copyright (c) 2026 Robonine. The authors' simulation assets (URDF exported from their Fusion CAD, link",

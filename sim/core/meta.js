@@ -8,7 +8,7 @@ export const ID_RE = /^[a-z0-9][a-z0-9_-]*$/;
 
 const TOP = ['id', 'version', 'level', 'name', 'page', 'model', 'files', 'keyframe', 'joints', 'groups', 'view', 'render', 'drive', 'gait', 'tasks', 'source'];
 const JOINT = ['name', 'actuator', 'label', 'group', 'grip'];
-const RENDER = ['materials', 'hideBodies', 'floor'];
+const RENDER = ['materials', 'hideBodies', 'floor', 'visual'];
 const VIEW = ['target', 'distance', 'azimuth', 'elevation', 'follow'];
 const DRIVE = ['left', 'right', 'omni', 'speed', 'steer'];
 const TASKS = ['missions', 'tips', 'cube', 'sample', 'lerobot'];
@@ -106,6 +106,7 @@ export function validateMeta(meta, folder) {
         else for (const [k, c] of Object.entries(r.materials)) if (!/^#[0-9a-f]{6}$/i.test(c)) err.push(`render.materials["${k}"]: #rrggbb`);
       }
       if (r.hideBodies !== undefined && !(Array.isArray(r.hideBodies) && r.hideBodies.every(isStr))) err.push('render.hideBodies: list of body names');
+      if (r.visual !== undefined && !(isStr(r.visual) && /^[\w.-]+\.glb$/.test(r.visual))) err.push('render.visual: a .glb next to meta.json');
       if (r.floor !== undefined && typeof r.floor !== 'boolean') err.push('render.floor: boolean');
     }
   }
