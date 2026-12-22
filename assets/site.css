@@ -3,7 +3,7 @@
   --ink:#0E0E0E; --ink-2:#3A3A36; --mute:#5E5E59; --line:#DADAD5; --line-2:#8A8A84;
   --paper:#FFFFFF; --stone:#EEEEEB; --sand:#F4F4F1; --accent:#E8461E; --accent-d:#D23C15; --accent-text:#B33A16;
   --sans:'Inter Tight','Helvetica Neue',Arial,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
-  --gutter:24px; --pad:clamp(16px,3.4vw,48px); --hh:88px;
+  --gutter:24px; --pad:clamp(16px,3.4vw,48px); --hh:76px;
   --sec:clamp(56px,10vw,160px);
 }
 *{box-sizing:border-box}
@@ -40,18 +40,19 @@ button{font-family:inherit}
 /* header: sticky, hides on scroll down, returns on scroll up */
 .site-h{position:sticky;top:0;z-index:30;background:#fff;transition:transform .2s ease}
 .site-h.is-hidden{transform:translateY(-100%)}
-.hbar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:center;min-height:var(--hh);border-bottom:1px solid var(--ink)}
-.brand{grid-column:1 / span 3;display:flex;align-items:center;gap:10px}
-.brand i{width:12px;height:12px;background:var(--accent);display:block}
-.brand a{text-decoration:none;font-weight:600;font-size:17px;letter-spacing:-.01em;padding:10px 0}
-.nav{grid-column:4 / span 6;display:flex;gap:0 32px;font-size:15px}
-.nav a{text-decoration:none;padding:12px 0;white-space:nowrap;border-bottom:2px solid transparent}
-.nav a[aria-current]{border-bottom-color:var(--accent)}
-.pill{grid-column:10 / span 3;justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:22px;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
-.pill:hover{background:var(--ink);color:#fff}
-/* the pill names the SO-101 buying plan; phones get the short label so brand + language switch + pill fit one row */
+.hbar{display:flex;align-items:center;gap:0 clamp(16px,2.6vw,40px);min-height:var(--hh);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:4px;background:var(--accent);display:block}
+.brand a{text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.02em;padding:10px 0}
+.nav{display:flex;gap:4px;font-size:16px;font-weight:500}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-in);text-decoration:none;white-space:nowrap;color:var(--ink-2);transition:background .12s}
+.nav a:hover{background:var(--sand);color:var(--ink)}
+.nav a[aria-current]{background:var(--stone);color:var(--ink)}
+.pill{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:var(--r-s);background:var(--ink);color:#fff;text-decoration:none;font-size:16px;font-weight:500;white-space:nowrap;transition:background .12s}
+.pill:hover{background:var(--ink-2);color:#fff}
+/* phones get the short label so brand + language switch + button fit one row */
 .pill-s{display:none}
-@media (max-width:480px){.pill-l{display:none}.pill-s{display:inline}}
+@media (max-width:480px),(min-width:861px) and (max-width:1000px){.pill-l{display:none}.pill-s{display:inline}}
 
 .big-num{font-size:clamp(48px,6vw,88px);font-weight:500;letter-spacing:-.05em;line-height:.9;color:var(--accent-text)}
 
@@ -221,13 +222,11 @@ legend{padding:0 0 10px;font-family:var(--mono);font-size:13px;color:var(--mute)
   .hide-s{display:none!important}
   .mono{font-size:13px}
   .mono-s{font-size:13px}
-  /* header: brand + quiz pill on one row, nav as horizontal scroll row (priority+) */
-  .hbar{grid-template-columns:1fr auto;column-gap:12px;min-height:0;padding-top:6px}
-  .brand{grid-column:1;grid-row:1}
-  .pill{grid-column:2;grid-row:1;min-height:44px;padding:0 14px;font-size:14px}
-  .nav{grid-column:1 / -1;grid-row:2;gap:0 24px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:0 var(--pad);font-size:15px}
-  .nav::-webkit-scrollbar{display:none}
-  .nav a{padding:12px 0 10px}
+  /* header: brand + button on the first row, the whole menu on the second; its text lines up with the page edge */
+  .hbar{flex-wrap:wrap;gap:0 12px;min-height:0;padding:8px 0 4px}
+  .pill{padding:0 14px;font-size:15px}
+  .nav{order:1;flex:1 0 100%;flex-wrap:wrap;justify-content:space-between;gap:0;margin:2px -10px 0;font-size:15px}
+  .nav a{padding:0 10px}
   .big-num{font-size:44px}
   /* section headers: eyebrow label tight above heading */
   .rule{padding-top:16px;row-gap:10px}
@@ -411,14 +410,6 @@ ol.steps,ul.soon,ol.news,ul.ticks{list-style:none;margin:0;padding:0}
   .waitlist>b{font-size:19px}
 }
 
-/* phone header: all nav items visible, never cut mid-word (spread across the row, wrap only if a font runs wide) */
-@media (max-width:860px){
-  .nav{overflow:visible;margin:0;padding:0;flex-wrap:wrap;gap:0 20px}
-  .nav{justify-content:space-between;gap:0 12px;font-size:14px}
-  .nav a{padding:12px 0 10px}
-}
-@media (max-width:350px){.nav{font-size:13px;gap:0 6px}}
-
 /* ---------- hero v3: one focal point (the sim preview), one primary action ----------
    12-col grid: copy in cols 1-5, framed preview in 6-12. Title top = frame top, action block bottom = frame bottom.
    Spacing on the 8-pt scale (16 / 24 / 32 / 48). */
@@ -595,18 +586,21 @@ ol.steps,ul.soon,ol.news,ul.ticks{list-style:none;margin:0;padding:0}
   .doc .g>.a1:not(:first-child){margin-top:24px}
 }
 /* small phones (≤ 400 px): brand + language switch + pill fit the row without a sideways scroll,
-   and the five menu links stay on one line (they wrap rather than scroll if a font runs wide) */
+   and the menu links stay on one line (they wrap rather than scroll if a font runs wide) */
 @media (max-width:400px){
   .hbar{column-gap:8px}
   .brand{gap:6px;min-width:0}
-  .pill{padding:0 10px;font-size:13px;gap:6px}
-  .nav{font-size:13px;gap:0 6px}
+  .pill{padding:0 12px;font-size:14px;gap:6px}
+  .nav{font-size:14px;margin:2px -8px 0}
+  .nav a{padding:0 8px}
 }
 /* ≤ 360 px (iPhone SE 1, small Androids, 200 % zoom): smaller wordmark, the pill drops its arrow; the header never scrolls sideways */
 .site-h{overflow-x:clip}
 @media (max-width:360px){
   .brand a{font-size:15px}
-  .brand .lang-sw{margin-left:2px}
+  .brand .lang-sw{margin-left:0}
+  .brand .lang-sw a,.brand .lang-sw span{min-width:24px;padding:0 2px}
+  .brand .lang-sw .sep{min-width:0;padding:0}
   .pill{padding:0 10px;font-size:13px}
   .pill>span[aria-hidden]{display:none}
 }

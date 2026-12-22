@@ -182,6 +182,7 @@ function renderChecks(p) {
 }
 
 function renderVariants(p) {
+  if (!$('variant-table')) return;   // plan-page.mjs writes this section only for robots with parts that are easy to mix up
   if (!p.variants.length) renderChecks(p);
   else $('variant-table').innerHTML = p.variants.map((a) => `<div class="doc-t-wrap"><table class="doc-t plan-vt"><caption>${esc(S[a.arm] || a.arm)}</caption>
 <thead><tr><th scope="col">${S.joint}</th><th scope="col">${S.code}</th><th scope="col">${S.volt}</th><th scope="col">${S.ratio}</th></tr></thead>
@@ -405,7 +406,8 @@ document.addEventListener('input', (e) => {
   if (t.dataset.t != null) { const v = t.value.trim().slice(0, 64); if (v) state.tracking[t.dataset.t] = v; else delete state.tracking[t.dataset.t]; save(); }
 });
 
-$('chk-btn').addEventListener('click', () => {
+// the part checker is only on the plans with the variant section
+$('chk-btn')?.addEventListener('click', () => {
   const r = checkPartVariant(data, $('chk-text').value, $('chk-exp').value);
   const f = r.found, list = (a) => (a.length ? a.map(esc).join(', ') : S.none);
   const good = r.ok ? 'ok' : r.verdict === 'unknown' || r.verdict === 'check_selection' ? 'warn' : 'bad';
