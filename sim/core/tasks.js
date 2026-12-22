@@ -32,6 +32,11 @@ export const MISSION_TEXT = {
     goalEn: 'Drive into the three rings on the floor, one after another.', task: 'Drive through the three rings in order' }
 };
 
+/** The same missions said about a robot with legs. */
+const WALK_TEXT = { drive: { cs: 'Projdi branky', en: 'Walk the gates', goalCs: 'Dojděte s robotem postupně do tří kruhů na podlaze.',
+  goalEn: 'Walk into the three rings on the floor, one after another.' } };
+export const missionText = (kind, meta) => ({ ...MISSION_TEXT[kind], ...(meta.gait ? WALK_TEXT[kind] : null) });
+
 /** Small seeded PRNG (mulberry32): a mission with the same seed places the same targets. */
 export function rng(seed) {
   let a = seed >>> 0;
@@ -285,7 +290,7 @@ export class Mission {
     this.radius = Math.min(0.045, Math.max(0.012, 0.08 * this.ws.reach));
   }
 
-  get text() { return MISSION_TEXT[this.kind]; }
+  get text() { return missionText(this.kind, this.meta); }
 
   /** Place the targets (the robot is in its start pose). Returns this. */
   start() {

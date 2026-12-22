@@ -357,6 +357,10 @@
         }
       ]
     },
+    "stand": {
+      "const": true,
+      "description": "A two-legged robot that topples when a joint is moved by hand: the body is held as on a stand, until the home pose or a walking command (sim/core/joints.js, byHand)."
+    },
     "gait": {
       "type": "object",
       "additionalProperties": false,
@@ -371,6 +375,16 @@
           "exclusiveMinimum": 0,
           "maximum": 10,
           "description": "Step frequency, Hz."
+        },
+        "yaw": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "rate", "k" ],
+          "properties": {
+            "rate": { "type": "number", "exclusiveMinimum": 0, "description": "Turning speed at full command, rad/s." },
+            "k": { "type": "number", "exclusiveMinimum": 0, "description": "Turn stride added per radian of heading error." }
+          },
+          "description": "Heading hold: the measured heading follows the turn command, so the robot walks straight and turns both ways alike."
         },
         "joints": {
           "type": "array",

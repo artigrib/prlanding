@@ -264,6 +264,7 @@
       }
     }
   ],
+  "stand": true,
   "view": {
     "target": [
       0,

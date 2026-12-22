@@ -436,6 +436,7 @@
  "mesh": {
   "faces": 2500
  },
+ "stand": true,
  "free": {
   "height": 0.005
  }

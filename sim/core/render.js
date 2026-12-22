@@ -217,6 +217,7 @@ export class Viewer {
   /** meta.view if given, else a three-quarter view that fits the bounding sphere. With setScene() the direction stays
    *  and the distance fits the robot and the scene between the controls. */
   resetView() {
+    this.follow();                      // after a restart the light and the grid come back with the robot
     const v = this.meta.view || {}, b = this.bounds;
     let t = v.target || b.center, move = [0, 0, 0];
     if (this.followStart) {             // a robot that drove away: the same view, around where it is now

@@ -12,7 +12,7 @@ import { modeFor } from '../core/scheme.js';
 import { Guide } from './guide.js';
 import { MODELS_DIR } from '../core/mujoco.js';
 import { fetchBytes } from '../core/fetch.js';
-import { taskReader, workspace, Mission, Recorder, MISSION_TEXT } from '../core/tasks.js';
+import { taskReader, workspace, Mission, Recorder, missionText } from '../core/tasks.js';
 import { exportLeRobotZip } from '../core/lerobot.js';
 import { downloadBytes } from '../core/dataset.js';
 
@@ -181,7 +181,7 @@ async function start() {
   let seed = Number.isInteger(+params.get('seed')) && params.get('seed') ? +params.get('seed') : (Date.now() % 100000) + 1;
   const tabs = kinds.map((k) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-o'; b.dataset.mission = k;
-    b.textContent = MISSION_TEXT[k][lang]; b.addEventListener('click', () => { kind = k; begin(); });
+    b.textContent = missionText(k, meta)[lang]; b.addEventListener('click', () => { kind = k; begin(); });
     $('tabs').append(b); return b;
   });
   function hud() {

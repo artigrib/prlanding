@@ -171,3 +171,14 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
 - `sim/core/joints.js` (E): S1 joints stop before links meet; the demo holds a free robot as on a stand; home and demo
   pick up a fallen robot. `sim/core/tasks.js`: no targets in folded or tipping poses.
 - New `tests/sim-collide.test.mjs`.
+
+## 2026-12-22 · Walking robots: duck, sesame, bhl
+
+- `sim/core/gait.js` (E): heading hold (`gait.yaw`), a fallen robot gets up, walking waits until the robot is off its
+  stand, a reset or "home" ends the stride (duck fell every time). Lift is full from half a command on.
+- `sim/core/joints.js` (E): `byHand(i)`, called by the sliders, keys and mouse before a joint moves: models with
+  `stand: true` (duck, bhl) are held as on a stand. `meta.js`, the schema and `cad2mjcf.py` know `stand` and `gait.yaw`.
+- sesame: new gait. Forward is now its face (`lerobot.base.forward: [-1, 0]`), it used to walk backwards;
+  `lerobot.base` of sesame and duck measured again: old recordings of these two used other nominal speeds.
+- `sim/tasks/guide.js`: the arrow
+  stays on the screen. `missionText()` in `tasks.js`: walkers walk, they do not drive.

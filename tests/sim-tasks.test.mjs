@@ -240,12 +240,40 @@ test('sesame: the gait walks forward, back, sideways and turns, upright, and eas
   };
   const f = await walk([1, 0, 0]), b = await walk([-1, 0, 0]), l = await walk([0, 0, 1]), r = await walk([0, 0, -1]), t = await walk([0, -1, 0]);
   for (const w of [f, b, l, r, t]) assert.ok(w.up > 0.9, 'stays upright');
-  assert.ok(f.x > 0.4, `forward ${f.x}`);
-  assert.ok(b.x < -0.4, `back ${b.x}`);
-  assert.ok(l.y > 0.2 && r.y < -0.2, `sideways ${l.y} ${r.y}`);
-  assert.ok(t.turned < -0.6, `turns ${t.turned}`);
+  // the face (the display) looks along -x: forward is -x, left is -y
+  assert.ok(f.x < -0.6, `forward ${f.x}`);
+  assert.ok(b.x > 0.6, `back ${b.x}`);
+  assert.ok(l.y < -0.45 && r.y > 0.45, `sideways ${l.y} ${r.y}`);
+  assert.ok(t.turned < -3, `turns ${t.turned}`);
   assert.ok(f.stance, 'the legs return to the stance');
 });
+
+for (const id of ['sesame', 'duck']) {
+  test(`${id}: walks straight and turns both ways alike`, async () => {
+    const { mj, m, d, J, drive, free } = await loadTask(id), yaw = () => drive.yaw();
+    const walk = (cmd, sec = 5) => {
+      mj.mj_resetDataKeyframe(m, d, 0); mj.mj_forward(m, d); J.resetTargets(); drive.apply(); drive.set(0, 0, 0);       // as "restart" does run(J, 0.5);
+      let turned = 0, prev = yaw(); drive.set(...cmd);
+      run(J, sec, () => { const y = yaw(); turned += Math.atan2(Math.sin(y - prev), Math.cos(y - prev)); prev = y; });
+      return turned * 180 / Math.PI;
+    };
+    for (const cmd of [[1, 0, 0], [-1, 0, 0], ...(drive.holonomic ? [[0, 0, 1], [0, 0, -1]] : [])]) { const a = walk(cmd); assert.ok(Math.abs(a) < 12, `${cmd}: curved by ${a.toFixed(0)}°`); }
+    for (const [l, r, name] of [[[0, 1], [0, -1], 'on the spot'], [[1, 1], [1, -1], 'while walking'], [[0, 0.3], [0, -0.3], 'slowly']]) {
+      const a = walk(l), b = walk(r);
+      assert.ok(a > 30 && b < -30 && Math.abs(a + b) < 0.3 * a, `turning ${name}: left ${a.toFixed(0)}°, right ${b.toFixed(0)}°`);
+    }
+    free();
+  });
+
+  test(`${id}: a robot that fell over gets up and walks on`, async () => {
+    const { mj, m, d, J, drive, free } = await loadTask(id), up = () => 1 - 2 * (d.qpos[4] ** 2 + d.qpos[5] ** 2);
+    d.qpos.set([Math.SQRT1_2, Math.SQRT1_2, 0, 0], 3); d.qpos[2] += 0.15; mj.mj_forward(m, d);
+    drive.set(1, 0); run(J, 4);
+    assert.ok(up() > 0.9, `up ${up().toFixed(2)}`);
+    assert.ok(Math.hypot(d.qpos[0], d.qpos[1]) > 0.2, 'walks on');
+    free();
+  });
+}
 
 test('duck: the gait with balance feedback walks forward, back and turns, and takes a side push that fells it open loop', async () => {
   const up = (d) => 1 - 2 * (d.qpos[4] ** 2 + d.qpos[5] ** 2), yaw = (d) => 2 * Math.atan2(d.qpos[6], d.qpos[3]);

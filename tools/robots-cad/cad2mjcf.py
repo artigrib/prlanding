@@ -1418,6 +1418,8 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
         meta['render'] = render
     if rules.get('gait'):
         meta['gait'] = rules['gait']        # legged: open-loop gait from a search in simulation (sim/core/gait.js)
+    if rules.get('stand'):
+        meta['stand'] = rules['stand']      # legged: held as on a stand while joints are moved by hand (sim/core/joints.js)
     if rules.get('tasks'):
         meta['tasks'] = rules['tasks']      # S3: missions, gripper tips, LeRobot naming (docs/pipeline/sim-tasks.md)
     meta['source'] = {'cad': src['url'], 'authors': src['authors'], 'license': src['license'], 'notice': 'NOTICE.txt',
@@ -1561,7 +1563,7 @@ def build_mjcf(rules, src, out, visual=False):
             'files': files, 'joints': mj}
     if rules.get('page'):
         meta['page'] = rules['page']
-    for k in ('groups', 'tip', 'view', 'render', 'gait', 'tasks'):
+    for k in ('groups', 'tip', 'view', 'render', 'gait', 'stand', 'tasks'):
         if rules.get(k):
             meta[k] = rules[k]
     if drawn:
