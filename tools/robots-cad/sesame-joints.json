@@ -56,14 +56,14 @@
   "gait": {
     "freq": 3.42,
     "joints": [
-      {"joint": "hip_fl", "base": -0.2597, "amp": 0.2813, "phase": 0, "wave": "sin", "by": {"fwd": -1, "strafe": 1, "turn": -1}},
-      {"joint": "hip_fr", "base": 0.2597, "amp": 0.2813, "phase": 3.1416, "wave": "sin", "by": {"fwd": 1, "strafe": 1, "turn": -1}},
-      {"joint": "hip_rr", "base": 0.2597, "amp": 0.2813, "phase": 0, "wave": "sin", "by": {"fwd": 1, "strafe": -1, "turn": 1}},
-      {"joint": "hip_rl", "base": -0.2597, "amp": 0.2813, "phase": 3.1416, "wave": "sin", "by": {"fwd": -1, "strafe": -1, "turn": -1}},
-      {"joint": "knee_fl", "base": -0.1578, "amp": 0.7671, "phase": 4.7476, "wave": "lift", "by": "any"},
-      {"joint": "knee_fr", "base": -0.1578, "amp": 0.7671, "phase": 7.8892, "wave": "lift", "by": "any"},
-      {"joint": "knee_rr", "base": 0.1578, "amp": -0.7671, "phase": 4.7476, "wave": "lift", "by": "any"},
-      {"joint": "knee_rl", "base": 0.1578, "amp": -0.7671, "phase": 7.8892, "wave": "lift", "by": "any"}
+      {"joint": "hip_fl", "base": -0.2597, "waves": [{"amp": 0.2813, "phase": 0, "wave": "sin", "by": {"fwd": -1, "strafe": 1, "turn": -1}}]},
+      {"joint": "hip_fr", "base": 0.2597, "waves": [{"amp": 0.2813, "phase": 3.1416, "wave": "sin", "by": {"fwd": 1, "strafe": 1, "turn": -1}}]},
+      {"joint": "hip_rr", "base": 0.2597, "waves": [{"amp": 0.2813, "phase": 0, "wave": "sin", "by": {"fwd": 1, "strafe": -1, "turn": 1}}]},
+      {"joint": "hip_rl", "base": -0.2597, "waves": [{"amp": 0.2813, "phase": 3.1416, "wave": "sin", "by": {"fwd": -1, "strafe": -1, "turn": -1}}]},
+      {"joint": "knee_fl", "base": -0.1578, "waves": [{"amp": 0.7671, "phase": 4.7476, "wave": "lift", "by": "any"}]},
+      {"joint": "knee_fr", "base": -0.1578, "waves": [{"amp": 0.7671, "phase": 7.8892, "wave": "lift", "by": "any"}]},
+      {"joint": "knee_rr", "base": 0.1578, "waves": [{"amp": -0.7671, "phase": 4.7476, "wave": "lift", "by": "any"}]},
+      {"joint": "knee_rl", "base": 0.1578, "waves": [{"amp": -0.7671, "phase": 7.8892, "wave": "lift", "by": "any"}]}
     ]
   },
   "tasks": {

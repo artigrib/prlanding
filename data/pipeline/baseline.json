@@ -31,7 +31,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S2"
+      "sim": "S3"
     },
     "hand": {
       "card": true,

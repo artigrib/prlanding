@@ -132,3 +132,12 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
 - Load speed: `visual.glb` loads beside the MuJoCo wasm (0.4 MB on average, largest 1.4 MB for bhl).
 - Found on the way, not changed: the physics budget dropped whole pieces from some `.msh` (koch `upper_arm_servo`: one of
   two servos; sesame `hip_*_servo`; bhl `arm_*_elbow_roll_print`: the lowest 5 cm). They matter for contacts only.
+
+## 2026-12-21 · Wave 4, two legs (duck) · gait with balance feedback
+
+- `sim/core/gait.js` (E): `meta.gait` joints now carry `waves` (summed) and optional `fb` (feedback on the body
+  tilt); a start blends in over 0.5 s, command changes fade over ~1 s, with feedback the stance stays balanced 2 s
+  after a stop. sesame's gait rewritten in the new form (same motion). `meta.js` and the schema follow.
+- `tools/sim-gait/` (new, no owner area): the search and check scripts and the parameter files.
+- `duck`: rules and `meta.json` S3 with `gait` and `tasks` (drive); `targets.json` duck S3.
+- bhl stays S2: falls from pushes, no turn yet; reason in `docs/pipeline/sim-tasks.md`.

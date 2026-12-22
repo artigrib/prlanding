@@ -305,7 +305,7 @@
         "freq",
         "joints"
       ],
-      "description": "Legged robots: an open-loop gait from a search in simulation (sim/core/gait.js). It takes the drive commands (W/S, A/D, Q/E, gamepad). Needs level S2 or S3; not together with drive.",
+      "description": "Legged robots: a gait from a search in simulation (sim/core/gait.js). It takes the drive commands (W/S, A/D, Q/E, gamepad). Needs level S2 or S3; not together with drive.",
       "properties": {
         "freq": {
           "type": "number",
@@ -322,58 +322,91 @@
             "required": [
               "joint",
               "base",
-              "amp",
-              "phase",
-              "wave",
-              "by"
+              "waves"
             ],
             "properties": {
               "joint": {
                 "type": "string",
-                "description": "Panel joint name."
+                "description": "Panel joint name, once."
               },
               "base": {
                 "type": "number",
                 "description": "Stance target, rad or m."
               },
-              "amp": {
-                "type": "number",
-                "description": "Amplitude at full command."
-              },
-              "phase": {
-                "type": "number",
-                "description": "Phase, rad."
-              },
-              "wave": {
-                "enum": [
-                  "sin",
-                  "lift"
-                ],
-                "description": "sin, or lift = max(0, sin)."
-              },
-              "by": {
-                "oneOf": [
-                  {
-                    "const": "any"
-                  },
-                  {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "minProperties": 1,
-                    "properties": {
-                      "fwd": {
-                        "type": "number"
-                      },
-                      "strafe": {
-                        "type": "number"
-                      },
-                      "turn": {
-                        "type": "number"
-                      }
+              "waves": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "amp",
+                    "phase",
+                    "wave",
+                    "by"
+                  ],
+                  "properties": {
+                    "amp": {
+                      "type": "number",
+                      "description": "Amplitude at full command."
+                    },
+                    "phase": {
+                      "type": "number",
+                      "description": "Phase, rad."
+                    },
+                    "wave": {
+                      "enum": [
+                        "sin",
+                        "lift"
+                      ],
+                      "description": "sin, or lift = max(0, sin)."
+                    },
+                    "by": {
+                      "oneOf": [
+                        {
+                          "const": "any"
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "minProperties": 1,
+                          "properties": {
+                            "fwd": {
+                              "type": "number"
+                            },
+                            "strafe": {
+                              "type": "number"
+                            },
+                            "turn": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      ],
+                      "description": "any: |fwd| + |strafe| + |turn| (lift, sway); or weights of the signed commands (the stride)."
                     }
                   }
-                ],
-                "description": "any: |fwd| + |strafe| + |turn| (lift, sway); or weights of the signed commands (the stride)."
+                },
+                "description": "Summed periodic terms."
+              },
+              "fb": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {
+                  "pitch": {
+                    "type": "number"
+                  },
+                  "roll": {
+                    "type": "number"
+                  },
+                  "dpitch": {
+                    "type": "number"
+                  },
+                  "droll": {
+                    "type": "number"
+                  }
+                },
+                "description": "Balance feedback on the root body tilt while walking: gains on pitch, roll (rad) and their rates (rad/s)."
               }
             }
           }

@@ -170,8 +170,8 @@
         "cs": true,
         "en": true
       },
-      "sim": "S2",
-      "sim_target": "S2",
+      "sim": "S3",
+      "sim_target": "S3",
       "sim_page": "sim/robot/?id=duck",
       "guide": false,
       "device": false,
