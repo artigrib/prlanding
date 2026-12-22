@@ -277,6 +277,9 @@ jobs:
       - name: S3 task page e2e (/sim/tasks/?id= for every model with meta.tasks; missions, recording, LeRobot zip)
         if: matrix.suite == 'sim-tasks'
         run: node tests/sim-tasks-e2e.cjs "$RUNNER_TEMP/sim-tasks"
+      - name: controls e2e (keys, mouse, touch, guide, camera on /sim/robot/ and /sim/tasks/)
+        if: matrix.suite == 'sim-tasks'
+        run: node tests/sim-controls-e2e.cjs "$RUNNER_TEMP/sim-tasks/controls"
       - name: arena replay e2e
         if: matrix.suite == 'arena-replay'
         run: |

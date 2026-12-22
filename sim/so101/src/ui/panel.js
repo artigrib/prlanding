@@ -566,7 +566,7 @@ export class Panel {
       </ul>
       <section class="ux-mset" aria-labelledby="ux-set-h">
         <h3 class="mono" id="ux-set-h">Nastavení</h3>
-        <button type="button" class="ux-mi" id="ux-sound" aria-pressed="false"><span class="ux-mi-i">${I.snd}<span>Zvuk</span></span> <span class="kbd" aria-hidden="true">S</span></button>
+        <button type="button" class="ux-mi" id="ux-sound" aria-pressed="false"><span class="ux-mi-i">${I.snd}<span>Zvuk</span></span> <span class="kbd" aria-hidden="true">N</span></button>
         <button type="button" class="ux-mi" id="ux-side-b" aria-pressed="false"><span class="ux-mi-i">${I.side}<span>Pohled z boku</span></span></button>
       </section>
       <div class="ux-mlang" hidden><p class="mono">Jazyk</p></div>
@@ -899,9 +899,9 @@ export class Panel {
       ['Myš / prst', 'tažením otáčíte pohled, kolečkem či dvěma prsty přibližujete'],
       ['Modrá koule', 'tažením vedete ruku (Táhnout ruku)'],
       ['Klik na kostku', 'ruka ji vezme, klik na misku nebo stůl ji položí (mise 01–03)'],
-      ['←  →  ↑  ↓', 'posun cíle po stole'],
-      ['PgUp / PgDn', 'výška cíle (také Q / E)'],
-      ['A / D', 'rotace zápěstí'],
+      ['W A S D / šipky', 'posun cíle po stole'],
+      ['Q / E', 'výška cíle (také PgUp / PgDn)'],
+      [',  .', 'rotace zápěstí'],
       ['Mezerník / G', 'otevřít / zavřít chapadlo'],
       ['M', 'Táhnout ruku ↔ Klouby'],
       ['K', 'nakreslit cestu prstem – ruka ji projede'],
@@ -917,7 +917,7 @@ export class Panel {
       ['H', 'ruka domů'],
       ['R', 'začít misi znovu'],
       ['B', 'pás stát / jet (mise 11, 12)'],
-      ['S', 'zvuk'],
+      ['N', 'zvuk'],
       ['Esc', 'zrušit pohyb, zavřít okno']
     ];
     const dlg = this.help = h(`<div class="ux-modal" id="ux-helpdlg" hidden role="dialog" aria-modal="true" aria-labelledby="ux-help-h">

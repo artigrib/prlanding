@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SPEED_LEVELS, RAMP, LEROBOT, bodyToWheelRaw, degpsToRaw, clampBody, topSpeeds, ramp, toWorld, BaseDrive, CARRY_POSE, DRIVE_ACTIONS } from '../src/mobile/base.js';
+import { latinKey } from '../src/latinkey.js';
 import { keyAction, keyRelease, driveKeySet, DRIVE_KEYS, GLOBAL_KEYS, LEVEL_KEYS } from '../src/mobile/keys.js';
 import { smoothDamp, angDiff, SMOOTH_T, VIEW_ORDER, VIEW_LABEL } from '../src/mobile/camera.js';
 import { FRONT_CAM, CART } from '../src/mobile/scene.js';
@@ -124,13 +125,23 @@ function armKeys() {
   return map;
 }
 
-test('keymap: J, W, Z are free in ux.js; Ruka mode takes none of the arm keys; global keys mean the same', () => {
+test('latinKey: W A S D Q E by place, other scripts by the printed Latin letter', () => {
+  assert.equal(latinKey({ key: 'ц', code: 'KeyW' }), 'w');
+  assert.equal(latinKey({ key: 'q', code: 'KeyA' }), 'a');     // AZERTY
+  assert.equal(latinKey({ key: 'р', code: 'KeyH' }), 'h');
+  assert.equal(latinKey({ key: 'z', code: 'KeyY' }), 'z');     // Czech QWERTZ keeps its letters
+  assert.equal(latinKey({ key: 'б', code: 'Comma' }), ',');
+  assert.equal(latinKey({ key: '?', code: 'Comma' }), '?');
+  assert.equal(latinKey({ key: 'ArrowUp', code: 'ArrowUp' }), 'ArrowUp');
+});
+
+test('keymap: J, Z are free in ux.js; Ruka mode takes none of the arm keys; global keys mean the same', () => {
   const arm = armKeys();
   assert.ok(arm.size > 20, 'parsed ux.js keys() (' + arm.size + ')');
-  for (const k of ['j', 'w', 'z']) assert.ok(!arm.has(k), k + ' is free in ux.js');
+  for (const k of ['j', 'z']) assert.ok(!arm.has(k), k + ' is free in ux.js');
   // the keys ux.js gives the arm / sim and Jízda shadows: exactly these (design §3.1 table)
   const shadow = [...driveKeySet()].filter((k) => arm.has(k) && !(k in GLOBAL_KEYS)).sort();
-  assert.deepEqual(shadow, [' ', '1', '2', '3', 'a', 'arrowdown', 'arrowleft', 'arrowright', 'arrowup', 'd', 'e', 'q', 's', 'x'].sort());
+  assert.deepEqual(shadow, [' ', '1', '2', '3', 'a', 'arrowdown', 'arrowleft', 'arrowright', 'arrowup', 'd', 'e', 'q', 's', 'w', 'x'].sort());
   // Ruka: nothing but the global keys is taken, so every arm shortcut reaches the arm
   for (const k of arm.keys()) {
     const key = k.length === 1 ? k : k.replace(/^arrow(\w)/, (m, c) => 'Arrow' + c.toUpperCase());

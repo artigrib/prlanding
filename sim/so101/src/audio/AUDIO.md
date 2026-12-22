@@ -6,7 +6,7 @@ Buses here: `motors` (six STS3215 servo loops, pitch/level from each joint's spe
 (gripper move / squeeze, object taps), `ui` (tick, error, success chime). ~12 persistent voice nodes,
 6 one-shot slots; no per-frame allocation.
 
-Off by default. Toggle: toolbar `#ux-sound` / key S -> `ux.setSound(on)`; a volume slider appears under
+Off by default. Toggle: toolbar `#ux-sound` / key N -> `ux.setSound(on)`; a volume slider appears under
 the button while sound is on. Preference persisted in `store` (`sound`, `soundVol`; try/catch).
 The context resumes on the first gesture after sound is enabled (iOS-safe).
 

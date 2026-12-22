@@ -1,17 +1,28 @@
 /* /sim/tasks/ — S3 task page of the shared engine; builds on ../robot/robot.css. */
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tabs .btn{flex:1 1 auto}
-.goal{margin:12px 0 0;font-size:15px}
-.hud{position:absolute;left:var(--pad);top:var(--pad);right:var(--pad);pointer-events:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.hud{position:absolute;z-index:1;left:var(--pad);top:var(--pad);right:var(--pad);pointer-events:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .hud p{margin:0}
-.hud-t{font-weight:600;font-size:18px;background:rgba(255,255,255,.85);padding:2px 8px}
-.hud-p{background:rgba(255,255,255,.85);padding:2px 8px;color:var(--ink)}
+.tabs{display:flex;gap:4px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 2px 10px rgba(14,14,14,.08);pointer-events:auto}
+.tabs .btn{flex:none;border:0;border-radius:22px;padding:0 16px;white-space:nowrap}
+.goal{flex-basis:100%;font-size:17px;font-weight:500}
+.coaching .hud{right:calc(var(--pad) + 296px)}
+.hud .goal{margin:0 0 0 4px}
+.hud-p{font-family:var(--mono);font-size:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-variant-numeric:tabular-nums}
+.hud-p.hit{animation:hit .7s ease-out}
+@keyframes hit{0%{background:var(--accent);transform:scale(1.08)}100%{background:#fff;transform:none}}
+.hud-b{pointer-events:auto;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:14px;cursor:pointer}
+.hud-b:hover{background:var(--sand)}
+.jd{margin:20px 0 8px}.jd summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:pointer}
+.jd summary::after{content:"+";margin-left:auto;font-size:20px}.jd[open] summary::after{content:"–"}
 .rec{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:13px;background:#fff;border:1px solid var(--accent);color:var(--accent-text);padding:2px 8px}
 .rec i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.2}}
-@media (prefers-reduced-motion:reduce){.rec i{animation:none}}
-.win{position:absolute;left:50%;bottom:var(--pad);transform:translateX(-50%);background:#fff;border:1px solid var(--ink);padding:16px 20px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:calc(100% - 2*var(--pad))}
+@media (prefers-reduced-motion:reduce){.rec i,.hud-p.hit{animation:none}}
+.win{position:absolute;z-index:2;left:50%;top:42%;transform:translate(-50%,-50%);border-radius:14px;box-shadow:0 8px 30px rgba(14,14,14,.16);background:#fff;border:1px solid var(--ink);padding:16px 20px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:calc(100% - 2*var(--pad))}
 .win p{margin:0}
 .win-h{font-weight:600;font-size:20px}
 #eps{margin:0 0 4px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+.win-k{font-family:var(--mono);font-size:12px;opacity:.75}
+.is-touch .win-k{display:none}
+@media (max-width:860px){.tabs .btn{padding:0 12px;font-size:14px}.goal{font-size:15px}
+  .coaching .hud{right:var(--pad)}.coaching .goal,.coaching .hud-p,.coaching .hud-b{display:none}.hud:not([hidden])~.ctl-coach{top:calc(var(--pad) + 62px)}}

@@ -1,82 +1,165 @@
-// sim/core — keyboard and gamepad control of a Joints instance. The page owns the selection display (onSelect).
-//   keyboard: ↑/↓ pick a joint, ←/→ move it (held: continuous), 1–9 pick joint n, G open/close the gripper,
-//             H home pose, space demo motion. Ignored while typing in a form field.
-//             With meta.drive: W/S forward/back, A/D turn left/right, Q/E strafe left/right (omni bases), held.
-//   gamepad:  sticks move the selected joint and the next three, LB/RB shift the selection, A home, B gripper.
-//             With meta.drive the left stick drives and the right stick moves the selected joint and the next one;
-//             on an omni base the left stick drives and strafes, right stick x turns, right stick y moves the selected joint.
+// sim/core — the visitor's commands: keyboard, gamepad, and the on-screen stick and buttons of controls.js, all merged
+// into one set of held keys and one analog stick, then applied to the current mode (scheme.js) every frame.
+//   WASD / arrows  drive, or move the gripper away / back / left / right as seen on the screen
+//   Q / E          up / down (arm), sideways (bases that strafe)      , / .  turn the wrist
+//   Space          gripper or whole hand                              Shift  slow and precise
+//   1–9            pick a joint, then ←/→ turn it, Esc lets go        J      next mode (drive ⇄ arm)
+//   H home pose · C camera · P demo motion
+//   gamepad: left stick = WASD, right stick y = height, right stick x = wrist or sideways, A gripper, B home, Y mode
+// Keys go by their place on the keyboard (e.code): WASD works on Czech, Russian and French layouts alike.
 
-const KEY_SPEED = 0.8;      // rad/s (or m/s × 0.1 for slide joints) while an arrow key is held
-const PAD_SPEED = 1.2;
+import { ArmIK } from './ik.js';
+import { modesOf, keyCode, asMove, heading, MOVE_CODES } from './scheme.js';
+
 const DEAD = 0.15;
+const SLOW = 0.3;
+const JOINT_SPEED = 0.9;     // rad/s for a picked joint
+const WRIST_SPEED = 1.6;
 
 export class Input {
-  constructor(joints, { onSelect, onAction, drive = null, target = window } = {}) {
-    this.J = joints; this.drive = drive; this.padDrive = [0, 0, 0]; this.sel = 0; this.held = new Set(); this.onSelect = onSelect; this.onAction = onAction;
-    this.padPrev = {};
+  /** sim: RobotSim. onSelect(i | -1), onMode(mode), onAction(name) tell the page what changed. */
+  constructor(sim, { onSelect, onMode, onAction, target = window } = {}) {
+    Object.assign(this, { sim, J: sim.joints, drive: sim.drive, onSelect, onMode, onAction, target });
+    this.held = new Set(); this.stick = { x: 0, y: 0 }; this.slow = false;
+    this.sel = 0; this.picked = false; this.padPrev = {}; this.used = new Set(); this.moving = false;
+    const m = sim.meta, tips = (m.tasks && m.tasks.tips) || [];
+    this.modes = modesOf(m, this.J.list, !!sim.drive);
+    for (const x of this.modes) if (x.kind === 'arm') x.ik = new ArmIK(sim.mj, sim.m, sim.d, this.J, tips[x.tip]);
+    this.mode = this.modes[0] || { kind: 'none', id: 'none' };
     this.down = (e) => this.key(e, true); this.up = (e) => this.key(e, false);
+    this.clear = () => this.release();
     target.addEventListener('keydown', this.down); target.addEventListener('keyup', this.up);
-    window.addEventListener('blur', () => this.held.clear());
-    this.target = target;
+    window.addEventListener('blur', this.clear); document.addEventListener('visibilitychange', this.clear);
   }
-  dispose() { this.target.removeEventListener('keydown', this.down); this.target.removeEventListener('keyup', this.up); }
+  dispose() {
+    this.target.removeEventListener('keydown', this.down); this.target.removeEventListener('keyup', this.up);
+    window.removeEventListener('blur', this.clear); document.removeEventListener('visibilitychange', this.clear);
+    for (const x of this.modes) if (x.ik) x.ik.dispose();
+  }
+  release() { this.held.clear(); this.stick.x = this.stick.y = 0; this.slow = false; }
 
-  select(i) { const n = this.J.count; if (!n) return; this.sel = ((i % n) + n) % n; this.onSelect && this.onSelect(this.sel); }
-  speed(i) { return this.J.list[i].slide ? 0.1 : 1; }
-  gripToggle() {
-    const g = this.J.list.findIndex((j) => j.grip); if (g < 0) return;
-    const j = this.J.list[g], open = this.J.target(g) < (j.lo + j.hi) / 2;
-    this.J.playing = false; this.J.set(g, open ? j.hi : j.lo);
+  setMode(mode) {
+    const x = typeof mode === 'string' ? this.modes.find((k) => k.id === mode) : mode;
+    if (!x || x === this.mode) return;
+    this.release(); if (this.drive) this.drive.set(0, 0, 0);
+    this.mode = x; this.pick(-1);
+    this.onMode && this.onMode(x);
   }
+  nextMode() { if (this.modes.length > 1) { this.setMode(this.modes[(this.modes.indexOf(this.mode) + 1) % this.modes.length]); this.act('mode'); } }
+
+  /** Pick a joint for the arrows (-1: let go). */
+  pick(i) {
+    const n = this.J.count, was = this.picked ? this.sel : -1;
+    this.picked = n > 0 && i >= 0; if (this.picked) this.sel = ((i % n) + n) % n;
+    const now = this.picked ? this.sel : -1;
+    if (now !== was) this.onSelect && this.onSelect(now);
+  }
+  /** The arrows belong to one joint: it was picked, or the robot has no better way of moving. */
+  get byJoint() { return this.picked || this.mode.kind === 'joints'; }
+  act(name) { this.used.add(name); this.onAction && this.onAction(name); }
+
+  /* ---------- one-shot actions ---------- */
+  grip() {
+    const J = this.J;
+    if (this.mode.kind === 'hand') { this.fist(); return; }
+    let g = this.mode.ik ? this.mode.ik.grip : -1;
+    if (g < 0) g = J.list.findIndex((j) => j.grip);
+    if (g < 0) return;
+    const j = J.list[g], open = J.target(g) < (j.lo + j.hi) / 2;
+    J.playing = false; J.set(g, open ? j.hi : j.lo); this.act('grip');
+  }
+  get hasGrip() { return this.mode.kind === 'hand' || (this.mode.kind === 'arm' && this.mode.ik.grip >= 0); }
+  bent(f) { return Object.entries(f.pose).every(([n, v]) => { const i = this.J.index(n); return Math.abs(this.J.target(i) - this.J.clamp(i, v)) < Math.abs(v - this.J.home[i]) / 2; }); }
+  bend(f, on) { this.J.playing = false; for (const [n, v] of Object.entries(f.pose)) { const i = this.J.index(n); this.J.set(i, on ? v : this.J.home[i]); } }
+  finger(k) { const f = this.mode.fingers && this.mode.fingers[k]; if (f) { this.bend(f, !this.bent(f)); this.act('finger'); } }
+  fist() { const F = this.mode.fingers, on = !F.every((f) => this.bent(f)); F.forEach((f) => this.bend(f, on)); this.act('grip'); }
+  home() { this.release(); this.J.goHome(); this.pick(-1); this.act('home'); }
+  play() { this.J.play(); this.act('play'); }
 
   key(e, down) {
-    const t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && t.type !== 'range')) return;
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const k = e.key;
-    const dk = this.drive && (/^[wasd]$/i.test(k) || (this.drive.holonomic && /^[qe]$/i.test(k))) ? k.toLowerCase() : null;
-    if (dk) { e.preventDefault(); if (down) this.held.add(dk); else this.held.delete(dk); return; }
-    if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); if (down) this.held.add(k); else this.held.delete(k); return; }
-    if (!down) return;
-    if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); this.select(this.sel + (k === 'ArrowDown' ? 1 : -1)); }
-    else if (/^[1-9]$/.test(k) && +k <= this.J.count) this.select(+k - 1);
-    else if (k === 'g' || k === 'G') this.gripToggle();
-    else if (k === 'h' || k === 'H') { this.J.goHome(); this.onAction && this.onAction('home'); }
-    else if (k === ' ') { e.preventDefault(); this.J.play(); this.onAction && this.onAction('play'); }
-  }
-
-  /** Called every frame by the page. */
-  tick(dt) {
-    const dir = (this.held.has('ArrowRight') ? 1 : 0) - (this.held.has('ArrowLeft') ? 1 : 0);
-    if (dir && this.J.count) { this.J.playing = false; this.J.nudge(this.sel, dir * KEY_SPEED * this.speed(this.sel) * dt); }
-    this.padDrive = [0, 0, 0];
-    this.pad(dt);
-    if (this.drive) {
-      const h = (c) => (this.held.has(c) ? 1 : 0);
-      const fwd = h('w') - h('s') || this.padDrive[0], turn = h('a') - h('d') || this.padDrive[1], strafe = h('q') - h('e') || this.padDrive[2];
-      this.drive.set(fwd, turn, strafe);
+    const t = e.target, code = keyCode(e);
+    if (!down) { this.held.delete(code); if (/^Shift/.test(code)) this.slow = false; return; }
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) {
+      if (t.type !== 'range' || /^(Arrow|Page|Home|End)/.test(code)) return;      // a focused slider keeps its own keys
     }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^Shift/.test(code)) { this.slow = true; return; }
+    if (MOVE_CODES.has(asMove(code))) { e.preventDefault(); if (!e.repeat) this.press(code); return; }
+    // a button or link reached with Tab keeps Space
+    if (code === 'Space' && t && t.closest && t.closest('button,a,summary')) return;
+    if (e.repeat) { if (code === 'Space') e.preventDefault(); return; }
+    const dg = /^Digit([1-9])$/.exec(code);
+    if (dg) { if (this.mode.kind === 'hand') this.finger(+dg[1] - 1); else if (+dg[1] <= this.J.count) { this.pick(+dg[1] - 1); this.act('pick'); } }
+    else if (code === 'Escape') this.pick(-1);
+    else if (code === 'Space' || code === 'KeyG') { e.preventDefault(); if (this.hasGrip) this.grip(); }
+    else if (code === 'KeyH') this.home();
+    else if (code === 'KeyP' && this.J.count) this.play();
+    else if (code === 'KeyJ') this.nextMode();
+    else if (code === 'KeyC') this.act('camera');
+    else if (code === 'KeyR') this.act('restart');
+    else if (code === 'Enter' && !(t && t.closest && t.closest('button,a,summary'))) this.act('enter');
+  }
+  /** Hold a key (also the on-screen buttons). WASD take the arrows back from a picked joint. */
+  press(code) {
+    if (this.picked && /^Key/.test(code)) this.pick(-1);
+    this.held.add(code);
+    if ((this.mode.kind === 'joints' && /^(ArrowUp|ArrowDown|KeyW|KeyS)$/.test(code)) || (this.mode.kind === 'hand' && /^Arrow(Up|Down)$/.test(code))) this.pick((this.picked ? this.sel : -1) + (/Down|KeyS/.test(code) ? 1 : this.picked ? -1 : this.J.count));
+  }
+  lift(code) { this.held.delete(code); }
+
+  /* ---------- every frame ---------- */
+  axes(dt) {
+    const h = (...c) => (c.some((x) => this.held.has(x)) ? 1 : 0), c1 = (v) => Math.max(-1, Math.min(1, v));
+    const pad = this.pad(dt), k = this.slow ? SLOW : 1;
+    return {
+      y: k * c1(h('KeyW', 'ArrowUp') - h('KeyS', 'ArrowDown') + this.stick.y + pad.y), x: k * c1(h('KeyD', 'ArrowRight') - h('KeyA', 'ArrowLeft') + this.stick.x + pad.x),
+      z: k * c1(h('KeyQ') - h('KeyE') + pad.z), w: k * c1(h('Comma') - h('Period') + pad.w)
+    };
   }
 
-  pad(dt) {
-    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-    const p = [...pads].find((x) => x && x.connected);
-    if (!p) return;
+  /** Called by the page before every physics advance. */
+  tick(dt) {
+    const a = this.axes(dt), { J, mode } = this;
+    let fwd = 0, turn = 0, strafe = 0, arm = false;
+    if (this.byJoint) {
+      if (a.x && J.count) { J.playing = false; J.nudge(this.sel, a.x * JOINT_SPEED * (J.list[this.sel].slide ? 0.1 : 1) * dt); this.used.add('joint'); }
+    } else if (mode.kind === 'drive') {
+      fwd = a.y; turn = -a.x; strafe = this.drive.holonomic ? a.z : 0;
+      if (fwd || turn || strafe) this.used.add('move');
+    } else if (mode.kind === 'arm') {
+      const ik = mode.ik;
+      if (a.x || a.y || a.z) {
+        const c = heading({ target: this.sim.view.controls.target, position: this.sim.view.camera.position });
+        const v = 0.45 * ik.length * dt, n = Math.max(1, Math.hypot(a.x, a.y));
+        if (!this.moving) ik.begin();
+        ik.moveBy([v * (c.f[0] * a.y + c.r[0] * a.x) / n, v * (c.f[1] * a.y + c.r[1] * a.x) / n, 0.8 * v * a.z]);
+        arm = true;
+        if (a.x || a.y) this.used.add('move'); if (a.z) this.used.add('height');
+      }
+      if (a.w && ik.roll >= 0) { J.playing = false; J.nudge(ik.roll, a.w * WRIST_SPEED * dt); this.used.add('wrist'); }
+    } else if (mode.kind === 'axes') {
+      [a.x, a.y, a.z].forEach((v, i) => {
+        if (!v || i >= J.count) return;
+        const j = J.list[i]; J.playing = false; J.nudge(i, v * (j.hi - j.lo) / 2.5 * dt); this.used.add('move');
+      });
+    }
+    this.moving = arm;
+    if (this.drive) this.drive.set(fwd, turn, strafe);
+  }
+
+  pad() {
+    const out = { x: 0, y: 0, z: 0, w: 0 };
+    const p = [...(navigator.getGamepads ? navigator.getGamepads() : [])].find((q) => q && q.connected);
+    if (!p) return out;
     const press = (b) => { const on = !!(p.buttons[b] && p.buttons[b].pressed), was = this.padPrev[b]; this.padPrev[b] = on; return on && !was; };
-    if (press(4)) this.select(this.sel - 1);
-    if (press(5)) this.select(this.sel + 1);
-    if (press(0)) { this.J.goHome(); this.onAction && this.onAction('home'); }
-    if (press(1)) this.gripToggle();
-    const ax = (a) => { const v = p.axes[a] || 0; return Math.abs(v) < DEAD ? 0 : v; };
-    const omni = this.drive && this.drive.holonomic;
-    if (this.drive) this.padDrive = omni ? [-ax(1), -ax(2), -ax(0)] : [-ax(1), -ax(0), 0];
-    // axes: left x, left y, right x, right y -> selected joint and the next three (with a drive: right stick only;
-    // omni: right stick y only, x turns)
-    if (this.J.count) (omni ? [3] : this.drive ? [2, 3] : [0, 1, 2, 3]).forEach((a, k) => {
-      const v = p.axes[a] || 0; if (Math.abs(v) < DEAD) return;
-      const i = (this.sel + k) % this.J.count;
-      this.J.playing = false;
-      this.J.nudge(i, (a % 2 ? -v : v) * PAD_SPEED * this.speed(i) * dt);
-    });
+    if (press(0) && this.hasGrip) this.grip();
+    if (press(1)) this.home();
+    if (press(3)) this.nextMode();
+    if (press(4)) this.pick(this.sel - 1);
+    if (press(5)) this.pick(this.picked ? this.sel + 1 : 0);
+    const ax = (i) => { const v = p.axes[i] || 0; return Math.abs(v) < DEAD ? 0 : v; };
+    out.x = ax(0); out.y = -ax(1);
+    if (this.mode.kind === 'drive') out.z = -ax(2); else { out.z = -ax(3); out.w = -ax(2); }
+    return out;
   }
 }

@@ -7,8 +7,8 @@ const deg = (v) => Math.round((v * 180) / Math.PI);
 const mm = (v) => Math.round(v * 1000);
 
 export class JointPanel {
-  constructor(el, joints, meta, lang, { onSelect } = {}) {
-    this.J = joints; this.rows = []; this.onSelect = onSelect;
+  constructor(el, joints, meta, lang) {
+    this.J = joints; this.rows = [];
     el.textContent = '';
     const groups = (meta.groups || []).map((g) => ({ id: g.id, label: tr(g.label, lang), items: [] }));
     const loose = { id: null, label: '', items: [] };
@@ -35,7 +35,8 @@ export class JointPanel {
     input.value = String(this.J.target(i));
     input.setAttribute('aria-valuetext', '');
     input.addEventListener('input', () => { this.J.playing = false; this.J.set(i, +input.value); });
-    input.addEventListener('focus', () => this.onSelect && this.onSelect(i));
+    // picked with the mouse or a finger the slider gives the arrows back when let go; reached with Tab it keeps them
+    input.addEventListener('pointerup', () => input.blur());
     const range = document.createElement('div'); range.className = 'jrange';
     range.textContent = `${fmt(j.lo)} … ${fmt(j.hi)} ${unit}`;
     wrap.append(label, input, range);

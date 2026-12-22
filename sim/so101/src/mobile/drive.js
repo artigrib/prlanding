@@ -8,6 +8,7 @@
 // - The goal line starts with the mode ("Jízda ·" / "Ruka ·") and shows the measured speed of the cart.
 // - Action bar: [Jízda | Ruka] · Rychlost 1–3 · Pohled · Znovu. No touch driving yet (campaign PR 3).
 
+import { latinKey } from '../latinkey.js';
 import { BaseDrive, SPEED_LEVELS, CARRY_POSE } from './base.js';
 import { keyAction, keyRelease, MODE_LABEL } from './keys.js';
 import { VIEW_LABEL } from './camera.js';
@@ -139,7 +140,7 @@ export class MobileDrive {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const tg = e.target, tag = tg && tg.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (tg && tg.isContentEditable)) return;
-      const a = keyAction(e.key, e.code, this.mode);
+      const a = keyAction(latinKey(e), e.code, this.mode);
       if (!a) return;
       e.preventDefault();
       if (e.key === ' ') this.spaceEaten = true;   // a focused button must not also get Space's click
@@ -155,7 +156,7 @@ export class MobileDrive {
     });
     addEventListener('keyup', (e) => {
       if (e.key === ' ' && this.spaceEaten) { this.spaceEaten = false; e.preventDefault(); }
-      const r = keyRelease(e.key); if (r) this.drive.release(r);
+      const r = keyRelease(latinKey(e)); if (r) this.drive.release(r);
     });
     // a key released outside the page would keep the cart going: stop when the page loses focus
     addEventListener('blur', () => this.drive.brake());

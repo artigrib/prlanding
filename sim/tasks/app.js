@@ -4,10 +4,12 @@
 // it through window.__sim.advance(sec).
 
 import { pickLang, STRINGS } from '../core/i18n.js';
-import { tr, strafes } from '../core/meta.js';
+import { tr } from '../core/meta.js';
 import { hasWebGL, loadRobot, loadMeta, RobotSim } from '../core/engine.js';
 import { JointPanel } from '../core/panel.js';
-import { Input } from '../core/input.js';
+import { Controls } from '../core/controls.js';
+import { modeFor } from '../core/scheme.js';
+import { Guide } from './guide.js';
 import { MODELS_DIR } from '../core/mujoco.js';
 import { fetchBytes } from '../core/fetch.js';
 import { taskReader, workspace, Mission, Recorder, MISSION_TEXT } from '../core/tasks.js';
@@ -106,17 +108,17 @@ async function start() {
   $('c').setAttribute('aria-label', `${S.model} ${name}`);
   $('model-a').href = '../robot/' + q({ id });
   const kit = $('kit'); kit.href = lang === 'en' ? `../../en/kit/${meta.id}/` : `../../sada/${meta.id}/`; kit.hidden = false;
-  $('keys').textContent = (meta.joints.length ? S.keys : '') + ((meta.drive || meta.gait) ? ' ' + S.driveKeys + (strafes(meta) ? ' ' + S.omniKeys : '') : '');
-  if (!meta.joints.length) { $('joints-h').hidden = true; $('b-home').hidden = true; }
+  $('keys').textContent = S.keys;
+  if (!meta.joints.length) { $('joints-d').hidden = true; $('b-home').hidden = true; }
   const src = $('source'); src.textContent = '';
   const a = document.createElement('a'); a.href = meta.source.cad; a.rel = 'noopener'; a.textContent = S.source;
   src.append(a, ` · ${meta.source.authors} · ${S.licence} ${meta.source.license}`);
 
-  let input, mission = null, rec, recOn = false;
+  let controls, mission = null, rec, recOn = false;
   const episodes = [];
   const sim = new RobotSim(parts, {
     canvas: $('c'),
-    onFrame: (dt) => input.tick(dt),
+    onFrame: (dt) => controls.tick(dt),
     afterStep: (dt) => step(dt),
     onContextLost: () => fail(S.failed),
     onContextRestored: () => { $('err').hidden = true; api.error = null; }
@@ -124,9 +126,20 @@ async function start() {
   const { mj } = parts, m = sim.m, d = sim.d, J = sim.joints;
   const ws = workspace(mj, m, d, meta);
   rec = new Recorder({ mj, m, d, joints: J, drive: sim.drive }, meta);
-  const panel = new JointPanel($('joints'), J, meta, lang, { onSelect: (i) => input.select(i) });
-  input = new Input(J, { drive: sim.drive, onSelect: (i) => panel.select(i) });
-  input.select(0);
+  const panel = new JointPanel($('joints'), J, meta, lang);
+  // driving: the camera sits behind the robot and turns with it; otherwise the view of meta.view
+  const view = () => sim.view.setChase(controls.input.mode.kind === 'drive' ? meta.tasks.lerobot.base?.forward || [1, 0] : null);
+  controls = new Controls(sim, {
+    stage: $('c').parentElement, lang, panel, coach: !TEST || params.get('guide') === '1',
+    onAction: (name) => {
+      if (name === 'camera') sim.view.resetView();
+      else if (name === 'restart') begin();
+      else if (name === 'enter' && mission && mission.done) begin(seed + 1);
+    },
+    onMode: view
+  });
+  const { input } = controls;
+  view();
   $('b-home').addEventListener('click', () => J.goHome());
   $('b-view').addEventListener('click', () => sim.view.resetView());
 
@@ -137,6 +150,7 @@ async function start() {
   const matDone = new T.MeshStandardMaterial({ color: 0x2E8B57, transparent: true, opacity: 0.45, roughness: 0.6 });
   const tipMat = new T.MeshStandardMaterial({ color: 0x0E0E0E, roughness: 0.5 });
   let marks = [], tips = [];
+  const guide = new Guide(sim);
   function buildMarkers() {
     markers.clear(); marks = []; tips = [];
     for (const t of mission.targets) {
@@ -148,6 +162,7 @@ async function start() {
       markers.add(mesh); marks.push(mesh);
     }
     if (mission.kind !== 'drive') for (let i = 0; i < mission.tips.length; i++) { const s = new T.Mesh(new T.SphereGeometry(0.006, 12, 8), tipMat); markers.add(s); tips.push(s); }
+    guide.reset(mission);
     paintMarkers(0);
   }
   function paintMarkers(time) {
@@ -157,6 +172,7 @@ async function start() {
       if (mission.targets[i].shape === 'ball') mesh.scale.setScalar(pulse);
     });
     if (tips.length) mission.tipsNow().forEach((p, i) => tips[i].position.set(p[0], p[1], p[2]));
+    guide.update(mission, time);
   }
 
   /* ---------- missions ---------- */
@@ -169,16 +185,18 @@ async function start() {
     $('tabs').append(b); return b;
   });
   function hud() {
-    const t = mission.text;
-    $('hud-t').textContent = t[lang];
-    $('hud-p').textContent = mission.done ? L.time(mission.time) : `${L.goalN(mission.k, mission.total)} · ${L.time(mission.time)}`;
+    const far = guide.distance, num = (v, n) => { const x = v.toFixed(n); return lang === 'en' ? x : x.replace('.', ','); };
+    const togo = far == null || mission.done ? '' : ' · ' + (mission.kind === 'drive' ? num(far, 1) + ' m' : Math.round(far * 100) + ' cm');
+    const txt = mission.done ? L.time(mission.time) : `${L.goalN(mission.k, mission.total)}${togo} · ${L.time(mission.time)}`;
+    if ($('hud-p').textContent !== txt) $('hud-p').textContent = txt;
   }
   function begin(nextSeed = seed) {
     seed = nextSeed;
     if (rec.recording) rec.stop(false);                 // a restarted round is not a demonstration
-    sim.reset(); input.held.clear();
+    sim.reset(); input.release(); input.pick(-1);
     mission = new Mission({ mj, m, d, meta, ws }, kind, seed).start();
-    sim.view.sync();
+    input.setMode(modeFor(input.modes, kind));
+    sim.view.sync(); sim.view.resetView();
     buildMarkers();
     tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mission === kind)));
     $('goal').textContent = lang === 'en' ? mission.text.goalEn : mission.text.goalCs;
@@ -191,7 +209,13 @@ async function start() {
     rec.tick();
     if (mission.done) return;
     const r = mission.update(dt);
+    if (r.event) hit();
     if (r.event === 'done') finish();
+  }
+  function hit() {
+    const p = $('hud-p'); p.classList.remove('hit'); void p.offsetWidth; p.classList.add('hit');     // restart the flash
+    $('hud-live').textContent = mission.done ? L.done : L.goalN(mission.k, mission.total);
+    if (controls.touch && navigator.vibrate) navigator.vibrate(25);
   }
   function finish() {
     let saved = false;
@@ -228,7 +252,7 @@ async function start() {
   const draw = () => {
     if (sim.disposed) return;
     clock += 1 / 60;
-    panel.update(); paintMarkers(clock); hud(); $('rec-dot').hidden = !rec.recording;
+    panel.update(); controls.paint(); paintMarkers(clock); hud(); $('rec-dot').hidden = !rec.recording;
     requestAnimationFrame(draw);
   };
   requestAnimationFrame(draw);
@@ -237,13 +261,13 @@ async function start() {
   begin();
   $('tasks-ui').hidden = false;
   Object.assign(api, {
-    sim, meta, joints: J, input, ws, episodes,
-    advance: (sec) => { sim.advance(sec); panel.update(); paintMarkers(clock); hud(); },
+    sim, meta, joints: J, input, controls, guide, ws, episodes,
+    advance: (sec) => { sim.advance(sec); panel.update(); controls.paint(); paintMarkers(clock); hud(); sim.view.render(); },
     mission: (k, s) => { kind = k; begin(s ?? seed); },
     record: (on) => { if (on !== recOn) $('b-rec').click(); },
     targets: () => mission.targets.map((t) => ({ pos: t.pos, r: t.r, shape: t.shape, q: t.q || null })),
     exportZip: async () => { const z = await exportZip(); return { name: z.name, size: z.bytes.length, files: Object.keys(z.files), info: JSON.parse(z.files['meta/info.json']) }; },
-    state: () => ({ id: meta.id, mission: mission.kind, seed, k: mission.k, total: mission.total, done: mission.done, recording: rec.recording,
+    state: () => ({ id: meta.id, mode: input.mode.id, mission: mission.kind, seed, k: mission.k, total: mission.total, done: mission.done, recording: rec.recording,
       episodes: episodes.length, cube: mission.cubePos(), tips: mission.tipsNow(), resets: sim.resets, time: d.time })
   });
   $('loader').hidden = true;
