@@ -131,6 +131,8 @@
     -25,
     25
    ],
+   "damping": 0.005,
+   "armature": 0.0002,
    "follow": {
     "joint": "steer",
     "ratio": 1
@@ -243,9 +245,9 @@
    "robot_type": "zcar2",
    "joints": {},
    "base": {
-    "x": 0.69,
+    "x": 0.72,
     "y": 0,
-    "theta": 185,
+    "theta": 162,
     "forward": [
      0,
      1

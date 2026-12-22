@@ -131,6 +131,8 @@ export class Viewer {
       this.grid.position.y = this.gridAt[1] + Math.round((x[3 * b + 1] - this.gridAt[1]) / cell) * cell;
       this.floor.position.x = x[3 * b]; this.floor.position.y = x[3 * b + 1];
     }
+    // so does the sun: its shadow covers only a few robot sizes
+    this.sun.position.x += dx; this.sun.position.z -= dy; this.sun.target.position.x += dx; this.sun.target.position.z -= dy;
     this.refollow();
   }
 
@@ -139,7 +141,7 @@ export class Viewer {
   setChase(forward) {
     const was = !!this.chase;
     this.chase = forward && this.followBody >= 0 ? { a0: Math.atan2(forward[1], forward[0]), yaw: null } : null;
-    if (this.chase || was) this.resetView();
+    if (this.chase || was) { this.resize(); this.resetView(); }
   }
   /** Heading of the followed body on the floor (rad, MuJoCo). */
   yaw() { const R = this.d.xmat, b = 9 * this.followBody, c = this.chase.a0; const x = Math.cos(c), y = Math.sin(c); return Math.atan2(R[b + 3] * x + R[b + 4] * y, R[b] * x + R[b + 1] * y); }
@@ -177,7 +179,7 @@ export class Viewer {
     const e = 2.5 * r;
     Object.assign(sun.shadow.camera, { left: -e, right: e, top: e, bottom: -e, near: 0.01, far: 10 * r + 2 });
     sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.002;
-    scene.add(sun, sun.target);
+    scene.add(sun, sun.target); this.sun = sun;
     const fill = new T.DirectionalLight(0xffffff, 0.6); fill.position.set(c[0] - 2 * r, c[2] + r, -c[1] - 1.5 * r); scene.add(fill);
   }
 
@@ -191,7 +193,7 @@ export class Viewer {
     }
     let dist = v.distance || b.radius * 3.2;
     let az = ((v.azimuth != null ? v.azimuth : -135) * Math.PI) / 180, el = ((v.elevation != null ? v.elevation : 25) * Math.PI) / 180;
-    if (this.chase) { this.chase.yaw = this.yaw(); az = this.chase.yaw - Math.PI / 2; el = 0.5; dist *= 1.25; }
+    if (this.chase) { this.chase.yaw = this.yaw(); az = this.chase.yaw - Math.PI / 2; el = 0.4; dist *= 1.25; }
     // MuJoCo direction from target to camera: azimuth around z (0 = camera on -y looking along +y)
     const dx = Math.sin(az) * Math.cos(el), dy = -Math.cos(az) * Math.cos(el), dz = Math.sin(el);
     const p = [t[0] + dist * dx, t[1] + dist * dy, t[2] + dist * dz];
@@ -210,6 +212,7 @@ export class Viewer {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.fov = w / h < 1 ? 52 : 40;
+    if (this.chase) this.camera.setViewOffset(w, h, 0, -0.1 * h, w, h); else this.camera.clearViewOffset();    // driving: the road ahead stays clear of the mission text
     this.camera.updateProjectionMatrix();
   }
 

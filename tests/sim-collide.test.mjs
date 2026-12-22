@@ -104,3 +104,35 @@ for (const id of IDS.filter((x) => metaOf(x).drive && !metaOf(x).gait)) {
     s.end();
   });
 }
+
+const STEERED = IDS.filter((x) => metaOf(x).drive && metaOf(x).drive.steer);
+for (const id of STEERED) {
+  test(`${id}: steers quickly, evenly to both sides, and rolls without hopping`, async () => {
+    const s = await setup(id), rate = [], F = 60;
+    const wheels = new Set(s.drive.wheels.map((w) => s.m.jnt_bodyid[s.m.actuator_trnid[2 * w.a]]));
+    s.run(0.5); s.drive.set(1, 0); s.run(1);
+    let n = 0, down = 0;
+    s.run(1, () => { n++; const on = new Set(); eachContact(s.d, (a, b) => { for (const g of [a, b]) if (wheels.has(s.m.geom_bodyid[g])) on.add(s.m.geom_bodyid[g]); }); down += on.size / wheels.size; });
+    assert.ok(down / n > 0.9, `wheels on the floor ${(100 * down / n).toFixed(0)} % of the time`);
+    for (const side of [1, -1]) { s.drive.set(1, side); s.run(1.5); let w = 0; s.run(1, () => { w += s.d.qvel[5] / F; }); rate.push(w * side); }
+    assert.ok(Math.min(...rate) > 0.3 && Math.abs(rate[0] - rate[1]) < 0.1 * rate[0], `turns ${rate.map((x) => x.toFixed(2)).join(' / ')} rad/s left / right`);
+    const lead = s.drive.servos[0], q = s.m.jnt_qposadr[s.m.actuator_trnid[2 * lead.a]];
+    s.drive.set(1, 1); s.run(0.5);
+    const goal = s.d.ctrl[lead.a] * lead.sign;
+    assert.ok(Math.abs(s.d.qpos[q] - goal) < 0.2 * Math.abs(goal), `from full right to full left in half a second: ${s.d.qpos[q].toFixed(2)} of ${goal.toFixed(2)} rad`);
+    s.end();
+  });
+
+  test(`${id}: turn without forward: a rover turns on the spot, a car stands`, async () => {
+    const s = await setup(id), rover = s.drive.servos.length > 1;
+    let tilt = 0;
+    s.run(0.5); const a = s.pose();
+    s.drive.set(0, 1); s.run(1, () => {});
+    let w = 0; s.run(2, () => { w += s.d.qvel[5] / 120; const [, x, y] = s.d.qpos.subarray(3, 6); tilt = Math.max(tilt, Math.hypot(x, y)); });
+    const b = s.pose(), far = Math.hypot(b.x - a.x, b.y - a.y);
+    assert.equal(s.drive.spins, rover);
+    if (rover) assert.ok(w > 0.3 && far < 0.3 && tilt < 0.05, `turns ${w.toFixed(2)} rad/s, ${far.toFixed(2)} m away, tilt ${tilt.toFixed(3)}`);
+    else assert.ok(Math.abs(w) < 0.02 && far < 0.01, `creeps ${w.toFixed(3)} rad/s, ${(far * 1000).toFixed(0)} mm`);
+    s.end();
+  });
+}
