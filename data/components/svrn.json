@@ -657,7 +657,7 @@
    "level": "changed",
    "title": "Malenki HV instead of the standard Malenki Nano",
    "title_cs": "Malenki HV místo standardního Malenki Nano",
-   "text": "Our catalogue listed the standard Malenki Nano. Its maker (Bristol Bot Builders) and FLS both say one channel of the standard Nano drives one N10 and point to the Malenki HV for 4× N10; the HV has 3 A peak per channel and 2–4S input. The plan uses the HV (+4 €). The original project says it is 'controlled by a Malenki Nano'; we could not open its PDF parts list, so if you follow the 2-motor belt variant, the standard Nano is enough.",
+   "text": "Our catalogue listed the standard Malenki Nano. Its maker (Bristol Bot Builders) and FLS both say one channel of the standard Nano drives one N10 and point to the Malenki HV for 4× N10; the HV has 3 A peak per channel and 2–4S input. The plan uses the HV (+€4). The original project says it is 'controlled by a Malenki Nano'; we could not open its PDF parts list, so if you follow the 2-motor belt variant, the standard Nano is enough.",
    "text_cs": "Náš katalog uváděl standardní Malenki Nano. Jeho výrobce (Bristol Bot Builders) i FLS uvádějí, že jeden kanál standardního Nano utáhne jeden N10, a pro 4× N10 odkazují na Malenki HV; HV má špičku 3 A na kanál a vstup 2–4S. Plán proto počítá s HV (+4 €). Původní projekt píše, že robota „řídí Malenki Nano“; jeho PDF s kusovníkem se nám otevřít nepodařilo. Pokud stavíte dvoumotorovou variantu s řemenem, stačí standardní Nano.",
    "sources": [
     {

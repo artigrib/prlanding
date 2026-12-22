@@ -313,7 +313,7 @@
       [/^(\d+) (sada|sady|sad)$/, function (m, n) { return n + (n === '1' ? ' kit' : ' kits'); }],
       [/^(\d+) položek$/, '$1 items'],
       [/^Projekt kusovník nezveřejňuje; seznam jsme sestavili z CAD sestavy a dokumentace projektu(?: \((.+)\))?\. Počty ověřte v CAD\.$/, function (m, d) { return 'The project publishes no bill of materials; we compiled this list from its CAD assembly and documentation' + (d ? ' (' + d + ')' : '') + '. Check the quantities in the CAD.'; }],
-      [/^hotové sady od (\d+) € za pár$/, 'ready-made kits from $1 € for a pair'],
+      [/^hotové sady od (\d+) € za pár$/, 'ready-made kits from €$1 for a pair'],
       [/^Parametry · (\d+)$/, 'Specifications · $1'],
       [/^Obr\. (\d+) — (.*)$/, 'Fig. $1 — $2'],
       // homepage section labels: the number changes when sections are added, the label does not
