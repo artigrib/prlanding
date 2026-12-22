@@ -35,12 +35,23 @@ export class Guide {
     rod.quaternion.setFromUnitVectors(new this.T.Vector3(0, 0, 1), d.divideScalar(n)); rod.scale.set(w, w, n);
   }
 
+  /** How far from p along direction u (floor, up to far) the arrow can go and still be seen: a ring behind the robot
+   *  is behind the camera too, on a phone the sides are close. */
+  onScreen(p, u, far) {
+    const v = this.v ||= new this.T.Vector3(), cam = this.sim.view.camera, near = 0.4 * far;
+    for (let k = far; k > near; k -= 0.05 * far) {
+      v.set(p[0] + u[0] * k, 0, -(p[1] + u[1] * k)).project(cam);
+      if (v.z < 1 && Math.abs(v.x) < 0.82 && v.y < 0.82 && v.y > -0.55) return k;      // lower down are the keys or the stick
+    }
+    return near;
+  }
+
   update(mission, time) {
     this.g.visible = !mission.done; if (mission.done) { this.distance = null; return; }
     const t = mission.targets[mission.k].pos;
     if (mission.kind === 'drive') {
       const x = this.sim.d.xpos, b = 3 * mission.root, dx = t[0] - x[b], dy = t[1] - x[b + 1], n = Math.hypot(dx, dy) || 1, r = this.sim.view.bounds.radius;
-      const k = Math.min(1.35 * r + 0.06 * r * Math.sin(time * 5), n);
+      const at = Math.min(1.35 * r, n), k = Math.min(this.onScreen([x[b], x[b + 1]], [dx / n, dy / n], at) + 0.06 * r * Math.sin(time * 5), n);
       this.distance = Math.max(0, n - mission.targets[mission.k].r);
       this.arrow.position.set(x[b] + dx / n * k, x[b + 1] + dy / n * k, 0.012 * r + 0.004); this.arrow.rotation.z = Math.atan2(dy, dx);
       return;

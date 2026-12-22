@@ -17,7 +17,7 @@ const T = {
     stick: 'Páčka', up: 'Nahoru', down: 'Dolů', left: 'Vlevo', right: 'Vpravo', wl: 'Zápěstí doleva', wr: 'Zápěstí doprava', close: 'Pustit kloub', prev: 'Předchozí kloub', next: 'Další kloub', less: 'Otočit zpět', more: 'Otočit vpřed',
     or: 'nebo', skip: 'Přeskočit', great: 'Výborně!',
     coach: {
-      drive: ['Rozjeďte robota', 'Držte W, zatáčejte A a D. Fungují i šipky.', 'Páčkou vlevo dole jeďte a zatáčejte.'],
+      drive: ['Rozpohybujte robota', 'Držte W, zatáčejte A a D. Fungují i šipky.', 'Páčkou vlevo dole robota vedete a zatáčíte.'],
       arm: ['Posuňte chapadlo', 'Držte W, A, S nebo D. Chapadlo jede po stole tím směrem, který vidíte.', 'Páčkou vlevo dole vedete chapadlo po stole.'],
       height: ['Teď výška', 'Q zvedá, E spouští.', 'Tlačítka se šipkami vpravo zvedají a spouštějí.'],
       grip: ['Zavřete chapadlo', 'Mezerník otevírá a zavírá.', 'Velké tlačítko vpravo otevírá a zavírá.'],
@@ -33,7 +33,7 @@ const T = {
     stick: 'Stick', up: 'Up', down: 'Down', left: 'Left', right: 'Right', wl: 'Wrist left', wr: 'Wrist right', close: 'Let go of the joint', prev: 'Previous joint', next: 'Next joint', less: 'Turn back', more: 'Turn forward',
     or: 'or', skip: 'Skip', great: 'Nice!',
     coach: {
-      drive: ['Get the robot moving', 'Hold W, steer with A and D. The arrows work too.', 'Drive and steer with the stick at the bottom left.'],
+      drive: ['Get the robot moving', 'Hold W, steer with A and D. The arrows work too.', 'Move and steer with the stick at the bottom left.'],
       arm: ['Move the gripper', 'Hold W, A, S or D. The gripper goes the way you see it on the screen.', 'The stick at the bottom left moves the gripper over the table.'],
       height: ['Now the height', 'Q lifts, E lowers.', 'The arrow buttons on the right lift and lower it.'],
       grip: ['Close the gripper', 'Space opens and closes it.', 'The big button on the right opens and closes it.'],

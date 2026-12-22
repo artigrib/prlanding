@@ -6,7 +6,7 @@ export const CONTRACT_VERSION = 1;
 export const LEVELS = ['S1', 'S2', 'S3'];
 export const ID_RE = /^[a-z0-9][a-z0-9_-]*$/;
 
-const TOP = ['id', 'version', 'level', 'name', 'page', 'model', 'files', 'keyframe', 'joints', 'groups', 'tip', 'view', 'render', 'drive', 'gait', 'tasks', 'source'];
+const TOP = ['id', 'version', 'level', 'name', 'page', 'model', 'files', 'keyframe', 'joints', 'groups', 'tip', 'view', 'render', 'drive', 'gait', 'stand', 'tasks', 'source'];
 const JOINT = ['name', 'actuator', 'label', 'group', 'grip'];
 const RENDER = ['materials', 'hideBodies', 'floor', 'visual', 'face'];
 const VIEW = ['target', 'distance', 'azimuth', 'elevation', 'follow'];
@@ -152,11 +152,13 @@ export function validateMeta(meta, folder) {
       for (const a of driveActuators(dr)) if (panel.has(a)) err.push(`drive: actuator "${a}" is also a panel joint's actuator`);
     }
   }
+  if (meta.stand !== undefined && !(meta.stand === true && meta.level !== 'S1' && !meta.drive)) err.push('stand: true, only for legged models with physics (S2, S3)');
   if (meta.gait !== undefined) {
     const g = meta.gait, names = new Set((meta.joints || []).map((j) => j && j.name));
     if (!isObj(g)) err.push('gait: object');
     else {
-      extra(g, ['freq', 'joints'], 'gait');
+      extra(g, ['freq', 'yaw', 'joints'], 'gait');
+      if (g.yaw !== undefined && !(isObj(g.yaw) && Object.keys(g.yaw).length === 2 && [g.yaw.rate, g.yaw.k].every((v) => isNum(v) && v > 0))) err.push('gait.yaw: {rate, k}, both over 0');
       if (meta.level === 'S1') err.push('gait needs physics (level S2 or S3)');
       if (meta.drive) err.push('gait: a model has wheels (drive) or legs (gait), not both');
       if (!(isNum(g.freq) && g.freq > 0 && g.freq < 10)) err.push('gait.freq: 0–10 Hz');

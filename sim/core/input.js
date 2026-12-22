@@ -125,7 +125,7 @@ export class Input {
     const a = this.axes(dt), { J, mode } = this;
     let fwd = 0, turn = 0, strafe = 0, arm = false;
     if (this.byJoint) {
-      if (a.x && J.count) { J.playing = false; const j = J.list[this.sel]; J.nudge(this.sel, a.x * (j.slide ? Math.min(0.1 * JOINT_SPEED, (j.hi - j.lo) / 2.5) : JOINT_SPEED) * dt); this.used.add('joint'); }
+      if (a.x && J.count) { J.byHand(this.sel); const j = J.list[this.sel]; J.nudge(this.sel, a.x * (j.slide ? Math.min(0.1 * JOINT_SPEED, (j.hi - j.lo) / 2.5) : JOINT_SPEED) * dt); this.used.add('joint'); }
     } else if (mode.kind === 'drive') {
       fwd = a.y; turn = -a.x; strafe = this.drive.holonomic ? a.z : 0;
       if (fwd || turn || strafe) this.used.add('move');
