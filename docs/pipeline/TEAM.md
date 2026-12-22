@@ -180,5 +180,5 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
   `stand: true` (duck, bhl) are held as on a stand. `meta.js`, the schema and `cad2mjcf.py` know `stand` and `gait.yaw`.
 - sesame: new gait. Forward is now its face (`lerobot.base.forward: [-1, 0]`), it used to walk backwards;
   `lerobot.base` of sesame and duck measured again: old recordings of these two used other nominal speeds.
-- `sim/core/render.js`: the light follows the robot (the shadow stayed at the start). `sim/tasks/guide.js`: the arrow
+- `sim/tasks/guide.js`: the arrow
   stays on the screen. `missionText()` in `tasks.js`: walkers walk, they do not drive.

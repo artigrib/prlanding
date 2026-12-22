@@ -77,7 +77,7 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
       const r = await p.evaluate(() => {
         const S = window.__sim, V = S.sim.view, held = S.input.held, start = V.yaw();
         const away = () => { const a = Math.atan2(-(V.controls.target.z - V.camera.position.z), V.controls.target.x - V.camera.position.x), e = a - V.yaw(); return Math.abs(Math.atan2(Math.sin(e), Math.cos(e))); };
-        const behind = away();
+        const behind = away(), lamp = () => { const p = V.sun.target.position, b = 3 * V.followBody; return [p.x - S.sim.d.xpos[b], p.z + S.sim.d.xpos[b + 1]]; }, l0 = lamp();
         const x0 = S.sim.d.xpos.slice(3 * V.followBody, 3 * V.followBody + 2), y0 = V.yaw();
         held.add('KeyW'); S.advance(1); held.clear();
         const x1 = S.sim.d.xpos.slice(3 * V.followBody, 3 * V.followBody + 2), fwd = (x1[0] - x0[0]) * Math.cos(y0) + (x1[1] - x0[1]) * Math.sin(y0);
@@ -90,10 +90,12 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
           S.sim.tick(1 / 30); S.sim.tick(1 / 30);
         }
         held.clear(); S.advance(0.1);
-        return { behind, fwd, done: S.state().done, k: S.state().k };
+        const l1 = lamp();
+        return { behind, fwd, done: S.state().done, k: S.state().k, lamp: Math.hypot(l1[0] - l0[0], l1[1] - l0[1]) };
       });
       ok(r.behind < 0.05, `${id}: camera behind the robot (${r.behind.toFixed(2)} rad off)`);
       ok(r.fwd > 0.02, `${id}: W goes away from the camera (${r.fwd.toFixed(2)} m)`);
+      ok(r.lamp < 0.01, `${id}: the light and its shadow keep up with the robot (${(r.lamp * 100).toFixed(1)} cm off)`);
       ok(r.done, `${id}: three rings with W, A, S, D only (${r.k}/3)`);
       ok(!p.errs.length, `${id}: no page errors ` + p.errs.join(' | ')); await p.context().close();
     }
