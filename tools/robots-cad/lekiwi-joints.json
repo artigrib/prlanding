@@ -16,7 +16,7 @@
   "license_file": "LICENSE.txt",
   "modified": "2026-12-22",
   "urdf": "URDF/LeKiwi.urdf",
-  "changes": "masses and inertias estimated from the part volumes (the URDF export carries solid-density masses, 17 kg in total); arm limits: the travel of the SO-101 MuJoCo model (MuJoCo Menagerie), set against the stops in the CAD, because the URDF leaves them unlimited; omni wheels as capsules that slide freely along the axle (rollers not modelled)",
+  "changes": "masses and inertias estimated from the part volumes (the URDF export carries solid-density masses, 17 kg in total), the battery part standing for battery, computer, driver board and cables (0.6 kg, our estimate); arm limits: the travel of the SO-101 MuJoCo model (MuJoCo Menagerie), set against the stops in the CAD, because the URDF leaves them unlimited; omni wheels as capsules that slide freely along the axle (rollers not modelled)",
   "yaw": -90
  },
  "joints": [
@@ -186,7 +186,7 @@
   ],
   [
    "Battery",
-   0.2
+   0.6
   ]
  ],
  "tasks": {

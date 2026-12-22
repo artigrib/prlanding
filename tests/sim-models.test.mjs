@@ -51,6 +51,7 @@ for (const id of ids) {
     const { mj, meta, model, data } = await load(id);
     model.opt.disableflags |= mj.mjtDisableBit ? mj.mjtDisableBit.mjDSBL_CONTACT.value : 16;
     const J = new Joints(mj, model, data, meta);
+    J.light = false;                 // servos alone, without the balance guard of a small omni base
     for (let i = 0; i < J.count; i++) {
       const j = J.list[i];
       for (const end of [0.25, 0.75]) {

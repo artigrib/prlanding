@@ -8,6 +8,9 @@ const KIN_SPEED = { hinge: 1.5, slide: 0.15 };   // S1 joint speed: rad/s or m/s
 const MAX_SUBSTEPS = 200;                         // physics: at most this many mj_step per call (slow frames)
 const SELF = 4;                                   // contype of the self-collision pieces (tools/robots-cad/collide.py)
 const TOUCH = 0.0005;                             // m: S1 links may press this deep into each other
+const REACH_SPEED = 1.5;                           // rad/s: how fast the commands of the arm on an omni base run after the targets
+const TIP = 0.02;                                 // rad: a mobile base leaning more than this from where it stood is being pushed over
+const BALANCE = 0.015;                            // m: how far inside the wheels the weight of an omni base stays
 const LIFT_TIME = 1;                              // s: the demo raises a legged robot onto its stand, and lowers it
 
 export class Joints {
@@ -30,6 +33,7 @@ export class Joints {
       return { name: j.name, label: j.label, group: j.group || null, grip: !!j.grip, jid, act,
         qadr: model.jnt_qposadr[jid], dof: model.jnt_dofadr[jid], slide: model.jnt_type[jid] === SLIDE, lo, hi };
     });
+    this.light = !!(meta.drive && meta.drive.omni);   // a small omni base with an arm: reachTick
     this.follow = this.followers();
     if (!this.physics && this.follow.length) { this.applyFollowers(); mj.mj_forward(model, data); }
     this.targets = this.list.map((j, i) => this.q(i));
@@ -53,7 +57,7 @@ export class Joints {
 
   set(i, v) { this.targets[i] = this.clamp(i, v); this.apply(i, this.targets[i]); return this.targets[i]; }
   nudge(i, dv) { return this.set(i, this.targets[i] + dv); }
-  apply(i, v) { const j = this.list[i]; if (this.physics && j.act >= 0) this.d.ctrl[j.act] = v; }
+  apply(i, v) { const j = this.list[i]; if (this.physics && j.act >= 0 && !this.light) this.d.ctrl[j.act] = v; }
   goHome() {
     this.playing = false;
     if (this.stand && this.stand.lift) return;        // standTick brings it home
@@ -85,7 +89,7 @@ export class Joints {
   /** Free joint of a mobile or walking robot { q, v } (the task page's loose cube is not one), else null. */
   freeRoot() {
     const { mj, m } = this, cube = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY.value, 'task_cube');
-    for (let j = 0; j < m.njnt; j++) if (m.jnt_type[j] === 0 && m.jnt_bodyid[j] !== cube) return { q: m.jnt_qposadr[j], v: m.jnt_dofadr[j] };
+    for (let j = 0; j < m.njnt; j++) if (m.jnt_type[j] === 0 && m.jnt_bodyid[j] !== cube) return { j, q: m.jnt_qposadr[j], v: m.jnt_dofadr[j] };
     return null;
   }
 
@@ -165,12 +169,45 @@ export class Joints {
       return;
     }
     if (this.stand) this.standTick(dt);
+    if (this.light) this.reachTick(dt);
     const ts = m.opt.timestep;
     this.acc += dt;
     let n = 0;
     while (this.acc >= ts && n < MAX_SUBSTEPS) { if (this.stand) this.holdRoot(); mj.mj_step(m, d); this.acc -= ts; n++; }
     if (n === MAX_SUBSTEPS) this.acc = 0;            // drop the backlog instead of spiralling
   }
+
+  /** An arm on a small omni base: a servo is strong enough to throw the base over, by a jump of a slider, by pressing on
+   *  the floor or by reaching too far out. Commands run after the targets at a steady pace, stop where the weight would
+   *  leave the wheels, and give way while the base leans. */
+  reachTick(dt) {
+    const { d, root: r } = this, [, x, y] = d.qpos.subarray(r.q + 3, r.q + 7), lean = 2 * Math.hypot(x, y) > TIP;
+    const J = this.list.filter((j) => j.act >= 0), now = J.map((j) => d.ctrl[j.act]);
+    const next = J.map((j, k) => {
+      const i = this.list.indexOf(j), v = (j.slide ? 0.1 : 1) * REACH_SPEED * dt, q = this.q(i);
+      return this.clamp(i, lean ? q + Math.max(-0.02, Math.min(0.02, now[k] - q)) : now[k] + Math.max(-v, Math.min(v, this.targets[i] - now[k])));
+    });
+    if (!lean && next.some((v, k) => v !== now[k])) {
+      const was = this.balance(J, now), ok = (c) => { const b = this.balance(J, c); return b > BALANCE || b > was; };
+      if (!ok(next)) {                              // the joints that bring the weight back still move
+        const c = now.slice();
+        next.forEach((v, k) => { const o = c[k]; c[k] = v; if (!ok(c)) c[k] = o; });
+        c.forEach((v, k) => { next[k] = v; });
+      }
+    }
+    J.forEach((j, k) => { d.ctrl[j.act] = next[k]; });
+  }
+  /** How far inside the triangle of its wheels an omni base would carry its weight with the arm at q (m, < 0: it falls). */
+  balance(J, q) {
+    const { mj, m, d, root: r } = this, s = this.scratch ||= new mj.MjData(m), b = m.jnt_bodyid[r.j];
+    s.qpos.set(d.qpos); J.forEach((j, k) => { s.qpos[j.qadr] = q[k]; });
+    mj.mj_kinematics(m, s); mj.mj_comPos(m, s);
+    const R = s.xmat.subarray(9 * b, 9 * b + 9), v = [0, 1, 2].map((k) => s.subtree_com[3 * b + k] - s.xpos[3 * b + k]);
+    const x = R[0] * v[0] + R[3] * v[1] + R[6] * v[2], y = R[1] * v[0] + R[4] * v[1] + R[7] * v[2];
+    const W = this.wheels ||= this.meta.drive.omni.map((w) => w.pos).sort((a, c) => Math.atan2(a[1], a[0]) - Math.atan2(c[1], c[0]));
+    return Math.min(...W.map((a, k) => { const c = W[(k + 1) % W.length]; return ((c[0] - a[0]) * (y - a[1]) - (c[1] - a[1]) * (x - a[0])) / Math.hypot(c[0] - a[0], c[1] - a[1]); }));
+  }
+  dispose() { if (this.scratch) { this.scratch.delete(); this.scratch = null; } }
 
   /** Deepest contact between links of the robot (m), 0 without one. */
   selfDepth() { return selfDepth(this.m, this.d); }

@@ -64,7 +64,7 @@ export class RobotSim {
   reset() {
     resetPose(this.mj, this.m, this.d, this.meta);
     this.joints.resetTargets();
-    if (this.drive) this.drive.apply();
+    if (this.drive) { this.drive.soft = null; this.drive.apply(); }
     this.view.sync();
   }
 
@@ -100,6 +100,7 @@ export class RobotSim {
     this.disposed = true;
     cancelAnimationFrame(this.raf);
     this.view.dispose();
+    this.joints.dispose();
     try { this.d.delete(); this.m.delete(); } catch (e) { /* already freed */ }
   }
 }
