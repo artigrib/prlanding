@@ -713,6 +713,9 @@ def assign(rules, parts):
     masses = [(p, float(m)) for p, m in rules.get('masses', [])]
     kept, unmatched = [], []
     for part in parts:
+        for p, by in rules.get('shift', []):      # CAD units: a part the authors placed wrong (floating, sunk)
+            if matches(p, part):
+                part.V = part.V + np.asarray(by, float)
         if part.path.startswith('primitive/'):
             kept.append(part)
             continue
@@ -1075,7 +1078,7 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
     anchor = {root: np.zeros(3)}
     axis = {}
     for l, j in joint_of.items():
-        anchor[l] = to_model(point(j['pos'], cad, f'joint {j["name"]}.pos')) - origin
+        anchor[l] = to_model(point(j['pos'], cad, f'joint {j["name"]}.pos') + np.asarray(j.get('shift', [0, 0, 0]), float)) - origin
         a = j.get('axis', [0, 0, 1])
         if isinstance(a, dict):   # {"part": regex, "local": [dx, dy, dz]}: a direction in the part file's frame
             sel = [q for q in cad if matches({k: v for k, v in a.items() if k in ('part', 'box')}, q)]
@@ -1083,7 +1086,7 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
                 raise RulesError(f'joint {j["name"]}.axis: "{a.get("part")}" matches {len(sel)} parts, needs 1')
             a = sel[0].M[:3, :3] @ np.asarray(a['local'], float)
         a = np.asarray(a, float) @ R.T
-        axis[l] = a / np.linalg.norm(a)
+        axis[l] = a / np.linalg.norm(a) * (-1 if j.get('reverse') else 1)     # "reverse": positive the other way
 
     # meshes and inertia per link
     budget = rules.get('mesh', {}).get('faces', 3000)
@@ -1109,6 +1112,7 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
         off = np.cumsum([0] + [len(p.V) for p in ps[:-1]])
         return weld(V, np.concatenate([p.F + o for p, o in zip(ps, off)]), 1e-6)
 
+    glide = {}                # collision piece -> its friction with the floor (ball casters)
     drawn = {}
     inertial, summary = {}, {'links': {}, 'faces': 0, 'mass': 0.0}
     for l in links:
@@ -1151,6 +1155,8 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
             write_msh(os.path.join(out, 'meshes', name + '.msh'), V, F)
             if visual is not None and role != 'collision':
                 drawn[name] = merged(fine[(mat, role, k)], l) if fine else full
+            if role == 'collision' and any(matches(x, p) for x in rules.get('glide', []) for p in ps):
+                glide[name] = 0.01
             geoms[l].append((name, mat, role != 'visual' and bool(ext.min() > 0.0015), role != 'collision'))
             summary['faces'] += len(F)
         summary['links'][l] = {'parts': len(mine), 'mass_kg': round(m_tot, 4)}
@@ -1171,18 +1177,19 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
             raise RulesError(f'joint {j["name"]}: a wheel that is not "left" or "right" must be "omni"')
         if j.get('steer') and not j.get('servo'):
             raise RulesError(f'joint {j["name"]}: a steering joint needs a servo')
-        if 'range' not in j and not j.get('wheel'):
+        if 'range' not in j and not (j.get('wheel') or j.get('passive')):     # wheels turn without end
             raise RulesError(f'joint {j["name"]}: needs a range')
         if rules.get('level', 'S2') != 'S1' and not (j.get('servo') or j.get('passive') or j.get('follow') or j.get('wheel')):
             raise RulesError(f'joint {j["name"]}: at {rules.get("level", "S2")} a joint needs "servo", "wheel", "passive" or "follow"')
         if 'label' not in j and not (j.get('passive') or j.get('follow') or j.get('wheel') or j.get('steer')):
             raise RulesError(f'joint {j["name"]}: needs a label {{cs, en}}')
     servo = {l: (None if j.get('passive') else servo_of(j, presets)) for l, j in joint_of.items()}
-    # omni wheels: the axle is driven, a child body with two free hinges in the wheel plane carries a collision
-    # sphere of the wheel radius (the usual MuJoCo stand-in for the rollers, which are not modelled)
+    # omni wheels: a capsule along the axle touches the floor. MuJoCo aligns a plane-capsule contact with the capsule,
+    # so an explicit <pair> can slide along the axle (the rollers, which are not modelled) and grip in the rolling
+    # direction. A sphere on two free hinges does not work: once it rolled 90°, a hinge lines up with the axle.
     omni = {}
     for l, j in joint_of.items():
-        if j.get('omni', False) is not False:      # true or {"radius": mm, "damping": …}
+        if j.get('omni', False) is not False:      # true or {"radius": mm, "slide": friction along the axle}
             o = j['omni'] if isinstance(j['omni'], dict) else {}
             a = np.asarray(axis[l], float)
             a = a / np.linalg.norm(a)
@@ -1191,9 +1198,7 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
             else:
                 V = np.concatenate([p.V for p in parts if p.link == l]) - anchor[l]
                 r = float(np.max(np.linalg.norm(V - np.outer(V @ a, a), axis=1)))
-            e1 = np.cross(a, [1, 0, 0] if abs(a[0]) < 0.9 else [0, 1, 0])
-            e1 /= np.linalg.norm(e1)
-            omni[l] = (r, e1, np.cross(a, e1), float(o.get('damping', 0.0005)))
+            omni[l] = (r, a, float(o.get('slide', 0.01)))
     ts = rules.get('timestep', 0.002)
     for l, s in servo.items():
         # once forcerange clips the actuator force, its kv acts explicitly: kv * dt must stay well below the
@@ -1257,16 +1262,11 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
                 xml.append(f'{pad}  <geom class="visual" mesh="{name}" material="{mat}"/>')
             nocol = rules.get('nocollide', {})
             if coll and not (isinstance(nocol, dict) and nocol.get(l)) and l not in omni:
-                xml.append(f'{pad}  <geom class="collision" mesh="{name}"/>')
+                slip = f' priority="1" friction="{fmt(glide[name])} 0.005 0.0001"' if name in glide else ''
+                xml.append(f'{pad}  <geom class="collision" mesh="{name}"{slip}/>')
         if l in omni:
-            r, e1, e2, dmp = omni[l]
-            n = joint_of[l]['name']
-            xml.append(f'{pad}  <body name="{l}_rollers">')
-            xml.append(f'{pad}    <inertial pos="0 0 0" mass="0.001" diaginertia="1e-7 1e-7 1e-7"/>')
-            xml.append(f'{pad}    <joint name="{n}_roll1" type="hinge" axis="{fmt(e1)}" damping="{fmt(dmp)}" armature="0.0001"/>')
-            xml.append(f'{pad}    <joint name="{n}_roll2" type="hinge" axis="{fmt(e2)}" damping="{fmt(dmp)}" armature="0.0001"/>')
-            xml.append(f'{pad}    <geom class="collision" type="sphere" size="{fmt(r)}"/>')
-            xml.append(f'{pad}  </body>')
+            r, a, _ = omni[l]
+            xml.append(f'{pad}  <geom name="{joint_of[l]["name"]}_floor" class="collision" type="capsule" size="{fmt(r)} 0.004" zaxis="{fmt(a)}"/>')
         for c in children[l]:
             body(c, depth + 1, anchor[l])
         xml.append(f'{pad}</body>')
@@ -1286,10 +1286,13 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
             xml.append(f'    <joint joint1="{joint_of[l]["name"]}" joint2="{f["joint"]}" polycoef="{fmt(f.get("offset", 0))} {fmt(f.get("ratio", 1))} 0 0 0" solref="0.005 1"/>')
         xml.append('  </equality>')
     excl = rules.get('exclude', [])
-    if excl:
+    if excl or omni:
         xml.append('  <contact>')
         for a, b in excl:
             xml.append(f'    <exclude body1="{a}" body2="{b}"/>')
+        for l in order:
+            if l in omni:
+                xml.append(f'    <pair geom1="floor" geom2="{joint_of[l]["name"]}_floor" condim="4" friction="{fmt(omni[l][2])} 1 0.003 0.0001 0.0001"/>')
         xml.append('  </contact>')
     wheels = [l for l in order if joint_of[l].get('wheel')]
 
@@ -1323,7 +1326,7 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
     if rules.get('free'):
         qpos += [0, 0, float(rules['free'].get('height', 0)), 1, 0, 0, 0]
     for l in order:
-        qpos += [home(joint_of[l])] + ([0.0, 0.0] if l in omni else [])
+        qpos += [home(joint_of[l])]
     ctrl = [home(joint_of[l]) * gear(joint_of[l]) for l in acts] + [0.0] * len(wheels)
     xml.append('  <keyframe>')
     xml.append(f'    <key name="home" qpos="{fmt(qpos)}"' + (f' ctrl="{fmt(ctrl)}"' if ctrl else '') + '/>')

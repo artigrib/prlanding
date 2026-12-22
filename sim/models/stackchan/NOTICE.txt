@@ -10,4 +10,5 @@ Not from the authors' CAD: simplified stand-ins (boxes, cylinders) for bought pa
 Changes: converted from the authors' CAD (case/case_SG90/shell_SG90.step, case/case_SG90/bracket_SG90.step, case/case_SG90/feet_SG90.step) by tools/robots-cad/cad2mjcf.py
 with tools/robots-cad/stackchan-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints
 and actuators, masses and inertias estimated from volumes, recoloured, the authors publish the shell, bracket and feet as separate parts; we placed the bracket by its tilt pin in the shell's side hole and the feet under the pan servo following the authors' assembly photos (case/README.md), so the positions may differ slightly from theirs; the M5Stack module on the front is a simplified box stand-in, the servos, board, battery backpack and screws are not modelled.
-Modified 2026-12-21 by printedrobotics.cz. This derivative is shared under the same licence, Apache-2.0.
+Convex pieces for contact between the links added from visual.glb by tools/robots-cad/collide.py.
+Modified 2026-12-22 by printedrobotics.cz. This derivative is shared under the same licence, Apache-2.0.

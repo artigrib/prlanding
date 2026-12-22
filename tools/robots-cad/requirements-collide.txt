@@ -1,0 +1,4 @@
+# collide.py (self-collision pieces of sim/models/); node is needed as well
+-r requirements-sim.txt
+vhacdx==0.1.1
+libigl==2.6.3

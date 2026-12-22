@@ -9,4 +9,5 @@ Copyright 2018 California Institute of Technology. Government Sponsorship Acknow
 Changes: converted from the authors' CAD (ROS/osr_gazebo/urdf/osr.urdf.xacro) by tools/robots-cad/cad2mjcf.py
 with tools/robots-cad/osr-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints
 and actuators, masses and inertias estimated from volumes, recoloured, expanded with xacro (collision:=simple); the rocker pivots, fixed in the Gazebo description, are free hinges again, coupled left to right as by the rover's differential bar; corner steering and six wheel drives as velocity and position actuators; masses are our estimates per part (about 14 kg in total, body with batteries and electronics 4.5 kg, each wheel with its motor 0.55 kg) because the Gazebo description's inertials add up to 42 kg.
-Modified 2026-12-21 by printedrobotics.cz. This derivative is shared under the same licence, Apache-2.0.
+Convex pieces for contact between the links added from visual.glb by tools/robots-cad/collide.py.
+Modified 2026-12-22 by printedrobotics.cz. This derivative is shared under the same licence, Apache-2.0.

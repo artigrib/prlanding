@@ -14,7 +14,7 @@
   "license": "Apache-2.0",
   "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
   "license_file": "LICENSE",
-  "modified": "2026-12-21",
+  "modified": "2026-12-22",
   "urdf": "mini_bdx/robots/open_duck_mini_v2/robot.urdf",
   "changes": "joint limits, masses and inertias are the authors' URDF values; servo gains and joint damping from the authors' MJCF (robot.xml next to the URDF)"
  },

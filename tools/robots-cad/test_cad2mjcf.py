@@ -279,7 +279,8 @@ END-ISO-10303-21;
         self.assertAlmostEqual(d.qpos[m.jnt_qposadr[m.joint('steer').id]], -0.3, delta=0.03)
         rules['joints'][2]['steer'] = True
 
-        # omni wheels: the left wheel as an omni wheel in group "front"; the axle is driven, the sphere rolls sideways
+        # omni wheels: the left wheel as an omni wheel in group "front"; the axle is driven, a capsule grips in
+        # the rolling direction and slides along the axle
         rules['joints'][0].update(wheel='front', omni={})
         out = os.path.join(self.tmp, 'kiwi-out')
         c2m.build(rules, c2m.assign(rules, c2m.load_parts(rules, src)), out)
@@ -291,11 +292,15 @@ END-ISO-10303-21;
         self.assertNotIn('left', drive)
         self.assertNotIn('wheels', drive)
         m = mujoco.MjModel.from_xml_path(os.path.join(out, 'robot.xml'))
-        g = [i for i in range(m.ngeom) if m.geom_bodyid[i] == m.body('wheel_l_rollers').id]
-        self.assertEqual(m.geom_type[g[0]], mujoco.mjtGeom.mjGEOM_SPHERE)
-        self.assertAlmostEqual(m.geom_size[g[0]][0], np.hypot(0.030, 0.030), places=6)   # box corner from the axle
-        a1, a2 = m.joint('left_roll1').axis, m.joint('left_roll2').axis
-        self.assertAlmostEqual(abs(a1 @ [0, 1, 0]) + abs(a2 @ [0, 1, 0]) + abs(a1 @ a2), 0, places=9)
+        g = m.geom('left_floor')
+        self.assertEqual(g.type[0], mujoco.mjtGeom.mjGEOM_CAPSULE)
+        self.assertAlmostEqual(g.size[0], np.hypot(0.030, 0.030), places=6)   # box corner from the axle
+        R = np.zeros(9)
+        mujoco.mju_quat2Mat(R, g.quat)
+        self.assertAlmostEqual(abs(R.reshape(3, 3)[:, 2] @ m.joint('left').axis), 1, places=6)   # lies along the axle
+        self.assertEqual(m.npair, 1)
+        self.assertEqual({m.pair_geom1[0], m.pair_geom2[0]}, {m.geom('floor').id, g.id})
+        np.testing.assert_allclose(m.pair_friction[0][:2], [0.01, 1])
         d = mujoco.MjData(m)
         mujoco.mj_resetDataKeyframe(m, d, 0)
         for _ in range(200):

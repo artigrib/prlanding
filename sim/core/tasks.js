@@ -11,6 +11,7 @@
 //                                                 use their own robot_type and joint names
 // }
 
+import { selfDepth, eachContact } from './joints.js';
 import { specFromMeta, toUnit, FPS, DEMO_FORMAT } from './lerobot.js';
 
 export const MISSIONS = ['reach', 'push', 'drive'];
@@ -116,14 +117,15 @@ export function workspace(mj, m, d, meta, { samples = 500, seed = 1 } = {}) {
     return [lo, hi];
   };
   const touchesFloor = (dd, arm) => {
-    for (let i = 0; i < dd.ncon; i++) {
-      const c = dd.contact.get ? dd.contact.get(i) : dd.contact[i], b1 = m.geom_bodyid[c.geom1], b2 = m.geom_bodyid[c.geom2];
-      if ((b1 === 0 && arm.has(b2)) || (b2 === 0 && arm.has(b1))) return true;
-    }
-    return false;
+    let hit = false;
+    eachContact(dd, (g1, g2) => { const b1 = m.geom_bodyid[g1], b2 = m.geom_bodyid[g2]; hit = hit || (b1 === 0 && arm.has(b2)) || (b2 === 0 && arm.has(b1)); });
+    return hit;
   };
+  const root = rootBody(mj, m);
   try {
     scratch.qpos.set(d.qpos); mj.mj_kinematics(m, scratch);
+    const feet = root >= 0 ? support(m, scratch) : null;
+    const topples = (dd) => feet && !inside(feet, [dd.subtree_com[3 * root], dd.subtree_com[3 * root + 1]], 0.01);
     tips.forEach((t) => home.push(tipPos(mj, m, scratch, t)));
     const base = tips.map((t) => { const js = chain(t.b); const top = js.length ? m.jnt_bodyid[js[js.length - 1]] : t.b; return sub(scratch.xpos, top); });
     if (meta.tasks.sample === 'physics') {
@@ -140,6 +142,8 @@ export function workspace(mj, m, d, meta, { samples = 500, seed = 1 } = {}) {
         const q = js.map((j) => { const [lo, hi] = range(j), v = (lo + hi) / 2 + (r() - 0.5) * 0.85 * (hi - lo); scratch.qpos[m.jnt_qposadr[j]] = v; return [j, v]; });
         mj.mj_forward(m, scratch);
         if (touchesFloor(scratch, arm)) continue;          // a link in the floor: not a pose the robot can take
+        if (selfDepth(m, scratch) > 0.001) continue;       // nor one with a link inside another
+        if (topples(scratch)) continue;                      // nor one that tips a mobile base over
         if (!holds(scratch, js)) continue;                 // the servos cannot hold it against gravity
         points.push({ p: tipPos(mj, m, scratch, t), tip: ti, base: base[ti], q });
       }
@@ -148,6 +152,27 @@ export function workspace(mj, m, d, meta, { samples = 500, seed = 1 } = {}) {
   const reach = points.length ? Math.max(...points.map((q) => dist2(q.p, q.base))) : 0;
   return { points, home, reach };
 }
+
+/** Convex hull (counter-clockwise xy points) of what stands on the floor: the lowest 8 mm of the collision geoms. */
+function support(m, d) {
+  const P = []; let low = Infinity;
+  for (let g = 0; g < m.ngeom; g++) {
+    if (m.geom_bodyid[g] === 0 || m.geom_contype[g] !== 2) continue;
+    const p = d.geom_xpos.subarray(3 * g, 3 * g + 3), R = d.geom_xmat.subarray(9 * g, 9 * g + 9), k = m.geom_dataid[g];
+    if (k < 0) { P.push([p[0], p[1], p[2] - m.geom_size[3 * g]]); continue; }       // the lying capsule of an omni wheel
+    for (let v = 3 * m.mesh_vertadr[k], e = v + 3 * m.mesh_vertnum[k]; v < e; v += 3) {
+      const q = m.mesh_vert.subarray(v, v + 3);
+      P.push([0, 1, 2].map((r) => p[r] + R[3 * r] * q[0] + R[3 * r + 1] * q[1] + R[3 * r + 2] * q[2]));
+    }
+  }
+  for (const p of P) low = Math.min(low, p[2]);
+  const Q = P.filter((p) => p[2] < low + 0.008).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const half = (L) => L.reduce((h, p) => { while (h.length > 1 && turn(h[h.length - 2], h[h.length - 1], p) <= 0) h.pop(); h.push(p); return h; }, []).slice(0, -1);
+  return half(Q).concat(half(Q.reverse()));
+}
+const turn = (a, b, p) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
+/** True when p lies inside hull H, at least margin away from its edges. */
+const inside = (H, p, margin) => H.every((a, i) => { const b = H[(i + 1) % H.length]; return turn(a, b, p) >= margin * Math.hypot(b[0] - a[0], b[1] - a[1]); });
 
 /** Position of the topmost body above b (a child of the world). */
 function rootOf(mj, m, d, b) { let x = b; while (m.body_parentid[x] > 0) x = m.body_parentid[x]; return sub(d.xpos, x); }
@@ -219,8 +244,9 @@ export class Mission {
       const R = this.ws.reach, away = Math.min(0.06, Math.max(0.015, 0.25 * R)), apart = Math.min(0.07, Math.max(0.02, 0.3 * R));
       const pts = this.ws.points.filter((q) => q.p[2] > 0.04 && this.ws.home.every((h) => dist(h, q.p) > away));
       this.targets = [];
+      let from = null;                                     // straight joint moves from target to target stay clear
       for (let tries = 0; this.targets.length < 3 && tries < 500; tries++) {
-        const q = pick(pts); if (this.targets.every((t) => dist(t.pos, q.p) > apart)) this.targets.push({ pos: q.p, r: this.radius, shape: 'ball', q: q.q, tip: q.tip });
+        const q = pick(pts); if (this.targets.every((t) => dist(t.pos, q.p) > apart) && (tries > 300 || this.pathClear(from, q.q)) && (from = q.q)) this.targets.push({ pos: q.p, r: this.radius, shape: 'ball', q: q.q, tip: q.tip });
       }
     } else if (this.kind === 'push') {
       const h = this.cube.h, R = this.ws.reach;
@@ -250,6 +276,27 @@ export class Mission {
     return this;
   }
 
+  /** True when a straight move of the joints from one sampled pose (null: the start pose) to another keeps the links
+   *  off the floor and out of each other. A strong arm that pushes against the floor tips a light mobile base. */
+  pathClear(a, b) {
+    if (this.meta.tasks.sample === 'physics') return true;   // closed linkages: joint values alone do not give the pose
+    const { mj, m, d } = this, s = new mj.MjData(m), moving = new Set(b.map(([j]) => m.jnt_bodyid[j]));
+    const moves = (g) => { for (let x = m.geom_bodyid[g]; x > 0; x = m.body_parentid[x]) if (moving.has(x)) return true; return false; };
+    try {
+      const start = new Map((a || []).map(([j, v]) => [j, v]));
+      for (let k = 1; k <= 8; k++) {
+        s.qpos.set(d.qpos);
+        for (const [j, v] of start) s.qpos[m.jnt_qposadr[j]] = v;
+        for (const [j, v] of b) { const q = m.jnt_qposadr[j]; s.qpos[q] += (v - s.qpos[q]) * k / 8; }
+        mj.mj_forward(m, s);
+        let hit = selfDepth(m, s) > 0.001;
+        eachContact(s, (g1, g2) => { hit = hit || (m.geom_bodyid[g1] === 0 && moves(g2)) || (m.geom_bodyid[g2] === 0 && moves(g1)); });
+        if (hit) return false;
+      }
+      return true;
+    } finally { s.delete(); }
+  }
+
   /** The cube waits off-stage (far away, resting) in missions that do not use it. */
   parkCube() { if (this.cube) this.placeCube([5, 5, this.cube.h]); }
   placeCube(p) {
@@ -272,12 +319,9 @@ export class Mission {
   }
   cubeTouchesRobot() {
     const { d, m, cube } = this;
-    for (let i = 0; i < d.ncon; i++) {
-      const c = d.contact.get ? d.contact.get(i) : d.contact[i];
-      const g1 = c.geom1, g2 = c.geom2;
-      if ((g1 === cube.geom || g2 === cube.geom) && m.geom_bodyid[g1 === cube.geom ? g2 : g1] !== 0) return true;
-    }
-    return false;
+    let hit = false;
+    eachContact(d, (g1, g2) => { hit = hit || ((g1 === cube.geom || g2 === cube.geom) && m.geom_bodyid[g1 === cube.geom ? g2 : g1] !== 0); });
+    return hit;
   }
 
   /** Tip positions now. */

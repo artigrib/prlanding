@@ -9,7 +9,7 @@
     "authors": "Shinya Ishikawa (meganetaaan) and the Stack-chan contributors",
     "license": "Apache-2.0",
     "license_file": "LICENSE",
-    "modified": "2026-12-21",
+    "modified": "2026-12-22",
     "files": [
       "case/case_SG90/shell_SG90.step",
       { "file": "case/case_SG90/bracket_SG90.step", "translate": [0, 22.23, -24.6] },
@@ -38,7 +38,7 @@
     {
       "name": "tilt", "parent": "bracket", "child": "head", "type": "hinge",
       "axis": [-1, 0, 0], "pos": [0, 17.5, 3.5],
-      "range": [-25, 10], "home": 0,
+      "range": [-19, 10], "home": 0,
       "label": { "cs": "Náklon hlavy", "en": "Head tilt" }, "group": "head"
     }
   ],

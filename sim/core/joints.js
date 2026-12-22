@@ -6,6 +6,9 @@
 
 const KIN_SPEED = { hinge: 1.5, slide: 0.15 };   // S1 joint speed: rad/s or m/s
 const MAX_SUBSTEPS = 200;                         // physics: at most this many mj_step per call (slow frames)
+const SELF = 4;                                   // contype of the self-collision pieces (tools/robots-cad/collide.py)
+const TOUCH = 0.0005;                             // m: S1 links may press this deep into each other
+const LIFT_TIME = 1;                              // s: the demo raises a legged robot onto its stand, and lowers it
 
 export class Joints {
   constructor(mj, model, data, meta) {
@@ -33,6 +36,7 @@ export class Joints {
     this.captureHome();
     this.acc = 0;
     this.playing = false; this.playT = 0;
+    this.root = this.freeRoot(); this.stand = null;
   }
 
   get count() { return this.list.length; }
@@ -50,21 +54,95 @@ export class Joints {
   set(i, v) { this.targets[i] = this.clamp(i, v); this.apply(i, this.targets[i]); return this.targets[i]; }
   nudge(i, dv) { return this.set(i, this.targets[i] + dv); }
   apply(i, v) { const j = this.list[i]; if (this.physics && j.act >= 0) this.d.ctrl[j.act] = v; }
-  goHome() { this.playing = false; this.home.forEach((v, i) => this.set(i, v)); }
+  goHome() {
+    this.playing = false;
+    if (this.stand && this.stand.lift) return;        // standTick brings it home
+    this.home.forEach((v, i) => this.set(i, v));
+    if (!this.stand) this.pickUp();
+  }
 
   /** Reset the whole state to the start pose (the engine calls resetPose first). */
-  resetTargets() { this.acc = 0; this.playing = false; this.targets = this.list.map((j, i) => this.q(i)); this.captureHome(); }
+  resetTargets() { this.acc = 0; this.stand = null; this.playing = false; this.targets = this.list.map((j, i) => this.q(i)); this.captureHome(); }
 
   /** Demo motion: every joint sweeps through 70 % of its range, phase-shifted. */
-  play(on = !this.playing) { this.playing = on; this.playT = 0; if (on) this.from = this.targets.slice(); }
+  play(on = !this.playing) {
+    this.playing = on; this.playT = 0;
+    if (!on) return;
+    this.pickUp();
+    this.from = this.targets.slice();
+    if (this.root && this.physics && !this.stand) this.stand = { at: Array.from(this.d.qpos.subarray(this.root.q, this.root.q + 7)), h: 0, lift: this.liftNeeded(), down: 0 };
+    if (this.stand) { this.stand.down = 0; this.stand.legs = false; }
+  }
   playTick(dt) {
     this.playT += dt;
     const ramp = Math.min(1, this.playT / 1.5);       // ease in from the current pose
     this.list.forEach((j, i) => {
-      const mid = (j.lo + j.hi) / 2, half = (j.hi - j.lo) / 2;
-      const sweep = mid + 0.7 * half * Math.sin(0.6 * this.playT + i * 1.1);
-      this.set(i, this.from[i] + (sweep - this.from[i]) * ramp);
+      this.set(i, this.from[i] + (this.sweep(j, i, this.playT) - this.from[i]) * ramp);
     });
+  }
+  sweep(j, i, t) { return (j.lo + j.hi) / 2 + 0.35 * (j.hi - j.lo) * Math.sin(0.6 * t + i * 1.1); }
+
+  /** Free joint of a mobile or walking robot { q, v } (the task page's loose cube is not one), else null. */
+  freeRoot() {
+    const { mj, m } = this, cube = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY.value, 'task_cube');
+    for (let j = 0; j < m.njnt; j++) if (m.jnt_type[j] === 0 && m.jnt_bodyid[j] !== cube) return { q: m.jnt_qposadr[j], v: m.jnt_dofadr[j] };
+    return null;
+  }
+
+  /** A robot that fell over is set back on its feet where it lies, facing the way it faced. */
+  pickUp() {
+    if (!this.root || !this.physics) return;
+    const { mj, m, d } = this, r = this.root, [w, x, y, z] = d.qpos.subarray(r.q + 3, r.q + 7);
+    if (1 - 2 * (x * x + y * y) > 0.7) return;
+    const yaw = Math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z)), at = [d.qpos[r.q], d.qpos[r.q + 1]];
+    const key = this.meta.keyframe ? mj.mj_name2id(m, mj.mjtObj.mjOBJ_KEY.value, this.meta.keyframe) : -1;
+    d.qpos[r.q] = at[0]; d.qpos[r.q + 1] = at[1]; d.qpos[r.q + 2] = key >= 0 ? m.key_qpos[key * m.nq + r.q + 2] : m.qpos0[r.q + 2];
+    d.qpos.set([Math.cos(yaw / 2), 0, 0, Math.sin(yaw / 2)], r.q + 3);
+    this.list.forEach((j, i) => { d.qpos[j.qadr] = this.home[i]; this.set(i, this.home[i]); });
+    d.qvel.fill(0);
+    mj.mj_forward(m, d);
+  }
+
+  /** How far a legged robot must be raised so that the demo motion does not reach the floor (wheeled robots stay on it). */
+  liftNeeded() {
+    if (this.meta.drive) return 0;
+    const { mj, m, d } = this, s = new mj.MjData(m);
+    let low = 0.01;
+    try {
+      s.qpos.set(d.qpos);
+      for (let t = 0; t < 21; t += 0.5) {
+        this.list.forEach((j, i) => { s.qpos[j.qadr] = this.sweep(j, i, t); });
+        mj.mj_kinematics(m, s);
+        for (let g = 0; g < m.ngeom; g++) {
+          const k = m.geom_dataid[g];
+          if (m.geom_contype[g] !== SELF || k < 0 || m.geom_bodyid[g] === 0) continue;
+          const R = s.geom_xmat.subarray(9 * g + 6, 9 * g + 9), z = s.geom_xpos[3 * g + 2], a = 3 * m.mesh_vertadr[k];
+          for (let v = 0; v < m.mesh_vertnum[k]; v++) low = Math.min(low, z + R[0] * m.mesh_vert[a + 3 * v] + R[1] * m.mesh_vert[a + 3 * v + 1] + R[2] * m.mesh_vert[a + 3 * v + 2]);
+        }
+      }
+    } finally { s.delete(); }
+    return Math.max(0.02, 0.01 - low);
+  }
+
+  /** While the demo plays the body is held, as on a stand: sweeping legs or a long arm would throw the robot around.
+   *  Afterwards a raised robot takes its start pose and is lowered, then stands by itself again. */
+  standTick(dt) {
+    const s = this.stand, dh = s.lift * dt / LIFT_TIME;
+    if (this.playing) { s.h = Math.min(s.lift, s.h + dh); s.from = null; return; }
+    if (!s.lift) { this.stand = null; return; }       // on its wheels all the time
+    s.from ||= this.targets.slice();
+    s.down += dt;
+    const f = Math.min(1, s.down / LIFT_TIME);        // eased, so that the feet do not swing into each other
+    this.home.forEach((v, i) => this.set(i, s.from[i] + (v - s.from[i]) * f));
+    if (f < 1) return;
+    if (s.down > 3 + LIFT_TIME || this.list.every((j, i) => Math.abs(this.q(i) - this.home[i]) < 0.05)) s.legs = true;   // in the start pose
+    if (s.legs) s.h = Math.max(0, s.h - dh);
+    if (s.h === 0) this.stand = null;
+  }
+  holdRoot() {
+    const { d, root: r, stand: s } = this;
+    d.qpos.set(s.at, r.q); d.qpos[r.q + 2] += s.h;
+    for (let i = 0; i < 6; i++) d.qvel[r.v + i] = 0;
   }
 
   /** Advance the model by dt seconds. */
@@ -72,20 +150,30 @@ export class Joints {
     if (this.playing) this.playTick(dt);
     const { mj, m, d } = this;
     if (!this.physics) {
-      this.list.forEach((j, i) => {
+      const before = Float64Array.from(d.qpos), was = this.selfDepth();
+      const move = (j, i) => {
         const v = (j.slide ? KIN_SPEED.slide : KIN_SPEED.hinge) * dt, q = d.qpos[j.qadr], t = this.targets[i];
         d.qpos[j.qadr] = Math.abs(t - q) <= v ? t : q + Math.sign(t - q) * v;
-      });
-      this.applyFollowers();
-      mj.mj_forward(m, d);
+      };
+      const blocked = () => { this.applyFollowers(); mj.mj_forward(m, d); const now = this.selfDepth(); return now > TOUCH && now > was + 1e-6; };
+      this.list.forEach(move);
+      if (blocked()) {                               // links met: move the joints one by one, those that can
+        d.qpos.set(before);
+        this.list.forEach((j, i) => { const q = Float64Array.from(d.qpos); move(j, i); if (blocked()) d.qpos.set(q); });
+        this.applyFollowers(); mj.mj_forward(m, d);
+      }
       return;
     }
+    if (this.stand) this.standTick(dt);
     const ts = m.opt.timestep;
     this.acc += dt;
     let n = 0;
-    while (this.acc >= ts && n < MAX_SUBSTEPS) { mj.mj_step(m, d); this.acc -= ts; n++; }
+    while (this.acc >= ts && n < MAX_SUBSTEPS) { if (this.stand) this.holdRoot(); mj.mj_step(m, d); this.acc -= ts; n++; }
     if (n === MAX_SUBSTEPS) this.acc = 0;            // drop the backlog instead of spiralling
   }
+
+  /** Deepest contact between links of the robot (m), 0 without one. */
+  selfDepth() { return selfDepth(this.m, this.d); }
 
   /** Active joint equalities as { q1, q2 (-1: none), x0, y0, c[5] }, in MJCF order. */
   followers() {
@@ -116,4 +204,23 @@ export class Joints {
 
   /** True when the state blew up (NaN): the engine resets the pose. */
   unstable() { for (let i = 0; i < this.m.nq; i++) if (!Number.isFinite(this.d.qpos[i])) return true; return false; }
+}
+
+/** fn(geom1, geom2, dist) for every contact in data d. The wasm wrappers are freed: without that a page that looks at
+ *  contacts every frame runs out of wasm memory. */
+export function eachContact(d, fn) {
+  const list = d.contact;
+  for (let i = 0; i < d.ncon; i++) {
+    const c = list.get ? list.get(i) : list[i];
+    fn(c.geom1, c.geom2, c.dist);
+    if (c.delete) c.delete();
+  }
+  if (list.delete) list.delete();
+}
+
+/** Deepest contact between the self-collision pieces of the robot's links in data d (m), 0 without one. */
+export function selfDepth(m, d) {
+  let deep = 0;
+  eachContact(d, (g1, g2, dist) => { if (m.geom_contype[g1] === SELF && m.geom_contype[g2] === SELF) deep = Math.max(deep, -dist); });
+  return deep;
 }
