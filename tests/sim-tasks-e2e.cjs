@@ -13,8 +13,8 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = process.argv[2] || path.join(require('os').tmpdir(), 'sim-tasks');
 fs.mkdirSync(OUT, { recursive: true });
 const MODELS = path.join(ROOT, 'sim/models');
-const ALL = JSON.parse(fs.readFileSync(path.join(MODELS, 'index.json'), 'utf8')).models;
-const IDS = ALL.filter((id) => JSON.parse(fs.readFileSync(path.join(MODELS, id, 'meta.json'), 'utf8')).tasks);
+const IDS = JSON.parse(fs.readFileSync(path.join(MODELS, 'index.json'), 'utf8')).models
+  .filter((id) => JSON.parse(fs.readFileSync(path.join(MODELS, id, 'meta.json'), 'utf8')).tasks);
 let fails = 0;
 const ok = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fails++; };
 const freePort = () => new Promise((r) => { const s = net.createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
@@ -26,11 +26,12 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
   for (let i = 0; i < 50; i++) { try { await fetch(base); break; } catch (e) { await new Promise((r) => setTimeout(r, 200)); } }
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
-    const open = async (q, vp = { width: 1280, height: 800 }) => {
+    const open = async (q, vp = { width: 1280, height: 800 }, before = null) => {
       const page = await browser.newPage({ viewport: vp, deviceScaleFactor: 1, acceptDownloads: true });
       page.errs = [];
       page.on('pageerror', (e) => page.errs.push(e.message));
       page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) page.errs.push(m.text()); });
+      if (before) await before(page);
       await page.goto(base + q);
       await page.waitForFunction(() => window.__sim && (window.__sim.ready || window.__sim.error), null, { timeout: 180000 });
       return page;
@@ -40,12 +41,11 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
     const listed = await page.locator('#list-ul a').count();
     ok(listed >= IDS.length, `no id: list shows the robots with missions (${listed})`);
     await page.close();
-    const bare = ALL.find((id) => !IDS.includes(id));
-    if (bare) {
-      page = await open(`?id=${bare}&lang=en`);
-      ok(await page.locator('#list').isVisible() && /no missions yet/.test(await page.textContent('#panel')), 'model without tasks: note + list');
-      await page.close();
-    }
+    // every model with this page has missions by now: take them away from one
+    const bare = JSON.parse(fs.readFileSync(path.join(MODELS, 'duck/meta.json'), 'utf8')); delete bare.tasks;
+    page = await open('?id=duck&lang=en', undefined, (p) => p.route('**/models/duck/meta.json', (r) => r.fulfill({ json: bare })));
+    ok(await page.locator('#list').isVisible() && /no missions yet/.test(await page.textContent('#panel')), 'model without tasks: note + list');
+    await page.close();
 
     for (const id of IDS) {
       for (const lang of ['cs', 'en']) {
