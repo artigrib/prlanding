@@ -39,7 +39,7 @@ function rampTo(J, q, ms, sec = 2) {
 // wave 4, second group: the other arms with a model and the wheeled robots (docs/pipeline/sim-tasks.md lists who waits and why)
 const SECOND = ['parol6', 'thor', 'orca', 'exomy', 'lizard', 'osr', 'rc128', 'sawppy', 'zcar2'];
 // third group: the hand (workspace from physics, its fingers are closed linkages) and the walking robots
-const THIRD = ['hand', 'sesame', 'duck', 'bhl'];
+const THIRD = ['hand', 'sesame', 'duck', 'bhl', 'spot'];
 // machines without physics (meta.kinematic): microscopes, a pump, a dispenser, a head
 const MACHINES = ['openflexure', 'poseidon', 'sidekick', 'stackchan', 'uc2'];
 test('wave 4 robots have tasks', () => {
@@ -306,7 +306,7 @@ test('sesame: the gait walks forward, back, sideways and turns, upright, and eas
   assert.ok(f.stance, 'the legs return to the stance');
 });
 
-for (const id of ['sesame', 'duck', 'bhl']) {
+for (const id of ['sesame', 'duck', 'bhl', 'spot']) {
   test(`${id}: walks straight and turns both ways alike`, async () => {
     const { mj, m, d, J, drive, free } = await loadTask(id), yaw = () => drive.yaw();
     const walk = (cmd, sec = 5) => {

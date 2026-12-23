@@ -1,0 +1,625 @@
+{
+ "id": "spot",
+ "level": "S3",
+ "page": "/sim/tasks/?id=spot",
+ "name": {
+  "cs": "SpotMicro",
+  "en": "SpotMicro"
+ },
+ "source": {
+  "url": "https://github.com/mike4192/spotMicro",
+  "commit": "2bbaabcea1cbe06931385726dfeac858cdd2c3b1",
+  "title": "spotMicro (spot_micro_rviz description)",
+  "authors": "Deok-yeon Kim (KDY0523); description by Florian Wilk and mike4192",
+  "license": "CC-BY-3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "modified": "2026-12-23",
+  "notice": [
+   "Part meshes: Spotmicro - robot dog (https://www.thingiverse.com/thing:3445283) by KDY0523, licensed under the",
+   "Creative Commons - Attribution license (CC BY 3.0), as stated in the LICENSE.txt of the Thingiverse download.",
+   "The joint layout (URDF) comes from the spotMicro repository, MIT licence:",
+   "MIT License",
+   "",
+   "Copyright (c) 2020 mike4192",
+   "",
+   "Permission is hereby granted, free of charge, to any person obtaining a copy",
+   "of this software and associated documentation files (the \"Software\"), to deal",
+   "in the Software without restriction, including without limitation the rights",
+   "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell",
+   "copies of the Software, and to permit persons to whom the Software is",
+   "furnished to do so, subject to the following conditions:",
+   "",
+   "The above copyright notice and this permission notice shall be included in all",
+   "copies or substantial portions of the Software.",
+   "",
+   "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR",
+   "IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,",
+   "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
+   "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
+   "LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,",
+   "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE",
+   "SOFTWARE."
+  ],
+  "urdf": "spot_micro_rviz/urdf/spot_micro.urdf.xacro",
+  "xacro": {
+   "packages": {
+    "spot_micro_rviz": "spot_micro_rviz"
+   }
+  },
+  "changes": "expanded with xacro; lidar left out; the description's placeholder inertias replaced by estimates from the meshes and our mass per part (about 2.4 kg with twelve MG996R servos, Raspberry Pi and battery); servo figures of the MG996R at 6 V; the walking gait is ours"
+ },
+ "joints": [
+  {
+   "urdf": "front_left_shoulder",
+   "name": "front_left_shoulder",
+   "range": [
+    -31.4,
+    31.4
+   ],
+   "home": 0.0,
+   "servo": {
+    "torque": 1.08,
+    "kp": 25,
+    "kv": 0.5,
+    "damping": 0.1,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "label": {
+    "cs": "Rameno vpředu vlevo",
+    "en": "Front left shoulder"
+   },
+   "group": "front"
+  },
+  {
+   "urdf": "front_left_leg",
+   "name": "front_left_leg",
+   "range": [
+    -60,
+    88
+   ],
+   "home": 36.76,
+   "servo": {
+    "torque": 1.08,
+    "kp": 25,
+    "kv": 0.5,
+    "damping": 0.1,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "label": {
+    "cs": "Kyčel vpředu vlevo",
+    "en": "Front left hip"
+   },
+   "group": "front"
+  },
+  {
+   "urdf": "front_left_foot",
+   "name": "front_left_foot",
+   "range": [
+    -120,
+    0
+   ],
+   "home": -58.84,
+   "servo": {
+    "torque": 1.08,
+    "kp": 25,
+    "kv": 0.5,
+    "damping": 0.1,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "label": {
+    "cs": "Koleno vpředu vlevo",
+    "en": "Front left knee"
+   },
+   "group": "front"
+  },
+  {
+   "urdf": "front_right_shoulder",
+   "name": "front_right_shoulder",
+   "range": [
+    -31.4,
+    31.4
+   ],
+   "home": 0.0,
+   "servo": {
+    "torque": 1.08,
+    "kp": 25,
+    "kv": 0.5,
+    "damping": 0.1,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "label": {
+    "cs": "Rameno vpředu vpravo",
+    "en": "Front right shoulder"
+   },
+   "group": "front"
+  },
+  {
+   "urdf": "front_right_leg",
+   "name": "front_right_leg",
+   "range": [
+    -60,
+    88
+   ],
+   "home": 36.76,
+   "servo": {
+    "torque": 1.08,
+    "kp": 25,
+    "kv": 0.5,
+    "damping": 0.1,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "label": {
+    "cs": "Kyčel vpředu vpravo",
+    "en": "Front right hip"
+   },
+   "group": "front"
+  },
+  {
+   "urdf": "front_right_foot",
+   "name": "front_right_foot",
+   "range": [
+    -120,
+    0
+   ],
+   "home": -58.84,
+   "servo": {
+    "torque": 1.08,
+    "kp": 25,
+    "kv": 0.5,
+    "damping": 0.1,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "label": {
+    "cs": "Koleno vpředu vpravo",
+    "en": "Front right knee"
+   },
+   "group": "front"
+  },
+  {
+   "urdf": "rear_left_shoulder",
+   "name": "rear_left_shoulder",
+   "range": [
+    -31.4,
+    31.4
+   ],
+   "home": 0.0,
+   "servo": {
+    "torque": 1.08,
+    "kp": 25,
+    "kv": 0.5,
+    "damping": 0.1,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "label": {
+    "cs": "Rameno vzadu vlevo",
+    "en": "Rear left shoulder"
+   },
+   "group": "rear"
+  },
+  {
+   "urdf": "rear_left_leg",
+   "name": "rear_left_leg",
+   "range": [
+    -60,
+    88
+   ],
+   "home": 36.76,
+   "servo": {
+    "torque": 1.08,
+    "kp": 25,
+    "kv": 0.5,
+    "damping": 0.1,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "label": {
+    "cs": "Kyčel vzadu vlevo",
+    "en": "Rear left hip"
+   },
+   "group": "rear"
+  },
+  {
+   "urdf": "rear_left_foot",
+   "name": "rear_left_foot",
+   "range": [
+    -120,
+    0
+   ],
+   "home": -58.84,
+   "servo": {
+    "torque": 1.08,
+    "kp": 25,
+    "kv": 0.5,
+    "damping": 0.1,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "label": {
+    "cs": "Koleno vzadu vlevo",
+    "en": "Rear left knee"
+   },
+   "group": "rear"
+  },
+  {
+   "urdf": "rear_right_shoulder",
+   "name": "rear_right_shoulder",
+   "range": [
+    -31.4,
+    31.4
+   ],
+   "home": 0.0,
+   "servo": {
+    "torque": 1.08,
+    "kp": 25,
+    "kv": 0.5,
+    "damping": 0.1,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "label": {
+    "cs": "Rameno vzadu vpravo",
+    "en": "Rear right shoulder"
+   },
+   "group": "rear"
+  },
+  {
+   "urdf": "rear_right_leg",
+   "name": "rear_right_leg",
+   "range": [
+    -60,
+    88
+   ],
+   "home": 36.76,
+   "servo": {
+    "torque": 1.08,
+    "kp": 25,
+    "kv": 0.5,
+    "damping": 0.1,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "label": {
+    "cs": "Kyčel vzadu vpravo",
+    "en": "Rear right hip"
+   },
+   "group": "rear"
+  },
+  {
+   "urdf": "rear_right_foot",
+   "name": "rear_right_foot",
+   "range": [
+    -120,
+    0
+   ],
+   "home": -58.84,
+   "servo": {
+    "torque": 1.08,
+    "kp": 25,
+    "kv": 0.5,
+    "damping": 0.1,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "label": {
+    "cs": "Koleno vzadu vpravo",
+    "en": "Rear right knee"
+   },
+   "group": "rear"
+  }
+ ],
+ "groups": [
+  {
+   "id": "front",
+   "label": {
+    "cs": "Přední nohy",
+    "en": "Front legs"
+   }
+  },
+  {
+   "id": "rear",
+   "label": {
+    "cs": "Zadní nohy",
+    "en": "Rear legs"
+   }
+  }
+ ],
+ "drop": [
+  "rplidar"
+ ],
+ "materials": [
+  [
+   "_cover|frontpart|backpart",
+   "accent"
+  ],
+  [
+   "toe|/foot\\.stl",
+   "rubber"
+  ],
+  [
+   "mainbody|shoulder|arm|foot",
+   "print"
+  ]
+ ],
+ "masses": [
+  [
+   "mainbody",
+   1.0
+  ],
+  [
+   "frontpart|backpart",
+   0.1
+  ],
+  [
+   "shoulder\\.stl",
+   0.11
+  ],
+  [
+   "arm_cover",
+   0.02
+  ],
+  [
+   "arm\\.stl",
+   0.1
+  ],
+  [
+   "/[lr]foot\\.stl",
+   0.06
+  ],
+  [
+   "/foot\\.stl",
+   0.01
+  ]
+ ],
+ "inertia": "cad",
+ "view": {
+  "target": [
+   0,
+   0,
+   0.12
+  ],
+  "distance": 0.8,
+  "azimuth": 40,
+  "elevation": 18
+ },
+ "mesh": {
+  "faces": 2500
+ },
+ "free": {
+  "height": 0.003
+ },
+ "gait": {
+  "freq": 3.0534,
+  "yaw": {
+   "rate": 0.7406,
+   "k": 2
+  },
+  "joints": [
+   {
+    "joint": "front_left_shoulder",
+    "base": 0,
+    "waves": [
+     {
+      "amp": -0.0968,
+      "phase": 0,
+      "wave": "sin",
+      "by": {
+       "strafe": 1,
+       "turn": 0.739
+      }
+     }
+    ]
+   },
+   {
+    "joint": "front_left_leg",
+    "base": 0.6416,
+    "waves": [
+     {
+      "amp": 0.1364,
+      "phase": 0,
+      "wave": "sin",
+      "by": {
+       "fwd": 1,
+       "turn": -0.4721
+      }
+     },
+     {
+      "amp": 0.1767,
+      "phase": -2.0282,
+      "wave": "lift",
+      "by": "any"
+     }
+    ]
+   },
+   {
+    "joint": "front_left_foot",
+    "base": -1.027,
+    "waves": [
+     {
+      "amp": -0.3534,
+      "phase": -2.0282,
+      "wave": "lift",
+      "by": "any"
+     }
+    ]
+   },
+   {
+    "joint": "front_right_shoulder",
+    "base": 0,
+    "waves": [
+     {
+      "amp": -0.0968,
+      "phase": 3.1416,
+      "wave": "sin",
+      "by": {
+       "strafe": 1,
+       "turn": 0.739
+      }
+     }
+    ]
+   },
+   {
+    "joint": "front_right_leg",
+    "base": 0.6416,
+    "waves": [
+     {
+      "amp": 0.1364,
+      "phase": 3.1416,
+      "wave": "sin",
+      "by": {
+       "fwd": 1,
+       "turn": 0.4721
+      }
+     },
+     {
+      "amp": 0.1767,
+      "phase": 1.1134,
+      "wave": "lift",
+      "by": "any"
+     }
+    ]
+   },
+   {
+    "joint": "front_right_foot",
+    "base": -1.027,
+    "waves": [
+     {
+      "amp": -0.3534,
+      "phase": 1.1134,
+      "wave": "lift",
+      "by": "any"
+     }
+    ]
+   },
+   {
+    "joint": "rear_left_shoulder",
+    "base": 0,
+    "waves": [
+     {
+      "amp": -0.0968,
+      "phase": 3.1416,
+      "wave": "sin",
+      "by": {
+       "strafe": 1,
+       "turn": -0.739
+      }
+     }
+    ]
+   },
+   {
+    "joint": "rear_left_leg",
+    "base": 0.6416,
+    "waves": [
+     {
+      "amp": 0.1364,
+      "phase": 3.1416,
+      "wave": "sin",
+      "by": {
+       "fwd": 1,
+       "turn": -0.4721
+      }
+     },
+     {
+      "amp": 0.1767,
+      "phase": 1.1134,
+      "wave": "lift",
+      "by": "any"
+     }
+    ]
+   },
+   {
+    "joint": "rear_left_foot",
+    "base": -1.027,
+    "waves": [
+     {
+      "amp": -0.3534,
+      "phase": 1.1134,
+      "wave": "lift",
+      "by": "any"
+     }
+    ]
+   },
+   {
+    "joint": "rear_right_shoulder",
+    "base": 0,
+    "waves": [
+     {
+      "amp": -0.0968,
+      "phase": 0,
+      "wave": "sin",
+      "by": {
+       "strafe": 1,
+       "turn": -0.739
+      }
+     }
+    ]
+   },
+   {
+    "joint": "rear_right_leg",
+    "base": 0.6416,
+    "waves": [
+     {
+      "amp": 0.1364,
+      "phase": 0,
+      "wave": "sin",
+      "by": {
+       "fwd": 1,
+       "turn": 0.4721
+      }
+     },
+     {
+      "amp": 0.1767,
+      "phase": -2.0282,
+      "wave": "lift",
+      "by": "any"
+     }
+    ]
+   },
+   {
+    "joint": "rear_right_foot",
+    "base": -1.027,
+    "waves": [
+     {
+      "amp": -0.3534,
+      "phase": -2.0282,
+      "wave": "lift",
+      "by": "any"
+     }
+    ]
+   }
+  ]
+ },
+ "tasks": {
+  "missions": [
+   "drive"
+  ],
+  "lerobot": {
+   "robot_type": "spot_micro",
+   "joints": {
+    "front_left_shoulder": "front_left_shoulder",
+    "front_left_leg": "front_left_leg",
+    "front_left_foot": "front_left_foot",
+    "front_right_shoulder": "front_right_shoulder",
+    "front_right_leg": "front_right_leg",
+    "front_right_foot": "front_right_foot",
+    "rear_left_shoulder": "rear_left_shoulder",
+    "rear_left_leg": "rear_left_leg",
+    "rear_left_foot": "rear_left_foot",
+    "rear_right_shoulder": "rear_right_shoulder",
+    "rear_right_leg": "rear_right_leg",
+    "rear_right_foot": "rear_right_foot"
+   },
+   "base": {
+    "x": 0.33,
+    "y": 0.17,
+    "theta": 57
+   }
+  }
+ }
+}
