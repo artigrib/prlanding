@@ -346,7 +346,7 @@ await check('kit so101 + home link the buying plan, waitlist stays', '/sada/so10
 });
 // pipeline block (Simulation · Purchase plan · Prices checked) on robots of different classes: an arm with its own S3 sim,
 // a combat robot in the arena, an arm without a moving sim (CAD licence pending), a lab device in the shared engine
-const PIPE = [['so101', 'S3', '../../sim/so101/'], ['svrn', 'arena', '../../sim/arena/?robot=svrn'], ['aira', 'S0', null], ['uc2', 'S1', '../../sim/robot/?id=uc2']];
+const PIPE = [['so101', 'S3', '../../sim/so101/'], ['svrn', 'arena', '../../sim/arena/?robot=svrn'], ['aira', 'S0', null], ['uc2', 'S3', '../../sim/robot/?id=uc2']];
 for (const [id, lvl, simHref] of PIPE) await check(`kit ${id}: pipeline block (${lvl})`, `/sada/${id}/`, async p => {
   const b = p.locator('[data-testid="kit-pipeline"]');
   if ((await b.getAttribute('data-sim')) !== lvl) throw new Error('sim level: ' + await b.getAttribute('data-sim'));
@@ -390,19 +390,19 @@ await check('catalog lab filter', '/?typ=lab', async p => {
   const LAB = /sada\/(uc2|sidekick|poseidon|openflexure)\/$/;
   if (!hrefs.length || !hrefs.every(h => LAB.test(h) || !/sada\//.test(h)) || !['uc2', 'sidekick', 'poseidon', 'openflexure'].every(id => hrefs.some(h => h.endsWith('sada/' + id + '/')))) throw new Error('lab cards: ' + hrefs.join(', '));
 });
-await check('kit uc2: lab crumb, kinematic model in the shared engine, axe', '/sada/uc2/', async p => {
+await check('kit uc2: lab crumb, model in the shared engine, axe', '/sada/uc2/', async p => {
   await p.waitForSelector('h1');
   if ((await p.locator('#crumb-cat').innerText()).trim() !== 'Laboratoř') throw new Error('crumb');
-  if ((await p.locator('#sim-cta').getAttribute('href')) !== '../../sim/robot/?id=uc2') throw new Error('lab device links its S1 model only');
+  if ((await p.locator('#sim-cta').getAttribute('href')) !== '../../sim/robot/?id=uc2') throw new Error('lab device links its model');
   await p.addScriptTag({ content: AXE });
   const r = await p.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
   const bad = r.violations.filter(v => v.impact === 'critical' || v.impact === 'serious');
   if (bad.length) throw new Error('axe: ' + bad.map(v => `${v.id} (${v.nodes.length}) ${v.nodes[0].target}`).join('; '));
 });
-await check('kit openflexure: lab crumb, kinematic model in the shared engine, axe', '/sada/openflexure/', async p => {
+await check('kit openflexure: lab crumb, model in the shared engine, axe', '/sada/openflexure/', async p => {
   await p.waitForSelector('h1');
   if ((await p.locator('#crumb-cat').innerText()).trim() !== 'Laboratoř') throw new Error('crumb');
-  if ((await p.locator('#sim-cta').getAttribute('href')) !== '../../sim/robot/?id=openflexure') throw new Error('lab device links its S1 model only');
+  if ((await p.locator('#sim-cta').getAttribute('href')) !== '../../sim/robot/?id=openflexure') throw new Error('lab device links its model');
   await p.addScriptTag({ content: AXE });
   const r = await p.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
   const bad = r.violations.filter(v => v.impact === 'critical' || v.impact === 'serious');

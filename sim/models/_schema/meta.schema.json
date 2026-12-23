@@ -33,6 +33,10 @@
       ],
       "description": "S1 kinematics (joints, limits, no physics); S2 physics with actuators; S3 tasks on a dedicated page (see page)."
     },
+    "kinematic": {
+      "const": true,
+      "description": "Level S3 without physics (microscopes, a pump, a head): joints move as at S1 and need no actuators. Only the aim mission; no drive, gait or stand."
+    },
     "name": {
       "$ref": "#/$defs/text"
     },
@@ -517,10 +521,11 @@
             "enum": [
               "reach",
               "push",
-              "drive"
+              "drive",
+              "aim"
             ]
           },
-          "description": "Missions the page offers, in this order. reach and push need tips, drive needs drive or gait."
+          "description": "Missions the page offers, in this order. reach and push need tips, drive needs drive or gait, aim needs the aim block."
         },
         "tips": {
           "type": "array",
@@ -554,6 +559,98 @@
           "minimum": 0.005,
           "maximum": 0.05,
           "description": "Half size of the push cube, m (default 0.015)."
+        },
+        "aim": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "goal",
+            "task"
+          ],
+          "anyOf": [
+            {
+              "required": [
+                "point"
+              ]
+            },
+            {
+              "required": [
+                "focus"
+              ]
+            }
+          ],
+          "description": "The mission of a machine without physics (sim/core/aim.js): bring a point to three places and / or a value to its focus, and hold it.",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "goal": {
+              "$ref": "#/$defs/text"
+            },
+            "task": {
+              "type": "string",
+              "minLength": 1,
+              "description": "English task string of the LeRobot dataset."
+            },
+            "point": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "body",
+                "pos",
+                "near"
+              ],
+              "description": "The point that has to come to the target.",
+              "properties": {
+                "body": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pos": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "description": "Body frame, m."
+                },
+                "near": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Close enough, m."
+                },
+                "look": {
+                  "const": true,
+                  "description": "The point floats in front of a face or a camera: the page draws the line of sight and counts what is left in degrees."
+                }
+              }
+            },
+            "focus": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "joints",
+                "near"
+              ],
+              "description": "Weighted sum of slide joints that has to reach the target's value (distance of sample and lens).",
+              "properties": {
+                "joints": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                },
+                "near": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "In focus within this, m."
+                }
+              }
+            }
+          }
         },
         "sample": {
           "enum": [

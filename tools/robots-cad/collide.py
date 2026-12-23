@@ -206,21 +206,26 @@ def follow(m, d):
                 d.qpos[a] = m.qpos0[a] + np.polyval(m.eq_data[e][:5][::-1], x)
 
 
+def still(meta):
+    """No dynamics: S1 models and S3 machines (kinematic: true) only move their joints."""
+    return meta['level'] == 'S1' or meta.get('kinematic', False)
+
+
 def poses(R):
-    """Random reachable poses: joint targets simulated without self-collision (S1: set directly)."""
+    """Random reachable poses: joint targets simulated without self-collision (without physics: set directly)."""
     m, r = R.m, np.random.default_rng(3)
     names = [(j['name'], j.get('actuator')) for j in R.meta['joints']] + [(None, a) for a in R.meta.get('drive', {}).get('steer', {}).get('actuators', [])]
     d = R.start()
     for _ in range(POSES):
         for j, a in names:
-            if a and R.meta['level'] != 'S1':
+            if a and not still(R.meta):
                 i = m.actuator(a).id
                 lo, hi = m.actuator_ctrlrange[i]
                 d.ctrl[i] = r.uniform(lo, hi)
             else:
                 i = m.joint(j).id
                 d.qpos[m.jnt_qposadr[i]] = r.uniform(*m.jnt_range[i])
-        if R.meta['level'] == 'S1':
+        if still(R.meta):
             follow(m, d)
             mujoco.mj_forward(m, d)
         else:

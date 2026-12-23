@@ -70,30 +70,36 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
           const out = await page.evaluate(() => {
             const S = window.__sim, v = S.sim.view, c = document.getElementById('c').getBoundingClientRect(), hud = document.getElementById('hud').getBoundingClientRect();
             const low = document.querySelector('.stage .ctl').getBoundingClientRect(); v.camera.updateMatrixWorld();
-            return S.targets().map((t) => { const q = new v.T.Vector3(t.pos[0], t.pos[2], -t.pos[1]).project(v.camera); return [c.x + (q.x + 1) / 2 * c.width, c.y + (1 - q.y) / 2 * c.height]; })
+            return S.targets().filter((t) => t.pos).map((t) => { const q = new v.T.Vector3(t.pos[0], t.pos[2], -t.pos[1]).project(v.camera); return [c.x + (q.x + 1) / 2 * c.width, c.y + (1 - q.y) / 2 * c.height]; })
               .filter(([x, y]) => x < c.left || x > c.right || y < hud.bottom || y > low.top).length;
           });
           ok(out === 0, `${id} ${k}: every target is in view`);
         }
 
         // a recorded reach round, solved by moving the joints the way the test of sim/core does (2 s ramps)
-        if (meta.tasks.missions.includes('reach')) {
-          await page.click('#tabs button[data-mission="reach"]');
+        const solve = ['reach', 'aim'].find((k) => meta.tasks.missions.includes(k));
+        if (solve) {
+          await page.click(`#tabs button[data-mission="${solve}"]`);
           await page.click('#b-rec');
           const solved = await page.evaluate(() => {
-            const S = window.__sim, J = S.joints, two = S.meta.tasks.tips.length === 2; let wrong = 0;
+            const S = window.__sim, J = S.joints, two = (S.meta.tasks.tips || []).length === 2; let wrong = 0;
             for (const t of S.targets()) {
               if (two && S.state().mode !== 'arm' + (t.tip + 1)) wrong++;
               const goals = t.q.map(([jid, v]) => [J.list.findIndex((x) => x.jid === jid), v]).filter(([i]) => i >= 0);
               const from = goals.map(([i]) => J.target(i));
               for (let k = 1; k <= 60; k++) { goals.forEach(([i, v], n) => J.set(i, from[n] + (v - from[n]) * k / 60)); S.advance(1 / 30); }
-              S.advance(4);
+              S.advance(S.meta.kinematic ? 1.5 : 4);
               if (S.state().done) break;
             }
             return { ...S.state(), wrong };
           });
           ok(solved.wrong === 0, `${id}: the arm that reaches the target is the one in hand`);
-          ok(solved.done && solved.episodes === 1 && !solved.recording, `${id}: reach completed and recorded (${solved.k}/${solved.total}, ${solved.episodes} demo)`);
+          ok(solved.done && solved.episodes === 1 && !solved.recording, `${id}: ${solve} completed and recorded (${solved.k}/${solved.total}, ${solved.episodes} demo)`);
+          if (meta.tasks.aim) {
+            const focus = !!meta.tasks.aim.focus, eye = await page.evaluate(() => window.__sim.eye && window.__sim.eye.state);
+            ok((await page.locator('.eye').count()) === (focus ? 1 : 0), `${id}: ${focus ? 'an' : 'no'} eyepiece`);
+            if (focus) ok(eye.blur === 0 && Math.hypot(eye.x, eye.y) < 0.1, `${id}: the image is sharp and centred at the end`);
+          }
           ok(await page.locator('#win').isVisible() && !(await page.locator('#b-zip').isDisabled()), `${id}: result card, dataset button enabled`);
           const z = await page.evaluate(() => window.__sim.exportZip());
           ok(z.info.robot_type === meta.tasks.lerobot.robot_type && z.info.total_episodes === 1 && z.files.includes('data/chunk-000/episode_000000.parquet'),

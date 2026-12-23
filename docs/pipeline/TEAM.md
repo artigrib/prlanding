@@ -183,6 +183,18 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
 - `sim/tasks/guide.js`: the arrow
   stays on the screen. `missionText()` in `tasks.js`: walkers walk, they do not drive.
 
+## 2026-12-23 · Wave 4: machines without physics, LeKiwi's cube
+
+- openflexure, poseidon, sidekick, stackchan, uc2 are S3 with `kinematic: true`: mission `aim`, recording, LeRobot
+  export. `hasPhysics(meta)` (`sim/core/meta.js`) replaces every `level !== 'S1'` check; `cad2mjcf.py`, `collide.py` and
+  the schema know the flag. New `sim/core/aim.js`, `sim/tasks/eyepiece.js`.
+- `sim/core/joints.js`: the kinematic step advances `d.time` (the recorder samples by it); `followersOf` and
+  `applyFollowers` are exported.
+- `sim/core/drive.js`: omni bases keep their heading while no turn is asked for; the correction is part of the recorded
+  `theta.vel`. `tasks.js`: the cube slides on the floor with friction 0.4. Both change LeKiwi's recordings, the
+  friction those of every robot with `push`.
+- bhl walks in separate work (next entry); aira, otto, sawppy and spot have no model.
+
 ## 2026-12-23 · bhl walks: the authors' trained policy
 
 - `sim/core/policy.js` (new, E): `meta.gait.policy`, a small network that sets the leg servos; same interface as `Gait`.

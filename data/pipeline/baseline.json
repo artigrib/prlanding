@@ -111,7 +111,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S2"
+      "sim": "S3"
     },
     "osr": {
       "card": true,
@@ -127,7 +127,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S1"
+      "sim": "S3"
     },
     "svrn": {
       "card": true,
@@ -175,7 +175,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S1"
+      "sim": "S3"
     },
     "sidekick": {
       "card": true,
@@ -183,7 +183,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S1"
+      "sim": "S3"
     },
     "poseidon": {
       "card": true,
@@ -191,7 +191,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S1"
+      "sim": "S3"
     },
     "rc128": {
       "card": true,
@@ -223,7 +223,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S1"
+      "sim": "S3"
     }
   }
 }

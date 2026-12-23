@@ -2,7 +2,10 @@
 //   S1 (kinematics): targets move qpos directly at a capped speed, then mj_forward (no physics, nothing falls).
 //        Joint equality constraints (MJCF <equality><joint>, e.g. a converter's "follow" rule for a parallelogram
 //        link or a gear pair) are applied by hand after every move, since nothing integrates them at S1.
+//        S3 machines (meta.kinematic: microscopes, a pump, a head) move the same way.
 //   S2 / S3 (physics): targets are the position actuators' ctrl, mj_step integrates the dynamics.
+
+import { hasPhysics } from './meta.js';
 
 const KIN_SPEED = { hinge: 1.5, slide: 0.15 };   // S1 joint speed: rad/s or m/s
 const SLIDE_TIME = 1.5;                           // s: S1 slides take at least this for their whole range (a focus drive has 2 mm)
@@ -18,7 +21,7 @@ const LIFT_TIME = 1;                              // s: the demo raises a legged
 export class Joints {
   constructor(mj, model, data, meta) {
     this.mj = mj; this.m = model; this.d = data; this.meta = meta;
-    this.physics = meta.level !== 'S1';
+    this.physics = hasPhysics(meta);
     const O = mj.mjtObj;
     const id = (type, name) => mj.mj_name2id(model, O[type].value, name);
     const SLIDE = mj.mjtJoint && mj.mjtJoint.mjJNT_SLIDE ? mj.mjtJoint.mjJNT_SLIDE.value : 2;
@@ -203,6 +206,7 @@ export class Joints {
     if (this.playing) this.playTick(dt);
     const { mj, m, d } = this;
     if (!this.physics) {
+      d.time += dt;                                  // the recorder's clock
       const before = Float64Array.from(d.qpos), was = this.selfDepth();
       const move = (j, i, part = 1) => {
         const v = j.speed * dt, q = d.qpos[j.qadr], t = this.targets[i];
@@ -281,35 +285,37 @@ export class Joints {
   /** Deepest contact between links of the robot (m), 0 without one. */
   selfDepth() { return selfDepth(this.m, this.d); }
 
-  /** Active joint equalities as { q1, q2 (-1: none), x0, y0, c[5] }, in MJCF order. */
-  followers() {
-    const { mj, m } = this, out = [];
-    const JOINT = mj.mjtEq && mj.mjtEq.mjEQ_JOINT ? mj.mjtEq.mjEQ_JOINT.value : 2;
-    const N = mj.mjNEQDATA || 11;
-    for (let e = 0; e < m.neq; e++) {
-      if (m.eq_type[e] !== JOINT || !m.eq_active0[e]) continue;
-      const j1 = m.eq_obj1id[e], j2 = m.eq_obj2id[e];
-      const q1 = m.jnt_qposadr[j1], q2 = j2 >= 0 ? m.jnt_qposadr[j2] : -1;
-      out.push({ e, q1, q2, y0: m.qpos0[q1], x0: q2 >= 0 ? m.qpos0[q2] : 0, c: Array.from(m.eq_data.subarray(N * e, N * e + 5)) });
-    }
-    return out;
-  }
-
-  /** MuJoCo's joint equality: y - y0 = c0 + c1 (x - x0) + … + c4 (x - x0)^4; without joint2: y = y0 + c0.
-   *  Two passes so a follower of a follower (declared later or earlier) settles too. */
-  applyFollowers(d = this.d) {
-    const q = d.qpos, act = this.d.eq_active;
-    for (let pass = 0; pass < 2; pass++) {
-      for (const f of this.follow) {
-        if (act && !act[f.e]) continue;
-        const x = f.q2 >= 0 ? q[f.q2] - f.x0 : 0;
-        q[f.q1] = f.y0 + f.c[0] + x * (f.c[1] + x * (f.c[2] + x * (f.c[3] + x * f.c[4])));
-      }
-    }
-  }
+  followers() { return followersOf(this.mj, this.m); }
+  applyFollowers(d = this.d) { applyFollowers(this.follow, d, this.d.eq_active); }
 
   /** True when the state blew up (NaN): the engine resets the pose. */
   unstable() { for (let i = 0; i < this.m.nq; i++) if (!Number.isFinite(this.d.qpos[i])) return true; return false; }
+}
+
+/** Active joint equalities of a model as { e, q1, q2 (-1: none), x0, y0, c[5] }, in MJCF order. */
+export function followersOf(mj, m) {
+  const out = [], N = mj.mjNEQDATA || 11;
+  const JOINT = mj.mjtEq && mj.mjtEq.mjEQ_JOINT ? mj.mjtEq.mjEQ_JOINT.value : 2;
+  for (let e = 0; e < m.neq; e++) {
+    if (m.eq_type[e] !== JOINT || !m.eq_active0[e]) continue;
+    const j1 = m.eq_obj1id[e], j2 = m.eq_obj2id[e];
+    const q1 = m.jnt_qposadr[j1], q2 = j2 >= 0 ? m.jnt_qposadr[j2] : -1;
+    out.push({ e, q1, q2, y0: m.qpos0[q1], x0: q2 >= 0 ? m.qpos0[q2] : 0, c: Array.from(m.eq_data.subarray(N * e, N * e + 5)) });
+  }
+  return out;
+}
+
+/** MuJoCo's joint equality on data d: y - y0 = c0 + c1 (x - x0) + … + c4 (x - x0)^4; without joint2: y = y0 + c0.
+ *  Two passes so a follower of a follower (declared later or earlier) settles too. active: eq_active of the live data. */
+export function applyFollowers(list, d, active) {
+  const q = d.qpos;
+  for (let pass = 0; pass < 2; pass++) {
+    for (const f of list) {
+      if (active && !active[f.e]) continue;
+      const x = f.q2 >= 0 ? q[f.q2] - f.x0 : 0;
+      q[f.q1] = f.y0 + f.c[0] + x * (f.c[1] + x * (f.c[2] + x * (f.c[3] + x * f.c[4])));
+    }
+  }
 }
 
 /** A joint value for people: 12° · 34 mm, with decimals where the whole range is a few millimetres (focus drives). */

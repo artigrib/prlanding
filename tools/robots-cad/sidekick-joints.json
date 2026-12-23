@@ -1,6 +1,8 @@
 {
   "id": "sidekick",
-  "level": "S1",
+  "level": "S3",
+  "kinematic": true,
+  "page": "/sim/tasks/?id=sidekick",
   "name": { "cs": "Sidekick – dávkovací robot", "en": "Sidekick liquid handler" },
   "source": {
     "title": "Sidekick: a low-cost open-source 3D printed liquid dispensing robot",
@@ -71,5 +73,37 @@
   "groups": [{ "id": "arm", "label": { "cs": "Rameno", "en": "Arm" } }],
   "tip": {"body": "arm_four", "pos": [0.1026, 0, -0.005], "label": {"cs": "Tryska nad destičkou", "en": "Nozzle over the plate"}},
   "view": { "target": [0, 0, 0.06], "distance": 0.55, "azimuth": 60, "elevation": 35 },
-  "mesh": { "faces": 3000, "tol": 0.15, "ang": 0.4 }
+  "mesh": { "faces": 3000, "tol": 0.15, "ang": 0.4 },
+  "tasks": {
+    "missions": [
+      "aim"
+    ],
+    "aim": {
+      "name": {
+        "cs": "Tryska nad značky",
+        "en": "Nozzle over the marks"
+      },
+      "goal": {
+        "cs": "Dojeďte tryskou nad tři označená místa, jedno po druhém, a na každém chvíli zastavte.",
+        "en": "Bring the nozzle over the three marked places, one after another, and stop on each for a moment."
+      },
+      "task": "Move the nozzle over the three marked places in order",
+      "point": {
+        "body": "arm_four",
+        "pos": [
+          0.1026,
+          0,
+          -0.005
+        ],
+        "near": 0.004
+      }
+    },
+    "lerobot": {
+      "robot_type": "sidekick",
+      "joints": {
+        "swing": "arm_swing",
+        "spread": "arm_spread"
+      }
+    }
+  }
 }

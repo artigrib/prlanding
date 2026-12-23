@@ -1,6 +1,8 @@
 {
   "id": "openflexure",
-  "level": "S1",
+  "level": "S3",
+  "kinematic": true,
+  "page": "/sim/tasks/?id=openflexure",
   "name": {
     "cs": "OpenFlexure Microscope",
     "en": "OpenFlexure Microscope"
@@ -414,5 +416,44 @@
     "faces": 3000,
     "tol": 0.1,
     "ang": 0.4
+  },
+  "tasks": {
+    "missions": [
+      "aim"
+    ],
+    "aim": {
+      "name": {
+        "cs": "Najdi buňku",
+        "en": "Find the cell"
+      },
+      "goal": {
+        "cs": "Dojeďte stolkem s označenou buňkou do středu okuláru a zaostřete. Třikrát po sobě.",
+        "en": "Move the stage until the marked cell is in the middle of the eyepiece, then focus. Three times."
+      },
+      "task": "Centre the marked cell under the objective and focus on it",
+      "point": {
+        "body": "stage",
+        "pos": [
+          0,
+          0,
+          0.027
+        ],
+        "near": 0.0004
+      },
+      "focus": {
+        "joints": {
+          "focus": 1
+        },
+        "near": 0.0001
+      }
+    },
+    "lerobot": {
+      "robot_type": "openflexure_microscope",
+      "joints": {
+        "stage_x": "stage_x",
+        "stage_y": "stage_y",
+        "focus": "focus"
+      }
+    }
   }
 }

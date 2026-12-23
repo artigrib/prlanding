@@ -64,7 +64,7 @@ export class RobotSim {
   reset() {
     resetPose(this.mj, this.m, this.d, this.meta);
     this.joints.resetTargets();
-    if (this.drive) { this.drive.soft = null; this.drive.apply(); }
+    if (this.drive) { if (this.drive.rest) this.drive.rest(); else this.drive.apply(); }
     this.view.sync();
   }
 

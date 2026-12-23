@@ -1,6 +1,8 @@
 {
   "id": "poseidon",
-  "level": "S1",
+  "level": "S3",
+  "kinematic": true,
+  "page": "/sim/tasks/?id=poseidon",
   "name": { "cs": "Poseidon – stříkačková pumpa", "en": "Poseidon syringe pump" },
   "source": {
     "title": "poseidon syringe pump",
@@ -30,5 +32,36 @@
   }],
   "groups": [{ "id": "pump", "label": { "cs": "Pumpa", "en": "Pump" } }],
   "view": { "target": [0, 0, 0.04], "distance": 0.45, "azimuth": -30, "elevation": 30 },
-  "mesh": { "faces": 4000, "tol": 0.15, "ang": 0.4 }
+  "mesh": { "faces": 4000, "tol": 0.15, "ang": 0.4 },
+  "tasks": {
+    "missions": [
+      "aim"
+    ],
+    "aim": {
+      "name": {
+        "cs": "Dávkuj po rysky",
+        "en": "Dose to the marks"
+      },
+      "goal": {
+        "cs": "Dojeďte vozíkem ke třem značkám, jedné po druhé, a na každé chvíli zastavte.",
+        "en": "Drive the carriage to the three marks, one after another, and stop on each for a moment."
+      },
+      "task": "Move the syringe pump carriage to the three marks in order",
+      "point": {
+        "body": "carriage",
+        "pos": [
+          0,
+          0,
+          0.03
+        ],
+        "near": 0.003
+      }
+    },
+    "lerobot": {
+      "robot_type": "poseidon_pump",
+      "joints": {
+        "carriage": "carriage"
+      }
+    }
+  }
 }
