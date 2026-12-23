@@ -7,6 +7,7 @@ import { validateMeta, checkModel } from '../sim/core/meta.js';
 import { Joints } from '../sim/core/joints.js';
 import { Drive } from '../sim/core/drive.js';
 import { Gait } from '../sim/core/gait.js';
+import { network, walker } from '../sim/core/policy.js';
 import { mountModel, loadMujoco, resetPose, MODELS_DIR } from '../sim/core/mujoco.js';
 import { taskXml, taskReader, workspace, Mission, Recorder, rootBody, MISSIONS, CUBE } from '../sim/core/tasks.js';
 import { buildDataset, specFromMeta, parseDemo, toUnit, BASE_NAMES } from '../sim/core/lerobot.js';
@@ -20,8 +21,8 @@ const instances = new Map();
 const mujocoFor = (id) => { if (!instances.has(id)) { instances.clear(); instances.set(id, loadMujoco({ read })); } return instances.get(id); };
 async function loadTask(id) {
   const mj = await mujocoFor(id), meta = metaOf(id), base = new URL(id + '/meta.json', MODELS_DIR);
-  const { model: m, data: d } = await mountModel(mj, meta, base, { read: taskReader(read, meta, new URL(meta.files[meta.model], base)) });
-  const J = new Joints(mj, m, d, meta), drive = meta.gait ? new Gait(J, meta.gait) : meta.drive ? new Drive(mj, m, d, meta.drive) : null;
+  const { model: m, data: d, net } = await mountModel(mj, meta, base, { read: taskReader(read, meta, new URL(meta.files[meta.model], base)) });
+  const J = new Joints(mj, m, d, meta), drive = meta.gait ? walker(J, meta, net) : meta.drive ? new Drive(mj, m, d, meta.drive) : null;
   if (meta.gait) { const step = J.step.bind(J); J.step = (dt) => { drive.tick(dt); step(dt); }; }   // as RobotSim.tick does
   return { mj, meta, m, d, J, drive, ws: workspace(mj, m, d, meta), free: () => { m.delete(); d.delete(); } };
 }
@@ -37,7 +38,7 @@ function rampTo(J, q, ms, sec = 2) {
 // wave 4, second group: the other arms with a model and the wheeled robots (docs/pipeline/sim-tasks.md lists who waits and why)
 const SECOND = ['parol6', 'thor', 'orca', 'exomy', 'lizard', 'osr', 'rc128', 'zcar2'];
 // third group: the hand (workspace from physics, its fingers are closed linkages) and the walking robots
-const THIRD = ['hand', 'sesame', 'duck'];
+const THIRD = ['hand', 'sesame', 'duck', 'bhl'];
 test('wave 4 robots have tasks', () => {
   for (const id of [...FIRST_ARMS, ...SECOND, ...THIRD]) assert.ok(WITH_TASKS.includes(id), id);
 });
@@ -248,7 +249,7 @@ test('sesame: the gait walks forward, back, sideways and turns, upright, and eas
   assert.ok(f.stance, 'the legs return to the stance');
 });
 
-for (const id of ['sesame', 'duck']) {
+for (const id of ['sesame', 'duck', 'bhl']) {
   test(`${id}: walks straight and turns both ways alike`, async () => {
     const { mj, m, d, J, drive, free } = await loadTask(id), yaw = () => drive.yaw();
     const walk = (cmd, sec = 5) => {
@@ -299,6 +300,61 @@ test('duck: the gait with balance feedback walks forward, back and turns, and ta
   const push = { t: 4, v: [0.02, 0.25] };                       // 0.25 m/s sideways, mid-stride
   assert.ok((await walk([1, 0, 0], 8, null, push)).up > 0.9, 'the push is taken with the feedback');
   assert.ok((await walk([1, 0, 0], 8, noFb, push)).up < 0.8, 'the same push fells the gait without the feedback');
+});
+
+test('gait.policy contract: errors are reported', () => {
+  const base = metaOf('bhl'), p = base.gait.policy;
+  assert.deepEqual(validateMeta(base, 'bhl'), []);
+  const v = (patch, gait = {}) => validateMeta({ ...base, gait: { ...base.gait, policy: { ...p, ...patch }, ...gait } }, 'bhl');
+  for (const [patch, re] of [[{ file: '/abs.bin' }, /file/], [{ layers: [45, 256, 11] }, /layers/], [{ joints: ['nope', ...p.joints.slice(1)] }, /not a panel joint/],
+    [{ base: [0] }, /base/], [{ dt: 0 }, /dt/], [{ servo: { kp: 20, kv: 2 } }, /torque/], [{ speed: { fwd: 1 } }, /fwd and turn/], [{ gear: 1 }, /unknown key "gear"/], [{ least: { fwd: 2 } }, /at most speed.fwd/]]) assert.ok(v(patch).some((e) => re.test(e)), String(re));
+  assert.ok(v({}, { yaw: { rate: 1, k: 1 } }).some((e) => /gait.yaw/.test(e)));
+  assert.throws(() => network(new Uint8Array(8), [2, 1]), /3 weights expected, 2/);
+  // two inputs, two hidden units (1·x0 + 2·x1, -1·x0 + 1·x1 - 1), one output (1·h0 + 2·h1 + 0.5)
+  const net = network(new Uint8Array(new Float32Array([1, 2, -1, 1, 0, -1, 1, 2, 0.5]).buffer), [2, 2, 1]);
+  assert.ok(Math.abs(net([1, 1])[0] - (3 + 2 * Math.expm1(-1) + 0.5)) < 1e-6);
+});
+
+test('bhl: the policy walks every way, starts from a quiet stance at small commands, stops and stands', async () => {
+  const { d, J, drive, free } = await loadTask('bhl'), up = () => 1 - 2 * (d.qpos[4] ** 2 + d.qpos[5] ** 2);
+  let low = 1;
+  const own = (k) => J.m.actuator_gainprm[10 * J.list[drive.legs[k]].act], stock = own(0);
+  const leg = (cmd, sec = 4) => {
+    const [x, y] = d.qpos, h = drive.yaw(), c = Math.cos(h), s = Math.sin(h); let turned = 0, last = h;
+    drive.set(...cmd);
+    run(J, sec, () => { low = Math.min(low, up()); const a = drive.yaw(); turned += Math.atan2(Math.sin(a - last), Math.cos(a - last)); last = a; });
+    const dx = d.qpos[0] - x, dy = d.qpos[1] - y, out = { ahead: dx * c + dy * s, left: dy * c - dx * s, turned };
+    drive.stop(); run(J, 2.5, () => { low = Math.min(low, up()); });
+    assert.ok(Math.hypot(d.qvel[0], d.qvel[1]) < 0.05, `${cmd}: stands after the stop`);
+    return out;
+  };
+  const f = leg([1, 0, 0]), b = leg([-1, 0, 0]), l = leg([0, 0, 1]), r = leg([0, 0, -1]), tl = leg([0, 1, 0]), tr = leg([0, -1, 0]);
+  assert.ok(f.ahead > 1.3 && b.ahead < -1.3, `forward ${f.ahead.toFixed(2)}, back ${b.ahead.toFixed(2)}`);
+  assert.ok(l.left > 0.4 && r.left < -0.4, `sideways ${l.left.toFixed(2)} ${r.left.toFixed(2)}`);
+  assert.ok(tl.turned > 3 && tr.turned < -3, `turns ${tl.turned.toFixed(2)} ${tr.turned.toFixed(2)}`);
+  assert.ok(leg([0.2, 0, 0]).ahead > 0.5 && leg([0, 0.3, 0]).turned > 0.5, 'a gently pushed stick moves it too');
+  assert.ok(low > 0.95, `upright all the time (${low.toFixed(2)})`);
+  assert.notEqual(own(0), stock, 'the policy runs on the servo gains of its training');
+  J.goHome(); run(J, 4, () => { low = Math.min(low, up()); });
+  assert.ok(low > 0.95 && !J.stand, 'home sets it down in the start pose');
+  assert.equal(own(0), stock, 'the legs have their own servo gains back');
+  free();
+});
+
+test('bhl: mashed keys at any frame rate and a push while walking do not fell it', async () => {
+  const { mj, m, d, J, drive, free } = await loadTask('bhl'), up = () => 1 - 2 * (d.qpos[4] ** 2 + d.qpos[5] ** 2);
+  let seed = 7, low = 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const go = (cmd, sec, dt) => { drive.set(...cmd); for (let t = 0; t < sec; t += dt) { J.step(dt); low = Math.min(low, up()); } };
+  const fresh = () => { drive.stop(); mj.mj_resetDataKeyframe(m, d, 0); mj.mj_forward(m, d); J.resetTargets(); drive.apply(); };
+  for (let i = 0; i < 4; i++) {                    // all three axes at full, turned around at random
+    fresh(); for (let s = 0; s < 10; s++) go([0, 0, 0].map(() => (rnd() < 0.5 ? -1 : 1)), 0.1 + 2 * rnd(), [1 / 30, 1 / 60, 1 / 144][s % 3]);
+    assert.ok(low > 0.9, `run ${i}: up ${low.toFixed(2)}`);
+  }
+  for (const v of [[0.25, 0], [-0.25, 0], [0, 0.25], [0, -0.25]]) {
+    fresh(); go([1, 0, 0], 2, 1 / 60); d.qvel[0] += v[0]; d.qvel[1] += v[1]; go([1, 0, 0], 3, 1 / 60);
+    assert.ok(low > 0.9, `push ${v}: up ${low.toFixed(2)}`);
+  }
+  free();
 });
 
 test('taskXml appends the cube to the worldbody and to every keyframe', () => {

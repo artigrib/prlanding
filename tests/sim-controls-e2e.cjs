@@ -71,7 +71,7 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
     ok(!p.errs.length, 'koch: no page errors ' + p.errs.join(' | ')); await p.context().close();
 
     // driving: modes follow the mission, the camera sits behind the robot and turns with it, keys alone finish the round
-    for (const id of ['rc128', 'exomy', 'lekiwi', 'duck', 'sesame', 'zcar2', 'lizard']) {
+    for (const id of ['rc128', 'exomy', 'lekiwi', 'duck', 'bhl', 'sesame', 'zcar2', 'lizard']) {
       p = await open(`tasks/?id=${id}&seed=3&mission=drive&lang=cs`);
       ok((await state(p)).mode === 'drive', `${id}: the drive mission starts in the drive mode`);
       const r = await p.evaluate(() => {

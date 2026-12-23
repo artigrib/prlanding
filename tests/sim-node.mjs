@@ -9,6 +9,6 @@ export const modelIds = () => fs.readdirSync(MODELS_DIR).filter((d) => !d.starts
 export const metaOf = (id) => JSON.parse(fs.readFileSync(new URL(id + '/meta.json', MODELS_DIR), 'utf8'));
 export async function load(id) {
   const mj = await mujoco(), meta = metaOf(id);
-  const { model, data } = await mountModel(mj, meta, new URL(id + '/meta.json', MODELS_DIR), { read });
-  return { mj, meta, model, data };
+  const { model, data, net } = await mountModel(mj, meta, new URL(id + '/meta.json', MODELS_DIR), { read });
+  return { mj, meta, model, data, net };
 }

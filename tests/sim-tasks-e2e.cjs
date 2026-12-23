@@ -13,8 +13,8 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = process.argv[2] || path.join(require('os').tmpdir(), 'sim-tasks');
 fs.mkdirSync(OUT, { recursive: true });
 const MODELS = path.join(ROOT, 'sim/models');
-const IDS = JSON.parse(fs.readFileSync(path.join(MODELS, 'index.json'), 'utf8')).models
-  .filter((id) => JSON.parse(fs.readFileSync(path.join(MODELS, id, 'meta.json'), 'utf8')).tasks);
+const ALL = JSON.parse(fs.readFileSync(path.join(MODELS, 'index.json'), 'utf8')).models;
+const IDS = ALL.filter((id) => JSON.parse(fs.readFileSync(path.join(MODELS, id, 'meta.json'), 'utf8')).tasks);
 let fails = 0;
 const ok = (c, msg) => { console.log((c ? 'ok   ' : 'FAIL ') + msg); if (!c) fails++; };
 const freePort = () => new Promise((r) => { const s = net.createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
@@ -40,9 +40,12 @@ const freePort = () => new Promise((r) => { const s = net.createServer(); s.list
     const listed = await page.locator('#list-ul a').count();
     ok(listed >= IDS.length, `no id: list shows the robots with missions (${listed})`);
     await page.close();
-    page = await open('?id=bhl&lang=en');
-    ok(await page.locator('#list').isVisible() && /no missions yet/.test(await page.textContent('#panel')), 'model without tasks: note + list');
-    await page.close();
+    const bare = ALL.find((id) => !IDS.includes(id));
+    if (bare) {
+      page = await open(`?id=${bare}&lang=en`);
+      ok(await page.locator('#list').isVisible() && /no missions yet/.test(await page.textContent('#panel')), 'model without tasks: note + list');
+      await page.close();
+    }
 
     for (const id of IDS) {
       for (const lang of ['cs', 'en']) {

@@ -25,8 +25,31 @@ export const driveActuators = (dr) => [...(dr.left || []), ...(dr.right || []), 
 
 /** Pick the language of a {cs, en} text. */
 /** Can the model move sideways (Q/E keys)? Omni wheels, or a gait with a strafe stride. */
-export const strafes = (meta) => !!((meta.drive && meta.drive.omni) || (meta.gait && meta.gait.joints.some((g) => (g.waves || []).some((w) => w.by && w.by.strafe))));
+export const strafes = (meta) => !!((meta.drive && meta.drive.omni) || (meta.gait && (meta.gait.policy ? meta.gait.policy.speed.strafe > 0 : meta.gait.joints.some((g) => (g.waves || []).some((w) => w.by && w.by.strafe)))));
 export const tr = (t, lang) => (t && (t[lang] || t.cs)) || '';
+
+/** gait.policy: a trained walking policy (sim/core/policy.js). */
+function policyErrors(g, names, meta, err, extra) {
+  const p = g.policy, w = 'gait.policy', pos = (v) => isNum(v) && v > 0;
+  extra(g, ['policy', 'yaw'], 'gait');
+  if (meta.level === 'S1' || meta.drive) err.push('gait needs physics (level S2 or S3) and a model without drive');
+  if (g.yaw !== undefined && !(isObj(g.yaw) && Object.keys(g.yaw).length === 1 && pos(g.yaw.k))) err.push('gait.yaw with a policy: {k} over 0');
+  if (!isObj(p)) { err.push(`${w}: object`); return; }
+  extra(p, ['file', 'layers', 'joints', 'base', 'scale', 'dt', 'servo', 'speed', 'least'], w);
+  if (!isStr(p.file) || /^[a-z]+:|^\/|\.\./i.test(p.file)) err.push(`${w}.file: URL relative to meta.json`);
+  const n = Array.isArray(p.joints) ? p.joints.length : 0;
+  if (!n || new Set(p.joints).size !== n) err.push(`${w}.joints: non-empty list, each once`);
+  else for (const j of p.joints) if (!names.has(j)) err.push(`${w}.joints: "${j}" is not a panel joint`);
+  if (!(Array.isArray(p.base) && p.base.length === n && p.base.every(isNum))) err.push(`${w}.base: one angle per joint`);
+  if (!(Array.isArray(p.layers) && p.layers.length > 1 && p.layers.every((v) => Number.isInteger(v) && v > 0) && p.layers[0] === 9 + 3 * n && p.layers.at(-1) === n)) err.push(`${w}.layers: sizes from 9 + 3 per joint to one per joint`);
+  for (const k of ['scale', 'dt']) if (!pos(p[k])) err.push(`${w}.${k}: over 0`);
+  const nums = (o, keys, must, at) => { if (!isObj(o)) { err.push(`${at}: object`); return; } extra(o, keys, at); for (const k of keys) if ((must || o[k] !== undefined) && !pos(o[k])) err.push(`${at}.${k}: over 0`); };
+  nums(p.servo, ['kp', 'kv', 'torque'], true, `${w}.servo`);
+  nums(p.speed, ['fwd', 'strafe', 'turn'], false, `${w}.speed`);
+  if (isObj(p.speed) && !(pos(p.speed.fwd) && pos(p.speed.turn))) err.push(`${w}.speed: fwd and turn`);
+  if (p.least !== undefined) nums(p.least, ['fwd', 'strafe', 'turn'], false, `${w}.least`);
+  for (const k of Object.keys(p.least || {})) if (isObj(p.speed) && !(p.least[k] <= p.speed[k])) err.push(`${w}.least.${k}: at most speed.${k}`);
+}
 
 /** Check meta.json against the contract (structure only, no MJCF). Returns a list of messages; [] = valid. */
 export function validateMeta(meta, folder) {
@@ -156,6 +179,7 @@ export function validateMeta(meta, folder) {
   if (meta.gait !== undefined) {
     const g = meta.gait, names = new Set((meta.joints || []).map((j) => j && j.name));
     if (!isObj(g)) err.push('gait: object');
+    else if (g.policy !== undefined) policyErrors(g, names, meta, err, extra);
     else {
       extra(g, ['freq', 'yaw', 'joints'], 'gait');
       if (g.yaw !== undefined && !(isObj(g.yaw) && Object.keys(g.yaw).length === 2 && [g.yaw.rate, g.yaw.k].every((v) => isNum(v) && v > 0))) err.push('gait.yaw: {rate, k}, both over 0');

@@ -1,11 +1,12 @@
 {
   "id": "bhl",
   "version": 1,
-  "level": "S2",
+  "level": "S3",
   "name": {
     "cs": "Berkeley Humanoid Lite",
     "en": "Berkeley Humanoid Lite"
   },
+  "page": "/sim/tasks/?id=bhl",
   "model": "robot.xml",
   "files": {
     "robot.xml": "robot.xml",
@@ -280,6 +281,103 @@
       "print": "#F2F2EE"
     },
     "visual": "visual.glb"
+  },
+  "gait": {
+    "policy": {
+      "file": "policy.bin",
+      "layers": [
+        45,
+        256,
+        128,
+        128,
+        12
+      ],
+      "joints": [
+        "leg_left_hip_roll",
+        "leg_left_hip_yaw",
+        "leg_left_hip_pitch",
+        "leg_left_knee_pitch",
+        "leg_left_ankle_pitch",
+        "leg_left_ankle_roll",
+        "leg_right_hip_roll",
+        "leg_right_hip_yaw",
+        "leg_right_hip_pitch",
+        "leg_right_knee_pitch",
+        "leg_right_ankle_pitch",
+        "leg_right_ankle_roll"
+      ],
+      "base": [
+        0,
+        0,
+        -0.2,
+        0.4,
+        -0.3,
+        0,
+        0,
+        0,
+        -0.2,
+        0.4,
+        -0.3,
+        0
+      ],
+      "scale": 0.25,
+      "dt": 0.04,
+      "servo": {
+        "kp": 20,
+        "kv": 2,
+        "torque": 6
+      },
+      "speed": {
+        "fwd": 0.6,
+        "strafe": 0.4,
+        "turn": 1
+      },
+      "least": {
+        "fwd": 0.3,
+        "strafe": 0.4,
+        "turn": 0.4
+      }
+    },
+    "yaw": {
+      "k": 1
+    }
+  },
+  "tasks": {
+    "missions": [
+      "drive"
+    ],
+    "lerobot": {
+      "robot_type": "berkeley_humanoid_lite",
+      "joints": {
+        "arm_left_shoulder_pitch": "arm_left_shoulder_pitch",
+        "arm_left_shoulder_roll": "arm_left_shoulder_roll",
+        "arm_left_shoulder_yaw": "arm_left_shoulder_yaw",
+        "arm_left_elbow_pitch": "arm_left_elbow_pitch",
+        "arm_left_elbow_roll": "arm_left_elbow_roll",
+        "arm_right_shoulder_pitch": "arm_right_shoulder_pitch",
+        "arm_right_shoulder_roll": "arm_right_shoulder_roll",
+        "arm_right_shoulder_yaw": "arm_right_shoulder_yaw",
+        "arm_right_elbow_pitch": "arm_right_elbow_pitch",
+        "arm_right_elbow_roll": "arm_right_elbow_roll",
+        "leg_left_hip_roll": "leg_left_hip_roll",
+        "leg_left_hip_yaw": "leg_left_hip_yaw",
+        "leg_left_hip_pitch": "leg_left_hip_pitch",
+        "leg_left_knee_pitch": "leg_left_knee_pitch",
+        "leg_left_ankle_pitch": "leg_left_ankle_pitch",
+        "leg_left_ankle_roll": "leg_left_ankle_roll",
+        "leg_right_hip_roll": "leg_right_hip_roll",
+        "leg_right_hip_yaw": "leg_right_hip_yaw",
+        "leg_right_hip_pitch": "leg_right_hip_pitch",
+        "leg_right_knee_pitch": "leg_right_knee_pitch",
+        "leg_right_ankle_pitch": "leg_right_ankle_pitch",
+        "leg_right_ankle_roll": "leg_right_ankle_roll"
+      },
+      "base": {
+        "x": 0.5,
+        "y": 0.2,
+        "theta": 57
+      }
+    }
   },
   "source": {
     "cad": "https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets",

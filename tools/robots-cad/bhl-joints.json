@@ -1,10 +1,11 @@
 {
  "id": "bhl",
- "level": "S2",
+ "level": "S3",
  "name": {
   "cs": "Berkeley Humanoid Lite",
   "en": "Berkeley Humanoid Lite"
  },
+ "page": "/sim/tasks/?id=bhl",
  "source": {
   "url": "https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets",
   "commit": "fc90fed",
@@ -15,7 +16,21 @@
   "license_file": "LICENCE",
   "modified": "2026-12-22",
   "urdf": "data/robots/berkeley_humanoid/berkeley_humanoid_lite/urdf/berkeley_humanoid_lite.urdf",
-  "changes": "joint limits, masses and inertias are the authors' URDF values; position gains and joint friction from the authors' MJCF (mjcf/berkeley_humanoid_lite.xml)"
+  "changes": "joint limits, masses and inertias are the authors' URDF values; position gains and joint friction from the authors' MJCF (mjcf/berkeley_humanoid_lite.xml)",
+  "notice": [
+   "Walking policy (policy.bin): trained by the same authors, https://github.com/HybridRobotics/Berkeley-Humanoid-Lite @ 984741a,",
+   "checkpoints/policy_humanoid_legs.onnx, weights unchanged, stored as plain float32 by tools/sim-gait/policy.py. Its licence:",
+   "",
+   "MIT License",
+   "",
+   "Copyright (c) 2025, The Berkeley Humanoid Lite Project Developers.",
+   "",
+   "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+   "",
+   "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+   "",
+   "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+  ]
  },
  "joints": [
   {
@@ -439,5 +454,102 @@
  "stand": true,
  "free": {
   "height": 0.005
+ },
+ "gait": {
+  "policy": {
+   "file": "policy.bin",
+   "layers": [
+    45,
+    256,
+    128,
+    128,
+    12
+   ],
+   "joints": [
+    "leg_left_hip_roll",
+    "leg_left_hip_yaw",
+    "leg_left_hip_pitch",
+    "leg_left_knee_pitch",
+    "leg_left_ankle_pitch",
+    "leg_left_ankle_roll",
+    "leg_right_hip_roll",
+    "leg_right_hip_yaw",
+    "leg_right_hip_pitch",
+    "leg_right_knee_pitch",
+    "leg_right_ankle_pitch",
+    "leg_right_ankle_roll"
+   ],
+   "base": [
+    0,
+    0,
+    -0.2,
+    0.4,
+    -0.3,
+    0,
+    0,
+    0,
+    -0.2,
+    0.4,
+    -0.3,
+    0
+   ],
+   "scale": 0.25,
+   "dt": 0.04,
+   "servo": {
+    "kp": 20,
+    "kv": 2,
+    "torque": 6
+   },
+   "speed": {
+    "fwd": 0.6,
+    "strafe": 0.4,
+    "turn": 1
+   },
+   "least": {
+    "fwd": 0.3,
+    "strafe": 0.4,
+    "turn": 0.4
+   }
+  },
+  "yaw": {
+   "k": 1
+  }
+ },
+ "tasks": {
+  "missions": [
+   "drive"
+  ],
+  "lerobot": {
+   "robot_type": "berkeley_humanoid_lite",
+   "joints": {
+    "arm_left_shoulder_pitch": "arm_left_shoulder_pitch",
+    "arm_left_shoulder_roll": "arm_left_shoulder_roll",
+    "arm_left_shoulder_yaw": "arm_left_shoulder_yaw",
+    "arm_left_elbow_pitch": "arm_left_elbow_pitch",
+    "arm_left_elbow_roll": "arm_left_elbow_roll",
+    "arm_right_shoulder_pitch": "arm_right_shoulder_pitch",
+    "arm_right_shoulder_roll": "arm_right_shoulder_roll",
+    "arm_right_shoulder_yaw": "arm_right_shoulder_yaw",
+    "arm_right_elbow_pitch": "arm_right_elbow_pitch",
+    "arm_right_elbow_roll": "arm_right_elbow_roll",
+    "leg_left_hip_roll": "leg_left_hip_roll",
+    "leg_left_hip_yaw": "leg_left_hip_yaw",
+    "leg_left_hip_pitch": "leg_left_hip_pitch",
+    "leg_left_knee_pitch": "leg_left_knee_pitch",
+    "leg_left_ankle_pitch": "leg_left_ankle_pitch",
+    "leg_left_ankle_roll": "leg_left_ankle_roll",
+    "leg_right_hip_roll": "leg_right_hip_roll",
+    "leg_right_hip_yaw": "leg_right_hip_yaw",
+    "leg_right_hip_pitch": "leg_right_hip_pitch",
+    "leg_right_knee_pitch": "leg_right_knee_pitch",
+    "leg_right_ankle_pitch": "leg_right_ankle_pitch",
+    "leg_right_ankle_roll": "leg_right_ankle_roll"
+   },
+   "base": {
+    "x": 0.5,
+    "y": 0.2,
+    "theta": 57
+   }
+  }
  }
 }

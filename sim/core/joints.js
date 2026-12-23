@@ -12,6 +12,7 @@ const TOUCH = 0.0005;                             // m: S1 links may press this 
 const REACH_SPEED = 1.5;                           // rad/s: how fast the commands of the arm on an omni base run after the targets
 const TIP = 0.02;                                 // rad: a mobile base leaning more than this from where it stood is being pushed over
 export const BALANCE = 0.015;                            // m: how far inside the wheels the weight of an omni base stays
+const CLEAR = 0.02;                               // m: "home" lifts a legged robot this much: feet dragged over the floor stop short, and it topples
 const LIFT_TIME = 1;                              // s: the demo raises a legged robot onto its stand, and lowers it
 
 export class Joints {
@@ -43,6 +44,7 @@ export class Joints {
     this.acc = 0; this.homes = 0; this.stuck = new Set();           // S1: joints that met another link and stopped short of their target
     this.playing = false; this.playT = 0;
     this.root = this.freeRoot(); this.stand = null;
+    this.control = null;                              // a controller that runs before every physics step (sim/core/policy.js)
   }
 
   get count() { return this.list.length; }
@@ -68,7 +70,7 @@ export class Joints {
     if (this.stand && !this.meta.drive) return;       // standTick brings it home
     if (!this.stand) this.pickUp();
     // a biped that snaps from the crouch of its gait into the start pose falls: held, it gets there in LIFT_TIME
-    if (this.meta.stand && this.root && this.physics && this.home.some((v, i) => Math.abs(v - this.targets[i]) > 0.02)) { this.stand = this.newStand(); this.raise(() => 0); return; }
+    if (this.meta.stand && this.root && this.physics && this.home.some((v, i) => Math.abs(v - this.targets[i]) > 0.02)) { this.stand = this.newStand(); this.raise(() => CLEAR); return; }
     this.home.forEach((v, i) => this.set(i, v));
   }
 
@@ -184,7 +186,7 @@ export class Joints {
     s.down += dt;
     const f = Math.min(1, s.down / LIFT_TIME);        // eased, so that the feet do not swing into each other
     this.home.forEach((v, i) => this.set(i, s.from[i] + (v - s.from[i]) * f));
-    if (s.h < 0) s.h = s.h0 * (1 - f);                // out of a crouch as the legs straighten
+    if (s.h0 < s.lift && !s.legs) s.h = s.h0 + (s.lift - s.h0) * f;      // out of a crouch as the legs straighten, feet just off the floor
     if (f < 1) return;
     if (s.down > 3 + LIFT_TIME || this.list.every((j, i) => Math.abs(this.q(i) - this.home[i]) < 0.05)) s.legs = true;   // in the start pose
     if (s.legs) s.h = Math.max(0, s.h - dh);
@@ -224,7 +226,7 @@ export class Joints {
     const ts = m.opt.timestep;
     this.acc += dt;
     let n = 0;
-    while (this.acc >= ts && n < MAX_SUBSTEPS) { if (this.stand) this.holdRoot(); mj.mj_step(m, d); this.acc -= ts; n++; }
+    while (this.acc >= ts && n < MAX_SUBSTEPS) { if (this.stand) this.holdRoot(); if (this.control) this.control(); mj.mj_step(m, d); this.acc -= ts; n++; }
     if (n === MAX_SUBSTEPS) this.acc = 0;            // drop the backlog instead of spiralling
   }
 

@@ -10,6 +10,7 @@
     "combat": "arena"
   },
   "robots": {
+    "bhl": "S3",
     "duck": "S3",
     "exomy": "S3",
     "hand": "S3",

@@ -364,12 +364,26 @@
     "gait": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "freq",
-        "joints"
-      ],
-      "description": "Legged robots: a gait from a search in simulation (sim/core/gait.js). It takes the drive commands (W/S, A/D, Q/E, gamepad). Needs level S2 or S3; not together with drive.",
+      "oneOf": [ { "required": [ "freq", "joints" ], "properties": { "policy": false, "yaw": { "required": [ "rate", "k" ] } } }, { "required": [ "policy" ], "properties": { "freq": false, "joints": false, "yaw": { "properties": { "rate": false } } } } ],
+      "description": "Legged robots: a gait from a search in simulation (sim/core/gait.js: freq, joints) or a trained policy (sim/core/policy.js: policy). It takes the drive commands (W/S, A/D, Q/E, gamepad). Needs level S2 or S3; not together with drive.",
       "properties": {
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [ "file", "layers", "joints", "base", "scale", "dt", "servo", "speed" ],
+          "description": "A trained walking policy: a small neural network that sets the leg servos (sim/core/policy.js).",
+          "properties": {
+            "file": { "type": "string", "description": "Weights, float32 little-endian, relative to meta.json (tools/sim-gait/policy.py)." },
+            "layers": { "type": "array", "minItems": 2, "items": { "type": "integer", "minimum": 1 }, "description": "Layer sizes: 9 + 3 per joint in, one per joint out." },
+            "joints": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" }, "description": "Panel joints in the network's order." },
+            "base": { "type": "array", "items": { "type": "number" }, "description": "Rest pose of these joints, rad." },
+            "scale": { "type": "number", "exclusiveMinimum": 0, "description": "rad per unit of output." },
+            "dt": { "type": "number", "exclusiveMinimum": 0, "description": "Time between two decisions, s." },
+            "servo": { "type": "object", "additionalProperties": false, "required": [ "kp", "kv", "torque" ], "properties": { "kp": { "type": "number", "exclusiveMinimum": 0 }, "kv": { "type": "number", "exclusiveMinimum": 0 }, "torque": { "type": "number", "exclusiveMinimum": 0 } }, "description": "Servo gains of the training, used while the policy has the legs." },
+            "speed": { "type": "object", "additionalProperties": false, "required": [ "fwd", "turn" ], "properties": { "fwd": { "type": "number", "exclusiveMinimum": 0 }, "strafe": { "type": "number", "exclusiveMinimum": 0 }, "turn": { "type": "number", "exclusiveMinimum": 0 } }, "description": "What a full command asks for: m/s, m/s, rad/s." },
+            "least": { "type": "object", "additionalProperties": false, "properties": { "fwd": { "type": "number", "exclusiveMinimum": 0 }, "strafe": { "type": "number", "exclusiveMinimum": 0 }, "turn": { "type": "number", "exclusiveMinimum": 0 } }, "description": "What the smallest command asks for, m/s and rad/s: below it the policy only stands." }
+          }
+        },
         "freq": {
           "type": "number",
           "exclusiveMinimum": 0,
@@ -379,9 +393,9 @@
         "yaw": {
           "type": "object",
           "additionalProperties": false,
-          "required": [ "rate", "k" ],
+          "required": [ "k" ],
           "properties": {
-            "rate": { "type": "number", "exclusiveMinimum": 0, "description": "Turning speed at full command, rad/s." },
+            "rate": { "type": "number", "exclusiveMinimum": 0, "description": "Turning speed at full command, rad/s (with freq and joints; a policy has speed.turn)." },
             "k": { "type": "number", "exclusiveMinimum": 0, "description": "Turn stride added per radian of heading error." }
           },
           "description": "Heading hold: the measured heading follows the turn command, so the robot walks straight and turns both ways alike."

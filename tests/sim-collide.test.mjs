@@ -5,14 +5,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Joints, eachContact, selfDepth } from '../sim/core/joints.js';
 import { Drive } from '../sim/core/drive.js';
-import { Gait } from '../sim/core/gait.js';
+import { walker } from '../sim/core/policy.js';
 import { load, metaOf, modelIds } from './sim-node.mjs';
 
 const SELF = 4;
 const IDS = modelIds().filter((id) => metaOf(id).joints.length || metaOf(id).drive);
 const setup = async (id) => {
-  const { mj, meta, model: m, data: d } = await load(id), J = new Joints(mj, m, d, meta);
-  const drive = !J.physics ? null : meta.gait ? new Gait(J, meta.gait) : meta.drive ? new Drive(mj, m, d, meta.drive) : null;
+  const { mj, meta, model: m, data: d, net } = await load(id), J = new Joints(mj, m, d, meta);
+  const drive = !J.physics ? null : meta.gait ? walker(J, meta, net) : meta.drive ? new Drive(mj, m, d, meta.drive) : null;
   const root = Array.from({ length: m.njnt }, (_, j) => j).find((j) => m.jnt_type[j] === 0);
   const at = root === undefined ? -1 : m.jnt_qposadr[root];
   const pose = () => { const [x, y, , w, a, b, c] = d.qpos.subarray(at, at + 7); return { x, y, yaw: Math.atan2(2 * (w * c + a * b), 1 - 2 * (b * b + c * c)) }; };

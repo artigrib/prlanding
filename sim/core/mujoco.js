@@ -27,18 +27,21 @@ export function metaUrl(id, models = MODELS_DIR) {
 let mounts = 0;
 /**
  * Write every file of meta.files into MuJoCo's virtual FS under a fresh folder and compile the model.
- * base: URL of meta.json. Returns { model, data, dir }. onProgress(0..1) over the files.
+ * base: URL of meta.json. Returns { model, data, dir, net }; net: the weights of a trained walking policy
+ * (meta.gait.policy), else null. onProgress(0..1) over the files.
  */
 export async function mountModel(mj, meta, base, opts = {}) {
   const read = opts.read || fetchBytes;
   const dir = '/model' + (mounts++);
   const entries = Object.entries(meta.files);
   let done = 0;
+  const policy = meta.gait && meta.gait.policy, netP = policy ? read(new URL(policy.file, base)) : null;
   const files = await Promise.all(entries.map(async ([p, u]) => {
     const b = await read(new URL(u, base));
     opts.onProgress && opts.onProgress(++done / entries.length);
     return [p, b];
   }));
+  const net = await netP;
   const mkdirs = (p) => {
     let cur = '';
     for (const part of p.split('/').slice(0, -1)) { cur += '/' + part; try { mj.FS.mkdir(dir + cur); } catch (e) { /* exists */ } }
@@ -49,7 +52,7 @@ export async function mountModel(mj, meta, base, opts = {}) {
   try { model = mj.MjModel.from_xml_path(dir + '/' + meta.model); } finally { removeTree(mj.FS, dir); }   // compiled: the files are in the model
   const data = new mj.MjData(model);
   resetPose(mj, model, data, meta);
-  return { model, data, dir };
+  return { model, data, dir, net };
 }
 
 /** Delete a folder of MuJoCo's virtual FS (the mounted model files would otherwise stay in wasm memory). */

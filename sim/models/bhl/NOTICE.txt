@@ -4,6 +4,18 @@ Source: Berkeley Humanoid Lite (URDF exported from the authors' Onshape CAD) by 
         https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets @ fc90fed
 Licence: CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
 
+Walking policy (policy.bin): trained by the same authors, https://github.com/HybridRobotics/Berkeley-Humanoid-Lite @ 984741a,
+checkpoints/policy_humanoid_legs.onnx, weights unchanged, stored as plain float32 by tools/sim-gait/policy.py. Its licence:
+
+MIT License
+
+Copyright (c) 2025, The Berkeley Humanoid Lite Project Developers.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Changes: converted from the authors' CAD (data/robots/berkeley_humanoid/berkeley_humanoid_lite/urdf/berkeley_humanoid_lite.urdf) by tools/robots-cad/cad2mjcf.py
 with tools/robots-cad/bhl-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints
