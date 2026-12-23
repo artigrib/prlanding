@@ -4,6 +4,10 @@
 // centre, so that no tyre is dragged. A rover steered at both ends also turns on the spot.
 
 const RAMP = 0.35;     // s from standing to full speed: an omni base that jerks throws its own arm over
+const HOLD = 5;        // omni base: turn command per rad off its heading. A cube pushed off-centre swung LeKiwi by 40 degrees
+const HOLD_DEAD = 0.004;   // rad: closer than this is on course (the wheels stay quiet)
+const HOLD_LOST = 0.7;     // rad off, or
+const HOLD_JUMP = 0.2;     // rad in one tick: the robot was turned by something else (a reset, set on its feet): that is the new heading
 const SPIN = 0.7;      // wheel speed when turning on the spot: faster folds the bogies of a light rover
 
 export class Drive {
@@ -19,6 +23,8 @@ export class Drive {
     this.left = ids(drive.left || []); this.right = ids(drive.right || []);
     this.steer = drive.steer ? ids(drive.steer.actuators) : [];
     this.fwd = 0; this.turn = 0; this.strafe = 0; this.cmd = { fwd: 0, strafe: 0, turn: 0 };
+    this.course = null; this.fix = 0;
+    if (this.omni) { let b = model.jnt_bodyid[model.actuator_trnid[2 * this.omni[0].a]]; while (model.body_parentid[b] > 0) b = model.body_parentid[b]; this.base = b; }
     if (drive.steer) this.layout(mj, model);
     this.apply();
   }
@@ -79,13 +85,28 @@ export class Drive {
     if (!this.omni) return;
     const g = this.soft ||= { fwd: 0, strafe: 0, turn: 0 }, v = dt / RAMP;
     for (const k of ['fwd', 'strafe', 'turn']) g[k] += Math.max(-v, Math.min(v, this[k] - g[k]));
+    this.hold();
     this.apply();
   }
+  /** Three small wheels give way to anything that pushes off-centre. While no turn is asked for, the base keeps the
+   *  heading it had when the last turn ended. */
+  hold() {
+    const R = this.d.xmat, b = 9 * this.base, yaw = Math.atan2(R[b + 3], R[b]);
+    const jump = this.was === undefined ? 0 : Math.abs(Math.atan2(Math.sin(yaw - this.was), Math.cos(yaw - this.was)));
+    this.fix = 0; this.was = yaw;
+    if (this.turn || Math.abs(this.soft.turn) > 1e-6) { this.course = null; return; }
+    if (this.course === null || jump > HOLD_JUMP) this.course = yaw;
+    let e = this.course - yaw; e = Math.atan2(Math.sin(e), Math.cos(e));
+    if (Math.abs(e) > HOLD_LOST) this.course = yaw;
+    else if (Math.abs(e) > HOLD_DEAD) this.fix = Math.max(-1, Math.min(1, HOLD * (e - Math.sign(e) * HOLD_DEAD)));
+  }
+  /** Forget the ramp and the heading (the robot was put back to its start). */
+  rest() { this.soft = null; this.course = null; this.fix = 0; this.apply(); }
 
   /** Omni wheel speeds in [-1, 1]: rolling direction · (fwd, strafe) + turn · (pos × dir)_z / |pos|, scaled down so
    *  that no wheel exceeds 1. */
   omniSpeeds() {
-    const { fwd, strafe, turn } = this.soft || this, w = this.omni.map((o) => o.dx * fwd + o.dy * strafe + turn * o.k);
+    const { fwd, strafe } = this.soft || this, turn = (this.soft || this).turn + this.fix, w = this.omni.map((o) => o.dx * fwd + o.dy * strafe + turn * o.k);
     const max = Math.max(1, ...w.map(Math.abs));
     this.cmd = { fwd: fwd / max, strafe: strafe / max, turn: turn / max };
     return w.map((v) => v / max);

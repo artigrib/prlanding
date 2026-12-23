@@ -1,4 +1,4 @@
-// /sim/tasks/?id=<id>[&lang=en][&seed=n][&mission=reach|push|drive][&test=1] — S3 page of the shared engine: missions,
+// /sim/tasks/?id=<id>[&lang=en][&seed=n][&mission=reach|push|drive|aim][&test=1] — S3 page of the shared engine: missions,
 // demonstration recording and the LeRobot export for every model of sim/models/ with a meta.tasks block
 // (docs/pipeline/sim-tasks.md). The SO-101 keeps its own page (/sim/so101/). ?test=1 pauses the clock: tests advance
 // it through window.__sim.advance(sec).
@@ -8,8 +8,10 @@ import { tr } from '../core/meta.js';
 import { hasWebGL, loadRobot, loadMeta, RobotSim } from '../core/engine.js';
 import { JointPanel } from '../core/panel.js';
 import { Controls } from '../core/controls.js';
-import { modeFor } from '../core/scheme.js';
+import { modeFor, heading } from '../core/scheme.js';
+import { valueText } from '../core/joints.js';
 import { Guide } from './guide.js';
+import { Eyepiece } from './eyepiece.js';
 import { MODELS_DIR } from '../core/mujoco.js';
 import { fetchBytes } from '../core/fetch.js';
 import { taskReader, workspace, Mission, Recorder, missionText } from '../core/tasks.js';
@@ -26,14 +28,14 @@ const L = {
     note: 'Ukázky zůstávají jen v této záložce. ZIP je dataset LeRobot v2.1 (Parquet), JSON jsou surové ukázky.',
     goalN: (k, n) => `Cíl ${Math.min(k + 1, n)} z ${n}`, done: 'Hotovo!', time: (t) => `Čas ${t.toFixed(1).replace('.', ',')} s`,
     saved: 'Ukázka uložena do datasetu.', next: 'Další kolo', model: 'Jen model', kit: 'Stránka stavebnice',
-    noTasks: 'Tento robot zatím nemá mise. Model a fyzika jsou na stránce simulace.', pick: 'Roboti s misemi', open: 'Otevřít simulaci' },
+    noTasks: 'Tento robot zatím nemá mise. Model s klouby je na stránce simulace.', eye: 'Pohled do okuláru (schéma)', focus: 'ostření', pick: 'Roboti s misemi', open: 'Otevřít simulaci' },
   en: { title: 'Missions and LeRobot', missions: 'Missions', restart: 'Restart', rec: 'Record a demo', recStop: 'Stop recording', recording: 'Recording',
     data: 'LeRobot dataset', none: 'No demonstrations yet. Turn recording on and complete a mission.', zip: 'Download dataset (.zip)', clear: 'Clear',
     eps: (n, ok, s) => `${n} demonstration${n === 1 ? '' : 's'} (${ok} completed), ${s} s recorded.`,
     note: 'Demonstrations stay in this tab only. The ZIP is a LeRobot v2.1 dataset (Parquet), the JSON holds the raw demos.',
     goalN: (k, n) => `Target ${Math.min(k + 1, n)} of ${n}`, done: 'Done!', time: (t) => `Time ${t.toFixed(1)} s`,
     saved: 'Demonstration saved to the dataset.', next: 'Next round', model: 'Model only', kit: 'Kit page',
-    noTasks: 'This robot has no missions yet. The model and physics are on the simulation page.', pick: 'Robots with missions', open: 'Open the simulation' }
+    noTasks: 'This robot has no missions yet. The jointed model is on the simulation page.', eye: 'View through the eyepiece (schematic)', focus: 'focus', pick: 'Robots with missions', open: 'Open the simulation' }
 }[lang];
 const TEST = params.get('test') === '1';
 const id = params.get('id') || '';
@@ -151,9 +153,11 @@ async function start() {
   const tipMat = new T.MeshStandardMaterial({ color: 0x0E0E0E, roughness: 0.5 });
   let marks = [], tips = [];
   const guide = new Guide(sim);
+  const eye = meta.tasks.aim && meta.tasks.aim.focus ? new Eyepiece($('c').parentElement, L.eye) : null;
   function buildMarkers() {
     markers.clear(); marks = []; tips = [];
     for (const t of mission.targets) {
+      if (t.shape === 'none') continue;
       let geo;
       if (t.shape === 'ball') geo = new T.SphereGeometry(t.r, 24, 16);
       else if (t.shape === 'pad') { geo = new T.CylinderGeometry(t.r, t.r, 0.003, 40); geo.rotateX(Math.PI / 2); }
@@ -161,7 +165,7 @@ async function start() {
       const mesh = new T.Mesh(geo, matNext); mesh.position.set(t.pos[0], t.pos[1], t.shape === 'ball' ? t.pos[2] : 0.002);
       markers.add(mesh); marks.push(mesh);
     }
-    if (mission.kind !== 'drive') for (let i = 0; i < mission.tips.length; i++) { const s = new T.Mesh(new T.SphereGeometry(0.006, 12, 8), tipMat); markers.add(s); tips.push(s); }
+    if (mission.kind !== 'drive') for (let i = 0; i < mission.tipsNow().length; i++) { const s = new T.Mesh(new T.SphereGeometry(mission.kind === 'aim' ? 0.45 * mission.targets[0].r : 0.006, 12, 8), tipMat); markers.add(s); tips.push(s); }
     guide.reset(mission);
     paintMarkers(0);
   }
@@ -173,6 +177,7 @@ async function start() {
     });
     if (tips.length) mission.tipsNow().forEach((p, i) => tips[i].position.set(p[0], p[1], p[2]));
     guide.update(mission, time);
+    if (eye) eye.update(mission, heading({ target: sim.view.controls.target, position: sim.view.camera.position }));
   }
 
   /* ---------- missions ---------- */
@@ -184,9 +189,16 @@ async function start() {
     b.textContent = missionText(k, meta)[lang]; b.addEventListener('click', () => { kind = k; begin(); });
     $('tabs').append(b); return b;
   });
+  /** Millimetres left, for machines that work in them. */
+  function togoFine() {
+    const t = mission.targets[mission.k];
+    if (meta.tasks.aim.point?.look) return ' · ' + valueText({ slide: false }, mission.aim.angle(t), lang);
+    const { place, focus } = mission.aim.off(t), mm = (v) => valueText({ slide: true, lo: 0, hi: place === null || place > 0.02 ? 0.02 : 0.002 }, v, lang);
+    return (place === null ? '' : ' · ' + mm(place)) + (focus === null ? '' : ` · ${L.focus} ${mm(Math.abs(focus))}`);
+  }
   function hud() {
     const far = guide.distance, num = (v, n) => { const x = v.toFixed(n); return lang === 'en' ? x : x.replace('.', ','); };
-    const togo = far == null || mission.done ? '' : ' · ' + (mission.kind === 'drive' ? num(far, 1) + ' m' : Math.round(far * 100) + ' cm');
+    const togo = mission.done ? '' : mission.aim ? togoFine() : far == null ? '' : ' · ' + (mission.kind === 'drive' ? num(far, 1) + ' m' : Math.round(far * 100) + ' cm');
     const txt = mission.done ? L.time(mission.time) : `${L.goalN(mission.k, mission.total)}${togo} · ${L.time(mission.time)}`;
     if ($('hud-p').textContent !== txt) $('hud-p').textContent = txt;
   }
@@ -206,9 +218,9 @@ async function start() {
     const t = mission.text, hand = input.mode.kind === 'hand' && t.handEn;
     $('goal').textContent = lang === 'en' ? hand ? t.handEn : t.goalEn : hand ? t.handCs : t.goalCs;
     $('win').hidden = true; $('hud').hidden = false;
-    const seen = mission.targets.flatMap((t) => [{ p: t.pos, r: t.r }, { p: [t.pos[0], t.pos[1], 0] }]), cube = kind === 'push' && mission.cubePos();
+    const seen = mission.targets.filter((t) => t.pos).flatMap((t) => [{ p: t.pos, r: t.r }, { p: [t.pos[0], t.pos[1], 0] }]), cube = kind === 'push' && mission.cubePos();
     if (cube) seen.push({ p: cube, r: 2 * mission.cube.h });
-    sim.view.setScene(kind === 'drive' ? null : { points: seen, free: covered });
+    sim.view.setScene(kind === 'drive' || !seen.length ? null : { points: seen, free: covered });
     sim.view.sync(); sim.view.resetView();
     buildMarkers();
     tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mission === kind)));
@@ -277,14 +289,15 @@ async function start() {
   begin();
   $('tasks-ui').hidden = false;
   Object.assign(api, {
-    sim, meta, joints: J, input, controls, guide, ws, episodes,
+    sim, meta, joints: J, input, controls, guide, eye, ws, episodes,
     advance: (sec) => {                                  // like sim.advance, with the markers in place before the one drawing
       for (let t = 0; t < sec - 1e-9; t += 1 / 60) sim.tick(Math.min(1 / 60, sec - t));
       panel.update(); controls.paint(); paintMarkers(clock); hud(); sim.view.sync(); sim.view.render();
     },
     mission: (k, s) => { kind = k; begin(s ?? seed); },
     record: (on) => { if (on !== recOn) $('b-rec').click(); },
-    targets: () => mission.targets.map((t) => ({ pos: t.pos, r: t.r, shape: t.shape, q: t.q || null, tip: t.tip })),
+    targets: () => mission.targets.map((t) => ({ pos: t.pos, r: t.r, f: t.f ?? null, shape: t.shape, q: t.q || null, tip: t.tip })),
+    missionNow: () => mission,
     exportZip: async () => { const z = await exportZip(); return { name: z.name, size: z.bytes.length, files: Object.keys(z.files), info: JSON.parse(z.files['meta/info.json']) }; },
     state: () => ({ id: meta.id, mode: input.mode.id, mission: mission.kind, seed, k: mission.k, total: mission.total, done: mission.done, recording: rec.recording,
       episodes: episodes.length, cube: mission.cubePos(), tips: mission.tipsNow(), resets: sim.resets, time: d.time })

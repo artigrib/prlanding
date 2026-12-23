@@ -1,6 +1,8 @@
 {
   "id": "uc2",
-  "level": "S1",
+  "level": "S3",
+  "kinematic": true,
+  "page": "/sim/tasks/?id=uc2",
   "name": {
     "cs": "UC2 – mikroskop pro chytrý telefon",
     "en": "UC2 smartphone microscope"
@@ -205,6 +207,36 @@
     "materials": {
       "print": "#F2F2EE",
       "accent": "#7A7A76"
+    }
+  },
+  "tasks": {
+    "missions": [
+      "aim"
+    ],
+    "aim": {
+      "name": {
+        "cs": "Zaostři",
+        "en": "Focus"
+      },
+      "goal": {
+        "cs": "Zaostřete obraz v okuláru: nejdřív hrubě držákem vzorku, pak jemně objektivem. Třikrát, pokaždé s jiným vzorkem.",
+        "en": "Focus the image in the eyepiece: coarse with the sample holder, then fine with the objective. Three times, each with another sample."
+      },
+      "task": "Focus the microscope on the sample",
+      "focus": {
+        "joints": {
+          "sample": 1,
+          "focus": -1
+        },
+        "near": 0.0002
+      }
+    },
+    "lerobot": {
+      "robot_type": "uc2_microscope",
+      "joints": {
+        "focus": "objective_focus",
+        "sample": "sample_height"
+      }
     }
   }
 }

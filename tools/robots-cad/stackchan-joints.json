@@ -1,6 +1,8 @@
 {
   "id": "stackchan",
-  "level": "S1",
+  "level": "S3",
+  "kinematic": true,
+  "page": "/sim/tasks/?id=stackchan",
   "name": { "cs": "Stack-chan", "en": "Stack-chan" },
   "source": {
     "title": "Stack-chan case v0 for SG90 servos",
@@ -45,5 +47,38 @@
   "groups": [{ "id": "head", "label": { "cs": "Hlava", "en": "Head" } }],
   "render": { "face": {"body": "head", "pos": [0, -0.0346, -0.0035], "size": [0.054, 0.054]} },
   "view": { "target": [0, 0, 0.045], "distance": 0.32, "azimuth": 35, "elevation": 18 },
-  "mesh": { "faces": 3000, "tol": 0.1, "ang": 0.3 }
+  "mesh": { "faces": 3000, "tol": 0.1, "ang": 0.3 },
+  "tasks": {
+    "missions": [
+      "aim"
+    ],
+    "aim": {
+      "name": {
+        "cs": "Podívej se",
+        "en": "Look there"
+      },
+      "goal": {
+        "cs": "Otočte hlavu ke třem svítícím bodům, jednomu po druhém, a na každý se chvíli dívejte.",
+        "en": "Turn the head to the three glowing points, one after another, and look at each for a moment."
+      },
+      "task": "Look at the three target points in order",
+      "point": {
+        "body": "head",
+        "pos": [
+          0,
+          -0.1046,
+          -0.0035
+        ],
+        "near": 0.006,
+        "look": true
+      }
+    },
+    "lerobot": {
+      "robot_type": "stackchan",
+      "joints": {
+        "pan": "head_pan",
+        "tilt": "head_tilt"
+      }
+    }
+  }
 }

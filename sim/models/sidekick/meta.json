@@ -1,11 +1,13 @@
 {
   "id": "sidekick",
   "version": 1,
-  "level": "S1",
+  "level": "S3",
+  "kinematic": true,
   "name": {
     "cs": "Sidekick – dávkovací robot",
     "en": "Sidekick liquid handler"
   },
+  "page": "/sim/tasks/?id=sidekick",
   "model": "robot.xml",
   "files": {
     "robot.xml": "robot.xml",
@@ -70,6 +72,38 @@
       "print": "#F2F2EE"
     },
     "visual": "visual.glb"
+  },
+  "tasks": {
+    "missions": [
+      "aim"
+    ],
+    "aim": {
+      "name": {
+        "cs": "Tryska nad značky",
+        "en": "Nozzle over the marks"
+      },
+      "goal": {
+        "cs": "Dojeďte tryskou nad tři označená místa, jedno po druhém, a na každém chvíli zastavte.",
+        "en": "Bring the nozzle over the three marked places, one after another, and stop on each for a moment."
+      },
+      "task": "Move the nozzle over the three marked places in order",
+      "point": {
+        "body": "arm_four",
+        "pos": [
+          0.1026,
+          0,
+          -0.005
+        ],
+        "near": 0.004
+      }
+    },
+    "lerobot": {
+      "robot_type": "sidekick",
+      "joints": {
+        "swing": "arm_swing",
+        "spread": "arm_spread"
+      }
+    }
   },
   "source": {
     "cad": "https://github.com/rodolfokeesey/Liquid-Handler",

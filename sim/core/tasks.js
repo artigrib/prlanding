@@ -3,22 +3,26 @@
 // task page (sim/tasks/) draws the markers and runs the UI; tests run all of it in node. docs/pipeline/sim-tasks.md.
 //
 // meta.tasks = {
-//   missions: ['reach' | 'push' | 'drive', …]   which missions the page offers, in this order
+//   missions: ['reach' | 'push' | 'drive' | 'aim', …]   which missions the page offers, in this order
 //   tips:     [{ body, pos: [x, y, z] }]         gripper points (body frame, m); reach and push use the nearest one
 //   cube:     0.015                              optional half size of the push cube (m)
+//   aim:      { name, goal, task, point, focus }  the mission of machines without physics (sim/core/aim.js)
 //   sample:   'physics'                          optional: find target poses by simulation (tips on closed linkages)
 //   lerobot:  { robot_type, joints, base }       LeRobot naming (sim/core/lerobot.js); robots LeRobot has no driver for
 //                                                 use their own robot_type and joint names
 // }
 
 import { selfDepth, eachContact } from './joints.js';
+import { Aim, HOLD } from './aim.js';
 import { FISTS } from './scheme.js';
 import { specFromMeta, toUnit, FPS, DEMO_FORMAT } from './lerobot.js';
 
-export const MISSIONS = ['reach', 'push', 'drive'];
+export const MISSIONS = ['reach', 'push', 'drive', 'aim'];
 export const CUBE = 'task_cube';
 const DEFAULT_CUBE = 0.015;
 const FLOOR_POINTS = 60;
+const SLIP = 0.4;          // cube on the floor: printed plastic on a table. At the default 1 a push above its middle tips the cube
+                           // instead of sliding it, it jams under the jaw, and a light base (LeKiwi) rolls away from it
 
 /** Mission names, goals and the English LeRobot task strings. */
 export const MISSION_TEXT = {
@@ -35,7 +39,9 @@ export const MISSION_TEXT = {
 /** The same missions said about a robot with legs. */
 const WALK_TEXT = { drive: { cs: 'Projdi branky', en: 'Walk the gates', goalCs: 'Dojděte s robotem postupně do tří kruhů na podlaze.',
   goalEn: 'Walk into the three rings on the floor, one after another.' } };
-export const missionText = (kind, meta) => ({ ...MISSION_TEXT[kind], ...(meta.gait ? WALK_TEXT[kind] : null) });
+/** A machine's own words (meta.tasks.aim) in the same shape. */
+const aimText = ({ name, goal, task }) => ({ cs: name.cs, en: name.en, goalCs: goal.cs, goalEn: goal.en, task });
+export const missionText = (kind, meta) => (kind === 'aim' ? aimText(meta.tasks.aim) : { ...MISSION_TEXT[kind], ...(meta.gait ? WALK_TEXT[kind] : null) });
 
 /** Small seeded PRNG (mulberry32): a mission with the same seed places the same targets. */
 export function rng(seed) {
@@ -60,7 +66,9 @@ export function taskXml(xml, meta) {
   `;
   const at = xml.lastIndexOf('</worldbody>');
   if (at < 0) throw new Error('no </worldbody> in ' + meta.id);
-  const out = xml.slice(0, at) + body + xml.slice(at);
+  const slip = /<geom name="floor"/.test(xml) ? `
+  <contact><pair geom1="floor" geom2="${CUBE}" condim="4" friction="${SLIP} ${SLIP} 0.01 0.001 0.001"/></contact>` : '';
+  const out = xml.slice(0, at) + body + '</worldbody>' + slip + xml.slice(at + '</worldbody>'.length);
   return out.replace(/(<key\b[^>]*\bqpos=")([^"]*)(")/g, (_, a, q, b) => `${a}${q.trim()} 0.25 0 ${h} 1 0 0 0${b}`);
 }
 
@@ -99,6 +107,7 @@ export function rootBody(mj, m) {
  * forward kinematics on a scratch MjData. Returns { points: [{ p, tip, base, q: [[joint id, value]] }], home: [tip positions], reach }.
  */
 export function workspace(mj, m, d, meta, { samples = 800, seed = 1 } = {}) {
+  if (meta.tasks.aim) return new Aim(mj, m, d, meta).samples(rng(seed));
   const O = mj.mjtObj, r = rng(seed), scratch = new mj.MjData(m);
   const tips = (meta.tasks.tips || []).map((t) => ({ ...t, b: mj.mj_name2id(m, O.mjOBJ_BODY.value, t.body) }));
   const HINGE = mj.mjtJoint && mj.mjtJoint.mjJNT_HINGE ? mj.mjtJoint.mjJNT_HINGE.value : 3;
@@ -287,6 +296,7 @@ export class Mission {
     const cj = this.mj.mj_name2id(this.m, O.mjOBJ_JOINT.value, CUBE);
     this.cube = cj >= 0 ? { qadr: this.m.jnt_qposadr[cj], dof: this.m.jnt_dofadr[cj], h: this.meta.tasks.cube || DEFAULT_CUBE,
       geom: this.mj.mj_name2id(this.m, O.mjOBJ_GEOM.value, CUBE) } : null;
+    this.aim = kind === 'aim' ? new Aim(this.mj, this.m, this.d, this.meta) : null;
     this.radius = Math.min(0.045, Math.max(0.012, 0.08 * this.ws.reach));
   }
 
@@ -297,7 +307,9 @@ export class Mission {
     const r = rng(this.seed), pick = (list) => list[Math.floor(r() * list.length)];
     this.k = 0; this.time = 0; this.done = false; this.hold = 0;
     this.parkCube();
-    if (this.kind === 'reach') {
+    if (this.kind === 'aim') {
+      this.targets = this.aim.targets(this.ws, r);
+    } else if (this.kind === 'reach') {
       // spacing scales with the reach (a hand's fingertips move centimetres, an arm's tip decimetres)
       const R = this.ws.reach, away = Math.min(0.06, Math.max(0.015, 0.25 * R)), apart = Math.min(0.07, Math.max(0.02, 0.3 * R));
       // an arm cannot be led to a point close above its own base or behind its shoulder: it folds onto itself there
@@ -405,7 +417,7 @@ export class Mission {
   }
 
   /** Tip positions now. */
-  tipsNow() { return this.tips.map((t) => tipPos(this.mj, this.m, this.d, t)); }
+  tipsNow() { if (this.aim) { const { p } = this.aim.now(); return p ? [p] : []; } return this.tips.map((t) => tipPos(this.mj, this.m, this.d, t)); }
 
   /** Check progress after dt seconds of simulation. Returns { done, k, total, event: 'hit' | 'done' | null }. */
   update(dt) {
@@ -413,7 +425,10 @@ export class Mission {
     this.time += dt;
     let event = null;
     const t = this.targets[this.k];
-    if (this.kind === 'reach') {
+    if (this.kind === 'aim') {
+      this.hold = this.aim.off(t).on ? this.hold + dt : 0;
+      if (this.hold >= HOLD) { this.k++; this.hold = 0; event = 'hit'; }
+    } else if (this.kind === 'reach') {
       if (this.tipsNow().some((p) => dist(p, t.pos) < t.r)) { this.k++; event = 'hit'; }
     } else if (this.kind === 'drive') {
       const p = sub(this.d.xpos, this.root);
@@ -491,7 +506,7 @@ export class Recorder {
     return {
       format: DEMO_FORMAT, robot: this.meta.id, robot_type: this.spec.robotType, fps: FPS, names: this.spec.names.slice(),
       mission: kind, seed: this.mission ? this.mission.seed : null,
-      episodes: [{ episode_index: 0, task: kind ? MISSION_TEXT[kind].task : `${this.meta.id} free teleoperation`, success: !!success,
+      episodes: [{ episode_index: 0, task: kind ? missionText(kind, this.meta).task : `${this.meta.id} free teleoperation`, success: !!success,
         length: frames.length, frames }]
     };
   }

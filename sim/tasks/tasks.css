@@ -26,3 +26,16 @@
 .is-touch .win-k{display:none}
 @media (max-width:860px){.tabs .btn{padding:0 12px;font-size:14px}.goal{font-size:15px}
   .coaching .hud{right:var(--pad)}.coaching .goal,.coaching .hud-p,.coaching .hud-b{display:none}.hud:not([hidden])~.ctl-coach{top:calc(var(--pad) + 62px)}}
+/* view through the eyepiece of a microscope (eyepiece.js) */
+.eye{position:absolute;right:var(--pad);bottom:var(--pad);width:216px;z-index:2;pointer-events:none;text-align:center}
+.eye-l{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#F3EEF2;border:5px solid #0E0E0E}
+.eye.on .eye-l{border-color:#2E8B57}
+.eye canvas{display:block;width:100%;height:100%}
+.eye-x::before,.eye-x::after{content:"";position:absolute;background:rgba(14,14,14,.55)}
+.eye-x::before{left:50%;top:32%;width:1px;height:36%}
+.eye-x::after{top:50%;left:32%;height:1px;width:36%}
+.eye-a{position:absolute;inset:0;color:#C23512;font-size:16px;line-height:1;padding-top:6px}
+.eye-t{display:inline-block;margin-top:6px;padding:2px 8px;background:#fff;font-size:13px;color:#0E0E0E}
+.is-touch .eye{width:136px;bottom:calc(var(--pad) + 188px)}
+.is-touch .eye-t{display:none}
+@media (max-height:520px){.eye,.is-touch .eye{width:112px;bottom:auto;top:var(--pad)}.eye-t{display:none}}
