@@ -22,6 +22,7 @@ const EASE = 0.3;      // s: back to the stance after the last command
 const HOLD = 2;        // s: with feedback the stance stays balanced this long before the panel gets the joints
 const RAMP = 0.5;      // s: a start blends from the current pose into the gait
 const TAU = 1.0;       // s: a changed command (say, forward to turning) fades over about this long
+const TIPPED = 0.7;    // cos of the tilt past which it lies (45 degrees: spot on its side rests on two legs at 55)
 const FALLEN = 0.8;    // s: lying this long, the robot is set upright
 const LAG = 0.3;       // rad: the heading may fall this far behind the command, no further
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -75,7 +76,7 @@ export class Gait {
   getUp(dt) {
     if (!this.free) return;
     const q = this.free.q, [, x, y] = this.J.d.qpos.subarray(q + 3, q + 7);
-    this.down = 1 - 2 * (x * x + y * y) < 0.5 ? this.down + dt : 0;
+    this.down = 1 - 2 * (x * x + y * y) < TIPPED ? this.down + dt : 0;
     if (this.down < FALLEN) return;
     this.down = 0; this.J.pickUp(); this.idle = Infinity;
   }

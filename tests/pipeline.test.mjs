@@ -78,6 +78,7 @@ test('raiseBaseline never lowers a stage', () => {
   Object.assign(worse.robots.find(r => r.id === 'so101'), { plan: false, sim: 'S0', guide: false });
   const after = raiseBaseline(worse, base);
   assert.deepEqual(after.robots.so101, base.robots.so101);
+  base.robots.otto.sim = 'S0';                                      // as before it had a model
   const better = clone(s);
   Object.assign(better.robots.find(r => r.id === 'otto'), { components: true, sim: 'S2' });
   assert.deepEqual(raiseBaseline(better, base).robots.otto, baselineEntry(better.robots.find(r => r.id === 'otto')));

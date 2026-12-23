@@ -1,5 +1,5 @@
-// tools/sim-gait — a walk for the four-servo biped (otto): both hips turn together, both feet tilt together a quarter
-// step apart, as in the robot's own firmware; the body rocks from foot to foot. Random search, then local steps:
+// tools/sim-gait — a walk for the four-servo biped (otto): both hips turn together, both feet tilt together shifted
+// by a phase, as in the robot's own firmware; the body rocks from foot to foot. Random search, then local steps:
 //   node tools/sim-gait/otto.mjs <seconds> <seed> [params.json]      prints the best parameters and what they do
 // f step rate, h hip swing, a foot tilt at phase ph, b extra tilt of the lifted foot, o stance tilt, kf and kt hip share of
 // a step and of a turn (kf < 1 leaves the heading hold room to correct), kr/kd balance feedback on the body's roll, rate/k heading hold. The body swings

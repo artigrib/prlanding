@@ -406,8 +406,8 @@
   },
   "source": {
     "cad": "https://github.com/mike4192/spotMicro",
-    "authors": "Deok-yeon Kim (KDY0523); description by Florian Wilk and mike4192",
-    "license": "CC-BY-3.0",
+    "authors": "Deok-yeon Kim (KDY0523), Florian Wilk and the SpotMicroAI contributors, mike4192",
+    "license": "GPL-3.0",
     "notice": "NOTICE.txt",
     "joints": "tools/robots-cad/spot-joints.json"
   }

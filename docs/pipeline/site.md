@@ -27,7 +27,8 @@ The age of the oldest check depends on today's date, so `assets/app.js` adds it 
 builds the link for the kit page, the sticky bar, `app.js` and the block alike.
 
 All 28 robots have a sim now. A new robot without one shows S0 with the 3D model note, stays out of the filter, and
-switches over by itself once its model is merged.
+switches over by itself once its model is merged. While every robot has a sim, the filter button is hidden unless the
+visitor came through the menu item **Simulace** (`?typ=sim`).
 
 ## Tests
 

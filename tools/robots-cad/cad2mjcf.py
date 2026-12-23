@@ -194,6 +194,8 @@ def step_solids(path, tol, ang):
         name = f'part_{len(out) + 1}'
         out.append((name, name, V, F, np.eye(4)))
         ex.Next()
+    if not out:
+        raise RulesError('no solids in ' + path)
     return out
 
 
@@ -1463,9 +1465,13 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
               f'        {src["url"]}' + (f' @ {src["commit"]}' if src.get('commit') else ''),
               f'Licence: {src["license"]}' + (f' ({src["license_url"]})' if src.get('license_url') else ''), '']
     notice += src.get('notice', [])
-    if rules.get('primitives'):
+    shown = [q['name'] for q in rules.get('primitives', []) if q.get('visual', True)]
+    contact = [q['name'] for q in rules.get('primitives', []) if not q.get('visual', True)]
+    if contact:
+        notice += ['', 'Not from the authors\' CAD: simplified contact shapes, not drawn: ' + ', '.join(contact) + '.']
+    if shown:
         notice += ['', 'Not from the authors\' CAD: simplified stand-ins (boxes, cylinders) for bought parts the CAD does not contain: '
-                   + ', '.join(q['name'] for q in rules['primitives']) + '.']
+                   + ', '.join(shown) + '.']
     notice += ['', 'Changes: converted from the authors\' CAD (' + ', '.join(
         (e if isinstance(e, str) else e.get('member') or e.get('file') or e.get('assembly')) for e in (src.get('files') or [src['urdf']])) + ') by tools/robots-cad/cad2mjcf.py',
                f'with tools/robots-cad/{rid}-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints',

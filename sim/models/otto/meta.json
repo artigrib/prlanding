@@ -39,7 +39,7 @@
       "name": "left_ankle",
       "actuator": "left_ankle",
       "label": {
-        "cs": "Levá chodidlo: náklon",
+        "cs": "Levé chodidlo: náklon",
         "en": "Left foot tilt"
       },
       "group": "left"
@@ -57,7 +57,7 @@
       "name": "right_ankle",
       "actuator": "right_ankle",
       "label": {
-        "cs": "Pravá chodidlo: náklon",
+        "cs": "Pravé chodidlo: náklon",
         "en": "Right foot tilt"
       },
       "group": "right"

@@ -8,15 +8,16 @@
  },
  "source": {
   "url": "https://github.com/makezonefablab/OttoDIY",
-  "commit": "34bdbaa",
+  "commit": "34bdbaafc3e2b33659bed06a2583d0872da2bd69",
   "title": "Otto DIY (OTTO_V02_BOM_STP_STL/OTTO_v03.stp)",
   "authors": "Camilo Parra Palacio, Otto DIY (www.ottodiy.com)",
   "license": "CC-BY-SA-4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "modified": "2026-12-23",
   "notice": [
-   "Otto DIY by www.ottodiy.com is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License",
-   "(the repository's README; the same licence is stated in https://github.com/OttoDIY/OttoDIYLib). The author names BoB the BiPed",
+   "\"Otto DIY by ottobot.org is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License\"",
+   "(the README of this copy). The author's newer https://github.com/OttoDIY/OttoDIYLib says the same of \"Otto DIY by www.ottodiy.com\"",
+   "and asks that the Otto DIY website is named in any redistribution: http://www.ottodiy.com. The author names BoB the BiPed",
    "and Zowi (https://github.com/bqlabs/zowi) as the robots Otto was inspired by."
   ],
   "files": [
@@ -203,7 +204,7 @@
     "frictionloss": 0.004
    },
    "label": {
-    "cs": "Levá chodidlo: náklon",
+    "cs": "Levé chodidlo: náklon",
     "en": "Left foot tilt"
    },
    "group": "left"
@@ -267,7 +268,7 @@
     "frictionloss": 0.004
    },
    "label": {
-    "cs": "Pravá chodidlo: náklon",
+    "cs": "Pravé chodidlo: náklon",
     "en": "Right foot tilt"
    },
    "group": "right"

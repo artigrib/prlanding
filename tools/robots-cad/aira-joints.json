@@ -604,7 +604,7 @@
   "up": "y",
   "units": "mm",
   "yaw": 90,
-  "changes": "the loose STEP parts put together by us in the pose of the author's CAD preview; screws, the two gripper racks and the camera left out; joint torques are the Damiao peak torques of the author's BOM; the author gives no joint limits, so ours end where the parts would meet"
+  "changes": "the loose STEP parts put together by us in the pose of the author's CAD preview; screws, the two gripper racks and the camera left out; joint torques are the Damiao peak torques of the author's README (the gripper's 60 N of closing force is our choice); the author gives no joint limits, so ours end where the parts would meet"
  },
  "materials": [
   [
@@ -909,7 +909,7 @@
    ],
    "range": [
     -16.5,
-    5
+    30
    ],
    "servo": "linear",
    "label": {
@@ -918,7 +918,8 @@
    },
    "group": "hand",
    "grip": true,
-   "torque": 60
+   "torque": 60,
+   "type": "slide"
   },
   {
    "name": "jaw_right",
@@ -936,12 +937,13 @@
    ],
    "range": [
     -16.5,
-    5
+    30
    ],
    "follow": {
     "joint": "gripper",
     "ratio": 1
-   }
+   },
+   "type": "slide"
   }
  ],
  "primitives": [

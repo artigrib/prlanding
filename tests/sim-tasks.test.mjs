@@ -129,8 +129,7 @@ for (const id of WITH_TASKS) {
       let ms = new Mission({ mj, m, d, meta, ws }, 'drive', 1).start(); const r = ms.root, q = m.jnt_qposadr[m.body_jntadr[r]];
       const p0 = Array.from(d.xpos.subarray(3 * r, 3 * r + 2));
       drive.set(1, 0); run(J, 1.5, (dt) => ms.update(dt)); drive.stop(); run(J, 0.5);
-      const far = Math.min(0.1, meta.tasks.lerobot.base.x);         // 1.5 s with the start in it; otto, 12 cm tall, makes 7 cm/s
-      assert.ok(Math.hypot(d.xpos[3 * r] - p0[0], d.xpos[3 * r + 1] - p0[1]) > far, 'forward command moves the base');
+      assert.ok(Math.hypot(d.xpos[3 * r] - p0[0], d.xpos[3 * r + 1] - p0[1]) > 0.1, 'forward command moves the base');
       ms = new Mission({ mj, m, d, meta, ws }, 'drive', 1).start();
       const order = [2, 0, 1];                                     // out of order: only the active ring counts
       d.qpos[q] = ms.targets[order[0]].pos[0]; d.qpos[q + 1] = ms.targets[order[0]].pos[1]; mj.mj_forward(m, d);
@@ -427,6 +426,26 @@ test('taskXml appends the cube to the worldbody and to every keyframe', () => {
   const floor = taskXml(xml.replace('<body name="a"/>', '<geom name="floor" type="plane"/><body name="a"/>'), { id: 't', tasks: { missions: ['push'] } });
   assert.match(floor, /<\/worldbody>\s*<contact><pair geom1="floor" geom2="task_cube"/);
   assert.equal(taskXml(xml, { id: 't', tasks: { missions: ['reach'] } }), xml);
+});
+
+test('spot: a leg pushed out by hand tips it over; it gets up and walks on', async () => {
+  const { d, J, drive, free } = await loadTask('spot'), up = () => 1 - 2 * (d.qpos[4] ** 2 + d.qpos[5] ** 2);
+  run(J, 0.5); J.set(0, J.target(0) + 0.3); run(J, 1);
+  run(J, 0.5, () => { J.byHand(1); J.nudge(1, 0.015); });
+  drive.set(1, 0); run(J, 5);
+  assert.ok(up() > 0.9, `up ${up().toFixed(2)}`);
+  assert.ok(Math.hypot(d.qpos[0], d.qpos[1]) > 0.3, 'walks on');
+  free();
+});
+
+test('aira: the two jaws of the gripper slide together and apart', async () => {
+  const { mj, m, d, J, free } = await loadTask('aira'), body = (n) => mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY.value, n);
+  const l = body('jaw_left'), r = body('jaw_right'), g = J.list.findIndex((j) => j.grip);
+  const gap = (v) => { J.set(g, v); run(J, 1.5); return Math.hypot(...[0, 1, 2].map((a) => d.xpos[3 * l + a] - d.xpos[3 * r + a])); };
+  const open = gap(J.list[g].hi), shut = gap(J.list[g].lo);
+  assert.ok(Math.abs(open - shut - 2 * (J.list[g].hi - J.list[g].lo)) < 0.004, `open ${open.toFixed(3)} m, shut ${shut.toFixed(3)} m`);
+  assert.ok(shut < 0.003, `the fingers meet: ${shut.toFixed(3)} m`);
+  free();
 });
 
 test('LeRobot units: degrees, gripper percent of the range, millimetres', () => {
