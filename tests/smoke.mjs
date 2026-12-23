@@ -33,7 +33,7 @@ await check('home carries only the path', '/', async p => {
   const ids = await p.locator('main > section[id]').evaluateAll(ss => ss.map(s => s.id));
   if (ids.join(',') !== 'top,vyzkousejte,stavba') throw new Error('home sections: ' + ids.join(','));
   const nav = await p.locator('.nav a').evaluateAll(as => as.map(a => new URL(a.href).pathname));
-  if (nav.join(',') !== '/sim/so101/,/plan/so101/,/navody/so101-sestaveni/') throw new Error('header menu: ' + nav.join(','));
+  if (nav.join(',') !== '/katalog/,/katalog/,/navody/,/pro-skoly/') throw new Error('header menu: ' + nav.join(','));
   if (await p.locator('.hero-new').count()) throw new Error('news strip back in the hero');
   const foot = await p.locator('.site-f .foot-links a').evaluateAll(as => as.map(a => new URL(a.href).pathname));
   for (const u of ['/katalog/', '/pro-skoly/', '/navody/', '/novinky/', '/sim/arena/', '/navody/licence-open-source-hardwaru/'])
@@ -43,12 +43,43 @@ await check('home carries only the path', '/', async p => {
 // an English browser (Playwright's default locale) following the Czech home's link must get the Czech sim,
 // and the sim's way back is the home path, not the catalogue kit page
 await check('sim opened from the Czech home stays Czech', '/', async p => {
-  await Promise.all([p.waitForURL('**/sim/so101/**'), p.locator('.nav a').first().click()]);
+  await Promise.all([p.waitForURL('**/sim/so101/**'), p.locator('[data-cta="hero-sim"]').first().click()]);
   await p.waitForFunction(() => window.PRI18N && document.documentElement.lang);
   const lang = await p.evaluate(() => PRI18N.lang);
   if (lang !== 'cs') throw new Error('sim language ' + lang);
   const back = await p.locator('a.pill').first().evaluate(a => new URL(a.href).pathname);
   if (back !== '/') throw new Error('sim back link ' + back);
+});
+
+// the header belongs to the whole catalogue: its button is the next step for the robot of the page, the menu marks the section
+for (const [path, pill, cur] of [['/', '/kviz.html', ''], ['/sada/koch/', '/plan/koch/', 'roboti'], ['/plan/koch/', '/sim/robot/', 'roboti'], ['/plan/so101/', '/navody/so101-sestaveni/', 'roboti'],
+  ['/navody/so101-sestaveni/', '/plan/so101/', 'navody'], ['/katalog/', '/kviz.html', 'roboti'], ['/katalog/?typ=sim', '/kviz.html', 'sim'], ['/en/kit/koch/', '/en/plan/koch/', 'roboti']])
+  await check('header ' + path, path, async p => {
+    const to = await p.locator('.site-h a.pill').evaluate(a => new URL(a.href).pathname);
+    if (to !== pill) throw new Error('header button ' + to);
+    const on = await p.locator('.nav a[aria-current]').evaluateAll(as => as.map(a => a.getAttribute('data-nav')).join());
+    if (on !== cur) throw new Error('menu mark ' + on);
+    for (const w of [1280, 861, 390, 320]) {
+      await p.setViewportSize({ width: w, height: 800 });
+      const bad = await p.evaluate(() => {
+        const n = [...document.querySelectorAll('.nav a')].map(a => a.getBoundingClientRect());
+        const h = [...document.querySelectorAll('.hbar a, .hbar .lang-sw')].map(a => a.getBoundingClientRect());
+        const mid = s => { const r = document.querySelector(s).getBoundingClientRect(); return r.top + r.height / 2; };
+        if (Math.abs(mid('.site-h a.pill') - mid('.brand')) > 4) return 'button not on the brand row';
+        return n.some(r => r.top !== n[0].top) ? 'menu wraps' : h.some(r => r.left < 0 || r.right > innerWidth) ? 'cut off' : '';
+      });
+      if (bad) throw new Error(`header at ${w} px: ${bad}`);
+    }
+  });
+
+// every robot's plan lists its shops (a page without the part checker must not stop the script)
+await check('every plan page renders', '/plan/so101/', async p => {
+  const ids = fs.readdirSync('plan').filter(d => fs.existsSync(`plan/${d}/index.html`)), empty = [];
+  for (const id of ids) {
+    await p.goto(`${BASE}/plan/${id}/`);
+    await p.waitForSelector('.plan-grp', { timeout: 5000 }).catch(() => empty.push(id));
+  }
+  if (ids.length < 28 || empty.length) throw new Error(`${ids.length} plans, empty: ${empty.join(', ')}`);
 });
 
 await check('plan header points forward, shop names not doubled', '/plan/so101/', async p => {

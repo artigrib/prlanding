@@ -234,21 +234,46 @@ function assertEnglish(html, page) {
 /* ---------- one header menu for every page (home, kits, quiz, content pages, 404; CZ + EN) ----------
    path = the file being written (from the site root); root = '../' chain to the site root ('/' for 404.html). */
 const NAV = {
-  cs: [['sim', 'sim/so101/', 'Simulace'], ['plan', 'plan/so101/', 'Plán nákupu'], ['stavba', 'navody/so101-sestaveni/', 'Návod ke stavbě']],
-  en: [['sim', 'sim/so101/?lang=en', 'Simulation'], ['plan', 'en/plan/so101/', 'Buying plan'], ['stavba', 'en/guides/so101-assembly/', 'Build guide']]
+  cs: [['roboti', 'katalog/', 'Roboti'], ['sim', 'katalog/?typ=sim#katalog', 'Simulace'], ['navody', 'navody/', 'Návody'], ['skoly', 'pro-skoly/', 'Pro školy']],
+  en: [['roboti', 'en/catalogue/', 'Robots'], ['sim', 'en/catalogue/?typ=sim#katalog', 'Simulations'], ['navody', 'en/guides/', 'Guides'], ['skoly', 'en/for-schools/', 'For schools']]
 };
-// the header menu carries only the SO-101 path (try -> buy -> build); everything else is linked from the footer
+// the header menu covers the whole catalogue; the section of the current page is marked (assets/app.js moves the mark
+// to "Simulace" while the catalogue shows only robots with a simulation). News, arena and licences are in the footer.
 function siteNav(path, root) {
   const L = path.startsWith('en/') ? 'en' : 'cs';
-  const cur = /^(navody\/so101-sestaveni|en\/guides\/so101-assembly)\//.test(path) ? 'stavba' : /^(en\/)?plan\/so101\//.test(path) ? 'plan' : '';
-  const links = NAV[L].map(([k, h, t]) => `<a href="${root + h}"${k === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  const cur = /^(katalog|sada|plan|en\/(catalogue|kit|plan))\//.test(path) ? 'roboti'
+    : /^(navody|stavba|en\/(guides|build))\//.test(path) ? 'navody'
+    : /^(pro-skoly|en\/for-schools)\//.test(path) ? 'skoly' : '';
+  const own = NAV[L].find(n => n[0] === cur);
+  const links = NAV[L].map(([k, h, t]) => `<a href="${root + h}" data-nav="${k}"${k === cur ? ` aria-current="${path === own[1] + 'index.html' ? 'page' : 'true'}"` : ''}>${t}</a>`).join('');
   return `<nav class="nav" aria-label="${L === 'en' ? 'Main menu' : 'Hlavní menu'}">${links}</nav>`;
+}
+// header button = the next step for the robot of this page: kit -> its buying plan, plan -> its simulation (SO-101: the
+// build guide; no simulation: the kit page), SO-101 guides and build log -> the SO-101 plan. Pages without a robot -> the quiz.
+function sitePill(path, root) {
+  const en = path.startsWith('en/'), L = en ? 'en' : 'cs';
+  const kit = (path.match(/^(?:sada|en\/kit)\/([^/]+)\//) || [])[1], plan = (path.match(/^(?:en\/)?plan\/([^/]+)\//) || [])[1];
+  const so101 = /^(navody\/so101-|stavba\/so101\/|en\/guides\/so101-|en\/build\/so101\/)/.test(path);
+  const planOf = id => `${en ? 'en/' : ''}plan/${id}/`;
+  let to;   // [href, label, short label for phones]
+  if (kit) to = [planOf(kit), en ? 'Buying plan' : 'Plán nákupu'];
+  else if (plan === 'so101') to = en ? ['en/guides/so101-assembly/', 'SO-101 build guide', 'Guide'] : ['navody/so101-sestaveni/', 'Návod ke stavbě SO-101', 'Návod'];
+  else if (plan) {
+    const r = W[L].PR_ROBOTS.find(x => x.id === plan);
+    to = r.sim ? [W[L].PR_SIM_HREF(r, null, L), en ? 'Try the simulation' : 'Vyzkoušet simulaci', en ? 'Simulation' : 'Simulace']
+      : [PATH.kit(L, plan), en ? 'About the robot' : 'O robotovi'];
+  } else if (so101) to = [planOf('so101'), en ? 'SO-101 buying plan' : 'Plán nákupu SO-101', en ? 'Buying plan' : 'Plán nákupu'];
+  else to = en ? ['en/quiz/', 'Help me choose', 'Quiz'] : ['kviz.html', 'Poradit s výběrem', 'Kvíz'];
+  return `<a class="pill" href="${root}${to[0]}"><span class="pill-l">${to[1]}</span><span class="pill-s">${to[2] || to[1]}</span> <span aria-hidden="true">→</span></a>`;
 }
 function withNav(path, html, root) {
   if (root == null) root = '../'.repeat(path.split('/').length - 1);
-  const out = html.replace(/<nav class="nav" aria-label="[^"]*">[\s\S]*?<\/nav>/, () => siteNav(path, root));
-  if (/class="hbar"/.test(html) && out === html && !html.includes(siteNav(path, root))) throw new Error('header nav not found: ' + path);
-  return out;
+  if (!/class="hbar"/.test(html)) return html;
+  const nav = /<nav class="nav" aria-label="[^"]*">[\s\S]*?<\/nav>(\s*)<a class="pill"[\s\S]*?<\/a>/;
+  if (!nav.test(html)) throw new Error('header nav not found: ' + path);
+  // the quiz keeps its own button ("Zavřít kvíz")
+  const quiz = path === 'kviz.html' || path === 'en/quiz/index.html';
+  return html.replace(nav, (m, ws) => siteNav(path, root) + ws + (quiz ? m.slice(m.indexOf('<a class="pill"')) : sitePill(path, root)));
 }
 function writePage(path, html) {
   const dir = path.replace(/[^/]*$/, '');
@@ -617,15 +642,6 @@ const catCount = L => L === 'en'
   ? `${NROBOTS} robots${NLAB ? ` and ${NLAB} lab instrument${NLAB === 1 ? '' : 's'}` : ''}`
   : `${NROBOTS} ${czPl(NROBOTS, 'robot', 'roboti', 'robotů')}${NLAB ? ` a ${NLAB} ${czPl(NLAB, 'laboratorní přístroj', 'laboratorní přístroje', 'laboratorních přístrojů')}` : ''}`;
 // footer of every generated page: the secondary pages that are not part of the SO-101 path
-// header pill = the next step of the path, never the page you are on: on the parts plan it points at the build guide
-function pathPill(page, root, en) {
-  const onPlan = /^(en\/)?plan\/so101\/$/.test(page);
-  const [href, l, sh] = onPlan
-    ? (en ? ['en/guides/so101-assembly/', 'SO-101 build guide', 'Build guide'] : ['navody/so101-sestaveni/', 'Návod ke stavbě SO-101', 'Návod ke stavbě'])
-    : (en ? ['en/plan/so101/', 'SO-101 buying plan', 'Buying plan'] : ['plan/so101/', 'Plán nákupu SO-101', 'Plán nákupu']);
-  return `<a class="pill" href="${root}${href}"><span class="pill-l">${l}</span><span class="pill-s">${sh}</span> <span aria-hidden="true">→</span></a>`;
-}
-
 const FOOT = {
   cs: [['katalog/', 'Katalog projektů'], ['pro-skoly/', 'Pro školy'], ['navody/', 'Návody'], ['novinky/', 'Novinky a plány'], ['sim/arena/', 'Bojová aréna'], ['navody/licence-open-source-hardwaru/', 'Licence']],
   en: [['en/catalogue/', 'Project catalogue'], ['en/for-schools/', 'For schools'], ['en/guides/', 'Guides'], ['en/news/', 'News and plans'], ['sim/arena/?lang=en', 'Combat arena'], ['en/guides/open-source-hardware-licences/', 'Licences']]
@@ -826,7 +842,7 @@ ${lds.map(l => `<script type="application/ld+json">${JSON.stringify(l).replace(/
 <div class="wrap"><div class="hbar">
 <div class="brand"><i aria-hidden="true"></i><a href="${(root + home) || './'}">printedrobotics</a>${switcher(L, page, c.cs, c.en)}</div>
 ${siteNav(page + 'index.html', root)}
-${pathPill(page, root, en)}
+${sitePill(page + 'index.html', root)}
 </div></div>
 </header>
 <nav class="wrap crumb doc-crumb" aria-label="${en ? 'Breadcrumb' : 'Drobečková navigace'}">${crumbHtml}</nav>
@@ -862,6 +878,8 @@ const loc = (u, alt) => `  <url><loc>${SITE}${u}</loc>${alt ? `<xhtml:link rel="
 const urls = [];
 for (const [cs, en] of pairs) { urls.push(loc(cs, en && [cs, en])); if (en) urls.push(loc(en, [cs, en])); }
 // 404.html is served at any depth: absolute links
+// 3d/ is written by hand; only its header comes from here
+fs.writeFileSync('3d/index.html', withNav('3d/index.html', read('3d/index.html')));
 fs.writeFileSync('404.html', withNav('404.html', read('404.html'), '/'));
 fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
   urls.join('\n') + '\n</urlset>\n');

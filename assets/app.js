@@ -179,7 +179,14 @@
         return '<button type="button" class="filter" data-f="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '"><i aria-hidden="true"></i>' + f[1] + '<small>' + n + '</small></button>';
       }).join('');
     }
+    // header menu: the sim filter is the "Simulace" item, every other filter is "Roboti"
+    function markNav() {
+      document.querySelectorAll('.nav a[data-nav]').forEach(function (a) {
+        if (a.getAttribute('data-nav') === (filter === 'sim' ? 'sim' : 'roboti')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+    }
     function renderCards() {
+      markNav();
       var list = R.filter(function (r) { return inFilter(r, filter); });
       $('#count').textContent = list.length + (list.length === 1 ? ' sada' : list.length < 5 ? ' sady' : ' sad');
       $('#cards').innerHTML = list.map(function (r) {
