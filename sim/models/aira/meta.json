@@ -1,0 +1,166 @@
+{
+  "id": "aira",
+  "version": 1,
+  "level": "S3",
+  "name": {
+    "cs": "AIRA",
+    "en": "AIRA"
+  },
+  "page": "/sim/tasks/?id=aira",
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/jaw_left_accent.msh": "meshes/jaw_left_accent.msh",
+    "meshes/jaw_left_print.msh": "meshes/jaw_left_print.msh",
+    "meshes/jaw_right_accent.msh": "meshes/jaw_right_accent.msh",
+    "meshes/jaw_right_print.msh": "meshes/jaw_right_print.msh",
+    "meshes/gripper_print.msh": "meshes/gripper_print.msh",
+    "meshes/gripper_servo.msh": "meshes/gripper_servo.msh",
+    "meshes/wrist_2_print.msh": "meshes/wrist_2_print.msh",
+    "meshes/wrist_2_servo.msh": "meshes/wrist_2_servo.msh",
+    "meshes/wrist_1_print.msh": "meshes/wrist_1_print.msh",
+    "meshes/wrist_1_servo.msh": "meshes/wrist_1_servo.msh",
+    "meshes/forearm_print.msh": "meshes/forearm_print.msh",
+    "meshes/forearm_servo.msh": "meshes/forearm_servo.msh",
+    "meshes/upper_arm_print.msh": "meshes/upper_arm_print.msh",
+    "meshes/upper_arm_servo.msh": "meshes/upper_arm_servo.msh",
+    "meshes/shoulder_print.msh": "meshes/shoulder_print.msh",
+    "meshes/shoulder_servo.msh": "meshes/shoulder_servo.msh",
+    "meshes/base_print.msh": "meshes/base_print.msh",
+    "meshes/base_servo.msh": "meshes/base_servo.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "shoulder_pan",
+      "actuator": "shoulder_pan",
+      "label": {
+        "cs": "Otočení základny",
+        "en": "Base rotation"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "shoulder_lift",
+      "actuator": "shoulder_lift",
+      "label": {
+        "cs": "Rameno",
+        "en": "Shoulder"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "elbow_flex",
+      "actuator": "elbow_flex",
+      "label": {
+        "cs": "Loket",
+        "en": "Elbow"
+      },
+      "group": "arm"
+    },
+    {
+      "name": "wrist_flex",
+      "actuator": "wrist_flex",
+      "label": {
+        "cs": "Zápěstí: náklon",
+        "en": "Wrist pitch"
+      },
+      "group": "hand"
+    },
+    {
+      "name": "wrist_roll",
+      "actuator": "wrist_roll",
+      "label": {
+        "cs": "Zápěstí: vychýlení",
+        "en": "Wrist yaw"
+      },
+      "group": "hand"
+    },
+    {
+      "name": "wrist_rotate",
+      "actuator": "wrist_rotate",
+      "label": {
+        "cs": "Zápěstí: rotace",
+        "en": "Wrist roll"
+      },
+      "group": "hand"
+    },
+    {
+      "name": "gripper",
+      "actuator": "gripper",
+      "label": {
+        "cs": "Chapadlo",
+        "en": "Gripper"
+      },
+      "group": "hand",
+      "grip": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "arm",
+      "label": {
+        "cs": "Ruka",
+        "en": "Arm"
+      }
+    },
+    {
+      "id": "hand",
+      "label": {
+        "cs": "Zápěstí a chapadlo",
+        "en": "Wrist and gripper"
+      }
+    }
+  ],
+  "view": {
+    "target": [
+      0.17,
+      0,
+      0.2
+    ],
+    "distance": 1.15,
+    "azimuth": 40,
+    "elevation": 20
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    },
+    "visual": "visual.glb"
+  },
+  "tasks": {
+    "missions": [
+      "reach",
+      "push"
+    ],
+    "tips": [
+      {
+        "body": "gripper",
+        "pos": [
+          0.037,
+          0,
+          -0.1496
+        ]
+      }
+    ],
+    "lerobot": {
+      "robot_type": "aira_follower",
+      "joints": {
+        "shoulder_pan": "shoulder_pan",
+        "shoulder_lift": "shoulder_lift",
+        "elbow_flex": "elbow_flex",
+        "wrist_flex": "wrist_flex",
+        "wrist_roll": "wrist_roll",
+        "wrist_rotate": "wrist_rotate",
+        "gripper": "gripper"
+      }
+    }
+  },
+  "source": {
+    "cad": "https://github.com/robertorobotics/Nextis-AIRA-3D",
+    "authors": "Roberto De la Cruz González, Nextis",
+    "license": "Apache-2.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/aira-joints.json"
+  }
+}

@@ -37,7 +37,7 @@ function rampTo(J, q, ms, sec = 2) {
 }
 
 // wave 4, second group: the other arms with a model and the wheeled robots (docs/pipeline/sim-tasks.md lists who waits and why)
-const SECOND = ['parol6', 'thor', 'orca', 'exomy', 'lizard', 'osr', 'rc128', 'sawppy', 'zcar2'];
+const SECOND = ['aira', 'parol6', 'thor', 'orca', 'exomy', 'lizard', 'osr', 'rc128', 'sawppy', 'zcar2'];
 // third group: the hand (workspace from physics, its fingers are closed linkages) and the walking robots
 const THIRD = ['hand', 'sesame', 'duck', 'bhl', 'spot'];
 // machines without physics (meta.kinematic): microscopes, a pump, a dispenser, a head
