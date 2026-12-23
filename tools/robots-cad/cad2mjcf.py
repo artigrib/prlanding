@@ -177,6 +177,28 @@ def split_components(V, F):
     return out
 
 
+def step_solids(path, tol, ang):
+    """A STEP file that holds the whole robot as one part: each solid becomes [(path, name, V, F, M)], part_<n> in the
+    file's order (rules: {"file": …, "split": true})."""
+    from OCP.IFSelect import IFSelect_RetDone
+    from OCP.STEPControl import STEPControl_Reader
+    from OCP.TopAbs import TopAbs_SOLID
+    from OCP.TopExp import TopExp_Explorer
+    rd = STEPControl_Reader()
+    if rd.ReadFile(path) != IFSelect_RetDone:
+        raise RulesError('cannot read ' + path)
+    rd.TransferRoots()
+    out, ex = [], TopExp_Explorer(rd.OneShape(), TopAbs_SOLID)
+    while ex.More():
+        V, F = mesh_shape(ex.Current(), tol, ang)
+        name = f'part_{len(out) + 1}'
+        out.append((name, name, V, F, np.eye(4)))
+        ex.Next()
+    if not out:
+        raise RulesError('no solids in ' + path)
+    return out
+
+
 def read_step(path, tol, ang):
     """Every solid of a STEP file (assembly or single part) in the file's world placement: [(path, name, V, F)]."""
     from OCP.IFSelect import IFSelect_RetDone
@@ -342,7 +364,7 @@ def load_parts(rules, src, tol=None, ang=None):
         stem = re.sub(r'\.[^.]+$', '', os.path.basename(entry.get('member', entry['file'])))
         ext = path.lower().rsplit('.', 1)[-1]
         if ext in ('step', 'stp'):
-            items = read_step(path, tol, ang)
+            items = step_solids(path, tol, ang) if entry.get('split') else read_step(path, tol, ang)
         elif ext == 'stl' and entry.get('split'):    # one assembled STL: each connected piece a part
             items = [(f'part_{i}', f'part_{i}', V, F, np.eye(4))
                      for i, (V, F) in enumerate(split_components(*read_stl(path)), 1)]
@@ -1443,9 +1465,13 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
               f'        {src["url"]}' + (f' @ {src["commit"]}' if src.get('commit') else ''),
               f'Licence: {src["license"]}' + (f' ({src["license_url"]})' if src.get('license_url') else ''), '']
     notice += src.get('notice', [])
-    if rules.get('primitives'):
+    shown = [q['name'] for q in rules.get('primitives', []) if q.get('visual', True)]
+    contact = [q['name'] for q in rules.get('primitives', []) if not q.get('visual', True)]
+    if contact:
+        notice += ['', 'Not from the authors\' CAD: simplified contact shapes, not drawn: ' + ', '.join(contact) + '.']
+    if shown:
         notice += ['', 'Not from the authors\' CAD: simplified stand-ins (boxes, cylinders) for bought parts the CAD does not contain: '
-                   + ', '.join(q['name'] for q in rules['primitives']) + '.']
+                   + ', '.join(shown) + '.']
     notice += ['', 'Changes: converted from the authors\' CAD (' + ', '.join(
         (e if isinstance(e, str) else e.get('member') or e.get('file') or e.get('assembly')) for e in (src.get('files') or [src['urdf']])) + ') by tools/robots-cad/cad2mjcf.py',
                f'with tools/robots-cad/{rid}-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints',

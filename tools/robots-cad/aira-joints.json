@@ -1,0 +1,1143 @@
+{
+ "id": "aira",
+ "level": "S3",
+ "page": "/sim/tasks/?id=aira",
+ "name": {
+  "cs": "AIRA",
+  "en": "AIRA"
+ },
+ "source": {
+  "url": "https://github.com/robertorobotics/Nextis-AIRA-3D",
+  "commit": "840f8f421b7637abf302c00f49b0e471a41b9029",
+  "title": "AIRA follower arm (hardware/step/follower)",
+  "authors": "Roberto De la Cruz González, Nextis",
+  "license": "Apache-2.0",
+  "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "license_file": "LICENSE",
+  "modified": "2026-12-23",
+  "notice": [
+   "The gripper and wrist are derivative works of TRLC-DK1 by The Robot Learning Company",
+   "(https://github.com/robot-learning-co/trlc-dk1, Apache-2.0), modified by Nextis (the source's ATTRIBUTION.md)."
+  ],
+  "files": [
+   {
+    "file": "hardware/step/follower/Base.step",
+    "matrix": [
+     [
+      -1.0,
+      0.0,
+      0.0,
+      -58.915
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      83.7
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -166.544
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/Link1.step",
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -58.901
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      86.893
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0,
+      -166.543
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/link2_part3.step",
+    "matrix": [
+     [
+      0.0,
+      1.0,
+      0.0,
+      -2.421
+     ],
+     [
+      -0.389124,
+      0.0,
+      0.921185,
+      186.233
+     ],
+     [
+      0.921185,
+      0.0,
+      0.389124,
+      -150.985
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/link2_part2.step",
+    "matrix": [
+     [
+      0.0,
+      -1.0,
+      0.0,
+      -53.508
+     ],
+     [
+      0.389124,
+      0.0,
+      0.921185,
+      165.071
+     ],
+     [
+      -0.921185,
+      0.0,
+      0.389124,
+      -155.003
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/link2_part1.step",
+    "matrix": [
+     [
+      0.0,
+      1.0,
+      0.0,
+      -2.42
+     ],
+     [
+      -0.389124,
+      0.0,
+      0.921185,
+      186.195
+     ],
+     [
+      0.921185,
+      0.0,
+      0.389124,
+      -150.942
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/Link3_part3.step",
+    "matrix": [
+     [
+      0.0,
+      1.0,
+      0.0,
+      24.579
+     ],
+     [
+      -0.778572,
+      0.0,
+      -0.627555,
+      373.32
+     ],
+     [
+      -0.627555,
+      0.0,
+      0.778572,
+      -61.397
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/Link3_part2.step",
+    "matrix": [
+     [
+      0.0,
+      1.0,
+      0.0,
+      24.579
+     ],
+     [
+      -0.778572,
+      0.0,
+      -0.627555,
+      373.404
+     ],
+     [
+      -0.627555,
+      0.0,
+      0.778572,
+      -61.382
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/link3_part1.step",
+    "matrix": [
+     [
+      0.0,
+      1.0,
+      0.0,
+      24.578
+     ],
+     [
+      -0.778572,
+      0.0,
+      -0.627555,
+      373.244
+     ],
+     [
+      -0.627555,
+      0.0,
+      0.778572,
+      -61.524
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/link4.step",
+    "matrix": [
+     [
+      0.0,
+      -1.0,
+      0.0,
+      -17.011
+     ],
+     [
+      0.240228,
+      0.0,
+      -0.970716,
+      445.579
+     ],
+     [
+      0.970716,
+      0.0,
+      0.240228,
+      54.73
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/link4.step",
+    "matrix": [
+     [
+      0.0,
+      0.0,
+      1.0,
+      -123.528
+     ],
+     [
+      -0.970716,
+      -0.240228,
+      0.0,
+      230.02
+     ],
+     [
+      0.240228,
+      -0.970716,
+      0.0,
+      69.389
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/Adapter Gripper.step",
+    "matrix": [
+     [
+      0.879052,
+      0.476725,
+      -0.001227,
+      72.598
+     ],
+     [
+      -0.115176,
+      0.209877,
+      -0.97092,
+      161.394
+     ],
+     [
+      -0.462604,
+      0.853631,
+      0.2394,
+      122.308
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/Gripper Base.step",
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      85.919
+     ],
+     [
+      0.0,
+      -0.970716,
+      -0.240228,
+      170.305
+     ],
+     [
+      0.0,
+      0.240228,
+      -0.970716,
+      190.144
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/Pinion Gripper.step",
+    "matrix": [
+     [
+      -0.246958,
+      -0.002149,
+      -0.969024,
+      85.895
+     ],
+     [
+      -0.230555,
+      -0.971151,
+      0.060912,
+      164.461
+     ],
+     [
+      -0.941199,
+      0.238456,
+      0.239338,
+      191.562
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/D405 Holder.step",
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      85.912
+     ],
+     [
+      0.0,
+      -0.970716,
+      -0.240228,
+      157.435
+     ],
+     [
+      0.0,
+      0.240228,
+      -0.970716,
+      108.86
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/Finger Adapter Gripper.step",
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      117.885
+     ],
+     [
+      0.0,
+      0.240228,
+      -0.970716,
+      153.753
+     ],
+     [
+      0.0,
+      0.970716,
+      0.240228,
+      194.21
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/Soft Finger Adapter.step",
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      102.863
+     ],
+     [
+      0.0,
+      0.240228,
+      -0.970716,
+      114.374
+     ],
+     [
+      0.0,
+      0.970716,
+      0.240228,
+      204.044
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/Soft Finger Gripper.step",
+    "matrix": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      102.859
+     ],
+     [
+      0.0,
+      0.240228,
+      -0.970716,
+      114.348
+     ],
+     [
+      0.0,
+      0.970716,
+      0.240228,
+      203.931
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/Finger Adapter Gripper.step",
+    "matrix": [
+     [
+      -1.0,
+      0.0,
+      0.0,
+      53.889
+     ],
+     [
+      0.0,
+      -0.240228,
+      -0.970716,
+      153.797
+     ],
+     [
+      0.0,
+      -0.970716,
+      0.240228,
+      194.196
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/Soft Finger Adapter.step",
+    "matrix": [
+     [
+      -1.0,
+      0.0,
+      0.0,
+      68.876
+     ],
+     [
+      0.0,
+      -0.240228,
+      -0.970716,
+      114.356
+     ],
+     [
+      0.0,
+      -0.970716,
+      0.240228,
+      203.821
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "file": "hardware/step/follower/Soft Finger Gripper.step",
+    "matrix": [
+     [
+      -1.0,
+      0.0,
+      0.0,
+      68.865
+     ],
+     [
+      0.0,
+      -0.240228,
+      -0.970716,
+      114.369
+     ],
+     [
+      0.0,
+      -0.970716,
+      0.240228,
+      203.884
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   }
+  ],
+  "up": "y",
+  "units": "mm",
+  "yaw": 90,
+  "changes": "the loose STEP parts put together by us in the pose of the author's CAD preview; screws, the two gripper racks and the camera left out; joint torques are the Damiao peak torques of the author's README (the gripper's 60 N of closing force is our choice); the author gives no joint limits, so ours end where the parts would meet"
+ },
+ "materials": [
+  [
+   "Soft Finger Gripper",
+   "accent"
+  ]
+ ],
+ "default": "print",
+ "links": [
+  {
+   "name": "jaw_left",
+   "parts": [
+    {
+     "part": "Finger",
+     "box": [
+      [
+       85,
+       -999,
+       -999
+      ],
+      [
+       999,
+       999,
+       999
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "jaw_right",
+   "parts": [
+    "Finger"
+   ]
+  },
+  {
+   "name": "gripper",
+   "parts": [
+    "Adapter Gripper",
+    "Gripper Base",
+    "Pinion",
+    "D405"
+   ]
+  },
+  {
+   "name": "wrist_2",
+   "parts": [
+    {
+     "part": "link4",
+     "box": [
+      [
+       -999,
+       -999,
+       130
+      ],
+      [
+       999,
+       999,
+       999
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wrist_1",
+   "parts": [
+    "link4"
+   ]
+  },
+  {
+   "name": "forearm",
+   "parts": [
+    "[Ll]ink3_"
+   ]
+  },
+  {
+   "name": "upper_arm",
+   "parts": [
+    "link2_"
+   ]
+  },
+  {
+   "name": "shoulder",
+   "parts": [
+    "Link1"
+   ]
+  },
+  {
+   "name": "base",
+   "parts": [
+    "Base"
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "shoulder_pan",
+   "parent": "base",
+   "child": "shoulder",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pos": [
+    -58.9,
+    83.7,
+    -166.54
+   ],
+   "range": [
+    -170,
+    170
+   ],
+   "servo": {
+    "torque": 35,
+    "kp": 600,
+    "kv": 12,
+    "damping": 2,
+    "armature": 0.05,
+    "frictionloss": 0.2
+   },
+   "label": {
+    "cs": "Otočení základny",
+    "en": "Base rotation"
+   },
+   "group": "arm"
+  },
+  {
+   "name": "shoulder_lift",
+   "parent": "shoulder",
+   "child": "upper_arm",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    -58.9,
+    149.4,
+    -166.54
+   ],
+   "range": [
+    -110,
+    65
+   ],
+   "servo": {
+    "torque": 35,
+    "kp": 600,
+    "kv": 12,
+    "damping": 2,
+    "armature": 0.05,
+    "frictionloss": 0.2
+   },
+   "label": {
+    "cs": "Rameno",
+    "en": "Shoulder"
+   },
+   "group": "arm"
+  },
+  {
+   "name": "elbow_flex",
+   "parent": "upper_arm",
+   "child": "forearm",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    -15.9,
+    379.7,
+    -69.26
+   ],
+   "range": [
+    -150,
+    45
+   ],
+   "servo": {
+    "torque": 27,
+    "kp": 350,
+    "kv": 7,
+    "damping": 1,
+    "armature": 0.03,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Loket",
+    "en": "Elbow"
+   },
+   "group": "arm"
+  },
+  {
+   "name": "wrist_flex",
+   "parent": "forearm",
+   "child": "wrist_1",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    16.1,
+    241.4,
+    101.95
+   ],
+   "range": [
+    -110,
+    110
+   ],
+   "servo": {
+    "torque": 27,
+    "kp": 350,
+    "kv": 7,
+    "damping": 1,
+    "armature": 0.03,
+    "frictionloss": 0.1
+   },
+   "label": {
+    "cs": "Zápěstí: náklon",
+    "en": "Wrist pitch"
+   },
+   "group": "hand"
+  },
+  {
+   "name": "wrist_roll",
+   "parent": "wrist_1",
+   "child": "wrist_2",
+   "axis": [
+    0,
+    0.24023,
+    0.97072
+   ],
+   "pos": [
+    86.0,
+    241.35,
+    102.15
+   ],
+   "range": [
+    -100,
+    100
+   ],
+   "servo": {
+    "torque": 7,
+    "kp": 90,
+    "kv": 1.8,
+    "damping": 0.3,
+    "armature": 0.01,
+    "frictionloss": 0.05
+   },
+   "label": {
+    "cs": "Zápěstí: vychýlení",
+    "en": "Wrist yaw"
+   },
+   "group": "hand"
+  },
+  {
+   "name": "wrist_rotate",
+   "parent": "wrist_2",
+   "child": "gripper",
+   "axis": [
+    0,
+    -0.97072,
+    0.24023
+   ],
+   "pos": [
+    85.9,
+    257.65,
+    168.5
+   ],
+   "range": [
+    -170,
+    170
+   ],
+   "servo": {
+    "torque": 7,
+    "kp": 90,
+    "kv": 1.8,
+    "damping": 0.3,
+    "armature": 0.01,
+    "frictionloss": 0.05
+   },
+   "label": {
+    "cs": "Zápěstí: rotace",
+    "en": "Wrist roll"
+   },
+   "group": "hand"
+  },
+  {
+   "name": "gripper",
+   "parent": "gripper",
+   "child": "jaw_left",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    102.86,
+    114.35,
+    203.93
+   ],
+   "range": [
+    -16.5,
+    30
+   ],
+   "servo": "linear",
+   "label": {
+    "cs": "Chapadlo",
+    "en": "Gripper"
+   },
+   "group": "hand",
+   "grip": true,
+   "torque": 60,
+   "type": "slide"
+  },
+  {
+   "name": "jaw_right",
+   "parent": "gripper",
+   "child": "jaw_right",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "pos": [
+    68.87,
+    114.37,
+    203.88
+   ],
+   "range": [
+    -16.5,
+    30
+   ],
+   "follow": {
+    "joint": "gripper",
+    "ratio": 1
+   },
+   "type": "slide"
+  }
+ ],
+ "primitives": [
+  {
+   "name": "motor_1",
+   "link": "base",
+   "type": "cylinder",
+   "center": [
+    -58.9,
+    60.2,
+    -166.54
+   ],
+   "radius": 50,
+   "length": 45,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "material": "servo",
+   "mass": 0.9
+  },
+  {
+   "name": "motor_2",
+   "link": "shoulder",
+   "type": "cylinder",
+   "center": [
+    -42.4,
+    149.4,
+    -166.54
+   ],
+   "radius": 50,
+   "length": 45,
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "material": "servo",
+   "mass": 0.9
+  },
+  {
+   "name": "motor_3",
+   "link": "upper_arm",
+   "type": "cylinder",
+   "center": [
+    -15.9,
+    379.7,
+    -69.26
+   ],
+   "radius": 28.5,
+   "length": 53,
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "material": "servo",
+   "mass": 0.38
+  },
+  {
+   "name": "motor_4",
+   "link": "forearm",
+   "type": "cylinder",
+   "center": [
+    16.1,
+    241.4,
+    101.95
+   ],
+   "radius": 28.5,
+   "length": 53,
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "material": "servo",
+   "mass": 0.38
+  },
+  {
+   "name": "motor_5",
+   "link": "wrist_1",
+   "type": "cylinder",
+   "center": [
+    86.0,
+    241.35,
+    102.15
+   ],
+   "radius": 28,
+   "length": 43,
+   "axis": [
+    0,
+    0.24023,
+    0.97072
+   ],
+   "material": "servo",
+   "mass": 0.3
+  },
+  {
+   "name": "motor_6",
+   "link": "wrist_2",
+   "type": "cylinder",
+   "center": [
+    85.9,
+    257.65,
+    168.5
+   ],
+   "radius": 28,
+   "length": 43,
+   "axis": [
+    0,
+    -0.97072,
+    0.24023
+   ],
+   "material": "servo",
+   "mass": 0.3
+  },
+  {
+   "name": "motor_7",
+   "link": "gripper",
+   "type": "cylinder",
+   "center": [
+    85.9,
+    199.4,
+    182.85
+   ],
+   "radius": 28,
+   "length": 43,
+   "axis": [
+    0,
+    -0.97072,
+    0.24023
+   ],
+   "material": "servo",
+   "mass": 0.3
+  }
+ ],
+ "groups": [
+  {
+   "id": "arm",
+   "label": {
+    "cs": "Ruka",
+    "en": "Arm"
+   }
+  },
+  {
+   "id": "hand",
+   "label": {
+    "cs": "Zápěstí a chapadlo",
+    "en": "Wrist and gripper"
+   }
+  }
+ ],
+ "view": {
+  "target": [
+   0.17,
+   0,
+   0.2
+  ],
+  "distance": 1.15,
+  "azimuth": 40,
+  "elevation": 20
+ },
+ "mesh": {
+  "faces": 3500,
+  "tol": 0.15,
+  "ang": 0.3
+ },
+ "tasks": {
+  "missions": [
+   "reach",
+   "push"
+  ],
+  "tips": [
+   {
+    "body": "gripper",
+    "pos": [
+     0.037,
+     0,
+     -0.1496
+    ]
+   }
+  ],
+  "lerobot": {
+   "robot_type": "aira_follower",
+   "joints": {
+    "shoulder_pan": "shoulder_pan",
+    "shoulder_lift": "shoulder_lift",
+    "elbow_flex": "elbow_flex",
+    "wrist_flex": "wrist_flex",
+    "wrist_roll": "wrist_roll",
+    "wrist_rotate": "wrist_rotate",
+    "gripper": "gripper"
+   }
+  }
+ }
+}

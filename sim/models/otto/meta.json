@@ -1,0 +1,208 @@
+{
+  "id": "otto",
+  "version": 1,
+  "level": "S3",
+  "name": {
+    "cs": "Otto DIY",
+    "en": "Otto DIY"
+  },
+  "page": "/sim/tasks/?id=otto",
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/left_foot_print_collision1.msh": "meshes/left_foot_print_collision1.msh",
+    "meshes/left_foot_print_visual.msh": "meshes/left_foot_print_visual.msh",
+    "meshes/right_foot_print_collision1.msh": "meshes/right_foot_print_collision1.msh",
+    "meshes/right_foot_print_visual.msh": "meshes/right_foot_print_visual.msh",
+    "meshes/left_leg_print.msh": "meshes/left_leg_print.msh",
+    "meshes/left_leg_servo.msh": "meshes/left_leg_servo.msh",
+    "meshes/right_leg_print.msh": "meshes/right_leg_print.msh",
+    "meshes/right_leg_servo.msh": "meshes/right_leg_servo.msh",
+    "meshes/body_accent.msh": "meshes/body_accent.msh",
+    "meshes/body_metal.msh": "meshes/body_metal.msh",
+    "meshes/body_pcb.msh": "meshes/body_pcb.msh",
+    "meshes/body_print.msh": "meshes/body_print.msh",
+    "meshes/body_servo.msh": "meshes/body_servo.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "left_hip",
+      "actuator": "left_hip",
+      "label": {
+        "cs": "Levá noha: otočení",
+        "en": "Left leg turn"
+      },
+      "group": "left"
+    },
+    {
+      "name": "left_ankle",
+      "actuator": "left_ankle",
+      "label": {
+        "cs": "Levé chodidlo: náklon",
+        "en": "Left foot tilt"
+      },
+      "group": "left"
+    },
+    {
+      "name": "right_hip",
+      "actuator": "right_hip",
+      "label": {
+        "cs": "Pravá noha: otočení",
+        "en": "Right leg turn"
+      },
+      "group": "right"
+    },
+    {
+      "name": "right_ankle",
+      "actuator": "right_ankle",
+      "label": {
+        "cs": "Pravé chodidlo: náklon",
+        "en": "Right foot tilt"
+      },
+      "group": "right"
+    }
+  ],
+  "groups": [
+    {
+      "id": "left",
+      "label": {
+        "cs": "Levá noha",
+        "en": "Left leg"
+      }
+    },
+    {
+      "id": "right",
+      "label": {
+        "cs": "Pravá noha",
+        "en": "Right leg"
+      }
+    }
+  ],
+  "view": {
+    "target": [
+      0,
+      0,
+      0.055
+    ],
+    "distance": 0.36,
+    "azimuth": 120,
+    "elevation": 16
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    },
+    "visual": "visual.glb"
+  },
+  "gait": {
+    "freq": 2.7121,
+    "yaw": {
+      "rate": 0.8024,
+      "k": 4.4497
+    },
+    "joints": [
+      {
+        "joint": "left_hip",
+        "base": 0,
+        "waves": [
+          {
+            "amp": 0.4942,
+            "phase": 0,
+            "wave": "sin",
+            "by": {
+              "fwd": 0.7055,
+              "turn": 0.1661
+            }
+          }
+        ]
+      },
+      {
+        "joint": "left_ankle",
+        "base": -0.0041,
+        "waves": [
+          {
+            "amp": 0.4172,
+            "phase": -0.8815,
+            "wave": "sin",
+            "by": "any"
+          },
+          {
+            "amp": -0.0419,
+            "phase": -0.8815,
+            "wave": "lift",
+            "by": "any"
+          }
+        ],
+        "fb": {
+          "roll": -0.3509,
+          "droll": 0.035
+        }
+      },
+      {
+        "joint": "right_hip",
+        "base": 0,
+        "waves": [
+          {
+            "amp": 0.4942,
+            "phase": 0,
+            "wave": "sin",
+            "by": {
+              "fwd": 0.7055,
+              "turn": -0.1661
+            }
+          }
+        ]
+      },
+      {
+        "joint": "right_ankle",
+        "base": 0.0041,
+        "waves": [
+          {
+            "amp": 0.4172,
+            "phase": -0.8815,
+            "wave": "sin",
+            "by": "any"
+          },
+          {
+            "amp": 0.0419,
+            "phase": 2.2601,
+            "wave": "lift",
+            "by": "any"
+          }
+        ],
+        "fb": {
+          "roll": -0.3509,
+          "droll": 0.035
+        }
+      }
+    ]
+  },
+  "stand": true,
+  "tasks": {
+    "missions": [
+      "drive"
+    ],
+    "lerobot": {
+      "robot_type": "otto",
+      "joints": {
+        "left_hip": "left_hip",
+        "left_ankle": "left_ankle",
+        "right_hip": "right_hip",
+        "right_ankle": "right_ankle"
+      },
+      "base": {
+        "x": 0.11,
+        "y": 0,
+        "theta": 45
+      }
+    }
+  },
+  "source": {
+    "cad": "https://github.com/makezonefablab/OttoDIY",
+    "authors": "Camilo Parra Palacio, Otto DIY (www.ottodiy.com)",
+    "license": "CC-BY-SA-4.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/otto-joints.json"
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "id": "spot",
+  "version": 1,
+  "level": "S3",
+  "name": {
+    "cs": "SpotMicro",
+    "en": "SpotMicro"
+  },
+  "page": "/sim/tasks/?id=spot",
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/base_link_accent.msh": "meshes/base_link_accent.msh",
+    "meshes/base_link_print.msh": "meshes/base_link_print.msh",
+    "meshes/front_left_shoulder_link_print.msh": "meshes/front_left_shoulder_link_print.msh",
+    "meshes/front_left_leg_link_accent.msh": "meshes/front_left_leg_link_accent.msh",
+    "meshes/front_left_leg_link_print.msh": "meshes/front_left_leg_link_print.msh",
+    "meshes/front_left_foot_link_print.msh": "meshes/front_left_foot_link_print.msh",
+    "meshes/front_left_foot_link_rubber.msh": "meshes/front_left_foot_link_rubber.msh",
+    "meshes/front_right_shoulder_link_print.msh": "meshes/front_right_shoulder_link_print.msh",
+    "meshes/front_right_leg_link_accent.msh": "meshes/front_right_leg_link_accent.msh",
+    "meshes/front_right_leg_link_print.msh": "meshes/front_right_leg_link_print.msh",
+    "meshes/front_right_foot_link_print.msh": "meshes/front_right_foot_link_print.msh",
+    "meshes/front_right_foot_link_rubber.msh": "meshes/front_right_foot_link_rubber.msh",
+    "meshes/rear_left_shoulder_link_print.msh": "meshes/rear_left_shoulder_link_print.msh",
+    "meshes/rear_left_leg_link_accent.msh": "meshes/rear_left_leg_link_accent.msh",
+    "meshes/rear_left_leg_link_print.msh": "meshes/rear_left_leg_link_print.msh",
+    "meshes/rear_left_foot_link_print.msh": "meshes/rear_left_foot_link_print.msh",
+    "meshes/rear_left_foot_link_rubber.msh": "meshes/rear_left_foot_link_rubber.msh",
+    "meshes/rear_right_shoulder_link_print.msh": "meshes/rear_right_shoulder_link_print.msh",
+    "meshes/rear_right_leg_link_accent.msh": "meshes/rear_right_leg_link_accent.msh",
+    "meshes/rear_right_leg_link_print.msh": "meshes/rear_right_leg_link_print.msh",
+    "meshes/rear_right_foot_link_print.msh": "meshes/rear_right_foot_link_print.msh",
+    "meshes/rear_right_foot_link_rubber.msh": "meshes/rear_right_foot_link_rubber.msh"
+  },
+  "keyframe": "home",
+  "joints": [
+    {
+      "name": "front_left_shoulder",
+      "actuator": "front_left_shoulder",
+      "label": {
+        "cs": "Rameno vpředu vlevo",
+        "en": "Front left shoulder"
+      },
+      "group": "front"
+    },
+    {
+      "name": "front_left_leg",
+      "actuator": "front_left_leg",
+      "label": {
+        "cs": "Kyčel vpředu vlevo",
+        "en": "Front left hip"
+      },
+      "group": "front"
+    },
+    {
+      "name": "front_left_foot",
+      "actuator": "front_left_foot",
+      "label": {
+        "cs": "Koleno vpředu vlevo",
+        "en": "Front left knee"
+      },
+      "group": "front"
+    },
+    {
+      "name": "front_right_shoulder",
+      "actuator": "front_right_shoulder",
+      "label": {
+        "cs": "Rameno vpředu vpravo",
+        "en": "Front right shoulder"
+      },
+      "group": "front"
+    },
+    {
+      "name": "front_right_leg",
+      "actuator": "front_right_leg",
+      "label": {
+        "cs": "Kyčel vpředu vpravo",
+        "en": "Front right hip"
+      },
+      "group": "front"
+    },
+    {
+      "name": "front_right_foot",
+      "actuator": "front_right_foot",
+      "label": {
+        "cs": "Koleno vpředu vpravo",
+        "en": "Front right knee"
+      },
+      "group": "front"
+    },
+    {
+      "name": "rear_left_shoulder",
+      "actuator": "rear_left_shoulder",
+      "label": {
+        "cs": "Rameno vzadu vlevo",
+        "en": "Rear left shoulder"
+      },
+      "group": "rear"
+    },
+    {
+      "name": "rear_left_leg",
+      "actuator": "rear_left_leg",
+      "label": {
+        "cs": "Kyčel vzadu vlevo",
+        "en": "Rear left hip"
+      },
+      "group": "rear"
+    },
+    {
+      "name": "rear_left_foot",
+      "actuator": "rear_left_foot",
+      "label": {
+        "cs": "Koleno vzadu vlevo",
+        "en": "Rear left knee"
+      },
+      "group": "rear"
+    },
+    {
+      "name": "rear_right_shoulder",
+      "actuator": "rear_right_shoulder",
+      "label": {
+        "cs": "Rameno vzadu vpravo",
+        "en": "Rear right shoulder"
+      },
+      "group": "rear"
+    },
+    {
+      "name": "rear_right_leg",
+      "actuator": "rear_right_leg",
+      "label": {
+        "cs": "Kyčel vzadu vpravo",
+        "en": "Rear right hip"
+      },
+      "group": "rear"
+    },
+    {
+      "name": "rear_right_foot",
+      "actuator": "rear_right_foot",
+      "label": {
+        "cs": "Koleno vzadu vpravo",
+        "en": "Rear right knee"
+      },
+      "group": "rear"
+    }
+  ],
+  "groups": [
+    {
+      "id": "front",
+      "label": {
+        "cs": "Přední nohy",
+        "en": "Front legs"
+      }
+    },
+    {
+      "id": "rear",
+      "label": {
+        "cs": "Zadní nohy",
+        "en": "Rear legs"
+      }
+    }
+  ],
+  "view": {
+    "target": [
+      0,
+      0,
+      0.12
+    ],
+    "distance": 0.8,
+    "azimuth": 40,
+    "elevation": 18
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    },
+    "visual": "visual.glb"
+  },
+  "gait": {
+    "freq": 3.0534,
+    "yaw": {
+      "rate": 0.7406,
+      "k": 2
+    },
+    "joints": [
+      {
+        "joint": "front_left_shoulder",
+        "base": 0,
+        "waves": [
+          {
+            "amp": -0.0968,
+            "phase": 0,
+            "wave": "sin",
+            "by": {
+              "strafe": 1,
+              "turn": 0.739
+            }
+          }
+        ]
+      },
+      {
+        "joint": "front_left_leg",
+        "base": 0.6416,
+        "waves": [
+          {
+            "amp": 0.1364,
+            "phase": 0,
+            "wave": "sin",
+            "by": {
+              "fwd": 1,
+              "turn": -0.4721
+            }
+          },
+          {
+            "amp": 0.1767,
+            "phase": -2.0282,
+            "wave": "lift",
+            "by": "any"
+          }
+        ]
+      },
+      {
+        "joint": "front_left_foot",
+        "base": -1.027,
+        "waves": [
+          {
+            "amp": -0.3534,
+            "phase": -2.0282,
+            "wave": "lift",
+            "by": "any"
+          }
+        ]
+      },
+      {
+        "joint": "front_right_shoulder",
+        "base": 0,
+        "waves": [
+          {
+            "amp": -0.0968,
+            "phase": 3.1416,
+            "wave": "sin",
+            "by": {
+              "strafe": 1,
+              "turn": 0.739
+            }
+          }
+        ]
+      },
+      {
+        "joint": "front_right_leg",
+        "base": 0.6416,
+        "waves": [
+          {
+            "amp": 0.1364,
+            "phase": 3.1416,
+            "wave": "sin",
+            "by": {
+              "fwd": 1,
+              "turn": 0.4721
+            }
+          },
+          {
+            "amp": 0.1767,
+            "phase": 1.1134,
+            "wave": "lift",
+            "by": "any"
+          }
+        ]
+      },
+      {
+        "joint": "front_right_foot",
+        "base": -1.027,
+        "waves": [
+          {
+            "amp": -0.3534,
+            "phase": 1.1134,
+            "wave": "lift",
+            "by": "any"
+          }
+        ]
+      },
+      {
+        "joint": "rear_left_shoulder",
+        "base": 0,
+        "waves": [
+          {
+            "amp": -0.0968,
+            "phase": 3.1416,
+            "wave": "sin",
+            "by": {
+              "strafe": 1,
+              "turn": -0.739
+            }
+          }
+        ]
+      },
+      {
+        "joint": "rear_left_leg",
+        "base": 0.6416,
+        "waves": [
+          {
+            "amp": 0.1364,
+            "phase": 3.1416,
+            "wave": "sin",
+            "by": {
+              "fwd": 1,
+              "turn": -0.4721
+            }
+          },
+          {
+            "amp": 0.1767,
+            "phase": 1.1134,
+            "wave": "lift",
+            "by": "any"
+          }
+        ]
+      },
+      {
+        "joint": "rear_left_foot",
+        "base": -1.027,
+        "waves": [
+          {
+            "amp": -0.3534,
+            "phase": 1.1134,
+            "wave": "lift",
+            "by": "any"
+          }
+        ]
+      },
+      {
+        "joint": "rear_right_shoulder",
+        "base": 0,
+        "waves": [
+          {
+            "amp": -0.0968,
+            "phase": 0,
+            "wave": "sin",
+            "by": {
+              "strafe": 1,
+              "turn": -0.739
+            }
+          }
+        ]
+      },
+      {
+        "joint": "rear_right_leg",
+        "base": 0.6416,
+        "waves": [
+          {
+            "amp": 0.1364,
+            "phase": 0,
+            "wave": "sin",
+            "by": {
+              "fwd": 1,
+              "turn": 0.4721
+            }
+          },
+          {
+            "amp": 0.1767,
+            "phase": -2.0282,
+            "wave": "lift",
+            "by": "any"
+          }
+        ]
+      },
+      {
+        "joint": "rear_right_foot",
+        "base": -1.027,
+        "waves": [
+          {
+            "amp": -0.3534,
+            "phase": -2.0282,
+            "wave": "lift",
+            "by": "any"
+          }
+        ]
+      }
+    ]
+  },
+  "tasks": {
+    "missions": [
+      "drive"
+    ],
+    "lerobot": {
+      "robot_type": "spot_micro",
+      "joints": {
+        "front_left_shoulder": "front_left_shoulder",
+        "front_left_leg": "front_left_leg",
+        "front_left_foot": "front_left_foot",
+        "front_right_shoulder": "front_right_shoulder",
+        "front_right_leg": "front_right_leg",
+        "front_right_foot": "front_right_foot",
+        "rear_left_shoulder": "rear_left_shoulder",
+        "rear_left_leg": "rear_left_leg",
+        "rear_left_foot": "rear_left_foot",
+        "rear_right_shoulder": "rear_right_shoulder",
+        "rear_right_leg": "rear_right_leg",
+        "rear_right_foot": "rear_right_foot"
+      },
+      "base": {
+        "x": 0.33,
+        "y": 0.17,
+        "theta": 57
+      }
+    }
+  },
+  "source": {
+    "cad": "https://github.com/mike4192/spotMicro",
+    "authors": "Deok-yeon Kim (KDY0523), Florian Wilk and the SpotMicroAI contributors, mike4192",
+    "license": "GPL-3.0",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/spot-joints.json"
+  }
+}

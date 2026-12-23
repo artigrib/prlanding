@@ -37,9 +37,9 @@ function rampTo(J, q, ms, sec = 2) {
 }
 
 // wave 4, second group: the other arms with a model and the wheeled robots (docs/pipeline/sim-tasks.md lists who waits and why)
-const SECOND = ['parol6', 'thor', 'orca', 'exomy', 'lizard', 'osr', 'rc128', 'zcar2'];
+const SECOND = ['aira', 'parol6', 'thor', 'orca', 'exomy', 'lizard', 'osr', 'rc128', 'sawppy', 'zcar2'];
 // third group: the hand (workspace from physics, its fingers are closed linkages) and the walking robots
-const THIRD = ['hand', 'sesame', 'duck', 'bhl'];
+const THIRD = ['hand', 'sesame', 'duck', 'bhl', 'spot', 'otto'];
 // machines without physics (meta.kinematic): microscopes, a pump, a dispenser, a head
 const MACHINES = ['openflexure', 'poseidon', 'sidekick', 'stackchan', 'uc2'];
 test('wave 4 robots have tasks', () => {
@@ -164,7 +164,8 @@ for (const id of WITH_TASKS) {
       assert.ok(last['observation.state'][k] > 50, 'gripper opened: ' + last['observation.state'][k]);
     }
     if (spec.base) {
-      const vx = last['observation.state'][spec.names.indexOf('x.vel')];
+      const xs = demo.episodes[0].frames.slice(-30).map((f) => f['observation.state'][spec.names.indexOf('x.vel')]);
+      const vx = xs.reduce((a, v) => a + v, 0) / xs.length;         // over a second: a walker's body surges within a step
       assert.ok(vx > 0.3 * spec.base.x && vx < 1.6 * spec.base.x, `measured forward speed ${vx} vs nominal ${spec.base.x}`);
       assert.equal(last.action[spec.names.indexOf('x.vel')], spec.base.x);
     }
@@ -306,7 +307,7 @@ test('sesame: the gait walks forward, back, sideways and turns, upright, and eas
   assert.ok(f.stance, 'the legs return to the stance');
 });
 
-for (const id of ['sesame', 'duck', 'bhl']) {
+for (const id of ['sesame', 'duck', 'bhl', 'spot', 'otto']) {
   test(`${id}: walks straight and turns both ways alike`, async () => {
     const { mj, m, d, J, drive, free } = await loadTask(id), yaw = () => drive.yaw();
     const walk = (cmd, sec = 5) => {
@@ -425,6 +426,26 @@ test('taskXml appends the cube to the worldbody and to every keyframe', () => {
   const floor = taskXml(xml.replace('<body name="a"/>', '<geom name="floor" type="plane"/><body name="a"/>'), { id: 't', tasks: { missions: ['push'] } });
   assert.match(floor, /<\/worldbody>\s*<contact><pair geom1="floor" geom2="task_cube"/);
   assert.equal(taskXml(xml, { id: 't', tasks: { missions: ['reach'] } }), xml);
+});
+
+test('spot: a leg pushed out by hand tips it over; it gets up and walks on', async () => {
+  const { d, J, drive, free } = await loadTask('spot'), up = () => 1 - 2 * (d.qpos[4] ** 2 + d.qpos[5] ** 2);
+  run(J, 0.5); J.set(0, J.target(0) + 0.3); run(J, 1);
+  run(J, 0.5, () => { J.byHand(1); J.nudge(1, 0.015); });
+  drive.set(1, 0); run(J, 5);
+  assert.ok(up() > 0.9, `up ${up().toFixed(2)}`);
+  assert.ok(Math.hypot(d.qpos[0], d.qpos[1]) > 0.3, 'walks on');
+  free();
+});
+
+test('aira: the two jaws of the gripper slide together and apart', async () => {
+  const { mj, m, d, J, free } = await loadTask('aira'), body = (n) => mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY.value, n);
+  const l = body('jaw_left'), r = body('jaw_right'), g = J.list.findIndex((j) => j.grip);
+  const gap = (v) => { J.set(g, v); run(J, 1.5); return Math.hypot(...[0, 1, 2].map((a) => d.xpos[3 * l + a] - d.xpos[3 * r + a])); };
+  const open = gap(J.list[g].hi), shut = gap(J.list[g].lo);
+  assert.ok(Math.abs(open - shut - 2 * (J.list[g].hi - J.list[g].lo)) < 0.004, `open ${open.toFixed(3)} m, shut ${shut.toFixed(3)} m`);
+  assert.ok(shut < 0.003, `the fingers meet: ${shut.toFixed(3)} m`);
+  free();
 });
 
 test('LeRobot units: degrees, gripper percent of the range, millimetres', () => {

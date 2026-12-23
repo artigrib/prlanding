@@ -345,15 +345,14 @@ await check('kit so101 + home link the buying plan, waitlist stays', '/sada/so10
   if (!/href="plan\/so101\/" data-cta="plan">Otevřít plán nákupu</.test(home) || /href="sada\/so101\/">Stránka SO-101</.test(home)) throw new Error('home step 03 links');
 });
 // pipeline block (Simulation · Purchase plan · Prices checked) on robots of different classes: an arm with its own S3 sim,
-// a combat robot in the arena, an arm without a moving sim (CAD licence pending), a lab device in the shared engine
-const PIPE = [['so101', 'S3', '../../sim/so101/'], ['svrn', 'arena', '../../sim/arena/?robot=svrn'], ['aira', 'S0', null], ['uc2', 'S3', '../../sim/robot/?id=uc2']];
+// a combat robot in the arena, an arm and a lab device, both in the shared engine
+const PIPE = [['so101', 'S3', '../../sim/so101/'], ['svrn', 'arena', '../../sim/arena/?robot=svrn'], ['aira', 'S3', '../../sim/robot/?id=aira'], ['uc2', 'S3', '../../sim/robot/?id=uc2']];
 for (const [id, lvl, simHref] of PIPE) await check(`kit ${id}: pipeline block (${lvl})`, `/sada/${id}/`, async p => {
   const b = p.locator('[data-testid="kit-pipeline"]');
   if ((await b.getAttribute('data-sim')) !== lvl) throw new Error('sim level: ' + await b.getAttribute('data-sim'));
   if ((await b.locator('dt').allInnerTexts()).join('|') !== 'Simulace|Plán nákupu|Ověření cen') throw new Error('rows');
   const sim = b.locator('[data-pipe="sim"]');
-  if (simHref ? (await sim.getAttribute('href')) !== simHref : await sim.count()) throw new Error('sim link: ' + (await sim.count() ? await sim.getAttribute('href') : 'none'));
-  if (!simHref && !/3D model/.test(await b.locator('[data-k="sim"] dd').innerText())) throw new Error('no-sim text');
+  if ((await sim.getAttribute('href')) !== simHref) throw new Error('sim link: ' + await sim.getAttribute('href'));
   if ((await b.locator('[data-pipe="plan"]').getAttribute('href')) !== `../../plan/${id}/`) throw new Error('plan link');
   if (!/\d\u00a0€/.test(await b.locator('[data-k="plan"] dd').innerText())) throw new Error('plan price');
   // the age of the oldest check is added in the browser; past the threshold the row says so
@@ -368,7 +367,7 @@ await check('catalogue filter: with simulation', '/katalog/?typ=sim', async p =>
   await p.waitForSelector('#filters .filter[data-f="sim"][aria-pressed="true"]');
   const ids = await p.locator('#cards a.card').evaluateAll(as => as.map(a => (/sada\/([^/]+)\//.exec(a.getAttribute('href')) || [])[1]).filter(Boolean));
   const want = await p.evaluate(() => window.PR_ROBOTS.filter(r => r.sim).map(r => r.id));
-  if (ids.join() !== want.join() || ids.includes('aira') || !ids.includes('lekiwi') || !ids.includes('svrn')) throw new Error('sim cards: ' + ids.join(','));
+  if (ids.join() !== want.join() || !ids.includes('aira') || !ids.includes('lekiwi') || !ids.includes('svrn')) throw new Error('sim cards: ' + ids.join(','));
   if (!(await p.locator('#cards a.card[data-showcase="origin"]').count())) throw new Error('origin showcase (has a sim) missing');
 });
 await check('legacy sada.html redirects', '/sada.html?r=svrn', async p => {

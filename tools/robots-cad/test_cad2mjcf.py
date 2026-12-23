@@ -449,6 +449,32 @@ END-ISO-10303-21;
         finally:
             shutil.rmtree(src)
 
+    def test_split_step(self):
+        """"split" on a STEP file with several solids in one part -> a part per solid, in the file's order."""
+        try:
+            from OCP.BRep import BRep_Builder
+            from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
+            from OCP.gp import gp_Pnt
+            from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
+            from OCP.TopoDS import TopoDS_Compound
+        except ImportError:
+            self.skipTest('no OCP')
+        src = tempfile.mkdtemp()
+        try:
+            both, b = TopoDS_Compound(), BRep_Builder()
+            b.MakeCompound(both)
+            b.Add(both, BRepPrimAPI_MakeBox(4.0, 5.0, 6.0).Shape())
+            b.Add(both, BRepPrimAPI_MakeBox(gp_Pnt(20, 0, 0), 7.0, 5.0, 6.0).Shape())
+            wr = STEPControl_Writer()
+            wr.Transfer(both, STEPControl_AsIs)
+            wr.Write(os.path.join(src, 'robot.stp'))
+            parts = c2m.load_parts({'source': {'files': [{'file': 'robot.stp', 'split': True}]}}, src)
+            self.assertEqual([p.path for p in parts], ['robot/part_1', 'robot/part_2'])
+            self.assertEqual([round(float(np.ptp(p.V[:, 0]))) for p in parts], [4, 7])
+            self.assertAlmostEqual(float(parts[1].V[:, 0].min()), 20, places=3)
+        finally:
+            shutil.rmtree(src)
+
     def test_split_stl_and_fcstd(self):
         """"split": one assembled STL -> a part per connected piece, duplicates once; FreeCAD .FCStd objects."""
         src = tempfile.mkdtemp()

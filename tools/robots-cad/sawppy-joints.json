@@ -1,0 +1,299 @@
+{
+ "id": "sawppy",
+ "level": "S3",
+ "page": "/sim/tasks/?id=sawppy",
+ "name": {
+  "cs": "Sawppy",
+  "en": "Sawppy"
+ },
+ "source": {
+  "url": "https://github.com/srmainwaring/curio",
+  "commit": "baec5d6d82454d7f4859479c7d481657b1890d09",
+  "title": "Curio, a Sawppy rover (curio_description)",
+  "authors": "Rhys Mainwaring; rover design by Roger Cheng",
+  "license": "BSD-3-Clause",
+  "license_url": "https://opensource.org/license/bsd-3-clause",
+  "license_file": "LICENSE",
+  "modified": "2026-12-23",
+  "notice": [
+   "Copyright (c) 2019 Rhys Mainwaring (description, BSD-3-Clause, text in LICENSE).",
+   "The link meshes are STL files from the CAD of Sawppy the Rover by Roger Cheng,",
+   "https://github.com/Roger-random/Sawppy_Rover, MIT licence:",
+   "MIT License",
+   "",
+   "Copyright (c) 2018 Roger Cheng",
+   "",
+   "Permission is hereby granted, free of charge, to any person obtaining a copy",
+   "of this software and associated documentation files (the \"Software\"), to deal",
+   "in the Software without restriction, including without limitation the rights",
+   "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell",
+   "copies of the Software, and to permit persons to whom the Software is",
+   "furnished to do so, subject to the following conditions:",
+   "",
+   "The above copyright notice and this permission notice shall be included in all",
+   "copies or substantial portions of the Software.",
+   "",
+   "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR",
+   "IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,",
+   "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
+   "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
+   "LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,",
+   "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE",
+   "SOFTWARE."
+  ],
+  "urdf": "curio_description/urdf/curio.urdf.xacro",
+  "xacro": {
+   "packages": {
+    "curio_description": "curio_description"
+   }
+  },
+  "changes": "expanded with xacro; laser scanner left out; the rockers coupled left to right as by the rover's differential bar, which turns with them; the two turnbuckles (a Gazebo-only closed loop in the description) left out; masses are our estimates per part (about 5 kg in total); LX-16A servo figures from the maker's data sheet"
+ },
+ "joints": [
+  {
+   "urdf": "left_rocker_joint",
+   "name": "rocker_l",
+   "range": [
+    -25,
+    25
+   ],
+   "passive": true,
+   "damping": 0.1
+  },
+  {
+   "urdf": "right_rocker_joint",
+   "name": "rocker_r",
+   "range": [
+    -25,
+    25
+   ],
+   "follow": {
+    "joint": "rocker_l",
+    "ratio": -1
+   }
+  },
+  {
+   "urdf": "diff_brace_joint",
+   "name": "diff_brace",
+   "range": [
+    -12,
+    12
+   ],
+   "follow": {
+    "joint": "rocker_l",
+    "ratio": -0.342
+   }
+  },
+  {
+   "urdf": "left_bogie_joint",
+   "name": "bogie_l",
+   "range": [
+    -30,
+    30
+   ],
+   "passive": true,
+   "damping": 0.05
+  },
+  {
+   "urdf": "right_bogie_joint",
+   "name": "bogie_r",
+   "range": [
+    -30,
+    30
+   ],
+   "passive": true,
+   "damping": 0.05
+  },
+  {
+   "urdf": "front_left_corner_joint",
+   "name": "steer_fl",
+   "servo": {
+    "torque": 1.67,
+    "kp": 15,
+    "kv": 0.4,
+    "damping": 0.2,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "steer": true,
+   "range": [
+    -45,
+    45
+   ]
+  },
+  {
+   "urdf": "front_right_corner_joint",
+   "name": "steer_fr",
+   "servo": {
+    "torque": 1.67,
+    "kp": 15,
+    "kv": 0.4,
+    "damping": 0.2,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "steer": true,
+   "range": [
+    -45,
+    45
+   ]
+  },
+  {
+   "urdf": "back_left_corner_joint",
+   "name": "steer_rl",
+   "servo": {
+    "torque": 1.67,
+    "kp": 15,
+    "kv": 0.4,
+    "damping": 0.2,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "steer": -1,
+   "range": [
+    -45,
+    45
+   ]
+  },
+  {
+   "urdf": "back_right_corner_joint",
+   "name": "steer_rr",
+   "servo": {
+    "torque": 1.67,
+    "kp": 15,
+    "kv": 0.4,
+    "damping": 0.2,
+    "armature": 0.004,
+    "frictionloss": 0.03
+   },
+   "steer": -1,
+   "range": [
+    -45,
+    45
+   ]
+  },
+  {
+   "urdf": "front_left_wheel_joint",
+   "name": "wheel_front_left",
+   "wheel": "left",
+   "torque": 1.67
+  },
+  {
+   "urdf": "front_right_wheel_joint",
+   "name": "wheel_front_right",
+   "wheel": "right",
+   "torque": 1.67
+  },
+  {
+   "urdf": "mid_left_wheel_joint",
+   "name": "wheel_mid_left",
+   "wheel": "left",
+   "torque": 1.67
+  },
+  {
+   "urdf": "mid_right_wheel_joint",
+   "name": "wheel_mid_right",
+   "wheel": "right",
+   "torque": 1.67
+  },
+  {
+   "urdf": "back_left_wheel_joint",
+   "name": "wheel_back_left",
+   "wheel": "left",
+   "torque": 1.67
+  },
+  {
+   "urdf": "back_right_wheel_joint",
+   "name": "wheel_back_right",
+   "wheel": "right",
+   "torque": 1.67
+  }
+ ],
+ "drop": [
+  "laser|rplidar", "visual0_box"
+ ],
+ "materials": [
+  [
+   "wheel_asm",
+   "rubber"
+  ],
+  [
+   "differential",
+   "metal"
+  ],
+  [
+   "steering_asm",
+   "accent"
+  ],
+  [
+   "rocker_asm|bogie_asm",
+   "metal"
+  ],
+  [
+   "body_box",
+   "print"
+  ]
+ ],
+ "masses": [
+  [
+   "body_box",
+   2.2
+  ],
+  [
+   "differential",
+   0.12
+  ],
+  [
+   "rocker_asm",
+   0.3
+  ],
+  [
+   "bogie_asm",
+   0.25
+  ],
+  [
+   "steering_asm",
+   0.18
+  ],
+  [
+   "wheel_asm",
+   0.2
+  ]
+ ],
+ "inertia": "cad",
+ "drive": {
+  "speed": 6.5,
+  "steer_max": 45
+ },
+ "view": {
+  "target": [
+   0,
+   0,
+   0.14
+  ],
+  "distance": 1.2,
+  "azimuth": 35,
+  "elevation": 20,
+  "follow": "base_link"
+ },
+ "mesh": {
+  "faces": 2500
+ },
+ "free": {
+  "height": 0.005
+ },
+ "tasks": {
+  "missions": [
+   "drive"
+  ],
+  "lerobot": {
+   "robot_type": "sawppy",
+   "joints": {},
+   "base": {
+    "x": 0.39,
+    "y": 0,
+    "theta": 29
+   }
+  }
+ }
+}

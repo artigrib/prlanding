@@ -1,0 +1,18 @@
+Otto DIY simulation model (sim/models/otto/)
+
+Source: Otto DIY (OTTO_V02_BOM_STP_STL/OTTO_v03.stp) by Camilo Parra Palacio, Otto DIY (www.ottodiy.com)
+        https://github.com/makezonefablab/OttoDIY @ 34bdbaafc3e2b33659bed06a2583d0872da2bd69
+Licence: CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+
+"Otto DIY by ottobot.org is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License"
+(the README of this copy). The author's newer https://github.com/OttoDIY/OttoDIYLib says the same of "Otto DIY by www.ottodiy.com"
+and asks that the Otto DIY website is named in any redistribution: http://www.ottodiy.com. The author names BoB the BiPed
+and Zowi (https://github.com/bqlabs/zowi) as the robots Otto was inspired by.
+
+Not from the authors' CAD: simplified contact shapes, not drawn: sole_left, sole_right.
+
+Changes: converted from the authors' CAD (OTTO_V02_BOM_STP_STL/OTTO_v03.stp) by tools/robots-cad/cad2mjcf.py
+with tools/robots-cad/otto-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints
+and actuators, masses and inertias estimated from volumes, recoloured, the small pins and wires of the electronics left out; SG90 servo figures; masses of servos, batteries and boards are ours; the walking gait is ours, in the manner of the robot's own (hips turn, feet tilt).
+Convex pieces for contact between the links added from visual.glb by tools/robots-cad/collide.py.
+Modified 2026-12-23 by printedrobotics.cz. This derivative is shared under the same licence, CC-BY-SA-4.0.

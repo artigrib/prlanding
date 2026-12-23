@@ -175,7 +175,7 @@
     function renderFilters() {
       $('#filters').innerHTML = FILTERS.map(function (f) {
         var n = R.filter(function (r) { return inFilter(r, f[0]); }).length;
-        if (!n) return '';
+        if (!n || (f[0] === 'sim' && n === R.length && filter !== 'sim')) return '';     // every robot has one: nothing to narrow, the menu still links it
         return '<button type="button" class="filter" data-f="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '"><i aria-hidden="true"></i>' + f[1] + '<small>' + n + '</small></button>';
       }).join('');
     }

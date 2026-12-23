@@ -204,3 +204,14 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
 - `bhl`: S3 with the drive mission, `policy.bin` + its MIT licence in `NOTICE.txt`; rules, schema and `targets.json` follow.
 - `tools/sim-gait/`: `policy.py` (ONNX -> weights), `policy-check.mjs`; `bhl.candidate.params.json` is gone.
 - See `docs/pipeline/sim-tasks.md`, "Политика".
+
+## 2026-12-23 · The last four: aira, otto, sawppy, spot
+
+- All 28 robots have a sim at their target level; the four are S3 (`targets.json`). Rules in
+  `tools/robots-cad/<id>-joints.json`, licences and sources in each `NOTICE.txt` and in `docs/pipeline/sim-tasks.md`.
+- `cad2mjcf.py`: `"split": true` works for a STEP file that holds the robot as one part (otto).
+- `tools/sim-gait/`: `quad.mjs` (spot's trot), `otto.mjs` (otto's waddle).
+- `tests/sim-tasks.test.mjs`: the recorder's speed is averaged over a second (a
+  walker's body surges within a step). `tests/sim-collide.test.mjs`: robots on a stand without knees use all joints.
+- `data/components/`: licences of aira (Apache-2.0) and spot's parts (CC BY 3.0) confirmed from the licence files. The
+  simulation meshes of spot are SpotMicroAI's remix, so `sim/models/spot/` is GPL-3.0.

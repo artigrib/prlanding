@@ -1,0 +1,16 @@
+AIRA simulation model (sim/models/aira/)
+
+Source: AIRA follower arm (hardware/step/follower) by Roberto De la Cruz González, Nextis
+        https://github.com/robertorobotics/Nextis-AIRA-3D @ 840f8f421b7637abf302c00f49b0e471a41b9029
+Licence: Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+
+The gripper and wrist are derivative works of TRLC-DK1 by The Robot Learning Company
+(https://github.com/robot-learning-co/trlc-dk1, Apache-2.0), modified by Nextis (the source's ATTRIBUTION.md).
+
+Not from the authors' CAD: simplified stand-ins (boxes, cylinders) for bought parts the CAD does not contain: motor_1, motor_2, motor_3, motor_4, motor_5, motor_6, motor_7.
+
+Changes: converted from the authors' CAD (hardware/step/follower/Base.step, hardware/step/follower/Link1.step, hardware/step/follower/link2_part3.step, hardware/step/follower/link2_part2.step, hardware/step/follower/link2_part1.step, hardware/step/follower/Link3_part3.step, hardware/step/follower/Link3_part2.step, hardware/step/follower/link3_part1.step, hardware/step/follower/link4.step, hardware/step/follower/link4.step, hardware/step/follower/Adapter Gripper.step, hardware/step/follower/Gripper Base.step, hardware/step/follower/Pinion Gripper.step, hardware/step/follower/D405 Holder.step, hardware/step/follower/Finger Adapter Gripper.step, hardware/step/follower/Soft Finger Adapter.step, hardware/step/follower/Soft Finger Gripper.step, hardware/step/follower/Finger Adapter Gripper.step, hardware/step/follower/Soft Finger Adapter.step, hardware/step/follower/Soft Finger Gripper.step) by tools/robots-cad/cad2mjcf.py
+with tools/robots-cad/aira-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints
+and actuators, masses and inertias estimated from volumes, recoloured, the loose STEP parts put together by us in the pose of the author's CAD preview; screws, the two gripper racks and the camera left out; joint torques are the Damiao peak torques of the author's README (the gripper's 60 N of closing force is our choice); the author gives no joint limits, so ours end where the parts would meet.
+Convex pieces for contact between the links added from visual.glb by tools/robots-cad/collide.py.
+Modified 2026-12-23 by printedrobotics.cz. This derivative is shared under the same licence, Apache-2.0.
