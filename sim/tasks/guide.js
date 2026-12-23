@@ -1,5 +1,6 @@
 // /sim/tasks/ — where to go next, drawn in the scene. Depth is hard to read on a flat screen, so:
 //   arm missions: a line from the gripper (or the cube) to the target, and plumb lines from both to the floor
+//   aim (machines): the line only, and the line of sight of a head
 //   driving:      an arrow on the floor in front of the robot that points to the next ring, also when it is off screen
 // distance: metres left to the current target.
 
@@ -20,9 +21,9 @@ export class Guide {
   }
 
   reset(mission) {
-    const drive = mission.kind === 'drive', b = this.sim.view.bounds.radius;
+    const drive = mission.kind === 'drive', aim = this.aim = mission.kind === 'aim', b = this.sim.view.bounds.radius;
     this.w = Math.max(0.0008, 0.004 * b); this.r = 0.045 * b;
-    for (const x of [this.path, this.dropA, this.dropB, this.footA, this.footB]) x.visible = !drive;
+    for (const x of [this.path, this.dropA, this.dropB, this.footA, this.footB]) x.visible = !drive && !(aim && x !== this.path);
     this.arrow.visible = drive;
     this.arrow.scale.setScalar(0.24 * b);
   }
@@ -47,7 +48,8 @@ export class Guide {
   }
 
   update(mission, time) {
-    this.g.visible = !mission.done; if (mission.done) { this.distance = null; return; }
+    const off = mission.done || !mission.targets[mission.k].pos;
+    this.g.visible = !off; if (off) { this.distance = null; return; }
     const t = mission.targets[mission.k].pos;
     if (mission.kind === 'drive') {
       const x = this.sim.d.xpos, b = 3 * mission.root, dx = t[0] - x[b], dy = t[1] - x[b + 1], n = Math.hypot(dx, dy) || 1, r = this.sim.view.bounds.radius;
@@ -61,6 +63,11 @@ export class Guide {
     const p = mission.kind === 'push' ? mission.cubePos() : mission.tipsNow()[mission.targets[mission.k].tip || 0];
     this.distance = Math.max(0, far(p) - mission.targets[mission.k].r);
     this.span(this.path, p, t, this.w);
+    if (this.aim) {                                  // a head: its line of sight
+      const b = 3 * mission.aim.body, look = mission.aim.aim.point.look; this.dropA.visible = !!look;
+      if (look) this.span(this.dropA, Array.from(this.sim.d.xpos.subarray(b, b + 3)), p, this.w);
+      return;
+    }
     this.span(this.dropA, p, [p[0], p[1], 0], this.w * 0.7); this.span(this.dropB, t, [t[0], t[1], 0], this.w * 0.7);
     const push = mission.kind === 'push'; if (push) { this.dropA.visible = this.dropB.visible = false; }
     this.footA.visible = this.footB.visible = !push;

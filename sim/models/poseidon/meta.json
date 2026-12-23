@@ -1,11 +1,13 @@
 {
   "id": "poseidon",
   "version": 1,
-  "level": "S1",
+  "level": "S3",
+  "kinematic": true,
   "name": {
     "cs": "Poseidon – stříkačková pumpa",
     "en": "Poseidon syringe pump"
   },
+  "page": "/sim/tasks/?id=poseidon",
   "model": "robot.xml",
   "files": {
     "robot.xml": "robot.xml",
@@ -47,6 +49,37 @@
       "print": "#F2F2EE"
     },
     "visual": "visual.glb"
+  },
+  "tasks": {
+    "missions": [
+      "aim"
+    ],
+    "aim": {
+      "name": {
+        "cs": "Dávkuj po rysky",
+        "en": "Dose to the marks"
+      },
+      "goal": {
+        "cs": "Dojeďte vozíkem ke třem značkám, jedné po druhé, a na každé chvíli zastavte.",
+        "en": "Drive the carriage to the three marks, one after another, and stop on each for a moment."
+      },
+      "task": "Move the syringe pump carriage to the three marks in order",
+      "point": {
+        "body": "carriage",
+        "pos": [
+          0,
+          0,
+          0.03
+        ],
+        "near": 0.002
+      }
+    },
+    "lerobot": {
+      "robot_type": "poseidon_pump",
+      "joints": {
+        "carriage": "carriage"
+      }
+    }
   },
   "source": {
     "cad": "https://github.com/pachterlab/poseidon",

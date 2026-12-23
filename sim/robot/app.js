@@ -73,7 +73,7 @@ async function start() {
   $('c').setAttribute('aria-label', `${S.model} ${name}`);
   // the generic page runs S3 models at S2: tasks live on their own page
   $('level').textContent = S.level[meta.level];
-  $('level-hint').textContent = S.levelHint[meta.level];
+  $('level-hint').textContent = S.levelHint[meta.kinematic ? 'still' : meta.level];
   if (meta.page) { $('tasks').href = new URL('../..' + meta.page + (lang === 'en' ? (meta.page.includes('?') ? '&' : '?') + 'lang=en' : ''), location.href).href; $('tasks-p').hidden = false; }
   const kit = $('kit'); kit.href = lang === 'en' ? `../../en/kit/${meta.id}/` : `../../sada/${meta.id}/`; kit.hidden = false;
   if (!meta.joints.length) { $('joints-h').hidden = true; $('b-play').hidden = true; $('keys').textContent = S.keysCar; $('b-home').textContent = S.homeCar; }

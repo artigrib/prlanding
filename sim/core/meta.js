@@ -6,18 +6,21 @@ export const CONTRACT_VERSION = 1;
 export const LEVELS = ['S1', 'S2', 'S3'];
 export const ID_RE = /^[a-z0-9][a-z0-9_-]*$/;
 
-const TOP = ['id', 'version', 'level', 'name', 'page', 'model', 'files', 'keyframe', 'joints', 'groups', 'tip', 'view', 'render', 'drive', 'gait', 'stand', 'tasks', 'source'];
+const TOP = ['id', 'version', 'level', 'kinematic', 'name', 'page', 'model', 'files', 'keyframe', 'joints', 'groups', 'tip', 'view', 'render', 'drive', 'gait', 'stand', 'tasks', 'source'];
 const JOINT = ['name', 'actuator', 'label', 'group', 'grip'];
 const RENDER = ['materials', 'hideBodies', 'floor', 'visual', 'face'];
 const VIEW = ['target', 'distance', 'azimuth', 'elevation', 'follow'];
 const DRIVE = ['left', 'right', 'omni', 'speed', 'steer'];
-const TASKS = ['missions', 'tips', 'cube', 'sample', 'lerobot'];
-const MISSION_KINDS = ['reach', 'push', 'drive'];
+const TASKS = ['missions', 'tips', 'cube', 'sample', 'aim', 'lerobot'];
+const MISSION_KINDS = ['reach', 'push', 'drive', 'aim'];
 const SOURCE = ['cad', 'authors', 'license', 'notice', 'joints'];
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 const isStr = (v) => typeof v === 'string' && v.length > 0;
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+
+/** Does the model run MuJoCo's dynamics? S1 models and S3 machines (kinematic: true) only move their joints. */
+export const hasPhysics = (meta) => meta.level !== 'S1' && !meta.kinematic;
 
 /** Every actuator a drive block names. */
 export const driveActuators = (dr) => [...(dr.left || []), ...(dr.right || []), ...((dr.steer && dr.steer.actuators) || []),
@@ -43,6 +46,8 @@ export function validateMeta(meta, folder) {
   else if (folder && meta.id !== folder) err.push(`id "${meta.id}" must equal the folder name "${folder}"`);
   if (meta.version !== CONTRACT_VERSION) err.push(`version must be ${CONTRACT_VERSION}`);
   if (!LEVELS.includes(meta.level)) err.push(`level must be one of ${LEVELS.join(', ')}`);
+  const physics = hasPhysics(meta);
+  if (meta.kinematic !== undefined && !(meta.kinematic === true && meta.level === 'S3')) err.push('kinematic: true, only at level S3 (S1 never has physics, S2 always)');
   text(meta.name, 'name');
   if (meta.page !== undefined && !(isStr(meta.page) && meta.page.startsWith('/'))) err.push('page: site-relative URL starting with /');
   if (meta.level === 'S3' && !meta.page) err.push('level S3 needs page (the dedicated task page)');
@@ -79,7 +84,7 @@ export function validateMeta(meta, folder) {
       else if (seen.has(j.name)) err.push(`${w}: duplicate joint "${j.name}"`); else seen.add(j.name);
       text(j.label, `${w}.label`);
       if (j.actuator !== undefined && !isStr(j.actuator)) err.push(`${w}.actuator: string`);
-      if ((meta.level === 'S2' || meta.level === 'S3') && !isStr(j.actuator)) err.push(`${w}: level ${meta.level} needs an actuator for every joint`);
+      if (physics && LEVELS.includes(meta.level) && !isStr(j.actuator)) err.push(`${w}: level ${meta.level} needs an actuator for every joint`);
       if (j.group !== undefined && !groups.has(j.group)) err.push(`${w}.group: "${j.group}" is not in groups`);
       if (j.grip !== undefined && typeof j.grip !== 'boolean') err.push(`${w}.grip: boolean`);
     });
@@ -89,7 +94,7 @@ export function validateMeta(meta, folder) {
     const t = meta.tip;
     if (!isObj(t) || !isStr(t.body) || !(Array.isArray(t.pos) && t.pos.length === 3 && t.pos.every(isNum))) err.push('tip: { body, pos: [x, y, z], label }');
     else { extra(t, ['body', 'pos', 'label'], 'tip'); text(t.label, 'tip.label'); }
-    if ((meta.joints || []).length > 3 || meta.tasks) err.push('tip: for machines with up to three axes; arms name theirs in tasks.tips');
+    if ((meta.joints || []).length > 3 || (meta.tasks && meta.tasks.tips)) err.push('tip: for machines with up to three axes; arms name theirs in tasks.tips');
   }
   if (meta.view !== undefined) {
     if (!isObj(meta.view)) err.push('view: object');
@@ -126,7 +131,7 @@ export function validateMeta(meta, folder) {
     if (!isObj(dr)) err.push('drive: object');
     else {
       extra(dr, DRIVE, 'drive');
-      if (meta.level === 'S1') err.push('drive needs physics (level S2 or S3)');
+      if (!physics) err.push('drive needs physics (level S2 or S3)');
       const vec2 = (v) => Array.isArray(v) && v.length === 2 && v.every(isNum);
       if (dr.omni !== undefined) {
         if (dr.left !== undefined || dr.right !== undefined || dr.steer !== undefined) err.push('drive: omni replaces left/right/steer');
@@ -152,14 +157,14 @@ export function validateMeta(meta, folder) {
       for (const a of driveActuators(dr)) if (panel.has(a)) err.push(`drive: actuator "${a}" is also a panel joint's actuator`);
     }
   }
-  if (meta.stand !== undefined && !(meta.stand === true && meta.level !== 'S1' && !meta.drive)) err.push('stand: true, only for legged models with physics (S2, S3)');
+  if (meta.stand !== undefined && !(meta.stand === true && physics && !meta.drive)) err.push('stand: true, only for legged models with physics (S2, S3)');
   if (meta.gait !== undefined) {
     const g = meta.gait, names = new Set((meta.joints || []).map((j) => j && j.name));
     if (!isObj(g)) err.push('gait: object');
     else {
       extra(g, ['freq', 'yaw', 'joints'], 'gait');
       if (g.yaw !== undefined && !(isObj(g.yaw) && Object.keys(g.yaw).length === 2 && [g.yaw.rate, g.yaw.k].every((v) => isNum(v) && v > 0))) err.push('gait.yaw: {rate, k}, both over 0');
-      if (meta.level === 'S1') err.push('gait needs physics (level S2 or S3)');
+      if (!physics) err.push('gait needs physics (level S2 or S3)');
       if (meta.drive) err.push('gait: a model has wheels (drive) or legs (gait), not both');
       if (!(isNum(g.freq) && g.freq > 0 && g.freq < 10)) err.push('gait.freq: 0–10 Hz');
       if (!Array.isArray(g.joints) || !g.joints.length) err.push('gait.joints: at least one');
@@ -196,7 +201,9 @@ export function validateMeta(meta, folder) {
         err.push(`tasks.missions: non-empty list of ${MISSION_KINDS.join(', ')}`);
       } else {
         if (t.missions.includes('drive') && !meta.drive && !meta.gait) err.push('tasks.missions: drive needs a drive or gait block');
-        if (t.missions.some((k) => k !== 'drive') && !(Array.isArray(t.tips) && t.tips.length)) err.push('tasks.tips: reach and push need at least one tip');
+        if (t.missions.some((k) => k === 'reach' || k === 'push') && !(Array.isArray(t.tips) && t.tips.length)) err.push('tasks.tips: reach and push need at least one tip');
+        if (t.missions.includes('aim') !== (t.aim !== undefined)) err.push('tasks.aim: the block and the mission go together');
+        if (!physics && t.missions.some((k) => k !== 'aim')) err.push('tasks.missions: without physics (kinematic) only aim');
       }
       if (t.tips !== undefined) {
         if (!Array.isArray(t.tips)) err.push('tasks.tips: array');
@@ -206,6 +213,25 @@ export function validateMeta(meta, folder) {
           if (!isStr(p.body)) err.push(`tasks.tips[${i}].body: body name`);
           if (!vec3(p.pos)) err.push(`tasks.tips[${i}].pos: [x, y, z] in m (body frame)`);
         });
+      }
+      if (t.aim !== undefined) {
+        const a = t.aim, joint = (n) => (meta.joints || []).some((j) => j && j.name === n);
+        if (!isObj(a)) err.push('tasks.aim: object');
+        else {
+          extra(a, ['name', 'goal', 'task', 'point', 'focus'], 'tasks.aim');
+          text(a.name, 'tasks.aim.name'); text(a.goal, 'tasks.aim.goal');
+          if (!isStr(a.task)) err.push('tasks.aim.task: English sentence for the dataset');
+          if (a.point === undefined && a.focus === undefined) err.push('tasks.aim: needs point or focus');
+          if (a.point !== undefined) {
+            if (!isObj(a.point) || !isStr(a.point.body) || !vec3(a.point.pos) || !(isNum(a.point.near) && a.point.near > 0) || !(a.point.look === undefined || a.point.look === true)) err.push('tasks.aim.point: { body, pos: [x, y, z], near > 0, look?: true } (m)');
+            else extra(a.point, ['body', 'pos', 'near', 'look'], 'tasks.aim.point');
+          }
+          if (a.focus !== undefined) {
+            const f = a.focus;
+            if (!isObj(f) || !isObj(f.joints) || !Object.keys(f.joints).length || !Object.entries(f.joints).every(([n, w]) => joint(n) && isNum(w) && w) || !(isNum(f.near) && f.near > 0)) err.push('tasks.aim.focus: { joints: {panel joint: weight}, near > 0 } (m)');
+            else extra(f, ['joints', 'near'], 'tasks.aim.focus');
+          }
+        }
       }
       if (t.sample !== undefined && t.sample !== 'physics') err.push('tasks.sample: "physics" or absent');
       if (t.cube !== undefined && !(isNum(t.cube) && t.cube >= 0.005 && t.cube <= 0.05)) err.push('tasks.cube: half size 0.005–0.05 m');
@@ -285,6 +311,8 @@ export function checkModel(meta, mj, m) {
     }
   }
   for (const t of (meta.tasks && meta.tasks.tips) || []) if (id('mjOBJ_BODY', t.body) < 0) err.push(`tasks.tips: body "${t.body}" is not in the MJCF`);
+  const aim = meta.tasks && meta.tasks.aim;
+  if (aim && aim.point && id('mjOBJ_BODY', aim.point.body) < 0) err.push(`tasks.aim.point: body "${aim.point.body}" is not in the MJCF`);
   if (meta.tip && id('mjOBJ_BODY', meta.tip.body) < 0) err.push(`tip: body "${meta.tip.body}" is not in the MJCF`);
   const face = meta.render && meta.render.face;
   if (face && id('mjOBJ_BODY', face.body) < 0) err.push(`render.face: body "${face.body}" is not in the MJCF`);

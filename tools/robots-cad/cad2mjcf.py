@@ -63,6 +63,11 @@ class RulesError(Exception):
     pass
 
 
+def has_physics(rules):
+    """S1 models and S3 machines (kinematic: true) only move their joints: they need no servos."""
+    return rules.get('level', 'S2') != 'S1' and not rules.get('kinematic')
+
+
 # ---------------------------------------------------------------- reading CAD
 
 class Shape:
@@ -1180,7 +1185,7 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
             raise RulesError(f'joint {j["name"]}: a steering joint needs a servo')
         if 'range' not in j and not (j.get('wheel') or j.get('passive')):     # wheels turn without end
             raise RulesError(f'joint {j["name"]}: needs a range')
-        if rules.get('level', 'S2') != 'S1' and not (j.get('servo') or j.get('passive') or j.get('follow') or j.get('wheel')):
+        if has_physics(rules) and not (j.get('servo') or j.get('passive') or j.get('follow') or j.get('wheel')):
             raise RulesError(f'joint {j["name"]}: at {rules.get("level", "S2")} a joint needs "servo", "wheel", "passive" or "follow"')
         if 'label' not in j and not (j.get('passive') or j.get('follow') or j.get('wheel') or j.get('steer')):
             raise RulesError(f'joint {j["name"]}: needs a label {{cs, en}}')
@@ -1374,7 +1379,10 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
         if j.get('grip'):
             e['grip'] = True
         mj.append(e)
-    meta = {'id': rid, 'version': 1, 'level': level, 'name': rules['name']}
+    meta = {'id': rid, 'version': 1, 'level': level}
+    if rules.get('kinematic'):
+        meta['kinematic'] = True            # S3 without physics: joints only move (sim/core/meta.js hasPhysics)
+    meta['name'] = rules['name']
     if rules.get('page'):
         meta['page'] = rules['page']
     meta.update({'model': 'robot.xml', 'files': files, 'keyframe': 'home', 'joints': mj})
@@ -1552,7 +1560,7 @@ def build_mjcf(rules, src, out, visual=False):
     mj = []
     for j in rules['joints']:
         e = {'name': j['name']}
-        if rules.get('level', 'S2') != 'S1' or j.get('actuator'):
+        if has_physics(rules) or j.get('actuator'):
             e['actuator'] = j.get('actuator', j['name'])
         e['label'] = j['label']
         for k in ('group', 'grip'):
@@ -1563,7 +1571,7 @@ def build_mjcf(rules, src, out, visual=False):
             'files': files, 'joints': mj}
     if rules.get('page'):
         meta['page'] = rules['page']
-    for k in ('groups', 'tip', 'view', 'render', 'gait', 'stand', 'tasks'):
+    for k in ('kinematic', 'groups', 'tip', 'view', 'render', 'gait', 'stand', 'tasks'):
         if rules.get(k):
             meta[k] = rules[k]
     if drawn:
