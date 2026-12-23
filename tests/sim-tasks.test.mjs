@@ -308,6 +308,9 @@ test('taskXml appends the cube to the worldbody and to every keyframe', () => {
   assert.match(out, /qpos="0 1 0.25 0 0.02 1 0 0 0"/);
   assert.match(out, /qpos="2 3 0.25 0 0.02 1 0 0 0"/);
   assert.ok(out.indexOf('task_cube') < out.indexOf('</worldbody>'));
+  assert.ok(!out.includes('<contact>'), 'no floor geom: no contact pair');
+  const floor = taskXml(xml.replace('<body name="a"/>', '<geom name="floor" type="plane"/><body name="a"/>'), { id: 't', tasks: { missions: ['push'] } });
+  assert.match(floor, /<\/worldbody>\s*<contact><pair geom1="floor" geom2="task_cube"/);
   assert.equal(taskXml(xml, { id: 't', tasks: { missions: ['reach'] } }), xml);
 });
 

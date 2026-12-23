@@ -19,6 +19,8 @@ export const MISSIONS = ['reach', 'push', 'drive'];
 export const CUBE = 'task_cube';
 const DEFAULT_CUBE = 0.015;
 const FLOOR_POINTS = 60;
+const SLIP = 0.4;          // cube on the floor: printed plastic on a table. At the default 1 a push above its middle tips the cube
+                           // instead of sliding it, it jams under the jaw, and a light base (LeKiwi) rolls away from it
 
 /** Mission names, goals and the English LeRobot task strings. */
 export const MISSION_TEXT = {
@@ -60,7 +62,9 @@ export function taskXml(xml, meta) {
   `;
   const at = xml.lastIndexOf('</worldbody>');
   if (at < 0) throw new Error('no </worldbody> in ' + meta.id);
-  const out = xml.slice(0, at) + body + xml.slice(at);
+  const slip = /<geom name="floor"/.test(xml) ? `
+  <contact><pair geom1="floor" geom2="${CUBE}" condim="4" friction="${SLIP} ${SLIP} 0.01 0.001 0.001"/></contact>` : '';
+  const out = xml.slice(0, at) + body + '</worldbody>' + slip + xml.slice(at + '</worldbody>'.length);
   return out.replace(/(<key\b[^>]*\bqpos=")([^"]*)(")/g, (_, a, q, b) => `${a}${q.trim()} 0.25 0 ${h} 1 0 0 0${b}`);
 }
 
