@@ -193,4 +193,14 @@ changes in area B's paths make that possible; B is finished and merged, agreed w
 - `sim/core/drive.js`: omni bases keep their heading while no turn is asked for; the correction is part of the recorded
   `theta.vel`. `tasks.js`: the cube slides on the floor with friction 0.4. Both change LeKiwi's recordings, the
   friction those of every robot with `push`.
-- bhl stays S2 (its gait is separate work); aira, otto, sawppy and spot have no model.
+- bhl walks in separate work (next entry); aira, otto, sawppy and spot have no model.
+
+## 2026-12-23 · bhl walks: the authors' trained policy
+
+- `sim/core/policy.js` (new, E): `meta.gait.policy`, a small network that sets the leg servos; same interface as `Gait`.
+  Build a walker with `walker(joints, meta, net)`, not `new Gait`; `mountModel` returns `net`. `Joints.control` runs
+  before every physics step.
+- `sim/core/joints.js`: "home" from a crouch lifts the feet 2 cm while the legs straighten (they dragged and bhl fell). duck too.
+- `bhl`: S3 with the drive mission, `policy.bin` + its MIT licence in `NOTICE.txt`; rules, schema and `targets.json` follow.
+- `tools/sim-gait/`: `policy.py` (ONNX -> weights), `policy-check.mjs`; `bhl.candidate.params.json` is gone.
+- See `docs/pipeline/sim-tasks.md`, "Политика".

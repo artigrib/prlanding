@@ -6,7 +6,7 @@ import { loadMujoco, mountModel, metaUrl, resetPose, fetchBytes } from './mujoco
 import { Joints } from './joints.js';
 import { Viewer } from './render.js';
 import { Drive } from './drive.js';
-import { Gait } from './gait.js';
+import { walker } from './policy.js';
 import { loadVisual } from './visual.js';
 export { hasWebGL } from './webgl.js';
 
@@ -40,19 +40,19 @@ export async function loadRobot(id, onProgress = () => {}, opts = {}) {
     import('three/addons/controls/OrbitControls.js'),
     loadMujoco({ onProgress: (f) => { prog.wasm = f; paint(); } })
   ]);
-  const { model, data } = await mountModel(mj, meta, url, { read: opts.reader ? opts.reader(meta, url) : fetchBytes, onProgress: (f) => { prog.files = f; paint(); } });
+  const { model, data, net } = await mountModel(mj, meta, url, { read: opts.reader ? opts.reader(meta, url) : fetchBytes, onProgress: (f) => { prog.files = f; paint(); } });
   const visual = await visualP;
   onProgress(1);
-  return { THREE, OrbitControls: OC.OrbitControls, mj, model, data, meta, visual };
+  return { THREE, OrbitControls: OC.OrbitControls, mj, model, data, meta, visual, net };
 }
 
 export class RobotSim {
   /** parts: loadRobot() result. opts: { canvas, onFrame(dt) (before the step), afterStep(dt), onContextLost, onContextRestored, onInteract } */
-  constructor({ THREE, OrbitControls, mj, model, data, meta, visual }, opts) {
+  constructor({ THREE, OrbitControls, mj, model, data, meta, visual, net }, opts) {
     Object.assign(this, { mj, m: model, d: data, meta, opts });
     this.joints = new Joints(mj, model, data, meta);
     // wheels (meta.drive) or legs (meta.gait): both take fwd / turn / strafe commands
-    this.drive = !this.joints.physics ? null : meta.gait ? new Gait(this.joints, meta.gait) : meta.drive ? new Drive(mj, model, data, meta.drive) : null;
+    this.drive = !this.joints.physics ? null : meta.gait ? walker(this.joints, meta, net) : meta.drive ? new Drive(mj, model, data, meta.drive) : null;
     this.view = new Viewer({ T: THREE, OrbitControls, canvas: opts.canvas, mj, model, data, meta, visual,
       onInteract: opts.onInteract, onContextLost: opts.onContextLost, onContextRestored: opts.onContextRestored });
     this.resets = 0;
