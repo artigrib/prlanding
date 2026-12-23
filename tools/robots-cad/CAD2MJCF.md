@@ -137,7 +137,8 @@ node tools/robots-cad/check-model.mjs sim/models/<id>
 
 FreeCAD: `{"file": "car/Chassis.FCStd", "object": "Body071"}` (объект из Document.xml, его BREP). Собранный
 одним файлом STL: `{"file": "car.stl", "split": true}` — каждая связная часть становится деталью `car/part_<n>`,
-точные дубликаты берутся один раз.
+точные дубликаты берутся один раз. То же для STEP, где весь робот — одна деталь (`otto-joints.json`): каждое тело
+становится `<файл>/part_<n>` в порядке файла.
 
 Источник URDF (пример — `so102-joints.json`): `"source": {"urdf": "simulation/urdf/robot.urdf", …}`,
 `"rename": {"link2_1": "upper_arm"}` переименовывает звенья, а `joints` дополняют суставы URDF по имени:

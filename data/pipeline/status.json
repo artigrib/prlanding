@@ -8,9 +8,9 @@
     "components": 28,
     "plan": 28,
     "guide": 1,
-    "sim_at_target": 24,
+    "sim_at_target": 28,
     "components_base_schema": 28,
-    "done": 24
+    "done": 28
   },
   "robots": [
     {
@@ -254,15 +254,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
-      "sim_target": "S2",
-      "sim_page": null,
+      "sim": "S3",
+      "sim_target": "S3",
+      "sim_page": "sim/robot/?id=otto",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -296,15 +296,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
-      "sim_target": "S2",
-      "sim_page": null,
+      "sim": "S3",
+      "sim_target": "S3",
+      "sim_page": "sim/robot/?id=spot",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -338,15 +338,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
-      "sim_target": "S2",
-      "sim_page": null,
+      "sim": "S3",
+      "sim_target": "S3",
+      "sim_page": "sim/robot/?id=sawppy",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {
@@ -506,15 +506,15 @@
         "cs": true,
         "en": true
       },
-      "sim": "S0",
-      "sim_target": "S2",
-      "sim_page": null,
+      "sim": "S3",
+      "sim_target": "S3",
+      "sim_page": "sim/robot/?id=aira",
       "guide": false,
       "device": false,
       "done": {
         "components": true,
         "plan": true,
-        "sim": false
+        "sim": true
       }
     },
     {

@@ -40,7 +40,8 @@ for (const id of IDS.filter((x) => metaOf(x).stand)) {
     const s = await setup(id), up = () => 1 - 2 * (s.d.qpos[4] ** 2 + s.d.qpos[5] ** 2);
     let low = 1;
     const by = (i, dir) => { for (let k = 0; k < 60; k++) { s.J.byHand(i); s.J.nudge(i, dir * 0.015); s.run(1 / 60, () => { low = Math.min(low, up()); }); } };
-    for (const i of s.J.list.map((j, k) => k).filter((k) => /knee|hip_pitch|shoulder_pitch|head_yaw/.test(s.J.list[k].name))) {
+    const knees = s.J.list.some((j) => /knee/.test(j.name));                 // otto has none: its hips and ankles are all there is
+    for (const i of s.J.list.map((j, k) => k).filter((k) => !knees || /knee|hip_pitch|shoulder_pitch|head_yaw/.test(s.J.list[k].name))) {
       by(i, i % 2 ? 1 : -1);
       s.J.goHome(); s.run(3.5, () => { low = Math.min(low, up()); });
       assert.ok(!s.J.stand, `${s.J.list[i].name}: off the stand`);
@@ -48,7 +49,7 @@ for (const id of IDS.filter((x) => metaOf(x).stand)) {
     }
     if (s.drive) {
       const x = s.pose().x;
-      by(s.J.list.findIndex((j) => /knee/.test(j.name)), 1); s.drive.set(1, 0); s.run(4, () => { low = Math.min(low, up()); });
+      by(s.J.list.findIndex((j) => (knees ? /knee/ : /ankle/).test(j.name)), 1); s.drive.set(1, 0); s.run(4, () => { low = Math.min(low, up()); });
       assert.ok(low > 0.9 && s.pose().x > x + 0.3, `walks off the stand: up ${low.toFixed(2)}`);
       s.drive.stop(); s.run(0.3); s.J.goHome(); s.run(4, () => { low = Math.min(low, up()); });
       assert.ok(low > 0.9 && !s.J.stand, `home right after walking: up ${low.toFixed(2)}`);

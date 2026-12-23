@@ -26,13 +26,13 @@ The age of the oldest check depends on today's date, so `assets/app.js` adds it 
 `PR_SIMS` (`data/catalogue/catalogue.js`) holds one entry per sim page, not per robot; `PR_SIM_HREF(r, color, lang)`
 builds the link for the kit page, the sticky bar, `app.js` and the block alike.
 
-Robots without a moving sim (AIRA, Otto, SpotMicro and Sawppy, CAD licences pending) show S0 with the 3D model note,
-stay out of the filter, and switch over by themselves once their model is merged.
+All 28 robots have a sim now. A new robot without one shows S0 with the 3D model note, stays out of the filter, and
+switches over by itself once its model is merged.
 
 ## Tests
 
 - `tests/kit-pipeline.test.mjs`: all 28 robots × cs/en have the block and it matches the computed status; `sim` and
   `simLevel` in `data.js` follow the status; every level has cs + en text.
-- `tests/smoke.mjs`: the block on SO-101 (arm, own S3 sim), SVRN (combat, arena), AIRA (arm, S0) and UC2 (lab, S1 in the
-  shared engine), including the age and the stale note in the browser; the catalogue filter.
+- `tests/smoke.mjs`: the block on SO-101 (arm, own S3 sim), SVRN (combat, arena), AIRA (arm) and UC2 (lab), both S3 in the
+  shared engine, including the age and the stale note in the browser; the catalogue filter.
 - `tests/smoke-en.mjs`: the English block on LeKiwi and the English filter label.

@@ -18,8 +18,8 @@
   "license": {
    "hw": "Apache-2.0",
    "sw": "Apache-2.0",
-   "status": "unverified",
-   "checked": "2026-12-18",
+   "status": "verified",
+   "checked": "2026-12-23",
    "sources": [
     "https://github.com/robertorobotics/Nextis-AIRA-3D"
    ]
@@ -304,16 +304,7 @@
    }
   }
  ],
- "notes": [
-  {
-   "id": "licence",
-   "level": "verify",
-   "title": "Licence not confirmed",
-   "title_cs": "Licence nepotvrzena",
-   "text": "Our catalogue lists Apache-2.0, but we have not confirmed it against the repository yet; check it before sharing modified parts.",
-   "text_cs": "Náš katalog uvádí Apache-2.0, ale s repozitářem jsme to zatím neověřili; před sdílením upravených dílů licenci zkontrolujte."
-  }
- ],
+ "notes": [],
  "components": [
   {
    "id": "aira.motor.j8009p",

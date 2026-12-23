@@ -47,7 +47,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S3"
     },
     "spot": {
       "card": true,
@@ -55,7 +55,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S3"
     },
     "sawppy": {
       "card": true,
@@ -63,7 +63,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S3"
     },
     "thor": {
       "card": true,
@@ -95,7 +95,7 @@
       "components": true,
       "plan": true,
       "guide": false,
-      "sim": "S0"
+      "sim": "S3"
     },
     "parol6": {
       "card": true,

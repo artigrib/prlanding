@@ -1,0 +1,414 @@
+{
+ "id": "otto",
+ "level": "S3",
+ "page": "/sim/tasks/?id=otto",
+ "name": {
+  "cs": "Otto DIY",
+  "en": "Otto DIY"
+ },
+ "source": {
+  "url": "https://github.com/makezonefablab/OttoDIY",
+  "commit": "34bdbaa",
+  "title": "Otto DIY (OTTO_V02_BOM_STP_STL/OTTO_v03.stp)",
+  "authors": "Camilo Parra Palacio, Otto DIY (www.ottodiy.com)",
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "modified": "2026-12-23",
+  "notice": [
+   "Otto DIY by www.ottodiy.com is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License",
+   "(the repository's README; the same licence is stated in https://github.com/OttoDIY/OttoDIYLib). The author names BoB the BiPed",
+   "and Zowi (https://github.com/bqlabs/zowi) as the robots Otto was inspired by."
+  ],
+  "files": [
+   {
+    "file": "OTTO_V02_BOM_STP_STL/OTTO_v03.stp",
+    "split": true
+   }
+  ],
+  "up": "z",
+  "units": "mm",
+  "changes": "the small pins and wires of the electronics left out; SG90 servo figures; masses of servos, batteries and boards are ours; the walking gait is ours, in the manner of the robot's own (hips turn, feet tilt)"
+ },
+ "drop": [
+  "part_(5|6|7|8|9|12|13|14|15|16|17|18|19|20|55|56|57|58|59|60|61|62)$"
+ ],
+ "materials": [
+  [
+   "part_(23|26|29|72)$",
+   "servo"
+  ],
+  [
+   "part_(2|10|21|22|30)$",
+   "pcb"
+  ],
+  [
+   "part_(3|4|27|28|11)$",
+   "metal"
+  ],
+  [
+   "part_(24|25)$",
+   "accent"
+  ]
+ ],
+ "default": "print",
+ "masses": [
+  [
+   "part_(23|26|29|72)$",
+   0.009
+  ],
+  [
+   "part_(24|25)$",
+   0.05
+  ],
+  [
+   "part_(2)$",
+   0.008
+  ],
+  [
+   "part_(30)$",
+   0.025
+  ]
+ ],
+ "links": [
+  {
+   "name": "left_foot",
+   "parts": [
+    "part_(70)$"
+   ]
+  },
+  {
+   "name": "right_foot",
+   "parts": [
+    "part_(69)$"
+   ]
+  },
+  {
+   "name": "left_leg",
+   "parts": [
+    "part_(54|29)$"
+   ]
+  },
+  {
+   "name": "right_leg",
+   "parts": [
+    "part_(71|72)$"
+   ]
+  },
+  {
+   "name": "body",
+   "parts": [
+    "."
+   ],
+   "faces": 8000
+  }
+ ],
+ "nocollide": [
+  "part_(69|70)$"
+ ],
+ "primitives": [
+  {
+   "name": "sole_left",
+   "link": "left_foot",
+   "type": "box",
+   "center": [
+    -78.5,
+    110.9,
+    2
+   ],
+   "size": [
+    60,
+    41,
+    4
+   ],
+   "material": "print",
+   "mass": 0,
+   "visual": false
+  },
+  {
+   "name": "sole_right",
+   "link": "right_foot",
+   "type": "box",
+   "center": [
+    -78.5,
+    39.1,
+    2
+   ],
+   "size": [
+    60,
+    41,
+    4
+   ],
+   "material": "print",
+   "mass": 0,
+   "visual": false
+  }
+ ],
+ "joints": [
+  {
+   "name": "left_hip",
+   "parent": "body",
+   "child": "left_leg",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "pos": [
+    -78.5,
+    99.8,
+    44
+   ],
+   "range": [
+    -60,
+    60
+   ],
+   "servo": {
+    "torque": 0.18,
+    "kp": 4,
+    "kv": 0.05,
+    "damping": 0.02,
+    "armature": 0.0008,
+    "frictionloss": 0.004
+   },
+   "label": {
+    "cs": "Levá noha: otočení",
+    "en": "Left leg turn"
+   },
+   "group": "left"
+  },
+  {
+   "name": "left_ankle",
+   "parent": "left_leg",
+   "child": "left_foot",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    -94,
+    99.8,
+    15.6
+   ],
+   "range": [
+    -45,
+    45
+   ],
+   "servo": {
+    "torque": 0.18,
+    "kp": 4,
+    "kv": 0.05,
+    "damping": 0.02,
+    "armature": 0.0008,
+    "frictionloss": 0.004
+   },
+   "label": {
+    "cs": "Levá chodidlo: náklon",
+    "en": "Left foot tilt"
+   },
+   "group": "left"
+  },
+  {
+   "name": "right_hip",
+   "parent": "body",
+   "child": "right_leg",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "pos": [
+    -78.5,
+    49.9,
+    44
+   ],
+   "range": [
+    -60,
+    60
+   ],
+   "servo": {
+    "torque": 0.18,
+    "kp": 4,
+    "kv": 0.05,
+    "damping": 0.02,
+    "armature": 0.0008,
+    "frictionloss": 0.004
+   },
+   "label": {
+    "cs": "Pravá noha: otočení",
+    "en": "Right leg turn"
+   },
+   "group": "right"
+  },
+  {
+   "name": "right_ankle",
+   "parent": "right_leg",
+   "child": "right_foot",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pos": [
+    -94,
+    49.9,
+    15.6
+   ],
+   "range": [
+    -45,
+    45
+   ],
+   "servo": {
+    "torque": 0.18,
+    "kp": 4,
+    "kv": 0.05,
+    "damping": 0.02,
+    "armature": 0.0008,
+    "frictionloss": 0.004
+   },
+   "label": {
+    "cs": "Pravá chodidlo: náklon",
+    "en": "Right foot tilt"
+   },
+   "group": "right"
+  }
+ ],
+ "groups": [
+  {
+   "id": "left",
+   "label": {
+    "cs": "Levá noha",
+    "en": "Left leg"
+   }
+  },
+  {
+   "id": "right",
+   "label": {
+    "cs": "Pravá noha",
+    "en": "Right leg"
+   }
+  }
+ ],
+ "view": {
+  "target": [
+   0,
+   0,
+   0.055
+  ],
+  "distance": 0.36,
+  "azimuth": 120,
+  "elevation": 16
+ },
+ "mesh": {
+  "faces": 1500,
+  "tol": 0.1,
+  "ang": 0.3
+ },
+ "timestep": 0.001,
+ "stand": true,
+ "free": {
+  "height": 0.001
+ },
+ "gait": {
+  "freq": 2.7121,
+  "yaw": {
+   "rate": 0.8024,
+   "k": 4.4497
+  },
+  "joints": [
+   {
+    "joint": "left_hip",
+    "base": 0,
+    "waves": [
+     {
+      "amp": 0.4942,
+      "phase": 0,
+      "wave": "sin",
+      "by": {
+       "fwd": 0.7055,
+       "turn": 0.1661
+      }
+     }
+    ]
+   },
+   {
+    "joint": "left_ankle",
+    "base": -0.0041,
+    "waves": [
+     {
+      "amp": 0.4172,
+      "phase": -0.8815,
+      "wave": "sin",
+      "by": "any"
+     },
+     {
+      "amp": -0.0419,
+      "phase": -0.8815,
+      "wave": "lift",
+      "by": "any"
+     }
+    ],
+    "fb": {
+     "roll": -0.3509,
+     "droll": 0.035
+    }
+   },
+   {
+    "joint": "right_hip",
+    "base": 0,
+    "waves": [
+     {
+      "amp": 0.4942,
+      "phase": 0,
+      "wave": "sin",
+      "by": {
+       "fwd": 0.7055,
+       "turn": -0.1661
+      }
+     }
+    ]
+   },
+   {
+    "joint": "right_ankle",
+    "base": 0.0041,
+    "waves": [
+     {
+      "amp": 0.4172,
+      "phase": -0.8815,
+      "wave": "sin",
+      "by": "any"
+     },
+     {
+      "amp": 0.0419,
+      "phase": 2.2601,
+      "wave": "lift",
+      "by": "any"
+     }
+    ],
+    "fb": {
+     "roll": -0.3509,
+     "droll": 0.035
+    }
+   }
+  ]
+ },
+ "tasks": {
+  "missions": [
+   "drive"
+  ],
+  "lerobot": {
+   "robot_type": "otto",
+   "joints": {
+    "left_hip": "left_hip",
+    "left_ankle": "left_ankle",
+    "right_hip": "right_hip",
+    "right_ankle": "right_ankle"
+   },
+   "base": {
+    "x": 0.11,
+    "y": 0,
+    "theta": 45
+   }
+  }
+ }
+}

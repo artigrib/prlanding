@@ -39,7 +39,7 @@ function rampTo(J, q, ms, sec = 2) {
 // wave 4, second group: the other arms with a model and the wheeled robots (docs/pipeline/sim-tasks.md lists who waits and why)
 const SECOND = ['aira', 'parol6', 'thor', 'orca', 'exomy', 'lizard', 'osr', 'rc128', 'sawppy', 'zcar2'];
 // third group: the hand (workspace from physics, its fingers are closed linkages) and the walking robots
-const THIRD = ['hand', 'sesame', 'duck', 'bhl', 'spot'];
+const THIRD = ['hand', 'sesame', 'duck', 'bhl', 'spot', 'otto'];
 // machines without physics (meta.kinematic): microscopes, a pump, a dispenser, a head
 const MACHINES = ['openflexure', 'poseidon', 'sidekick', 'stackchan', 'uc2'];
 test('wave 4 robots have tasks', () => {
@@ -129,7 +129,8 @@ for (const id of WITH_TASKS) {
       let ms = new Mission({ mj, m, d, meta, ws }, 'drive', 1).start(); const r = ms.root, q = m.jnt_qposadr[m.body_jntadr[r]];
       const p0 = Array.from(d.xpos.subarray(3 * r, 3 * r + 2));
       drive.set(1, 0); run(J, 1.5, (dt) => ms.update(dt)); drive.stop(); run(J, 0.5);
-      assert.ok(Math.hypot(d.xpos[3 * r] - p0[0], d.xpos[3 * r + 1] - p0[1]) > 0.1, 'forward command moves the base');
+      const far = Math.min(0.1, meta.tasks.lerobot.base.x);         // 1.5 s with the start in it; otto, 12 cm tall, makes 7 cm/s
+      assert.ok(Math.hypot(d.xpos[3 * r] - p0[0], d.xpos[3 * r + 1] - p0[1]) > far, 'forward command moves the base');
       ms = new Mission({ mj, m, d, meta, ws }, 'drive', 1).start();
       const order = [2, 0, 1];                                     // out of order: only the active ring counts
       d.qpos[q] = ms.targets[order[0]].pos[0]; d.qpos[q + 1] = ms.targets[order[0]].pos[1]; mj.mj_forward(m, d);
@@ -164,7 +165,8 @@ for (const id of WITH_TASKS) {
       assert.ok(last['observation.state'][k] > 50, 'gripper opened: ' + last['observation.state'][k]);
     }
     if (spec.base) {
-      const vx = last['observation.state'][spec.names.indexOf('x.vel')];
+      const xs = demo.episodes[0].frames.slice(-30).map((f) => f['observation.state'][spec.names.indexOf('x.vel')]);
+      const vx = xs.reduce((a, v) => a + v, 0) / xs.length;         // over a second: a walker's body surges within a step
       assert.ok(vx > 0.3 * spec.base.x && vx < 1.6 * spec.base.x, `measured forward speed ${vx} vs nominal ${spec.base.x}`);
       assert.equal(last.action[spec.names.indexOf('x.vel')], spec.base.x);
     }
@@ -306,7 +308,7 @@ test('sesame: the gait walks forward, back, sideways and turns, upright, and eas
   assert.ok(f.stance, 'the legs return to the stance');
 });
 
-for (const id of ['sesame', 'duck', 'bhl', 'spot']) {
+for (const id of ['sesame', 'duck', 'bhl', 'spot', 'otto']) {
   test(`${id}: walks straight and turns both ways alike`, async () => {
     const { mj, m, d, J, drive, free } = await loadTask(id), yaw = () => drive.yaw();
     const walk = (cmd, sec = 5) => {

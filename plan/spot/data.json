@@ -14,10 +14,11 @@
   "oss_vat_uplift": 0,
   "affiliate_links": false,
   "license": {
-   "hw": "CC-BY (per our catalogue)",
-   "status": "unverified",
-   "checked": "2026-12-18",
+   "hw": "CC-BY-3.0",
+   "status": "verified",
+   "checked": "2026-12-23",
    "sources": [
+    "https://github.com/Bananaweizen/SpotMicroAI/blob/d63371a416d5c670e4f822af2c23ddbfc56a1097/urdf/stl/LICENSE.txt",
     "https://www.thingiverse.com/thing:3445283"
    ]
   },
@@ -387,14 +388,6 @@
    "title_cs": "Napájení serv",
    "text": "MG996 servos are rated 4.8–7.2 V; a full 2S pack gives 8.4 V. Feed the servo rail through a regulator rated for the current of 12 servos, not through the LM2596 (that one is for the Pi).",
    "text_cs": "Serva MG996 jsou na 4,8–7,2 V; plně nabitá 2S dává 8,4 V. Napájejte serva přes regulátor dimenzovaný na proud 12 serv, ne přes LM2596 (ten je pro Pi)."
-  },
-  {
-   "id": "lic",
-   "level": "info",
-   "title": "Licence not confirmed",
-   "title_cs": "Licence neověřena",
-   "text": "We could not open the Thingiverse page to confirm its licence.",
-   "text_cs": "Stránku na Thingiverse se nám nepodařilo otevřít a licenci ověřit."
   }
  ],
  "safety": [
