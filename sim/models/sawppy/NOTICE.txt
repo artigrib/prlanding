@@ -1,0 +1,36 @@
+Sawppy simulation model (sim/models/sawppy/)
+
+Source: Curio, a Sawppy rover (curio_description) by Rhys Mainwaring; rover design by Roger Cheng
+        https://github.com/srmainwaring/curio @ baec5d6d82454d7f4859479c7d481657b1890d09
+Licence: BSD-3-Clause (https://opensource.org/license/bsd-3-clause)
+
+Copyright (c) 2019 Rhys Mainwaring (description, BSD-3-Clause, text in LICENSE).
+The link meshes are STL files from the CAD of Sawppy the Rover by Roger Cheng,
+https://github.com/Roger-random/Sawppy_Rover, MIT licence:
+MIT License
+
+Copyright (c) 2018 Roger Cheng
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Changes: converted from the authors' CAD (curio_description/urdf/curio.urdf.xacro) by tools/robots-cad/cad2mjcf.py
+with tools/robots-cad/sawppy-joints.json: tessellated, simplified (visual.glb: in full detail, for drawing), parts grouped into links with joints
+and actuators, masses and inertias estimated from volumes, recoloured, expanded with xacro; laser scanner left out; the rockers coupled left to right as by the rover's differential bar, which turns with them; the two turnbuckles (a Gazebo-only closed loop in the description) left out; masses are our estimates per part (about 5 kg in total); LX-16A servo figures from the maker's data sheet.
+Convex pieces for contact between the links added from visual.glb by tools/robots-cad/collide.py.
+Modified 2026-12-23 by printedrobotics.cz. This derivative is shared under the same licence, BSD-3-Clause.

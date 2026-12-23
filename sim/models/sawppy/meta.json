@@ -1,0 +1,92 @@
+{
+  "id": "sawppy",
+  "version": 1,
+  "level": "S3",
+  "name": {
+    "cs": "Sawppy",
+    "en": "Sawppy"
+  },
+  "page": "/sim/tasks/?id=sawppy",
+  "model": "robot.xml",
+  "files": {
+    "robot.xml": "robot.xml",
+    "meshes/base_link_print.msh": "meshes/base_link_print.msh",
+    "meshes/diff_brace_link_metal.msh": "meshes/diff_brace_link_metal.msh",
+    "meshes/left_rocker_link_metal.msh": "meshes/left_rocker_link_metal.msh",
+    "meshes/right_rocker_link_metal.msh": "meshes/right_rocker_link_metal.msh",
+    "meshes/front_left_corner_link_accent.msh": "meshes/front_left_corner_link_accent.msh",
+    "meshes/front_right_corner_link_accent.msh": "meshes/front_right_corner_link_accent.msh",
+    "meshes/front_left_wheel_link_rubber.msh": "meshes/front_left_wheel_link_rubber.msh",
+    "meshes/front_right_wheel_link_rubber.msh": "meshes/front_right_wheel_link_rubber.msh",
+    "meshes/left_bogie_link_metal.msh": "meshes/left_bogie_link_metal.msh",
+    "meshes/right_bogie_link_metal.msh": "meshes/right_bogie_link_metal.msh",
+    "meshes/mid_left_wheel_link_rubber.msh": "meshes/mid_left_wheel_link_rubber.msh",
+    "meshes/mid_right_wheel_link_rubber.msh": "meshes/mid_right_wheel_link_rubber.msh",
+    "meshes/back_left_corner_link_accent.msh": "meshes/back_left_corner_link_accent.msh",
+    "meshes/back_right_corner_link_accent.msh": "meshes/back_right_corner_link_accent.msh",
+    "meshes/back_left_wheel_link_rubber.msh": "meshes/back_left_wheel_link_rubber.msh",
+    "meshes/back_right_wheel_link_rubber.msh": "meshes/back_right_wheel_link_rubber.msh"
+  },
+  "keyframe": "home",
+  "joints": [],
+  "drive": {
+    "left": [
+      "wheel_front_left",
+      "wheel_mid_left",
+      "wheel_back_left"
+    ],
+    "right": [
+      "wheel_front_right",
+      "wheel_mid_right",
+      "wheel_back_right"
+    ],
+    "speed": 6.5,
+    "steer": {
+      "actuators": [
+        "steer_fl",
+        "steer_rl",
+        "steer_fr",
+        "steer_rr"
+      ],
+      "max": 0.785398
+    }
+  },
+  "view": {
+    "target": [
+      0,
+      0,
+      0.14
+    ],
+    "distance": 1.2,
+    "azimuth": 35,
+    "elevation": 20,
+    "follow": "base_link"
+  },
+  "render": {
+    "materials": {
+      "print": "#F2F2EE"
+    },
+    "visual": "visual.glb"
+  },
+  "tasks": {
+    "missions": [
+      "drive"
+    ],
+    "lerobot": {
+      "robot_type": "sawppy",
+      "joints": {},
+      "base": {
+        "x": 0.39,
+        "y": 0,
+        "theta": 29
+      }
+    }
+  },
+  "source": {
+    "cad": "https://github.com/srmainwaring/curio",
+    "authors": "Rhys Mainwaring; rover design by Roger Cheng",
+    "license": "BSD-3-Clause",
+    "notice": "NOTICE.txt",
+    "joints": "tools/robots-cad/sawppy-joints.json"
+  }
+}
