@@ -39,7 +39,7 @@ export function specFromMeta(meta, jointInfo) {
     return { joint, motor, unit: info.grip ? 'pct' : info.slide ? 'mm' : 'deg' };
   });
   const names = joints.map((j) => j.motor + '.pos').concat(lr.base ? BASE_NAMES : []);
-  return { id: meta.id, name: meta.name, robotType: lr.robot_type, names, joints, base: lr.base || null, page: meta.page || null, kinematic: !!meta.kinematic };
+  return { id: meta.id, name: meta.name, robotType: lr.robot_type, names, joints, base: lr.base || null, page: meta.page || null, kinematic: !!meta.kinematic, holds: !!(meta.drive && meta.drive.omni) };
 }
 
 /** Joint value (rad or m) -> LeRobot unit. lo/hi: the joint's range (for grippers). */
@@ -136,7 +136,7 @@ configs:
 # ${repoId || en + ' simulator demonstrations'}
 
 Teleoperated demonstrations of the **${en}** recorded in the browser simulator at [printedrobotics.cz](${url})
-(${spec.kinematic ? 'kinematics only: joints move at a capped speed, no motors, masses or contacts are simulated' : 'MuJoCo physics'}; the robot model is built from the authors' CAD, see the simulator page for its licence and authors).
+(${spec.kinematic ? 'kinematics only: joints move at a capped speed, no motors or masses are simulated, links only stop when they meet' : 'MuJoCo physics'}; the robot model is built from the authors' CAD, see the simulator page for its licence and authors).
 
 - **Source: simulation.** Not recorded on real hardware; no camera streams, joint positions only.
 - Format: [LeRobot](https://github.com/huggingface/lerobot) dataset ${CODEBASE_VERSION}, robot_type \`${spec.robotType}\`, ${FPS} fps,
@@ -144,7 +144,7 @@ Teleoperated demonstrations of the **${en}** recorded in the browser simulator a
 - \`observation.state\` and \`action\`: ${units}${spec.base ? ', `x.vel`, `y.vel` (m/s, robot frame) and `theta.vel` (deg/s) of the base' : ''}.
   ${spec.kinematic ? `LeRobot has no driver for this machine: \`${spec.robotType}\` and the joint names are ours, in mm and degrees of travel, not motor steps.` : `Names follow LeRobot's \`${spec.robotType}\`; the zero offsets of a calibrated real robot differ.`}
   \`action\` at a frame is the target applied from that frame to the next (LeRobot's order: state first, then the command).${spec.base ? `
-  The base action is the visitor's drive command scaled to the simulated base's top speed; the base state is the measured body velocity.` : ''}
+  The base action is the visitor's drive command scaled to the simulated base's top speed${spec.holds ? " (`theta.vel` includes the base's own heading hold)" : ''}; the base state is the measured body velocity.` : ''}
 - Tasks: ${tasks.map((t) => '"' + t + '"').join(', ')}.
 - Licence: ${license === 'cc-by-4.0' ? 'CC BY 4.0' : license}.
 

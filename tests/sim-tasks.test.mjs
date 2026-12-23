@@ -8,6 +8,7 @@ import { Joints } from '../sim/core/joints.js';
 import { Drive } from '../sim/core/drive.js';
 import { Gait } from '../sim/core/gait.js';
 import { mountModel, loadMujoco, resetPose, MODELS_DIR } from '../sim/core/mujoco.js';
+import { Axes } from '../sim/core/axes.js';
 import { taskXml, taskReader, workspace, Mission, Recorder, rootBody, MISSIONS, CUBE } from '../sim/core/tasks.js';
 import { buildDataset, specFromMeta, parseDemo, toUnit, BASE_NAMES } from '../sim/core/lerobot.js';
 import { metaOf, modelIds, read } from './sim-node.mjs';
@@ -38,8 +39,11 @@ function rampTo(J, q, ms, sec = 2) {
 const SECOND = ['parol6', 'thor', 'orca', 'exomy', 'lizard', 'osr', 'rc128', 'zcar2'];
 // third group: the hand (workspace from physics, its fingers are closed linkages) and the walking robots
 const THIRD = ['hand', 'sesame', 'duck'];
+// machines without physics (meta.kinematic): microscopes, a pump, a dispenser, a head
+const MACHINES = ['openflexure', 'poseidon', 'sidekick', 'stackchan', 'uc2'];
 test('wave 4 robots have tasks', () => {
-  for (const id of [...FIRST_ARMS, ...SECOND, ...THIRD]) assert.ok(WITH_TASKS.includes(id), id);
+  assert.deepEqual(modelIds().filter((id) => metaOf(id).kinematic).sort(), MACHINES);
+  for (const id of [...FIRST_ARMS, ...SECOND, ...THIRD, ...MACHINES]) assert.ok(WITH_TASKS.includes(id), id);
 });
 
 for (const id of WITH_TASKS) {
@@ -71,6 +75,15 @@ for (const id of WITH_TASKS) {
         const a = new Mission({ mj, m, d, meta, ws }, kind, seed).start(), b = new Mission({ mj, m, d, meta, ws }, kind, seed).start();
         assert.deepEqual(a.targets.map((t) => t.pos), b.targets.map((t) => t.pos), `${kind} ${seed}: same seed, same targets`);
         assert.equal(a.targets.length, kind === 'push' ? 1 : 3, `${kind} ${seed}: target count`);
+      }
+    }
+    if (meta.tasks.missions.includes('aim')) {
+      for (let seed = 1; seed <= 20; seed++) {
+        resetPose(mj, m, d, meta); J.resetTargets();
+        const ms = new Mission({ mj, m, d, meta, ws }, 'aim', seed).start();
+        assert.equal(ms.targets.length, 3, `aim seed ${seed}: three targets`);
+        assert.ok(!ms.aim.off(ms.targets[0]).on, `aim seed ${seed}: the start pose is not a solution`);
+        for (const [i, t] of ms.targets.entries()) { rampTo(J, t.q, ms, 0.5); run(J, 3, (dt) => { if (ms.k === i) ms.update(dt); }); assert.equal(ms.k, i + 1, `aim seed ${seed}: target ${i + 1}`); }
       }
     }
     if (meta.tasks.missions.includes('reach')) {
@@ -164,6 +177,7 @@ for (const id of WITH_TASKS) {
     assert.deepEqual(info.features.action.names, spec.names);
     assert.deepEqual(info.features['observation.state'].shape, [spec.names.length]);
     assert.ok(files['data/chunk-000/episode_000001.parquet'] instanceof Uint8Array);
+    assert.equal(/MuJoCo physics/.test(files['README.md']), !meta.kinematic, 'the dataset card claims physics only where there is some');
     const st = JSON.parse(files['meta/stats.json']);
     assert.equal(st.action.mean.length, spec.names.length);
     assert.match(files['README.md'], new RegExp('robot_type `' + spec.robotType + '`'));
@@ -204,6 +218,49 @@ test('tasks contract: errors are reported', () => {
   const car = metaOf('zcar2');
   assert.deepEqual(validateMeta(car, 'zcar2'), []);
   assert.ok(validateMeta({ ...car, tasks: { ...car.tasks, lerobot: { ...car.tasks.lerobot, base: { ...car.tasks.lerobot.base, forward: [0, 0] } } } }, 'zcar2').some((e) => /forward/.test(e)));
+});
+
+for (const id of MACHINES) {
+  test(`${id}: a round is won with the keys alone, and the recording follows the machine`, async () => {
+    const { mj, m, d, J, meta, ws, free } = await loadTask(id), A = new Axes(mj, m, d, J, meta), h = { f: [0, 1], r: [1, 0] };
+    const ms = new Mission({ mj, m, d, meta, ws }, 'aim', 5).start(), rec = new Recorder({ mj, m, d, joints: J, drive: null }, meta), DT = 1 / 60;
+    const left = () => { const o = ms.aim.off(ms.targets[ms.k]); return (o.place || 0) + Math.abs(o.focus || 0); };
+    const keys = ['x', 'y', 'z'].flatMap((k) => [1, -1, 0.3, -0.3].map((v) => ({ x: 0, y: 0, z: 0, [k]: v })));   // 0.3: with Shift
+    assert.ok(!J.physics);
+    rec.start(ms);
+    let t = 0;
+    while (!ms.done && t < 40) {                          // a visitor who presses whatever brings the point closer
+      const q = Float64Array.from(d.qpos), at = J.targets.slice(), clock = d.time; let best = null, now = left();
+      for (const a of keys) { A.keys(a, h, DT); J.step(DT); const e = left(); if (e < now - 1e-9) { now = e; best = a; } d.qpos.set(q); J.targets = at.slice(); J.stuck.clear(); }
+      d.time = clock; mj.mj_forward(m, d);
+      if (best) A.keys(best, h, DT);
+      J.step(DT); rec.tick(); ms.update(DT); t += DT;
+    }
+    assert.ok(ms.done, `${ms.k} of 3 in ${t.toFixed(0)} s`);
+    const demo = rec.stop(true), F = demo.episodes[0].frames;
+    assert.equal(demo.episodes[0].task, meta.tasks.aim.task);
+    assert.ok(Math.abs(F.length / 30 - t) < 0.2, `${F.length} frames of ${t.toFixed(1)} s`);
+    rec.spec.joints.forEach((j, k) => {
+      const v = F.map((f) => f['observation.state'][k]), i = J.index(j.joint);
+      assert.equal(j.unit, J.list[i].slide ? 'mm' : 'deg');
+      assert.ok(Math.abs(v.at(-1) - toUnit(j.unit, J.q(i))) < 0.02 * toUnit(j.unit, J.list[i].hi - J.list[i].lo), `${j.motor}: the last row is where the machine is`);
+    });
+    A.dispose(); free();
+  });
+}
+
+test('kinematic machines: contract errors are reported', () => {
+  const base = metaOf('openflexure'), v = (patch) => validateMeta({ ...base, ...patch }, 'openflexure'), aim = (patch) => v({ tasks: { ...base.tasks, aim: { ...base.tasks.aim, ...patch } } });
+  assert.deepEqual(v({}), []);
+  assert.ok(v({ kinematic: undefined }).some((e) => /needs an actuator/.test(e)), 'without the flag S3 means physics');
+  assert.ok(v({ kinematic: true, level: 'S2' }).some((e) => /only at level S3/.test(e)));
+  assert.ok(v({ drive: metaOf('exomy').drive }).some((e) => /drive needs physics/.test(e)));
+  assert.ok(v({ stand: true }).some((e) => /stand/.test(e)));
+  assert.ok(v({ tasks: { ...base.tasks, missions: ['aim', 'reach'], tips: [{ body: 'stage', pos: [0, 0, 0] }] } }).some((e) => /only aim/.test(e)));
+  assert.ok(v({ tasks: { ...base.tasks, aim: undefined } }).some((e) => /go together/.test(e)));
+  assert.ok(aim({ point: undefined, focus: undefined }).some((e) => /point or focus/.test(e)));
+  assert.ok(aim({ point: { body: 'stage', pos: [0, 0, 0] } }).some((e) => /aim.point/.test(e)));
+  assert.ok(aim({ focus: { joints: { nope: 1 }, near: 0.1 } }).some((e) => /aim.focus/.test(e)));
 });
 
 test('gait contract: errors are reported', () => {
@@ -318,7 +375,7 @@ test('LeRobot units: degrees, gripper percent of the range, millimetres', () => 
   assert.equal(toUnit('deg', Math.PI / 2), 90);
   assert.equal(toUnit('pct', 0.5, 0, 2), 25);
   assert.equal(toUnit('mm', 0.0415), 41.5);
-  assert.deepEqual(MISSIONS, ['reach', 'push', 'drive']);
+  assert.deepEqual(MISSIONS, ['reach', 'push', 'drive', 'aim']);
   const spec = specFromMeta(metaOf('xle'));
   assert.equal(spec.robotType, 'xlerobot');
   assert.equal(spec.names[0], 'left_arm_shoulder_pan.pos');

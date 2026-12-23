@@ -94,7 +94,7 @@ export class Aim {
       if (far(prev, t) < need || out.some((x) => x.p && Math.hypot(...x.p.map((v, k) => v - t.p[k])) < 0.4 * need * ws.reach)) continue;
       if (this.clear(prev.q || null, t.q)) out.push(t);
     }
-    const mark = this.body >= 0 ? Math.max(this.aim.point.near, Math.min(0.005, 0.15 * ws.reach)) : 0;
+    const mark = this.body >= 0 ? this.aim.point.near : 0;      // drawn as big as it counts
     return out.map((t) => ({ pos: t.p, f: t.f, q: t.q, r: mark, shape: t.p ? 'ball' : 'none' }));
   }
 }

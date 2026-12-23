@@ -72,7 +72,8 @@ test('S1 kinematics: no physics, joints move at a capped speed and stop at the l
   assert.ok(Math.abs(J.q(i) - 0.15) < 1e-9, `one step moves 1.5 rad/s * 0.1 s, got ${J.q(i)}`);
   for (let k = 0; k < 60; k++) J.step(1 / 60);
   assert.equal(J.q(i), 1.0);
-  assert.equal(data.time, t0, 'kinematics never steps physics');
+  assert.ok(Math.abs(data.time - t0 - 1.1) < 1e-6, 'the clock runs, the recorder needs it: ' + data.time);
+  assert.ok(data.qvel.every((v) => v === 0), 'kinematics never steps physics');
   assert.equal(J.set(i, 99), J.list[i].hi, 'targets are clamped to the range');
   // gravity does nothing at S1: the lift joint holds its pose with the arm stretched out
   const lift = J.index('shoulder_lift'); J.set(lift, 1.2);

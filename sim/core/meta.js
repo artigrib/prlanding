@@ -313,6 +313,7 @@ export function checkModel(meta, mj, m) {
   for (const t of (meta.tasks && meta.tasks.tips) || []) if (id('mjOBJ_BODY', t.body) < 0) err.push(`tasks.tips: body "${t.body}" is not in the MJCF`);
   const aim = meta.tasks && meta.tasks.aim;
   if (aim && aim.point && id('mjOBJ_BODY', aim.point.body) < 0) err.push(`tasks.aim.point: body "${aim.point.body}" is not in the MJCF`);
+  for (const n of Object.keys((aim && aim.focus && aim.focus.joints) || {})) { const ji = id('mjOBJ_JOINT', n); if (ji >= 0 && m.jnt_type[ji] !== SLIDE) err.push(`tasks.aim.focus: joint "${n}" must be a slide`); }
   if (meta.tip && id('mjOBJ_BODY', meta.tip.body) < 0) err.push(`tip: body "${meta.tip.body}" is not in the MJCF`);
   const face = meta.render && meta.render.face;
   if (face && id('mjOBJ_BODY', face.body) < 0) err.push(`render.face: body "${face.body}" is not in the MJCF`);

@@ -8,9 +8,10 @@ import { Mission, workspace, taskReader } from '../sim/core/tasks.js';
 import { Joints } from '../sim/core/joints.js';
 import { ArmIK } from '../sim/core/ik.js';
 import { Input } from '../sim/core/input.js';
+import { hasPhysics } from '../sim/core/meta.js';
 import { modesOf, modeFor, keyCode, asMove, heading, FISTS } from '../sim/core/scheme.js';
 
-const canDrive = (m) => m.level !== 'S1' && !!(m.drive || m.gait);
+const canDrive = (m) => hasPhysics(m) && !!(m.drive || m.gait);
 
 test('every model has a mode, and every mission finds one that can do it', () => {
   for (const id of modelIds()) {

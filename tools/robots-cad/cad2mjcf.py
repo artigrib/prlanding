@@ -1185,6 +1185,8 @@ def build(rules, parts, out, presets=None, inertials=None, visual=None):
             raise RulesError(f'joint {j["name"]}: a steering joint needs a servo')
         if 'range' not in j and not (j.get('wheel') or j.get('passive')):     # wheels turn without end
             raise RulesError(f'joint {j["name"]}: needs a range')
+        if rules.get('kinematic') and rules.get('level') != 'S3':
+            raise RulesError('kinematic: only at level S3')
         if has_physics(rules) and not (j.get('servo') or j.get('passive') or j.get('follow') or j.get('wheel')):
             raise RulesError(f'joint {j["name"]}: at {rules.get("level", "S2")} a joint needs "servo", "wheel", "passive" or "follow"')
         if 'label' not in j and not (j.get('passive') or j.get('follow') or j.get('wheel') or j.get('steer')):
