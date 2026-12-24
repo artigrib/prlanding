@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { simStatus } from './pipeline.mjs';
+import { loadRobot, loadLibrary, robotIds } from './check-components.mjs';
+import { buildPlan } from '../assets/plan/plan-core.mjs';
 
 const ROBOTS_DIR = 'data/robots', ORDER = '_order.json';
 const MOD_CS = 'data/catalogue/catalogue.js', MOD_EN = 'data/catalogue/catalogue.en.js';
@@ -146,10 +148,13 @@ export function generateData(root = '.') {
     if (!r.sim && s.page && s.page.startsWith('sim/robot/')) o.sim = 'robot';
     return o;
   };
+  // price = the landed total (EUR, [low, high]) of the plan's default configuration, the number the plan page opens with
+  const lib = loadLibrary(root), mapped = new Set(robotIds(root));
+  const withPrice = r => mapped.has(r.id) ? { ...r, price: buildPlan(loadRobot(r.id, root, lib)).totals.landed_eur } : r;
   const list = rs => rs.map(r => '  ' + js(czech(r))).join(',\n');
   const map = rs => rs.filter(r => r.en && Object.keys(r.en).length).map(r => '    ' + jsKey(r.id) + ': ' + js(r.en)).join(',\n');
   const cs = HEADER.replace('%MOD%', MOD_CS) + fill(rd(MOD_CS), MOD_CS, {
-    robots: `window.PR_ROBOTS = [\n${list(robots.map(withSim))}\n];`,
+    robots: `window.PR_ROBOTS = [\n${list(robots.map(withSim).map(withPrice))}\n];`,
     showcase: `window.PR_SHOWCASE = [\n${list(showcase)}\n];`
   });
   const en = HEADER.replace('%MOD%', MOD_EN) + fill(rd(MOD_EN), MOD_EN, {

@@ -221,11 +221,11 @@
       'Záznam ze simulace v prohlížeči': 'Recorded in the browser simulation',
       'Tři kroky k vlastní ruce': 'Three steps to your own arm',
       'Simulace je zdarma. Platíte až za díly.': 'The simulation is free. You only pay for parts.',
-      'Ruku řídíte myší nebo prstem a projdete deset misí, od přenesení kostky po laboratoř.': 'Steer the arm with a mouse or a finger and play ten missions, from moving a cube to a lab.',
+      'Ruku řídíte myší nebo prstem a projdete třináct misí, od přenesení kostky po třídění odpadu.': 'Steer the arm with a mouse or a finger and play thirteen missions, from moving a cube to sorting waste.',
       'Plán ukáže, co koupit, u kterého dodavatele a za kolik. U každé ceny je datum ověření.': 'The plan shows what to buy, from which supplier and for how much. Every price carries the date it was checked.',
       'Návod vás provede krok za krokem. Serva si nastavíte nanečisto, ještě než díly dorazí.': 'The guide takes you step by step. You can rehearse the servo setup before the parts arrive.',
       'Předměty: NVIDIA SimReady a Google Scanned Objects (CC BY 4.0).': 'Objects: NVIDIA SimReady and Google Scanned Objects (CC BY 4.0).',
-      'Deset misí, 59 skutečných předmětů': 'Ten missions, 59 real objects',
+      'Třináct misí, 59 skutečných předmětů': 'Thirteen missions, 59 real objects',
       'Jídlo, nádobí, nářadí i laboratorní sklo s hmotností a třením. Pohyb nahrajete a ruka ho zopakuje, jako při učení skutečné SO-101.': 'Food, dishes, tools and lab glassware with mass and friction. Record a motion and the arm repeats it, just like teaching a real SO-101.',
       'Odhad pro pár rukou. Kliknutím otevřete etapu v návodu.': 'Estimate for a pair of arms. Click a stage to open it in the guide.',
       /* home v2 (index.html) */
@@ -310,7 +310,8 @@
     patterns: [
       [/^Vítejte zpět: (\d+) \/ 5 misí, (\d+) ★\.$/, 'Welcome back: $1 / 5 missions, $2 ★.'], [/^Pokračovat misí (\d+)$/, 'Continue with mission $1'],
       [/^Přicházíte ze simulace: (\d+) (?:mise|misí), (\d+) ★\.$/, function (m, n, s) { return 'You’re coming from the simulator: ' + n + (n === '1' ? ' mission' : ' missions') + ', ' + s + ' ★.'; }],
-      [/^(\d+) (sada|sady|sad)$/, function (m, n) { return n + (n === '1' ? ' kit' : ' kits'); }],
+      [/^(\d+) (projekt|projekty|projektů)$/, function (m, n) { return n + (n === '1' ? ' project' : ' projects'); }],
+      [/^Díly ([\d –]+) €( s dopravou)?$/, function (m, n, ship) { return 'Parts €' + n.replace(/ /g, ',') + (ship ? ' with shipping' : ''); }],
       [/^(\d+) položek$/, '$1 items'],
       [/^Projekt kusovník nezveřejňuje; seznam jsme sestavili z CAD sestavy a dokumentace projektu(?: \((.+)\))?\. Počty ověřte v CAD\.$/, function (m, d) { return 'The project publishes no bill of materials; we compiled this list from its CAD assembly and documentation' + (d ? ' (' + d + ')' : '') + '. Check the quantities in the CAD.'; }],
       [/^hotové sady od (\d+) € za pár$/, 'ready-made kits from €$1 for a pair'],

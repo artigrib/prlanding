@@ -1604,7 +1604,7 @@
    "group": "SO-101",
    "short": "5 V",
    "role": "Leader (and 7.4 V follower)",
-   "role_cs": "Napájení leaderu (7,4V serva)"
+   "role_cs": "Napájení leaderu a 7,4V followeru"
   },
   {
    "id": "so101.usb_c",

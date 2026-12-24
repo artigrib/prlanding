@@ -317,13 +317,14 @@ function pipelineBlock(r, L, root, simHref) {
     const cfg = Object.keys(PLAN[r.id].configs || {}).length > 1 ? (en ? p.config.name : p.config.name_cs || p.config.name) : '';
     planDd = `<b>${price}</b> ${T.ship}${cfg ? ' · ' + esc(cfg) : ''} · ${p.print === 'self' ? T.self : T.service} · <a href="${root}plan/${r.id}/" data-pipe="plan">${T.openPlan} <span aria-hidden="true">→</span></a>`;
   }
-  const c = st.component_map;
+  // dates of the prices the default plan uses, the ones the plan page shows (st.component_map also counts unused sources)
+  const c = st.component_map, checked = PLAN[r.id] ? buildPlan(PLAN[r.id]).checked : null;
   let freshDd = esc(T.noDate), freshAttr = '';
-  if (c && c.oldest_checked) {
+  if (c && checked && checked.oldest) {
     const day = iso => `<time datetime="${iso}">${czDay(iso)}</time>`;
-    const span = c.oldest_checked === c.newest_checked ? day(c.oldest_checked) : `${day(c.oldest_checked)} – ${day(c.newest_checked)}`;
-    freshDd = `<b>${span}</b><span class="pipe-age" data-checked="${c.oldest_checked}"></span><br><span class="muted">${esc(T.rows(c.verified_rows, c.buyable_rows))}.</span><span class="pipe-stale" hidden><br>${esc(T.stale)}</span>`;
-    freshAttr = ` data-checked="${c.oldest_checked}"`;
+    const span = checked.oldest === checked.newest ? day(checked.oldest) : `${day(checked.oldest)} – ${day(checked.newest)}`;
+    freshDd = `<b>${span}</b><span class="pipe-age" data-checked="${checked.oldest}"></span><br><span class="muted">${esc(T.rows(c.verified_rows, c.buyable_rows))}.</span><span class="pipe-stale" hidden><br>${esc(T.stale)}</span>`;
+    freshAttr = ` data-checked="${checked.oldest}"`;
   }
   return `<section class="pipe" id="pipeline" data-testid="kit-pipeline" data-sim="${esc(lvl)}" data-stale-days="${PIPE_STALE}" aria-labelledby="pipe-h">
 <h2 class="mono pipe-h" id="pipe-h">${T.h}</h2>
@@ -423,7 +424,7 @@ function kitPage(r0, L) {
     .replace(/href="kviz\.html"/g, `href="${root}kviz.html"`)
     .replace('<body data-page="product"', `<body data-page="product" data-robot="${r.id}" data-root="${root}"`)
     // server-rendered name so the page reads right before scripts run
-    .replace('<h1 class="p-name" id="p-name"></h1>', `<h1 class="p-name" id="p-name">${esc(r.name)}</h1>`)
+    .replace('<h1 class="p-name" id="p-name"></h1>', `<h1 class="p-name" id="p-name">${esc(r.name)}</h1>${r.price ? `\n<p class="parts-price" id="p-price">${D.PR_PRICE(r, true)}</p>` : ''}`)
     .replace('<dl class="a4 specs" id="specs"></dl>', `<dl class="a4 specs" id="specs">${prerender.specs}</dl>`)
     .replace('<div class="faq" id="faq-list"></div>', `<div class="faq" id="faq-list">${faq.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>`)
     .replace('<ol class="box" id="box"></ol>', `<ol class="box" id="box">${prerender.box}</ol>`)
@@ -462,6 +463,7 @@ function kitPage(r0, L) {
     .replace('<span id="p-credit"></span>', `<span id="p-credit">${esc(r.credit || (r.render ? 'Vizualizace z CAD projektu' : ''))}</span>`)
     .replace('<p class="ink2" style="margin:6px 0 0;font-size:17px;line-height:1.5" id="p-lead"></p>', `<p class="ink2" style="margin:6px 0 0;font-size:17px;line-height:1.5" id="p-lead">${esc(r.lead)}</p>`);
   if (r.preparing) {
+    html = html.replace('<div class="muted" style="font-size:17px">Postavte si</div>', '<div class="muted" style="font-size:17px">Připravujeme</div>');   // the same status as the catalogue card
     // still checking licence/BOM with the authors: availability alert instead of the parts list (app.js applies the same state)
     html = html
       .replace('<span>Nic neprodáváme · díly koupíte přímo u dodavatelů</span>', '<span>Připravujeme · ověřujeme licenci s autory</span>')
@@ -520,6 +522,11 @@ function heroFacts(L) {
 // home: "pick a robot" cards — robots that already have a simulation on the site, each card opens its sim.
 // Which sims exist comes from the files: sim/models/index.json (shared engine /sim/robot/?id=), the arena robots
 // (sim: 'arena' in data.js), the SO-101 sim and the showcases (PR_SHOWCASE). HOME_PICKS is only the order on the home page.
+// mission count from the simulator's own order list, so the card cannot fall behind it
+const SO101_MISSIONS = (() => {
+  const s = read('sim/so101/app.js'), ids = n => (new RegExp(`const ${n} = \\[([^\\]]*)\\]`).exec(s)[1].match(/'\w+'/g) || []);
+  return ['MISSION_ORDER', 'OBJECT_MISSIONS', 'CONVEYOR_MISSIONS', 'MOBILE_MISSIONS'].reduce((n, k) => n + ids(k).length, 0);
+})();
 const HOME_PICKS = ['so101', 'lekiwi', 'duck', 'origin', 'svrn', 'bhl', 'hand', 'exomy'];
 const SIM_MODELS = JSON.parse(read('sim/models/index.json')).models;
 // r.sim is set from the pipeline status (tools/catalogue.mjs); the count matches the catalogue's "Se simulací" filter
@@ -534,10 +541,10 @@ function simCards(L) {
     if (!show && !SIM_IDS.has(id)) throw new Error(`HOME_PICKS: ${id} has no simulation`);
     const meta = SIM_MODELS.includes(id) ? JSON.parse(read(`sim/models/${id}/meta.json`)) : null;
     const href = id === 'so101' ? 'sim/so101/' : r.sim === 'arena' ? `sim/arena/?robot=${id}` : show ? `sim/${r.sim}/` : `sim/robot/?id=${id}`;
-    const tag = id === 'so101' ? (en ? '10 missions' : '10 misí')
+    const tag = id === 'so101' ? (en ? `${SO101_MISSIONS} missions` : `${SO101_MISSIONS} misí`)
       : r.sim === 'arena' ? (en ? 'Arena match' : 'Zápas v aréně')
       : show ? (en ? 'Walks on its own' : 'Chodí sám')
-      : meta && meta.drive ? (en ? 'You drive it' : 'Řídíte ho')
+      : meta && (meta.drive || meta.gait) ? (en ? 'You drive it' : 'Řídíte ho')
       : (en ? 'Move its joints' : 'Hýbete klouby');
     const img = show ? `img/${id}_poster.jpg` : `img/${id}_white.jpg`;
     return `<li><a class="hx-card" href="${href}" data-cta="pick-${id}"><span class="hx-card-img"><img src="${img}"${show ? '' : thumbSet(id, '', '(max-width:860px) 50vw, 25vw')} width="1200" height="900" alt="" loading="lazy" decoding="async"></span>` +
@@ -754,7 +761,7 @@ function catalogBlock(L) {
   const D = W[L], kit = id => (L === 'en' ? `en/kit/${id}/` : `sada/${id}/`);
   const html = D.PR_ROBOTS.map((r, i) => `<a class="card" href="{root}${kit(r.id)}"><div class="tile"><span class="tag${r.preparing ? ' tag-p' : ''}">${r.preparing ? 'Připravujeme' : 'Postavte si'}</span><img src="{root}img/${r.id}_white.jpg"${thumbSet(r.id, '{root}', '(max-width:860px) 50vw, 33vw')} alt="${esc(r.alt)}" loading="lazy" width="1200" height="900"></div>` +
     `<span class="card-meta"><span class="mono" style="color:var(--ink)">${no(i)}</span><span class="mono">${esc(r.preparing ? 'Připravujeme' : r.level)}</span></span>` +
-    `<span><h3>${esc(r.name)}</h3><span class="type">${esc(r.type)}</span></span><span class="spec1">${r.card.map(x => esc(x[1])).join(' · ')}</span>` +
+    `<span><h3>${esc(r.name)}</h3><span class="type">${esc(r.type)}</span>${r.price ? `<span class="parts-price">${D.PR_PRICE(r)}</span>` : ''}</span><span class="spec1">${r.card.map(x => esc(x[1])).join(' · ')}</span>` +
     `<p class="desc">${esc(r.short)}</p><span class="go">Detail projektu <span aria-hidden="true">→</span></span></a>`).join('\n') + '\n' +
     D.PR_SHOWCASE.map(r => showCard(r, L).replace('href="sim/', L === 'en' && r.sim === 'origin' ? 'href="{root}en/sim/' : 'href="{root}sim/').replace('src="img/', 'src="{root}img/')).join('\n');
   const block = `<div class="filters" id="filters" role="group" aria-label="Filtr podle typu"></div>\n<p class="mono count" id="count" aria-live="polite"></p>\n<div class="cards" id="cards">\n${html}\n</div>`;
@@ -780,7 +787,7 @@ function contentPage(c, L) {
   if (faqBlock && faq.length < 2) throw new Error(page + ': FAQ block without questions');
   const img = SITE + meta.image;
   const org = { '@type': 'Organization', name: 'printedrobotics.cz', url: SITE };
-  const crumbs = [[en ? 'Home' : 'Úvod', home], ...(meta.crumb || []).map(([n, id]) => [n, CONTENT.find(x => x.id === id)[L]]), [meta.h || meta.ogTitle, page]];
+  const crumbs = [[en ? 'Home' : 'Úvod', home], ...(meta.crumb || []).map(([n, id]) => [n, CONTENT.find(x => x.id === id)[L]]), ...(meta.robot ? [[W[L].PR_ROBOTS.find(x => x.id === meta.robot).name, PATH.kit(L, meta.robot)]] : []), [meta.crumbName || meta.h || meta.ogTitle, page]];
   const lds = [
     meta.article
       ? { '@context': 'https://schema.org', '@type': 'Article', headline: meta.ogTitle, description: meta.description, inLanguage: L, url, mainEntityOfPage: url, image: img, datePublished: meta.date, dateModified: meta.modified || meta.date, author: org, publisher: org }

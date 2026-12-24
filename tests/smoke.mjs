@@ -218,7 +218,10 @@ await check('plan so101: totals, variant guard, checker, local state', '/plan/so
   await p.check('input[name=robot][value=follower]'); await p.check('input[name=fv][value="12v"]');
   if (await total() !== '206–224 €') throw new Error('follower total ' + await total());
   if (!(await p.locator('#plan-cfgnote').isVisible()) || !/lerobot-replay/.test(await p.locator('#plan-cfgnote').innerText())) throw new Error('follower-only note');
-  if (!(await p.locator('[data-testid=plan-backorder]').count())) throw new Error('backorder note on the bus board line');
+  // "pick another source" only where one of the other sources is known to be in stock (plan-core inStock)
+  for (const l of await p.locator('.plan-line:has([data-testid=plan-backorder])').all())
+    if (!/skladem|na prodejně|\d ks/.test(await l.locator('.plan-alts').textContent())) throw new Error('backorder tip without a source in stock');
+  if (/vyprodáno[^<]*<\/span>(?:(?!<li)[\s\S])*data-swap/.test(await p.locator('#plan-groups').innerHTML())) throw new Error('sold-out source offered');
   if (!/^\d\d\.\d\d\.20\d\d$/.test(await p.locator('#stamp-date').innerText())) throw new Error('price stamp date');
   if (!/Než objednáte serva: zkontrolujte variantu/.test((await p.locator('.plan-warn h2').innerText()).replace(/\s+/g, ' '))) throw new Error('variant warning');
   await p.check('input[name=robot][value=pair]');

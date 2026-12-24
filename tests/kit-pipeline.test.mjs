@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { computeStatus } from '../tools/pipeline.mjs';
+import { buildPlan } from '../assets/plan/plan-core.mjs';
 
 const ROOT = new URL('../', import.meta.url).pathname;
 const read = f => fs.readFileSync(ROOT + f, 'utf8');
@@ -35,11 +36,12 @@ test('every catalogue robot has the block on both kit pages, matching the comput
       // purchase plan in the page's language, with a price
       assert.match(b, new RegExp(`href="[./]*${L === 'en' ? 'en/' : ''}plan/${st.id}/" data-pipe="plan"`), `${page}: plan link`);
       assert.match(b, L === 'en' ? /<b>(≈\u00a0)?€[\d,]+(–[\d,]+)?<\/b>/ : /<b>(≈\u00a0)?[\d\u00a0 ]+(–[\d\u00a0 ]+)?\u00a0€<\/b>/, `${page}: plan price`);
-      // freshness: the oldest source check from the status (the browser adds the age)
+      // freshness: the oldest price the default plan uses, the date the plan page shows (the browser adds the age)
+      const { oldest } = buildPlan(JSON.parse(read(`plan/${st.id}/data.json`))).checked;
       const c = st.component_map;
       assert.ok(c && c.oldest_checked, st.id + ': component map with check dates');
-      assert.match(b, new RegExp(`data-checked="${c.oldest_checked}"`), `${page}: oldest check`);
-      if (L === 'cs') assert.ok(b.includes(`<time datetime="${c.oldest_checked}">${czDay(c.oldest_checked)}</time>`), `${page}: date`);
+      assert.match(b, new RegExp(`data-checked="${oldest}"`), `${page}: oldest check`);
+      if (L === 'cs') assert.ok(b.includes(`<time datetime="${oldest}">${czDay(oldest)}</time>`), `${page}: date`);
       assert.ok(b.includes(L === 'en' ? `${c.verified_rows} of ${c.buyable_rows} items` : `${c.verified_rows} z ${c.buyable_rows} položek`), `${page}: verified rows`);
       if (L === 'en') assert.doesNotMatch(b, /[ěřůčšžťďň]/i, `${page}: Czech text in the English block`);
     }

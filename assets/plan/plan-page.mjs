@@ -139,6 +139,7 @@ export function planPageSource(data, page = {}, L = 'cs') {
  "ogTitle":${JSON.stringify(meta.ogTitle)},
  "ogDesc":${JSON.stringify(meta.ogDesc)},
  "h":${JSON.stringify(meta.h)},
+ "crumb":${JSON.stringify([[en ? 'Catalogue' : 'Katalog', 'katalog']])},"robot":${JSON.stringify(id)},"crumbName":${JSON.stringify(t.buy_label)},
  "print":true,
  "image":${JSON.stringify(meta.image)},"imageW":${meta.imageW},"imageH":${meta.imageH},"imageAlt":${JSON.stringify(meta.imageAlt)}}
 -->
