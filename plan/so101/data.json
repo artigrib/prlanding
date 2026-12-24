@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "so101",
-  "generated": "2026-11-12",
+  "generated": "2026-12-24",
   "fx_czk_per_eur": 24.2,
   "fx_ron_per_eur": 5.09,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
@@ -694,10 +694,10 @@
     430,
     446
    ],
-   "checked": "2026-11-07",
+   "checked": "2026-12-24",
    "status": "verified",
-   "note": "EU shop (DE). Servo mix per the page: leader 1× 1:345, 2× 1:191, 3× 1:147; follower 6× 1:345 (7.4 V platform). Codes are not named. Camera optional (+€14.25).",
-   "note_cs": "Obchod v EU (DE). Serva podle stránky: leader 1× 1:345, 2× 1:191, 3× 1:147; follower 6× 1:345 (7,4 V). Kódy neuvádí. Kamera za příplatek (+14,25 €).",
+   "note": "EU shop (DE). Servo mix per the page: leader 1× 1:345, 2× 1:191, 3× 1:147; follower 6× 1:345 (7.4 V platform). Codes are not named. Camera optional (+€18.25). On 24 Dec 2026 the page said the set is rarely sold and usually not kept in stock: ask for the delivery date before ordering.",
+   "note_cs": "Obchod v EU (DE). Serva podle stránky: leader 1× 1:345, 2× 1:191, 3× 1:147; follower 6× 1:345 (7,4 V). Kódy neuvádí. Kamera za příplatek (+18,25 €). 24. 12. 2026 stránka uváděla, že se sada prodává zřídka a obvykle není skladem: před objednávkou se zeptejte na termín.",
    "reviews": {
     "rating": null,
     "count": null,
@@ -811,7 +811,7 @@
     470,
     486
    ],
-   "checked": "2026-11-07",
+   "checked": "2026-12-24",
    "status": "verified",
    "note": "EU shop (DE). Leader 7.4 V: 1× 1:345, 2× 1:191, 3× 1:147; follower 6× STS3215 Pro 12 V 1:345 (30 kg·cm), 5 V 4 A and 12 V 5 A supplies. Codes are not named.",
    "note_cs": "Obchod v EU (DE). Leader 7,4 V: 1× 1:345, 2× 1:191, 3× 1:147; follower 6× STS3215 Pro 12 V 1:345 (30 kg·cm), zdroje 5 V 4 A a 12 V 5 A. Kódy neuvádí.",
@@ -900,7 +900,7 @@
     207,
     218
    ],
-   "checked": "2026-11-07",
+   "checked": "2026-12-24",
    "status": "verified",
    "note": "EU shop (DE). 6× STS3215 1:345 on the 7.4 V platform, Waveshare board, 5 V 4 A supply, USB-C cable, 2 clamps. Codes are not named.",
    "note_cs": "Obchod v EU (DE). 6× STS3215 1:345 (7,4 V), deska Waveshare, zdroj 5 V 4 A, kabel USB-C, 2 svěrky. Kódy neuvádí.",
@@ -989,7 +989,7 @@
     247,
     259
    ],
-   "checked": "2026-11-07",
+   "checked": "2026-12-24",
    "status": "verified",
    "note": "EU shop (DE). 6× STS3215 Pro 12 V 30 kg·cm, 1:345 (stated on the page since 7 Nov), 12 V 5 A supply, board, USB-C, 2 clamps. The grey PETG-CF variant page states “ca. 3 weeks” delivery.",
    "note_cs": "Obchod v EU (DE). 6× STS3215 Pro 12 V 30 kg·cm, převod 1:345 (stránka ho uvádí od 7. 11.), zdroj 12 V 5 A, deska, USB-C, 2 svěrky. Stránka šedé varianty z PETG-CF uvádí dodání „cca 3 týdny“.",
@@ -1100,7 +1100,7 @@
     325,
     339
    ],
-   "checked": "2026-11-07",
+   "checked": "2026-12-22",
    "status": "verified",
    "note": "EU seller (warehouses DE/US/CN). Leader codes per joint on the page: C044 joints 1 and 3, C001 joint 2, C046 joints 4–6; follower 6× 12 V 1:345 (no code named). Out-of-stock items ship from China.",
    "note_cs": "Prodejce v EU (sklady DE/US/CN). Kódy leaderu po kloubech: C044 klouby 1 a 3, C001 kloub 2, C046 klouby 4–6; follower 6× 12 V 1:345 (kód neuvádí). Vyprodané zboží se posílá z Číny.",
@@ -1258,12 +1258,12 @@
     "pair"
    ],
    "price": [
-    321.5,
-    321.5
+    323.5,
+    323.5
    ],
    "currency": "EUR",
-   "price_note": "€321.50 (€270.17 before VAT). The store sells to registered businesses only.",
-   "price_note_cs": "321,50 € (270,17 € bez DPH). Obchod prodává jen registrovaným firmám.",
+   "price_note": "€323.50 (€271.85 before VAT). The store sells to registered businesses only.",
+   "price_note_cs": "323,50 € (271,85 € bez DPH). Obchod prodává jen registrovaným firmám.",
    "servos": {
     "leader": {
      "voltage_v": 7.4,
@@ -1328,10 +1328,10 @@
    "in_stock": true,
    "stock": "In stock",
    "landed_eur_cz": [
-    329,
-    342
+    331,
+    344
    ],
-   "checked": "2026-11-07",
+   "checked": "2026-12-23",
    "status": "verified",
    "note": "EU shop (PL). Business customers only: the page says “This store sells to registered businesses only” and “Ordering on botland.store requires a verified business account with a VAT ID” (seen 12 Nov 2026). Ratios per joint on the page match the leader; follower 6× 12 V 1:345. No printed parts, no camera.",
    "note_cs": "Obchod v EU (PL). Jen pro firmy: stránka uvádí „This store sells to registered businesses only“ (prodává jen registrovaným firmám) a že objednávka na botland.store vyžaduje ověřený firemní účet s DIČ (viděno 12. 11. 2026). Převody po kloubech odpovídají leaderu; follower 6× 12 V 1:345. Bez tištěných dílů a kamery.",
@@ -1728,7 +1728,7 @@
       3
      ],
      "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
+     "checked": "2026-12-24",
      "status": "verified",
      "recommend": true,
      "reviews": {
@@ -1886,17 +1886,17 @@
      "price": 197.29,
      "currency": "RON",
      "per": 1,
-     "stock": "In stock (page)",
+     "stock": "Out of stock",
      "delivery": "1–2 days RO; CZ unverified",
      "eta_days": [
       1,
       2
      ],
      "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
+     "checked": "2026-12-24",
      "status": "verified",
      "recommend": true,
-     "note": "≈39 € – expensive; page date stamp looked stale",
+     "note": "≈39 € – expensive",
      "reviews": {
       "rating": null,
       "count": 0,
@@ -2430,14 +2430,14 @@
      "price": 199,
      "currency": "CZK",
      "per": 1,
-     "stock": ">10 pcs",
+     "stock": "unverified",
      "delivery": "1–2 days",
      "eta_days": [
       1,
       2
      ],
      "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
-     "checked": "2026-10-30",
+     "checked": "2026-12-24",
      "status": "verified",
      "recommend": true,
      "note": "Original /EN/ link unavailable as of 30 Oct; replaced with the Czech page of the same product (title now: USB-A to USB-C 3.2 Gen 1, 1 m).",
@@ -2508,7 +2508,7 @@
       2
      ],
      "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
-     "checked": "2026-10-30",
+     "checked": "2026-12-24",
      "status": "verified",
      "recommend": true,
      "reviews": {
@@ -2653,7 +2653,7 @@
      "delivery": "unverified",
      "eta_days": null,
      "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
+     "checked": "2026-12-22",
      "status": "verified",
      "recommend": true,
      "reviews": {
@@ -2798,7 +2798,7 @@
       3
      ],
      "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
+     "checked": "2026-12-24",
      "status": "verified",
      "recommend": true,
      "note": "From 29.99 € (PLA) to 34.99 €; no screws",

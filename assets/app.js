@@ -170,9 +170,9 @@
      selection; an old shared link /?typ=… goes to the full catalogue with that filter ---------- */
   if (page === 'home' && qs('typ')) location.replace(ROOT + (document.documentElement.lang === 'en' ? 'en/catalogue/' : 'katalog/') + '?typ=' + encodeURIComponent(qs('typ')) + '#katalog');
   if ($('#filters') && $('#cards')) {
-    // 'sim' = has a browser simulation (r.sim, set from the pipeline status by tools/build.mjs); the rest are categories
-    var FILTERS = [['all', 'Vše'], ['sim', 'Se simulací'], ['arm', 'Ruce a dlaně'], ['mobile', 'Mobilní'], ['legged', 'Kráčející'], ['desk', 'Stolní'], ['combat', 'Bojoví roboti'], ['lab', 'Laboratoř']];
-    function inFilter(r, f) { return f === 'all' || (f === 'sim' ? !!r.sim : r.cat === f); }
+    // 'sim' = has a browser simulation (r.sim, set from the pipeline status by tools/build.mjs); 'do400' = parts with shipping up to 400 €; the rest are categories
+    var FILTERS = [['all', 'Vše'], ['sim', 'Se simulací'], ['arm', 'Ruce a dlaně'], ['mobile', 'Mobilní'], ['legged', 'Kráčející'], ['desk', 'Stolní'], ['combat', 'Bojoví roboti'], ['lab', 'Laboratoř'], ['do400', 'Díly do 400 €']];
+    function inFilter(r, f) { return f === 'all' || (f === 'sim' ? !!r.sim : f === 'do400' ? !!r.price && r.price[1] <= 400 : r.cat === f); }
     var filter = qs('typ'); if (!FILTERS.some(function (f) { return f[0] === filter; })) filter = 'all';
     function renderFilters() {
       $('#filters').innerHTML = FILTERS.map(function (f) {
@@ -658,7 +658,7 @@
           '<div class="a4" style="display:flex;flex-direction:column;gap:56px"><div class="res">' + tile(b, 'white', '', true) +
           '<div style="display:flex;flex-direction:column;gap:14px"><div class="card-meta mono"><span>' + b.level + '</span><span>' + status(b) + '</span></div><span class="muted" style="font-size:17px">Doporučujeme postavit si</span><h1 class="p-name" style="margin-top:-6px" tabindex="-1" id="q-h">' + esc(b.name) + '</h1>' +
           '<ul class="reasons">' + REASONS[b.id].map(function (t) { return '<li><span>' + t + '</span></li>'; }).join('') + '</ul>' + priceHtml(b, true) +
-          '<a class="btn btn-act" href="' + href(b.id) + c + (b.preparing ? '#predobjednavka">Dejte mi vědět' : '#obsah">Co budete potřebovat') + ' <span aria-hidden="true">→</span></a>' +
+          '<a class="btn btn-act" href="' + (b.preparing || !b.price ? href(b.id) + c + '#predobjednavka">Dejte mi vědět' : ROOT + (document.documentElement.lang === 'en' ? 'en/' : '') + 'plan/' + b.id + '/">Plán nákupu dílů') + ' <span aria-hidden="true">→</span></a>' +
           '<a class="btn btn-o" href="' + href(b.id) + c + '">Detail projektu <span aria-hidden="true">→</span></a></div></div>' +
           '<div><div class="mono" style="border-top:1px solid var(--ink);padding-top:12px;margin-bottom:16px">Také by vás mohlo bavit</div><div class="alts">' +
           res.slice(1).map(function (id) { var x = byId[id]; return '<a href="' + href(x.id) + cfg(x, ans) + '">' + tile(x, 'white') + '<span><b style="font-size:21px;font-weight:500;letter-spacing:-.03em;display:block">' + esc(x.name) + '</b><span class="muted" style="font-size:15px">' + (x.preparing ? 'Připravujeme' : x.level) + ' · ' + esc(x.type) + '</span>' + priceHtml(x) + '</span></a>'; }).join('') +

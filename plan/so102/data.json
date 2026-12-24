@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "so102",
-  "generated": "2026-12-18",
+  "generated": "2026-12-24",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
@@ -627,7 +627,7 @@
       3
      ],
      "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout, ~+1.7 %). No customs.",
-     "checked": "2026-11-07",
+     "checked": "2026-12-24",
      "status": "verified",
      "recommend": true,
      "reviews": {
@@ -1080,14 +1080,14 @@
      "price": 199,
      "currency": "CZK",
      "per": 1,
-     "stock": ">10 pcs",
+     "stock": "unverified",
      "delivery": "1–2 days",
      "eta_days": [
       1,
       2
      ],
      "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
-     "checked": "2026-10-30",
+     "checked": "2026-12-24",
      "status": "verified",
      "recommend": true,
      "note": "Original /EN/ link unavailable as of 30 Oct; replaced with the Czech page of the same product (title now: USB-A to USB-C 3.2 Gen 1, 1 m).",
@@ -1268,7 +1268,7 @@
       2
      ],
      "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
-     "checked": "2026-10-30",
+     "checked": "2026-12-24",
      "status": "verified",
      "recommend": true,
      "reviews": {

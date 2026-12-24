@@ -25,7 +25,7 @@ test('bridge copies of the data and the plan core match the site sources (run no
   assert.ok(here('plan-core.mjs').endsWith(src('assets/plan/plan-core.mjs')));
 });
 
-test('core: plan totals and variant check through the bridge copy', () => {
+test('core: plan totals and variant check through the bridge copy', async () => {
   assert.deepEqual(buildPlan(PLAN_DATA, { robot: 'follower_12v', print: 'self' }).totals.landed_eur, [206, 224]);
   assert.deepEqual(buildPlan(PLAN_DATA, { robot: 'pair', print: 'self' }).totals.landed_eur, [384, 405]);
   assert.deepEqual(buildPlan(PLAN_DATA, { robot: 'pair_74v', print: 'self' }).totals.landed_eur, [369, 390]);
@@ -33,8 +33,11 @@ test('core: plan totals and variant check through the bridge copy', () => {
   assert.equal(PlanInputs.get_build_plan.parse({}).robot, 'pair_74v', 'default = the standard pair, as on the page');
   assert.equal(PlanInputs.check_part_variant.safeParse({ listing_text: 'x', expected: 'follower_74v:2' }).success, true);
   assert.equal(checkPartVariant(PLAN_DATA, 'STS3215 C001 7.4V 1/191', 'leader:2').verdict, 'inconsistent');
-  assert.deepEqual(buildPlan(PLAN_DATA_SVRN, { robot: 'robot_only', module: 'flipper', print: 'self' }).totals.landed_eur, [103, 106]);
-  assert.deepEqual(buildPlan(PLAN_DATA_SVRN, { robot: 'starter', module: 'flipper', print: 'self' }).totals.landed_eur, [241, 248]);
+  // SVRN prices are read from the shops every week, so its totals are pinned on the frozen copy (tests/fixtures/plan-frozen)
+  const { loadRobot } = await import(new URL('../../../tools/check-components.mjs', import.meta.url).href);
+  const svrn = loadRobot('svrn', new URL('../../../tests/fixtures/plan-frozen/', import.meta.url).pathname);
+  assert.deepEqual(buildPlan(svrn, { robot: 'robot_only', module: 'flipper', print: 'self' }).totals.landed_eur, [103, 106]);
+  assert.deepEqual(buildPlan(svrn, { robot: 'starter', module: 'flipper', print: 'self' }).totals.landed_eur, [241, 248]);
   assert.equal(checkPartVariant(PLAN_DATA_SVRN, 'Malenki Nano 1-2S', 'svrn:esc').verdict, 'mismatch');
 });
 

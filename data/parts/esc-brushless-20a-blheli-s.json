@@ -16,15 +16,15 @@
    "supplier": "fls",
    "label": "FLS Battlebots",
    "url": "https://www.flsbattlebots.cz/en/obchod/components/speed-controllers/speed-controller-for-ac-motors-20a",
-   "price": 8.37,
-   "currency": "EUR",
+   "price": 199,
+   "currency": "CZK",
    "per": 1,
-   "stock": "In stock (4 pcs)",
+   "stock": "In stock",
    "eta_days": [
     2,
     4
    ],
-   "checked": "2026-12-18",
+   "checked": "2026-12-21",
    "status": "verified",
    "recommend": true
   }

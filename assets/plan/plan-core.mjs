@@ -175,7 +175,7 @@ export function checkData(data, schema) {
  * Stock text as the shop showed it on the source's checked date. A restock date ("Backorder: N expected YYYY-MM-DD")
  * that is already before `today` (the date the plan is rendered) is stale: it is never shown as current.
  */
-const BACKORDER = /^Backorder: (\d+) expected (\d{4}-\d\d-\d\d)$/;
+const BACKORDER = /^Backorder: (?:(\d+) )?expected (\d{4}-\d\d-\d\d)$/;
 export const isoToday = () => new Date().toISOString().slice(0, 10);
 export function stockState(stock, today = isoToday()) {
   const m = BACKORDER.exec(stock || '');
@@ -300,8 +300,11 @@ export function buildPlan(data, opts = {}) {
     const unit = toEur(data, s.price, s.currency);
     const subtotal = round2(unit * packs);
     const eta = s.eta_days || sup.eta_days_estimate || [0, 0];
-    if (!oldest || s.checked < oldest) oldest = s.checked;
-    if (!newest || s.checked > newest) newest = s.checked;
+    // lines without a shop (screws that come with the servos) have no price to check
+    if (s.supplier !== 'none') {
+      if (!oldest || s.checked < oldest) oldest = s.checked;
+      if (!newest || s.checked > newest) newest = s.checked;
+    }
     const alternatives = c.sources.filter((x) => x.id !== s.id).map((x) => ({
       id: x.id, supplier: x.supplier, label: x.label, url: x.url, price: x.price, currency: x.currency, per: x.per,
       checked: x.checked, status: x.status, recommend: x.recommend, flag: x.flag || null, stock: x.stock || null,

@@ -340,6 +340,19 @@ function pipelineBlock(r, L, root, simHref) {
 /* ---------- product pages ---------- */
 // search titles for kits people look up by name (≤ 60 chars; the rest use the generated "<name> – postavte si: <type>")
 const KIT_TITLE = { so101: { cs: 'SO-101: robotická ruka k 3D tisku | printedrobotics.cz', en: 'SO-101: a 3D-printable robot arm | printedrobotics.cz' } };
+// the fast way: a ready-made SO-101 pair from a shop (the best eligible kit of the default plan, same numbers as the plan page)
+const SHOP_KIT = (() => {
+  const c = buildPlan(PLAN.so101).kits, k = c && c.kits.find(x => x.id === c.best);
+  if (!k) return null;
+  if (!/^eckstein/.test(k.id) || String(k.eta_days) !== '1,3') throw new Error('so101.json: the best ready-made kit changed; update shopKitText() and assets/i18n.en.js');
+  return k;
+})();
+function shopKitText(L) {
+  const eur = [...new Set(SHOP_KIT.total_eur)].join('–');
+  return L === 'en'
+    ? [`Don’t want to wait for parts? A ready-made pair of arms from the Eckstein shop costs €${eur} with shipping.`, 'The shop last stated delivery in 1–3 days, but the kit is often not in stock. Check the date before you order.']
+    : [`Nechcete čekat na díly? Sada na pár rukou z obchodu Eckstein stojí ${eur} € s dopravou.`, 'Obchod naposledy uváděl dodání za 1–3 dny, sadu ale často nemá skladem. Termín si ověřte před objednávkou.'];
+}
 function kitPage(r0, L) {
   const D = W[L], r = D.PR_ROBOTS.find(x => x.id === r0.id), byId = Object.fromEntries(D.PR_ROBOTS.map(x => [x.id, x]));
   const page = PATH.kit(L, r.id), url = SITE + page, root = '../'.repeat(page.split('/').length - 1);
@@ -445,6 +458,8 @@ function kitPage(r0, L) {
     .replace(/(<p class="ink2" style="margin-top:8px" id="safety">)[^<]*(<\/p>)/, `$1${D.PR_SAFETY(r).map(esc).join('<br>')}$2`)
     .replace('<span class="h2" id="specs-title">Parametry</span>', `<span class="h2" id="specs-title">Parametry · ${specs.length}</span>`)
     .replace('<!--primary-cta-->\n', primaryCta)
+    .replace('<!--shop-kit-->\n', r.id === 'so101' && SHOP_KIT ? `<p class="ink2" id="shop-kit" style="margin:0;font-size:17px;max-width:38rem"><span>${esc(shopKitText('cs')[0])}</span> <span>${esc(shopKitText('cs')[1])}</span> <a href="${root}plan/so101/#plan-kits">Porovnat sadu s díly</a></p>\n` : '')
+    .replace('Hotovou sadu zatím nenabízíme. Co koupit', r.id === 'so101' && SHOP_KIT ? 'Vlastní hotovou sadu zatím nenabízíme. Co koupit' : 'Hotovou sadu zatím nenabízíme. Co koupit')
     .replace('<!--sim-cta-->\n', planCta ? simCta : '')
     // sticky bar repeats the primary CTA
     .replace('<a class="btn btn-act" href="#predobjednavka" tabindex="-1">Dejte mi vědět</a>', () => planCta ? `<a class="btn btn-act" href="${root}plan/${r.id}/" tabindex="-1">Plán nákupu dílů</a>`
@@ -517,7 +532,7 @@ function heroFacts(L) {
     ? `Prices with shipping, checked ${checked}. Parts printed yourself (printer ≈ ${nf.format(pr[0])} h); one arm ${rng(one.totals.landed_eur, '€')}.`
     : `Ceny s dopravou ověřené ${checked}. Díly tisknete sami (tiskárna ≈ ${nf.format(pr[0])} h), jedna ruka ${rng(one.totals.landed_eur, '€')}.`;
   return `<dl class="hero-facts hx-facts" aria-label="${en ? 'SO-101 at a glance' : 'SO-101 v kostce'}">${big.map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` +
-    `<p class="hx-facts-note">${esc(note)}</p>`;
+    `<p class="hx-facts-note">${esc(note)}${SHOP_KIT ? `<br>${esc(shopKitText(L).join(' '))} <a href="${en ? 'en/' : ''}plan/so101/#plan-kits">${en ? 'Compare the kit with parts' : 'Porovnat sadu s díly'}</a>` : ''}</p>`;
 }
 // home: "pick a robot" cards — robots that already have a simulation on the site, each card opens its sim.
 // Which sims exist comes from the files: sim/models/index.json (shared engine /sim/robot/?id=), the arena robots

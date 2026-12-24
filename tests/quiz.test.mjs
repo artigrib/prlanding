@@ -49,3 +49,13 @@ test('stock wording: sold out is never offered, units sold are not availability'
   for (const { id } of W.PR_ROBOTS) for (const g of buildPlan(JSON.parse(read(`plan/${id}/data.json`))).groups) for (const l of g.lines)
     for (const a of l.alternatives) if (soldOut(a) && a.id !== l.default_source) assert.equal(a.selectable, false, `${id} ${l.component} ${a.id}`);
 });
+
+test('fast way: home and the SO-101 page name the shop kit with the total from the plan and link to the comparison', () => {
+  const { kits } = buildPlan(JSON.parse(read('plan/so101/data.json')));
+  const total = [...new Set(kits.kits.find(k => k.id === kits.best).total_eur)].join('–');
+  for (const f of ['index.html', 'en/index.html', 'sada/so101/index.html', 'en/kit/so101/index.html']) {
+    const html = read(f);
+    assert.ok(html.includes(total) && /Eckstein/.test(html), f);
+    assert.match(html, /href="[^"]*plan\/so101\/#plan-kits"/, f);
+  }
+});

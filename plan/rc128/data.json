@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "rc128",
-  "generated": "2026-12-18",
+  "generated": "2026-12-24",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
   "source": "Parts from the project documentation. Shop pages opened 2026-11-07 to 2026-12-18. We are not a seller.",
@@ -468,12 +468,12 @@
      "price": 259,
      "currency": "CZK",
      "per": 1,
-     "stock": "In stock (9 pcs)",
+     "stock": "In stock (8 pcs)",
      "eta_days": [
       2,
       5
      ],
-     "checked": "2026-11-07",
+     "checked": "2026-12-24",
      "status": "verified",
      "recommend": true,
      "note": "The title says 35C, the parameters 25C; either is plenty for 4× N10.",
