@@ -1,7 +1,7 @@
 /* printedrobotics.cz — Swiss / Basel grid, ECAL-inspired. Mobile re-composed per UX research (Oct 2026). */
 :root{
   --ink:#0E0E0E; --ink-2:#3A3A36; --mute:#5E5E59; --line:#DADAD5; --line-2:#8A8A84;
-  --paper:#FFFFFF; --stone:#EEEEEB; --sand:#F4F4F1; --accent:#E8461E; --accent-d:#D23C15; --accent-text:#B33A16;
+  --paper:#FFFFFF; --stone:#EEEEEB; --sand:#F4F4F1; --accent:#E8461E; --act:#F4633A; --act-h:#FF7A52; --accent-text:#B33A16;
   --sans:'Inter Tight','Helvetica Neue',Arial,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
   --gutter:24px; --pad:clamp(16px,3.4vw,48px); --hh:76px;
   --sec:clamp(56px,10vw,160px);
@@ -33,8 +33,8 @@ button{font-family:inherit}
 .btn:hover,.btn:active{color:#fff;background:#2a2a2a}
 .btn-o{background:#fff;color:var(--ink)}
 .btn-o:hover,.btn-o:active{background:var(--sand);color:var(--ink)}
-.btn-act{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}
-.btn-act:hover,.btn-act:active{background:var(--accent-d);border-color:var(--accent-d);color:var(--ink)}
+.btn-act{background:var(--act);border-color:var(--act);color:var(--ink);font-weight:600}
+.btn-act:hover,.btn-act:active{background:var(--act-h);border-color:var(--act-h);color:var(--ink)}
 .btn[disabled]{background:var(--line);border-color:var(--line);color:var(--ink-2);cursor:not-allowed}
 
 /* header: sticky, hides on scroll down, returns on scroll up */
