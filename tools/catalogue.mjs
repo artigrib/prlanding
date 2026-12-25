@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { simStatus } from './pipeline.mjs';
+import { simStatus, robotStatus } from './pipeline.mjs';
 import { loadRobot, loadLibrary, robotIds } from './check-components.mjs';
 import { buildPlan } from '../assets/plan/plan-core.mjs';
 
@@ -151,10 +151,13 @@ export function generateData(root = '.') {
   // price = the landed total (EUR, [low, high]) of the plan's default configuration, the number the plan page opens with
   const lib = loadLibrary(root), mapped = new Set(robotIds(root));
   const withPrice = r => mapped.has(r.id) ? { ...r, price: buildPlan(loadRobot(r.id, root, lib)).totals.landed_eur } : r;
+  // ready = simulation, plan and every main part with a price seen in a shop (tools/pipeline.mjs); not for robots in preparation
+  const targets = JSON.parse(rd('data/pipeline/targets.json'));
+  const withReady = r => !r.preparing && robotStatus(root, r.id, targets).ready ? { ...r, ready: true } : r;
   const list = rs => rs.map(r => '  ' + js(czech(r))).join(',\n');
   const map = rs => rs.filter(r => r.en && Object.keys(r.en).length).map(r => '    ' + jsKey(r.id) + ': ' + js(r.en)).join(',\n');
   const cs = HEADER.replace('%MOD%', MOD_CS) + fill(rd(MOD_CS), MOD_CS, {
-    robots: `window.PR_ROBOTS = [\n${list(robots.map(withSim).map(withPrice))}\n];`,
+    robots: `window.PR_ROBOTS = [\n${list(robots.map(withSim).map(withPrice).map(withReady))}\n];`,
     showcase: `window.PR_SHOWCASE = [\n${list(showcase)}\n];`
   });
   const en = HEADER.replace('%MOD%', MOD_EN) + fill(rd(MOD_EN), MOD_EN, {

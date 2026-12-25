@@ -75,7 +75,7 @@
       'Vyberte, co chcete připojit.': 'Choose what you want to connect.',
       'Vizualizace se připravuje': 'Render in progress',
       /* catalogue */
-      'Postavte si': 'Build it yourself', 'Připravujeme': 'Coming soon', 'Detail projektu': 'Project details', 'Se simulací': 'With simulation', 'Vše': 'All',
+      'Postavte si': 'Build it yourself', 'Připravujeme': 'Coming soon', 'Detail projektu': 'Project details', 'Se simulací': 'With simulation', 'Kompletní plán': 'Complete plan', 'Vše': 'All',
       'Filtr podle typu': 'Filter by type', 'Tabulka licencí': 'Licence table',
       'Licence hardwaru': 'Hardware licence', 'Prodej sady': 'Selling a kit', 'Naše povinnost': 'Our obligation',
       /* product page: static template */

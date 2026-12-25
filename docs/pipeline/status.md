@@ -23,6 +23,8 @@ the `pipeline` job in `.github/workflows/site-tests.yml`, the board `/stav/` (cs
 | `guide` | `navody/<id>-sestaveni/index.html` exists |
 | `device` | `devices/<id>/` exists (forge package; informational) |
 | `done` | the final picture per robot: component map on the base schema, plan in both languages, sim at or above target |
+| `component_map.open_rows` | rows without a price seen in a shop, except `SMALL_PARTS` in the tool (screws, wire, hand tools) |
+| `ready` | everything in `done` and no `open_rows`: the robot carries **Kompletní plán / Complete plan** in the catalogue |
 
 Simulation levels rank `none < S0 < S1 < S2 = arena < S3`.
 

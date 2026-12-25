@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { computeStatus } from '../tools/pipeline.mjs';
+import { computeStatus, SMALL_PARTS } from '../tools/pipeline.mjs';
 import { buildPlan } from '../assets/plan/plan-core.mjs';
 
 const ROOT = new URL('../', import.meta.url).pathname;
@@ -73,4 +73,18 @@ test('every simulation level has a cs and an en description', () => {
     assert.ok(W.PR_SIM_LEVELS[k] && W.PR_SIM_LEVELS[k].length === 2, 'cs ' + k);
     assert.ok(E.PR_SIM_LEVELS[k] && E.PR_SIM_LEVELS[k].length === 2 && !/[ěřůčšžťďň]/i.test(E.PR_SIM_LEVELS[k].join(' ')), 'en ' + k);
   }
+});
+
+test('"complete plan" robots: simulation at target and every part except screws, wire and tools seen in a shop', () => {
+  const ready = status.robots.filter(st => st.ready);
+  assert.ok(ready.length > 0 && ready.length < 28, 'some robots, not all');
+  for (const st of status.robots) {
+    const r = byId[st.id];
+    if (st.ready) assert.deepEqual([st.component_map.open_rows, st.done], [[], { components: true, plan: true, sim: true }], st.id);
+    assert.equal(!!r.ready, st.ready && !r.preparing, st.id + ': r.ready in data.js');
+    for (const page of [`sada/${st.id}/index.html`, `en/kit/${st.id}/index.html`]) assert.equal(/data-ready/.test(block(read(page))), !!r.ready, page);
+  }
+  // a part that is only an estimate holds the robot back; every exemption names a part that exists
+  assert.equal(status.robots.find(st => st.id === 'lekiwi').ready, false);
+  for (const id of SMALL_PARTS) assert.ok(fs.existsSync(`${ROOT}data/parts/${id}.json`), id);
 });

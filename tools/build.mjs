@@ -291,12 +291,12 @@ const PIPE_T = {
   cs: { h: 'Stav projektu', sim: 'Simulace', plan: 'Plán nákupu', fresh: 'Ověření cen', open: 'Otevřít', openPlan: 'Otevřít plán',
     noSim: 'Zatím jen 3D model bez kloubů, prohlédnete si ho nahoře v záložce 3D model. Simulaci s pohybem zatím nemáme.',
     ship: 's dopravou', self: 'díly tisknete sami', service: 'tisk ve službě', noPlan: 'Plán nákupu zatím nemáme.',
-    rows: (v, n) => `${v} z ${n} položek má cenu ověřenou přímo u dodavatele`, noDate: 'Ceny zatím nemají datum ověření.',
+    rows: (v, n) => `${v} z ${n} položek má cenu ověřenou přímo u dodavatele`, ready: 'Kompletní plán: každý díl kromě šroubů, kabelů a nářadí jsme našli v obchodě.', noDate: 'Ceny zatím nemají datum ověření.',
     stale: 'Ceny se od té doby mohly změnit, před nákupem je ověřte u dodavatele.' },
   en: { h: 'Project status', sim: 'Simulation', plan: 'Buying plan', fresh: 'Prices checked', open: 'Open', openPlan: 'Open the plan',
     noSim: 'Only a 3D model without joints so far; view it above in the 3D model tab. No moving simulation yet.',
     ship: 'with shipping', self: 'parts printed yourself', service: 'printed by a service', noPlan: 'No buying plan yet.',
-    rows: (v, n) => `${v} of ${n} items have a price checked directly with the supplier`, noDate: 'Prices have no check date yet.',
+    rows: (v, n) => `${v} of ${n} items have a price checked directly with the supplier`, ready: 'Complete plan: we found every part except screws, wire and tools in a shop.', noDate: 'Prices have no check date yet.',
     stale: 'Prices may have changed since; check them with the supplier before you buy.' }
 };
 const czDay = iso => { const [y, m, d] = iso.split('-'); return `${+d}. ${+m}. ${y}`; };
@@ -323,7 +323,7 @@ function pipelineBlock(r, L, root, simHref) {
   if (c && checked && checked.oldest) {
     const day = iso => `<time datetime="${iso}">${czDay(iso)}</time>`;
     const span = checked.oldest === checked.newest ? day(checked.oldest) : `${day(checked.oldest)} – ${day(checked.newest)}`;
-    freshDd = `<b>${span}</b><span class="pipe-age" data-checked="${checked.oldest}"></span><br><span class="muted">${esc(T.rows(c.verified_rows, c.buyable_rows))}.</span><span class="pipe-stale" hidden><br>${esc(T.stale)}</span>`;
+    freshDd = `<b>${span}</b><span class="pipe-age" data-checked="${checked.oldest}"></span><br><span class="muted">${esc(T.rows(c.verified_rows, c.buyable_rows))}.</span>${st.ready && !r.preparing ? `<br><span data-ready>${esc(T.ready)}</span>` : ''}<span class="pipe-stale" hidden><br>${esc(T.stale)}</span>`;
     freshAttr = ` data-checked="${checked.oldest}"`;
   }
   return `<section class="pipe" id="pipeline" data-testid="kit-pipeline" data-sim="${esc(lvl)}" data-stale-days="${PIPE_STALE}" aria-labelledby="pipe-h">
