@@ -40,7 +40,8 @@
   "craftcloud",
   "botland_cz",
   "berrybase",
-  "rs_cz"
+  "rs_cz",
+  "kiwi_electronics"
  ],
  "variants": {
   "checks": {},
@@ -69,7 +70,7 @@
     {
      "component": "exomy.pi",
      "qty": 1,
-     "source": "rpishop"
+     "source": "botland_cz"
     },
     {
      "component": "exomy.pwm",
@@ -79,7 +80,7 @@
     {
      "component": "exomy.cam",
      "qty": 1,
-     "source": "rpishop"
+     "source": "kiwi_electronics"
     },
     {
      "component": "exomy.dcdc",
@@ -276,8 +277,8 @@
    "level": "verify",
    "title": "Do not substitute the camera and the servo board",
    "title_cs": "Kameru a desku serv nenahrazujte",
-   "text": "Camera: the authors' software uses the legacy camera system, which supports Camera Module 1, 2 and HQ but not Module 3. Module 2 was hard to get on 2026-12-26: on order at RPishop, sold out at The Pi Hut. The delivery time above does not count this wait. BerryBase had the NoIR version of Module 2 in stock; it has no infrared filter, so daylight colours look off. The camera comes with a 15 cm cable; ExoMy needs about 30 cm through the mast. Servo board: the Waveshare HAT feeds the servos from its own 5 V rail (3 A at most) tied to the Raspberry Pi, so the authors' wiring does not fit it. Details and sources are in stages 0 and 4 of the guide.",
-   "text_cs": "Kamera: software autorů používá starší systém kamery, který podporuje Camera Module 1, 2 a HQ, ale ne Module 3. Module 2 se 26. 12. 2026 sháněl těžko: v RPishopu na objednávku, v The Pi Hut vyprodaný. Doba dodání výše toto čekání nezahrnuje. BerryBase měl skladem verzi NoIR; nemá infračervený filtr, takže barvy na denním světle nesedí. Kamera má kabel 15 cm, ExoMy potřebuje asi 30 cm skrz stožár. Deska serv: Waveshare HAT živí serva z vlastní větve 5 V (nejvýš 3 A) spojené s Raspberry Pi, takže na ni zapojení autorů nesedí. Podrobnosti a zdroje jsou v etapách 0 a 4 návodu."
+   "text": "Camera: the authors' software uses the legacy camera system, which supports Camera Module 1, 2 and HQ but not Module 3. Module 2 is getting scarce: on 2026-12-26 Kiwi Electronics had it in stock, while The Pi Hut was sold out. The camera comes with a 15 cm cable; ExoMy needs about 30 cm through the mast. Servo board: the Waveshare HAT feeds the servos from its own 5 V rail (3 A at most) tied to the Raspberry Pi, so the authors' wiring does not fit it. Details and sources are in stages 0 and 4 of the guide.",
+   "text_cs": "Kamera: software autorů používá starší systém kamery, který podporuje Camera Module 1, 2 a HQ, ale ne Module 3. Module 2 začíná být vzácný: 26. 12. 2026 ho měl skladem Kiwi Electronics, v The Pi Hut byl vyprodaný. Kamera má kabel 15 cm, ExoMy potřebuje asi 30 cm skrz stožár. Deska serv: Waveshare HAT živí serva z vlastní větve 5 V (nejvýš 3 A) spojené s Raspberry Pi, takže na ni zapojení autorů nesedí. Podrobnosti a zdroje jsou v etapách 0 a 4 návodu."
   }
  ],
  "safety": [
