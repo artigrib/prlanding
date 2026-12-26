@@ -76,6 +76,7 @@ for (const [path, pill, cur] of [['/', '/kviz.html', ''], ['/sada/koch/', '/plan
 // every robot's plan lists its shops (a page without the part checker must not stop the script)
 await check('every plan page renders', '/plan/so101/', async p => {
   const ids = fs.readdirSync('plan').filter(d => fs.existsSync(`plan/${d}/index.html`)), empty = [];
+  await p.waitForSelector('.plan-grp');   // leaving while the start page still loads data.json is an aborted fetch, not a page error
   for (const id of ids) {
     await p.goto(`${BASE}/plan/${id}/`);
     await p.waitForSelector('.plan-grp', { timeout: 5000 }).catch(() => empty.push(id));
@@ -269,6 +270,7 @@ await check('plan so101 works without storage', '/plan/so101/', async p => {
 for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
   await check(`plan so101 axe ${vp.width}px`, '/plan/so101/', async p => {
     await p.setViewportSize(vp);
+    await p.waitForSelector('#plan[data-ready="1"]');   // an aborted data.json fetch is not a page error
     await p.reload();   // the variant <details> picks open/closed from the width at load
     await p.waitForSelector('#plan[data-ready="1"]');
     await p.check('input[name=robot][value=pair]');
