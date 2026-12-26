@@ -2,7 +2,7 @@
  "$schema": "./schema/robot.schema.json",
  "meta": {
   "robot": "poseidon",
-  "generated": "2026-12-18",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
   "oss_vat_uplift": 0.017,
@@ -13,7 +13,7 @@
    "unverified": "not seen; inferred or page silent",
    "estimate": "our assumption"
   },
-  "source": "Parts from our catalogue card and the project's hardware page. Botland CZ and Eckstein listings opened 2026-12-17/18; the pump mechanics are an estimate. We are not a seller: users buy directly from suppliers.",
+  "source": "Parts from our catalogue card and the project's hardware page. Shop pages opened 2026-12-17 to 2026-12-26 (each source keeps its date). We are not a seller: users buy directly from suppliers.",
   "license": {
    "hw": "BSD-2-Clause",
    "sw": "BSD-2-Clause",
@@ -33,9 +33,11 @@
  "suppliers": [
   "botland_cz",
   "eckstein",
-  "aliexpress",
   "prusa",
-  "craftcloud"
+  "craftcloud",
+  "cncshop",
+  "laskakit",
+  "hornbach"
  ],
  "variants": {
   "checks": {},
@@ -88,9 +90,29 @@
      "source": "botland_cz"
     },
     {
-     "component": "poseidon.mech",
+     "component": "poseidon.rod",
      "qty": 1,
-     "source": "aliexpress"
+     "source": "cncshop"
+    },
+    {
+     "component": "poseidon.lm6uu",
+     "qty": 2,
+     "source": "cncshop"
+    },
+    {
+     "component": "poseidon.coupler",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "poseidon.leadscrew",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "poseidon.screws",
+     "qty": 1,
+     "source": "laskakit"
     }
    ],
    "desc": "Controller ready for two more pumps.",
@@ -123,9 +145,29 @@
      "source": "botland_cz"
     },
     {
-     "component": "poseidon.mech",
+     "component": "poseidon.rod",
+     "qty": 2,
+     "source": "cncshop"
+    },
+    {
+     "component": "poseidon.lm6uu",
+     "qty": 6,
+     "source": "cncshop"
+    },
+    {
+     "component": "poseidon.coupler",
      "qty": 3,
-     "source": "aliexpress"
+     "source": "laskakit"
+    },
+    {
+     "component": "poseidon.leadscrew",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "poseidon.screws",
+     "qty": 1,
+     "source": "laskakit"
     }
    ],
    "desc": "The full set the controller can drive.",
@@ -284,7 +326,11 @@
    "name_cs": "Tyče, lineární ložiska, spojka, tyč M5, šrouby",
    "needed_for_wizard": false,
    "components": [
-    "poseidon.mech"
+    "poseidon.rod",
+    "poseidon.lm6uu",
+    "poseidon.coupler",
+    "poseidon.leadscrew",
+    "poseidon.screws"
    ],
    "link": {
     "url": "https://pachterlab.github.io/poseidon/hardware",
@@ -294,21 +340,6 @@
   }
  ],
  "notes": [
-  {
-   "id": "mechanics",
-   "level": "verify",
-   "title": "Pump mechanics are an estimate",
-   "title_cs": "Mechanika pumpy je odhad",
-   "text": "Rods, LM6UU bearings, the 5/5 mm coupler and the M5 lead screw were not on one Czech shop's shelf when we checked, so the plan carries one estimated line per pump. Buy them at a 3D-printer parts shop; the project's hardware page lists each part.",
-   "text_cs": "Tyče, ložiska LM6UU, spojku 5/5 mm a šroub M5 jsme při kontrole nenašli pohromadě v jednom českém obchodě, proto plán počítá s jedním odhadnutým řádkem na pumpu. Kupte je v obchodě s díly pro 3D tiskárny; stránka projektu s hardwarem uvádí každý díl.",
-   "sources": [
-    {
-     "label": "Poseidon hardware",
-     "url": "https://pachterlab.github.io/poseidon/hardware",
-     "checked": "2026-12-18"
-    }
-   ]
-  },
   {
    "id": "drivers",
    "level": "changed",
@@ -336,11 +367,39 @@
    "role_cs": "Pohání píst stříkačky"
   },
   {
-   "id": "poseidon.mech",
-   "part": "poseidon-mechanics-per-pump",
+   "id": "poseidon.rod",
+   "part": "guide-shaft-6mm-h6",
    "group": "Pump",
-   "role": "Guide rods, bearings, lead screw, screws",
-   "role_cs": "Vodicí tyče, ložiska, posuvový šroub, šrouby"
+   "role": "Two 200 mm guide rods per pump",
+   "role_cs": "Dvě vodicí tyče 200 mm na pumpu"
+  },
+  {
+   "id": "poseidon.lm6uu",
+   "part": "linear-bearing-lm6uu",
+   "group": "Pump",
+   "role": "Two per pump, carry the pusher",
+   "role_cs": "Dvě na pumpu, nesou posuvník"
+  },
+  {
+   "id": "poseidon.coupler",
+   "part": "flex-coupler-5x5",
+   "group": "Pump",
+   "role": "Motor shaft to lead screw",
+   "role_cs": "Hřídel motoru na posuvový šroub"
+  },
+  {
+   "id": "poseidon.leadscrew",
+   "part": "threaded-rod-m5-1m",
+   "group": "Pump",
+   "role": "Lead screw, 170 mm per pump",
+   "role_cs": "Posuvový šroub, 170 mm na pumpu"
+  },
+  {
+   "id": "poseidon.screws",
+   "part": "m3-hex-screw-set-1290",
+   "group": "Pump",
+   "role": "M3 screws and nuts",
+   "role_cs": "Šrouby a matice M3"
   },
   {
    "id": "poseidon.ctrl",

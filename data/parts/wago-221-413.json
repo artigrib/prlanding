@@ -1,0 +1,29 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "wago-221-413",
+ "name": "Lever connector Wago 221-413, 3 wires",
+ "name_cs": "Páčková svorka Wago 221-413, 3 vodiče",
+ "specs": {
+  "mpn": "221-413"
+ },
+ "sources": [
+  {
+   "id": "berrybase",
+   "supplier": "berrybase",
+   "label": "BerryBase",
+   "url": "https://www.berrybase.de/en/wago-221-413-connection-terminal-3-compartment/contents-single",
+   "price": 0.5,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": [
+    2,
+    5
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

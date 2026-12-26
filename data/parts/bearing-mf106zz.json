@@ -1,0 +1,34 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "bearing-mf106zz",
+ "name": "Flanged ball bearing MF106ZZ (6 × 10 × 3 mm)",
+ "name_cs": "Přírubové kuličkové ložisko MF106ZZ (6 × 10 × 3 mm)",
+ "specs": {
+  "d": "6 mm",
+  "D": "10 mm",
+  "B": "3 mm",
+  "flange": "11.2 mm"
+ },
+ "sources": [
+  {
+   "id": "kugellager_express",
+   "supplier": "kugellager_express",
+   "label": "Kugellager-Express",
+   "url": "https://www.kugellager-express.de/high-precision-miniature-ball-bearing-mf-106-zz-cn-v2-p6-srl-6x10x3-mm",
+   "price": 3.07,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Available",
+   "eta_days": [
+    3,
+    8
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price for fewer than 4 pieces; 2.58 € each from 4.",
+   "note_cs": "Cena při odběru do 3 kusů; od 4 kusů 2,58 € za kus."
+  }
+ ]
+}

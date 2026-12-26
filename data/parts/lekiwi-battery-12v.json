@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "lekiwi-battery-12v",
+ "name": "12 V Li-ion battery pack, about 5 Ah, 5 A continuous, DC 5.5 × 2.1 mm plug, with charger",
+ "name_cs": "Akumulátor Li-ion 12 V, asi 5 Ah, trvale 5 A, konektor DC 5,5 × 2,1 mm, s nabíječkou",
+ "specs": {
+  "voltage": "12 V (3S)",
+  "current": "5 A continuous",
+  "width": "up to 56 mm (58 mm with the EU mount)"
+ },
+ "sources": [
+  {
+   "id": "aliexpress",
+   "supplier": "aliexpress",
+   "label": "Our estimate, no shop confirmed",
+   "url": "https://www.aliexpress.com/",
+   "price": 46,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    10,
+    25
+   ],
+   "vat_customs": "Depends on the shop.",
+   "checked": "2026-12-26",
+   "status": "estimate",
+   "recommend": true,
+   "note": "Price from the LeKiwi BOM (45.79 € on Amazon FR). We found no shop that states 5 A and a size that fits the printed holder: OpenELAB's 3S 6000 mAh kit is 60 mm wide, and a cheaper pack on Kaufland.cz gives only 1–2 A.",
+   "note_cs": "Cena z BOM LeKiwi (45,79 € na Amazonu FR). Nenašli jsme obchod, který uvádí 5 A i rozměr do tištěného držáku: sada 3S 6000 mAh z OpenELABu je široká 60 mm a levnější akumulátor na Kaufland.cz dá jen 1–2 A."
+  }
+ ]
+}

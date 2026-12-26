@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "poseidon",
-  "generated": "2026-12-18",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
   "oss_vat_uplift": 0.017,
@@ -12,7 +12,7 @@
    "unverified": "not seen; inferred or page silent",
    "estimate": "our assumption"
   },
-  "source": "Parts from our catalogue card and the project's hardware page. Botland CZ and Eckstein listings opened 2026-12-17/18; the pump mechanics are an estimate. We are not a seller: users buy directly from suppliers.",
+  "source": "Parts from our catalogue card and the project's hardware page. Shop pages opened 2026-12-17 to 2026-12-26 (each source keeps its date). We are not a seller: users buy directly from suppliers.",
   "license": {
    "hw": "BSD-2-Clause",
    "sw": "BSD-2-Clause",
@@ -62,18 +62,6 @@
    ],
    "shipping_status": "estimate"
   },
-  "aliexpress": {
-   "name": "AliExpress",
-   "country": "CN",
-   "url": "https://www.aliexpress.com/",
-   "vat": "cn_ioss",
-   "shipping_eur": [
-    0,
-    0
-   ],
-   "duty_eur_per_line": 3,
-   "shipping_status": "estimate"
-  },
   "prusa": {
    "name": "Prusa Center (Praha)",
    "country": "CZ",
@@ -94,6 +82,67 @@
    "shipping_eur": [
     0,
     15
+   ],
+   "shipping_status": "estimate"
+  },
+  "cncshop": {
+   "name": "CNCshop",
+   "country": "CZ",
+   "url": "https://www.cncshop.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.96
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "DPD to the door 120 Kč for parcels up to 45 kg and 1.7 m; free over 2,000 Kč.",
+   "shipping_note_cs": "DPD na adresu 120 Kč u balíků do 45 kg a 1,7 m; zdarma nad 2 000 Kč.",
+   "shipping_source": {
+    "url": "https://www.cncshop.cz/cenik-dopravneho",
+    "checked": "2026-12-26"
+   },
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "laskakit": {
+   "name": "LaskaKit",
+   "country": "CZ",
+   "url": "https://www.laskakit.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.8
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Published CZ rates: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD to the door 103–115 Kč; pickup points free from 1,000 Kč, door delivery free from 2,000 Kč. Order by 11:00 on a working day for same-day dispatch from Rychnov nad Kněžnou.",
+   "shipping_note_cs": "Zveřejněné sazby v ČR: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD na adresu 103–115 Kč; na výdejní místo zdarma od 1 000 Kč, na adresu zdarma od 2 000 Kč. Objednávky do 11:00 v pracovní den odcházejí z Rychnova nad Kněžnou týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.laskakit.cz/en/shipping-and-payment/",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
+  },
+  "hornbach": {
+   "name": "Hornbach CZ",
+   "country": "CZ",
+   "url": "https://www.hornbach.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4
    ],
    "shipping_status": "estimate"
   }
@@ -149,9 +198,29 @@
      "source": "botland_cz"
     },
     {
-     "component": "poseidon.mech",
+     "component": "poseidon.rod",
      "qty": 1,
-     "source": "aliexpress"
+     "source": "cncshop"
+    },
+    {
+     "component": "poseidon.lm6uu",
+     "qty": 2,
+     "source": "cncshop"
+    },
+    {
+     "component": "poseidon.coupler",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "poseidon.leadscrew",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "poseidon.screws",
+     "qty": 1,
+     "source": "laskakit"
     }
    ],
    "desc": "Controller ready for two more pumps.",
@@ -184,9 +253,29 @@
      "source": "botland_cz"
     },
     {
-     "component": "poseidon.mech",
+     "component": "poseidon.rod",
+     "qty": 2,
+     "source": "cncshop"
+    },
+    {
+     "component": "poseidon.lm6uu",
+     "qty": 6,
+     "source": "cncshop"
+    },
+    {
+     "component": "poseidon.coupler",
      "qty": 3,
-     "source": "aliexpress"
+     "source": "laskakit"
+    },
+    {
+     "component": "poseidon.leadscrew",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "poseidon.screws",
+     "qty": 1,
+     "source": "laskakit"
     }
    ],
    "desc": "The full set the controller can drive.",
@@ -345,7 +434,11 @@
    "name_cs": "Tyče, lineární ložiska, spojka, tyč M5, šrouby",
    "needed_for_wizard": false,
    "components": [
-    "poseidon.mech"
+    "poseidon.rod",
+    "poseidon.lm6uu",
+    "poseidon.coupler",
+    "poseidon.leadscrew",
+    "poseidon.screws"
    ],
    "link": {
     "url": "https://pachterlab.github.io/poseidon/hardware",
@@ -355,21 +448,6 @@
   }
  ],
  "notes": [
-  {
-   "id": "mechanics",
-   "level": "verify",
-   "title": "Pump mechanics are an estimate",
-   "title_cs": "Mechanika pumpy je odhad",
-   "text": "Rods, LM6UU bearings, the 5/5 mm coupler and the M5 lead screw were not on one Czech shop's shelf when we checked, so the plan carries one estimated line per pump. Buy them at a 3D-printer parts shop; the project's hardware page lists each part.",
-   "text_cs": "Tyče, ložiska LM6UU, spojku 5/5 mm a šroub M5 jsme při kontrole nenašli pohromadě v jednom českém obchodě, proto plán počítá s jedním odhadnutým řádkem na pumpu. Kupte je v obchodě s díly pro 3D tiskárny; stránka projektu s hardwarem uvádí každý díl.",
-   "sources": [
-    {
-     "label": "Poseidon hardware",
-     "url": "https://pachterlab.github.io/poseidon/hardware",
-     "checked": "2026-12-18"
-    }
-   ]
-  },
   {
    "id": "drivers",
    "level": "changed",
@@ -425,36 +503,175 @@
    "part": "stepper-nema17-jk42hs40-0504"
   },
   {
-   "id": "poseidon.mech",
-   "name": "Poseidon pump mechanics, one pump (estimate): 2× 6 mm rod 200 mm, 2× LM6UU, 5/5 mm coupler, M5 × 0.8 rod 170 mm + nut, M3 screws and nuts",
-   "name_cs": "Mechanika pumpy Poseidon, jedna pumpa (odhad): 2× tyč 6 mm 200 mm, 2× LM6UU, spojka 5/5 mm, závitová tyč M5 × 0,8 170 mm + matice, šrouby a matice M3",
+   "id": "poseidon.rod",
+   "name": "Precision guide shaft Ø6 mm h6, hardened and ground (price per metre)",
+   "name_cs": "Vodicí tyč Ø6 mm h6, kalená a broušená (cena za metr)",
    "specs": {
-    "per_pump": "2× steel rod Ø6 × 200 mm, 2× LM6UU, 1× flexible coupler 5/5 mm, 1× M5 × 0.8 threaded rod 170 mm + M5 nut, M3 × 20 ×4, M3 × 10 ×2, M3 nut ×2"
+    "diameter": "6 mm h6"
    },
    "sources": [
     {
-     "id": "aliexpress",
-     "supplier": "aliexpress",
-     "label": "AliExpress (search, estimate)",
-     "url": "https://www.aliexpress.com/",
-     "price": 9,
-     "currency": "EUR",
+     "id": "cncshop",
+     "supplier": "cncshop",
+     "label": "CNCshop – W6",
+     "url": "https://www.cncshop.cz/w-vodici-tyce/pro142.html",
+     "price": 320,
+     "currency": "CZK",
      "per": 1,
+     "stock": "In stock",
      "eta_days": [
-      10,
-      25
+      2,
+      5
      ],
-     "checked": "2026-12-18",
-     "status": "estimate",
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-10-13",
+     "status": "verified",
      "recommend": true,
-     "note": "Our estimate for one pump. No single Czech shop we checked stocks 6 mm rods, LM6UU and 5/5 mm couplers together: search these parts at a 3D-printer parts shop or AliExpress. The project lists the exact parts.",
-     "note_cs": "Náš odhad pro jednu pumpu. Žádný český obchod, který jsme prošli, nemá tyče 6 mm, LM6UU a spojky 5/5 mm pohromadě: hledejte je v obchodě s díly pro 3D tiskárny nebo na AliExpressu. Přesné díly uvádí projekt."
+     "note": "Cut to length by the shop: enter 200 mm and the number of pieces. One metre makes five 200 mm rods. Seen in a stored copy of the page dated 2026-10-13.",
+     "note_cs": "Obchod řeže na míru: zadejte 200 mm a počet kusů. Z metru je pět tyčí po 200 mm. Viděno v uložené kopii stránky z 13. 10. 2026."
     }
    ],
    "group": "Pump",
-   "role": "Guide rods, bearings, lead screw, screws",
-   "role_cs": "Vodicí tyče, ložiska, posuvový šroub, šrouby",
-   "part": "poseidon-mechanics-per-pump"
+   "role": "Two 200 mm guide rods per pump",
+   "role_cs": "Dvě vodicí tyče 200 mm na pumpu",
+   "part": "guide-shaft-6mm-h6"
+  },
+  {
+   "id": "poseidon.lm6uu",
+   "name": "Linear ball bearing LM6UU (6 × 12 × 19 mm)",
+   "name_cs": "Lineární kuličkové ložisko LM6UU (6 × 12 × 19 mm)",
+   "specs": {
+    "d": "6 mm",
+    "D": "12 mm",
+    "L": "19 mm"
+   },
+   "sources": [
+    {
+     "id": "cncshop",
+     "supplier": "cncshop",
+     "label": "CNCshop",
+     "url": "https://www.cncshop.cz/lm-uzavrene-kulickove-pouzdro/pro341.html",
+     "price": 50,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      2,
+      5
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Pump",
+   "role": "Two per pump, carry the pusher",
+   "role_cs": "Dvě na pumpu, nesou posuvník",
+   "part": "linear-bearing-lm6uu"
+  },
+  {
+   "id": "poseidon.coupler",
+   "name": "Flexible clamp coupler 5 × 5 mm, aluminium",
+   "name_cs": "Pružná svěrná spojka 5 × 5 mm, hliníková",
+   "specs": {
+    "code": "LA190041",
+    "bore": "5 / 5 mm",
+    "size": "Ø19 × 25 mm"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/pruzna-spojka-hlinikova-sviraci-5x5mm/",
+     "price": 2.37,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (54 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Pump",
+   "role": "Motor shaft to lead screw",
+   "role_cs": "Hřídel motoru na posuvový šroub",
+   "part": "flex-coupler-5x5"
+  },
+  {
+   "id": "poseidon.leadscrew",
+   "name": "Threaded rod M5 × 0.8, 1 m, zinc plated",
+   "name_cs": "Závitová tyč M5 × 0,8, 1 m, pozinkovaná",
+   "specs": {
+    "thread": "M5",
+    "length": "1000 mm",
+    "grade": "4.8"
+   },
+   "sources": [
+    {
+     "id": "hornbach",
+     "supplier": "hornbach",
+     "label": "Hornbach",
+     "url": "https://www.hornbach.cz/p/zavitova-tyc-m5-zn/4279646/",
+     "price": 17,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In store / 1–2 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true,
+     "note": "Cut 170 mm per pump; one rod is enough for five. Add one M5 nut per pump.",
+     "note_cs": "Uřízněte 170 mm na pumpu; jedna tyč stačí na pět. Přidejte jednu matici M5 na pumpu."
+    }
+   ],
+   "group": "Pump",
+   "role": "Lead screw, 170 mm per pump",
+   "role_cs": "Posuvový šroub, 170 mm na pumpu",
+   "part": "threaded-rod-m5-1m"
+  },
+  {
+   "id": "poseidon.screws",
+   "name": "LaskaKit M3 hex screw, nut and washer set, 1290 pcs",
+   "name_cs": "LaskaKit sada imbus šroubů, matic a podložek M3, 1290 ks",
+   "specs": {
+    "code": "LA180065B"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/laskakit-sada-imbus-sroubu--matic-a-podlozek-m3-1290ks/",
+     "price": 19.1,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (15 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-18",
+     "status": "verified",
+     "recommend": true,
+     "note": "430 screws M3×4–40 (40× M3×8), 430 nuts, 430 washers.",
+     "note_cs": "430 šroubů M3×4–40 (40× M3×8), 430 matic, 430 podložek."
+    }
+   ],
+   "group": "Pump",
+   "role": "M3 screws and nuts",
+   "role_cs": "Šrouby a matice M3",
+   "part": "m3-hex-screw-set-1290"
   },
   {
    "id": "poseidon.ctrl",

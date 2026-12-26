@@ -1,11 +1,11 @@
 {
  "meta": {
   "robot": "so102",
-  "generated": "2026-12-24",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "SO-ARM 102 BOM (docs/bom.md, read 2026-12-18); shop pages opened 2026-12-18. We are not a seller: users buy directly from suppliers.",
+  "source": "SO-ARM 102 BOM (docs/bom.md, read 2026-12-18); shop pages opened 2026-12-18 to 2026-12-26. We are not a seller: users buy directly from suppliers.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -175,6 +175,40 @@
     0
    ],
    "shipping_status": "unverified"
+  },
+  "kugellager_express": {
+   "name": "Kugellager-Express",
+   "country": "DE",
+   "url": "https://www.kugellager-express.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    9.9,
+    15
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "The product page says international shipping starts at €9.90; the rate for Czechia is not stated (upper end is our estimate).",
+   "shipping_note_cs": "Stránka produktu uvádí dopravu do zahraničí od 9,90 €; sazbu pro Česko neuvádí (horní mez je náš odhad).",
+   "eta_days_estimate": [
+    3,
+    8
+   ]
+  },
+  "loziska_aurednik": {
+   "name": "Auředník Ložiska",
+   "country": "CZ",
+   "url": "https://www.loziskaaurednik.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    3,
+    6
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "GLS or Zásilkovna; the price is shown at checkout (range is our estimate). Items in stock usually arrive within 5 working days.",
+   "shipping_note_cs": "GLS nebo Zásilkovna; cenu ukáže pokladna (rozpětí je náš odhad). Zboží skladem obvykle dorazí do 5 pracovních dnů.",
+   "eta_days_estimate": [
+    2,
+    7
+   ]
   }
  },
  "variants": {
@@ -254,7 +288,22 @@
      "source": "loziska_policka"
     },
     {
-     "component": "so102.hardware",
+     "component": "so102.gripper_bearing",
+     "qty": 2,
+     "source": "kugellager_express"
+    },
+    {
+     "component": "so102.gripper_rod",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "so102.oring",
+     "qty": 10,
+     "source": "loziska_aurednik"
+    },
+    {
+     "component": "so102.screws",
      "qty": 1,
      "source": "hornbach"
     },
@@ -314,7 +363,17 @@
      "source": "loziska_policka"
     },
     {
-     "component": "so102.hardware",
+     "component": "so102.gripper_bearing",
+     "qty": 2,
+     "source": "kugellager_express"
+    },
+    {
+     "component": "so102.gripper_rod",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "so102.screws",
      "qty": 1,
      "source": "hornbach"
     },
@@ -1211,9 +1270,114 @@
    "part": "bearing-6812"
   },
   {
-   "id": "so102.hardware",
-   "name": "SO-ARM 102 small hardware: screws M2/M3 (DIN 912/7991/913), nuts, 2× MF106ZZ, 2× rod Ø6 × 125 mm, 10× O-ring 8 × 2 mm",
-   "name_cs": "Drobný materiál SO-ARM 102: šrouby M2/M3 (DIN 912/7991/913), matice, 2× MF106ZZ, 2× tyč Ø6 × 125 mm, 10× O-kroužek 8 × 2 mm",
+   "id": "so102.gripper_bearing",
+   "name": "Flanged ball bearing MF106ZZ (6 × 10 × 3 mm)",
+   "name_cs": "Přírubové kuličkové ložisko MF106ZZ (6 × 10 × 3 mm)",
+   "specs": {
+    "d": "6 mm",
+    "D": "10 mm",
+    "B": "3 mm",
+    "flange": "11.2 mm"
+   },
+   "sources": [
+    {
+     "id": "kugellager_express",
+     "supplier": "kugellager_express",
+     "label": "Kugellager-Express",
+     "url": "https://www.kugellager-express.de/high-precision-miniature-ball-bearing-mf-106-zz-cn-v2-p6-srl-6x10x3-mm",
+     "price": 3.07,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Available",
+     "eta_days": [
+      3,
+      8
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true,
+     "note": "Price for fewer than 4 pieces; 2.58 € each from 4.",
+     "note_cs": "Cena při odběru do 3 kusů; od 4 kusů 2,58 € za kus."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Gripper main frame",
+   "role_cs": "Hlavní rám chapadla",
+   "part": "bearing-mf106zz"
+  },
+  {
+   "id": "so102.gripper_rod",
+   "name": "Stainless steel round rod Ø6 mm, 1 m",
+   "name_cs": "Nerezová kulatá tyč Ø6 mm, 1 m",
+   "specs": {
+    "diameter": "6 mm",
+    "length": "1000 mm"
+   },
+   "sources": [
+    {
+     "id": "hornbach",
+     "supplier": "hornbach",
+     "label": "Hornbach",
+     "url": "https://www.hornbach.cz/p/kruhovy-profil-nerez-o-6-mm-1-m/7813904/",
+     "price": 235,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In store / 1–2 days",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true,
+     "note": "Cut two 125 mm pieces and deburr the ends.",
+     "note_cs": "Uřízněte dva kusy po 125 mm a začistěte konce."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Gripper guides, 2 × 125 mm",
+   "role_cs": "Vedení chapadla, 2 × 125 mm",
+   "part": "steel-rod-6mm-stainless-1m"
+  },
+  {
+   "id": "so102.oring",
+   "name": "O-ring 8 × 2 mm, NBR 70",
+   "name_cs": "O-kroužek 8 × 2 mm, NBR 70",
+   "specs": {
+    "d": "8 mm",
+    "section": "2 mm"
+   },
+   "sources": [
+    {
+     "id": "loziska_aurednik",
+     "supplier": "loziska_aurednik",
+     "label": "Auředník – Rubena",
+     "url": "https://www.loziskaaurednik.cz/o-krouzek-8x2-nbr70/",
+     "price": 1.28,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (70 pcs)",
+     "eta_days": [
+      2,
+      7
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Between each leader servo and its horn (6 used, rest spare)",
+   "role_cs": "Mezi každým servem leaderu a jeho unašečem (6 použitých, zbytek rezerva)",
+   "part": "o-ring-8x2-nbr"
+  },
+  {
+   "id": "so102.screws",
+   "name": "Screw assortment M2/M3/M4 (socket head, with nuts)",
+   "name_cs": "Sortiment šroubů M2/M3/M4 (imbus, s maticemi)",
    "specs": {},
    "constraints": [],
    "substitutes": [],
@@ -1221,10 +1385,10 @@
     {
      "id": "hornbach",
      "supplier": "hornbach",
-     "label": "Hardware store (screw and bearing assortment), estimate",
+     "label": "Screw assortment, estimate",
      "country": "CZ",
      "url": "https://www.hornbach.cz/",
-     "price": 16,
+     "price": 20,
      "currency": "EUR",
      "per": 1,
      "eta_days": [
@@ -1235,14 +1399,14 @@
      "checked": "2026-12-18",
      "status": "estimate",
      "recommend": true,
-     "note": "BOM totals: fasteners $11.2, MF106ZZ $1.2, rods $4.8, O-rings $2.3 (US prices). Buy in any hardware/bearing shop.",
-     "note_cs": "Součty z BOM: spojovací materiál 11,2 $, MF106ZZ 1,2 $, tyče 4,8 $, O-kroužky 2,3 $ (ceny v USA). Koupíte v železářství či obchodě s ložisky."
+     "note": "Any M2/M3/M4 socket-head assortment; LeKiwi BOM lists one at 23.5 € (Amazon FR).",
+     "note_cs": "Libovolný sortiment imbusových šroubů M2/M3/M4; BOM LeKiwi uvádí 23,5 € (Amazon FR)."
     }
    ],
    "group": "Mechanics",
-   "role": "Screws, nuts, gripper bearings and rods, leader O-rings",
-   "role_cs": "Šrouby, matice, ložiska a tyče chapadla, O-kroužky leaderu",
-   "part": "so102-small-hardware"
+   "role": "Screws and nuts M2/M3 (exact list in the project BOM)",
+   "role_cs": "Šrouby a matice M2/M3 (přesný seznam v BOM projektu)",
+   "part": "screw-assortment-m2-m3-m4"
   },
   {
    "id": "so102.clamps",

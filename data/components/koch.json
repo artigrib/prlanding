@@ -2,11 +2,11 @@
  "$schema": "./schema/robot.schema.json",
  "meta": {
   "robot": "koch",
-  "generated": "2026-12-18",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "Koch v1.1 README BOM (read 2026-12-18); Generation Robots pages opened 2026-12-18, some served as stored copies from 25–26 Oct 2026 (their own dates). We are not a seller.",
+  "source": "Koch v1.1 README BOM (read 2026-12-18); Generation Robots pages opened 2026-12-18, some served as stored copies from 25–26 Oct 2026 (their own dates). Converter and jumper wires opened 2026-12-26. We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -34,13 +34,13 @@
  "suppliers": [
   "generationrobots",
   "eckstein",
-  "botland",
   "alza",
   "hornbach",
   "prusa",
   "craftcloud",
   "aliexpress",
-  "readme"
+  "readme",
+  "laskakit"
  ],
  "variants": {
   "checks": {},
@@ -92,9 +92,24 @@
      "source": "eckstein"
     },
     {
-     "component": "koch.wiring",
+     "component": "koch.step_down",
      "qty": 1,
-     "source": "botland"
+     "source": "laskakit"
+    },
+    {
+     "component": "koch.wires_mm",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "koch.wires_mf",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "koch.wires_ff",
+     "qty": 1,
+     "source": "laskakit"
     },
     {
      "component": "koch.psu_12v",
@@ -155,9 +170,24 @@
      "source": "eckstein"
     },
     {
-     "component": "koch.wiring",
+     "component": "koch.step_down",
      "qty": 1,
-     "source": "botland"
+     "source": "laskakit"
+    },
+    {
+     "component": "koch.wires_mm",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "koch.wires_mf",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "koch.wires_ff",
+     "qty": 1,
+     "source": "laskakit"
     },
     {
      "component": "koch.psu_12v",
@@ -408,11 +438,32 @@
    "role_cs": "Deska Waveshare, jedna na ruku"
   },
   {
-   "id": "koch.wiring",
-   "part": "koch-wiring-kit",
+   "id": "koch.step_down",
+   "part": "step-down-5v-5a-tps40057",
    "group": "Electronics",
-   "role": "5 V for the follower's XL330s; jumper wires",
-   "role_cs": "5 V pro XL330 followeru; propojovací kabely"
+   "role": "12 V → 5 V for the follower's XL330 servos",
+   "role_cs": "12 V → 5 V pro serva XL330 followeru"
+  },
+  {
+   "id": "koch.wires_mm",
+   "part": "dupont-mm-20cm-40",
+   "group": "Electronics",
+   "role": "Follower wiring",
+   "role_cs": "Zapojení followeru"
+  },
+  {
+   "id": "koch.wires_mf",
+   "part": "dupont-mf-10cm-40",
+   "group": "Electronics",
+   "role": "Follower wiring",
+   "role_cs": "Zapojení followeru"
+  },
+  {
+   "id": "koch.wires_ff",
+   "part": "dupont-ff-10cm-40",
+   "group": "Electronics",
+   "role": "Follower wiring",
+   "role_cs": "Zapojení followeru"
   },
   {
    "id": "koch.psu_12v",

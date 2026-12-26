@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "guide-shaft-6mm-h6",
+ "name": "Precision guide shaft Ø6 mm h6, hardened and ground (price per metre)",
+ "name_cs": "Vodicí tyč Ø6 mm h6, kalená a broušená (cena za metr)",
+ "specs": {
+  "diameter": "6 mm h6"
+ },
+ "sources": [
+  {
+   "id": "cncshop",
+   "supplier": "cncshop",
+   "label": "CNCshop – W6",
+   "url": "https://www.cncshop.cz/w-vodici-tyce/pro142.html",
+   "price": 320,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": [
+    2,
+    5
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-10-13",
+   "status": "verified",
+   "recommend": true,
+   "note": "Cut to length by the shop: enter 200 mm and the number of pieces. One metre makes five 200 mm rods. Seen in a stored copy of the page dated 2026-10-13.",
+   "note_cs": "Obchod řeže na míru: zadejte 200 mm a počet kusů. Z metru je pět tyčí po 200 mm. Viděno v uložené kopii stránky z 13. 10. 2026."
+  }
+ ]
+}
