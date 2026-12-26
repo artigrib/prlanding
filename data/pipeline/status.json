@@ -7,7 +7,7 @@
     "model": 28,
     "components": 28,
     "plan": 28,
-    "guide": 2,
+    "guide": 3,
     "sim_at_target": 28,
     "components_base_schema": 28,
     "done": 28
@@ -180,7 +180,7 @@
           "other": 0
         },
         "oldest_checked": "2026-10-27",
-        "newest_checked": "2026-12-24"
+        "newest_checked": "2026-12-26"
       },
       "plan": true,
       "plan_pages": {
@@ -310,15 +310,15 @@
           "spot.m4"
         ],
         "sources": {
-          "total": 15,
-          "verified": 12,
+          "total": 14,
+          "verified": 11,
           "carried": 0,
           "unverified": 1,
           "estimate": 2,
           "other": 0
         },
         "oldest_checked": "2026-12-18",
-        "newest_checked": "2026-12-21"
+        "newest_checked": "2026-12-26"
       },
       "plan": true,
       "plan_pages": {
@@ -360,15 +360,15 @@
           "sawppy.turnbuckle"
         ],
         "sources": {
-          "total": 15,
-          "verified": 10,
+          "total": 14,
+          "verified": 9,
           "carried": 0,
           "unverified": 1,
           "estimate": 4,
           "other": 0
         },
         "oldest_checked": "2026-12-18",
-        "newest_checked": "2026-12-21"
+        "newest_checked": "2026-12-26"
       },
       "plan": true,
       "plan_pages": {
@@ -458,8 +458,8 @@
           "estimate": 1,
           "other": 0
         },
-        "oldest_checked": "2026-12-17",
-        "newest_checked": "2026-12-21"
+        "oldest_checked": "2026-12-18",
+        "newest_checked": "2026-12-26"
       },
       "plan": true,
       "plan_pages": {
@@ -704,7 +704,7 @@
           "other": 0
         },
         "oldest_checked": "2026-12-15",
-        "newest_checked": "2026-12-21"
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {

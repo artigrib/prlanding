@@ -32,7 +32,6 @@
  },
  "suppliers": [
   "openelab",
-  "rpishop",
   "laskakit",
   "gensace_de",
   "rotorama",
@@ -68,7 +67,7 @@
     {
      "component": "sawppy.pi",
      "qty": 1,
-     "source": "rpishop"
+     "source": "botland_cz"
     },
     {
      "component": "sawppy.buck",
