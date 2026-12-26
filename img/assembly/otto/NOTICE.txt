@@ -1,0 +1,12 @@
+Otto DIY assembly step images (img/assembly/otto/) — printedrobotics.cz
+=======================================================================
+
+Source:  "Otto DIY instructions manual", V04, pages 1–11
+         OTTO_V02_BOM_STP_STL/OTTO_InstructionsManual_V04_arduino.pdf
+         https://github.com/makezonefablab/OttoDIY @ 34bdbaafc3e2b33659bed06a2583d0872da2bd69
+Author:  Camilo Parra Palacio, Otto DIY — http://www.ottodiy.com
+Licence: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+         https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes by printedrobotics.cz: the green page headers cropped off, two pages placed side by side in one image,
+resized and saved as WebP. The changed images are shared under the same licence, CC BY-SA 4.0.

@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "buzzer-passive-5v",
+ "name": "Passive buzzer 5 V, 9 × 5.5 mm",
+ "name_cs": "Pasivní bzučák 5 V, 9 × 5,5 mm",
+ "specs": {
+  "code": "LA216011",
+  "type": "passive, no built-in oscillator",
+  "current": "up to 60 mA"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/jiangsu-huaneng-elec-qmb-09b-05--pasivni-bzucak-5v/",
+   "price": 0.33,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (323 pcs)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true,
+   "note": "Put a 150 Ω resistor in the signal wire: the shop lists up to 60 mA, an Arduino Nano pin is rated for 40 mA.",
+   "note_cs": "Do signálového vodiče dejte rezistor 150 Ω: obchod uvádí odběr až 60 mA, pin Arduina Nano má limit 40 mA."
+  }
+ ]
+}

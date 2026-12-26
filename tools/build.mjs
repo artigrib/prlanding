@@ -126,6 +126,8 @@ const CONTENT = [
   { id: 'combat', cs: 'navody/bojovi-roboti-150-g/', en: 'en/guides/combat-robots-150-g/', nav: 'navody' },
   { id: 'licence', cs: 'navody/licence-open-source-hardwaru/', en: 'en/guides/open-source-hardware-licences/', nav: 'navody' },
   { id: 'assembly', cs: 'navody/so101-sestaveni/', en: 'en/guides/so101-assembly/', nav: 'navody' },
+  // public draft: from the authors' manual, not yet built by anyone; the page says so
+  { id: 'otto-assembly', cs: 'navody/otto-sestaveni/', en: 'en/guides/otto-assembly/', nav: 'navody' },
   { id: 'sil', cs: 'navody/so101-lerobot-simulace/', en: 'en/guides/so101-lerobot-simulation/', nav: 'navody' },
   { id: 'sil-kamery', cs: 'navody/so101-lerobot-kamery/', en: 'en/guides/so101-lerobot-cameras/', nav: 'navody' },
   { id: 'checklist', cs: 'navody/so101-sestaveni/kontrolni-seznam/', en: 'en/guides/so101-assembly/checklist/', nav: 'navody' },
@@ -249,15 +251,18 @@ function siteNav(path, root) {
   return `<nav class="nav" aria-label="${L === 'en' ? 'Main menu' : 'Hlavní menu'}">${links}</nav>`;
 }
 // header button = the next step for the robot of this page: kit -> its buying plan, plan -> its simulation (SO-101: the
-// build guide; no simulation: the kit page), SO-101 guides and build log -> the SO-101 plan. Pages without a robot -> the quiz.
+// and Otto: the build guide; no simulation: the kit page), SO-101 and Otto guides, SO-101 build log -> the plan. Pages without a robot -> the quiz.
 function sitePill(path, root) {
   const en = path.startsWith('en/'), L = en ? 'en' : 'cs';
   const kit = (path.match(/^(?:sada|en\/kit)\/([^/]+)\//) || [])[1], plan = (path.match(/^(?:en\/)?plan\/([^/]+)\//) || [])[1];
   const so101 = /^(navody\/so101-|stavba\/so101\/|en\/guides\/so101-|en\/build\/so101\/)/.test(path);
+  const otto = /^(navody\/otto-|en\/guides\/otto-)/.test(path);
   const planOf = id => `${en ? 'en/' : ''}plan/${id}/`;
   let to;   // [href, label, short label for phones]
   if (kit) to = [planOf(kit), en ? 'Buying plan' : 'Plán nákupu'];
   else if (plan === 'so101') to = en ? ['en/guides/so101-assembly/', 'SO-101 build guide', 'Guide'] : ['navody/so101-sestaveni/', 'Návod ke stavbě SO-101', 'Návod'];
+  else if (plan === 'otto') to = en ? ['en/guides/otto-assembly/', 'Otto build guide', 'Guide'] : ['navody/otto-sestaveni/', 'Návod ke stavbě Otta', 'Návod'];
+  else if (otto) to = [planOf('otto'), en ? 'Otto buying plan' : 'Plán nákupu Otto', en ? 'Buying plan' : 'Plán nákupu'];
   else if (plan) {
     const r = W[L].PR_ROBOTS.find(x => x.id === plan);
     to = r.sim ? [W[L].PR_SIM_HREF(r, null, L), en ? 'Try the simulation' : 'Vyzkoušet simulaci', en ? 'Simulation' : 'Simulace']

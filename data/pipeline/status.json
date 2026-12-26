@@ -7,7 +7,7 @@
     "model": 28,
     "components": 28,
     "plan": 28,
-    "guide": 1,
+    "guide": 2,
     "sim_at_target": 28,
     "components_base_schema": 28,
     "done": 28
@@ -270,7 +270,7 @@
           "other": 0
         },
         "oldest_checked": "2026-12-18",
-        "newest_checked": "2026-12-24"
+        "newest_checked": "2026-12-26"
       },
       "plan": true,
       "plan_pages": {
@@ -280,7 +280,7 @@
       "sim": "S3",
       "sim_target": "S3",
       "sim_page": "sim/robot/?id=otto",
-      "guide": false,
+      "guide": true,
       "device": false,
       "done": {
         "components": true,

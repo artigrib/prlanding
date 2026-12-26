@@ -46,7 +46,7 @@
       "model": true,
       "components": true,
       "plan": true,
-      "guide": false,
+      "guide": true,
       "sim": "S3"
     },
     "spot": {
