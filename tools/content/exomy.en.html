@@ -1,0 +1,448 @@
+<!--meta
+{"title":"ExoMy rover build guide, step by step | printedrobotics.cz",
+ "description":"Draft guide to building the ExoMy rover in seven stages: printing, bench electronics, bogies and head, wiring, calibrating 12 servos and the first drive.",
+ "ogTitle":"Building the ExoMy rover, step by step",
+ "ogDesc":"The stages of an ExoMy six-wheel rover build with time estimates, a screw table, a power diagram and fixes. Based on the wiki by its authors at ESA.",
+ "h":"ExoMy assembly",
+ "crumb":[["Guides","navody"]],
+ "article":true,"howto":true,"date":"2026-12-26",
+ "image":"img/exomy_white.jpg","imageW":1200,"imageH":900,"imageAlt":"The ExoMy six-wheel rover, rendered from the CAD project"}
+-->
+<!-- stage times: data/components/exomy.json build_time (checked by tests/exomy-guide.test.mjs) -->
+<section class="g doc-hero">
+<div class="a1 mono">Draft guide · 26 Dec 2026</div>
+<div class="a4" style="display:flex;flex-direction:column;gap:20px">
+<h1>Building the ExoMy rover, step by step</h1>
+<p class="lead">Build a six-wheel rover modelled on the ExoMars mission, from the first print to driving it from a web browser. Seven stages, each with a time estimate, difficulty, checklist and what to do when it doesn’t work.</p>
+<p class="doc-note"><i aria-hidden="true"></i><span><b>This is a draft.</b> We haven’t built a rover from it yet. Steps, screws and commands come from the <a href="https://github.com/esa-prl/ExoMy/wiki">authors’ wiki</a> (ESA Planetary Robotics Lab), the parts lists of release 1.0.2 and <a href="https://github.com/esa-prl/ExoMy_Software">their software</a> (as of 26 Dec 2026). Anything not in those sources is marked <b>our note</b>. All times are <b>estimates</b>. Where the guide and the wiki differ and we don’t explain why, the wiki wins.</span></p>
+<ol class="toc" aria-label="Contents">
+<li><a href="#overview">Overview</a></li><li><a href="#e0">0 Before you build</a></li><li><a href="#e1">1 Printing</a></li><li><a href="#e2">2 Bench electronics</a></li><li><a href="#e3">3 Mechanics</a></li><li><a href="#e4">4 Wiring</a></li><li><a href="#e5">5 Calibration and driving</a></li><li><a href="#e6">6 Sim and real</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#sources">Sources</a></li>
+</ol>
+<p class="doc-act"><a class="btn btn-o" href="{root}en/plan/exomy/">Parts buying plan <span aria-hidden="true">→</span></a><a class="btn btn-o" href="{root}sim/tasks/?id=exomy&amp;lang=en">Drive it in the simulation <span aria-hidden="true">→</span></a></p>
+</div>
+</section>
+
+<section class="section" id="overview">
+<div class="g rule">
+<div class="a1 mono">Overview</div>
+<div class="a4 prose">
+<h2>Seven stages, an estimated 12 to 25 hours of work plus printing</h2>
+<figure class="doc-fig"><img src="{root}img/exomy_white.jpg" alt="The ExoMy six-wheel rover, rendered from the CAD project" width="1200" height="900" loading="lazy"><figcaption>Fig. 1 – ExoMy, rendered from the CAD project (not a photo of a build).</figcaption></figure>
+<p>ExoMy has six wheels and each one both drives and steers, which is why it needs 12 servos. The wheels sit on three freely pivoting arms (bogies), one on each side and one at the back. The order follows the wiki: <b>electronics and software are tested on the bench before anything is screwed together</b>, and <b>the wheels go on only after calibration</b>.<sup><a href="#sources">1</a></sup></p>
+<div class="doc-t-wrap" tabindex="0" role="region" aria-label="Build stages and time estimates">
+<table class="doc-t">
+<thead><tr><th scope="col">Stage</th><th scope="col">Time estimate</th><th scope="col">Difficulty</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#e0">0 Before you build</a></th><td>shopping and reading, not counted</td><td>easy</td></tr>
+<tr><th scope="row"><a href="#e1">1 Printing</a></th><td>≈ 90 h printer + 2–4 h work</td><td>medium</td></tr>
+<tr><th scope="row"><a href="#e2">2 Bench electronics</a></th><td>4–8 h</td><td>hard, soldering</td></tr>
+<tr><th scope="row"><a href="#e3">3 Mechanics</a></th><td>3–6 h</td><td>medium</td></tr>
+<tr><th scope="row"><a href="#e4">4 Wiring</a></th><td>2–4 h</td><td>medium</td></tr>
+<tr><th scope="row"><a href="#e5">5 Calibration and driving</a></th><td>1–3 h</td><td>medium</td></tr>
+<tr><th scope="row"><a href="#e6">6 Sim and real</a></th><td>optional</td><td>easy</td></tr>
+<tr><th scope="row">Total</th><td>≈ 12–25 h work + ≈ 90 h printing</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">The hours are our estimate. The authors say two to three weeks from start to finish: about two weeks of printing on a single printer, half a day for the electronics and one to two days for assembly. They put the cost at €250 to €500, depending on what you already own.<sup><a href="#sources">1</a></sup></p>
+</div>
+</div>
+</section>
+
+<section class="section" id="e0">
+<div class="g rule">
+<div class="a1 mono">0 — Before you build</div>
+<div class="a4 prose">
+<h2>Tools, parts and three things to settle before you buy</h2>
+<p class="stage-meta"><span>Time <b>depends on delivery</b></span><span>Difficulty <b>easy</b></span></p>
+<h3>Tools</h3>
+<ul>
+<li>A set of hex keys, a small and a medium Phillips screwdriver, pliers, scissors and <b>safety glasses</b>.<sup><a href="#sources">1</a></sup></li>
+<li>A soldering iron, solder, heat-shrink tubing, a multimeter and a thin flat screwdriver for the converter trimmers.<sup><a href="#sources">2</a></sup></li>
+<li>For setup: an HDMI monitor (the Raspberry Pi 4 has micro HDMI), keyboard, mouse, USB-C power supply and a microSD card. The authors use 16 GB.<sup><a href="#sources">4</a></sup></li>
+<li>A LiPo charger, a fireproof bag and a battery voltage alarm.<sup><a href="#sources">1</a></sup></li>
+</ul>
+<h3>Check before you buy</h3>
+<p>The authors’ parts list dates from 2020 and some parts are no longer sold. For two of the replacements it matters which one you buy:</p>
+<ul>
+<li class="fix"><b>Camera: the authors’ software needs Camera Module 2, not Module 3.</b> It reads the picture from <code>/dev/video0</code> through the legacy camera system of Raspberry Pi OS.<sup><a href="#sources">4, 6</a></sup> According to Raspberry Pi, that system supports only Camera Module 1, Module 2 and the HQ Camera and will never support newer modules.<sup><a href="#sources">7</a></sup> With Module 3 the rover would drive, but you would have to get the picture working yourself.</li>
+<li class="fix"><b>Servo board: Adafruit and Waveshare are not powered the same way.</b> The authors’ diagram assumes the Adafruit Servo HAT, fed by its own 6 V branch.<sup><a href="#sources">2</a></sup> The Waveshare Servo Driver HAT has the same PCA9685 chip, but feeds the servos from its own 5 V rail, which is tied to the Raspberry Pi from the factory and delivers 3 A at most. Its VIN input takes 6 to 12 V.<sup><a href="#sources">8</a></sup> So don’t copy the authors’ wiring onto it unchanged, see <a href="#hat">stage 4</a>.</li>
+<li class="fix"><b>Servos: 6 standard and 6 continuous rotation.</b> They look the same. The standard ones (180°) steer the wheels, the continuous ones drive them.<sup><a href="#sources">1</a></sup> Our note: label them as soon as you unpack them.</li>
+</ul>
+<h3>Safety</h3>
+<p class="doc-note"><i aria-hidden="true"></i><span><b>LiPo battery.</b> A three-cell LiPo can catch fire if shorted, punctured or fully drained. Charge it under supervision in a fireproof bag, never drain it completely, and always drive with the voltage alarm plugged in.<sup><a href="#sources">4</a></sup> Our note: disconnect the battery every time you change the wiring, and stop using a puffed one. Children should build with an adult.</span></p>
+<h3>Checklist</h3>
+<ul class="chk">
+<li>12 servos, labelled: 6 standard, 6 continuous rotation. Each with its cross-shaped horn and horn screw.</li>
+<li>Raspberry Pi 4, microSD card, camera, long camera cable (the authors use 30 cm).</li>
+<li>A servo board, and a clear plan for powering it.</li>
+<li>2 adjustable LM2596 converters, a 3S LiPo battery, a mating XT60 connector, a voltage alarm.</li>
+<li>2 switches, a cable with a USB-C plug, 0.5 mm² wire, heat-shrink tubing.</li>
+<li>8 servo extension cables, zip ties.</li>
+<li>Screws from the <a href="#screws">table in stage 3</a>.</li>
+</ul>
+<p class="src">Most of the parts, with prices and shops, are in the <a href="{root}en/plan/exomy/">buying plan</a>. The long camera cable, USB-C cable, wire and heat-shrink are not separate items in it yet.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="e1">
+<div class="g rule">
+<div class="a1 mono">1 — Printing</div>
+<div class="a4 prose">
+<h2>54 PLA parts, starting with a test wheel and bearing</h2>
+<p class="stage-meta"><span>Time <b>≈ 90 h printer + 2–4 h work (estimate)</b></span><span>Difficulty <b>medium</b></span></p>
+<p>The STL files and the settings for each part are in the <a href="https://github.com/esa-prl/ExoMy/releases">project release</a>. The authors recommend:<sup><a href="#sources">3</a></sup></p>
+<ul>
+<li>A build volume of at least <b>202 × 202 × 110 mm</b>. Printers they used include the Ender 3 Pro and the Ultimaker 3.</li>
+<li>PLA, <b>0.4 mm</b> nozzle, <b>0.15 mm</b> layers, <b>20 %</b> infill.</li>
+<li>In theory <b>1.5 kg</b> of filament is enough; allow extra for failed prints.</li>
+<li>For direct sunlight or water, choose PETG, ABS or nylon instead: PLA softens in the sun.</li>
+</ul>
+<p><b>Test first.</b> Print one wheel, one wheel bracket with its plate, a bogie bearing and a bogie. Most screws cut their thread straight into the plastic, so the holes have to suit your printer.<sup><a href="#sources">3</a></sup></p>
+<h3 id="what-to-print">What to print</h3>
+<div class="doc-t-wrap" tabindex="0" role="region" aria-label="Printed parts from the parts list">
+<table class="doc-t">
+<thead><tr><th scope="col">Group</th><th scope="col">Parts and quantity</th><th scope="col">Supports</th></tr></thead>
+<tbody>
+<tr><th scope="row">Body</th><td>P01 chassis 1×, P04 battery hold-down 1×, P14 Raspberry Pi holder 2×, P15 converter hold-down 2×, P02 drill 1×, P13 port cover 1×</td><td>P01 only</td></tr>
+<tr><th scope="row">Bogies</th><td>P03 bearing 3×, P19 bogie 3× (rear 1×, side 2×), P17 cable cover 3× (rear 1×, side 2×)</td><td>all</td></tr>
+<tr><th scope="row">Wheels</th><td>P28 wheel bracket 6× (left wiring 3×, right wiring 3×), P29 bracket plate 6×, P30 wheel 6×, P32 wheel plate 6×</td><td>only P30 in the authors’ table</td></tr>
+<tr><th scope="row">Top and head</th><td>P11 top 1×, P12 solar panel 2× (left and right), P21 mast 1×, P20 head 1×, P22 eye white 2×, P23 pupil 2×, P24 mouth latch 1×, P25 mouth 1×, P33 camera holder 1×, P26 hat or eyebrows 1×</td><td>P20, P21, P26</td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">From the MI_Print_Settings file of release 1.0.2.<sup><a href="#sources">5</a></sup> The sources disagree on P28: the table says no supports, the wiki says “touching buildplate” and shows <a href="https://github.com/esa-prl/ExoMy/wiki/3D-Printing">the orientation that makes the bracket stronger</a>. Multi-colour printing is only decoration; for one colour, use the file without a number at the end of its name.</p>
+<h3>Threaded inserts</h3>
+<p>Melt <b>four brass M3 inserts</b> into the chassis with a soldering iron. They hold the top, which comes off often.<sup><a href="#sources">3</a></sup> Practise on a test print first: the chassis is the largest part.</p>
+<h3>Checklist</h3>
+<ul class="chk">
+<li>The test wheel, bracket, bearing and bogie fit, and a screw holds in the plastic.</li>
+<li>All 54 pieces from the table, brims and supports removed.</li>
+<li>3 wheel brackets with left wiring and 3 with right, labelled.</li>
+<li>4 M3 inserts set straight in the top edge of the chassis.</li>
+</ul>
+<h3>If it doesn’t work</h3>
+<ul>
+<li class="fix"><b>A screw spins in the plastic.</b> The hole is too big or the thread is stripped. Reduce the hole in CAD and print the part again.<sup><a href="#sources">3</a></sup></li>
+<li class="fix"><b>Putting a screw back into a thread it has already cut.</b> Turn it anticlockwise until you feel a click, and only then tighten. Otherwise you cut a second thread and weaken the joint.<sup><a href="#sources">3</a></sup></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="e2">
+<div class="g rule">
+<div class="a1 mono">2 — Bench electronics</div>
+<div class="a4 prose">
+<h2>Wire harness, voltages, software and a two-servo test</h2>
+<p class="stage-meta"><span>Time <b>4–8 h (estimate)</b></span><span>Difficulty <b>hard, soldering</b></span></p>
+<h3>How the rover is powered</h3>
+<figure class="doc-fig">
+<svg viewBox="0 0 360 430" role="img" aria-labelledby="exomy-pw-t" style="display:block;width:100%;max-width:460px;height:auto;background:var(--stone);border-radius:var(--r-s)" font-family="inherit" font-size="13" text-anchor="middle">
+<title id="exomy-pw-t">Power diagram: a 3S LiPo battery through an XT60 connector into main switch 1. From there one branch goes through converter 2 at 5 V to the Raspberry Pi, the other through motor switch 2 and converter 1 at 6 V to the servo board and twelve servos.</title>
+<g fill="none" stroke="var(--accent)" stroke-width="2.5"><path d="M180 62V88M180 130V152H92V176M180 152H268V256M92 218V256M92 298V334M268 298V334"/></g>
+<g fill="#fff" stroke="var(--ink)" stroke-width="1.5"><rect x="90" y="20" width="180" height="42" rx="4"/><rect x="90" y="88" width="180" height="42" rx="4"/><rect x="16" y="176" width="152" height="42" rx="4"/><rect x="16" y="256" width="152" height="42" rx="4"/><rect x="192" y="256" width="152" height="42" rx="4"/><rect x="16" y="334" width="152" height="58" rx="4"/><rect x="192" y="334" width="152" height="58" rx="4"/></g>
+<g fill="var(--ink)"><text x="180" y="46">3S LiPo, 11.1 V, XT60</text><text x="180" y="114">Switch 1: main</text><text x="92" y="202">Switch 2: motors</text><text x="92" y="282">Converter 1: 6.0 V</text><text x="268" y="282">Converter 2: 5.0 V</text><text x="92" y="358">Servo board</text><text x="92" y="378">12 servos</text><text x="268" y="358">USB-C</text><text x="268" y="378">Raspberry Pi</text></g>
+<text x="180" y="416" fill="var(--mute)" font-size="12">Only plus is drawn. GND runs from switch 1 to both converters.</text>
+</svg>
+<figcaption>Fig. 2 – Power with the Adafruit Servo HAT, redrawn from the <a href="https://github.com/esa-prl/ExoMy/wiki/v1.0.2/Electrical_Drawings/ExoMy_bb.pdf">authors’ diagram</a>. The Waveshare board has <a href="#hat">different rules</a>.</figcaption>
+</figure>
+<p>The main switch turns everything on, the second one only the motors. That lets you keep the rover on with no power to the wheels.</p>
+<p class="src">Mind the numbering in the wiki: in one place the soldering text calls the motor branch DC/DC 2 by mistake, and the switch 2 section says “switch 1”. The diagram is unambiguous and we follow it.</p>
+<h3>Soldering the harness</h3>
+<p>Measure the wires inside the chassis first and leave them longer. Slide the heat-shrink on <b>before</b> soldering. After every joint, check with a multimeter that plus and GND are not connected.<sup><a href="#sources">2</a></sup></p>
+<ol>
+<li><b>Switch 1:</b> plus and GND from the battery go to its input. On the output, two GND wires (one to each converter) and two plus wires (to converter 2 and to switch 2).</li>
+<li><b>Switch 2:</b> plus comes in from switch 1, and plus from the middle terminal goes to converter 1. If your toggle switch has three terminals, cut off one of the outer ones to lower the risk of a short.</li>
+<li><b>Converter 1 (motors):</b> two wires from OUT+ and OUT− to the servo board.</li>
+<li><b>Converter 2 (Raspberry Pi):</b> the cable with the USB-C plug on OUT+ and OUT−. If it is a data cable, use only red and GND and cut off the data wires.</li>
+<li><b>The battery connector</b> comes last. Plus to plus; the XT60 body is marked.</li>
+</ol>
+<h3 id="voltages">Setting the voltages</h3>
+<p>Do this <b>before you connect the Raspberry Pi or any servo to the converters</b>. Turn both switches off, connect the battery, turn on the main switch and measure the output with a multimeter while you turn the blue trimmer:<sup><a href="#sources">2</a></sup></p>
+<ul>
+<li>Converter 2 for the Raspberry Pi: <b>5.0 V</b>.</li>
+<li>Converter 1 for the servos (turn on switch 2 as well): <b>6.0 V</b>. The Parallax servos take no more: their maker rates them for 4 to 6 V.<sup><a href="#sources">11</a></sup></li>
+</ul>
+<h3 id="software">Software on the Raspberry Pi</h3>
+<p>The rover’s program runs in Docker with Ubuntu and ROS.<sup><a href="#sources">4</a></sup></p>
+<p class="doc-note"><i aria-hidden="true"></i><span><b>The software dates from January 2021 and what it is built on is no longer supported.</b> It uses ROS Melodic, whose support ended in April 2023.<sup><a href="#sources">6, 10</a></sup> We haven’t tried building the container on a current system. Our note: the closest match to the original steps is Raspberry Pi OS <b>Bullseye, 32-bit</b>. Docker still supports it up to version 28,<sup><a href="#sources">9</a></sup> while the newer Bookworm no longer has the legacy camera system.<sup><a href="#sources">7</a></sup> Connect the rover only to your own network: the control page has no password.</span></p>
+<ol>
+<li>Write the system to the card with Raspberry Pi Imager. Name the user <code>pi</code>; the commands below assume it.</li>
+<li>In Raspberry Pi Configuration, enable <b>Camera, SSH and I2C</b> and reboot.</li>
+<li>Update the system and reboot: <code>sudo apt-get update</code>, then <code>sudo apt-get full-upgrade</code>.</li>
+<li>Install Docker and download the software:</li>
+</ol>
+<pre tabindex="0"><code>curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+sudo usermod -aG docker pi
+sudo reboot now
+
+# after the reboot
+docker run hello-world
+git clone https://github.com/esa-prl/ExoMy_Software.git ~/ExoMy_Software</code></pre>
+<p>One script starts the container. The first run builds it, which takes a while:<sup><a href="#sources">4</a></sup></p>
+<pre tabindex="0"><code>sh ~/ExoMy_Software/docker/run_exomy.sh -c   # motor setup
+sh ~/ExoMy_Software/docker/run_exomy.sh -a   # driving, also starts at power-on
+sh ~/ExoMy_Software/docker/run_exomy.sh -s   # stops the automatic start</code></pre>
+<h3>Bench test</h3>
+<ol>
+<li>Switches off, battery disconnected. Connect the Raspberry Pi, servo board and converters as in the diagram.</li>
+<li>Connect the battery. Nothing should happen.</li>
+<li>Turn on switch 1. The Raspberry Pi boots and the servo board input reads <b>0 V</b>.</li>
+<li>Turn on switch 2. The servo board input reads <b>6.0 V</b>.</li>
+<li>Turn everything off. Plug one standard and one continuous servo into the board and note their channel numbers.</li>
+<li>Turn it on, start the container with <code>-c</code> and run <code>python motor_test.py 3</code> in it (your channel number). Choose <code>2</code> and move the servo with the <code>a</code> and <code>d</code> keys, pressing Enter after each.<sup><a href="#sources">2, 6</a></sup></li>
+</ol>
+<h3>Checklist</h3>
+<ul class="chk">
+<li>Converter 2 gives 5.0 V, converter 1 gives 6.0 V, and the trimmers stay as they are.</li>
+<li>Switch 2 cuts only the motors; the Raspberry Pi keeps running.</li>
+<li>Every joint is covered with heat-shrink.</li>
+<li>Both the standard and the continuous servo moved.</li>
+</ul>
+<h3>If it doesn’t work</h3>
+<ul>
+<li class="fix"><b>The Raspberry Pi doesn’t boot.</b> Measure 5 V at converter 2 and check the USB-C plug. A rainbow screen means the system didn’t load from the card: write it again.<sup><a href="#sources">1</a></sup></li>
+<li class="fix"><b>Message <code>python: command not found</code>.</b> Type <code>python3</code> instead of <code>python</code>.<sup><a href="#sources">1</a></sup></li>
+<li class="fix"><b>The script can’t find the servo board.</b> Our note: check that I2C is enabled and that the board sits on all 40 pins.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="e3">
+<div class="g rule">
+<div class="a1 mono">3 — Mechanics</div>
+<div class="a4 prose">
+<h2>Chassis, three bogies, head and top</h2>
+<p class="stage-meta"><span>Time <b>3–6 h (estimate)</b></span><span>Difficulty <b>medium</b></span></p>
+<p>Build each group on its own; you join them in stage 4. Most screws cut their thread into the plastic: put them all in loosely first, then tighten one by one, and <b>don’t overtighten</b>.<sup><a href="#sources">1</a></sup></p>
+<h3 id="screws">Screws</h3>
+<div class="doc-t-wrap" tabindex="0" role="region" aria-label="Screws by group">
+<table class="doc-t" data-testid="exomy-screws">
+<thead><tr><th scope="col">Group</th><th scope="col">Screws</th><th scope="col">What they hold</th></tr></thead>
+<tbody>
+<tr><th scope="row">Chassis</th><td>12× M4×10, 9× M3×8, 4× M3×20</td><td>three bogie bearings with 4× M4×10 each; battery and Raspberry Pi holders 9× M3×8; converter hold-downs 4× M3×20</td></tr>
+<tr><th scope="row">Three bogies</th><td>42× M4×10, 12× M3×8</td><td>steering servo 3× M4×10, drive servo 4× M4×10, wheel bracket 2× M3×8 (each per wheel)</td></tr>
+<tr><th scope="row">Head</th><td>8× M3×6 countersunk, 4× M2×5, 2× M3×8</td><td>eyes and mouth latch; camera; camera holder</td></tr>
+<tr><th scope="row">Top</th><td>12× M3×8</td><td>solar panels, mast to head and mast to top, 4 each</td></tr>
+<tr><th scope="row">Integration</th><td>3× M5×30, 6× M4×16, 3× M3×6 countersunk, 16× M3×8, 3× M2.5×6</td><td>bogie pivots; cable covers; wheels 12× and top 4×; servo board on 3 M2.5×11 standoffs</td></tr>
+<tr><th scope="row">Total</th><td colspan="2">54× M4×10, 6× M4×16, 3× M5×30, 51× M3×8, 11× M3×6 countersunk, 4× M3×20, 4× M2×5, 3× M2.5×6</td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">Added up from the group parts lists of release 1.0.2; the sum matches the overall parts list.<sup><a href="#sources">5</a></sup> The integration list leaves out the four M3×8 screws for the top; the wiki text names them, and they are exactly what the total is missing. On top of these, 4 M3 inserts and 3 M2.5×11 standoffs.</p>
+<h3>Chassis</h3>
+<ol>
+<li>Screw on the three bogie bearings (4× M4×10 each). <b>The round hole must be at the bottom.</b> This is hard to fix later.</li>
+<li>Fit both switches into their cutouts and tighten the nut; the toothed washer goes with its teeth against the plastic.</li>
+<li>Clamp the converters with their hold-downs (4× M3×20). Don’t press on the components, and leave the trimmer within reach.</li>
+<li>Run the battery cable along the right wall and secure the cables with three zip ties. The USB-C cable stays loose.</li>
+<li>Screw on the battery hold-down and the two Raspberry Pi holders (9× M3×8 in total). The upper holes of the Raspberry Pi holders go nearer the port cutout. Don’t mount the Raspberry Pi yet.</li>
+</ol>
+<h3 id="bogies">Bogies</h3>
+<figure class="doc-fig"><picture><source type="image/webp" srcset="{root}img/assembly/exomy/02-corner-600.webp 600w, {root}img/assembly/exomy/02-corner-1200.webp 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)"><img src="{root}img/assembly/exomy/02-corner-1200.jpg" srcset="{root}img/assembly/exomy/02-corner-600.jpg 600w, {root}img/assembly/exomy/02-corner-1200.jpg 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)" alt="The rear bogie: a steering servo at the end of the arm, the bracket with the drive servo below it and the wheel next to it" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption>Fig. 3 – One corner of the rear bogie: 1 steering servo, 2 wheel bracket on its horn, 3 drive servo, 4 wheel with its plate. The wheel goes on only in stage 5 (rendered from the CAD model, screws not drawn).</figcaption></figure>
+<ol>
+<li>Take the horn off a standard servo and keep its screw. Put the servo into the bogie with its shaft as far from the middle of the bogie as it goes and fix it with <b>three</b> M4×10 screws. Leave the upper outer hole free for the cable cover.</li>
+<li><b>Find the servo’s centre.</b> Fit the horn, turn it left to the stop, then back by 90° (Parallax servos have a 180° range). Take the horn off, refit it rotated by 45° and screw it on. The wheel bracket must then turn 90° to both sides.</li>
+<li>Put a <b>continuous rotation</b> servo into each of the six wheel brackets. Lay the cable in the channel behind the servo and screw the servo on (4× M4×10).</li>
+<li>Bring the bracket up under the steering servo’s horn so that its lip sits above the horn. Slide in plate P29, which also clamps the cable, and fix it with 2× M3×8.</li>
+<li>Plug an extension onto the drive cable. Turn the wheel bracket to both stops, check that the cable never pulls tight, and only then tighten the zip ties.</li>
+<li>Repeat for both side bogies. Put the cable covers aside for now.</li>
+</ol>
+<p><b>Left and right brackets:</b> the rear and side bogies have them swapped. Check the drawings of the <a href="https://github.com/esa-prl/ExoMy/wiki/v1.0.2/Technical_Drawings/PDF/AI_Rear_Bogie_BoM.pdf">rear</a> and <a href="https://github.com/esa-prl/ExoMy/wiki/v1.0.2/Technical_Drawings/PDF/AI_Side_Bogie_BoM.pdf">side</a> bogie, or the cable will have too much slack.<sup><a href="#sources">1</a></sup></p>
+<h3>Head and top</h3>
+<ol>
+<li>Push the pupils into the eye whites from the correct side and screw the eyes on with countersunk M3×6. The holes are shallow. Fix the mouth latch with the same screws, lift it and insert the mouth.</li>
+<li>Screw the camera to its holder (4× M2×5), without the cable. Put two M3×8 screws part of the way into the head, hang the holder on them and tighten.</li>
+<li>From below the top, screw on both solar panels (4× M3×8), then the mast to the head (4×) and the mast to the top (4×). The panels are decoration; they don’t charge anything.</li>
+</ol>
+<h3>Checklist</h3>
+<ul class="chk">
+<li>All three bearings have the round hole at the bottom.</li>
+<li>Standard servos in the bogies, continuous rotation servos in the wheel brackets.</li>
+<li>Every wheel bracket turns 90° to both sides without pulling its cable.</li>
+<li>Wheels, cable covers and Raspberry Pi are not mounted yet.</li>
+</ul>
+<h3>If it doesn’t work</h3>
+<ul>
+<li class="fix"><b>A wheel bracket turns further to one side.</b> The servo horn is off centre. Take it off and find the centre again.</li>
+<li class="fix"><b>The cables rub.</b> The authors suggest wrapping them lengthwise in electrical tape inside the wheel bracket, where they enter the bogie and in the bearing.<sup><a href="#sources">1</a></sup></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="e4">
+<div class="g rule">
+<div class="a1 mono">4 — Wiring</div>
+<div class="a4 prose">
+<h2>Bogies onto the chassis, Raspberry Pi and 12 cables</h2>
+<p class="stage-meta"><span>Time <b>2–4 h (estimate)</b></span><span>Difficulty <b>medium</b></span></p>
+<p>Rest the chassis on a box slightly narrower than the body and tall enough for the bogies to hang free. It is much easier with two people.<sup><a href="#sources">1</a></sup></p>
+<h3>Mounting the bogies</h3>
+<figure class="doc-fig"><picture><source type="image/webp" srcset="{root}img/assembly/exomy/03-bogies-600.webp 600w, {root}img/assembly/exomy/03-bogies-1200.webp 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)"><img src="{root}img/assembly/exomy/03-bogies-1200.jpg" srcset="{root}img/assembly/exomy/03-bogies-600.jpg 600w, {root}img/assembly/exomy/03-bogies-1200.jpg 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)" alt="Three bogies being fitted to the chassis, two from the sides and one from the back" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption>Fig. 4 – One M5×30 pivot screw holds each bogie, which swings freely on it (rendered from the CAD model).</figcaption></figure>
+<ol>
+<li>Add extension cables to the rear steering servos and the drive servos of the side bogies. The side steering servo cables should reach into the chassis on their own.</li>
+<li>Drive the M5×30 screw into the bogie until it just shows on the other side. Feed the cables through the bearing.</li>
+<li>Tighten the screw into the bearing until the bogie is hard to turn, then loosen it <b>until it swings freely again</b>. There must be no gap between chassis and bogie.</li>
+<li>Fit the cable cover: 2× M4×16 at the ends (the holes left free in stage 3) and a countersunk M3×6 in the middle. Don’t pinch a cable and don’t overtighten.</li>
+</ol>
+<p class="src">The wiki doesn’t give the size of the middle screw. We take it from the integration parts list, which has 3 countersunk M3×6 screws for three covers.</p>
+<h3>Raspberry Pi and servo board</h3>
+<ol>
+<li>Fix the Raspberry Pi with <b>three</b> M2.5×11 standoffs. Leave the corner by the Wi-Fi antenna (next to pin 1) without a metal standoff: metal would weaken the signal badly. A plastic one is fine. Run the left bogie’s cables between the chassis and the board.</li>
+<li>Plug in the USB-C power cable. If it won’t go in from the front, the holders are the wrong way round.</li>
+<li>Connect the long camera cable, feed it through the servo board and close the connector latch.</li>
+<li><b>The battery must be disconnected.</b> Screw the wires from converter 1 into the servo board terminals, plus to + and GND to GND.</li>
+<li>Press the board onto the Raspberry Pi’s pins and fix it with three M2.5×6 screws.</li>
+</ol>
+<h3 id="hat">Which servo board do you have?</h3>
+<div class="doc-t-wrap" tabindex="0" role="region" aria-label="Powering the servo boards">
+<table class="doc-t">
+<thead><tr><th scope="col"></th><th scope="col">Adafruit Servo HAT</th><th scope="col">Waveshare Servo Driver HAT</th></tr></thead>
+<tbody>
+<tr><th scope="row">Servo power</th><td>5–6 V terminals, separate from the Raspberry Pi</td><td>its own 5 V rail, tied to the Raspberry Pi from the factory</td></tr>
+<tr><th scope="row">Input from the converter</th><td>6.0 V, as the authors use it</td><td>VIN 6–12 V into the on-board regulator</td></tr>
+<tr><th scope="row">Current</th><td>depends on the converter</td><td>3 A at most from the on-board regulator</td></tr>
+</tbody>
+</table>
+</div>
+<p>For stronger servos, Waveshare describes removing the 0R resistor, which separates the servo rail from the Raspberry Pi, and powering the board through VIN.<sup><a href="#sources">8</a></sup> Our note: without that change, don’t connect VIN and USB-C at the same time, because you would join two 5 V supplies. We haven’t checked whether 3 A is enough for 12 servos on rough ground. <b>The board from the authors’ parts list is the safer choice.</b></p>
+<h3>Servo cables</h3>
+<p>Plug all 12 cables into the board. The channel order doesn’t matter; a script assigns it in stage 5. <b>Which way round the connector goes does matter:</b> on Parallax servos black is GND, red is plus and white is signal. Check the colours on your extension cables too.<sup><a href="#sources">1</a></sup></p>
+<h3>Checklist</h3>
+<ul class="chk">
+<li>The bogies swing freely and have no play.</li>
+<li>No metal standoff by the Wi-Fi antenna.</li>
+<li>Converter 1 goes to the servo board, plus to +, GND to GND.</li>
+<li>All 12 servo connectors the right way round: black to GND, white to signal.</li>
+<li>Both switches are off and the battery is charged.</li>
+</ul>
+<h3>If it doesn’t work</h3>
+<ul>
+<li class="fix"><b>The rover is on but has no Wi-Fi.</b> Usually a fourth metal standoff by the antenna.<sup><a href="#sources">1</a></sup></li>
+<li class="fix"><b>A bogie sticks or wobbles.</b> Loosen or tighten its M5×30 pivot a quarter turn at a time.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="e5">
+<div class="g rule">
+<div class="a1 mono">5 — Calibration and driving</div>
+<div class="a4 prose">
+<h2>Assign the motors, find the centre, fit the wheels and drive</h2>
+<p class="stage-meta"><span>Time <b>1–3 h (estimate)</b></span><span>Difficulty <b>medium</b></span></p>
+<p>Plug the battery’s balance connector into the voltage alarm, slide the battery in and connect it. Connect a monitor (it has to be plugged in before power-on), a keyboard and a mouse. Turn on the main switch first, then the motors.<sup><a href="#sources">1</a></sup></p>
+<h3>Assigning the motors</h3>
+<figure class="doc-fig"><picture><source type="image/webp" srcset="{root}img/assembly/exomy/01-motors-600.webp 600w, {root}img/assembly/exomy/01-motors-1200.webp 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)"><img src="{root}img/assembly/exomy/01-motors-1200.jpg" srcset="{root}img/assembly/exomy/01-motors-600.jpg 600w, {root}img/assembly/exomy/01-motors-1200.jpg 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)" alt="A see-through rover with twelve highlighted servos and position numbers 1 fl to 6 rr" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption>Fig. 5 – The position numbers the script asks for: 1 fl front left, 2 fr front right, 3 cl centre left, 4 cr centre right, 5 rl rear left, 6 rr rear right. The upper servo steers, the lower one drives. Left and right are the rover’s own (rendered from the CAD model).</figcaption></figure>
+<pre tabindex="0"><code>sh ~/ExoMy_Software/docker/run_exomy.sh -c
+python config_motor_pins.py</code></pre>
+<p>The script moves the servo on each of the 16 channels in turn. Answer <code>d</code> (drive), <code>s</code> (steering), <code>n</code> (nothing moved) or <code>r</code> (repeat), then the position number. <b>Go through to the end</b>: nothing is saved before that.<sup><a href="#sources">6</a></sup></p>
+<h3>Centring the servos</h3>
+<p>Stay in the same container and turn the rover upside down.</p>
+<ol>
+<li><b>Drive:</b> <code>python config_drive_motor_neutral.py</code> sends every drive servo the “stop” signal. If one still turns, stop it with a small screwdriver on its adjustment screw. Our note: run it straight after assigning the motors, without switching the rover off. This script doesn’t set the signal frequency itself and relies on the previous one.<sup><a href="#sources">6</a></sup></li>
+<li><b>Steering:</b> <code>python config_steer_motor_neutral.py</code> centres one servo after another. Straighten it with the <code>a</code> and <code>d</code> keys; <code>q</code> moves on to the next. Press Enter after each key.</li>
+<li>Leave the container with <code>exit</code> and shut down the Raspberry Pi with <code>sudo halt</code>. Then turn both switches off.</li>
+</ol>
+<h3>Wheels and top</h3>
+<ol>
+<li>Take the horns off the drive servos, put them into the wheels, add plate P32 and fix it with 2× M3×8.</li>
+<li>Push the wheels onto the servos and fasten them with the original horn screws. Don’t overtighten.</li>
+<li>Stand the rover on its wheels. <b>Connect the camera only with the Raspberry Pi off</b>, or you may destroy it. Feed the cable through the mast into the head.</li>
+<li>Screw the top on with four M3×8 into the inserts. Connect the cable to the camera and slide in the port cover and the drill.</li>
+</ol>
+<figure class="doc-fig"><picture><source type="image/webp" srcset="{root}img/assembly/exomy/04-top-600.webp 600w, {root}img/assembly/exomy/04-top-1200.webp 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)"><img src="{root}img/assembly/exomy/04-top-1200.jpg" srcset="{root}img/assembly/exomy/04-top-600.jpg 600w, {root}img/assembly/exomy/04-top-1200.jpg 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)" alt="The top with solar panels, mast and head being lowered onto the chassis" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption>Fig. 6 – Four M3×8 screws hold the top, in the inserts at the corners of the chassis (rendered from the CAD model).</figcaption></figure>
+<h3>First drive</h3>
+<ol>
+<li>The first time, keep the rover <b>propped up with its wheels in the air</b> (our note).</li>
+<li>Run <code>sh ~/ExoMy_Software/docker/run_exomy.sh -a</code>. From now on the program starts every time you switch on.</li>
+<li>Find the rover’s address with <code>ifconfig</code> (the <code>wlan0</code> line). On a phone or computer in the same network, open <code>http://ADDRESS:8000</code>.</li>
+<li>Try the three modes: Ackermann (like a car), turning on the spot and crabbing sideways.</li>
+</ol>
+<p>A Logitech F710 gamepad works instead of the browser: the left stick sets direction and speed, <b>A</b> is Ackermann, <b>X</b> turns on the spot, <b>Y</b> is crabbing, <b>START</b> turns the motors off and on.<sup><a href="#sources">6</a></sup></p>
+<p class="doc-note"><i aria-hidden="true"></i><span><b>If the connection drops, the rover doesn’t stop at once.</b> The program stops the motors only after <b>5 seconds</b> without a new command.<sup><a href="#sources">6</a></sup> Our note: don’t drive near stairs or on a table, and keep the motor switch within reach.</span></p>
+<h3>Checklist</h3>
+<ul class="chk">
+<li>The script reports 12 of 12 motors assigned.</li>
+<li>No wheel turns at rest and all of them point straight ahead.</li>
+<li>With the wheels in the air, they all turn the same way when you drive forward.</li>
+<li>The voltage alarm is plugged in and loud enough to hear while driving.</li>
+</ul>
+<h3>If it doesn’t work</h3>
+<ul>
+<li class="fix"><b>The motors don’t move.</b> Check the motor switch, and on a gamepad also the START button.<sup><a href="#sources">1, 6</a></sup></li>
+<li class="fix"><b>The wrong wheel moves.</b> Run <code>config_motor_pins.py</code> again and go through all of it.</li>
+<li class="fix"><b>The page loads but shows no picture.</b> Our note: most likely a Camera Module 3, or a newer system without the legacy camera support, see <a href="#e0">stage 0</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="e6">
+<div class="g rule">
+<div class="a1 mono">6 — Sim and real</div>
+<div class="a4 prose">
+<h2>What you can try in the browser before you print</h2>
+<p class="stage-meta"><span>Time <b>optional</b></span><span>Difficulty <b>easy</b></span></p>
+<div class="doc-t-wrap" tabindex="0" role="region" aria-label="Simulation and the real rover">
+<table class="doc-t">
+<thead><tr><th scope="col">Topic</th><th scope="col">In the simulation</th><th scope="col">On the real rover</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bogies</th><td>A model from the authors’ CAD with three freely swinging arms.</td><td>You set the play with the M5×30 pivot screw.</td></tr>
+<tr><th scope="row">Driving</th><td><a href="{root}sim/tasks/?id=exomy&amp;lang=en">Missions through rings</a> in a physics simulation.</td><td>Three driving modes from a browser or a gamepad.</td></tr>
+<tr><th scope="row">Calibration and wiring</th><td>Not in the simulation.</td><td>Stages 2, 4 and 5.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">Speed and friction in the simulation are approximate; we haven’t measured them on a real rover.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="troubleshooting">
+<div class="g rule">
+<div class="a1 mono">Troubleshooting</div>
+<div class="a4 prose">
+<h2>Where to look for the cause</h2>
+<div class="doc-t-wrap" tabindex="0" role="region" aria-label="Symptoms and where to look">
+<table class="doc-t">
+<thead><tr><th scope="col">Symptom</th><th scope="col">Check first</th><th scope="col">Stage</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nothing turns on</th><td>battery charge, XT60 connector, switch 1</td><td><a href="#e2">2</a></td></tr>
+<tr><th scope="row">The monitor stays black</th><td>HDMI has to be connected before power-on</td><td><a href="#e5">5</a></td></tr>
+<tr><th scope="row">The Raspberry Pi restarts while driving</th><td>converter 2 voltage and separate servo power (our note)</td><td><a href="#hat">4</a></td></tr>
+<tr><th scope="row">Weak or no Wi-Fi</th><td>a metal standoff by the antenna</td><td><a href="#e4">4</a></td></tr>
+<tr><th scope="row">A wheel turns at rest</th><td>the drive servo’s adjustment screw</td><td><a href="#e5">5</a></td></tr>
+<tr><th scope="row">Building the container fails</th><td>system version; the authors’ software dates from 2021</td><td><a href="#software">2</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>For more, see the <a href="https://github.com/esa-prl/ExoMy/wiki/Common-Problems">Common Problems</a> page and the <a href="https://discord.gg/gZk62gg">project’s Discord</a>.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="sources">
+<div class="g rule">
+<div class="a1 mono">Sources</div>
+<ol class="a4 prose src">
+<li>ESA Planetary Robotics Lab: <a href="https://github.com/esa-prl/ExoMy/wiki">ExoMy wiki</a>, pages Getting Started, Chassis, Bogie, Head and Top Assembly, Final Integration, FAQ and Common Problems. Checked 26 Dec 2026.</li>
+<li>ExoMy wiki: <a href="https://github.com/esa-prl/ExoMy/wiki/Electronics">Electronics</a> and the <a href="https://github.com/esa-prl/ExoMy/wiki/v1.0.2/Electrical_Drawings/ExoMy_bb.pdf">wiring diagram 1.0.2</a>. Checked 26 Dec 2026.</li>
+<li>ExoMy wiki: <a href="https://github.com/esa-prl/ExoMy/wiki/3D-Printing">3D Printing</a>. Checked 26 Dec 2026.</li>
+<li>ExoMy wiki: <a href="https://github.com/esa-prl/ExoMy/wiki/Software-Instructions">Software Instructions</a> and <a href="https://github.com/esa-prl/ExoMy/wiki/Operation-Instructions">Operation Instructions</a>. Checked 26 Dec 2026.</li>
+<li>ExoMy release 1.0.2: group parts lists and <a href="https://github.com/esa-prl/ExoMy/releases">print files</a> (AI_*_BoM, PI_ExoMy_All_Parts_BoM, MI_Print_Settings). Checked 26 Dec 2026.</li>
+<li><a href="https://github.com/esa-prl/ExoMy_Software">ExoMy_Software</a> source code: Dockerfile, run_exomy.sh, the config_*.py scripts, motor_node.py and joystick_parser_node.py. Last changed 26 Jan 2021, checked 26 Dec 2026.</li>
+<li>Raspberry Pi: <a href="https://www.raspberrypi.com/documentation/computers/camera_software.html">Camera software</a> and <a href="https://pip-assets.raspberrypi.com/categories/1261-transitioning/documents/RP-006519-WP-1-Transitioning%20from%20Bullseye%20to%20Bookworm.pdf">Transitioning from Bullseye to Bookworm</a>. Checked 26 Dec 2026.</li>
+<li>Waveshare: <a href="https://www.waveshare.com/wiki/Servo_Driver_HAT">Servo Driver HAT</a>. Checked 26 Dec 2026.</li>
+<li>Docker: <a href="https://docs.docker.com/engine/install/raspberry-pi-os/">Install on Raspberry Pi OS (32-bit)</a>. Checked 26 Dec 2026.</li>
+<li>Canonical: <a href="https://ubuntu.com/blog/ros-foxy-ros-melodic-eol">ROS Melodic end of life</a>. Checked 26 Dec 2026.</li>
+<li>Parallax: documentation of servos 900-00005 and 900-00008 in the project’s <a href="https://github.com/esa-prl/ExoMy/tree/master/Datasheets">Datasheets</a> folder. Checked 26 Dec 2026.</li>
+</ol>
+<p class="a4 src" style="margin-top:16px">The step renders (figs 3 to 6) are made from the ExoMy CAD model (ESA Planetary Robotics Lab), modified, and carry the same GPL-3.0 licence as the model, see <a href="{root}img/assembly/exomy/NOTICE.txt">NOTICE</a>. printedrobotics.cz is not affiliated with the project or with ESA.</p>
+</div>
+</section>
