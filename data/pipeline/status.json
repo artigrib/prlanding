@@ -7,7 +7,7 @@
     "model": 28,
     "components": 28,
     "plan": 28,
-    "guide": 1,
+    "guide": 2,
     "sim_at_target": 28,
     "components_base_schema": 28,
     "done": 28
@@ -804,7 +804,7 @@
       "sim": "arena",
       "sim_target": "arena",
       "sim_page": "sim/arena/",
-      "guide": false,
+      "guide": true,
       "device": false,
       "done": {
         "components": true,
