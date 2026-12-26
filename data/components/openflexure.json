@@ -35,33 +35,40 @@
  },
  "suppliers": [
   "taulab",
-  "botland_cz",
+  "laskakit",
   "rs_cz",
   "prusa",
   "craftcloud",
-  "rpishop"
+  "berrybase",
+  "farnell_cz"
  ],
  "variants": {
   "checks": {},
   "rules": [
    "Motors: three 28BYJ-48 5 V unipolar geared steppers (not the 12 V version).",
    "Camera: the original Raspberry Pi Camera Module 2 (IMX219); its lens is removed or reversed depending on the optics.",
-   "High-resolution optics: an RMS-thread objective for 160 mm tube length plus the f = 50 mm tube lens."
+   "High-resolution optics: an RMS-thread objective for 160 mm tube length plus the f = 50 mm tube lens.",
+   "Camera cable: 200 mm, 15-pin, Type B with contacts on opposite sides; the wrong type burns out the camera.",
+   "Raspberry Pi 4 with 4 GB RAM for the v3 software; the Raspberry Pi 5 is not supported."
   ],
   "rules_cs": [
    "Motory: tři převodové krokové motory 28BYJ-48 na 5 V, unipolární (ne verze na 12 V).",
    "Kamera: originální Raspberry Pi Camera Module 2 (IMX219); podle optiky se z ní objektiv vyšroubuje nebo otočí.",
-   "Optika s vysokým rozlišením: objektiv se závitem RMS pro tubus 160 mm a tubusová čočka f = 50 mm."
+   "Optika s vysokým rozlišením: objektiv se závitem RMS pro tubus 160 mm a tubusová čočka f = 50 mm.",
+   "Kabel ke kameře: 200 mm, 15 pinů, typ B s kontakty na opačných stranách; špatný typ kameru spálí.",
+   "Raspberry Pi 4 se 4 GB RAM pro software v3; Raspberry Pi 5 podporované není."
   ],
   "how_to_verify": [
    "28BYJ-48: the listing says 5 V.",
    "Objective: RMS thread, 160 mm tube length (not infinity-corrected).",
-   "Camera: 'Camera Module 2' or 'v2', 8 MP, IMX219, from Raspberry Pi."
+   "Camera: 'Camera Module 2' or 'v2', 8 MP, IMX219, from Raspberry Pi.",
+   "Camera cable: lay it flat; the contacts face opposite sides at the two ends."
   ],
   "how_to_verify_cs": [
    "28BYJ-48: v inzerátu je 5 V.",
    "Objektiv: závit RMS, tubus 160 mm (ne korekce na nekonečno).",
-   "Kamera: „Camera Module 2“ nebo „v2“, 8 MP, IMX219, od Raspberry Pi."
+   "Kamera: „Camera Module 2“ nebo „v2“, 8 MP, IMX219, od Raspberry Pi.",
+   "Kabel ke kameře: položte ho naplocho; kontakty na koncích míří na opačné strany."
   ]
  },
  "configs": {
@@ -69,7 +76,7 @@
    "name": "High-resolution optics (40× objective)",
    "name_cs": "Optika s vysokým rozlišením (objektiv 40×)",
    "print_units": 1,
-   "print_grams": 250,
+   "print_grams": 395,
    "lines": [
     {
      "component": "openflexure.motor",
@@ -94,12 +101,17 @@
     {
      "component": "openflexure.pi",
      "qty": 1,
-     "source": "botland_cz"
+     "source": "laskakit"
     },
     {
      "component": "openflexure.camera",
      "qty": 1,
      "source": "rs_cz"
+    },
+    {
+     "component": "openflexure.camera_cable",
+     "qty": 1,
+     "source": "farnell_cz"
     },
     {
      "component": "openflexure.objective",
@@ -119,7 +131,7 @@
    "name": "Low-cost optics (Pi camera lens)",
    "name_cs": "Levná optika (čočka kamery Pi)",
    "print_units": 1,
-   "print_grams": 230,
+   "print_grams": 395,
    "lines": [
     {
      "component": "openflexure.motor",
@@ -144,12 +156,17 @@
     {
      "component": "openflexure.pi",
      "qty": 1,
-     "source": "botland_cz"
+     "source": "laskakit"
     },
     {
      "component": "openflexure.camera",
      "qty": 1,
      "source": "rs_cz"
+    },
+    {
+     "component": "openflexure.camera_cable",
+     "qty": 1,
+     "source": "farnell_cz"
     }
    ],
    "desc": "Uses the camera's own lens, reversed: lower magnification, no objective to buy.",
@@ -162,8 +179,8 @@
    "material": "PLA",
    "status": "estimate",
    "stl_url": "https://openflexure.org/projects/microscope",
-   "note": "Grams and print hours are our estimate for the v7 parts (the card gives no figure).",
-   "note_cs": "Gramáž a doba tisku jsou náš odhad pro díly v7 (karta je neuvádí)."
+   "note": "The authors state about 375 g of PLA plus 20 g of black PLA for the whole set. The print time is our estimate.",
+   "note_cs": "Autoři uvádějí na celou sadu asi 375 g PLA a 20 g černého PLA. Doba tisku je náš odhad."
   },
   "service": {
    "price_eur_per_unit": [
@@ -194,8 +211,8 @@
   },
   {
    "id": "psu",
-   "name": "USB-C power supply 5 V / 3 A and a microSD card (16 GB+) for the Raspberry Pi: not in this plan",
-   "name_cs": "Napájecí zdroj USB-C 5 V / 3 A a karta microSD (16 GB+) pro Raspberry Pi: v plánu nejsou",
+   "name": "USB-C power supply 5 V / 3 A and a microSD card (16 GB+, class A1 or A2, speed U3) for the Raspberry Pi: not in this plan",
+   "name_cs": "Napájecí zdroj USB-C 5 V / 3 A a karta microSD (16 GB+, třída A1 nebo A2, rychlost U3) pro Raspberry Pi: v plánu nejsou",
    "required": true
   },
   {
@@ -292,12 +309,13 @@
   },
   {
    "id": "camera",
-   "name": "Raspberry Pi and Camera Module 2",
-   "name_cs": "Raspberry Pi a Camera Module 2",
+   "name": "Raspberry Pi, Camera Module 2 and its cable",
+   "name_cs": "Raspberry Pi, Camera Module 2 a kabel",
    "needed_for_wizard": true,
    "components": [
     "openflexure.pi",
-    "openflexure.camera"
+    "openflexure.camera",
+    "openflexure.camera_cable"
    ],
    "link": {
     "url": "https://openflexure.org/projects/microscope",
@@ -355,6 +373,21 @@
    ]
   },
   {
+   "id": "pi_ram",
+   "level": "info",
+   "title": "Which Raspberry Pi 4",
+   "title_cs": "Které Raspberry Pi 4",
+   "text": "The authors’ v3 beta software needs a Raspberry Pi 4 with 4 GB of RAM. If you already have a 2 GB model, it runs the v3 Lite version, possibly slower, or the older stable v2.11.0. The 4 GB model was sold out or on order in the shops we checked, so order it first.",
+   "text_cs": "Software autorů v3 beta potřebuje Raspberry Pi 4 se 4 GB RAM. Pokud už máte model se 2 GB, poběží na něm verze v3 Lite, možná pomaleji, nebo starší stabilní v2.11.0. Model se 4 GB byl v obchodech, které jsme kontrolovali, vyprodaný nebo na objednávku, proto ho objednejte jako první.",
+   "sources": [
+    {
+     "label": "OpenFlexure: install the software",
+     "url": "https://openflexure.org/projects/microscope/install",
+     "checked": "2026-12-26"
+    }
+   ]
+  },
+  {
    "id": "kit",
    "level": "info",
    "title": "A full kit exists",
@@ -395,7 +428,7 @@
   },
   {
    "id": "openflexure.pi",
-   "part": "raspberry-pi-4b-2gb",
+   "part": "raspberry-pi-4b-4gb",
    "group": "Electronics",
    "role": "Runs the OpenFlexure server",
    "role_cs": "Běží na něm server OpenFlexure"
@@ -406,6 +439,13 @@
    "group": "Optics",
    "role": "Image sensor",
    "role_cs": "Obrazový snímač"
+  },
+  {
+   "id": "openflexure.camera_cable",
+   "part": "rpi-camera-cable-200mm-b",
+   "group": "Optics",
+   "role": "Connects the camera to the Raspberry Pi",
+   "role_cs": "Propojí kameru s Raspberry Pi"
   },
   {
    "id": "openflexure.objective",

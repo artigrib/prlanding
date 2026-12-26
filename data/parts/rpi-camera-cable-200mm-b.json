@@ -1,0 +1,37 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "rpi-camera-cable-200mm-b",
+ "name": "Camera ribbon cable 200 mm, 15-pin, 1 mm pitch, Type B (contacts on opposite sides)",
+ "name_cs": "Plochý kabel ke kameře 200 mm, 15 pinů, rozteč 1 mm, typ B (kontakty na opačných stranách)",
+ "specs": {
+  "length": "200 mm",
+  "pins": 15,
+  "pitch": "1 mm",
+  "contacts": "opposite sides (Type B)",
+  "mpn": "MP-FFCA10152003B"
+ },
+ "constraints": [
+  "Must be Type B: the OpenFlexure authors warn that a cable of the wrong type burns out the camera within seconds."
+ ],
+ "sources": [
+  {
+   "id": "farnell_cz",
+   "supplier": "farnell_cz",
+   "label": "Farnell CZ – Multicomp Pro MP-FFCA10152003B",
+   "url": "https://cz.farnell.com/multicomp-pro/mp-ffca10152003b/ffc-cord-15p-opposite-side-200mm/dp/3385343",
+   "price": 13.65,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (836 pcs)",
+   "eta_days": [
+    2,
+    6
+   ],
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true,
+   "note": "The page shows 11.28 Kč without VAT; we added 21 %. The page does not say whether private customers can order, so check before you buy.",
+   "note_cs": "Stránka uvádí 11,28 Kč bez DPH, 21 % jsme připočetli. Zda mohou objednat i soukromí zákazníci, stránka neuvádí, ověřte to před nákupem."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "raspberry-pi-4b-4gb",
+ "name": "Raspberry Pi 4 Model B, 4 GB",
+ "name_cs": "Raspberry Pi 4 Model B, 4 GB",
+ "specs": {
+  "code": "RPI404",
+  "ram": "4 GB",
+  "cpu": "BCM2711"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/raspberry-pi-4b-4gb-ram/",
+   "price": 110.26,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Not in stock, on order; the page shows delivery on 26 Jan 2027",
+   "eta_days": [
+    31,
+    35
+   ],
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true
+  },
+  {
+   "id": "berrybase",
+   "supplier": "berrybase",
+   "label": "BerryBase",
+   "url": "https://www.berrybase.de/en/raspberry-pi-4-computer-model-b-4gb-ram",
+   "price": 105.9,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Currently not available",
+   "eta_days": [
+    3,
+    7
+   ],
+   "checked": "2026-12-25",
+   "status": "verified",
+   "recommend": false,
+   "note": "Sold out when we checked; the page can notify you when it is back.",
+   "note_cs": "Při naší kontrole vyprodáno; stránka umí poslat upozornění na naskladnění."
+  }
+ ]
+}

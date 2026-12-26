@@ -1304,21 +1304,21 @@
       "component_map": {
         "file": "data/components/openflexure.json",
         "schema": "base",
-        "rows": 8,
-        "buyable_rows": 8,
-        "verified_rows": 8,
+        "rows": 9,
+        "buyable_rows": 9,
+        "verified_rows": 9,
         "verified_share": 1,
         "open_rows": [],
         "sources": {
-          "total": 9,
-          "verified": 9,
+          "total": 10,
+          "verified": 10,
           "carried": 0,
           "unverified": 0,
           "estimate": 0,
           "other": 0
         },
         "oldest_checked": "2026-10-26",
-        "newest_checked": "2026-12-24"
+        "newest_checked": "2026-12-26"
       },
       "plan": true,
       "plan_pages": {
