@@ -8,6 +8,25 @@
  "substitutes": [],
  "sources": [
   {
+   "id": "kaufland_cz",
+   "supplier": "kaufland_cz",
+   "label": "Kaufland.cz – seller SuperMerchant",
+   "url": "https://www.kaufland.cz/product/513662601/",
+   "price": 5389.99,
+   "currency": "CZK",
+   "per": 1,
+   "eta_days": [
+    5,
+    11
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true,
+   "note": "Marketplace offer for the C300X DC with free delivery; the page shows a delivery date but no stock count. Two other Czech shops had it sold out the same day.",
+   "note_cs": "Nabídka C300X DC na tržišti s dopravou zdarma; stránka ukazuje datum doručení, ne počet kusů. Dva další české obchody ji měly týž den vyprodanou."
+  },
+  {
    "id": "alza",
    "supplier": "alza",
    "label": "Alza – Anker SOLIX C300X DC 288Wh, estimate",

@@ -360,8 +360,8 @@
    },
    {
     "id": "e2",
-    "name": "Actuators: nuts, O-rings, gears, motors",
-    "name_cs": "Pohony: matice, kroužky, ozubená kola, motory",
+    "name": "Body and actuators: nuts, lead screws, O-rings",
+    "name_cs": "Tělo a pohony: matice, posuvové šrouby, kroužky",
     "h": [
      2,
      4
@@ -378,11 +378,20 @@
    },
    {
     "id": "e4",
-    "name": "Electronics, software image, calibration",
-    "name_cs": "Elektronika, obraz softwaru, kalibrace",
+    "name": "Motors, electronics, SD card",
+    "name_cs": "Motory, elektronika, karta SD",
     "h": [
-     1,
-     3
+     0.5,
+     2
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "Calibration and first image",
+    "name_cs": "Kalibrace a první snímek",
+    "h": [
+     0.5,
+     1
     ]
    }
   ]

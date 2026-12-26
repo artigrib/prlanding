@@ -5,6 +5,24 @@
  "name_cs": "USB hub, 4 porty",
  "sources": [
   {
+   "id": "botland_cz",
+   "supplier": "botland_cz",
+   "label": "Botland.cz – Raspberry Pi USB 3 Hub",
+   "url": "https://botland.cz/usb-rozbocovace-pro-raspberry-pi/25723-raspberry-pi-usb-3-hub-4portovy-usb-hub-5056561804187.html",
+   "price": 314,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": [
+    2,
+    5
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true
+  },
+  {
    "id": "estimate",
    "supplier": "aliexpress",
    "label": "AliExpress (our estimate)",

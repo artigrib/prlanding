@@ -7,7 +7,7 @@
     "model": 28,
     "components": 28,
     "plan": 28,
-    "guide": 2,
+    "guide": 3,
     "sim_at_target": 28,
     "components_base_schema": 28,
     "done": 28
@@ -68,23 +68,23 @@
       "component_map": {
         "file": "data/components/lekiwi.json",
         "schema": "base",
-        "rows": 15,
-        "buyable_rows": 15,
-        "verified_rows": 13,
-        "verified_share": 0.87,
+        "rows": 18,
+        "buyable_rows": 18,
+        "verified_rows": 16,
+        "verified_share": 0.89,
         "open_rows": [
-          "lekiwi.power"
+          "lekiwi.battery"
         ],
         "sources": {
-          "total": 30,
-          "verified": 20,
+          "total": 33,
+          "verified": 23,
           "carried": 8,
           "unverified": 0,
           "estimate": 2,
           "other": 0
         },
         "oldest_checked": "2026-10-27",
-        "newest_checked": "2026-12-24"
+        "newest_checked": "2026-12-26"
       },
       "plan": true,
       "plan_pages": {
@@ -114,24 +114,21 @@
       "component_map": {
         "file": "data/components/xle.json",
         "schema": "base",
-        "rows": 12,
-        "buyable_rows": 12,
-        "verified_rows": 9,
-        "verified_share": 0.75,
-        "open_rows": [
-          "xle.power",
-          "xle.wiring"
-        ],
+        "rows": 14,
+        "buyable_rows": 14,
+        "verified_rows": 13,
+        "verified_share": 0.93,
+        "open_rows": [],
         "sources": {
-          "total": 17,
-          "verified": 10,
+          "total": 21,
+          "verified": 14,
           "carried": 4,
           "unverified": 0,
           "estimate": 3,
           "other": 0
         },
         "oldest_checked": "2026-10-11",
-        "newest_checked": "2026-12-24"
+        "newest_checked": "2026-12-26"
       },
       "plan": true,
       "plan_pages": {
@@ -148,7 +145,7 @@
         "plan": true,
         "sim": true
       },
-      "ready": false
+      "ready": true
     },
     {
       "id": "duck",
@@ -489,23 +486,21 @@
       "component_map": {
         "file": "data/components/so102.json",
         "schema": "base",
-        "rows": 12,
-        "buyable_rows": 12,
-        "verified_rows": 11,
-        "verified_share": 0.92,
-        "open_rows": [
-          "so102.hardware"
-        ],
+        "rows": 15,
+        "buyable_rows": 15,
+        "verified_rows": 14,
+        "verified_share": 0.93,
+        "open_rows": [],
         "sources": {
-          "total": 21,
-          "verified": 15,
+          "total": 24,
+          "verified": 18,
           "carried": 5,
           "unverified": 0,
           "estimate": 1,
           "other": 0
         },
         "oldest_checked": "2026-10-27",
-        "newest_checked": "2026-12-24"
+        "newest_checked": "2026-12-26"
       },
       "plan": true,
       "plan_pages": {
@@ -522,7 +517,7 @@
         "plan": true,
         "sim": true
       },
-      "ready": false
+      "ready": true
     },
     {
       "id": "aira",
@@ -632,29 +627,28 @@
         "schema": "base",
         "rows": 14,
         "buyable_rows": 14,
-        "verified_rows": 5,
-        "verified_share": 0.36,
+        "verified_rows": 6,
+        "verified_share": 0.43,
         "open_rows": [
           "bhl.m6512",
           "bhl.m5010",
           "bhl.acthw",
           "bhl.pc",
           "bhl.can",
-          "bhl.hub",
           "bhl.grip",
           "bhl.extr",
           "bhl.misc"
         ],
         "sources": {
-          "total": 14,
-          "verified": 5,
+          "total": 15,
+          "verified": 6,
           "carried": 0,
           "unverified": 0,
           "estimate": 9,
           "other": 0
         },
         "oldest_checked": "2026-12-18",
-        "newest_checked": "2026-12-21"
+        "newest_checked": "2026-12-26"
       },
       "plan": true,
       "plan_pages": {
@@ -962,23 +956,21 @@
       "component_map": {
         "file": "data/components/koch.json",
         "schema": "base",
-        "rows": 11,
-        "buyable_rows": 11,
-        "verified_rows": 10,
-        "verified_share": 0.91,
-        "open_rows": [
-          "koch.wiring"
-        ],
+        "rows": 14,
+        "buyable_rows": 14,
+        "verified_rows": 14,
+        "verified_share": 1,
+        "open_rows": [],
         "sources": {
-          "total": 16,
-          "verified": 12,
+          "total": 19,
+          "verified": 16,
           "carried": 3,
           "unverified": 0,
-          "estimate": 1,
+          "estimate": 0,
           "other": 0
         },
         "oldest_checked": "2026-10-27",
-        "newest_checked": "2026-12-24"
+        "newest_checked": "2026-12-26"
       },
       "plan": true,
       "plan_pages": {
@@ -995,7 +987,7 @@
         "plan": true,
         "sim": true
       },
-      "ready": false
+      "ready": true
     },
     {
       "id": "uc2",
@@ -1107,23 +1099,21 @@
       "component_map": {
         "file": "data/components/poseidon.json",
         "schema": "base",
-        "rows": 5,
-        "buyable_rows": 5,
-        "verified_rows": 4,
-        "verified_share": 0.8,
-        "open_rows": [
-          "poseidon.mech"
-        ],
+        "rows": 9,
+        "buyable_rows": 9,
+        "verified_rows": 9,
+        "verified_share": 1,
+        "open_rows": [],
         "sources": {
-          "total": 6,
-          "verified": 5,
+          "total": 10,
+          "verified": 10,
           "carried": 0,
           "unverified": 0,
-          "estimate": 1,
+          "estimate": 0,
           "other": 0
         },
-        "oldest_checked": "2026-11-07",
-        "newest_checked": "2026-12-18"
+        "oldest_checked": "2026-10-13",
+        "newest_checked": "2026-12-26"
       },
       "plan": true,
       "plan_pages": {
@@ -1140,7 +1130,7 @@
         "plan": true,
         "sim": true
       },
-      "ready": false
+      "ready": true
     },
     {
       "id": "rc128",
@@ -1328,7 +1318,7 @@
       "sim": "S3",
       "sim_target": "S3",
       "sim_page": "sim/robot/?id=openflexure",
-      "guide": false,
+      "guide": true,
       "device": false,
       "done": {
         "components": true,

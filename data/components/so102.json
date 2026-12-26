@@ -2,11 +2,11 @@
  "$schema": "./schema/robot.schema.json",
  "meta": {
   "robot": "so102",
-  "generated": "2026-12-18",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "SO-ARM 102 BOM (docs/bom.md, read 2026-12-18); shop pages opened 2026-12-18. We are not a seller: users buy directly from suppliers.",
+  "source": "SO-ARM 102 BOM (docs/bom.md, read 2026-12-18); shop pages opened 2026-12-18 to 2026-12-26. We are not a seller: users buy directly from suppliers.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -40,7 +40,9 @@
   "prusa",
   "craftcloud",
   "aliexpress",
-  "readme"
+  "readme",
+  "kugellager_express",
+  "loziska_aurednik"
  ],
  "variants": {
   "checks": {},
@@ -119,7 +121,22 @@
      "source": "loziska_policka"
     },
     {
-     "component": "so102.hardware",
+     "component": "so102.gripper_bearing",
+     "qty": 2,
+     "source": "kugellager_express"
+    },
+    {
+     "component": "so102.gripper_rod",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "so102.oring",
+     "qty": 10,
+     "source": "loziska_aurednik"
+    },
+    {
+     "component": "so102.screws",
      "qty": 1,
      "source": "hornbach"
     },
@@ -179,7 +196,17 @@
      "source": "loziska_policka"
     },
     {
-     "component": "so102.hardware",
+     "component": "so102.gripper_bearing",
+     "qty": 2,
+     "source": "kugellager_express"
+    },
+    {
+     "component": "so102.gripper_rod",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "so102.screws",
      "qty": 1,
      "source": "hornbach"
     },
@@ -447,11 +474,32 @@
    "role_cs": "Otoč základny, jedno na ruku"
   },
   {
-   "id": "so102.hardware",
-   "part": "so102-small-hardware",
+   "id": "so102.gripper_bearing",
+   "part": "bearing-mf106zz",
    "group": "Mechanics",
-   "role": "Screws, nuts, gripper bearings and rods, leader O-rings",
-   "role_cs": "Šrouby, matice, ložiska a tyče chapadla, O-kroužky leaderu"
+   "role": "Gripper main frame",
+   "role_cs": "Hlavní rám chapadla"
+  },
+  {
+   "id": "so102.gripper_rod",
+   "part": "steel-rod-6mm-stainless-1m",
+   "group": "Mechanics",
+   "role": "Gripper guides, 2 × 125 mm",
+   "role_cs": "Vedení chapadla, 2 × 125 mm"
+  },
+  {
+   "id": "so102.oring",
+   "part": "o-ring-8x2-nbr",
+   "group": "Mechanics",
+   "role": "Between each leader servo and its horn (6 used, rest spare)",
+   "role_cs": "Mezi každým servem leaderu a jeho unašečem (6 použitých, zbytek rezerva)"
+  },
+  {
+   "id": "so102.screws",
+   "part": "screw-assortment-m2-m3-m4",
+   "group": "Mechanics",
+   "role": "Screws and nuts M2/M3 (exact list in the project BOM)",
+   "role_cs": "Šrouby a matice M2/M3 (přesný seznam v BOM projektu)"
   },
   {
    "id": "so102.clamps",

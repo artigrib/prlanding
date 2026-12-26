@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "bhl",
-  "generated": "2026-12-21",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD prices in estimates converted at 1 EUR = 1.17 USD (assumption).",
   "source": "Parts from the paper 'Demonstrating Berkeley Humanoid Lite' (Table III, US prices, total $4,312) and the project's actuator BOM sheet. Shop pages opened 2026-12-18. We are not a seller.",
@@ -143,6 +143,27 @@
     15
    ],
    "shipping_status": "estimate"
+  },
+  "botland_cz": {
+   "name": "Botland CZ",
+   "country": "PL (CZ shop)",
+   "url": "https://botland.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    3.1,
+    6.7
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "From 75 CZK (Balík Do balíkovny, 2–4 days) to 162 CZK (cash on delivery); free from 2 000 CZK. Prices in CZK with Czech VAT; sells to private customers.",
+   "shipping_note_cs": "Od 75 Kč (Balík Do balíkovny, 2–4 dny) do 162 Kč (dobírka); od 2 000 Kč zdarma. Ceny v Kč s českou DPH; prodává i soukromým zákazníkům.",
+   "shipping_source": {
+    "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    6
+   ]
   }
  },
  "variants": {
@@ -623,6 +644,24 @@
    "name": "USB hub, 4 ports",
    "name_cs": "USB hub, 4 porty",
    "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland.cz – Raspberry Pi USB 3 Hub",
+     "url": "https://botland.cz/usb-rozbocovace-pro-raspberry-pi/25723-raspberry-pi-usb-3-hub-4portovy-usb-hub-5056561804187.html",
+     "price": 314,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      2,
+      5
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true
+    },
     {
      "id": "estimate",
      "supplier": "aliexpress",
