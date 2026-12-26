@@ -4,7 +4,7 @@
 // (robot = config, print, and any data.options group such as the SVRN module).
 // State (configuration, ticks, tracking numbers) lives only in this browser (localStorage, guarded).
 // No network calls besides loading the data file; no carrier APIs; no accounts.
-import { buildPlan, checkPartVariant, stockState, stockText, isoToday } from './plan-core.mjs';
+import { buildPlan, checkPartVariant, soldOut, stockState, stockText, isoToday } from './plan-core.mjs';
 
 const host = document.getElementById('plan');
 const L = host.dataset.lang === 'en' ? 'en' : 'cs';
@@ -141,6 +141,12 @@ try {
   throw e;
 }
 
+// short layout (page.compact in the robot's map): short part names and the guide step of each part come with the page
+const C = host.dataset.compact ? JSON.parse(host.dataset.compact) : null;
+const CT = L === 'en' ? { buy: 'Buy', files: 'Files', step: (n, t) => `Step ${n}: ${t}`, more: 'Details', incl: 'incl. VAT and shipping', wait: (n) => `longest wait: ${n}`, bought: (a, b) => `Bought ${a} of ${b}`, out: 'Not in stock, check the date at the shop' }
+  : { buy: 'Koupit', files: 'Soubory', step: (n, t) => `Krok ${n}: ${t}`, more: 'Podrobnosti', incl: 's DPH a dopravou', wait: (n) => `nejdéle čekáte na: ${n}`, bought: (a, b) => `Koupeno ${a} z ${b}`, out: 'Není skladem, ověřte termín v obchodě' };
+const nameOf = (l) => (C && C.short[l.component]) || pick(l, 'name');
+
 const form = $('plan-form');
 const OPTS = [...new Set([...form.querySelectorAll('input[type=radio]')].map((i) => i.name))];   // robot, print, module…
 for (const n of OPTS) {
@@ -165,6 +171,7 @@ function renderSummary(p) {
   $('stamp-date').textContent = date(p.checked.oldest);
   $('plan-stamp').title = (L === 'en' ? 'Oldest check in this plan; newest ' : 'Nejstarší ověření v tomto plánu; nejnovější ') + date(p.checked.newest);
   const b = p.build_time;
+  if (C) { compactSummary(p); return; }
   $('plan-sum').innerHTML = `<dl class="plan-kpi">
 <div class="k-main"><dt>${S.total}</dt><dd><b data-testid="plan-total-eur">${rngE(p.totals.landed_eur)}</b><span>≈ ${rng(p.totals.landed_czk, CZK)}</span></dd></div>
 <div><dt>${S.eta}</dt><dd><b>${rng(p.eta_days)} ${S.days}</b><span>${S.slowest}</span></dd></div>
@@ -231,7 +238,7 @@ function roleOf(l) {
 const flagCls = (x) => `plan-flag${x.recommend === false ? ' plan-flag-no' : ''}`;
 const backorder = (t) => { const st = stockState(t, TODAY); return !st.backorder ? null : st.expected && !st.past ? date(st.expected) : ''; };
 // secondary notes (print time, how the variant was checked) fold under one summary so each line reads as name, qty, price
-window.addEventListener('beforeprint', () => { for (const d of document.querySelectorAll('.pl-more')) d.open = true; });
+window.addEventListener('beforeprint', () => { for (const d of document.querySelectorAll('.pl-more, .gs-x')) d.open = true; });
 const lineMore = (l) => {
   const t = (l.print_hours ? `<small>${S.printNote}: ${rng(l.print_hours)} ${S.h} (${S.est})</small>` : '') + (l.note_cs ? `<small>${esc(pick(l, 'note'))}</small>` : '');
   return t ? `<details class="pl-more"><summary>${S.more}</summary>${t}</details>` : '';
@@ -255,7 +262,45 @@ function line(l, gi, total) {
 ${alts}</li>`;
 }
 
+/* ---------- short layout ---------- */
+const cKey = (l) => `${current.robot}|${l.component}|${l.source}`;
+const buyable = (p) => p.groups.filter((g) => g.supplier !== 'none');
+function compactSummary(p) {
+  const slow = buyable(p).flatMap((g) => g.lines).reduce((a, l) => (l.eta_days && (!a || l.eta_days[1] > a.eta_days[1]) ? l : a), null);
+  $('plan-sum').innerHTML = `<div><b data-testid="plan-total-eur">${rngE(p.totals.landed_eur)}</b><span>${CT.incl}, ≈ ${rng(p.totals.landed_czk, CZK)}</span></div>
+<div><b>${rng(p.eta_days)} ${S.days}</b><span>${slow ? esc(CT.wait(nameOf(slow))) : S.slowest}</span></div>
+<div><b id="plan-count"></b><span><a href="${guideUrl()}" data-testid="plan-guide-link"${extGuide() ? ' rel="noopener"' : ''}>${S.guide}</a></span></div>`;
+}
+function compactCount() {
+  const ls = buyable(current).flatMap((g) => g.lines);
+  $('plan-count').textContent = CT.bought(ls.filter((l) => state.ordered[cKey(l)]).length, ls.length);
+}
+function compactLine(l, gi) {
+  const id = `ord-${gi}-${l.component.replace(/[^a-z0-9]/gi, '-')}`, step = C.steps[l.component];
+  const warn = [soldOut(l) || stockState(l.stock, TODAY).backorder ? CT.out : '', l.flag ? (L === 'cs' ? l.flag_reason_cs : l.flag_reason) : ''].filter(Boolean).join(' ');
+  const price = l.range_eur ? rngE(l.range_eur) : eur(l.subtotal_eur);
+  const alts = l.alternatives.map((a) => `<li>${a.recommend ? '' : `<span class="pb pb-no">${S.notRec}</span> `}<a href="${esc(a.url)}" rel="noopener">${esc(a.label)}</a> · ${a.price == null ? '—' : money(a.price, a.currency) + (a.per > 1 ? ` / ${a.per} ${S.qty}` : '')} ${badge(a.status, a.checked)}${a.stock ? ` <span class="muted">${esc(stock(a.stock, a.checked))}</span>` : ''}${a.flag ? `<br><span class="${flagCls(a)}">${esc(L === 'cs' ? a.flag_reason_cs : a.flag_reason)}</span>` : ''}${a.reviews ? '<br>' + reviews(a.reviews) : ''}${a.selectable ? `<br><button type="button" class="btn-link" data-swap="${esc(l.component)}" data-src="${esc(a.id === l.default_source ? '' : a.id)}">${a.id === l.default_source ? S.useDefault : S.useSrc}<span class="sr-only"> (${esc(a.label)})</span></button>` : ''}</li>`).join('');
+  return `<li class="plan-line pc-line" id="pl-${esc(l.component.replace(/[^a-z0-9]/gi, '-'))}">
+<input type="checkbox" id="${id}" data-k="${esc(cKey(l))}"${state.ordered[cKey(l)] ? ' checked' : ''}>
+<div class="pc-name"><label for="${id}">${l.qty > 1 ? `${l.qty}× ` : ''}${esc(nameOf(l))}</label>
+${step ? `<a class="pc-step" href="${guideUrl(step[0])}">${esc(CT.step(step[1], step[2]))}</a>` : ''}${warn ? `<span class="pc-warn">${esc(warn)}</span>` : ''}</div>
+<span class="pc-price">${price}${l.status === 'estimate' ? ` <small>${S.est}</small>` : ''}</span>
+<a class="pc-buy" href="${esc(l.url)}" rel="noopener">${l.source === 'filament' ? CT.files : CT.buy}<span class="sr-only"> (${esc(nameOf(l))})</span></a>
+<details class="pc-more"><summary>${CT.more}<span class="sr-only"> (${esc(nameOf(l))})</span></summary><div>
+<p>${esc(pick(l, 'name'))}${roleOf(l) ? `. ${esc(roleOf(l))}` : ''}</p>
+<p>${l.price == null || l.range_eur ? '' : `${money(l.price, l.currency)}${l.per > 1 ? ` / ${l.per} ${S.qty}` : ` ${S.perPiece}`} · `}${badge(l.status, l.checked)}${l.stock ? ` · ${esc(stock(l.stock, l.checked))}` : ''}${l.print_hours ? ` · ${S.printNote} ${rng(l.print_hours)} ${S.h} (${S.est})` : ''}</p>
+${l.note_cs ? `<p>${esc(pick(l, 'note'))}</p>` : ''}${l.swapped ? `<p data-testid="plan-swapped">${S.swapped}</p>` : ''}${reviews(l.reviews)}${alts ? `<p>${S.alt}:</p><ul>${alts}</ul>` : ''}</div></details>
+</li>`;
+}
+function compactGroups(p) {
+  $('plan-groups').innerHTML = buyable(p).map((g, gi) => `<section class="plan-grp" aria-labelledby="g-${gi}">
+<header><h2 id="g-${gi}">${esc(pick(g, 'name'))}</h2><span>${g.eta_days[1] ? `${rng(g.eta_days)} ${S.days} · ` : ''}${g.supplier === 'self_print' ? '' : `${S.ship.toLowerCase()} ${rngE(g.shipping_eur)}`}</span></header>
+${g.services ? `<p class="pg-vat">${S.service}: ${g.services.map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>`).join(' · ')}</p>` : ''}<ul class="plan-lines">${g.lines.map((l) => compactLine(l, gi)).join('')}</ul></section>`).join('');
+  compactCount();
+}
+
 function renderGroups(p) {
+  if (C) { compactGroups(p); return; }
   const groups = p.groups.filter((g) => g.supplier !== 'none');
   // the same part for two arms is two lines but one item in the shop's basket
   const total = (g, l) => g.lines.reduce((n, x) => n + (x.component === l.component && x.source === l.source ? x.qty : 0), 0);
@@ -401,7 +446,7 @@ document.addEventListener('click', (e) => {
 
 document.addEventListener('change', (e) => {
   const t = e.target;
-  if (t.dataset.k) { if (t.checked) state.ordered[t.dataset.k] = 1; else delete state.ordered[t.dataset.k]; save(); }
+  if (t.dataset.k) { if (t.checked) state.ordered[t.dataset.k] = 1; else delete state.ordered[t.dataset.k]; save(); if (C) compactCount(); }
   if (t.dataset.a) { if (t.checked) state.arrived[t.dataset.a] = 1; else delete state.arrived[t.dataset.a]; save(); updateNext(current); }
 });
 document.addEventListener('input', (e) => {

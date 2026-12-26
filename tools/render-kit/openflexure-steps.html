@@ -9,7 +9,7 @@
 //   await setup()           -> part names
 //   await renderStep(spec)  -> { '1200.webp': dataURL, '1200.jpg': …, '600.webp': …, '600.jpg': … }
 // spec: { base: [parts already fitted], add: [parts of this step], glass: [parts drawn translucent],
-//         move: { part: [x, y, z] mm }, az, el, zoom, labels: [[number, part, [dx, dy] px]] }
+//         move: { part: [x, y, z] mm }, shift: [x, y, z] mm of the parts that are not drawn, az, el, zoom, labels: [[number, part, [dx, dy] px, bottom?]] }
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -64,9 +64,9 @@ window.renderStep = async (s) => {
   const box = new THREE.Box3();
   for (const [n, p] of Object.entries(parts)) {
     p.group.visible = shown.has(n);
-    if (!p.group.visible) continue;
-    const mv = (s.move || {})[n] || [0, 0, 0];
-    p.group.position.set(...mv.map((x) => x * s.unit));
+    const mv = (s.move || {})[n] || (p.group.visible ? [0, 0, 0] : s.shift || [0, 0, 0]);
+    p.group.position.set(...mv.map((x) => x * s.unit)); p.group.updateMatrixWorld(true);
+    if (!p.group.visible) continue;   // still placed, so a label can point at where it will go
     const kind = (s.add || []).includes(n) ? 'acc' : (s.glass || []).includes(n) ? 'glass' : 'grey';
     for (const c of p.group.children) c.material = c.isMesh ? M[kind] : kind === 'glass' ? M.edgeGlass : M.edge;
     p.group.updateMatrixWorld(true); box.expandByObject(p.group);
@@ -83,8 +83,10 @@ window.renderStep = async (s) => {
 
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(renderer.domElement, 0, 0, W, H);
-  for (const [num, n, [dx, dy]] of s.labels || []) {
-    const p = new THREE.Box3().setFromObject(parts[n].group).getCenter(new THREE.Vector3()).project(camera);
+  for (const [num, n, [dx, dy], bottom] of s.labels || []) {
+    const lb = new THREE.Box3().setFromObject(parts[n].group), p = lb.getCenter(new THREE.Vector3());
+    if (bottom) p.y = lb.min.y;   // the face the part sits on
+    p.project(camera);
     const x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H, lx = x + dx, ly = y + dy;
     g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.moveTo(lx, ly); g.lineTo(x, y); g.stroke();
     g.fillStyle = INK; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill();

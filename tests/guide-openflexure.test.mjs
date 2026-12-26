@@ -3,27 +3,43 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import guide from '../tools/guides/openflexure.mjs';
 
 const file = (f) => new URL('../' + f, import.meta.url), read = (f) => fs.readFileSync(file(f), 'utf8');
-const SRC = { cs: read('tools/content/openflexure-assembly.cs.html'), en: read('tools/content/openflexure-assembly.en.html') };
 const PAGE = { cs: read('navody/openflexure-sestaveni/index.html'), en: read('en/guides/openflexure-assembly/index.html') };
+const SRC = Object.fromEntries(Object.entries(PAGE).map(([L, h]) => [L, h.split('<main')[1].split('</main>')[0]]));
 const map = JSON.parse(read('data/components/openflexure.json'));
 const all = (s, re) => [...s.matchAll(re)].map((m) => m[1]);
 
 test('cs and en have the same structure', () => {
-  for (const re of [/ id="([^"]+)"/g, /<(h2|h3|li|tr|td|figure|sup)\b/g, /<sup><a href="#sources">([^<]+)/g, /(img\/assembly\/[^" ]+)/g, /<code>([^<]+)<\/code>/g, /href="(https?:[^"]+)"/g])
+  for (const re of [/ id="([^"]+)"/g, /<(h2|h3|li|tr|td|figure|sup|details)\b/g, /<sup><a href="#sources">([^<]+)/g, /(img\/assembly\/[^" ]+)/g, /<code>([^<]+)<\/code>/g, /href="(https?:[^"]+)"/g])
     assert.deepEqual(all(SRC.cs, re), all(SRC.en, re), String(re));
+});
+
+test('one short step per screen: a picture, a few actions, the details folded', () => {
+  assert.equal(guide.steps.length, 21);
+  assert.equal(new Set(guide.steps.map((s) => s.id)).size, guide.steps.length);
+  for (const s of guide.steps) for (const L of ['cs', 'en']) {
+    const c = s[L];
+    assert.ok(c.do.length >= 3 && c.do.length <= 5, `${s.id} ${L}: ${c.do.length} actions`);
+    assert.ok(c.alt && s.fig, `${s.id} ${L}: picture`);
+    const words = [...c.do, c.warn || ''].join(' ').replace(/<[^>]+>|\[[\d,]+\]/g, '').split(/\s+/).length;
+    assert.ok(words <= 95, `${s.id} ${L}: ${words} words before the folds`);
+  }
 });
 
 test('links inside the page have a target, figures exist and stay small', () => {
   for (const L of ['cs', 'en']) {
     const ids = new Set(all(PAGE[L], / id="([^"]+)"/g));
     for (const h of all(SRC[L], /href="#([^"]+)"/g)) assert.ok(ids.has(h), `${L} #${h}`);
+    // anchors of the first version of this guide keep working
+    for (const h of ['e0', 'e1', 'e2', 'e3', 'e4', 'e5', 'screws', 'what-to-print', 'nuts', 'low-cost', 'sd', 'troubleshooting', 'sources']) assert.ok(ids.has(h), `${L} old #${h}`);
     const sources = (SRC[L].split('id="sources"')[1].match(/<li>/g) || []).length;
     for (const s of all(SRC[L], /<sup><a href="#sources">([^<]+)/g)) for (const n of s.split(',')) assert.ok(+n >= 1 && +n <= sources, `source ${n}`);
+    assert.doesNotMatch(SRC[L], /\[\d(,\d)*\]/, 'unexpanded source mark');
   }
-  const figs = new Set(all(SRC.en, /\{root\}(img\/assembly\/openflexure\/[^" ]+)/g));
-  assert.equal(figs.size, 24);
+  const figs = new Set(all(SRC.en, /(img\/assembly\/openflexure\/[^" ]+)/g));
+  assert.equal(figs.size, 19 * 4 + 1);
   for (const f of figs) assert.ok(fs.statSync(file(f)).size < 120 * 1024, f);
   assert.match(read('img/assembly/openflexure/NOTICE.txt'), /CERN-OHL-S-2\.0/);
 });
@@ -35,7 +51,7 @@ test('stage times equal build_time of the buying plan', () => {
     for (const s of st) {
       const [a, b] = s.h || s.h_per_unit, sec = SRC[L].split(`id="${s.id}"`)[1].split('<section')[0];
       assert.ok(sec.split('stage-meta')[1].split('</p>')[0].includes(`${n(a)}–${n(b)} h`), `${L} ${s.id} stage`);
-      assert.match(SRC[L], new RegExp(`<a href="#${s.id}">[^<]+</a></th><td>[^<]*${n(a)}–${n(b)} h`), `${L} ${s.id} table`);
+      assert.match(SRC[L], new RegExp(`href="#${s.id}"><span>[^<]+</span><small>${n(a)}–${n(b)} h`), `${L} ${s.id} step list`);
     }
     assert.ok(SRC[L].includes(`≈ ${n(sum(0))}–${n(sum(1))} h `), `${L} total`);
     assert.ok(SRC[L].includes(`≈ ${map.build_time.printer_h_per_unit} h`), `${L} print time`);

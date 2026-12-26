@@ -83,3 +83,19 @@ test('page copy overrides only what it sets; numbering follows the sections pres
   assert.match(src, /01 — Konfigurace[\s\S]*02 — Plán nákupu[\s\S]*03 — Nářadí a čas[\s\S]*04 — Co už dorazilo[\s\S]*05 — Upozornění/);
   assert.equal(planName(data, {}), 'Project SVRN');
 });
+
+test('compact layout: every element plan.js fills is there, parts are named and linked to an existing guide step', async () => {
+  const { default: guide } = await import('../tools/guides/openflexure.mjs');
+  const data = loadRobot('openflexure', ROOT), ids = new Set(guide.steps.map((s) => s.id));
+  for (const [L, dir] of Object.entries(planPaths('openflexure'))) {
+    const html = readPage(dir);
+    for (const id of ['plan-form', 'plan-sum', 'plan-notes', 'plan-groups', 'plan-alt', 'plan-tools', 'plan-time', 'plan-stages', 'plan-arrivals', 'plan-tracking', 'plan-next', 'plan-wait', 'plan-stamp', 'stamp-date', 'print-btn', 'fx'])
+      assert.equal(html.split(`id="${id}"`).length, 2, `${L}: #${id}`);
+    const c = JSON.parse(/data-compact="([^"]*)"/.exec(html)[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
+    for (const id of [...data.components.map((x) => x.id), 'openflexure.printed']) {
+      assert.ok(c.short[id], `${L}: short name of ${id}`);
+      assert.ok(ids.has(c.steps[id][0]), `${L}: step of ${id}`);
+    }
+  }
+  assert.throws(() => planPageSource(loadRobot('svrn', ROOT), { compact: true }, 'cs'), /no place yet/);
+});

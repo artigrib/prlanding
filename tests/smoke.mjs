@@ -187,6 +187,42 @@ await check('kit so101 static box + structured data', '/sada/so101/', async p =>
 
 // purchase plan: configuration, totals, variant guard, local-only ticks, arrival checklist → servo wizard, axe
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+// one step per screen: next / back, progress kept in the browser, old anchors, and the plan's parts link to their step
+await check('guide openflexure: one step at a time', '/navody/openflexure-sestaveni/', async p => {
+  const at = () => p.locator('.gs-step:visible').evaluateAll(els => els.map(e => e.id).join());
+  if (await at() !== 'prepare') throw new Error('first step ' + await at());
+  await p.click('.gs-next');
+  if (await at() !== 'test-print' || !p.url().endsWith('#test-print')) throw new Error('next step');
+  await p.goBack(); if (await at() !== 'prepare') throw new Error('browser back');
+  if (await p.locator('.gs-nav a.done').count() !== 1) throw new Error('progress');
+  for (const [hash, id] of [['e3', 'optics'], ['sd', 'sd'], ['low-cost', 'optics']]) {
+    await p.goto(`${BASE}/navody/openflexure-sestaveni/#${hash}`);
+    if (await at() !== id) throw new Error(`#${hash} opens ${await at()}`);
+  }
+  if (!(await p.locator('#low-cost').evaluate(d => d.open))) throw new Error('anchor in a folded part stays closed');
+  await p.goto(`${BASE}/navody/`); await p.goto(`${BASE}/navody/openflexure-sestaveni/`);
+  if (await at() !== 'optics') throw new Error('last step not remembered');
+});
+for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) for (const path of ['/navody/openflexure-sestaveni/', '/plan/openflexure/'])
+  await check(`${path} axe ${vp.width}px`, path, async p => {
+    await p.setViewportSize(vp);
+    if (path.startsWith('/plan')) await p.waitForSelector('#plan[data-ready="1"]');
+    await p.evaluate(() => document.querySelectorAll('main details').forEach(d => { d.open = true; }));
+    if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('page scrolls sideways');
+    await p.evaluate(AXE);
+    const r = await p.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
+    const bad = r.violations.filter(v => ['critical', 'serious'].includes(v.impact));
+    if (bad.length) throw new Error('axe: ' + bad.map(v => `${v.id} (${v.nodes.length}) ${v.nodes[0].target}`).join('; '));
+  });
+await check('plan openflexure: compact list', '/plan/openflexure/', async p => {
+  await p.waitForSelector('#plan[data-ready="1"]');
+  const total = () => p.locator('[data-testid=plan-total-eur]').innerText(), before = await total();
+  if (await p.locator('.pc-line').count() !== 10 || await p.locator('.pc-step[href*="openflexure-sestaveni/#"]').count() !== 10) throw new Error('parts with their step');
+  await p.locator('.pc-line input').first().check();
+  if (!/1 z 10/.test(await p.locator('#plan-count').innerText())) throw new Error('bought count');
+  await p.locator('input[value=low_cost]').check();
+  if (await p.locator('.pc-line').count() !== 8 || await total() === before) throw new Error('low-cost optics');
+});
 await check('plan so101: totals, variant guard, checker, local state', '/plan/so101/', async p => {
   const offsite = [];
   p.on('request', r => { const u = new URL(r.url()); if (u.origin !== new URL(BASE).origin && !IGNORE.test(r.url())) offsite.push(r.url()); });

@@ -158,3 +158,61 @@
 /* rounded like the rest of the site (assets/site.css --r-s / --r-in) */
 .plan-opt,.plan-altbox,.plan-warn,.plan-stamp{border-radius:var(--r-in,10px)}
 #stamp-date{white-space:nowrap}
+/* short layout (page.compact): total, one line per part, the rest folded. Tabs and folds: assets/guide/steps.css */
+.pc{border-top:1px solid var(--line);padding-top:24px;max-width:980px}
+.pc-top{display:flex;flex-direction:column;gap:20px;padding-bottom:24px}
+.pc .plan-sum{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 48px}
+.pc .plan-sum>div{display:flex;flex-direction:column;gap:2px}
+.pc .plan-sum b{font-size:28px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.pc .plan-sum>div:first-child b{font-size:clamp(38px,4vw,46px);letter-spacing:-.04em}
+.pc .plan-sum span{color:var(--mute);font-size:15px}
+.pc-form{display:flex;flex-wrap:wrap;gap:12px 24px}
+.pc-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.pc-form legend{padding:0 0 6px;font-family:var(--sans);font-size:14px;color:var(--mute)}
+.pc-seg{display:flex;gap:4px;background:var(--stone);border-radius:var(--r-s);padding:4px}
+.pc-seg label{position:relative;display:flex;flex:1}
+.pc-seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pc-seg span{white-space:nowrap;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:44px;padding:4px 16px;border-radius:var(--r-in);font-size:15px;font-weight:500;line-height:1.2}
+.pc-seg input:checked+span{background:#fff}
+.pc-seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+.pc-folds{border-bottom:1px solid var(--line)}
+.pc .gs-x summary,.pc-more summary{list-style:none;cursor:pointer}
+.pc .gs-x summary::-webkit-details-marker,.pc-more summary::-webkit-details-marker{display:none}
+.pc .gs-x p,.pc-more p{margin:0}
+.pc .gs-x ul:not(.plan-arr),.pc-more ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.pc .plan-grp{border-top:0;padding:28px 0 0}
+.pc .plan-grp header{flex-direction:row;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.pc .plan-grp h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.pc .plan-grp header span{font-size:15px;color:var(--mute);text-align:right}
+.pc .plan-lines{margin:0}
+.pc .pg-vat{padding-top:10px}
+.pc-line{grid-template-columns:24px minmax(0,1fr) auto 72px;gap:0 16px;padding:12px 0 0;font-size:16px}
+.pc-line>input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ink)}
+.pc-name{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.pc-name label{font-weight:500;line-height:1.35;cursor:pointer}
+.pc-step{font-size:14px;color:var(--mute);text-decoration:none;min-height:24px;display:inline-flex;align-items:center}
+.pc-step:hover{text-decoration:underline}
+.pc-warn{font-size:14px;color:var(--accent-text)}
+.pc-price{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pc-price small{display:block;font-size:13px;color:var(--mute)}
+.pc-buy{justify-self:end;font-weight:500;min-height:28px;text-underline-offset:3px}
+.pc-more{grid-column:2/-1;font-size:15px;color:var(--ink-2)}
+.pc-more summary{display:inline-flex;align-items:center;min-height:32px;font-size:14px;color:var(--mute)}
+.pc-more summary::after{content:"▾";margin-left:5px}
+.pc-more[open] summary::after{content:"▴"}
+.pc-more>div{display:flex;flex-direction:column;gap:8px;padding-bottom:14px}
+.pc-line:has(>input:checked) :is(.pc-name,.pc-price){color:var(--mute)}
+.pc-line:has(>input:checked) label{text-decoration:line-through}
+.pc-foot{padding:16px 0 28px;margin:0}
+@media (max-width:860px){.pc{padding-top:16px;border-top:0}}
+@media (max-width:600px){
+  .pc-form{flex-direction:column}
+  .pc-seg span{padding:4px 8px}
+  .pc-line{grid-template-columns:24px minmax(0,1fr) auto;gap:0 12px}
+  .pc-line>input{grid-row:1}
+  .pc-buy{grid-column:3;grid-row:2;min-height:32px;display:inline-flex;align-items:center}
+  .pc-more{grid-column:2;grid-row:2}
+  .pc-more[open]{grid-column:2/-1}
+  .pc-more[open]~*,.pc-line:has(.pc-more[open]) .pc-buy{grid-row:3}
+}
+@media print{.pc-form,.pc-buy,.pc .plan-track{display:none!important}.pc-line{grid-template-columns:24px 1fr 90px;break-inside:avoid}}

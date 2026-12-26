@@ -981,6 +981,20 @@
      "type": "boolean",
      "description": "noindex and left out of the sitemap"
     },
+    "compact": {
+     "type": "boolean",
+     "description": "short layout: total, one line per part, the rest folded, Parts | Assembly tabs"
+    },
+    "short": {
+     "type": "object",
+     "description": "short part names for the compact layout: component id -> { cs, en }",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cs", "en"],
+      "properties": { "cs": { "type": "string", "minLength": 1 }, "en": { "type": "string", "minLength": 1 } }
+     }
+    },
     "form_columns": {
      "enum": [
       2,

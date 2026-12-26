@@ -13,3 +13,4 @@ Licence:  CERN Open Hardware Licence v2 - Strongly Reciprocal (CERN-OHL-S-2.0), 
 
 Changes / additions by printedrobotics.cz (2026-12-26): colours, camera, exploded positions, numbered labels.
 Screws, nuts, Viton bands, lenses, cables and the cable tidy caps are not modelled.
+20-cable.svg is our own diagram of a Type B ribbon cable, not made from the model.
