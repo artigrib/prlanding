@@ -7,7 +7,7 @@
     "model": 28,
     "components": 28,
     "plan": 28,
-    "guide": 3,
+    "guide": 4,
     "sim_at_target": 28,
     "components_base_schema": 28,
     "done": 28
@@ -448,14 +448,14 @@
         "verified_share": 0.92,
         "open_rows": [],
         "sources": {
-          "total": 13,
-          "verified": 12,
+          "total": 15,
+          "verified": 14,
           "carried": 0,
           "unverified": 0,
           "estimate": 1,
           "other": 0
         },
-        "oldest_checked": "2026-12-17",
+        "oldest_checked": "2026-10-26",
         "newest_checked": "2026-12-26"
       },
       "plan": true,
@@ -466,7 +466,7 @@
       "sim": "S3",
       "sim_target": "S3",
       "sim_page": "sim/robot/?id=exomy",
-      "guide": false,
+      "guide": true,
       "device": false,
       "done": {
         "components": true,
@@ -1300,8 +1300,8 @@
         "verified_share": 1,
         "open_rows": [],
         "sources": {
-          "total": 10,
-          "verified": 10,
+          "total": 11,
+          "verified": 11,
           "carried": 0,
           "unverified": 0,
           "estimate": 0,

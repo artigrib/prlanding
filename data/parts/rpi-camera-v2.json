@@ -26,6 +26,25 @@
    "checked": "2026-10-26",
    "status": "verified",
    "recommend": true
+  },
+  {
+   "id": "kiwi_electronics",
+   "supplier": "kiwi_electronics",
+   "label": "Kiwi Electronics",
+   "url": "https://www.kiwi-electronics.com/en/raspberry-pi-camera-module-2-8mp-2359",
+   "price": 16.69,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (89 pcs)",
+   "eta_days": [
+    3,
+    8
+   ],
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true,
+   "note": "The page shows €13.79 without VAT; the price here adds 21 %. Includes a 15 cm cable.",
+   "note_cs": "Stránka uvádí 13,79 € bez DPH, zde je cena s 21 %. S kabelem 15 cm."
   }
  ]
 }
