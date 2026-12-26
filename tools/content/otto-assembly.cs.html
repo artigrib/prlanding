@@ -1,0 +1,295 @@
+<!--meta
+{"title":"Sestavení Otto DIY krok za krokem (koncept)",
+ "description":"Stavba malého chodícího robota Otto DIY: tisk, vystředění serv, zapojení a první kroky. Koncept návodu podle manuálu autorů.",
+ "ogTitle":"Sestavení Otto DIY krok za krokem",
+ "ogDesc":"Čtyři etapy od vytištěných dílů po první kroky, s kresbami z manuálu autorů, tabulkou zapojení a řešením potíží. Koncept: podle návodu zatím nikdo robota nepostavil.",
+ "h":"Sestavení Otto DIY",
+ "crumb":[["Návody","navody"]],
+ "article":true,"howto":true,"date":"2026-12-26",
+ "image":"img/otto_white.jpg","imageW":1200,"imageH":900,"imageAlt":"Malý chodící robot Otto DIY, render z modelu projektu"}
+-->
+<!-- časy etap jsou z data/components/otto.json build_time; shodu hlídá tests/guide-otto.test.mjs -->
+<section class="g doc-hero">
+<div class="a1 mono">Návod · koncept · 26. 12. 2026</div>
+<div class="a4" style="display:flex;flex-direction:column;gap:20px">
+<h1>Sestavení Otto DIY krok za krokem</h1>
+<p class="lead">Otto je malý chodící robot se čtyřmi servy a Arduinem Nano. Chodí, tancuje, píská a vyhýbá se překážkám. Návod vás provede od vytištěných dílů po první kroky.</p>
+<p class="doc-note"><i aria-hidden="true"></i><span><b>Tohle je koncept.</b> Sestavili jsme ho z manuálu autorů, jejich knihovny a dílů v našem plánu nákupu. Podle návodu zatím nikdo robota nepostavil. Rady, které nejsou od autorů, jsou označené <b>naše poznámka</b> a všechny časy jsou <b>odhady</b>. Kde se návod liší od pokynů projektu <a href="https://www.ottodiy.com">Otto DIY</a>, platí pokyny autorů.</span></p>
+<ol class="toc" aria-label="Obsah">
+<li><a href="#prehled">Přehled</a></li><li><a href="#dily">Díly a nářadí</a></li><li><a href="#e1">1 Tisk</a></li><li><a href="#e2">2 Serva a nohy</a></li><li><a href="#e3">3 Hlava a zapojení</a></li><li><a href="#e4">4 První kroky</a></li><li><a href="#zdroje">Zdroje</a></li>
+</ol>
+<p class="doc-act"><a class="btn btn-o" href="{root}plan/otto/">Plán nákupu Otto <span aria-hidden="true">→</span></a><a class="btn btn-o" href="{root}sim/robot/?id=otto">Vyzkoušet Otta v simulaci <span aria-hidden="true">→</span></a></p>
+</div>
+</section>
+
+<section class="section" id="prehled">
+<div class="g rule">
+<div class="a1 mono">Přehled</div>
+<div class="a4 prose">
+<h2>Čtyři etapy, odhadem 2 až 4 hodiny práce</h2>
+<figure class="doc-fig"><img src="{root}img/otto_white.jpg" alt="Malý chodící robot Otto DIY, render z modelu projektu" width="1200" height="900" loading="lazy"><figcaption>Obr. 1 – Otto DIY, render z modelu projektu (ne fotka stavby).</figcaption></figure>
+<div class="doc-t-wrap" tabindex="0" role="region" aria-label="Etapy stavby a odhady času">
+<table class="doc-t">
+<thead><tr><th scope="col">Etapa</th><th scope="col">Odhad času</th><th scope="col">Náročnost</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#e1">1 Tisk</a></th><td data-stage="e1">≈ 8 h tiskárny + 0,2–0,5 h práce</td><td>snadné</td></tr>
+<tr><th scope="row"><a href="#e2">2 Serva a nohy</a></th><td data-stage="e2">0,5–1 h</td><td>střední</td></tr>
+<tr><th scope="row"><a href="#e3">3 Hlava a zapojení</a></th><td data-stage="e3">0,5–1 h</td><td>střední</td></tr>
+<tr><th scope="row"><a href="#e4">4 První kroky</a></th><td data-stage="e4">0,5–1 h</td><td>snadné</td></tr>
+<tr><th scope="row">Celkem</th><td data-stage="total">≈ 2–4 h práce + ≈ 8 h tisku</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">Naše odhady pro první stavbu. Autoři uvádějí, že robota jde postavit už za dvě hodiny.<sup><a href="#zdroje">1</a></sup></p>
+<p><b>Pro koho je.</b> Pro školy, kroužky a začátečníky od 14 let. U pájení má být dospělý. Pájet musíte, jen když chcete napájení z baterií; přes USB robot funguje i bez páječky.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="dily">
+<div class="g rule">
+<div class="a1 mono">Díly a nářadí</div>
+<div class="a4 prose">
+<h2>Co mít na stole</h2>
+<p>Ceny a obchody najdete v <a href="{root}plan/otto/">plánu nákupu</a>.</p>
+<ul class="chk">
+<li>6 vytištěných dílů: hlava, tělo, 2 nohy, levé a pravé chodidlo.</li>
+<li>4 mikroserva SG90, nebo MG90S s plastovými převody, i se šroubky ze sáčku.</li>
+<li>Arduino Nano s připájenými piny a Nano I/O shield.</li>
+<li>Ultrazvukový senzor HC-SR04 (oči).</li>
+<li><b>Pasivní</b> bzučák 5 V a rezistor 150 Ω.</li>
+<li>Propojovací kabely samice–samice: 6 podle manuálu, 7 s rezistorem.</li>
+<li>Držák 4× AA s články nad sebou 2×2 a 4 alkalické články AA (jen pro napájení z baterií).</li>
+<li>Malý křížový šroubovák, nůž na začištění, USB kabel, který pasuje do vašeho Nana.</li>
+</ul>
+<p><b>Šroubky.</b> Manuál používá 4 krátké šroubky (drží vytištěný díl na hřídeli serva) a 8 špičatých.<sup><a href="#zdroje">1</a></sup> Oba druhy bývají v sáčku u serv. Plastové páčky serv manuál nepoužívá.</p>
+<p><b>Naše poznámka k bzučáku.</b> Aktivní bzučák má vlastní generátor a vydává jeden tón. Knihovna Otta hraje melodie změnou frekvence, proto potřebujete pasivní.<sup><a href="#zdroje">3</a></sup> Ten z našeho plánu může odebírat až 60 mA,<sup><a href="#zdroje">6</a></sup> pin Nana má ale limit 40 mA.<sup><a href="#zdroje">5</a></sup> Rezistor udrží proud pod tímto limitem.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="e1">
+<div class="g rule">
+<div class="a1 mono">1 — Tisk</div>
+<div class="a4 prose">
+<h2>Šest dílů bez podpor</h2>
+<p class="stage-meta"><span>Čas <b>≈ 8 h tiskárny + 0,2–0,5 h práce (odhad)</b></span><span>Náročnost <b>snadné</b></span></p>
+<ul>
+<li>Autoři tisknou z <b>PLA</b> s vrstvou <b>0,15 mm</b> a výplní <b>20 %</b>, bez podpor a bez raftu.<sup><a href="#zdroje">2</a></sup></li>
+<li>Soubory jsou v <a href="https://github.com/makezonefablab/OttoDIY/tree/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL">repozitáři projektu</a>: <code>OTTO_head_v3.stl</code>, <code>OTTO_body_v3.stl</code>, <code>OTTO_leg_v4.stl</code> (vytiskněte dvakrát), <code>OTTO_footL_v3.stl</code> a <code>OTTO_footR_v3.stl</code>. Ve stejné složce jsou i starší verze nohou a chodidel.</li>
+<li>Všech šest se najednou vejde na podložku 14 × 14 cm.<sup><a href="#zdroje">2</a></sup> Největší díl, tělo, má 67 × 67 × 38 mm.</li>
+<li>Začistěte místa na nohách a chodidlech, kam přijdou serva. Řežte směrem od ruky.</li>
+</ul>
+<h3>Kontrolní seznam</h3>
+<ul class="chk">
+<li>Vytištěné je levé i pravé chodidlo; jsou zrcadlově obrácená.</li>
+<li>Servo jde do každého chodidla i nohy zasunout bez násilí.</li>
+<li>Otvory pro hřídele serv jsou čisté.</li>
+</ul>
+<h3>Když to nejde</h3>
+<ul>
+<li class="fix"><b>Servo nejde dovnitř.</b> Seřezávejte hrany výtisku po troškách nožem a zkoušejte znovu. Netlačte na hřídel serva.</li>
+<li class="fix"><b>Nemám tiskárnu.</b> Díly vytiskne tisková služba, možnosti ukazuje <a href="{root}plan/otto/">plán nákupu</a>. My díly netiskneme ani neprodáváme.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="e2">
+<div class="g rule">
+<div class="a1 mono">2 — Serva a nohy</div>
+<div class="a4 prose">
+<h2>Nejdřív vystředit serva, pak stavět od chodidel nahoru</h2>
+<p class="stage-meta"><span>Čas <b>0,5–1 h (odhad)</b></span><span>Náročnost <b>střední</b></span></p>
+<h3>Nejdřív vystřeďte serva</h3>
+<p>Každý kloub se musí ze střední polohy otočit o 90° na obě strany. Manuál to chce ověřit u každého kloubu.<sup><a href="#zdroje">1</a></sup> Když to vynecháte, bude Otto stát křivě a nohu budete rozebírat.</p>
+<p><b>Naše poznámka:</b> nejjistější je nechat serva před montáží vystředit Arduinem.</p>
+<ul>
+<li>Nainstalujte <a href="https://www.arduino.cc/en/software">Arduino IDE</a>. Nano zasuňte do shieldu USB konektorem na stejnou stranu jako na kresbě zapojení v <a href="#e3">etapě 3</a> a ověřte, že popisky pinů na obou deskách souhlasí.</li>
+<li>Jedno servo připojte na konektor <b>2</b> na shieldu: hnědý vodič na G, červený na V, oranžový na S.</li>
+<li>Připojte USB, vyberte desku podle <a href="#e4">etapy 4</a> a nahrajte tento program:</li>
+</ul>
+<pre tabindex="0"><code>#include &lt;Servo.h&gt;
+Servo s;
+void setup() {
+  s.attach(2);
+  s.write(90);
+}
+void loop() {}</code></pre>
+<ul>
+<li>Servo se otočí doprostřed a zůstane tam. Odpojte USB, připojte další a zopakujte pro všechna čtyři. Pak už hřídelemi neotáčejte.</li>
+</ul>
+<h3>Chodidla (kroky 1 a 2 manuálu)</h3>
+<figure class="doc-fig"><img src="{root}img/assembly/otto/01-feet.webp" alt="Kresba: do každého chodidla přijde servo, drží ho krátký šroubek skrz boční stěnu a chodidlo se musí naklonit o 90 stupňů na obě strany" width="1200" height="812" loading="lazy"><figcaption>Obr. 2 – Chodidla. Kresba: manuál Otto DIY, CC BY-SA 4.0, oříznuto.</figcaption></figure>
+<ul>
+<li>Servo spusťte do chodidla a posuňte ho do strany, až hřídel zapadne do otvoru ve stěně.</li>
+<li>Když servo stojí svisle, zašroubujte krátký šroubek (#3) skrz stěnu do hřídele.</li>
+<li>Stejně sestavte druhé chodidlo. Je zrcadlově obrácené.</li>
+</ul>
+<h3>Tělo a nohy (kroky 3 a 4)</h3>
+<figure class="doc-fig"><img src="{root}img/assembly/otto/02-body-legs.webp" alt="Kresba: dvě serva přišroubovaná do dna těla čtyřmi špičatými šroubky, nohy nasazené zespodu na hřídele a zajištěné krátkými šroubky" width="1200" height="812" loading="lazy"><figcaption>Obr. 3 – Tělo a nohy. Kresba: manuál Otto DIY, CC BY-SA 4.0, oříznuto.</figcaption></figure>
+<ul>
+<li>Do těla vložte dvě serva hřídelemi dolů skrz otvory. Připevněte je 4 špičatými šroubky (#5).</li>
+<li>Tělo otočte a na hřídele nasaďte nohy. Mají být rovnoběžně s boky těla jako na malém obrázku a otáčet se o 90° na obě strany.</li>
+<li>Vnitřkem nohy zašroubujte do každé hřídele krátký šroubek (#3).</li>
+</ul>
+<h3>Spojení chodidel a nohou (krok 5)</h3>
+<figure class="doc-fig"><img src="{root}img/assembly/otto/03-join-eyes.webp" alt="Kresba: kabely serv chodidel vedou nohama do těla a chodidla se přišroubují z boku; vedle se ultrazvukový senzor vkládá do hlavy" width="1200" height="812" loading="lazy"><figcaption>Obr. 4 – Vlevo spojení chodidel a nohou, vpravo senzor v hlavě (etapa 3). Kresba: manuál Otto DIY, CC BY-SA 4.0, oříznuto.</figcaption></figure>
+<ul>
+<li>Kabely serv chodidel protáhněte nohama a štěrbinami ve dně těla.</li>
+<li>Chodidla zasuňte do nohou a každé připevněte z boku jedním špičatým šroubkem (#5).</li>
+<li><b>Naše poznámka:</b> čtyři kabely si hned označte: 2 levá noha, 3 pravá noha, 4 levé chodidlo, 5 pravé chodidlo. Levá a pravá je z pohledu Otta, ne z vašeho, když mu koukáte do očí.</li>
+</ul>
+<h3>Kontrolní seznam</h3>
+<ul class="chk">
+<li>Všechna čtyři serva jste před montáží vystředili.</li>
+<li>Otto stojí rovně, chodidla leží na stole a nohy jsou v linii s tělem.</li>
+<li>Do těla vedou čtyři označené kabely a žádný není skřípnutý.</li>
+<li>Zbyly vám 2 špičaté šroubky na hlavu.</li>
+</ul>
+<h3>Když to nejde</h3>
+<ul>
+<li class="fix"><b>Noha nebo chodidlo je o pár stupňů vedle.</b> To je normální, hřídel má zuby. Vyberte nejbližší zub a zbytek dolaďte v <a href="#e4">etapě 4</a>.</li>
+<li class="fix"><b>Kloub se na jednu stranu otočí méně.</b> Servo nebylo vystředěné. Vyšroubujte krátký šroubek, díl sundejte z hřídele, servo vystřeďte a nasaďte znovu.</li>
+<li class="fix"><b>Servo bzučí nebo se zahřívá.</b> Něco ho blokuje. Odpojte ho a hledejte skřípnutý kabel nebo příliš těsný výtisk.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="e3">
+<div class="g rule">
+<div class="a1 mono">3 — Hlava a zapojení</div>
+<div class="a4 prose">
+<h2>Oči, Nano, bzučák a deset spojů</h2>
+<p class="stage-meta"><span>Čas <b>0,5–1 h (odhad)</b></span><span>Náročnost <b>střední</b></span></p>
+<p><b>Všechno zapojujte s odpojeným USB a bez baterií v držáku.</b></p>
+<h3>Díly v hlavě a těle (kroky 6 až 8)</h3>
+<ul>
+<li>Senzor zatlačte do hlavy zevnitř, aby obě oči vyčnívaly ven (obr. 4 vpravo).</li>
+<li>Do hlavy vložte shield s Nanem. USB konektor Nana patří k otvoru v hlavě.</li>
+<li>Desku připevněte posledními 2 špičatými šroubky (#5).</li>
+<li>Pokud chcete napájení z baterií, vložte do těla držák baterií.</li>
+</ul>
+<figure class="doc-fig"><img src="{root}img/assembly/otto/04-board-battery.webp" alt="Kresba: Nano se zasune do shieldu, shield přijde do hlavy a drží ho dva špičaté šroubky, držák baterií ve dvou vrstvách přijde do těla" width="1200" height="812" loading="lazy"><figcaption>Obr. 5 – Deska a držák baterií. Kresba: manuál Otto DIY, CC BY-SA 4.0, oříznuto.</figcaption></figure>
+<h3 id="zapojeni">Zapojení (kroky 9 a 10)</h3>
+<p>Každý konektor na shieldu má tři piny: <b>G</b> (zem), <b>V</b> (napájení) a <b>S</b> (signál).</p>
+<div class="doc-t-wrap" tabindex="0" role="region" aria-label="Tabulka zapojení">
+<table class="doc-t">
+<thead><tr><th scope="col">Díl</th><th scope="col">Kam vede signál</th><th scope="col">Napájení</th></tr></thead>
+<tbody>
+<tr><th scope="row">Servo levé nohy</th><td>S konektoru <b>2</b></td><td>V a G téhož konektoru</td></tr>
+<tr><th scope="row">Servo pravé nohy</th><td>S konektoru <b>3</b></td><td>V a G téhož konektoru</td></tr>
+<tr><th scope="row">Servo levého chodidla</th><td>S konektoru <b>4</b></td><td>V a G téhož konektoru</td></tr>
+<tr><th scope="row">Servo pravého chodidla</th><td>S konektoru <b>5</b></td><td>V a G téhož konektoru</td></tr>
+<tr><th scope="row">Senzor, Trig</th><td>S konektoru <b>8</b></td><td rowspan="2">Vcc na kterékoli volné V, Gnd na kterékoli volné G</td></tr>
+<tr><th scope="row">Senzor, Echo</th><td>S konektoru <b>9</b></td></tr>
+<tr><th scope="row">Bzučák, vývod +</th><td>S konektoru <b>10</b> přes rezistor 150 Ω</td><td>druhý vývod na kterékoli volné G</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="doc-fig"><img src="{root}img/assembly/otto/05-wiring.webp" alt="Kresba zapojení: serva na konektorech 2 až 5, senzor na 8 a 9, bzučák na 10, držák baterií na Gnd a Vin" width="1200" height="1624" loading="lazy"><figcaption>Obr. 6 – Zapojení. Rezistor jsme přidali my, na kresbě není. Kresba: manuál Otto DIY, CC BY-SA 4.0, oříznuto.</figcaption></figure>
+<ul>
+<li><b>Řiďte se popisky na svém senzoru.</b> Kresba ukazuje pořadí Vcc, Echo, Trig, Gnd. Mnoho desek HC-SR04 má Trig a Echo obráceně.</li>
+<li><b>Rezistor nemusíte pájet (naše poznámka).</b> Jeden jeho vývod zasuňte do kabelu od S 10, druhý do dalšího kabelu, který vede k bzučáku. Holý kov přelepte páskou.</li>
+</ul>
+<h3>Napájení z baterií (volitelné)</h3>
+<ul>
+<li>Červený vodič držáku připájejte na <b>Vin</b> a černý na <b>Gnd</b> na shieldu.<sup><a href="#zdroje">1</a></sup> Má u toho být dospělý.</li>
+<li>Prohozené vodiče můžou desku zničit. Zkontrolujte je dřív, než vložíte poslední článek.</li>
+<li><b>Naše poznámka:</b> použijte alkalické články (4 × 1,5 V = 6 V). Nano uvádí na Vin 6 V jako nejnižší povolené napětí a doporučuje aspoň 7 V,<sup><a href="#zdroje">5</a></sup> takže nabíjecí články NiMH (asi 4,8 V) jsou slabé a s vybitými články může Otto zlobit.</li>
+<li><b>Naše poznámka:</b> než připojíte USB nebo Otta uklidíte, vyndejte články. Vypínač v plánu není.</li>
+</ul>
+<h3>Kontrolní seznam</h3>
+<ul class="chk">
+<li>Hnědé vodiče serv jsou na G, oranžové na S.</li>
+<li>Trig je na 8 a Echo na 9, podle popisků na senzoru.</li>
+<li>Vývod + bzučáku vede na 10 přes rezistor.</li>
+<li>Žádný holý kov se nedotýká desky.</li>
+<li>Hlava ještě není zavřená. Nejdřív zkouška.</li>
+</ul>
+<h3>Když to nejde</h3>
+<ul>
+<li class="fix"><b>Po připojení něčeho zhasne kontrolka na Nanu.</b> Hned odpojte USB. Je tam zkrat, nejčastěji obráceně nasazený konektor.</li>
+<li class="fix"><b>Kabely se pod hlavu nevejdou.</b> Rozložte je kolem držáku baterií, mimo štěrbiny pro západky hlavy.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="e4">
+<div class="g rule">
+<div class="a1 mono">4 — První kroky</div>
+<div class="a4 prose">
+<h2>Nahrát program, doladit serva a nechat ho jít</h2>
+<p class="stage-meta"><span>Čas <b>0,5–1 h (odhad)</b></span><span>Náročnost <b>snadné</b></span></p>
+<h3>Nastavení Arduino IDE</h3>
+<ul>
+<li>Ve Správci knihoven (Library Manager) najděte a nainstalujte <b>OttoDIYLib</b> od Otto DIY.<sup><a href="#zdroje">3</a></sup> Popisujeme verzi 13.0.0.</li>
+<li>Zvolte Tools → Board → Arduino AVR Boards → <b>Arduino Nano</b>, pak Processor → <b>ATmega328P</b> a port, který se objeví po připojení Nana.</li>
+<li>Když se nahrání nepovede, zkuste Processor → <b>ATmega328P (Old Bootloader)</b>.<sup><a href="#zdroje">4</a></sup></li>
+</ul>
+<h3 id="pin-10">Změňte pin bzučáku</h3>
+<p>Manuál zapojuje bzučák na pin 10, příklady v knihovně ho ale čekají na pinu 13. V každém příkladu, který otevřete, změňte tento řádek a uložte si kopii:</p>
+<pre tabindex="0"><code>#define Buzzer 10</code></pre>
+<h3>Doladění serv</h3>
+<ul>
+<li>Otevřete File → Examples → OttoDIYLib → <b>Otto_CalibrationWalk</b>, změňte pin bzučáku a program nahrajte.</li>
+<li>Postavte Otta na stůl a otevřete Serial Monitor na <b>9600 baud</b>. Posílejte jednotlivá písmena, dokud nestojí rovně:</li>
+</ul>
+<div class="doc-t-wrap" tabindex="0" role="region" aria-label="Klávesy pro doladění">
+<table class="doc-t">
+<thead><tr><th scope="col">Kloub</th><th scope="col">Jedním směrem</th><th scope="col">Druhým směrem</th></tr></thead>
+<tbody>
+<tr><th scope="row">Levá noha</th><td><code>a</code></td><td><code>z</code></td></tr>
+<tr><th scope="row">Levé chodidlo</th><td><code>s</code></td><td><code>x</code></td></tr>
+<tr><th scope="row">Pravá noha</th><td><code>k</code></td><td><code>m</code></td></tr>
+<tr><th scope="row">Pravé chodidlo</th><td><code>j</code></td><td><code>n</code></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Každé písmeno pohne kloubem o jeden stupeň. <code>f</code> udělá zkušební krok, <code>h</code> vrátí Otta do stoje.</li>
+<li>Nastavení se po každém písmenu uloží do paměti Nana a používají ho i ostatní příklady.<sup><a href="#zdroje">3</a></sup></li>
+</ul>
+<h3>Ať jde</h3>
+<ul>
+<li>Otevřete příklad <b>Otto_avoid</b>, změňte pin bzučáku a nahrajte ho. Otto jde dopředu. Když je něco blíž než asi 15 cm, překvapeně pípne, couvne a otočí se.</li>
+<li>Když všechno funguje, odpojte USB, uložte kabely a hlavu zatlačte na tělo, až zacvakne.</li>
+</ul>
+<figure class="doc-fig"><img src="{root}img/assembly/otto/06-close.webp" alt="Kresba: propojovací kabely a bzučák, vedle hotová hlava nasazovaná na tělo" width="1200" height="812" loading="lazy"><figcaption>Obr. 7 – Vlevo kabely a bzučák (krok 9), vpravo zavření hlavy (krok 11). Kresba: manuál Otto DIY, CC BY-SA 4.0, oříznuto.</figcaption></figure>
+<ul>
+<li>Potom zkuste <b>Otto_allmoves</b>, který projde všechny pohyby a zvuky, nebo změňte čísla v <code>Otto.walk(1,1000,1)</code>: počet kroků, doba kroku v milisekundách, směr.</li>
+</ul>
+<h3>Kontrolní seznam</h3>
+<ul class="chk">
+<li>Otto stojí rovně i po novém zapnutí.</li>
+<li>Jde dopředu a nepadá.</li>
+<li>Reaguje na ruku před očima.</li>
+</ul>
+<h3>Když to nejde</h3>
+<ul>
+<li class="fix"><b>Neobjeví se žádný port.</b> Zkuste jiný USB kabel, některé umí jen nabíjet. Klony s čipem CH340 můžou potřebovat ovladač od výrobce čipu, WCH.</li>
+<li class="fix"><b>Otto nevydává zvuk.</b> Ověřte, že jste pin bzučáku změnili na 10. Když místo melodie slyšíte jeden tón nebo bzučení, máte aktivní bzučák.</li>
+<li class="fix"><b>Otto pořád couvá, i když před ním nic není.</b> Prohozené Trig a Echo nebo uvolněný kabel senzoru. Bez ozvěny příklad naměří nulu a bere ji jako překážku.</li>
+<li class="fix"><b>Pohne se jiná noha, než má.</b> Prohozené kabely serv. Porovnejte je s <a href="#zapojeni">tabulkou zapojení</a>.</li>
+<li class="fix"><b>Otto se při chůzi restartuje.</b> Napájení je slabé. Zkuste jiný USB port nebo čerstvé alkalické články.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="zdroje">
+<div class="g rule">
+<div class="a1 mono">Zdroje</div>
+<ol class="a4 prose src">
+<li>Otto DIY: <a href="https://github.com/makezonefablab/OttoDIY/blob/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_InstructionsManual_V04_arduino.pdf">manuál V04 (PDF)</a> a <a href="https://github.com/makezonefablab/OttoDIY">repozitář projektu</a> (kroky, šroubky, zapojení, soubory k tisku). Ověřeno 26. 12. 2026.</li>
+<li>Otto DIY: <a href="https://hackaday.io/project/11776-otto-diy">stránka projektu na Hackaday.io</a> (díly a nastavení tisku). Ověřeno 26. 12. 2026.</li>
+<li>Otto DIY: <a href="https://github.com/OttoDIY/OttoDIYLib">OttoDIYLib 13.0.0</a> (knihovna, příklady, doladění), licence GPL-3.0. Ověřeno 26. 12. 2026.</li>
+<li>Arduino: <a href="https://support.arduino.cc/hc/en-us/articles/4401874304274-Select-the-right-processor-for-Arduino-Nano">Select the right processor for Arduino Nano</a>. Ověřeno 26. 12. 2026.</li>
+<li>Arduino: <a href="https://www.mouser.com/datasheet/2/595/Arduino_ArduinoBoardNano-1214669.pdf">parametry Arduina Nano (PDF)</a> (Vin doporučeno 7–12 V, limity 6–20 V, 40 mA na pin). Ověřeno 26. 12. 2026.</li>
+<li>LaskaKit: <a href="https://www.laskakit.cz/en/jiangsu-huaneng-elec-qmb-09b-05--pasivni-bzucak-5v/">pasivní bzučák QMB-09B-05</a> (až 60 mA). Ověřeno 26. 12. 2026.</li>
+</ol>
+<div class="a4 prose src"><p>Otto DIY: Camilo Parra Palacio a komunita Otto DIY, <a href="https://www.ottodiy.com">www.ottodiy.com</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Kresby z manuálu jsme ořízli a spojili do dvojic; upravené obrázky jsou pod stejnou licencí. S projektem nejsme propojeni.</p></div>
+</div>
+</section>

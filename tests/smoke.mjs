@@ -54,7 +54,7 @@ await check('sim opened from the Czech home stays Czech', '/', async p => {
 
 // the header belongs to the whole catalogue: its button is the next step for the robot of the page, the menu marks the section
 for (const [path, pill, cur] of [['/', '/kviz.html', ''], ['/sada/koch/', '/plan/koch/', 'roboti'], ['/plan/koch/', '/sim/robot/', 'roboti'], ['/plan/so101/', '/navody/so101-sestaveni/', 'roboti'],
-  ['/navody/so101-sestaveni/', '/plan/so101/', 'navody'], ['/katalog/', '/kviz.html', 'roboti'], ['/katalog/?typ=sim', '/kviz.html', 'sim'], ['/en/kit/koch/', '/en/plan/koch/', 'roboti']])
+  ['/navody/so101-sestaveni/', '/plan/so101/', 'navody'], ['/plan/otto/', '/navody/otto-sestaveni/', 'roboti'], ['/navody/otto-sestaveni/', '/plan/otto/', 'navody'], ['/katalog/', '/kviz.html', 'roboti'], ['/katalog/?typ=sim', '/kviz.html', 'sim'], ['/en/kit/koch/', '/en/plan/koch/', 'roboti']])
   await check('header ' + path, path, async p => {
     const to = await p.locator('.site-h a.pill').evaluate(a => new URL(a.href).pathname);
     if (to !== pill) throw new Error('header button ' + to);
@@ -76,6 +76,7 @@ for (const [path, pill, cur] of [['/', '/kviz.html', ''], ['/sada/koch/', '/plan
 // every robot's plan lists its shops (a page without the part checker must not stop the script)
 await check('every plan page renders', '/plan/so101/', async p => {
   const ids = fs.readdirSync('plan').filter(d => fs.existsSync(`plan/${d}/index.html`)), empty = [];
+  await p.waitForSelector('.plan-grp');   // leaving while the start page still loads data.json is an aborted fetch, not a page error
   for (const id of ids) {
     await p.goto(`${BASE}/plan/${id}/`);
     await p.waitForSelector('.plan-grp', { timeout: 5000 }).catch(() => empty.push(id));
@@ -269,6 +270,7 @@ await check('plan so101 works without storage', '/plan/so101/', async p => {
 for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
   await check(`plan so101 axe ${vp.width}px`, '/plan/so101/', async p => {
     await p.setViewportSize(vp);
+    await p.waitForSelector('#plan[data-ready="1"]');   // an aborted data.json fetch is not a page error
     await p.reload();   // the variant <details> picks open/closed from the width at load
     await p.waitForSelector('#plan[data-ready="1"]');
     await p.check('input[name=robot][value=pair]');
@@ -465,7 +467,7 @@ await check('worksheet prints without site chrome', '/pro-skoly/pracovni-list/',
   await p.emulateMedia({ media: 'print' });
   for (const sel of ['.site-h', '.site-f', '[data-print]']) if (await p.locator(sel).first().isVisible()) throw new Error(sel + ' visible in print');
 });
-for (const [path, nSrc] of [['/navody/', 0], ['/navody/so101-lerobot-prvni-kroky/', 3], ['/navody/bojovi-roboti-150-g/', 2], ['/navody/licence-open-source-hardwaru/', 4], ['/navody/so101-sestaveni/', 5]]) {
+for (const [path, nSrc] of [['/navody/', 0], ['/navody/so101-lerobot-prvni-kroky/', 3], ['/navody/bojovi-roboti-150-g/', 2], ['/navody/licence-open-source-hardwaru/', 4], ['/navody/so101-sestaveni/', 5], ['/navody/otto-sestaveni/', 6]]) {
   await check('guide ' + path, path, async p => {
     const html = await (await p.request.get(BASE + path)).text();
     if (!(await p.locator('h1').innerText()).trim()) throw new Error('empty h1');

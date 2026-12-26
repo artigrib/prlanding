@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "otto",
-  "generated": "2026-12-24",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
   "source": "Parts list from the Otto DIY build guide (hackaday.io project 11776). Prices seen on LaskaKit 2026-12-18 unless a source says otherwise. We are not a seller.",
@@ -178,6 +178,12 @@
    "required": false
   },
   {
+   "id": "resistor",
+   "name": "150 Ω resistor for the buzzer (any electronics shop)",
+   "name_cs": "Rezistor 150 Ω k bzučáku (z kteréhokoli obchodu s elektronikou)",
+   "required": true
+  },
+  {
    "id": "solder",
    "name": "Soldering iron (only for battery power)",
    "name_cs": "Páječka (jen pro napájení z baterií)",
@@ -207,10 +213,9 @@
   "status": "estimate",
   "note": "Stage estimates for a first build; the project says about two hours of assembly.",
   "guide": {
-   "cs": "https://hackaday.io/project/11776-otto-diy",
-   "en": "https://hackaday.io/project/11776-otto-diy"
+   "cs": "navody/otto-sestaveni/",
+   "en": "en/guides/otto-assembly/"
   },
-  "guide_label": "Otto DIY build guide",
   "printer_h_per_unit": 8,
   "printer_status": "estimate",
   "stages": [
@@ -260,22 +265,14 @@
    "name": "4 servos with horns and screws",
    "name_cs": "4 serva s páčkami a šroubky",
    "needed_for_wizard": true,
-   "link": {
-    "url": "https://hackaday.io/project/11776-otto-diy",
-    "label": "Otto DIY guide",
-    "label_cs": "návod Otto DIY"
-   }
+   "guide_stage": "e2"
   },
   {
    "id": "nano",
    "name": "Nano and shield: the Nano sits in the shield the right way round",
    "name_cs": "Nano a shield: Nano zasunuté do shieldu správně otočené",
    "needed_for_wizard": true,
-   "link": {
-    "url": "https://hackaday.io/project/11776-otto-diy",
-    "label": "Otto DIY guide",
-    "label_cs": "návod Otto DIY"
-   }
+   "guide_stage": "e3"
   }
  ],
  "notes": [
@@ -286,6 +283,14 @@
    "title_cs": "MG90S s plastovými převody místo SG90",
    "text": "The project uses four SG90 servos. LaskaKit had the SG90 sold out on 2026-12-18; the plan counts the MG90S with plastic gears, which has the same mounting. If the SG90 is back in stock, either works.",
    "text_cs": "Projekt používá čtyři serva SG90. LaskaKit je měl 18. 12. 2026 vyprodaná; plán počítá s MG90S s plastovými převody, které má stejné uchycení. Až budou SG90 skladem, poslouží obě."
+  },
+  {
+   "id": "buzzer",
+   "level": "changed",
+   "title": "The buzzer has to be passive",
+   "title_cs": "Bzučák musí být pasivní",
+   "text": "Until 26 December 2026 this plan listed an active buzzer. An active one has its own oscillator and gives a single tone; Otto’s melodies need a passive one. Connect it through a 150 Ω resistor.",
+   "text_cs": "Do 26. 12. 2026 byl v plánu aktivní bzučák. Ten má vlastní generátor a vydává jeden tón; melodie Otta potřebují pasivní. Zapojte ho přes rezistor 150 Ω."
   }
  ],
  "safety": [
@@ -434,34 +439,38 @@
   },
   {
    "id": "otto.buzzer",
-   "name": "Active buzzer 5 V",
-   "name_cs": "Aktivní bzučák 5 V",
+   "name": "Passive buzzer 5 V, 9 × 5.5 mm",
+   "name_cs": "Pasivní bzučák 5 V, 9 × 5,5 mm",
    "specs": {
-    "code": "LA216003"
+    "code": "LA216011",
+    "type": "passive, no built-in oscillator",
+    "current": "up to 60 mA"
    },
    "sources": [
     {
      "id": "laskakit",
      "supplier": "laskakit",
      "label": "LaskaKit",
-     "url": "https://www.laskakit.cz/en/yuexin-yx-yt9042--aktivni-bzucak-5v/",
-     "price": 0.57,
+     "url": "https://www.laskakit.cz/en/jiangsu-huaneng-elec-qmb-09b-05--pasivni-bzucak-5v/",
+     "price": 0.33,
      "currency": "EUR",
      "per": 1,
-     "stock": "In stock (256 pcs)",
+     "stock": "In stock (323 pcs)",
      "eta_days": [
       1,
       3
      ],
-     "checked": "2026-12-18",
+     "checked": "2026-12-26",
      "status": "verified",
-     "recommend": true
+     "recommend": true,
+     "note": "Put a 150 Ω resistor in the signal wire: the shop lists up to 60 mA, an Arduino Nano pin is rated for 40 mA.",
+     "note_cs": "Do signálového vodiče dejte rezistor 150 Ω: obchod uvádí odběr až 60 mA, pin Arduina Nano má limit 40 mA."
     }
    ],
    "group": "Electronics",
    "role": "Sounds",
    "role_cs": "Zvuky",
-   "part": "buzzer-active-5v"
+   "part": "buzzer-passive-5v"
   },
   {
    "id": "otto.battery",
@@ -469,7 +478,8 @@
    "name_cs": "Držák baterií 4× AA, drátové vývody",
    "specs": {
     "cells": "4× AA",
-    "voltage": "6 V alkaline / 4.8 V NiMH"
+    "voltage": "6 V alkaline / 4.8 V NiMH",
+    "layout": "2×2, stacked"
    },
    "sources": [
     {
@@ -477,19 +487,19 @@
      "supplier": "laskakit",
      "label": "LaskaKit",
      "url": "https://www.laskakit.cz/en/comf-bh-351a-drzak-baterie-5xaa-dratove-vyvody/",
-     "price": 0.98,
+     "price": 1.14,
      "currency": "EUR",
      "per": 1,
-     "stock": "In stock (11 pcs)",
+     "stock": "In stock (34 pcs)",
      "eta_days": [
       1,
       3
      ],
-     "checked": "2026-12-18",
+     "checked": "2026-12-26",
      "status": "verified",
      "recommend": true,
-     "note": "Choose the 4× AA single-row variant (6 V with alkaline cells).",
-     "note_cs": "Vyberte variantu 4× AA v jedné řadě (6 V s alkalickými články)."
+     "note": "Choose the stacked 2×2×AA variant (two layers, 6 V with alkaline cells). The page does not say which price belongs to which variant; we read them in the listed order.",
+     "note_cs": "Vyberte variantu 2×2×AA nad sebou (dvě vrstvy, 6 V s alkalickými články). Stránka neuvádí, která cena patří ke které variantě; čteme je v uvedeném pořadí."
     }
    ],
    "group": "Power",

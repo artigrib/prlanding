@@ -1,0 +1,295 @@
+<!--meta
+{"title":"Otto DIY assembly guide, step by step (draft)",
+ "description":"Build the small walking robot Otto DIY: printing, centring the servos, wiring and first steps. A draft guide based on the authors’ manual.",
+ "ogTitle":"Otto DIY assembly, step by step",
+ "ogDesc":"Four stages from printed parts to the first steps, with drawings from the authors’ manual, a wiring table and fixes. Draft: nobody has built the robot with this guide yet.",
+ "h":"Otto DIY assembly",
+ "crumb":[["Guides","navody"]],
+ "article":true,"howto":true,"date":"2026-12-26",
+ "image":"img/otto_white.jpg","imageW":1200,"imageH":900,"imageAlt":"The small walking robot Otto DIY, rendered from its model"}
+-->
+<!-- stage times come from data/components/otto.json build_time; tests/guide-otto.test.mjs keeps them equal -->
+<section class="g doc-hero">
+<div class="a1 mono">Guide · draft · 26 Dec 2026</div>
+<div class="a4" style="display:flex;flex-direction:column;gap:20px">
+<h1>Otto DIY assembly, step by step</h1>
+<p class="lead">Otto is a small walking robot with four servos and an Arduino Nano. It walks, dances, beeps and turns away from obstacles. This guide takes you from printed parts to the first steps.</p>
+<p class="doc-note"><i aria-hidden="true"></i><span><b>This is a draft.</b> We put it together from the authors’ manual, their library and the parts in our buying plan. Nobody has built the robot with this guide yet. Advice that is not from the authors is marked <b>our note</b>, and all times are <b>estimates</b>. Where this guide and the <a href="https://www.ottodiy.com">Otto DIY</a> instructions differ, the authors’ instructions win.</span></p>
+<ol class="toc" aria-label="Contents">
+<li><a href="#overview">Overview</a></li><li><a href="#parts">Parts and tools</a></li><li><a href="#e1">1 Printing</a></li><li><a href="#e2">2 Servos and legs</a></li><li><a href="#e3">3 Head and wiring</a></li><li><a href="#e4">4 First steps</a></li><li><a href="#sources">Sources</a></li>
+</ol>
+<p class="doc-act"><a class="btn btn-o" href="{root}en/plan/otto/">Otto buying plan <span aria-hidden="true">→</span></a><a class="btn btn-o" href="{root}sim/robot/?id=otto&amp;lang=en">Try Otto in the simulation <span aria-hidden="true">→</span></a></p>
+</div>
+</section>
+
+<section class="section" id="overview">
+<div class="g rule">
+<div class="a1 mono">Overview</div>
+<div class="a4 prose">
+<h2>Four stages, an estimated 2 to 4 hours of work</h2>
+<figure class="doc-fig"><img src="{root}img/otto_white.jpg" alt="The small walking robot Otto DIY, rendered from its model" width="1200" height="900" loading="lazy"><figcaption>Fig. 1 – Otto DIY, rendered from the project’s model (not a photo of a build).</figcaption></figure>
+<div class="doc-t-wrap" tabindex="0" role="region" aria-label="Build stages and time estimates">
+<table class="doc-t">
+<thead><tr><th scope="col">Stage</th><th scope="col">Time estimate</th><th scope="col">Difficulty</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#e1">1 Printing</a></th><td data-stage="e1">≈ 8 h printer + 0.2–0.5 h work</td><td>easy</td></tr>
+<tr><th scope="row"><a href="#e2">2 Servos and legs</a></th><td data-stage="e2">0.5–1 h</td><td>medium</td></tr>
+<tr><th scope="row"><a href="#e3">3 Head and wiring</a></th><td data-stage="e3">0.5–1 h</td><td>medium</td></tr>
+<tr><th scope="row"><a href="#e4">4 First steps</a></th><td data-stage="e4">0.5–1 h</td><td>easy</td></tr>
+<tr><th scope="row">Total</th><td data-stage="total">≈ 2–4 h work + ≈ 8 h printing</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">Our estimates for a first build. The authors say the robot can be built in as little as two hours.<sup><a href="#sources">1</a></sup></p>
+<p><b>Who it is for.</b> Schools, clubs and beginners aged 14 and over. An adult should be present when soldering. You only solder if you want battery power; over USB the robot runs without a soldering iron.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="parts">
+<div class="g rule">
+<div class="a1 mono">Parts and tools</div>
+<div class="a4 prose">
+<h2>What to have on the table</h2>
+<p>The <a href="{root}en/plan/otto/">buying plan</a> has prices and shops.</p>
+<ul class="chk">
+<li>6 printed parts: head, body, 2 legs, left foot, right foot.</li>
+<li>4 micro servos SG90, or MG90S with plastic gears, with the screws from the bag.</li>
+<li>Arduino Nano with soldered pins and a Nano I/O shield.</li>
+<li>HC-SR04 ultrasonic sensor (the eyes).</li>
+<li><b>Passive</b> 5 V buzzer and a 150 Ω resistor.</li>
+<li>Female-to-female jumper wires: 6 by the manual, 7 with the resistor.</li>
+<li>A 4× AA holder with the cells stacked 2×2, and 4 alkaline AA cells (battery power only).</li>
+<li>Small Phillips screwdriver, hobby knife, USB cable that fits your Nano.</li>
+</ul>
+<p><b>Screws.</b> The manual uses 4 short screws (they hold a printed part on the servo shaft) and 8 pointed ones.<sup><a href="#sources">1</a></sup> Both kinds normally come in the bag with the servos. The manual does not use the plastic servo horns.</p>
+<p><b>Our note on the buzzer.</b> An active buzzer has its own oscillator and gives one tone. Otto’s library plays melodies by changing the frequency, so you need a passive one.<sup><a href="#sources">3</a></sup> The one in our plan can draw up to 60 mA,<sup><a href="#sources">6</a></sup> while a Nano pin is rated for 40 mA.<sup><a href="#sources">5</a></sup> The resistor keeps the current below that limit.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="e1">
+<div class="g rule">
+<div class="a1 mono">1 — Printing</div>
+<div class="a4 prose">
+<h2>Six parts without supports</h2>
+<p class="stage-meta"><span>Time <b>≈ 8 h printer + 0.2–0.5 h work (estimate)</b></span><span>Difficulty <b>easy</b></span></p>
+<ul>
+<li>The authors print in <b>PLA</b> with <b>0.15 mm</b> layers and <b>20%</b> infill, with no supports and no raft.<sup><a href="#sources">2</a></sup></li>
+<li>The files are in the <a href="https://github.com/makezonefablab/OttoDIY/tree/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL">project’s repository</a>: <code>OTTO_head_v3.stl</code>, <code>OTTO_body_v3.stl</code>, <code>OTTO_leg_v4.stl</code> (print it twice), <code>OTTO_footL_v3.stl</code> and <code>OTTO_footR_v3.stl</code>. Older versions of the legs and feet are in the same folder.</li>
+<li>All six fit on a 14 × 14 cm bed at once.<sup><a href="#sources">2</a></sup> The largest part, the body, measures 67 × 67 × 38 mm.</li>
+<li>Clean the spots on the legs and feet where the servos sit. Cut away from your hand.</li>
+</ul>
+<h3>Checklist</h3>
+<ul class="chk">
+<li>Left and right foot are both printed; they are mirror images.</li>
+<li>A servo slides into each foot and each leg without force.</li>
+<li>The holes for the servo shafts are clean.</li>
+</ul>
+<h3>If it doesn’t work</h3>
+<ul>
+<li class="fix"><b>The servo won’t go in.</b> Trim the printed edges a little at a time with a knife and try again. Never push on the servo shaft.</li>
+<li class="fix"><b>No printer.</b> A print service can make the parts; the <a href="{root}en/plan/otto/">buying plan</a> lists options. We don’t print or sell parts.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="e2">
+<div class="g rule">
+<div class="a1 mono">2 — Servos and legs</div>
+<div class="a4 prose">
+<h2>Centre the servos, then build from the feet up</h2>
+<p class="stage-meta"><span>Time <b>0.5–1 h (estimate)</b></span><span>Difficulty <b>medium</b></span></p>
+<h3>Centre the servos first</h3>
+<p>Every joint must be able to turn 90° to both sides from its middle position. The manual asks you to check this at every joint.<sup><a href="#sources">1</a></sup> If you skip it, Otto will stand crooked and you will have to take the leg apart.</p>
+<p><b>Our note:</b> the surest way is to let the Arduino centre the servos before you fit them.</p>
+<ul>
+<li>Install the <a href="https://www.arduino.cc/en/software">Arduino IDE</a>. Push the Nano into the shield with its USB connector on the same side as in the wiring drawing in <a href="#e3">stage 3</a>, and check that the pin labels on the two boards match.</li>
+<li>Connect one servo to header <b>2</b> on the shield: brown wire to G, red to V, orange to S.</li>
+<li>Connect USB, choose the board as described in <a href="#e4">stage 4</a> and upload this sketch:</li>
+</ul>
+<pre tabindex="0"><code>#include &lt;Servo.h&gt;
+Servo s;
+void setup() {
+  s.attach(2);
+  s.write(90);
+}
+void loop() {}</code></pre>
+<ul>
+<li>The servo turns to the middle and stays there. Unplug USB, connect the next one, and repeat for all four. After that, don’t turn the shafts.</li>
+</ul>
+<h3>Feet (manual steps 1 and 2)</h3>
+<figure class="doc-fig"><img src="{root}img/assembly/otto/01-feet.webp" alt="Drawing: a servo goes into each foot, a short screw through the side wall holds it, and the foot must tilt 90 degrees both ways" width="1200" height="812" loading="lazy"><figcaption>Fig. 2 – Feet. Drawing: Otto DIY manual, CC BY-SA 4.0, cropped.</figcaption></figure>
+<ul>
+<li>Lower a servo into the foot and push it sideways until its shaft sits in the hole in the wall.</li>
+<li>With the servo upright, drive a short screw (#3) through the wall into the shaft.</li>
+<li>Do the same with the other foot. It is a mirror image.</li>
+</ul>
+<h3>Body and legs (steps 3 and 4)</h3>
+<figure class="doc-fig"><img src="{root}img/assembly/otto/02-body-legs.webp" alt="Drawing: two servos screwed into the bottom of the body with four pointed screws, legs pushed on the shafts from below and held by short screws" width="1200" height="812" loading="lazy"><figcaption>Fig. 3 – Body and legs. Drawing: Otto DIY manual, CC BY-SA 4.0, cropped.</figcaption></figure>
+<ul>
+<li>Put two servos into the body with the shafts pointing down through the holes. Fix them with 4 pointed screws (#5).</li>
+<li>Turn the body over and push the legs onto the shafts. They should line up with the sides of the body, as in the small picture, and turn 90° both ways.</li>
+<li>Drive a short screw (#3) into each shaft through the inside of the leg.</li>
+</ul>
+<h3>Join the feet and legs (step 5)</h3>
+<figure class="doc-fig"><img src="{root}img/assembly/otto/03-join-eyes.webp" alt="Drawing: foot servo cables run through the legs into the body and the feet are screwed on from the side; next to it, the ultrasonic sensor goes into the head" width="1200" height="812" loading="lazy"><figcaption>Fig. 4 – Left: joining the feet and legs. Right: the sensor in the head (stage 3). Drawing: Otto DIY manual, CC BY-SA 4.0, cropped.</figcaption></figure>
+<ul>
+<li>Thread the foot servo cables through the legs and the slots in the bottom of the body.</li>
+<li>Slide the feet into the legs and fix each with one pointed screw (#5) from the side.</li>
+<li><b>Our note:</b> label the four cables now: 2 left leg, 3 right leg, 4 left foot, 5 right foot. Left and right are Otto’s own, not yours when you look at its face.</li>
+</ul>
+<h3>Checklist</h3>
+<ul class="chk">
+<li>All four servos were centred before you fitted them.</li>
+<li>Otto stands straight, with the feet flat and the legs in line with the body.</li>
+<li>Four labelled cables come out inside the body and none is pinched.</li>
+<li>You have 2 pointed screws left for the head.</li>
+</ul>
+<h3>If it doesn’t work</h3>
+<ul>
+<li class="fix"><b>A leg or foot sits a few degrees off.</b> That is normal, the shaft has teeth. Pick the nearest tooth and trim the rest in <a href="#e4">stage 4</a>.</li>
+<li class="fix"><b>The joint turns less to one side.</b> The servo wasn’t centred. Take out the short screw, pull the part off the shaft, centre the servo and fit it again.</li>
+<li class="fix"><b>The servo hums or gets hot.</b> Something blocks it. Unplug it and check for a pinched cable or a tight print.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="e3">
+<div class="g rule">
+<div class="a1 mono">3 — Head and wiring</div>
+<div class="a4 prose">
+<h2>Eyes, Nano, buzzer and ten connections</h2>
+<p class="stage-meta"><span>Time <b>0.5–1 h (estimate)</b></span><span>Difficulty <b>medium</b></span></p>
+<p><b>Do all wiring with USB unplugged and no batteries in the holder.</b></p>
+<h3>Parts in the head and body (steps 6 to 8)</h3>
+<ul>
+<li>Push the sensor into the head from inside so that both eyes stick out (Fig. 4, right).</li>
+<li>Put the shield with the Nano into the head. The Nano’s USB connector goes to the opening in the head.</li>
+<li>Fix the board with the last 2 pointed screws (#5).</li>
+<li>For battery power, put the battery holder into the body.</li>
+</ul>
+<figure class="doc-fig"><img src="{root}img/assembly/otto/04-board-battery.webp" alt="Drawing: the Nano is pushed into the shield, the shield goes into the head and is held by two pointed screws, the stacked battery holder goes into the body" width="1200" height="812" loading="lazy"><figcaption>Fig. 5 – Board and battery holder. Drawing: Otto DIY manual, CC BY-SA 4.0, cropped.</figcaption></figure>
+<h3 id="wiring">Wiring (steps 9 and 10)</h3>
+<p>Each header on the shield has three pins: <b>G</b> (ground), <b>V</b> (power) and <b>S</b> (signal).</p>
+<div class="doc-t-wrap" tabindex="0" role="region" aria-label="Wiring table">
+<table class="doc-t">
+<thead><tr><th scope="col">Part</th><th scope="col">Signal goes to</th><th scope="col">Power</th></tr></thead>
+<tbody>
+<tr><th scope="row">Left leg servo</th><td>S of header <b>2</b></td><td>V and G of the same header</td></tr>
+<tr><th scope="row">Right leg servo</th><td>S of header <b>3</b></td><td>V and G of the same header</td></tr>
+<tr><th scope="row">Left foot servo</th><td>S of header <b>4</b></td><td>V and G of the same header</td></tr>
+<tr><th scope="row">Right foot servo</th><td>S of header <b>5</b></td><td>V and G of the same header</td></tr>
+<tr><th scope="row">Sensor, Trig</th><td>S of header <b>8</b></td><td rowspan="2">Vcc to any free V, Gnd to any free G</td></tr>
+<tr><th scope="row">Sensor, Echo</th><td>S of header <b>9</b></td></tr>
+<tr><th scope="row">Buzzer, + leg</th><td>S of header <b>10</b> through the 150 Ω resistor</td><td>other leg to any free G</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="doc-fig"><img src="{root}img/assembly/otto/05-wiring.webp" alt="Wiring drawing: servos on headers 2 to 5, sensor on 8 and 9, buzzer on 10, battery holder on Gnd and Vin" width="1200" height="1624" loading="lazy"><figcaption>Fig. 6 – Wiring. The resistor is our addition and is not in the drawing. Drawing: Otto DIY manual, CC BY-SA 4.0, cropped.</figcaption></figure>
+<ul>
+<li><b>Go by the labels on your sensor.</b> The drawing shows the order Vcc, Echo, Trig, Gnd. Many HC-SR04 boards have Trig and Echo the other way round.</li>
+<li><b>The resistor needs no soldering (our note).</b> Push one leg into a jumper wire from S 10 and the other into a second jumper wire that goes to the buzzer. Tape over the bare metal.</li>
+</ul>
+<h3>Battery power (optional)</h3>
+<ul>
+<li>Solder the red wire of the holder to <b>Vin</b> and the black one to <b>Gnd</b> on the shield.<sup><a href="#sources">1</a></sup> An adult should be present.</li>
+<li>Swapping the two wires can destroy the board. Check them before you put in the last cell.</li>
+<li><b>Our note:</b> use alkaline cells (4 × 1.5 V = 6 V). The Nano lists 6 V as the lowest allowed voltage on Vin and recommends at least 7 V,<sup><a href="#sources">5</a></sup> so rechargeable NiMH cells (about 4.8 V) are too weak, and Otto may misbehave as the cells run down.</li>
+<li><b>Our note:</b> take the cells out before you plug in USB, and when you put Otto away. There is no switch in the plan.</li>
+</ul>
+<h3>Checklist</h3>
+<ul class="chk">
+<li>Brown servo wires are on G, orange ones on S.</li>
+<li>Trig is on 8 and Echo on 9, by the labels on the sensor.</li>
+<li>The buzzer’s + leg goes to 10 through the resistor.</li>
+<li>No bare metal touches the board.</li>
+<li>The head is not closed yet. Test first.</li>
+</ul>
+<h3>If it doesn’t work</h3>
+<ul>
+<li class="fix"><b>The Nano’s light goes out when you connect something.</b> Unplug USB at once. There is a short circuit, most often a connector pushed on the wrong way round.</li>
+<li class="fix"><b>The wires don’t fit under the head.</b> Lay them around the battery holder, away from the slots for the head clips.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="e4">
+<div class="g rule">
+<div class="a1 mono">4 — First steps</div>
+<div class="a4 prose">
+<h2>Upload the code, trim the servos, let it walk</h2>
+<p class="stage-meta"><span>Time <b>0.5–1 h (estimate)</b></span><span>Difficulty <b>easy</b></span></p>
+<h3>Set up the Arduino IDE</h3>
+<ul>
+<li>In the Library Manager, find and install <b>OttoDIYLib</b> by Otto DIY.<sup><a href="#sources">3</a></sup> We describe version 13.0.0.</li>
+<li>Choose Tools → Board → Arduino AVR Boards → <b>Arduino Nano</b>, then Processor → <b>ATmega328P</b>, and the port that appears when you plug in the Nano.</li>
+<li>If the upload fails, try Processor → <b>ATmega328P (Old Bootloader)</b>.<sup><a href="#sources">4</a></sup></li>
+</ul>
+<h3 id="pin-10">Change the buzzer pin</h3>
+<p>The manual puts the buzzer on pin 10, but the library’s examples expect it on pin 13. In every example you open, change this line and save a copy:</p>
+<pre tabindex="0"><code>#define Buzzer 10</code></pre>
+<h3>Trim the servos</h3>
+<ul>
+<li>Open File → Examples → OttoDIYLib → <b>Otto_CalibrationWalk</b>, change the buzzer pin and upload.</li>
+<li>Stand Otto on the table and open the Serial Monitor at <b>9600 baud</b>. Send single letters until it stands straight:</li>
+</ul>
+<div class="doc-t-wrap" tabindex="0" role="region" aria-label="Trimming keys">
+<table class="doc-t">
+<thead><tr><th scope="col">Joint</th><th scope="col">One way</th><th scope="col">Other way</th></tr></thead>
+<tbody>
+<tr><th scope="row">Left leg</th><td><code>a</code></td><td><code>z</code></td></tr>
+<tr><th scope="row">Left foot</th><td><code>s</code></td><td><code>x</code></td></tr>
+<tr><th scope="row">Right leg</th><td><code>k</code></td><td><code>m</code></td></tr>
+<tr><th scope="row">Right foot</th><td><code>j</code></td><td><code>n</code></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Each letter moves the joint by one degree. <code>f</code> makes one test step, <code>h</code> returns to the standing position.</li>
+<li>The setting is saved in the Nano’s memory after every letter, and the other examples use it too.<sup><a href="#sources">3</a></sup></li>
+</ul>
+<h3>Let it walk</h3>
+<ul>
+<li>Open the example <b>Otto_avoid</b>, change the buzzer pin and upload. Otto walks forward. When something is closer than about 15 cm, it makes a surprised sound, backs up and turns.</li>
+<li>When everything works, unplug USB, tuck in the wires and press the head onto the body until it clicks.</li>
+</ul>
+<figure class="doc-fig"><img src="{root}img/assembly/otto/06-close.webp" alt="Drawing: jumper wires and buzzer, and the finished head being pressed onto the body" width="1200" height="812" loading="lazy"><figcaption>Fig. 7 – Left: wires and buzzer (step 9). Right: closing the head (step 11). Drawing: Otto DIY manual, CC BY-SA 4.0, cropped.</figcaption></figure>
+<ul>
+<li>Next, try <b>Otto_allmoves</b>, which goes through all the moves and sounds, or change the numbers in <code>Otto.walk(1,1000,1)</code>: steps, time of one step in milliseconds, direction.</li>
+</ul>
+<h3>Checklist</h3>
+<ul class="chk">
+<li>Otto stands straight after you restart it.</li>
+<li>It walks forward without falling.</li>
+<li>It reacts to your hand in front of its eyes.</li>
+</ul>
+<h3>If it doesn’t work</h3>
+<ul>
+<li class="fix"><b>No port appears.</b> Try another USB cable, some only charge. Clone boards with a CH340 chip may need a driver from its maker, WCH.</li>
+<li class="fix"><b>Otto makes no sound.</b> Check that you changed the buzzer pin to 10. If you hear one tone or a buzz instead of a melody, you have an active buzzer.</li>
+<li class="fix"><b>Otto keeps backing away from nothing.</b> Trig and Echo are swapped or a sensor wire is loose. Without an echo the example reads zero and takes it for an obstacle.</li>
+<li class="fix"><b>The wrong leg moves.</b> The servo cables are swapped. Compare them with the <a href="#wiring">wiring table</a>.</li>
+<li class="fix"><b>Otto restarts while walking.</b> The supply is too weak. Try another USB port or fresh alkaline cells.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section" id="sources">
+<div class="g rule">
+<div class="a1 mono">Sources</div>
+<ol class="a4 prose src">
+<li>Otto DIY: <a href="https://github.com/makezonefablab/OttoDIY/blob/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_InstructionsManual_V04_arduino.pdf">instructions manual V04 (PDF)</a> and the <a href="https://github.com/makezonefablab/OttoDIY">project’s repository</a> (steps, screws, wiring, print files). Checked 26 Dec 2026.</li>
+<li>Otto DIY: <a href="https://hackaday.io/project/11776-otto-diy">project page on Hackaday.io</a> (parts and print settings). Checked 26 Dec 2026.</li>
+<li>Otto DIY: <a href="https://github.com/OttoDIY/OttoDIYLib">OttoDIYLib 13.0.0</a> (library, examples, trimming), GPL-3.0 licence. Checked 26 Dec 2026.</li>
+<li>Arduino: <a href="https://support.arduino.cc/hc/en-us/articles/4401874304274-Select-the-right-processor-for-Arduino-Nano">Select the right processor for Arduino Nano</a>. Checked 26 Dec 2026.</li>
+<li>Arduino: <a href="https://www.mouser.com/datasheet/2/595/Arduino_ArduinoBoardNano-1214669.pdf">Arduino Nano specifications (PDF)</a> (Vin 7–12 V recommended, 6–20 V limits, 40 mA per pin). Checked 26 Dec 2026.</li>
+<li>LaskaKit: <a href="https://www.laskakit.cz/en/jiangsu-huaneng-elec-qmb-09b-05--pasivni-bzucak-5v/">passive buzzer QMB-09B-05</a> (up to 60 mA). Checked 26 Dec 2026.</li>
+</ol>
+<div class="a4 prose src"><p>Otto DIY by Camilo Parra Palacio and the Otto DIY community, <a href="https://www.ottodiy.com">www.ottodiy.com</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. We cropped the manual’s drawings and placed them in pairs; the changed images are under the same licence. We are not affiliated with the project.</p></div>
+</div>
+</section>
