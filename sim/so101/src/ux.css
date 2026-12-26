@@ -318,8 +318,8 @@
 .ux-abar>.ux-ab:not([hidden])~.ux-ab{border-left:1px solid var(--ink)}
 .ux-ab:hover{background:var(--sand)}
 .ux-ab[disabled]{color:var(--line-2);cursor:not-allowed}
-.ux-ab-main{background:var(--accent);font-weight:600;padding:0 22px}
-.ux-ab-main:hover{background:var(--accent-d)}
+.ux-ab-main{background:var(--act);font-weight:600;padding:0 22px}
+.ux-ab-main:hover{background:var(--act-h)}
 .ux-ab-main:focus-visible{outline-color:var(--ink)}
 .ux-ab .kbd{font-size:11px;line-height:1.4;padding:0 6px;border-radius:0}
 .ux-ab-main .kbd{opacity:1}
