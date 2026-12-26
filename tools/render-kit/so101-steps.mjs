@@ -57,6 +57,17 @@ const CAM = {
   arm: { frame: ALL, zoom: 0.66 }
 };
 
+// The leader's own three parts are not in the Menagerie model: their STLs come from SO-ARM100 (Apache-2.0) at a fixed
+// commit, downloaded when the figure is rendered, and lie side by side (the CAD gives no assembled pose here).
+const SO_ARM = 'https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/141aea7bcac2744d92998e30268c413202a56f96/STL/SO101/Individual/';
+const LEADER = ['Wrist_Roll', 'Handle', 'Trigger'].map((n) => ({ key: `leader:${n}`, url: `${SO_ARM}${n}_SO101.stl` }));
+async function stlTris(url) {   // binary STL -> flat vertex list, mm
+  const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`);
+  const b = Buffer.from(await r.arrayBuffer()), out = [];
+  for (let t = 0, n = b.readUInt32LE(80); t < n; t++) for (let k = 0; k < 9; k++) out.push(b.readFloatLE(84 + t * 50 + 12 + k * 4));
+  return out;
+}
+
 export const STEPS = [
   // ---- stage 2: IDs ----
   { id: '01-ids', stage: 'e2', ...CAM.arm, done: ALL, hot: [P.s1, P.s2, P.s3, P.s4, P.s5, P.s6],
@@ -107,7 +118,15 @@ export const STEPS = [
   { id: '16-daisy-chain', stage: 'e4', ...CAM.arm, done: ALL,
     board: { at: { mm: [-27, 0, 47] }, off: [-40, 0] },
     cable: ['board', ...[1, 2, 3, 4, 5, 6].map((n) => ({ mm: SC[n] }))],
-    dots: [1, 2, 3, 4, 5, 6].map((n) => ({ n: String(n), at: { mm: SC[n] }, acc: true, r: 17 })) }
+    dots: [1, 2, 3, 4, 5, 6].map((n) => ({ n: String(n), at: { mm: SC[n] }, acc: true, r: 17 })) },
+  // ---- one picture per step: preparation, printing, calibration, leader (22-ports, 23-power, 24-teleop are hand-drawn SVGs) ----
+  { id: '17-bought', stage: 'e0', ...CAM.arm, az: -35, zoom: 0.78, done: ALL, hot: [P.s1, P.s2, P.s3, P.s4, P.s5, P.s6] },
+  { id: '18-pocket', stage: 'e1', solo: [P.base], hot: [P.base], frame: [P.base], zoom: 0.9, el: 42 },
+  { id: '19-printed', stage: 'e1', ...CAM.arm, az: -35, zoom: 0.78, done: ALL, hot: ALL.filter((k) => !/sts3215/.test(k)) },
+  { id: '20-middle', stage: 'e5', ...CAM.arm, done: ALL, hot: [P.s1, P.s2, P.s3, P.s4, P.s6],
+    dots: [1, 2, 3, 4, 6].map((n) => ({ n: String(n), at: { mm: SC[n] }, r: 17 })) },
+  { id: '21-leader', stage: 'e3', leader: true, solo: LEADER.map((l) => l.key), hot: LEADER.map((l) => l.key), frame: LEADER.map((l) => l.key), zoom: 0.85, el: 34,
+    dots: LEADER.map((l, i) => ({ n: String(i + 1), at: { part: l.key, f: [0.5, 0.5, 1] }, r: 17 })) }
 ];
 
 if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {
@@ -118,6 +137,15 @@ if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1])))
   await page.goto(`${BASE}/tools/render-kit/so101-steps.html`);
   await page.waitForFunction(() => window.ready);
   await page.evaluate(() => window.setup());
+  if (!only.length || STEPS.some((s) => s.leader && only.includes(s.id))) {
+    let y = 0;
+    for (const l of LEADER) {
+      const v = await stlTris(l.url), lo = [Infinity, Infinity, Infinity], hi = lo.map(() => -Infinity);
+      v.forEach((x, i) => { lo[i % 3] = Math.min(lo[i % 3], x); hi[i % 3] = Math.max(hi[i % 3], x); });
+      await page.evaluate((o) => window.addPart(o), { key: l.key, body: 'base', tris: v.map((x, i) => x - (i % 3 === 0 ? (lo[0] + hi[0]) / 2 : lo[i % 3]) + (i % 3 === 1 ? y : 0)) });
+      y += hi[1] - lo[1] + 18;
+    }
+  }
   let total = 0;
   for (const s of STEPS) {
     if (only.length && !only.includes(s.id)) continue;

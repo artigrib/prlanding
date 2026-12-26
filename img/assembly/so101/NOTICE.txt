@@ -15,3 +15,7 @@ Changes / additions by printedrobotics.cz: colours, camera, exploded "ghost" pos
 of the STS3215 servo are separated from its body for highlighting. Screws (M2×6, M3×6 as named in the
 official LeRobot guide), the driver board and the cable are schematic 2D symbols drawn by printedrobotics.cz;
 their positions are indicative, not exact hole positions.
+
+21-leader: the leader's holder, handle and trigger, STL/SO101/Individual/{Wrist_Roll,Handle,Trigger}_SO101.stl of
+SO-ARM100 at commit 141aea7bcac2744d92998e30268c413202a56f96 (Apache License 2.0), laid side by side.
+22-ports.svg, 23-power.svg, 24-teleop.svg: schematic drawings by printedrobotics.cz, not a real board layout.

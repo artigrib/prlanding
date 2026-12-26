@@ -276,18 +276,19 @@ function compactCount() {
   $('plan-count').textContent = CT.bought(ls.filter((l) => state.ordered[cKey(l)]).length, ls.length);
 }
 function compactLine(l, gi) {
-  const id = `ord-${gi}-${l.component.replace(/[^a-z0-9]/gi, '-')}`, step = C.steps[l.component];
+  const id = `ord-${gi}-${l.component.replace(/[^a-z0-9]/gi, '-')}${l.arm ? '-' + l.arm : ''}`, step = C.steps[l.component];
+  const servo = !!(l.arm && data.variants && data.variants.arms && /\.servo\./.test(l.component));   // which arm and joints: sort the servos by it
   const warn = [soldOut(l) || stockState(l.stock, TODAY).backorder ? CT.out : '', l.flag ? (L === 'cs' ? l.flag_reason_cs : l.flag_reason) : ''].filter(Boolean).join(' ');
   const price = l.range_eur ? rngE(l.range_eur) : eur(l.subtotal_eur);
   const alts = l.alternatives.map((a) => `<li>${a.recommend ? '' : `<span class="pb pb-no">${S.notRec}</span> `}<a href="${esc(a.url)}" rel="noopener">${esc(a.label)}</a> · ${a.price == null ? '—' : money(a.price, a.currency) + (a.per > 1 ? ` / ${a.per} ${S.qty}` : '')} ${badge(a.status, a.checked)}${a.stock ? ` <span class="muted">${esc(stock(a.stock, a.checked))}</span>` : ''}${a.flag ? `<br><span class="${flagCls(a)}">${esc(L === 'cs' ? a.flag_reason_cs : a.flag_reason)}</span>` : ''}${a.reviews ? '<br>' + reviews(a.reviews) : ''}${a.selectable ? `<br><button type="button" class="btn-link" data-swap="${esc(l.component)}" data-src="${esc(a.id === l.default_source ? '' : a.id)}">${a.id === l.default_source ? S.useDefault : S.useSrc}<span class="sr-only"> (${esc(a.label)})</span></button>` : ''}</li>`).join('');
   return `<li class="plan-line pc-line" id="pl-${esc(l.component.replace(/[^a-z0-9]/gi, '-'))}">
 <input type="checkbox" id="${id}" data-k="${esc(cKey(l))}"${state.ordered[cKey(l)] ? ' checked' : ''}>
 <div class="pc-name"><label for="${id}">${l.qty > 1 ? `${l.qty}× ` : ''}${esc(nameOf(l))}</label>
-${step ? `<a class="pc-step" href="${guideUrl(step[0])}">${esc(CT.step(step[1], step[2]))}</a>` : ''}${warn ? `<span class="pc-warn">${esc(warn)}</span>` : ''}</div>
+${servo ? `<span class="pc-role" data-testid="plan-role">${esc(roleOf(l))}</span>` : ''}${step ? `<a class="pc-step" href="${guideUrl(step[0])}">${esc(CT.step(step[1], step[2]))}</a>` : ''}${warn ? `<span class="pc-warn">${esc(warn)}</span>` : ''}</div>
 <span class="pc-price">${price}${l.status === 'estimate' ? ` <small>${S.est}</small>` : ''}</span>
 <a class="pc-buy" href="${esc(l.url)}" rel="noopener">${l.source === 'filament' ? CT.files : CT.buy}<span class="sr-only"> (${esc(nameOf(l))})</span></a>
 <details class="pc-more"><summary>${CT.more}<span class="sr-only"> (${esc(nameOf(l))})</span></summary><div>
-<p>${esc(pick(l, 'name'))}${roleOf(l) ? `. ${esc(roleOf(l))}` : ''}</p>
+<p>${esc(pick(l, 'name'))}${roleOf(l) && !servo ? `. ${esc(roleOf(l))}` : ''}</p>
 <p>${l.price == null || l.range_eur ? '' : `${money(l.price, l.currency)}${l.per > 1 ? ` / ${l.per} ${S.qty}` : ` ${S.perPiece}`} · `}${badge(l.status, l.checked)}${l.stock ? ` · ${esc(stock(l.stock, l.checked))}` : ''}${l.print_hours ? ` · ${S.printNote} ${rng(l.print_hours)} ${S.h} (${S.est})` : ''}</p>
 ${l.note_cs ? `<p>${esc(pick(l, 'note'))}</p>` : ''}${l.swapped ? `<p data-testid="plan-swapped">${S.swapped}</p>` : ''}${reviews(l.reviews)}${alts ? `<p>${S.alt}:</p><ul>${alts}</ul>` : ''}</div></details>
 </li>`;
@@ -299,8 +300,17 @@ ${g.services ? `<p class="pg-vat">${S.service}: ${g.services.map((s) => `<a href
   compactCount();
 }
 
+function renderAlts(p) {
+  const alts = p.alternatives || (p.alternative ? [p.alternative] : []);
+  $('plan-alt').innerHTML = alts.length ? `<h3>${S.altsH}</h3>` + alts.map((a) => `<aside class="plan-altbox" data-testid="plan-alt"><b>${esc(pick(a, 'name'))}</b><p>${esc(pick(a, 'note'))}</p>
+<p>${S.from} ${money(a.price, a.currency)}${a.currency !== 'EUR' ? ` (≈ ${eur(a.price_eur)})` : ''} ${badge(a.status, a.checked)}${a.stock ? ` · ${S.backorder}: ${esc(stock(a.stock, a.checked))}` : ''} · <a href="${esc(a.url)}" rel="noopener">${esc(a.label)}</a></p>
+${a.landed ? `<p><b>${a.landed.note ? S.landedEst : S.landedEu}: ${rngE(a.landed.eur)}</b>${a.landed.note ? ` · ${esc(pick(a.landed, 'note'))}` : ''}</p>` : ''}
+${a.still_needed.length ? `<p>${S.stillNeeded}:</p><ul>${(L === 'cs' ? a.still_needed_cs : a.still_needed).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+${a.contents_source ? `<p class="plan-src">${S.contents} <a href="${esc(a.contents_source.url)}" rel="noopener">${esc(a.contents_source.label)}</a> (${S.checkedOn} ${date(a.contents_source.checked)})</p>` : ''}</aside>`).join('') : '';
+}
+
 function renderGroups(p) {
-  if (C) { compactGroups(p); return; }
+  if (C) { compactGroups(p); renderAlts(p); return; }
   const groups = p.groups.filter((g) => g.supplier !== 'none');
   // the same part for two arms is two lines but one item in the shop's basket
   const total = (g, l) => g.lines.reduce((n, x) => n + (x.component === l.component && x.source === l.source ? x.qty : 0), 0);
@@ -314,12 +324,7 @@ ${S.vat[g.vat] ? `<p class="pg-vat">${esc(S.vat[g.vat])}</p>` : ''}
 ${g.services ? `<p class="pg-vat">${S.service}: ${g.services.map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>`).join(' · ')}</p>` : ''}
 </header>
 <ul class="plan-lines">${g.lines.map((l) => line(l, gi, total(g, l))).join('')}</ul></section>`).join('');
-  const alts = p.alternatives || (p.alternative ? [p.alternative] : []);
-  $('plan-alt').innerHTML = alts.length ? `<h3>${S.altsH}</h3>` + alts.map((a) => `<aside class="plan-altbox" data-testid="plan-alt"><b>${esc(pick(a, 'name'))}</b><p>${esc(pick(a, 'note'))}</p>
-<p>${S.from} ${money(a.price, a.currency)}${a.currency !== 'EUR' ? ` (≈ ${eur(a.price_eur)})` : ''} ${badge(a.status, a.checked)}${a.stock ? ` · ${S.backorder}: ${esc(stock(a.stock, a.checked))}` : ''} · <a href="${esc(a.url)}" rel="noopener">${esc(a.label)}</a></p>
-${a.landed ? `<p><b>${a.landed.note ? S.landedEst : S.landedEu}: ${rngE(a.landed.eur)}</b>${a.landed.note ? ` · ${esc(pick(a.landed, 'note'))}` : ''}</p>` : ''}
-${a.still_needed.length ? `<p>${S.stillNeeded}:</p><ul>${(L === 'cs' ? a.still_needed_cs : a.still_needed).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-${a.contents_source ? `<p class="plan-src">${S.contents} <a href="${esc(a.contents_source.url)}" rel="noopener">${esc(a.contents_source.label)}</a> (${S.checkedOn} ${date(a.contents_source.checked)})</p>` : ''}</aside>`).join('') : '';
+  renderAlts(p);
 }
 
 // "Ready-made kit vs. parts separately" (data.kits via plan-core compareKits): the recommendation for this configuration
@@ -446,7 +451,7 @@ document.addEventListener('click', (e) => {
 
 document.addEventListener('change', (e) => {
   const t = e.target;
-  if (t.dataset.k) { if (t.checked) state.ordered[t.dataset.k] = 1; else delete state.ordered[t.dataset.k]; save(); if (C) compactCount(); }
+  if (t.dataset.k) { if (t.checked) state.ordered[t.dataset.k] = 1; else delete state.ordered[t.dataset.k]; save(); if (C) { for (const x of document.querySelectorAll('.pc-line>input')) if (x.dataset.k === t.dataset.k) x.checked = t.checked; compactCount(); } }
   if (t.dataset.a) { if (t.checked) state.arrived[t.dataset.a] = 1; else delete state.arrived[t.dataset.a]; save(); updateNext(current); }
 });
 document.addEventListener('input', (e) => {
@@ -467,4 +472,10 @@ $('chk-btn')?.addEventListener('click', () => {
 });
 
 render();
+// a link to something inside a folded part (short layout) opens that part
+const unfold = (hash) => { const el = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1))), d = el && el.closest('details.gs-x'); if (d) { d.open = true; el.scrollIntoView(); } };
+if (C) {
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) unfold(a.getAttribute('href')); });
+  unfold(location.hash);
+}
 host.dataset.ready = '1';

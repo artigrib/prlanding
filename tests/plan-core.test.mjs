@@ -198,8 +198,8 @@ test('build time comes from the guide stages and agrees with the assembly guide'
   assert.deepEqual(svc.print_hours, [0, 0]);
   // the generated guide shows the same numbers
   const guide = fs.readFileSync(new URL('../navody/so101-sestaveni/index.html', import.meta.url), 'utf8');
-  assert.match(guide, /odhad 10 až 19 hodin práce/);
-  assert.match(guide, /≈ 16,5 h tiskárny \+ 1,5–3 h práce/);
+  assert.match(guide, /≈ 10–19 h práce a ≈ 16,5 h tisku \(odhad\)/);
+  assert.match(guide, /≈ 16,5 h tiskárna \+ 1,5–3 h práce/);
   assert.ok(data.arrivals.every((a) => /^e[0-6]$/.test(a.guide_stage)));
 });
 

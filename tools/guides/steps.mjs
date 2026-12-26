@@ -3,10 +3,10 @@
 // Without JavaScript, in print and for search engines the whole guide stays readable.
 const T = {
   cs: { steps: 'Kroky sestavení', all: 'Všechny kroky', need: 'Potřebujete', fix: 'Když to nejde', check: (s) => `Kontrola etapy: ${s}`, step: (i, n) => `Krok ${i} z ${n}`,
-    trouble: 'Další časté problémy', about: 'O tomto návodu', sources: 'Zdroje', time: 'Čas', diff: 'Obtížnost', noTime: 'do součtu nepočítáme', est: 'odhad', printer: (h) => `≈ ${h} h tiskárna + `, work: 'práce',
+    trouble: 'Další časté problémy', about: 'O tomto návodu', sources: 'Zdroje', time: 'Čas', diff: 'Obtížnost', noTime: 'do součtu nepočítáme', est: 'odhad', optional: 'volitelné', printer: (h) => `≈ ${h} h tiskárna + `, work: 'práce',
     total: (a, b, p) => `≈ ${a}–${b} h práce a ≈ ${p} h tisku`, note: 'Sami jsme ho zatím nestavěli. Podle <a href="{authors}">návodu autorů</a>.' },
   en: { steps: 'Assembly steps', all: 'All steps', need: 'You need', fix: 'When it doesn’t work', check: (s) => `Stage check: ${s}`, step: (i, n) => `Step ${i} of ${n}`,
-    trouble: 'More common problems', about: 'About this guide', sources: 'Sources', time: 'Time', diff: 'Difficulty', noTime: 'not counted in the total', est: 'estimate', printer: (h) => `≈ ${h} h printer + `, work: 'work',
+    trouble: 'More common problems', about: 'About this guide', sources: 'Sources', time: 'Time', diff: 'Difficulty', noTime: 'not counted in the total', est: 'estimate', optional: 'optional', printer: (h) => `≈ ${h} h printer + `, work: 'work',
     total: (a, b, p) => `≈ ${a}–${b} h of work and ≈ ${p} h of printing`, note: 'We haven’t built it ourselves yet. Based on the <a href="{authors}">authors’ instructions</a>.' }
 };
 const TABS = { cs: { label: 'Stránky robota', parts: 'Díly', build: 'Sestavení' }, en: { label: 'Robot pages', parts: 'Parts', build: 'Assembly' } };
@@ -20,24 +20,28 @@ export const robotTabs = (L, parts, build, on) => `<nav class="rt" aria-label="$
 /** { component id: [step id, step number, step title] }: the first step that uses a part, for the parts page */
 export const partSteps = (g, L) => Object.fromEntries(g.steps.flatMap((s, i) => (s.parts || []).map((c) => [c, [s.id, i + 1, s[L].t]])));
 
+const spans = (g, L, id) => Object.entries((g.alias && g.alias[L]) || {}).filter(([, to]) => to === id).map(([old]) => `<span id="${old}"></span>`).join('');   // old anchors keep working
 const fold = (cls, title, html, id) => `<details class="gs-x${cls}"${id ? ` id="${id}"` : ''}><summary>${title}</summary><div class="prose">${cite(html)}</div></details>`;
 const fixes = (list) => `<ul>${list.map(([a, b]) => `<li class="fix"><b>${a}</b> ${b}</li>`).join('')}</ul>`;
 
-/** Page source in the tools/content format. time: build_time of data/components/<robot>.json; paths: { plan, guide } without {root} */
+/** Page source in the tools/content format. time: build_time of data/components/<robot>.json (or the same shape, optional total: [lo, hi]); paths: { plan, guide } without {root} */
 export function stepGuideSource(g, L, time, paths) {
   const t = T[L], G = g[L], n = g.steps.length;
   const num = (x) => String(x).replace('.', L === 'cs' ? ',' : '.');
   const hours = (id) => { const s = time.stages.find((x) => x.id === id); return s && (s.h || s.h_per_unit); };
   const work = (id) => { const h = hours(id); return h ? `${num(h[0])}–${num(h[1])} h` : ''; };
   const printer = (id) => (time.stages.find((x) => x.id === id) || {}).printer;
+  const opt = (id) => ((time.stages.find((x) => x.id === id) || {}).optional ? `, ${t.optional}` : '');
   const sum = (i) => time.stages.reduce((a, s) => a + (s.h || s.h_per_unit)[i], 0);
+  const total = time.total || [sum(0), sum(1)];
+  const more = ([title, html, id]) => fold('', title, spans(g, L, id) + html, id);
   const m = g.meta[L];
   const meta = { ...m, article: true, howto: true, date: g.date, modified: g.modified, image: g.image, imageW: 1200, imageH: 900 };
 
   const fig = (s, i) => {
-    const c = s[L], f = '{root}' + g.figs + s.fig, lazy = i ? ' loading="lazy" decoding="async"' : '';
+    const c = s[L], f = '{root}' + (s.pic || g.figs + s.fig), lazy = i ? ' loading="lazy" decoding="async"' : '';
     const sizes = 'sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)"';
-    const img = /\.svg$/.test(s.fig) ? `<img src="${f}" alt="${escAttr(c.alt)}" width="1200" height="900"${lazy}>`
+    const img = s.pic || /\.svg$/.test(s.fig) ? `<img src="${f}" alt="${escAttr(c.alt)}" width="1200" height="900"${lazy}>`
       : `<picture><source type="image/webp" srcset="${f}-600.webp 600w, ${f}-1200.webp 1200w" ${sizes}><img src="${f}-1200.jpg" srcset="${f}-600.jpg 600w, ${f}-1200.jpg 1200w" ${sizes} alt="${escAttr(c.alt)}" width="1200" height="900"${lazy}></picture>`;
     const key = c.key ? `<ol class="gs-key">${c.key.map((k) => `<li>${k}</li>`).join('')}</ol>` : '';
     return `<figure class="gs-fig">${img}<figcaption>${key}${c.cap ? `<p>${c.cap}</p>` : ''}</figcaption></figure>`;
@@ -46,14 +50,14 @@ export function stepGuideSource(g, L, time, paths) {
     const c = s[L], stage = g.stages.find((x) => x.id === s.stage)[L][0];
     return `<article class="gs-step" id="${s.id}" aria-labelledby="${s.id}-h">
 ${fig(s, i)}
-<div class="gs-txt">
+<div class="gs-txt">${spans(g, L, s.id)}
 <p class="gs-n">${t.step(i + 1, n)}</p>
 <h3 id="${s.id}-h" tabindex="-1">${c.t}</h3>
 ${c.need.length ? `<ul class="gs-need" aria-label="${t.need}">${c.need.map(([q, p]) => `<li>${q ? `<b>${q}</b> ` : ''}${p}</li>`).join('')}</ul>\n` : ''}<ul class="gs-do">
 ${c.do.map((x) => `<li>${cite(x)}</li>`).join('\n')}
 </ul>
-${c.warn ? `<p class="gs-warn">${cite(c.warn)}</p>\n` : ''}<div class="gs-xs">
-${[c.more && fold('', ...c.more), c.more2 && fold('', ...c.more2), c.fix && fold('', t.fix, fixes(c.fix)), c.check && fold('', t.check(stage), `<ul class="chk">${c.check.map((x) => `<li>${x}</li>`).join('')}</ul>`)].filter(Boolean).join('\n')}
+${c.code ? `<pre class="gs-code" tabindex="0"><code>${c.code}</code></pre>\n` : ''}${c.warn ? `<p class="gs-warn">${cite(c.warn)}</p>\n` : ''}<div class="gs-xs">
+${[c.more && more(c.more), c.more2 && more(c.more2), c.fix && fold('', t.fix, fixes(c.fix)), c.check && fold('', t.check(stage), `<ul class="chk">${c.check.map((x) => `<li>${x}</li>`).join('')}</ul>`)].filter(Boolean).join('\n')}
 </div>
 </div>
 </article>`;
@@ -63,7 +67,7 @@ ${[c.more && fold('', ...c.more), c.more2 && fold('', ...c.more2), c.fix && fold
     return `<section class="section" id="${st.id}">
 <header class="gs-sh"><div class="a1 mono">${k} — ${name}</div>
 <h2>${name}</h2>
-<p class="stage-meta"><span>${t.time} <b>${w ? `${pr}${w}${pr ? ' ' + t.work : ''} (${t.est})` : t.noTime}</b></span><span>${t.diff} <b>${diff}</b></span></p></header>
+<p class="stage-meta"><span>${t.time} <b>${w ? `${pr}${w}${pr ? ' ' + t.work : ''} (${t.est}${opt(st.id)})` : t.noTime}</b></span><span>${t.diff} <b>${diff}</b></span></p></header>
 ${g.steps.map((s, i) => (s.stage === st.id ? step(s, i) : '')).filter(Boolean).join('\n')}
 </section>`;
   };
@@ -80,16 +84,16 @@ ${JSON.stringify(meta)}
 <nav aria-label="${t.steps}"><ol>
 ${nav}
 </ol></nav>
-<p class="gs-time">${t.total(num(sum(0)), num(sum(1)), num(time.printer_h_per_unit))} (${t.est})</p></details>
+<p class="gs-time">${t.total(num(total[0]), num(total[1]), num(time.printer_h_per_unit))} (${t.est})</p></details>
 <div class="gs-main">
 ${g.stages.map(stage).join('\n')}
 </div>
 </div>
 <div class="gs-end">
-<p class="gs-note">${t.note.replace('{authors}', g.authors)} ${G.figNote}</p>
-${fold('', t.trouble, fixes(g.trouble[L]), 'troubleshooting')}
-${fold('', t.about, g.about[L], 'about')}
-${fold(' src', t.sources, g.sources[L], 'sources')}
+<p class="gs-note">${(G.note || t.note).replace('{authors}', g.authors)} ${G.figNote}</p>
+${fold('', t.trouble, spans(g, L, 'troubleshooting') + (typeof g.trouble[L] === 'string' ? g.trouble[L] : fixes(g.trouble[L])), 'troubleshooting')}
+${fold('', t.about, spans(g, L, 'about') + g.about[L], 'about')}
+${fold(' src', t.sources, spans(g, L, 'sources') + g.sources[L], 'sources')}
 </div>
 <script src="{root}assets/guide/steps.js" defer></script>
 `;
