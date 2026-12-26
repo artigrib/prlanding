@@ -1,11 +1,11 @@
 {
  "meta": {
   "robot": "xle",
-  "generated": "2026-12-18",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "XLeRobot bill of materials (docs, read 2026-12-18); shop pages opened 2026-10-11 to 2026-12-18 (each source keeps its date). We are not a seller.",
+  "source": "XLeRobot bill of materials (docs, read 2026-12-18); shop pages opened 2026-10-11 to 2026-12-26 (each source keeps its date). We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -120,18 +120,6 @@
    "shipping_note": "Prices on the shop page are in USD; the plan converts them to EUR. Shipping and import VAT are shown at checkout.",
    "shipping_note_cs": "Ceny na stránce obchodu jsou v USD; plán je přepočítává na EUR. Dopravu a DPH při dovozu ukáže pokladna."
   },
-  "botland": {
-   "name": "Botland",
-   "country": "PL",
-   "url": "https://botland.store/",
-   "vat": "eu_oss",
-   "shipping_eur": [
-    8,
-    15
-   ],
-   "shipping_status": "estimate",
-   "shipping_note": "GLS from 8.07 € (seen 2026-10-30)"
-  },
   "hornbach": {
    "name": "Hornbach CZ",
    "country": "CZ",
@@ -221,6 +209,48 @@
     0
    ],
    "shipping_status": "unverified"
+  },
+  "kaufland_cz": {
+   "name": "Kaufland.cz",
+   "country": "CZ",
+   "url": "https://www.kaufland.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Marketplace: the shipping price is set by the seller of each item; free for the item in this plan.",
+   "shipping_note_cs": "Tržiště: cenu dopravy určuje prodejce každé položky; u položky v tomto plánu je zdarma.",
+   "shipping_source": {
+    "url": "https://www.kaufland.cz/product/513662601/",
+    "checked": "2026-12-26"
+   },
+   "eta_days_estimate": [
+    4,
+    12
+   ]
+  },
+  "botland_cz": {
+   "name": "Botland CZ",
+   "country": "PL (CZ shop)",
+   "url": "https://botland.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    3.1,
+    6.7
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "From 75 CZK (Balík Do balíkovny, 2–4 days) to 162 CZK (cash on delivery); free from 2 000 CZK. Prices in CZK with Czech VAT; sells to private customers.",
+   "shipping_note_cs": "Od 75 Kč (Balík Do balíkovny, 2–4 dny) do 162 Kč (dobírka); od 2 000 Kč zdarma. Ceny v Kč s českou DPH; prodává i soukromým zákazníkům.",
+   "shipping_source": {
+    "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    2,
+    6
+   ]
   }
  },
  "variants": {
@@ -260,7 +290,7 @@
     {
      "component": "xle.power",
      "qty": 1,
-     "source": "alza"
+     "source": "kaufland_cz"
     },
     {
      "component": "xle.wheel",
@@ -278,9 +308,19 @@
      "source": "waveshare"
     },
     {
-     "component": "xle.wiring",
+     "component": "xle.servo_cable",
      "qty": 1,
-     "source": "botland"
+     "source": "waveshare"
+    },
+    {
+     "component": "xle.dc_cable",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "xle.hub",
+     "qty": 1,
+     "source": "botland_cz"
     },
     {
      "component": "xle.usb_c",
@@ -318,7 +358,7 @@
     {
      "component": "xle.power",
      "qty": 1,
-     "source": "alza"
+     "source": "kaufland_cz"
     },
     {
      "component": "xle.wheel",
@@ -336,9 +376,19 @@
      "source": "waveshare"
     },
     {
-     "component": "xle.wiring",
+     "component": "xle.servo_cable",
      "qty": 1,
-     "source": "botland"
+     "source": "waveshare"
+    },
+    {
+     "component": "xle.dc_cable",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "xle.hub",
+     "qty": 1,
+     "source": "botland_cz"
     },
     {
      "component": "xle.usb_c",
@@ -681,6 +731,25 @@
    "substitutes": [],
    "sources": [
     {
+     "id": "kaufland_cz",
+     "supplier": "kaufland_cz",
+     "label": "Kaufland.cz – seller SuperMerchant",
+     "url": "https://www.kaufland.cz/product/513662601/",
+     "price": 5389.99,
+     "currency": "CZK",
+     "per": 1,
+     "eta_days": [
+      5,
+      11
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true,
+     "note": "Marketplace offer for the C300X DC with free delivery; the page shows a delivery date but no stock count. Two other Czech shops had it sold out the same day.",
+     "note_cs": "Nabídka C300X DC na tržišti s dopravou zdarma; stránka ukazuje datum doručení, ne počet kusů. Dva další české obchody ji měly týž den vyprodanou."
+    },
+    {
      "id": "alza",
      "supplier": "alza",
      "label": "Alza – Anker SOLIX C300X DC 288Wh, estimate",
@@ -881,37 +950,121 @@
    "part": "usb-camera-ov2735"
   },
   {
-   "id": "xle.wiring",
-   "name": "XLeRobot cables: 5264 3-pin servo wires (1 m), 2× USB-C → DC 12 V cable, USB hub",
-   "name_cs": "Kabely XLeRobot: kabely serv 5264 3 piny (1 m), 2× kabel USB-C → DC 12 V, USB hub",
-   "specs": {},
-   "constraints": [],
-   "substitutes": [],
+   "id": "xle.servo_cable",
+   "name": "Bus servo cable 5264 3-pin, 900 mm, 6 pcs",
+   "name_cs": "Kabel pro sběrnicová serva 5264 3pin, 900 mm, 6 ks",
+   "specs": {
+    "sku": "34172",
+    "length": "900 mm"
+   },
    "sources": [
     {
-     "id": "botland",
-     "supplier": "botland",
-     "label": "Servo wires, USB-C to DC cables and hub, estimate",
-     "url": "https://botland.store/",
-     "price": 45,
-     "currency": "EUR",
+     "id": "waveshare",
+     "supplier": "waveshare",
+     "label": "Waveshare",
+     "url": "https://www.waveshare.com/sr-cable-5264-3pin.htm?sku=34172",
+     "price": 3.99,
+     "currency": "USD",
      "per": 1,
      "eta_days": [
-      3,
-      7
+      7,
+      20
      ],
-     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
-     "checked": "2026-12-18",
-     "status": "estimate",
+     "vat_customs": "Non-EU seller: price without VAT; import VAT and duty may apply.",
+     "checked": "2026-12-17",
+     "status": "verified",
      "recommend": true,
-     "note": "XLeRobot BOM: 5264 wires ~20 €, 2× USB-C→DC 12 V ~8 €, USB hub ~16 $. The USB-C→DC cables must request 12 V (PD trigger).",
-     "note_cs": "BOM XLeRobot: kabely 5264 ~20 €, 2× USB-C→DC 12 V ~8 €, USB hub ~16 $. Kabely USB-C→DC musí vyžádat 12 V (PD trigger)."
+     "note": "The project asks for about 1 m of cable; two cables can be chained if a run is longer. Seen in a stored copy of the page dated 2026-12-17; stock is not stated.",
+     "note_cs": "Projekt počítá asi s 1 m kabelu; na delší úsek propojte dva. Viděno v uložené kopii stránky ze 17. 12. 2026; sklad stránka neuvádí."
     }
    ],
    "group": "Electronics",
-   "role": "Servo wires, 12 V cables, USB hub",
-   "role_cs": "Kabely serv, kabely 12 V, USB hub",
-   "part": "xle-wiring"
+   "role": "Long runs between the arms, head, wheels and boards",
+   "role_cs": "Dlouhé úseky mezi rukama, hlavou, koly a deskami",
+   "part": "servo-cable-5264-90cm-6"
+  },
+  {
+   "id": "xle.dc_cable",
+   "name": "USB-C PD to DC 5.5 mm cable, 12 V 5 A (Adafruit 5450)",
+   "name_cs": "Kabel USB-C PD na DC 5,5 mm, 12 V 5 A (Adafruit 5450)",
+   "specs": {
+    "output": "12 V, 5 A",
+    "length": "1.2 m",
+    "plug": "5.5 × 2.5 mm, fits 2.1 mm"
+   },
+   "sources": [
+    {
+     "id": "eckstein",
+     "supplier": "eckstein",
+     "label": "Eckstein",
+     "url": "https://eckstein-shop.de/Adafruit-USB-Type-C-31-PD-to-55mm-Barrel-Jack-Cable-12V-5A-Output-EN",
+     "price": 13.95,
+     "currency": "EUR",
+     "per": 1,
+     "eta_days": [
+      4,
+      9
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true,
+     "note": "Carries the 60 W per port that the project asks for; common 3 A cables stop at 36 W. Stock is not stated on the page.",
+     "note_cs": "Přenese 60 W na port, jak projekt žádá; běžné kabely na 3 A končí na 36 W. Sklad stránka neuvádí."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Power station to each servo board",
+   "role_cs": "Z nabíjecí stanice do každé desky serv",
+   "part": "usb-c-pd-dc-12v-5a"
+  },
+  {
+   "id": "xle.hub",
+   "name": "USB hub, 4 ports",
+   "name_cs": "USB hub, 4 porty",
+   "sources": [
+    {
+     "id": "botland_cz",
+     "supplier": "botland_cz",
+     "label": "Botland.cz – Raspberry Pi USB 3 Hub",
+     "url": "https://botland.cz/usb-rozbocovace-pro-raspberry-pi/25723-raspberry-pi-usb-3-hub-4portovy-usb-hub-5056561804187.html",
+     "price": 314,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock",
+     "eta_days": [
+      2,
+      5
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true
+    },
+    {
+     "id": "estimate",
+     "supplier": "aliexpress",
+     "label": "AliExpress (our estimate)",
+     "url": "https://www.aliexpress.com/",
+     "price": 15,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "—",
+     "eta_days": [
+      10,
+      25
+     ],
+     "checked": "2026-12-18",
+     "status": "estimate",
+     "recommend": true,
+     "note": "Our estimate from the paper ($36 for 2). Converted at our assumption 1 EUR = 1.17 USD.",
+     "note_cs": "Náš odhad podle článku (36 USD za 2 kusy). Přepočteno podle našeho předpokladu 1 EUR = 1,17 USD."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Boards and cameras to one computer port",
+   "role_cs": "Desky a kamery do jednoho portu počítače",
+   "part": "usb-hub-4-port"
   },
   {
    "id": "xle.usb_c",

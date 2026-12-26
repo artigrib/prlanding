@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "flex-coupler-5x5",
+ "name": "Flexible clamp coupler 5 × 5 mm, aluminium",
+ "name_cs": "Pružná svěrná spojka 5 × 5 mm, hliníková",
+ "specs": {
+  "code": "LA190041",
+  "bore": "5 / 5 mm",
+  "size": "Ø19 × 25 mm"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/en/pruzna-spojka-hlinikova-sviraci-5x5mm/",
+   "price": 2.37,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "In stock (54 pcs)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

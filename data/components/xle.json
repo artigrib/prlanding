@@ -2,11 +2,11 @@
  "$schema": "./schema/robot.schema.json",
  "meta": {
   "robot": "xle",
-  "generated": "2026-12-18",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "XLeRobot bill of materials (docs, read 2026-12-18); shop pages opened 2026-10-11 to 2026-12-18 (each source keeps its date). We are not a seller.",
+  "source": "XLeRobot bill of materials (docs, read 2026-12-18); shop pages opened 2026-10-11 to 2026-12-26 (each source keeps its date). We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -37,13 +37,14 @@
   "robotshop_eu",
   "berrybase",
   "waveshare",
-  "botland",
   "hornbach",
   "prusa",
   "craftcloud",
   "openelab",
   "aliexpress",
-  "readme"
+  "readme",
+  "kaufland_cz",
+  "botland_cz"
  ],
  "variants": {
   "checks": {},
@@ -82,7 +83,7 @@
     {
      "component": "xle.power",
      "qty": 1,
-     "source": "alza"
+     "source": "kaufland_cz"
     },
     {
      "component": "xle.wheel",
@@ -100,9 +101,19 @@
      "source": "waveshare"
     },
     {
-     "component": "xle.wiring",
+     "component": "xle.servo_cable",
      "qty": 1,
-     "source": "botland"
+     "source": "waveshare"
+    },
+    {
+     "component": "xle.dc_cable",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "xle.hub",
+     "qty": 1,
+     "source": "botland_cz"
     },
     {
      "component": "xle.usb_c",
@@ -140,7 +151,7 @@
     {
      "component": "xle.power",
      "qty": 1,
-     "source": "alza"
+     "source": "kaufland_cz"
     },
     {
      "component": "xle.wheel",
@@ -158,9 +169,19 @@
      "source": "waveshare"
     },
     {
-     "component": "xle.wiring",
+     "component": "xle.servo_cable",
      "qty": 1,
-     "source": "botland"
+     "source": "waveshare"
+    },
+    {
+     "component": "xle.dc_cable",
+     "qty": 2,
+     "source": "eckstein"
+    },
+    {
+     "component": "xle.hub",
+     "qty": 1,
+     "source": "botland_cz"
     },
     {
      "component": "xle.usb_c",
@@ -390,11 +411,25 @@
    "role_cs": "Dvě kamery na zápěstí a kamera v hlavě (projekt používá v hlavě Logitech C920)"
   },
   {
-   "id": "xle.wiring",
-   "part": "xle-wiring",
+   "id": "xle.servo_cable",
+   "part": "servo-cable-5264-90cm-6",
    "group": "Electronics",
-   "role": "Servo wires, 12 V cables, USB hub",
-   "role_cs": "Kabely serv, kabely 12 V, USB hub"
+   "role": "Long runs between the arms, head, wheels and boards",
+   "role_cs": "Dlouhé úseky mezi rukama, hlavou, koly a deskami"
+  },
+  {
+   "id": "xle.dc_cable",
+   "part": "usb-c-pd-dc-12v-5a",
+   "group": "Electronics",
+   "role": "Power station to each servo board",
+   "role_cs": "Z nabíjecí stanice do každé desky serv"
+  },
+  {
+   "id": "xle.hub",
+   "part": "usb-hub-4-port",
+   "group": "Electronics",
+   "role": "Boards and cameras to one computer port",
+   "role_cs": "Desky a kamery do jednoho portu počítače"
   },
   {
    "id": "xle.usb_c",
