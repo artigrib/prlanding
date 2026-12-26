@@ -15,15 +15,15 @@
    "supplier": "fls",
    "label": "FLS Battlebots",
    "url": "https://www.flsbattlebots.cz/en/obchod/components/controls/malenki-nano-hv",
-   "price": 34.98,
-   "currency": "EUR",
+   "price": 849,
+   "currency": "CZK",
    "per": 1,
-   "stock": "In stock (3 pcs)",
+   "stock": "In stock",
    "eta_days": [
     2,
     4
    ],
-   "checked": "2026-10-30",
+   "checked": "2026-12-21",
    "status": "verified",
    "recommend": true,
    "reviews": {

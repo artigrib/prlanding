@@ -28,6 +28,7 @@
         "buyable_rows": 13,
         "verified_rows": 11,
         "verified_share": 0.85,
+        "open_rows": [],
         "sources": {
           "total": 33,
           "verified": 23,
@@ -37,7 +38,7 @@
           "other": 0
         },
         "oldest_checked": "2026-10-27",
-        "newest_checked": "2026-11-07"
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -53,7 +54,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     },
     {
       "id": "lekiwi",
@@ -70,6 +72,9 @@
         "buyable_rows": 18,
         "verified_rows": 16,
         "verified_share": 0.89,
+        "open_rows": [
+          "lekiwi.battery"
+        ],
         "sources": {
           "total": 33,
           "verified": 23,
@@ -95,7 +100,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "xle",
@@ -112,6 +118,7 @@
         "buyable_rows": 14,
         "verified_rows": 13,
         "verified_share": 0.93,
+        "open_rows": [],
         "sources": {
           "total": 21,
           "verified": 14,
@@ -137,7 +144,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     },
     {
       "id": "duck",
@@ -154,6 +162,12 @@
         "buyable_rows": 12,
         "verified_rows": 8,
         "verified_share": 0.67,
+        "open_rows": [
+          "duck.imu",
+          "duck.cell",
+          "duck.ubec",
+          "duck.small"
+        ],
         "sources": {
           "total": 17,
           "verified": 10,
@@ -163,7 +177,7 @@
           "other": 0
         },
         "oldest_checked": "2026-10-27",
-        "newest_checked": "2026-12-18"
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -179,7 +193,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "hand",
@@ -196,6 +211,9 @@
         "buyable_rows": 5,
         "verified_rows": 4,
         "verified_share": 0.8,
+        "open_rows": [
+          "hand.hardware"
+        ],
         "sources": {
           "total": 9,
           "verified": 5,
@@ -205,7 +223,7 @@
           "other": 0
         },
         "oldest_checked": "2026-10-27",
-        "newest_checked": "2026-12-18"
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -221,7 +239,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "otto",
@@ -238,6 +257,7 @@
         "buyable_rows": 7,
         "verified_rows": 7,
         "verified_share": 1,
+        "open_rows": [],
         "sources": {
           "total": 7,
           "verified": 7,
@@ -246,8 +266,8 @@
           "estimate": 0,
           "other": 0
         },
-        "oldest_checked": "2026-09-27",
-        "newest_checked": "2026-12-18"
+        "oldest_checked": "2026-12-18",
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -263,7 +283,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     },
     {
       "id": "spot",
@@ -280,6 +301,11 @@
         "buyable_rows": 13,
         "verified_rows": 10,
         "verified_share": 0.77,
+        "open_rows": [
+          "spot.lipo",
+          "spot.bearing",
+          "spot.m4"
+        ],
         "sources": {
           "total": 15,
           "verified": 12,
@@ -305,7 +331,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "sawppy",
@@ -322,6 +349,13 @@
         "buyable_rows": 14,
         "verified_rows": 9,
         "verified_share": 0.64,
+        "open_rows": [
+          "sawppy.lipo",
+          "sawppy.bearing",
+          "sawppy.extrusion",
+          "sawppy.shafts",
+          "sawppy.turnbuckle"
+        ],
         "sources": {
           "total": 15,
           "verified": 10,
@@ -347,7 +381,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "thor",
@@ -364,6 +399,10 @@
         "buyable_rows": 6,
         "verified_rows": 4,
         "verified_share": 0.67,
+        "open_rows": [
+          "thor.pcb",
+          "thor.mechanics"
+        ],
         "sources": {
           "total": 7,
           "verified": 5,
@@ -373,7 +412,7 @@
           "other": 0
         },
         "oldest_checked": "2026-11-07",
-        "newest_checked": "2026-12-18"
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -389,7 +428,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "exomy",
@@ -406,6 +446,7 @@
         "buyable_rows": 12,
         "verified_rows": 11,
         "verified_share": 0.92,
+        "open_rows": [],
         "sources": {
           "total": 14,
           "verified": 13,
@@ -431,7 +472,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     },
     {
       "id": "so102",
@@ -448,6 +490,7 @@
         "buyable_rows": 15,
         "verified_rows": 14,
         "verified_share": 0.93,
+        "open_rows": [],
         "sources": {
           "total": 24,
           "verified": 18,
@@ -473,7 +516,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     },
     {
       "id": "aira",
@@ -490,6 +534,10 @@
         "buyable_rows": 9,
         "verified_rows": 7,
         "verified_share": 0.78,
+        "open_rows": [
+          "aira.electronics",
+          "aira.hardware"
+        ],
         "sources": {
           "total": 13,
           "verified": 8,
@@ -498,8 +546,8 @@
           "estimate": 2,
           "other": 0
         },
-        "oldest_checked": "2026-10-25",
-        "newest_checked": "2026-12-18"
+        "oldest_checked": "2026-10-27",
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -515,7 +563,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "parol6",
@@ -532,6 +581,11 @@
         "buyable_rows": 10,
         "verified_rows": 7,
         "verified_share": 0.7,
+        "open_rows": [
+          "parol6.mechanics",
+          "parol6.electrics",
+          "parol6.pneumatic"
+        ],
         "sources": {
           "total": 10,
           "verified": 7,
@@ -557,7 +611,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "bhl",
@@ -574,6 +629,16 @@
         "buyable_rows": 14,
         "verified_rows": 6,
         "verified_share": 0.43,
+        "open_rows": [
+          "bhl.m6512",
+          "bhl.m5010",
+          "bhl.acthw",
+          "bhl.pc",
+          "bhl.can",
+          "bhl.grip",
+          "bhl.extr",
+          "bhl.misc"
+        ],
         "sources": {
           "total": 15,
           "verified": 6,
@@ -599,7 +664,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "osr",
@@ -616,6 +682,13 @@
         "buyable_rows": 18,
         "verified_rows": 13,
         "verified_share": 0.72,
+        "open_rows": [
+          "osr.structure",
+          "osr.boardparts",
+          "osr.pcbs",
+          "osr.wiring",
+          "osr.plates"
+        ],
         "sources": {
           "total": 20,
           "verified": 15,
@@ -641,7 +714,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "stackchan",
@@ -658,6 +732,9 @@
         "buyable_rows": 6,
         "verified_rows": 5,
         "verified_share": 0.83,
+        "open_rows": [
+          "stackchan.board"
+        ],
         "sources": {
           "total": 6,
           "verified": 5,
@@ -666,8 +743,8 @@
           "estimate": 1,
           "other": 0
         },
-        "oldest_checked": "2026-11-12",
-        "newest_checked": "2026-12-18"
+        "oldest_checked": "2026-12-18",
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -683,7 +760,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "svrn",
@@ -700,6 +778,7 @@
         "buyable_rows": 13,
         "verified_rows": 11,
         "verified_share": 0.85,
+        "open_rows": [],
         "sources": {
           "total": 19,
           "verified": 16,
@@ -709,7 +788,7 @@
           "other": 0
         },
         "oldest_checked": "2026-10-29",
-        "newest_checked": "2026-12-21"
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -725,7 +804,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     },
     {
       "id": "vert150",
@@ -742,6 +822,7 @@
         "buyable_rows": 13,
         "verified_rows": 11,
         "verified_share": 0.85,
+        "open_rows": [],
         "sources": {
           "total": 17,
           "verified": 14,
@@ -751,7 +832,7 @@
           "other": 0
         },
         "oldest_checked": "2026-10-29",
-        "newest_checked": "2026-12-21"
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -767,7 +848,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     },
     {
       "id": "orca",
@@ -784,6 +866,10 @@
         "buyable_rows": 5,
         "verified_rows": 3,
         "verified_share": 0.6,
+        "open_rows": [
+          "orca.power",
+          "orca.mechanics"
+        ],
         "sources": {
           "total": 5,
           "verified": 3,
@@ -792,8 +878,8 @@
           "estimate": 2,
           "other": 0
         },
-        "oldest_checked": "2026-10-26",
-        "newest_checked": "2026-12-18"
+        "oldest_checked": "2026-12-18",
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -809,7 +895,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "sesame",
@@ -826,6 +913,10 @@
         "buyable_rows": 10,
         "verified_rows": 8,
         "verified_share": 0.8,
+        "open_rows": [
+          "sesame.battery",
+          "sesame.charger"
+        ],
         "sources": {
           "total": 13,
           "verified": 10,
@@ -835,7 +926,7 @@
           "other": 0
         },
         "oldest_checked": "2026-10-27",
-        "newest_checked": "2026-12-18"
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -851,7 +942,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "koch",
@@ -868,6 +960,7 @@
         "buyable_rows": 14,
         "verified_rows": 14,
         "verified_share": 1,
+        "open_rows": [],
         "sources": {
           "total": 19,
           "verified": 16,
@@ -876,7 +969,7 @@
           "estimate": 0,
           "other": 0
         },
-        "oldest_checked": "2026-09-27",
+        "oldest_checked": "2026-10-27",
         "newest_checked": "2026-12-26"
       },
       "plan": true,
@@ -893,7 +986,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     },
     {
       "id": "uc2",
@@ -910,6 +1004,12 @@
         "buyable_rows": 5,
         "verified_rows": 1,
         "verified_share": 0.2,
+        "open_rows": [
+          "uc2.objective",
+          "uc2.eyepiece",
+          "uc2.mirror",
+          "uc2.screws"
+        ],
         "sources": {
           "total": 5,
           "verified": 1,
@@ -935,7 +1035,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "sidekick",
@@ -952,6 +1053,13 @@
         "buyable_rows": 9,
         "verified_rows": 4,
         "verified_share": 0.44,
+        "open_rows": [
+          "sidekick.pump",
+          "sidekick.motor",
+          "sidekick.driver",
+          "sidekick.pcb",
+          "sidekick.small"
+        ],
         "sources": {
           "total": 10,
           "verified": 5,
@@ -977,7 +1085,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "poseidon",
@@ -994,6 +1103,7 @@
         "buyable_rows": 9,
         "verified_rows": 9,
         "verified_share": 1,
+        "open_rows": [],
         "sources": {
           "total": 10,
           "verified": 10,
@@ -1019,7 +1129,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     },
     {
       "id": "rc128",
@@ -1036,6 +1147,13 @@
         "buyable_rows": 9,
         "verified_rows": 4,
         "verified_share": 0.44,
+        "open_rows": [
+          "rc128.motor",
+          "rc128.esc",
+          "rc128.radio",
+          "rc128.bearing",
+          "rc128.small"
+        ],
         "sources": {
           "total": 10,
           "verified": 4,
@@ -1045,7 +1163,7 @@
           "other": 0
         },
         "oldest_checked": "2026-10-29",
-        "newest_checked": "2026-12-18"
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -1061,7 +1179,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "zcar2",
@@ -1078,6 +1197,13 @@
         "buyable_rows": 8,
         "verified_rows": 3,
         "verified_share": 0.38,
+        "open_rows": [
+          "zcar2.motor",
+          "zcar2.servo",
+          "zcar2.esc",
+          "zcar2.radio",
+          "zcar2.body"
+        ],
         "sources": {
           "total": 9,
           "verified": 3,
@@ -1087,7 +1213,7 @@
           "other": 0
         },
         "oldest_checked": "2026-10-29",
-        "newest_checked": "2026-12-18"
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -1103,7 +1229,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "lizard",
@@ -1120,6 +1247,14 @@
         "buyable_rows": 16,
         "verified_rows": 10,
         "verified_share": 0.63,
+        "open_rows": [
+          "lizard.esp32",
+          "lizard.motor",
+          "lizard.bearings",
+          "lizard.pcbs",
+          "lizard.elec",
+          "lizard.mech"
+        ],
         "sources": {
           "total": 16,
           "verified": 10,
@@ -1128,8 +1263,8 @@
           "estimate": 6,
           "other": 0
         },
-        "oldest_checked": "2026-11-02",
-        "newest_checked": "2026-12-21"
+        "oldest_checked": "2026-12-16",
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -1145,7 +1280,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "openflexure",
@@ -1162,6 +1298,7 @@
         "buyable_rows": 8,
         "verified_rows": 8,
         "verified_share": 1,
+        "open_rows": [],
         "sources": {
           "total": 9,
           "verified": 9,
@@ -1170,8 +1307,8 @@
           "estimate": 0,
           "other": 0
         },
-        "oldest_checked": "2026-10-21",
-        "newest_checked": "2026-12-18"
+        "oldest_checked": "2026-10-26",
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -1187,7 +1324,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     }
   ]
 }

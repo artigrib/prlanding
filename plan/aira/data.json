@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "aira",
-  "generated": "2026-12-18",
+  "generated": "2026-12-24",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
@@ -635,17 +635,17 @@
      "price": 40.2,
      "currency": "EUR",
      "per": 1,
-     "stock": "6 available",
+     "stock": "Backorder: expected 2027-01-31",
      "eta_days": [
-      2,
-      6
+      38,
+      45
      ],
      "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
-     "checked": "2026-10-25",
+     "checked": "2026-12-24",
      "status": "verified",
      "recommend": true,
-     "note": "Seen on a stored copy of the page dated 2026-10-25; only 6 were in stock then.",
-     "note_cs": "Viděno v uložené kopii stránky z 25. 10. 2026; skladem tehdy jen 6 ks."
+     "note": "The shop says “Available at the end of January 2027”.",
+     "note_cs": "Obchod uvádí „Available at the end of January 2027“ (k dispozici koncem ledna 2027)."
     }
    ],
    "group": "Leader",
@@ -847,14 +847,14 @@
      "price": 199,
      "currency": "CZK",
      "per": 1,
-     "stock": ">10 pcs",
+     "stock": "unverified",
      "delivery": "1–2 days",
      "eta_days": [
       1,
       2
      ],
      "vat_customs": "CZ seller: price incl. 21 % VAT unless seller is a non-VAT payer (then price is final). No customs.",
-     "checked": "2026-10-30",
+     "checked": "2026-12-24",
      "status": "verified",
      "recommend": true,
      "note": "Original /EN/ link unavailable as of 30 Oct; replaced with the Czech page of the same product (title now: USB-A to USB-C 3.2 Gen 1, 1 m).",

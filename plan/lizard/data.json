@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "lizard",
-  "generated": "2026-12-21",
+  "generated": "2026-12-24",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
   "source": "Parts from the author's BOM Lizard.xlsx (≈ €954 with whole packs, German prices). Shop pages opened 2026-11-02 to 2026-12-18. We are not a seller.",
@@ -465,11 +465,11 @@
       3,
       6
      ],
-     "checked": "2026-11-02",
+     "checked": "2026-12-24",
      "status": "verified",
      "recommend": true,
-     "note": "Seen in a stored copy of the page dated 2026-11-02.",
-     "note_cs": "Viděno v uložené kopii stránky z 2. 11. 2026."
+     "note": null,
+     "note_cs": null
     }
    ],
    "group": "Drive",

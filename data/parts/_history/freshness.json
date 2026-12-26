@@ -6,7 +6,7 @@
   "sources": 243,
   "auto": 55,
   "manual": 188,
-  "stale": 61
+  "stale": 33
  },
  "sources": [
   {
@@ -15,9 +15,9 @@
    "supplier": "berrybase",
    "mode": "manual",
    "status": "verified",
-   "checked": "2026-11-16",
-   "age_days": 40,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "absima-s150mh-servo",
@@ -25,9 +25,9 @@
    "supplier": "lindinger",
    "mode": "manual",
    "status": "verified",
-   "checked": "2026-11-02",
-   "age_days": 54,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "adafruit-bno085-imu",
@@ -345,8 +345,8 @@
    "supplier": "fls",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-12-18",
-   "age_days": 8,
+   "checked": "2026-12-21",
+   "age_days": 5,
    "stale": false
   },
   {
@@ -485,9 +485,9 @@
    "supplier": "laskakit",
    "mode": "manual",
    "status": "verified",
-   "checked": "2026-09-27",
-   "age_days": 90,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "dupont-mf-10cm-40",
@@ -515,9 +515,9 @@
    "supplier": "generationrobots",
    "mode": "manual",
    "status": "verified",
-   "checked": "2026-10-26",
-   "age_days": 61,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "dynamixel-hn11-i101",
@@ -525,9 +525,9 @@
    "supplier": "generationrobots",
    "mode": "manual",
    "status": "verified",
-   "checked": "2026-10-26",
-   "age_days": 61,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "dynamixel-xc330-t288-t",
@@ -545,9 +545,9 @@
    "supplier": "generationrobots",
    "mode": "manual",
    "status": "verified",
-   "checked": "2026-10-26",
-   "age_days": 61,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "dynamixel-xl330-m077-t",
@@ -555,9 +555,9 @@
    "supplier": "generationrobots",
    "mode": "manual",
    "status": "verified",
-   "checked": "2026-10-25",
-   "age_days": 62,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "dynamixel-xl330-m288-t",
@@ -575,9 +575,9 @@
    "supplier": "generationrobots",
    "mode": "manual",
    "status": "verified",
-   "checked": "2026-10-26",
-   "age_days": 61,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "esc-brushed-mini-2s",
@@ -595,8 +595,8 @@
    "supplier": "fls",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-12-18",
-   "age_days": 8,
+   "checked": "2026-12-21",
+   "age_days": 5,
    "stale": false
   },
   {
@@ -665,9 +665,9 @@
    "supplier": "sigmanortec",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-11-07",
-   "age_days": 49,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "feetech-sts3215-c001",
@@ -685,9 +685,9 @@
    "supplier": "eckstein",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-11-07",
-   "age_days": 49,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "feetech-sts3215-c018",
@@ -935,9 +935,9 @@
    "supplier": "fls",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-10-30",
-   "age_days": 57,
-   "stale": true
+   "checked": "2026-12-21",
+   "age_days": 5,
+   "stale": false
   },
   {
    "part": "jst-syp-male",
@@ -945,9 +945,9 @@
    "supplier": "fls",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-10-30",
-   "age_days": 57,
-   "stale": true
+   "checked": "2026-12-21",
+   "age_days": 5,
+   "stale": false
   },
   {
    "part": "keyestudio-cnc-kit-uno",
@@ -1025,9 +1025,9 @@
    "supplier": "airsoftshop",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-11-07",
-   "age_days": 49,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "lipo-2s-300mah-jst-syp",
@@ -1215,9 +1215,9 @@
    "supplier": "fls",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-10-30",
-   "age_days": 57,
-   "stale": true
+   "checked": "2026-12-21",
+   "age_days": 5,
+   "stale": false
   },
   {
    "part": "malenki-nano-hv",
@@ -1235,9 +1235,9 @@
    "supplier": "fls",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-10-30",
-   "age_days": 57,
-   "stale": true
+   "checked": "2026-12-21",
+   "age_days": 5,
+   "stale": false
   },
   {
    "part": "mg90s-servo-180-metal",
@@ -1355,9 +1355,9 @@
    "supplier": "taulab",
    "mode": "manual",
    "status": "verified",
-   "checked": "2026-10-21",
-   "age_days": 66,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "mpu6050-gy521",
@@ -1375,9 +1375,9 @@
    "supplier": "fls",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-10-30",
-   "age_days": 57,
-   "stale": true
+   "checked": "2026-12-21",
+   "age_days": 5,
+   "stale": false
   },
   {
    "part": "n20-gearmotor-6v",
@@ -1385,8 +1385,8 @@
    "supplier": "fls",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-12-15",
-   "age_days": 11,
+   "checked": "2026-12-21",
+   "age_days": 5,
    "stale": false
   },
   {
@@ -1465,9 +1465,9 @@
    "supplier": "taulab",
    "mode": "manual",
    "status": "verified",
-   "checked": "2026-10-26",
-   "age_days": 61,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "oled-096-i2c-128x64",
@@ -1825,9 +1825,9 @@
    "supplier": "taulab",
    "mode": "manual",
    "status": "verified",
-   "checked": "2026-10-23",
-   "age_days": 64,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "roboclaw-2x7a",
@@ -1875,9 +1875,9 @@
    "supplier": "fls",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-10-30",
-   "age_days": 57,
-   "stale": true
+   "checked": "2026-12-21",
+   "age_days": 5,
+   "stale": false
   },
   {
    "part": "sangaboard-v5",
@@ -1985,9 +1985,9 @@
    "supplier": "fls",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-10-30",
-   "age_days": 57,
-   "stale": true
+   "checked": "2026-12-21",
+   "age_days": 5,
+   "stale": false
   },
   {
    "part": "servo-ptk-7462w-mg",
@@ -1995,9 +1995,9 @@
    "supplier": "fls",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-10-30",
-   "age_days": 57,
-   "stale": true
+   "checked": "2026-12-21",
+   "age_days": 5,
+   "stale": false
   },
   {
    "part": "servo-sg90",
@@ -2005,9 +2005,9 @@
    "supplier": "botland_cz",
    "mode": "manual",
    "status": "verified",
-   "checked": "2026-11-12",
-   "age_days": 44,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "sidekick-pcb",
@@ -2075,9 +2075,9 @@
    "supplier": "fls",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-10-30",
-   "age_days": 57,
-   "stale": true
+   "checked": "2026-12-21",
+   "age_days": 5,
+   "stale": false
   },
   {
    "part": "so101-fasteners",
@@ -2105,9 +2105,9 @@
    "supplier": "openelab",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-11-07",
-   "age_days": 49,
-   "stale": true
+   "checked": "2026-12-22",
+   "age_days": 4,
+   "stale": false
   },
   {
    "part": "so101-printed-follower",
@@ -2165,9 +2165,9 @@
    "supplier": "eckstein",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-11-07",
-   "age_days": 49,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "spot-m4-m5-hardware",
@@ -2255,9 +2255,9 @@
    "supplier": "hornbach",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-10-30",
-   "age_days": 57,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "tamiya-hi-torque-servo-saver",
@@ -2335,9 +2335,9 @@
    "supplier": "alza",
    "mode": "auto",
    "status": "verified",
-   "checked": "2026-10-30",
-   "age_days": 57,
-   "stale": true
+   "checked": "2026-12-24",
+   "age_days": 2,
+   "stale": false
   },
   {
    "part": "usb-c-data-cable-1m",
