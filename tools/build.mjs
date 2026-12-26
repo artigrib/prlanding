@@ -14,6 +14,8 @@ import { planPageSource, planPaths } from '../assets/plan/plan-page.mjs';
 import { buildTime, screwTable, kitsFromEur, buildPlan } from '../assets/plan/plan-core.mjs';
 import { loadRegistry, checkRegistry, renderRegistry, renderGaps, checkedDate } from './registry.mjs';
 import { generateData, OUT_CS, OUT_EN } from './catalogue.mjs';
+import { stepGuideSource, partSteps } from './guides/steps.mjs';
+import openflexureGuide from './guides/openflexure.mjs';
 import { writePipeline, computeStatus } from './pipeline.mjs';
 
 // component data (purchase plans): fail the build on a source without URL/date/status. Every robot map
@@ -118,6 +120,8 @@ const no = i => String(i + 1).padStart(2, '0');
 const clip = (t, n) => t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1)).replace(/[,;:–-]$/, '') + '…';
 
 /* ---------- content pages (schools, guides): written per language in tools/content/<id>.<cs|en>.html ---------- */
+// robots with a one-step-per-screen guide: their buying plan links each part to the step that uses it
+const STEP_GUIDES = { openflexure: openflexureGuide };
 const CONTENT = [
   { id: 'skoly', cs: 'pro-skoly/', en: 'en/for-schools/', nav: 'skoly' },
   { id: 'list', cs: 'pro-skoly/pracovni-list/', en: 'en/for-schools/worksheet/', nav: 'skoly' },
@@ -132,10 +136,11 @@ const CONTENT = [
   { id: 'sil-kamery', cs: 'navody/so101-lerobot-kamery/', en: 'en/guides/so101-lerobot-cameras/', nav: 'navody' },
   { id: 'checklist', cs: 'navody/so101-sestaveni/kontrolni-seznam/', en: 'en/guides/so101-assembly/checklist/', nav: 'navody' },
   // from the authors' instructions, approved by the owner; not yet built by us, the page says so
-  { id: 'openflexure-assembly', cs: 'navody/openflexure-sestaveni/', en: 'en/guides/openflexure-assembly/', nav: 'navody' },
+  { id: 'openflexure-assembly', cs: 'navody/openflexure-sestaveni/', en: 'en/guides/openflexure-assembly/', nav: 'navody', from: 'tools/guides/openflexure.mjs',
+    gen: L => stepGuideSource(openflexureGuide, L, PLAN.openflexure.build_time, { plan: planPaths('openflexure')[L], guide: PLAN.openflexure.build_time.guide[L] }) },
   // purchase plans: one page per robot map (data/components/<id>.json), generated from its data, SO-101 first
   ...['so101', ...robotIds().filter(id => id !== 'so101')].map(id => ({ id: id === 'so101' ? 'plan' : 'plan-' + id, ...planPaths(id), nav: null,
-    draft: !!(loadMap(id).page || {}).draft, gen: L => planPageSource(PLAN[id], loadMap(id).page, L), from: `data/components/${id}.json` })),
+    draft: !!(loadMap(id).page || {}).draft, gen: L => planPageSource(PLAN[id], { ...loadMap(id).page, steps: STEP_GUIDES[id] && partSteps(STEP_GUIDES[id], L) }, L), from: `data/components/${id}.json` })),
   // draft: noindex and kept out of the sitemap until analytics is switched on (assets/track.js ANALYTICS_ENABLED)
   { id: 'soukromi', cs: 'soukromi/', en: 'en/privacy/', nav: null, draft: true },
   // draft: build log template, noindex and unlinked until the owner's real build is written up

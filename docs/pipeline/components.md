@@ -69,7 +69,9 @@ robot that uses it gets the new price on the next build.
    language `page.cs` / `page.en`: any text key of `assets/plan/plan-page.mjs` (`lead`, `warn_h`, `wait`, …),
    `meta` (title, description, ogTitle, ogDesc, imageAlt, image), `form` (radio groups), `next` (next-step links),
    `disclaimers`, `credit` (after the data link: the original project and licence), `after`. Texts are HTML;
-   `{root}` is the path to the site root. English text must be English: the build fails on Czech in an English page.
+   `{root}` is the path to the site root. `compact: true` gives the short layout (total, one line per part, the rest
+   folded, Parts | Assembly tabs) with the part names from `short` (`{ "<component>": { "cs", "en" } }`). A robot
+   with a guide in `tools/guides/<robot>.mjs` (one step per screen) gets a link from each part to its step. English text must be English: the build fails on Czech in an English page.
 4. **Check and build.**
 
    ```sh

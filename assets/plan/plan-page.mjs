@@ -5,7 +5,12 @@
 // Every visible text has a generic default built from the data. A robot's map can replace any of them in its
 // optional "page" block (data/components/<robot>.json): page.name, page.draft, page.form_columns (2 | 3), and page.cs / page.en with the keys
 // of TEXT below plus meta, form, next and disclaimers. Texts are trusted repository HTML, like tools/content pages.
+// page.compact: true gives the short layout: total, the list by shop with ticks, everything else folded, and the
+// Parts | Assembly tabs. page.short = { component: { cs, en } } are the short part names used there, page.steps
+// (added by the build) links a part to the step of the robot's guide that uses it.
 // How to add a robot: docs/pipeline/components.md.
+
+import { robotTabs } from '../../tools/guides/steps.mjs';
 
 const TEXT = {
   cs: {
@@ -101,6 +106,55 @@ function nextBlock(data, page, L, t) {
   return { title: t.next_h, links: [{ href: /^https:/.test(g) ? g : '{root}' + g, label: t.next_guide, small: t.next_guide_small, external: /^https:/.test(g) }] };
 }
 
+/** Body of the short layout (page.compact). Same ids as the long one, so plan.js fills both. */
+function compactBody({ data, page, L, t, v, h, groups, next, disclaimers }) {
+  const id = data.meta.robot, en = L === 'en';
+  if ((data.kits || []).length || (data.safety || []).length || data.screws || Object.keys((data.variants && data.variants.checks) || {}).length || (data.variants && data.variants.arms))
+    throw new Error(`${id}: page.compact has no place yet for kits, safety notes, screws or a part check`);
+  const C = en ? { before: 'Before you order', tools: 'Tools and build time', arrived: 'What has arrived', about: 'Prices and terms' }
+    : { before: 'Než objednáte', tools: 'Nářadí a čas stavby', arrived: 'Co už dorazilo', about: 'Ceny a podmínky' };
+  const parts = JSON.stringify({ short: Object.fromEntries(Object.entries(page.short || {}).map(([k, n]) => [k, n[L]])), steps: page.steps || {} });
+  const fold = (title, body, fid) => `<details class="gs-x" id="${fid}"><summary>${title}</summary><div>${body}</div></details>`;
+  const guide = data.build_time.guide[L];
+  return `<link rel="stylesheet" href="{root}assets/guide/steps.css">
+<div class="rt-head"><h1>${h}</h1>${robotTabs(L, '{root}' + planPaths(id)[L], /^https:/.test(guide) ? guide : '{root}' + guide, 'parts')}</div>
+<div class="pc" id="plan" data-lang="${L}" data-robot="${escAttr(id)}" data-root="{root}" data-compact="${escAttr(parts)}">
+<noscript><p class="doc-note"><i aria-hidden="true"></i><span>${fill(t.noscript, v)}</span></p></noscript>
+<div class="pc-top">
+<div class="plan-sum" id="plan-sum" aria-live="polite"></div>
+<form id="plan-form" class="pc-form">
+${groups.map((g) => `<fieldset><legend>${g.legend}</legend><div class="pc-seg">${g.choices.map((c, i) => `<label><input type="radio" name="${escAttr(g.name)}" value="${escAttr(c.value)}"${i === 0 ? ' checked' : ''}><span>${c.label}</span></label>`).join('')}</div></fieldset>`).join('\n')}
+</form>
+</div>
+<div class="pc-folds">
+${fold(C.before, '<div class="plan-notes" id="plan-notes"></div>', 'notes-box')}
+${fold(C.tools, `<ul id="plan-tools"></ul><p id="plan-time"></p><ul id="plan-stages"></ul>`, 'naradi')}
+</div>
+<section id="nakup" aria-label="${t.buy_label}">
+<div id="plan-groups"></div>
+<div id="plan-alt"></div>
+</section>
+<p class="src pc-foot">${t.ticks} <button type="button" class="btn-link no-print" id="print-btn">${t.print_btn}</button></p>
+<div class="pc-folds">
+${fold(C.arrived, `<p>${t.arr_p}</p>
+<ul class="plan-arr" id="plan-arrivals"></ul>
+<div class="plan-track" id="plan-tracking"></div>
+<div class="plan-next" id="plan-next" hidden>
+<b>${next.title}</b>
+${next.links.map((k) => `<a class="sim-cta" href="${escAttr(k.href)}"${k.external ? ' rel="noopener"' : ''}><span><b>${k.label}</b><small>${k.small}</small></span><span aria-hidden="true">→</span></a>`).join('\n')}
+</div>
+<p class="plan-wait muted" id="plan-wait">${t.wait}</p>`, 'dorazilo')}
+${fold(C.about, `<p id="plan-stamp">${t.stamp} <span id="stamp-date">—</span></p>
+<ul>
+${disclaimers.map((d) => `<li>${d}</li>`).join('\n')}
+</ul>
+<p class="src">${t.data_label} <a href="${v.data}">plan/${id}/data.json</a>${t.credit || ''}</p>`, 'upozorneni')}
+</div>
+</div>
+<script type="module" src="{root}assets/plan/plan.js"></script>
+`;
+}
+
 /**
  * Page source for /plan/<id>/ (L = 'cs') or /en/plan/<id>/ (L = 'en'), in the tools/content format.
  * @param {object} data  resolved plan data (plan/<id>/data.json)
@@ -144,7 +198,7 @@ export function planPageSource(data, page = {}, L = 'cs') {
  "image":${JSON.stringify(meta.image)},"imageW":${meta.imageW},"imageH":${meta.imageH},"imageAlt":${JSON.stringify(meta.imageAlt)}}
 -->
 <link rel="stylesheet" href="{root}assets/plan/plan.css">
-<section class="g doc-hero" id="plan" data-lang="${L}" data-robot="${escAttr(id)}" data-root="{root}">
+${page.compact ? compactBody({ data, page, L, t, v, h, groups, next, disclaimers }) : `<section class="g doc-hero" id="plan" data-lang="${L}" data-robot="${escAttr(id)}" data-root="{root}">
 <div class="a1 mono">${fill(t.eyebrow, v)}</div>
 <div class="a4" style="display:flex;flex-direction:column;gap:20px">
 <h1>${h}</h1>
@@ -153,7 +207,8 @@ export function planPageSource(data, page = {}, L = 'cs') {
 <noscript><p class="doc-note"><i aria-hidden="true"></i><span>${fill(t.noscript, v)}</span></p></noscript>
 </div>
 </section>
-`);
+`}`);
+  if (page.compact) return out.join('\n');
   if ((data.safety || []).length) out.push(`<section class="section" id="bezpecnost">
 <div class="g rule">
 <div class="a1 mono">00 — ${t.safety_label}</div>

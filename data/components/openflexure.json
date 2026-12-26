@@ -461,6 +461,31 @@
   }
  ],
  "page": {
-  "name": "OpenFlexure"
+  "name": "OpenFlexure",
+  "compact": true,
+  "cs": {
+   "form": [
+    { "legend": "Optika", "name": "robot", "choices": [{ "value": "rms", "label": "Objektiv 40×" }, { "value": "low_cost", "label": "Levná, bez objektivu" }] },
+    { "legend": "Tištěné díly", "name": "print", "choices": [{ "value": "self", "label": "Vytisknu si sám" }, { "value": "service", "label": "Tiskový servis" }] }
+   ]
+  },
+  "en": {
+   "form": [
+    { "legend": "Optics", "name": "robot", "choices": [{ "value": "rms", "label": "40× objective" }, { "value": "low_cost", "label": "Low-cost, no objective" }] },
+    { "legend": "Printed parts", "name": "print", "choices": [{ "value": "self", "label": "I’ll print them" }, { "value": "service", "label": "Print service" }] }
+   ]
+  },
+  "short": {
+   "openflexure.motor": { "cs": "Motor 28BYJ-48, 5 V", "en": "28BYJ-48 motor, 5 V" },
+   "openflexure.sangaboard": { "cs": "Sangaboard v0.5", "en": "Sangaboard v0.5" },
+   "openflexure.illum": { "cs": "Osvětlovací sada", "en": "Illumination kit" },
+   "openflexure.bits": { "cs": "Sáček šroubů a drobností", "en": "Bag of screws and small parts" },
+   "openflexure.objective": { "cs": "Objektiv 40×, RMS, 160 mm", "en": "40× objective, RMS, 160 mm" },
+   "openflexure.tube_lens": { "cs": "Tubusová čočka f = 50 mm", "en": "Tube lens, f = 50 mm" },
+   "openflexure.pi": { "cs": "Raspberry Pi 4, 4 GB", "en": "Raspberry Pi 4, 4 GB" },
+   "openflexure.camera": { "cs": "Raspberry Pi Camera Module 2", "en": "Raspberry Pi Camera Module 2" },
+   "openflexure.camera_cable": { "cs": "Plochý kabel ke kameře 200 mm, typ B", "en": "Camera ribbon cable 200 mm, Type B" },
+   "openflexure.printed": { "cs": "Filament PLA, 395 g", "en": "PLA filament, 395 g" }
+  }
  }
 }

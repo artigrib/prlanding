@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<!-- Type B ribbon cable: contacts on opposite sides at the two ends. Drawn by printedrobotics.cz, see NOTICE.txt. -->
+<rect width="1200" height="900" fill="#EEEEEB"/>
+<g stroke="#2A2A28" stroke-width="3" stroke-linejoin="round">
+<path d="M190 420 L910 200 L1010 330 L290 550 Z" fill="#FFFFFF"/>
+<path d="M190 420 L262 398 L362 528 L290 550 Z" fill="#E8461E"/>
+<path d="M838 222 L910 200 L1010 330 L938 352 Z" fill="#ADADA7"/>
+</g>
+<g stroke="#FFFFFF" stroke-width="5"><path d="M205 440 L277 418"/><path d="M220 459 L292 437"/><path d="M235 478 L307 456"/><path d="M250 498 L322 476"/><path d="M265 517 L337 495"/><path d="M279 535 L351 513"/></g>
+<g stroke="#2A2A28" stroke-width="3" fill="none"><path d="M180 720 H1020"/></g>
+<rect x="180" y="700" width="110" height="18" fill="#E8461E"/><rect x="910" y="722" width="110" height="18" fill="#E8461E"/>
+<g fill="none" stroke="#0E0E0E" stroke-width="2.5"><path d="M276 474 L200 300"/><path d="M924 276 L1000 130"/><path d="M235 700 V640"/><path d="M965 740 V800"/></g>
+<g fill="#0E0E0E"><circle cx="276" cy="474" r="5"/><circle cx="924" cy="276" r="5"/><circle cx="200" cy="300" r="25"/><circle cx="1000" cy="130" r="25"/><circle cx="235" cy="640" r="25"/><circle cx="965" cy="800" r="25"/></g>
+<g fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-size="28" font-weight="600" text-anchor="middle"><text x="200" y="310">1</text><text x="1000" y="140">2</text><text x="235" y="650">1</text><text x="965" y="810">2</text></g>
+</svg>
