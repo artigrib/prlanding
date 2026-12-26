@@ -140,6 +140,8 @@ const CONTENT = [
   { id: 'forge-flashlight', cs: 'navody/so101-baterka/', en: 'en/guides/so101-flashlight/', nav: null, draft: true },
   // draft: PR-Bench leaderboard (bench/), mock sample data until the first real run from the VPS; noindex, unlinked
   { id: 'bench', cs: 'bench/', en: 'en/bench/', nav: null, draft: true },
+  // draft: SVRN build guide; noindex, unlinked until the author's PDF guide has been worked in (data-todo="pdf" in the source)
+  { id: 'svrn-assembly', cs: 'navody/svrn-sestaveni/', en: 'en/guides/svrn-assembly/', nav: null, draft: true },
   // registry of open 3D-printable projects behind the curated catalogue (data/registry, tools/registry.mjs)
   { id: 'rejstrik', cs: 'katalog/rejstrik/', en: 'en/catalogue/registry/', nav: 'katalog' },
   // the full catalogue with filters; the home page shows a featured selection and links here
