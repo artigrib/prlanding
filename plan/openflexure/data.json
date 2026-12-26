@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "openflexure",
-  "generated": "2026-12-24",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily CZK rate not fetched; GBP = ECB reference rate of 2026-12-17. Update before use.",
   "oss_vat_uplift": 0.017,
@@ -33,6 +33,23 @@
   "fx_gbp_per_eur": 0.83848
  },
  "suppliers": {
+  "kiwi_electronics": {
+   "name": "Kiwi Electronics",
+   "country": "NL",
+   "url": "https://www.kiwi-electronics.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    5.94,
+    14.27
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    8
+   ],
+   "shipping_note": "Ships across Europe. Rates for 'other countries' incl. 21 % VAT: tracked letterbox from €5.94, tracked parcel from €10.10, DHL from €14.27; the cost for Czechia is shown at checkout.",
+   "shipping_note_cs": "Posílá po Evropě. Sazby pro „ostatní země“ s 21% DPH: sledovaný dopis od 5,94 €, sledovaný balík od 10,10 €, DHL od 14,27 €; cenu do Česka ukáže pokladna."
+  },
   "taulab": {
    "name": "TauLab (UK)",
    "country": "UK",
@@ -567,7 +584,7 @@
      "supplier": "botland_cz",
      "label": "Botland CZ",
      "url": "https://botland.cz/moduly-a-sady-raspberry-pi-4b/28652-raspberry-pi-4-model-b-wifi-dualband-bluetooth-2gb-ram-18ghz-verze-s-dualni-ram.html",
-     "price": 1840,
+     "price": 1896,
      "currency": "CZK",
      "per": 1,
      "stock": "In stock (from an incoming delivery)",
@@ -575,7 +592,7 @@
       2,
       6
      ],
-     "checked": "2026-12-18",
+     "checked": "2026-12-26",
      "status": "verified",
      "recommend": true
     },
@@ -629,6 +646,25 @@
      "checked": "2026-10-26",
      "status": "verified",
      "recommend": true
+    },
+    {
+     "id": "kiwi_electronics",
+     "supplier": "kiwi_electronics",
+     "label": "Kiwi Electronics",
+     "url": "https://www.kiwi-electronics.com/en/raspberry-pi-camera-module-2-8mp-2359",
+     "price": 16.69,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (89 pcs)",
+     "eta_days": [
+      3,
+      8
+     ],
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true,
+     "note": "The page shows €13.79 without VAT; the price here adds 21 %. Includes a 15 cm cable.",
+     "note_cs": "Stránka uvádí 13,79 € bez DPH, zde je cena s 21 %. S kabelem 15 cm."
     }
    ],
    "group": "Optics",

@@ -1,0 +1,48 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "adafruit-servo-hat-2327",
+ "name": "Adafruit 16-Channel PWM / Servo HAT for Raspberry Pi, kit (2327)",
+ "name_cs": "Adafruit Servo HAT pro Raspberry Pi, 16 kanálů, stavebnice (2327)",
+ "specs": {
+  "mpn": "2327",
+  "chip": "PCA9685"
+ },
+ "sources": [
+  {
+   "id": "digikey",
+   "supplier": "digikey",
+   "label": "DigiKey",
+   "url": "https://www.digikey.cz/en/products/detail/adafruit-industries-llc/2327/5629420",
+   "price": 472.29,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (29 pcs)",
+   "eta_days": [
+    2,
+    5
+   ],
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true,
+   "note": "Comes as a kit: the pin headers and the power terminal have to be soldered on.",
+   "note_cs": "Dodává se jako stavebnice: konektory a svorku napájení je potřeba připájet."
+  },
+  {
+   "id": "berrybase",
+   "supplier": "berrybase",
+   "label": "BerryBase",
+   "url": "https://www.berrybase.de/en/adafruit-16-channel-pwm-servo-hat-for-raspberry-pi",
+   "price": 17.8,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Only 1 left",
+   "eta_days": [
+    3,
+    7
+   ],
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

@@ -591,6 +591,23 @@
     5
    ]
   },
+  "kiwi_electronics": {
+   "name": "Kiwi Electronics",
+   "country": "NL",
+   "url": "https://www.kiwi-electronics.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    5.94,
+    14.27
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    8
+   ],
+   "shipping_note": "Ships across Europe. Rates for 'other countries' incl. 21 % VAT: tracked letterbox from €5.94, tracked parcel from €10.10, DHL from €14.27; the cost for Czechia is shown at checkout.",
+   "shipping_note_cs": "Posílá po Evropě. Sazby pro „ostatní země“ s 21% DPH: sledovaný dopis od 5,94 €, sledovaný balík od 10,10 €, DHL od 14,27 €; cenu do Česka ukáže pokladna."
+  },
   "bambulab": {
    "name": "Bambu Lab EU store",
    "country": "DE",

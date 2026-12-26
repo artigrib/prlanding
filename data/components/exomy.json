@@ -5,7 +5,7 @@
   "generated": "2026-12-18",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
-  "source": "Parts from the ExoMy purchasing BoM v1.0.2 (wiki BoM/PI_ExoMy_Purchasing_BoM.xlsx). Shop pages opened 2026-12-17/18. We are not a seller.",
+  "source": "Parts from the ExoMy purchasing BoM v1.0.2 (wiki BoM/PI_ExoMy_Purchasing_BoM.xlsx). Shop pages opened 2026-12-17/18; camera and servo board 2026-12-26. We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -38,7 +38,10 @@
   "rotorama",
   "prusa",
   "craftcloud",
-  "botland_cz"
+  "botland_cz",
+  "berrybase",
+  "rs_cz",
+  "kiwi_electronics"
  ],
  "variants": {
   "checks": {},
@@ -67,17 +70,17 @@
     {
      "component": "exomy.pi",
      "qty": 1,
-     "source": "rpishop"
+     "source": "botland_cz"
     },
     {
      "component": "exomy.pwm",
      "qty": 1,
-     "source": "rpishop"
+     "source": "digikey"
     },
     {
      "component": "exomy.cam",
      "qty": 1,
-     "source": "rpishop"
+     "source": "kiwi_electronics"
     },
     {
      "component": "exomy.dcdc",
@@ -189,10 +192,9 @@
   "status": "estimate",
   "note": "Stage estimates for a first build, not measurements.",
   "guide": {
-   "cs": "https://github.com/esa-prl/ExoMy/wiki",
-   "en": "https://github.com/esa-prl/ExoMy/wiki"
+   "cs": "navody/exomy-sestaveni/",
+   "en": "en/guides/exomy-assembly/"
   },
-  "guide_label": "ExoMy wiki",
   "printer_h_per_unit": 90,
   "printer_status": "estimate",
   "stages": [
@@ -209,38 +211,38 @@
    },
    {
     "id": "e2",
-    "name": "Servo mod and calibration",
-    "name_cs": "Úprava a kalibrace serv",
-    "h": [
-     1,
-     3
-    ]
-   },
-   {
-    "id": "e3",
-    "name": "Bogies, wheels, chassis",
-    "name_cs": "Podvozky, kola, šasi",
+    "name": "Bench electronics and software",
+    "name_cs": "Elektronika na stole a software",
     "h": [
      4,
      8
     ]
    },
    {
-    "id": "e4",
-    "name": "Electronics and wiring",
-    "name_cs": "Elektronika a kabeláž",
+    "id": "e3",
+    "name": "Chassis, bogies, head",
+    "name_cs": "Šasi, podvozky, hlava",
     "h": [
      3,
      6
     ]
    },
    {
-    "id": "e5",
-    "name": "Software setup and first drive",
-    "name_cs": "Software a první jízda",
+    "id": "e4",
+    "name": "Mounting the bogies, wiring",
+    "name_cs": "Montáž podvozků, zapojení",
     "h": [
      2,
      4
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "Calibration, wheels, first drive",
+    "name_cs": "Kalibrace, kola, první jízda",
+    "h": [
+     1,
+     3
     ]
    }
   ]
@@ -251,22 +253,14 @@
    "name": "12 Parallax servos: 6 continuous, 6 standard",
    "name_cs": "12 serv Parallax: 6 s plynulou rotací, 6 standardních",
    "needed_for_wizard": true,
-   "link": {
-    "url": "https://github.com/esa-prl/ExoMy/wiki/Purchasing-Instructions",
-    "label": "ExoMy purchasing",
-    "label_cs": "nákup ExoMy"
-   }
+   "guide_stage": "e0"
   },
   {
    "id": "lipo",
    "name": "LiPo 3S: undamaged, not puffed",
    "name_cs": "LiPo 3S: nepoškozená, nenafouklá",
    "needed_for_wizard": true,
-   "link": {
-    "url": "https://github.com/esa-prl/ExoMy/wiki/Purchasing-Instructions",
-    "label": "ExoMy purchasing",
-    "label_cs": "nákup ExoMy"
-   }
+   "guide_stage": "e0"
   }
  ],
  "notes": [
@@ -275,8 +269,16 @@
    "level": "changed",
    "title": "Substitutes for the 2020 BoM",
    "title_cs": "Náhrady za BoM z roku 2020",
-   "text": "Servo HAT: Waveshare (PCA9685) instead of Adafruit; camera: Module 3 instead of the discontinued v2 (check the mast holder fits); LiPo: 3S 2800 mAh XT60 instead of Conrad 3S 3000 mAh; DC-DC: LM2596 instead of VMA404. RS had the Parallax servos unavailable on 2026-12-18; DigiKey had them.",
-   "text_cs": "Servo HAT: Waveshare (PCA9685) místo Adafruit; kamera: Module 3 místo ukončené v2 (ověřte držák ve stožáru); LiPo: 3S 2800 mAh XT60 místo Conrad 3S 3000 mAh; DC-DC: LM2596 místo VMA404. RS měl 18. 12. 2026 serva Parallax nedostupná, DigiKey je měl."
+   "text": "LiPo: 3S 2800 mAh XT60 instead of Conrad 3S 3000 mAh; DC-DC: LM2596 instead of VMA404. RS had the Parallax servos unavailable on 2026-12-18; DigiKey had them.",
+   "text_cs": "LiPo: 3S 2800 mAh XT60 místo Conrad 3S 3000 mAh; DC-DC: LM2596 místo VMA404. RS měl 18. 12. 2026 serva Parallax nedostupná, DigiKey je měl."
+  },
+  {
+   "id": "keep_original",
+   "level": "verify",
+   "title": "Do not substitute the camera and the servo board",
+   "title_cs": "Kameru a desku serv nenahrazujte",
+   "text": "Camera: the authors' software uses the legacy camera system, which supports Camera Module 1, 2 and HQ but not Module 3. Module 2 is getting scarce: on 2026-12-26 Kiwi Electronics had it in stock, while The Pi Hut was sold out. The camera comes with a 15 cm cable; ExoMy needs about 30 cm through the mast. Servo board: the Waveshare HAT feeds the servos from its own 5 V rail (3 A at most) tied to the Raspberry Pi, so the authors' wiring does not fit it. Details and sources are in stages 0 and 4 of the guide.",
+   "text_cs": "Kamera: software autorů používá starší systém kamery, který podporuje Camera Module 1, 2 a HQ, ale ne Module 3. Module 2 začíná být vzácný: 26. 12. 2026 ho měl skladem Kiwi Electronics, v The Pi Hut byl vyprodaný. Kamera má kabel 15 cm, ExoMy potřebuje asi 30 cm skrz stožár. Deska serv: Waveshare HAT živí serva z vlastní větve 5 V (nejvýš 3 A) spojené s Raspberry Pi, takže na ni zapojení autorů nesedí. Podrobnosti a zdroje jsou v etapách 0 a 4 návodu."
   }
  ],
  "safety": [
@@ -312,14 +314,14 @@
   },
   {
    "id": "exomy.pwm",
-   "part": "waveshare-servo-driver-hat",
+   "part": "adafruit-servo-hat-2327",
    "group": "Electronics",
    "role": "PWM for 12 servos",
    "role_cs": "PWM pro 12 serv"
   },
   {
    "id": "exomy.cam",
-   "part": "raspberry-pi-camera-3",
+   "part": "rpi-camera-v2",
    "group": "Electronics",
    "role": "Head camera",
    "role_cs": "Kamera v hlavě"
