@@ -175,13 +175,18 @@ export function checkData(data, schema) {
  * Stock text as the shop showed it on the source's checked date. A restock date ("Backorder: N expected YYYY-MM-DD")
  * that is already before `today` (the date the plan is rendered) is stale: it is never shown as current.
  */
-const BACKORDER = /^Backorder: (\d+) expected (\d{4}-\d\d-\d\d)$/;
+const BACKORDER = /^Backorder: (?:(\d+) )?expected (\d{4}-\d\d-\d\d)$/;
 export const isoToday = () => new Date().toISOString().slice(0, 10);
 export function stockState(stock, today = isoToday()) {
   const m = BACKORDER.exec(stock || '');
   if (m) return { backorder: true, expected: m[2], past: m[2] < today };
   return { backorder: /^Backorder/.test(stock || ''), expected: null, past: false };
 }
+// availability as the shop words it: only clear statements count, "77 sold" or "not stated" say nothing about stock
+const OUT = /^(DE: backorder|(currently )?(out of stock|not available)|(variant |temporarily )?sold out|not in stock|not actively stocked|re-stocking)/i;
+const IN = /^(>?\d[\d,+]* (pcs in stock|pcs|available)|in stock|in store|available|listed in (stock|the in-stock)|only \d+ left|low stock|DE: in stock)/i;
+export const soldOut = (s) => s.flag === 'out_of_stock' || OUT.test(s.stock || '');
+export const inStock = (s) => !soldOut(s) && IN.test(s.stock || '');
 const dmy = (iso) => { const [y, m, d] = iso.split('-'); return `${d}.${m}.${y}`; };
 /** Localised stock text for the plan page (lang 'cs' | 'en'); `checked` = the source's last check, shown with a stale date. */
 export function stockText(stock, lang, { checked = null, today = isoToday(), date = dmy } = {}) {
@@ -190,12 +195,14 @@ export function stockText(stock, lang, { checked = null, today = isoToday(), dat
     const when = checked ? ` (${lang === 'en' ? 'last checked' : 'ověřeno'} ${date(checked)})` : '';
     return lang === 'en' ? `Backorder: check the date at the shop${when}` : `na objednávku, termín ověřte v obchodě${when}`;
   }
+  const sold = /^(\d+) sold$/.exec(stock || '');   // units sold so far, not availability
+  if (sold) return lang === 'en' ? `not stated (${sold[1]} sold)` : `neuvedeno (${sold[1]} prodáno)`;
   if (lang === 'en') return String(stock);
   return String(stock)
     .replace(BACKORDER, (m, n, d) => `na objednávku, naskladnění ${date(d)}`)
     .replace(/^Available$/, 'skladem').replace(/^Available \(rarely stocked\)$/, 'skladem (zřídka naskladňováno)').replace(/^In store \/ 1–2 days$/, 'na prodejně / 1–2 dny').replace(/^>(\d+) pcs$/, '>$1 ks')
-    .replace(/^Not shown$/, 'neuvedeno').replace(/ sold$/, ' prodáno')
-    .replace(/^Backorder$/, 'na objednávku').replace(/^In stock \((\d+) pcs\)$/, 'skladem ($1 ks)').replace(/^In stock$/, 'skladem').replace(/^Out of stock$/, 'vyprodáno');
+    .replace(/^Not shown$/, 'neuvedeno').replace(/^unverified$/, 'neověřeno')
+    .replace(/^Backorder$/, 'na objednávku').replace(/^In stock \((\d+) pcs\)$/, 'skladem ($1 ks)').replace(/^In stock( \(page\))?$/, 'skladem').replace(/^Out of stock$/, 'vyprodáno');
 }
 
 export const CONFIGS = ['pair_74v', 'pair', 'follower_74v', 'follower_12v'];   // SO-101 (first = default); every data file lists its own in data.configs
@@ -286,20 +293,25 @@ export function buildPlan(data, opts = {}) {
   for (const l of [...cfg.lines, ...optLines]) {
     const c = comps[l.component];
     const want = swaps[l.component];
-    const swap = want && want !== l.source ? c.sources.find((x) => x.id === want && x.recommend && x.price != null && x.kind !== 'reference') : null;
+    const swap = want && want !== l.source ? c.sources.find((x) => x.id === want && x.recommend && x.price != null && !soldOut(x) && x.kind !== 'reference') : null;
     const s = swap || c.sources.find((x) => x.id === l.source);
     const sup = data.suppliers[s.supplier];
     const packs = Math.ceil(l.qty / (s.per || 1));
     const unit = toEur(data, s.price, s.currency);
     const subtotal = round2(unit * packs);
     const eta = s.eta_days || sup.eta_days_estimate || [0, 0];
-    if (!oldest || s.checked < oldest) oldest = s.checked;
-    if (!newest || s.checked > newest) newest = s.checked;
+    // lines without a shop (screws that come with the servos) have no price to check
+    if (s.supplier !== 'none') {
+      if (!oldest || s.checked < oldest) oldest = s.checked;
+      if (!newest || s.checked > newest) newest = s.checked;
+    }
     const alternatives = c.sources.filter((x) => x.id !== s.id).map((x) => ({
       id: x.id, supplier: x.supplier, label: x.label, url: x.url, price: x.price, currency: x.currency, per: x.per,
       checked: x.checked, status: x.status, recommend: x.recommend, flag: x.flag || null, stock: x.stock || null,
       stock_date_past: stockState(x.stock, today).past, kind: x.kind || 'offer',
-      selectable: !!(x.recommend && x.price != null && x.flag !== 'out_of_stock' && x.kind !== 'reference'),
+      in_stock: inStock(x),
+      // the plan's own source stays selectable, so a swap can always be undone
+      selectable: !!(x.recommend && x.price != null && (!soldOut(x) || x.id === l.source) && x.kind !== 'reference'),
       flag_reason: x.flag_reason || null, flag_reason_cs: x.flag_reason_cs || null, reviews: pickReviews(x.reviews)
     }));
     const line = {

@@ -24,6 +24,8 @@
   }
   function $(sel) { return document.querySelector(sel); }
   function qs(name) { var m = new RegExp('[?&]' + name + '=([^&]+)').exec(location.search); return m ? decodeURIComponent(m[1]) : null; }
+  /* parts price from the buying plan (r.price in data.js) */
+  function priceHtml(r, ship) { return r.price ? '<span class="parts-price">' + window.PR_PRICE(r, ship) + '</span>' : ''; }
   function status(r) { return r.preparing ? 'Připravujeme' : 'Postavte si'; }
 
   /* contact: shown wherever a slot exists, only once an address is configured */
@@ -168,9 +170,9 @@
      selection; an old shared link /?typ=… goes to the full catalogue with that filter ---------- */
   if (page === 'home' && qs('typ')) location.replace(ROOT + (document.documentElement.lang === 'en' ? 'en/catalogue/' : 'katalog/') + '?typ=' + encodeURIComponent(qs('typ')) + '#katalog');
   if ($('#filters') && $('#cards')) {
-    // 'sim' = has a browser simulation (r.sim, set from the pipeline status by tools/build.mjs); the rest are categories
-    var FILTERS = [['all', 'Vše'], ['sim', 'Se simulací'], ['arm', 'Ruce a dlaně'], ['mobile', 'Mobilní'], ['legged', 'Kráčející'], ['desk', 'Stolní'], ['combat', 'Bojoví roboti'], ['lab', 'Laboratoř']];
-    function inFilter(r, f) { return f === 'all' || (f === 'sim' ? !!r.sim : r.cat === f); }
+    // 'sim' = has a browser simulation (r.sim, set from the pipeline status by tools/build.mjs); 'do400' = parts with shipping up to 400 €; the rest are categories
+    var FILTERS = [['all', 'Vše'], ['sim', 'Se simulací'], ['arm', 'Ruce a dlaně'], ['mobile', 'Mobilní'], ['legged', 'Kráčející'], ['desk', 'Stolní'], ['combat', 'Bojoví roboti'], ['lab', 'Laboratoř'], ['do400', 'Díly do 400 €']];
+    function inFilter(r, f) { return f === 'all' || (f === 'sim' ? !!r.sim : f === 'do400' ? !!r.price && r.price[1] <= 400 : r.cat === f); }
     var filter = qs('typ'); if (!FILTERS.some(function (f) { return f[0] === filter; })) filter = 'all';
     function renderFilters() {
       $('#filters').innerHTML = FILTERS.map(function (f) {
@@ -188,11 +190,11 @@
     function renderCards() {
       markNav();
       var list = R.filter(function (r) { return inFilter(r, filter); });
-      $('#count').textContent = list.length + (list.length === 1 ? ' sada' : list.length < 5 ? ' sady' : ' sad');
+      $('#count').textContent = list.length + (list.length === 1 ? ' projekt' : list.length < 5 ? ' projekty' : ' projektů');
       $('#cards').innerHTML = list.map(function (r) {
         return '<a class="card" href="' + href(r.id) + '">' + tile(r, 'white', '<span class="tag' + (r.preparing ? ' tag-p' : '') + '">' + status(r) + '</span>', false, '(max-width:860px) 50vw, 33vw') +
           '<span class="card-meta"><span class="mono" style="color:var(--ink)">' + no(r) + '</span><span class="mono">' + (r.preparing ? 'Připravujeme' : esc(r.level)) + '</span></span>' +
-          '<span><h3>' + esc(r.name) + '</h3><span class="type">' + esc(r.type) + '</span></span>' +
+          '<span><h3>' + esc(r.name) + '</h3><span class="type">' + esc(r.type) + '</span>' + priceHtml(r) + '</span>' +
           '<span class="spec1">' + r.card.map(function (s) { return esc(s[1]); }).join(' · ') + '</span>' +
           '<p class="desc">' + esc(r.short) + '</p>' +
           '<dl class="dl2">' + r.card.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl>' +
@@ -389,7 +391,7 @@
       set('#color-name', colorObj().name);
       $('#mats').innerHTML = btns(MATS, 'material', 'opt', function (o) { return o[1] + '<span>' + o[2] + '</span>'; });
       var sum = r.type + ' · ' + r.level;
-      set('#summary', sum); set('#sb-sum', sum);
+      set('#summary', sum); set('#sb-sum', window.PR_PRICE(r, true) || sum);
       var items = window.PR_BOX(r, 'kit', pair);
       set('#box-title', window.PR_BOX_TITLE(r, items.length));
       $('#box').innerHTML = items.map(function (it, i) { return '<li><span class="n">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span>' + esc(it[0]) + '</span><span class="q">' + esc(it[1]) + '</span><span class="t">' + it[2] + '</span></li>'; }).join('');
@@ -613,11 +615,12 @@
       vert150: ['Klasický vertikální spinner v kategorii 150 g', 'Běžné díly: BE1806, Malenki Nano, motory N20', 'Jen pro uzavřenou arénu; vyžaduje zkušenost s LiPo a RC'],
       stackchan: ['Nejroztomilejší open-source robot na stůl', 'Programování v JavaScriptu i blocích v prohlížeči', 'Jen dvě serva a pár šroubků — ideální první stavba']
     };
-    // first pick per goal × experience × size; every available kit wins at least once
+    // first pick per goal × experience × size; a small budget never gets a robot whose parts cost over 400 € when the
+    // goal has a cheaper one (checked in tests/quiz.test.mjs)
     var MATRIX = {
-      ai:     { none: 'so101', some: { small: 'so101', mid: 'lekiwi', big: 'lekiwi' }, pro: { small: 'so102', mid: 'lekiwi', big: 'aira' } },
+      ai:     { none: 'so101', some: { small: 'so101', mid: 'lekiwi', big: 'lekiwi' }, pro: { small: 'so101', mid: 'lekiwi', big: 'aira' } },
       school: { none: { small: 'stackchan', mid: 'otto', big: 'otto' }, some: { small: 'otto', mid: 'so101', big: 'so101' }, pro: { small: 'so101', mid: 'spot', big: 'spot' } },
-      walk:   { none: { small: 'otto', mid: 'otto', big: 'spot' }, some: { small: 'spot', mid: 'spot', big: 'duck' }, pro: { small: 'duck', mid: 'duck', big: 'bhl' } },
+      walk:   { none: { small: 'otto', mid: 'otto', big: 'spot' }, some: { small: 'spot', mid: 'spot', big: 'duck' }, pro: { small: 'spot', mid: 'duck', big: 'bhl' } },
       rover:  { none: 'exomy', some: { small: 'exomy', mid: 'exomy', big: 'sawppy' }, pro: { small: 'sawppy', mid: 'sawppy', big: 'osr' } },
       lab:    { none: 'so101', some: { small: 'hand', mid: 'so101', big: 'so102' }, pro: { small: 'hand', mid: 'thor', big: 'parol6' } },
       // the only combat kit on sale; the spinner (vert150, preparing) follows as an alternative
@@ -654,11 +657,11 @@
           '<div class="g" style="margin-top:clamp(24px,5vw,72px);row-gap:24px"><div class="a1 hide-s" style="display:flex;flex-direction:column;gap:12px"><span class="mono">Doporučujeme</span></div>' +
           '<div class="a4" style="display:flex;flex-direction:column;gap:56px"><div class="res">' + tile(b, 'white', '', true) +
           '<div style="display:flex;flex-direction:column;gap:14px"><div class="card-meta mono"><span>' + b.level + '</span><span>' + status(b) + '</span></div><span class="muted" style="font-size:17px">Doporučujeme postavit si</span><h1 class="p-name" style="margin-top:-6px" tabindex="-1" id="q-h">' + esc(b.name) + '</h1>' +
-          '<ul class="reasons">' + REASONS[b.id].map(function (t) { return '<li><span>' + t + '</span></li>'; }).join('') + '</ul>' +
-          '<a class="btn btn-act" href="' + href(b.id) + c + (b.preparing ? '#predobjednavka">Dejte mi vědět' : '#obsah">Co budete potřebovat') + ' <span aria-hidden="true">→</span></a>' +
+          '<ul class="reasons">' + REASONS[b.id].map(function (t) { return '<li><span>' + t + '</span></li>'; }).join('') + '</ul>' + priceHtml(b, true) +
+          '<a class="btn btn-act" href="' + (b.preparing || !b.price ? href(b.id) + c + '#predobjednavka">Dejte mi vědět' : ROOT + (document.documentElement.lang === 'en' ? 'en/' : '') + 'plan/' + b.id + '/">Plán nákupu dílů') + ' <span aria-hidden="true">→</span></a>' +
           '<a class="btn btn-o" href="' + href(b.id) + c + '">Detail projektu <span aria-hidden="true">→</span></a></div></div>' +
           '<div><div class="mono" style="border-top:1px solid var(--ink);padding-top:12px;margin-bottom:16px">Také by vás mohlo bavit</div><div class="alts">' +
-          res.slice(1).map(function (id) { var x = byId[id]; return '<a href="' + href(x.id) + cfg(x, ans) + '">' + tile(x, 'white') + '<span><b style="font-size:21px;font-weight:500;letter-spacing:-.03em;display:block">' + esc(x.name) + '</b><span class="muted" style="font-size:15px">' + (x.preparing ? 'Připravujeme' : x.level) + ' · ' + esc(x.type) + '</span></span></a>'; }).join('') +
+          res.slice(1).map(function (id) { var x = byId[id]; return '<a href="' + href(x.id) + cfg(x, ans) + '">' + tile(x, 'white') + '<span><b style="font-size:21px;font-weight:500;letter-spacing:-.03em;display:block">' + esc(x.name) + '</b><span class="muted" style="font-size:15px">' + (x.preparing ? 'Připravujeme' : x.level) + ' · ' + esc(x.type) + '</span>' + priceHtml(x) + '</span></a>'; }).join('') +
           '</div></div>' + '<button type="button" id="restart" class="linkbtn" style="align-self:flex-start">Začít kvíz znovu</button></div></div>';
         $('#q-h').focus();
       }

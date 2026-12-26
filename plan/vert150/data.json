@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "vert150",
-  "generated": "2026-12-21",
+  "generated": "2026-12-24",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
   "oss_vat_uplift": 0.017,
@@ -584,15 +584,15 @@
      "supplier": "fls",
      "label": "FLS Battlebots",
      "url": "https://www.flsbattlebots.cz/en/obchod/components/controls/malenki-nano",
-     "price": 30.86,
-     "currency": "EUR",
+     "price": 749,
+     "currency": "CZK",
      "per": 1,
-     "stock": "In stock (8 pcs)",
+     "stock": "In stock",
      "eta_days": [
       2,
       4
      ],
-     "checked": "2026-10-30",
+     "checked": "2026-12-21",
      "status": "verified",
      "recommend": true,
      "reviews": {
@@ -624,15 +624,15 @@
      "supplier": "fls",
      "label": "FLS Battlebots",
      "url": "https://www.flsbattlebots.cz/en/obchod/components/engines/n20-dc-motor-with-6-v-gearbox",
-     "price": 4.16,
-     "currency": "EUR",
+     "price": 99,
+     "currency": "CZK",
      "per": 1,
-     "stock": "In stock (1 pcs)",
+     "stock": "In stock",
      "eta_days": [
       2,
       4
      ],
-     "checked": "2026-12-15",
+     "checked": "2026-12-21",
      "status": "verified",
      "recommend": true,
      "note": "Select the rpm (1000, 600, 500, 300 or 200): the same for both motors. Stock was 1 pc on the checked date: ask the shop or buy the second elsewhere.",
@@ -654,15 +654,15 @@
      "supplier": "fls",
      "label": "FLS Battlebots",
      "url": "https://www.flsbattlebots.cz/en/obchod/components/wheels/rubber-wheel-for-n10-n20-engines-2pcs",
-     "price": 1.03,
-     "currency": "EUR",
+     "price": 25,
+     "currency": "CZK",
      "per": 2,
-     "stock": "In stock (44 pcs)",
+     "stock": "In stock",
      "eta_days": [
       2,
       4
      ],
-     "checked": "2026-10-30",
+     "checked": "2026-12-21",
      "status": "verified",
      "recommend": true,
      "flag": "check_label",
@@ -700,15 +700,15 @@
      "supplier": "fls",
      "label": "FLS Battlebots",
      "url": "https://www.flsbattlebots.cz/en/obchod/components/engines/brushless-motor-1806-2400kv-cw",
-     "price": 10.47,
-     "currency": "EUR",
+     "price": 249,
+     "currency": "CZK",
      "per": 1,
      "stock": "In stock",
      "eta_days": [
       2,
       4
      ],
-     "checked": "2026-12-18",
+     "checked": "2026-12-21",
      "status": "verified",
      "recommend": true,
      "note": "Choose the CW or CCW shaft thread to match the weapon nut.",
@@ -737,15 +737,15 @@
      "supplier": "fls",
      "label": "FLS Battlebots",
      "url": "https://www.flsbattlebots.cz/en/obchod/components/speed-controllers/speed-controller-for-ac-motors-20a",
-     "price": 8.37,
-     "currency": "EUR",
+     "price": 199,
+     "currency": "CZK",
      "per": 1,
-     "stock": "In stock (4 pcs)",
+     "stock": "In stock",
      "eta_days": [
       2,
       4
      ],
-     "checked": "2026-12-18",
+     "checked": "2026-12-21",
      "status": "verified",
      "recommend": true
     }
@@ -765,15 +765,15 @@
      "supplier": "fls",
      "label": "FLS Battlebots",
      "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/slide-switch-ss12d10",
-     "price": 0.49,
-     "currency": "EUR",
+     "price": 14,
+     "currency": "CZK",
      "per": 1,
-     "stock": "In stock (6 pcs)",
+     "stock": "In stock",
      "eta_days": [
       2,
       4
      ],
-     "checked": "2026-10-30",
+     "checked": "2026-12-21",
      "status": "verified",
      "recommend": true,
      "reviews": {
@@ -800,15 +800,15 @@
      "supplier": "fls",
      "label": "FLS Battlebots",
      "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/jst-syp-connector-female",
-     "price": 0.21,
-     "currency": "EUR",
+     "price": 9,
+     "currency": "CZK",
      "per": 1,
-     "stock": "",
+     "stock": "In stock",
      "eta_days": [
       2,
       4
      ],
-     "checked": "2026-10-30",
+     "checked": "2026-12-21",
      "status": "verified",
      "recommend": true
     }
@@ -828,15 +828,15 @@
      "supplier": "fls",
      "label": "FLS Battlebots",
      "url": "https://www.flsbattlebots.cz/en/obchod/components/cables-connectors-switches/jst-syp-connector-male",
-     "price": 0.21,
-     "currency": "EUR",
+     "price": 9,
+     "currency": "CZK",
      "per": 1,
-     "stock": "In stock (90 pcs)",
+     "stock": "In stock",
      "eta_days": [
       2,
       4
      ],
-     "checked": "2026-10-30",
+     "checked": "2026-12-21",
      "status": "verified",
      "recommend": true,
      "reviews": {
@@ -928,12 +928,12 @@
      "price": 259,
      "currency": "CZK",
      "per": 1,
-     "stock": "In stock (9 pcs)",
+     "stock": "In stock (8 pcs)",
      "eta_days": [
       2,
       5
      ],
-     "checked": "2026-11-07",
+     "checked": "2026-12-24",
      "status": "verified",
      "recommend": true,
      "note": "The title says 35C, the parameters 25C; either is plenty for 4× N10.",

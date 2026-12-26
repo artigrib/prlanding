@@ -18,17 +18,17 @@
    "price": 143.52,
    "currency": "EUR",
    "per": 1,
-   "stock": "36 available",
+   "stock": "In stock (15 pcs)",
    "eta_days": [
     2,
     6
    ],
    "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
-   "checked": "2026-10-26",
+   "checked": "2026-12-24",
    "status": "verified",
    "recommend": true,
-   "note": "Stored copy of the page dated 2026-10-26.",
-   "note_cs": "Uložená kopie stránky z 26. 10. 2026."
+   "note": null,
+   "note_cs": null
   }
  ]
 }
