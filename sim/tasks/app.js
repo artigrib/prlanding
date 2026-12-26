@@ -55,6 +55,15 @@ const text = { 'loader-t': S.loading, 'bar-t': L.title, 'robot-h': L.title, 'kit
   'joints-h': S.joints, 'b-home': S.home, 'b-view': S.view, 'b-next-t': L.next, 'model-a': L.model, level: S.level.S3 };
 for (const [k, v] of Object.entries(text)) $(k).textContent = v;
 
+/** White tick on a dark disc. */
+function tickImage() {
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 128;
+  x.fillStyle = '#0E0E0E'; x.beginPath(); x.arc(64, 64, 60, 0, 2 * Math.PI); x.fill();
+  x.strokeStyle = '#fff'; x.lineWidth = 14; x.lineCap = x.lineJoin = 'round';
+  x.beginPath(); x.moveTo(36, 66); x.lineTo(56, 86); x.lineTo(92, 44); x.stroke();
+  return c;
+}
+
 function fail(msg, err) {
   api.error = msg + (err ? ': ' + err.message : '');
   $('loader').hidden = true;
@@ -151,11 +160,15 @@ async function start() {
   const matNext = new T.MeshStandardMaterial({ color: 0xE8461E, transparent: true, opacity: 0.18, roughness: 0.6 });
   const matDone = new T.MeshStandardMaterial({ color: 0x2E8B57, transparent: true, opacity: 0.45, roughness: 0.6 });
   const tipMat = new T.MeshStandardMaterial({ color: 0x0E0E0E, roughness: 0.5 });
-  let marks = [], tips = [];
+  // a tick over every target already reached: green against orange alone is hard to tell apart with red-green colour blindness
+  const tickTex = new T.CanvasTexture(tickImage());
+  const tickBall = new T.SpriteMaterial({ map: tickTex, depthTest: false, transparent: true });     // faces the camera, inside the ball
+  const tickFlat = new T.MeshBasicMaterial({ map: tickTex, transparent: true });                    // lies on the floor, the robot stands on it
+  let marks = [], ticks = [], tips = [];
   const guide = new Guide(sim);
   const eye = meta.tasks.aim && meta.tasks.aim.focus ? new Eyepiece($('c').parentElement, L.eye) : null;
   function buildMarkers() {
-    markers.clear(); marks = []; tips = [];
+    markers.clear(); marks = []; ticks = []; tips = [];
     for (const t of mission.targets) {
       if (t.shape === 'none') continue;
       let geo;
@@ -164,6 +177,11 @@ async function start() {
       else geo = new T.TorusGeometry(t.r, Math.max(0.012, t.r * 0.12), 10, 48);
       const mesh = new T.Mesh(geo, matNext); mesh.position.set(t.pos[0], t.pos[1], t.shape === 'ball' ? t.pos[2] : 0.002);
       markers.add(mesh); marks.push(mesh);
+      const tick = t.shape === 'ball' ? new T.Sprite(tickBall) : new T.Mesh(new T.PlaneGeometry(1, 1), tickFlat);
+      tick.position.copy(mesh.position); if (t.shape !== 'ball') { tick.position.z += 0.003; tick.rotation.z = -Math.PI / 2; }
+      tick.renderOrder = 8; tick.visible = false;
+      tick.scale.setScalar(Math.max(1.4 * t.r, 0.08 * sim.view.bounds.radius));
+      markers.add(tick); ticks.push(tick);
     }
     if (mission.kind !== 'drive') for (let i = 0; i < mission.tipsNow().length; i++) { const s = new T.Mesh(new T.SphereGeometry(mission.kind === 'aim' ? 0.45 * mission.targets[0].r : 0.006, 12, 8), tipMat); markers.add(s); tips.push(s); }
     guide.reset(mission);
@@ -172,6 +190,7 @@ async function start() {
   function paintMarkers(time) {
     marks.forEach((mesh, i) => {
       mesh.material = i < mission.k ? matDone : i === mission.k ? matOn : matNext;
+      ticks[i].visible = i < mission.k;
       const pulse = i === mission.k && !mission.done ? 1 + 0.08 * Math.sin(time * 5) : 1;
       if (mission.targets[i].shape === 'ball') mesh.scale.setScalar(pulse);
     });

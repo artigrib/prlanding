@@ -1,7 +1,7 @@
 /* /sim/robot/ — generic page of the shared engine (sim/core). Tokens as in /assets/site.css. */
 :root{
   --ink:#0E0E0E; --ink-2:#3A3A36; --mute:#5E5E59; --line:#DADAD5; --paper:#FFFFFF; --sand:#F4F4F1;
-  --accent:#E8461E; --accent-d:#D23C15; --accent-text:#B33A16;
+  --accent:#E8461E; --act:#F4633A; --act-h:#FF7A52; --accent-text:#B33A16;
   --sans:'Inter Tight','Helvetica Neue',Arial,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
   --pad:clamp(16px,2.4vw,32px); --bh:64px; --pw:360px;
 }
@@ -29,8 +29,8 @@ button{font-family:inherit}
 .btn{border-radius:10px}
 .btn-o{background:#fff;color:var(--ink)}.btn-o:hover{background:var(--sand)}
 .btn-o[aria-pressed=true]{background:var(--ink);color:#fff}
-.btn-act{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}
-.btn-act:hover{background:var(--accent-d);border-color:var(--accent-d);color:var(--ink)}
+.btn-act{background:var(--act);border-color:var(--act);color:var(--ink);font-weight:600}
+.btn-act:hover{background:var(--act-h);border-color:var(--act-h);color:var(--ink)}
 .sim{display:grid;grid-template-columns:1fr var(--pw);height:calc(100% - var(--bh))}
 .stage{position:relative;background:linear-gradient(#fff,#f1f1ee);min-height:0}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}

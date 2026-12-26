@@ -35,7 +35,7 @@ const S = {
     noteLevel: { verify: 'Ověřte', changed: 'Změna', info: 'Info' }, docs: 'dokumentace, ne obchod', guideExt: 'návod projektu',
     found2: 'V textu nalezeno', problems: 'Problém',
     backorderNote: (d) => `Na objednávku${d ? ` do ${d}` : ''}. Nechcete čekat? V „Další zdroje“ můžete zvolit jiný zdroj.`,
-    useSrc: 'Použít tento zdroj', useDefault: 'Zpět na doporučený zdroj', swapped: 'Zvolili jste jiný než doporučený zdroj.',
+    useSrc: 'Použít tento zdroj', useDefault: 'Zpět na doporučený zdroj', swapped: 'Zvolili jste jiný než doporučený zdroj.', sameTotal: (n) => `Do košíku celkem ${n} ks, díl je v seznamu dvakrát.`,
     altsH: 'Hotové sady a díly místo jednotlivých položek', landedEst: 'S dopravou a dovozem (odhad)', landedEu: 'S dopravou (odhad)', stillNeeded: 'Ještě budete potřebovat',
     contents: 'Obsah sady podle', from: 'cena',
     sc: { h: 'Šrouby na ruku', part: 'Kloub', total: 'Celkem', follower: 'Follower', leader: 'Leader', pair: 'Pro celý plán', src: 'Zdroj' },
@@ -79,7 +79,7 @@ const S = {
     noteLevel: { verify: 'Verify', changed: 'Changed', info: 'Info' }, docs: 'documentation, not a shop', guideExt: 'project guide',
     found2: 'Found in the text', problems: 'Problem',
     backorderNote: (d) => `On backorder${d ? ` until ${d}` : ''}. Don’t want to wait? Pick another source under “Other sources”.`,
-    useSrc: 'Use this source', useDefault: 'Back to the recommended source', swapped: 'You picked a source other than the recommended one.',
+    useSrc: 'Use this source', useDefault: 'Back to the recommended source', swapped: 'You picked a source other than the recommended one.', sameTotal: (n) => `Put ${n} pcs in the basket in total, the part is listed twice.`,
     altsH: 'Ready-made kits and parts instead of single lines', landedEst: 'Landed incl. import (estimate)', landedEu: 'Landed (estimate)', stillNeeded: 'You will still need',
     contents: 'Kit contents per', from: 'price',
     sc: { h: 'Screws per arm', part: 'Joint', total: 'Total', follower: 'Follower', leader: 'Leader', pair: 'For the whole plan', src: 'Source' },
@@ -236,7 +236,7 @@ const lineMore = (l) => {
   const t = (l.print_hours ? `<small>${S.printNote}: ${rng(l.print_hours)} ${S.h} (${S.est})</small>` : '') + (l.note_cs ? `<small>${esc(pick(l, 'note'))}</small>` : '');
   return t ? `<details class="pl-more"><summary>${S.more}</summary>${t}</details>` : '';
 };
-function line(l, gi) {
+function line(l, gi, total) {
   const k = `${current.robot}|${l.component}|${l.source}`;
   const id = `ord-${gi}-${l.component.replace(/[^a-z0-9]/gi, '-')}`;
   const price = l.range_eur ? `${rngE(l.range_eur)} <span class="muted">(${S.est})</span>`
@@ -248,7 +248,7 @@ function line(l, gi) {
   const bo = backorder(l.stock);
   return `<li class="plan-line" id="pl-${esc(l.component.replace(/[^a-z0-9]/gi, '-'))}">
 <span class="pl-chk"><input type="checkbox" id="${id}" data-k="${esc(k)}"${state.ordered[k] ? ' checked' : ''}><label for="${id}">${S.ordered}</label></span>
-<span class="pl-name"><b>${esc(pick(l, 'name'))}</b>${roleOf(l) ? `<span class="pl-role" data-testid="plan-role">${esc(roleOf(l))}</span>` : ''}${l.stock ? `<small>${S.backorder}: ${esc(stock(l.stock, l.checked))}</small>` : ''}${bo != null && l.alternatives.some((a) => a.selectable) ? `<span class="plan-flag" data-testid="plan-backorder">${esc(S.backorderNote(bo))}</span>` : ''}${l.swapped ? `<small data-testid="plan-swapped">${S.swapped}</small>` : ''}${l.flag ? `<span class="${flagCls(l)}">${esc(L === 'cs' ? l.flag_reason_cs : l.flag_reason)}</span>` : ''}${lineMore(l)}${reviews(l.reviews)}</span>
+<span class="pl-name"><b>${esc(pick(l, 'name'))}</b>${roleOf(l) ? `<span class="pl-role" data-testid="plan-role">${esc(roleOf(l))}</span>` : ''}${l.stock ? `<small>${S.backorder}: ${esc(stock(l.stock, l.checked))}</small>` : ''}${bo != null && l.alternatives.some((a) => a.selectable && a.in_stock) ? `<span class="plan-flag" data-testid="plan-backorder">${esc(S.backorderNote(bo))}</span>` : ''}${total > l.qty ? `<small data-testid="plan-same">${S.sameTotal(total)}</small>` : ''}${l.swapped ? `<small data-testid="plan-swapped">${S.swapped}</small>` : ''}${l.flag ? `<span class="${flagCls(l)}">${esc(L === 'cs' ? l.flag_reason_cs : l.flag_reason)}</span>` : ''}${lineMore(l)}${reviews(l.reviews)}</span>
 <span class="pl-qty">${qty}</span>
 <span class="pl-price">${price}</span>
 <span class="pl-src">${badge(l.status, l.checked)} <a href="${esc(l.url)}" rel="noopener">${l.source === 'filament' ? S.printed_by_you : S.open}<span class="sr-only"> (${esc(pick(l, 'name'))})</span></a></span>
@@ -257,6 +257,8 @@ ${alts}</li>`;
 
 function renderGroups(p) {
   const groups = p.groups.filter((g) => g.supplier !== 'none');
+  // the same part for two arms is two lines but one item in the shop's basket
+  const total = (g, l) => g.lines.reduce((n, x) => n + (x.component === l.component && x.source === l.source ? x.qty : 0), 0);
   $('plan-groups').innerHTML = groups.map((g, gi) => `<section class="plan-grp" aria-labelledby="g-${gi}">
 <header><h3 id="g-${gi}">${esc(pick(g, 'name'))}${g.country && g.country !== '—' && !String(pick(g, 'name')).endsWith(' ' + g.country) ? ` <span class="muted">${esc(g.country)}</span>` : ''}</h3>
 <dl class="pg-meta"><div><dt>${S.subtotal}</dt><dd>${rngE(g.goods_eur.map((x) => Math.round(x * 100) / 100))}</dd></div>
@@ -266,7 +268,7 @@ ${g.eta_days[1] ? `<div><dt>${S.eta}</dt><dd>${rng(g.eta_days)} ${S.days}</dd></
 ${S.vat[g.vat] ? `<p class="pg-vat">${esc(S.vat[g.vat])}</p>` : ''}
 ${g.services ? `<p class="pg-vat">${S.service}: ${g.services.map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a>`).join(' · ')}</p>` : ''}
 </header>
-<ul class="plan-lines">${g.lines.map((l) => line(l, gi)).join('')}</ul></section>`).join('');
+<ul class="plan-lines">${g.lines.map((l) => line(l, gi, total(g, l))).join('')}</ul></section>`).join('');
   const alts = p.alternatives || (p.alternative ? [p.alternative] : []);
   $('plan-alt').innerHTML = alts.length ? `<h3>${S.altsH}</h3>` + alts.map((a) => `<aside class="plan-altbox" data-testid="plan-alt"><b>${esc(pick(a, 'name'))}</b><p>${esc(pick(a, 'note'))}</p>
 <p>${S.from} ${money(a.price, a.currency)}${a.currency !== 'EUR' ? ` (≈ ${eur(a.price_eur)})` : ''} ${badge(a.status, a.checked)}${a.stock ? ` · ${S.backorder}: ${esc(stock(a.stock, a.checked))}` : ''} · <a href="${esc(a.url)}" rel="noopener">${esc(a.label)}</a></p>
@@ -370,6 +372,7 @@ function updateNext(p) {
 // data-driven boxes: "verify / changed" notes and the safety block, each with dated sources
 const srcList = (n) => n.sources && n.sources.length ? `<span class="plan-src">${S.srcs}: ${n.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener">${esc(pick(x, 'label'))}</a>${x.kind === 'docs' ? ` <span class="muted">(${S.docs})</span>` : ''} (${S.checkedOn} ${date(x.checked)})`).join(' · ')}</span>` : '';
 function renderNotes(p) {
+  if ($('notes-n')) $('notes-n').textContent = p.notes.length;
   if ($('plan-notes')) $('plan-notes').innerHTML = p.notes.map((n) => `<div class="plan-note plan-note-${esc(n.level || 'info')}" role="note" data-note="${esc(n.id)}"><b><span class="pb pb-${n.level === 'verify' ? 'unverified' : 'verified'}">${esc(S.noteLevel[n.level || 'info'])}</span> ${esc(pick(n, 'title'))}</b><p>${esc(pick(n, 'text'))}</p>${srcList(n)}</div>`).join('');
   if ($('plan-safety')) $('plan-safety').innerHTML = p.safety.map((n) => `<li data-safety="${esc(n.id)}"><b>${esc(pick(n, 'title'))}${n.level === 'verify' ? ` <span class="pb pb-unverified">${esc(S.noteLevel.verify)}</span>` : ''}</b> ${esc(pick(n, 'text'))}${srcList(n) ? '<br>' + srcList(n) : ''}</li>`).join('');
 }

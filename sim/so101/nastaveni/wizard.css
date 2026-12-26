@@ -24,7 +24,7 @@ body.wiz{--pw:min(480px,42vw)}
 .card .btn{align-self:stretch}
 .card.now{border-color:var(--ink);box-shadow:4px 4px 0 var(--accent)}
 .card-real{border-color:var(--ink)}
-.badge{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:var(--ink);padding:2px 7px}
+.badge{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;background:var(--act);color:var(--ink);padding:2px 7px}
 .warn{font-size:14px;background:#FFF1EC;border-left:3px solid var(--accent);padding:10px 12px;color:var(--ink)}
 .note{font-size:14px;color:var(--ink-2)}
 .variant{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -106,8 +106,8 @@ body:not(.m-real) .realonly{display:none!important}
 body.m-real .virt{display:none!important}
 
 /* stage overlays */
-.stop{position:absolute;right:16px;top:16px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:132px;min-height:64px;padding:8px 16px;background:var(--accent);border:2px solid var(--ink);color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink);font-family:var(--sans)}
-.stop:hover{background:var(--accent-d)}
+.stop{position:absolute;right:16px;top:16px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:132px;min-height:64px;padding:8px 16px;background:var(--act);border:2px solid var(--ink);color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink);font-family:var(--sans)}
+.stop:hover{background:var(--act-h)}
 .stop:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 .stop-k{font-size:24px;font-weight:700;letter-spacing:.04em;line-height:1.1}
 .stop-t{font-family:var(--mono);font-size:11px}

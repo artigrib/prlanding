@@ -1,6 +1,7 @@
 // Playwright smoke test. Usage: node tests/smoke.mjs  (needs a server on BASE, default http://127.0.0.1:8123)
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import { buildPlan } from '../assets/plan/plan-core.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
@@ -218,7 +219,10 @@ await check('plan so101: totals, variant guard, checker, local state', '/plan/so
   await p.check('input[name=robot][value=follower]'); await p.check('input[name=fv][value="12v"]');
   if (await total() !== '206–224 €') throw new Error('follower total ' + await total());
   if (!(await p.locator('#plan-cfgnote').isVisible()) || !/lerobot-replay/.test(await p.locator('#plan-cfgnote').innerText())) throw new Error('follower-only note');
-  if (!(await p.locator('[data-testid=plan-backorder]').count())) throw new Error('backorder note on the bus board line');
+  // "pick another source" only where one of the other sources is known to be in stock (plan-core inStock)
+  for (const l of await p.locator('.plan-line:has([data-testid=plan-backorder])').all())
+    if (!/skladem|na prodejně|\d ks/.test(await l.locator('.plan-alts').textContent())) throw new Error('backorder tip without a source in stock');
+  if (/vyprodáno[^<]*<\/span>(?:(?!<li)[\s\S])*data-swap/.test(await p.locator('#plan-groups').innerHTML())) throw new Error('sold-out source offered');
   if (!/^\d\d\.\d\d\.20\d\d$/.test(await p.locator('#stamp-date').innerText())) throw new Error('price stamp date');
   if (!/Než objednáte serva: zkontrolujte variantu/.test((await p.locator('.plan-warn h2').innerText()).replace(/\s+/g, ' '))) throw new Error('variant warning');
   await p.check('input[name=robot][value=pair]');
@@ -276,12 +280,14 @@ for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
     if ((await p.evaluate(() => document.documentElement.scrollWidth)) > vp.width) throw new Error('horizontal scroll');
   });
 }
+// SVRN prices are read from the shops every week: the page must show the total of the live data, not a pinned number
+const svrnTotal = (robot, module = 'flipper') => buildPlan(JSON.parse(fs.readFileSync('plan/svrn/data.json', 'utf8')), { robot, module, print: 'self' }).totals.landed_eur.join('–') + ' €';
 await check('plan svrn: totals, module, part check, safety, notes, local state', '/plan/svrn/', async p => {
   const offsite = [];
   p.on('request', r => { const u = new URL(r.url()); if (u.origin !== new URL(BASE).origin && !IGNORE.test(r.url())) offsite.push(r.url()); });
   await p.waitForSelector('#plan[data-ready="1"]');
   const total = async () => (await p.locator('[data-testid=plan-total-eur]').innerText()).trim();
-  if (await total() !== '103–106 €') throw new Error('robot-only total ' + await total());
+  if (await total() !== svrnTotal('robot_only')) throw new Error('robot-only total ' + await total());
   if (!/^\d\d\.\d\d\.20\d\d$/.test(await p.locator('#stamp-date').innerText())) throw new Error('price stamp date');
   if (!/není\sto\shračka/.test(await p.locator('#safety-h').textContent())) throw new Error('not-a-toy heading');
   if ((await p.locator('#plan-safety li').count()) !== 6) throw new Error('safety items');
@@ -292,10 +298,10 @@ await check('plan svrn: totals, module, part check, safety, notes, local state',
   // every SVRN listing had 0 reviews when checked: no empty "no reviews yet" lines
   if (/zatím žádné recenze/.test(await p.locator('#plan-groups').innerText())) throw new Error('empty review lines shown');
   await p.check('input[name=module][value=wedge]');
-  if (await total() !== '92–95 €') throw new Error('wedge total ' + await total());
+  if (await total() !== svrnTotal('robot_only', 'wedge')) throw new Error('wedge total ' + await total());
   if (await p.locator('#plan-notes [data-note=servo_bec]').count()) throw new Error('servo note shown for the wedge');
   await p.check('input[name=robot][value=starter]'); await p.check('input[name=module][value=flipper]');
-  if (await total() !== '241–248 €') throw new Error('starter total ' + await total());
+  if (await total() !== svrnTotal('starter')) throw new Error('starter total ' + await total());
   if ((await p.locator('#plan-arrivals a[href*="printables.com/model/1272536"]').count()) < 4) throw new Error('arrivals → original guide');
   if (!/printables\.com/.test(await p.locator('[data-testid=plan-guide-link]').evaluate(a => a.href))) throw new Error('guide link');
   await p.selectOption('#chk-exp', 'esc');

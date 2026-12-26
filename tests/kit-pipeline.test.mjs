@@ -5,7 +5,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { computeStatus } from '../tools/pipeline.mjs';
+import { computeStatus, SMALL_PARTS } from '../tools/pipeline.mjs';
+import { buildPlan } from '../assets/plan/plan-core.mjs';
 
 const ROOT = new URL('../', import.meta.url).pathname;
 const read = f => fs.readFileSync(ROOT + f, 'utf8');
@@ -35,11 +36,12 @@ test('every catalogue robot has the block on both kit pages, matching the comput
       // purchase plan in the page's language, with a price
       assert.match(b, new RegExp(`href="[./]*${L === 'en' ? 'en/' : ''}plan/${st.id}/" data-pipe="plan"`), `${page}: plan link`);
       assert.match(b, L === 'en' ? /<b>(≈\u00a0)?€[\d,]+(–[\d,]+)?<\/b>/ : /<b>(≈\u00a0)?[\d\u00a0 ]+(–[\d\u00a0 ]+)?\u00a0€<\/b>/, `${page}: plan price`);
-      // freshness: the oldest source check from the status (the browser adds the age)
+      // freshness: the oldest price the default plan uses, the date the plan page shows (the browser adds the age)
+      const { oldest } = buildPlan(JSON.parse(read(`plan/${st.id}/data.json`))).checked;
       const c = st.component_map;
       assert.ok(c && c.oldest_checked, st.id + ': component map with check dates');
-      assert.match(b, new RegExp(`data-checked="${c.oldest_checked}"`), `${page}: oldest check`);
-      if (L === 'cs') assert.ok(b.includes(`<time datetime="${c.oldest_checked}">${czDay(c.oldest_checked)}</time>`), `${page}: date`);
+      assert.match(b, new RegExp(`data-checked="${oldest}"`), `${page}: oldest check`);
+      if (L === 'cs') assert.ok(b.includes(`<time datetime="${oldest}">${czDay(oldest)}</time>`), `${page}: date`);
       assert.ok(b.includes(L === 'en' ? `${c.verified_rows} of ${c.buyable_rows} items` : `${c.verified_rows} z ${c.buyable_rows} položek`), `${page}: verified rows`);
       if (L === 'en') assert.doesNotMatch(b, /[ěřůčšžťďň]/i, `${page}: Czech text in the English block`);
     }
@@ -71,4 +73,18 @@ test('every simulation level has a cs and an en description', () => {
     assert.ok(W.PR_SIM_LEVELS[k] && W.PR_SIM_LEVELS[k].length === 2, 'cs ' + k);
     assert.ok(E.PR_SIM_LEVELS[k] && E.PR_SIM_LEVELS[k].length === 2 && !/[ěřůčšžťďň]/i.test(E.PR_SIM_LEVELS[k].join(' ')), 'en ' + k);
   }
+});
+
+test('"complete plan" robots: simulation at target and every part except screws, wire and tools seen in a shop', () => {
+  const ready = status.robots.filter(st => st.ready);
+  assert.ok(ready.length > 0 && ready.length < 28, 'some robots, not all');
+  for (const st of status.robots) {
+    const r = byId[st.id];
+    if (st.ready) assert.deepEqual([st.component_map.open_rows, st.done], [[], { components: true, plan: true, sim: true }], st.id);
+    assert.equal(!!r.ready, st.ready && !r.preparing, st.id + ': r.ready in data.js');
+    for (const page of [`sada/${st.id}/index.html`, `en/kit/${st.id}/index.html`]) assert.equal(/data-ready/.test(block(read(page))), !!r.ready, page);
+  }
+  // a part that is only an estimate holds the robot back; every exemption names a part that exists
+  assert.equal(status.robots.find(st => st.id === 'lekiwi').ready, false);
+  for (const id of SMALL_PARTS) assert.ok(fs.existsSync(`${ROOT}data/parts/${id}.json`), id);
 });

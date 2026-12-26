@@ -30,6 +30,11 @@ All 28 robots have a sim now. A new robot without one shows S0 with the 3D model
 switches over by itself once its model is merged. While every robot has a sim, the filter button is hidden unless the
 visitor came through the menu item **Simulace** (`?typ=sim`).
 
+## Complete plan
+
+`ready: true` in `assets/data.js` (status `ready`, robots in preparation left out) marks the card, adds the filter
+**Kompletní plán / Complete plan** (`?typ=ready`) and a line in the kit page block. It says nothing about the age of prices.
+
 ## Tests
 
 - `tests/kit-pipeline.test.mjs`: all 28 robots × cs/en have the block and it matches the computed status; `sim` and

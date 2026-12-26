@@ -83,6 +83,12 @@ window.PR_BOX = function (r, tier, pair) {
 window.PR_BOM_CAD = function (r) { return r.bomSource === 'cad'; };
 // 'src': the project's BOM is in docs we could not check; the list was compiled from its source files (OpenSCAD, render scripts).
 window.PR_BOM_SRC = function (r) { return r.bomSource === 'src'; };
+// what the parts cost with shipping (r.price, from the buying plan); '' for a robot without a plan
+window.PR_PRICE = function (r, ship) {
+  if (!r.price) return '';
+  var n = r.price.map(function (x) { return String(x).replace(/\B(?=(\d{3})+$)/g, '\u00a0'); });
+  return 'Díly ' + (n[0] === n[1] ? n[0] : n[0] + '–' + n[1]) + '\u00a0€' + (ship ? ' s dopravou' : '');
+};
 window.PR_BOX_TITLE = function (r, n) { return (window.PR_BOM_CAD(r) ? 'Sestaveno z CAD a dokumentace projektu · ' : window.PR_BOM_SRC(r) ? 'Sestaveno ze zdrojových souborů projektu · ' : 'Podle kusovníku projektu · ') + n + ' položek'; };
 window.PR_BOX_NOTE = function (r) { if (window.PR_BOM_CAD(r)) return 'Projekt kusovník nezveřejňuje; seznam jsme sestavili z CAD sestavy a dokumentace projektu' + (r.bomDocs ? ' (' + r.bomDocs + ')' : '') + '. Počty ověřte v CAD.'; if (window.PR_BOM_SRC(r)) return 'Seznam jsme sestavili z OpenSCAD zdrojů a renderovacích skriptů projektu' + (r.bomDocs ? ' (' + r.bomDocs + ')' : '') + ', ne z jeho kusovníku. Úplný seznam a počty ověřte v návodu projektu.'; return r.id === 'so101' ? 'Počty dle kusovníku projektu SO-ARM100 (follower 7,4 V, zdroj 5 V). Follower s 12V servy: 6× C018 a zdroj 12 V / 5 A.' : 'Položky dle kusovníku projektu; přesné počty a varianty ověřte v jeho dokumentaci.'; };
 // FAQ of a kit page (app.js renders it, tools/build.mjs pre-renders it and adds it as FAQPage structured data).
