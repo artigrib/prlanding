@@ -76,25 +76,33 @@
     "checked": "2026-12-18"
    }
   },
-  "botland_cz": {
-   "name": "Botland CZ",
-   "country": "PL (CZ shop)",
-   "url": "https://botland.cz/",
+  "laskakit": {
+   "name": "LaskaKit",
+   "country": "CZ",
+   "url": "https://www.laskakit.cz/",
    "vat": "cz",
    "shipping_eur": [
-    3.1,
-    6.7
+    0,
+    4.8
    ],
    "shipping_status": "verified",
-   "shipping_note": "From 75 CZK (Balík Do balíkovny, 2–4 days) to 162 CZK (cash on delivery); free from 2 000 CZK. Prices in CZK with Czech VAT; sells to private customers.",
-   "shipping_note_cs": "Od 75 Kč (Balík Do balíkovny, 2–4 dny) do 162 Kč (dobírka); od 2 000 Kč zdarma. Ceny v Kč s českou DPH; prodává i soukromým zákazníkům.",
+   "shipping_note": "Published CZ rates: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD to the door 103–115 Kč; pickup points free from 1,000 Kč, door delivery free from 2,000 Kč. Order by 11:00 on a working day for same-day dispatch from Rychnov nad Kněžnou.",
+   "shipping_note_cs": "Zveřejněné sazby v ČR: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD na adresu 103–115 Kč; na výdejní místo zdarma od 1 000 Kč, na adresu zdarma od 2 000 Kč. Objednávky do 11:00 v pracovní den odcházejí z Rychnova nad Kněžnou týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "transit_days": [
+    1,
+    2
+   ],
    "shipping_source": {
-    "url": "https://botland.cz/20531-m5stack-core-basic-v27-vyvojovy-modul-esp32-5904422381547.html",
+    "url": "https://www.laskakit.cz/en/shipping-and-payment/",
     "checked": "2026-12-18"
    },
    "eta_days_estimate": [
-    2,
-    6
+    1,
+    3
    ]
   },
   "rs_cz": {
@@ -137,29 +145,38 @@
    ],
    "shipping_status": "estimate"
   },
-  "rpishop": {
-   "name": "RPishop.cz",
+  "berrybase": {
+   "name": "BerryBase",
+   "country": "DE",
+   "url": "https://www.berrybase.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    6,
+    15
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    7
+   ],
+   "shipping_note": "Product pages say 'Prices incl. VAT plus shipping costs', free shipping from 200 €.",
+   "shipping_note_cs": "Stránky produktů uvádějí „ceny vč. DPH plus doprava“, doprava zdarma od 200 €."
+  },
+  "farnell_cz": {
+   "name": "Farnell CZ",
    "country": "CZ",
-   "url": "https://rpishop.cz/",
+   "url": "https://cz.farnell.com/",
    "vat": "cz",
    "shipping_eur": [
-    0,
-    4.1
+    4,
+    12
    ],
-   "shipping_status": "verified",
-   "shipping_note": "Balíkovna 69 Kč, PPL pickup 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD to the door 99 Kč; free from 2,000 Kč. Most carriers deliver in 1–2 business days.",
-   "shipping_note_cs": "Balíkovna 69 Kč, PPL výdejní místo 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD na adresu 99 Kč; zdarma od 2 000 Kč. Většina dopravců doručí za 1–2 pracovní dny.",
-   "transit_days": [
-    1,
-    2
-   ],
-   "shipping_source": {
-    "url": "https://www.rpishop.cz/doprava-a-platba",
-    "checked": "2026-12-18"
-   },
+   "shipping_status": "estimate",
+   "shipping_note": "Free standard delivery from 1 250 CZK; the cost for smaller orders is shown only at checkout (range is our estimate).",
+   "shipping_note_cs": "Standardní doprava zdarma od 1 250 Kč; cenu u menších objednávek ukáže až pokladna (rozpětí je náš odhad).",
    "eta_days_estimate": [
-    1,
-    3
+    2,
+    6
    ]
   }
  },
@@ -168,22 +185,28 @@
   "rules": [
    "Motors: three 28BYJ-48 5 V unipolar geared steppers (not the 12 V version).",
    "Camera: the original Raspberry Pi Camera Module 2 (IMX219); its lens is removed or reversed depending on the optics.",
-   "High-resolution optics: an RMS-thread objective for 160 mm tube length plus the f = 50 mm tube lens."
+   "High-resolution optics: an RMS-thread objective for 160 mm tube length plus the f = 50 mm tube lens.",
+   "Camera cable: 200 mm, 15-pin, Type B with contacts on opposite sides; the wrong type burns out the camera.",
+   "Raspberry Pi 4 with 4 GB RAM for the v3 software; the Raspberry Pi 5 is not supported."
   ],
   "rules_cs": [
    "Motory: tři převodové krokové motory 28BYJ-48 na 5 V, unipolární (ne verze na 12 V).",
    "Kamera: originální Raspberry Pi Camera Module 2 (IMX219); podle optiky se z ní objektiv vyšroubuje nebo otočí.",
-   "Optika s vysokým rozlišením: objektiv se závitem RMS pro tubus 160 mm a tubusová čočka f = 50 mm."
+   "Optika s vysokým rozlišením: objektiv se závitem RMS pro tubus 160 mm a tubusová čočka f = 50 mm.",
+   "Kabel ke kameře: 200 mm, 15 pinů, typ B s kontakty na opačných stranách; špatný typ kameru spálí.",
+   "Raspberry Pi 4 se 4 GB RAM pro software v3; Raspberry Pi 5 podporované není."
   ],
   "how_to_verify": [
    "28BYJ-48: the listing says 5 V.",
    "Objective: RMS thread, 160 mm tube length (not infinity-corrected).",
-   "Camera: 'Camera Module 2' or 'v2', 8 MP, IMX219, from Raspberry Pi."
+   "Camera: 'Camera Module 2' or 'v2', 8 MP, IMX219, from Raspberry Pi.",
+   "Camera cable: lay it flat; the contacts face opposite sides at the two ends."
   ],
   "how_to_verify_cs": [
    "28BYJ-48: v inzerátu je 5 V.",
    "Objektiv: závit RMS, tubus 160 mm (ne korekce na nekonečno).",
-   "Kamera: „Camera Module 2“ nebo „v2“, 8 MP, IMX219, od Raspberry Pi."
+   "Kamera: „Camera Module 2“ nebo „v2“, 8 MP, IMX219, od Raspberry Pi.",
+   "Kabel ke kameře: položte ho naplocho; kontakty na koncích míří na opačné strany."
   ]
  },
  "configs": {
@@ -191,7 +214,7 @@
    "name": "High-resolution optics (40× objective)",
    "name_cs": "Optika s vysokým rozlišením (objektiv 40×)",
    "print_units": 1,
-   "print_grams": 250,
+   "print_grams": 395,
    "lines": [
     {
      "component": "openflexure.motor",
@@ -216,12 +239,17 @@
     {
      "component": "openflexure.pi",
      "qty": 1,
-     "source": "botland_cz"
+     "source": "laskakit"
     },
     {
      "component": "openflexure.camera",
      "qty": 1,
      "source": "rs_cz"
+    },
+    {
+     "component": "openflexure.camera_cable",
+     "qty": 1,
+     "source": "farnell_cz"
     },
     {
      "component": "openflexure.objective",
@@ -241,7 +269,7 @@
    "name": "Low-cost optics (Pi camera lens)",
    "name_cs": "Levná optika (čočka kamery Pi)",
    "print_units": 1,
-   "print_grams": 230,
+   "print_grams": 395,
    "lines": [
     {
      "component": "openflexure.motor",
@@ -266,12 +294,17 @@
     {
      "component": "openflexure.pi",
      "qty": 1,
-     "source": "botland_cz"
+     "source": "laskakit"
     },
     {
      "component": "openflexure.camera",
      "qty": 1,
      "source": "rs_cz"
+    },
+    {
+     "component": "openflexure.camera_cable",
+     "qty": 1,
+     "source": "farnell_cz"
     }
    ],
    "desc": "Uses the camera's own lens, reversed: lower magnification, no objective to buy.",
@@ -284,8 +317,8 @@
    "material": "PLA",
    "status": "estimate",
    "stl_url": "https://openflexure.org/projects/microscope",
-   "note": "Grams and print hours are our estimate for the v7 parts (the card gives no figure).",
-   "note_cs": "Gramáž a doba tisku jsou náš odhad pro díly v7 (karta je neuvádí)."
+   "note": "The authors state about 375 g of PLA plus 20 g of black PLA for the whole set. The print time is our estimate.",
+   "note_cs": "Autoři uvádějí na celou sadu asi 375 g PLA a 20 g černého PLA. Doba tisku je náš odhad."
   },
   "service": {
    "price_eur_per_unit": [
@@ -316,8 +349,8 @@
   },
   {
    "id": "psu",
-   "name": "USB-C power supply 5 V / 3 A and a microSD card (16 GB+) for the Raspberry Pi: not in this plan",
-   "name_cs": "Napájecí zdroj USB-C 5 V / 3 A a karta microSD (16 GB+) pro Raspberry Pi: v plánu nejsou",
+   "name": "USB-C power supply 5 V / 3 A and a microSD card (16 GB+, class A1 or A2, speed U3) for the Raspberry Pi: not in this plan",
+   "name_cs": "Napájecí zdroj USB-C 5 V / 3 A a karta microSD (16 GB+, třída A1 nebo A2, rychlost U3) pro Raspberry Pi: v plánu nejsou",
    "required": true
   },
   {
@@ -414,12 +447,13 @@
   },
   {
    "id": "camera",
-   "name": "Raspberry Pi and Camera Module 2",
-   "name_cs": "Raspberry Pi a Camera Module 2",
+   "name": "Raspberry Pi, Camera Module 2 and its cable",
+   "name_cs": "Raspberry Pi, Camera Module 2 a kabel",
    "needed_for_wizard": true,
    "components": [
     "openflexure.pi",
-    "openflexure.camera"
+    "openflexure.camera",
+    "openflexure.camera_cable"
    ],
    "link": {
     "url": "https://openflexure.org/projects/microscope",
@@ -473,6 +507,21 @@
      "label": "TauLab terms (shipping, VAT)",
      "url": "https://taulab.eu/content/3-terms-and-conditions",
      "checked": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "pi_ram",
+   "level": "info",
+   "title": "Which Raspberry Pi 4",
+   "title_cs": "Které Raspberry Pi 4",
+   "text": "The authors’ v3 beta software needs a Raspberry Pi 4 with 4 GB of RAM. If you already have a 2 GB model, it runs the v3 Lite version, possibly slower, or the older stable v2.11.0. The 4 GB model was sold out or on order in the shops we checked, so order it first.",
+   "text_cs": "Software autorů v3 beta potřebuje Raspberry Pi 4 se 4 GB RAM. Pokud už máte model se 2 GB, poběží na něm verze v3 Lite, možná pomaleji, nebo starší stabilní v2.11.0. Model se 4 GB byl v obchodech, které jsme kontrolovali, vyprodaný nebo na objednávku, proto ho objednejte jako první.",
+   "sources": [
+    {
+     "label": "OpenFlexure: install the software",
+     "url": "https://openflexure.org/projects/microscope/install",
+     "checked": "2026-12-26"
     }
    ]
   },
@@ -571,53 +620,55 @@
   },
   {
    "id": "openflexure.pi",
-   "name": "Raspberry Pi 4 Model B, 2 GB",
-   "name_cs": "Raspberry Pi 4 Model B, 2 GB",
+   "name": "Raspberry Pi 4 Model B, 4 GB",
+   "name_cs": "Raspberry Pi 4 Model B, 4 GB",
    "specs": {
-    "code": "RPI402",
-    "ram": "2 GB",
-    "cpu": "BCM2711, 1.8 GHz"
+    "code": "RPI404",
+    "ram": "4 GB",
+    "cpu": "BCM2711"
    },
    "sources": [
     {
-     "id": "botland_cz",
-     "supplier": "botland_cz",
-     "label": "Botland CZ",
-     "url": "https://botland.cz/moduly-a-sady-raspberry-pi-4b/28652-raspberry-pi-4-model-b-wifi-dualband-bluetooth-2gb-ram-18ghz-verze-s-dualni-ram.html",
-     "price": 1896,
-     "currency": "CZK",
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/raspberry-pi-4b-4gb-ram/",
+     "price": 110.26,
+     "currency": "EUR",
      "per": 1,
-     "stock": "In stock (from an incoming delivery)",
+     "stock": "Not in stock, on order; the page shows delivery on 26 Jan 2027",
      "eta_days": [
-      2,
-      6
+      31,
+      35
      ],
      "checked": "2026-12-26",
      "status": "verified",
      "recommend": true
     },
     {
-     "id": "rpishop",
-     "supplier": "rpishop",
-     "label": "RPishop.cz",
-     "url": "https://rpishop.cz/raspberry-pi-4/1599-raspberry-pi-4-model-b-2gb-ram.html",
-     "price": 1769,
-     "currency": "CZK",
+     "id": "berrybase",
+     "supplier": "berrybase",
+     "label": "BerryBase",
+     "url": "https://www.berrybase.de/en/raspberry-pi-4-computer-model-b-4gb-ram",
+     "price": 105.9,
+     "currency": "EUR",
      "per": 1,
-     "stock": "In stock (5+ pcs)",
+     "stock": "Currently not available",
      "eta_days": [
-      1,
-      3
+      3,
+      7
      ],
-     "checked": "2026-12-18",
+     "checked": "2026-12-25",
      "status": "verified",
-     "recommend": true
+     "recommend": false,
+     "note": "Sold out when we checked; the page can notify you when it is back.",
+     "note_cs": "Při naší kontrole vyprodáno; stránka umí poslat upozornění na naskladnění."
     }
    ],
    "group": "Electronics",
    "role": "Runs the OpenFlexure server",
    "role_cs": "Běží na něm server OpenFlexure",
-   "part": "raspberry-pi-4b-2gb"
+   "part": "raspberry-pi-4b-4gb"
   },
   {
    "id": "openflexure.camera",
@@ -671,6 +722,46 @@
    "role": "Image sensor",
    "role_cs": "Obrazový snímač",
    "part": "rpi-camera-v2"
+  },
+  {
+   "id": "openflexure.camera_cable",
+   "name": "Camera ribbon cable 200 mm, 15-pin, 1 mm pitch, Type B (contacts on opposite sides)",
+   "name_cs": "Plochý kabel ke kameře 200 mm, 15 pinů, rozteč 1 mm, typ B (kontakty na opačných stranách)",
+   "specs": {
+    "length": "200 mm",
+    "pins": 15,
+    "pitch": "1 mm",
+    "contacts": "opposite sides (Type B)",
+    "mpn": "MP-FFCA10152003B"
+   },
+   "constraints": [
+    "Must be Type B: the OpenFlexure authors warn that a cable of the wrong type burns out the camera within seconds."
+   ],
+   "sources": [
+    {
+     "id": "farnell_cz",
+     "supplier": "farnell_cz",
+     "label": "Farnell CZ – Multicomp Pro MP-FFCA10152003B",
+     "url": "https://cz.farnell.com/multicomp-pro/mp-ffca10152003b/ffc-cord-15p-opposite-side-200mm/dp/3385343",
+     "price": 13.65,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (836 pcs)",
+     "eta_days": [
+      2,
+      6
+     ],
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true,
+     "note": "The page shows 11.28 Kč without VAT; we added 21 %. The page does not say whether private customers can order, so check before you buy.",
+     "note_cs": "Stránka uvádí 11,28 Kč bez DPH, 21 % jsme připočetli. Zda mohou objednat i soukromí zákazníci, stránka neuvádí, ověřte to před nákupem."
+    }
+   ],
+   "group": "Optics",
+   "role": "Connects the camera to the Raspberry Pi",
+   "role_cs": "Propojí kameru s Raspberry Pi",
+   "part": "rpi-camera-cable-200mm-b"
   },
   {
    "id": "openflexure.objective",

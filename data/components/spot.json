@@ -31,7 +31,7 @@
  },
  "suppliers": [
   "laskakit",
-  "rpishop",
+  "berrybase",
   "gensace_de",
   "rotorama",
   "aliexpress",
@@ -61,12 +61,12 @@
     {
      "component": "spot.pi",
      "qty": 1,
-     "source": "rpishop"
+     "source": "botland_cz"
     },
     {
      "component": "spot.pwm",
      "qty": 1,
-     "source": "rpishop"
+     "source": "berrybase"
     },
     {
      "component": "spot.sonar",

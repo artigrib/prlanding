@@ -726,6 +726,23 @@
    "shipping_note": "Prices on the shop page are in USD; the plan converts them to EUR. International shipping and import VAT are shown at checkout or charged on delivery; range is our estimate.",
    "shipping_note_cs": "Ceny na stránce obchodu jsou v USD; plán je přepočítává na EUR. Mezinárodní dopravu a DPH při dovozu ukáže pokladna nebo se platí při doručení; rozpětí je náš odhad."
   },
+  "farnell_cz": {
+   "name": "Farnell CZ",
+   "country": "CZ",
+   "url": "https://cz.farnell.com/",
+   "vat": "cz",
+   "shipping_eur": [
+    4,
+    12
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Free standard delivery from 1 250 CZK; the cost for smaller orders is shown only at checkout (range is our estimate).",
+   "shipping_note_cs": "Standardní doprava zdarma od 1 250 Kč; cenu u menších objednávek ukáže až pokladna (rozpětí je náš odhad).",
+   "eta_days_estimate": [
+    2,
+    6
+   ]
+  },
   "cncshop": {
    "name": "CNCshop",
    "country": "CZ",

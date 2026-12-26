@@ -36,7 +36,6 @@
   "gobilda",
   "robotshop_eu",
   "berrybase",
-  "rpishop",
   "digikey",
   "pololu",
   "jlcpcb",
@@ -103,7 +102,7 @@
     {
      "component": "osr.pwm",
      "qty": 1,
-     "source": "rpishop"
+     "source": "berrybase"
     },
     {
      "component": "osr.ina",

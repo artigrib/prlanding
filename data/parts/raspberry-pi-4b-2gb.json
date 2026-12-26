@@ -25,23 +25,6 @@
    "checked": "2026-12-26",
    "status": "verified",
    "recommend": true
-  },
-  {
-   "id": "rpishop",
-   "supplier": "rpishop",
-   "label": "RPishop.cz",
-   "url": "https://rpishop.cz/raspberry-pi-4/1599-raspberry-pi-4-model-b-2gb-ram.html",
-   "price": 1769,
-   "currency": "CZK",
-   "per": 1,
-   "stock": "In stock (5+ pcs)",
-   "eta_days": [
-    1,
-    3
-   ],
-   "checked": "2026-12-18",
-   "status": "verified",
-   "recommend": true
   }
  ]
 }

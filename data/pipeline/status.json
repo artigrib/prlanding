@@ -177,7 +177,7 @@
           "other": 0
         },
         "oldest_checked": "2026-10-27",
-        "newest_checked": "2026-12-24"
+        "newest_checked": "2026-12-26"
       },
       "plan": true,
       "plan_pages": {
@@ -307,8 +307,8 @@
           "spot.m4"
         ],
         "sources": {
-          "total": 15,
-          "verified": 12,
+          "total": 14,
+          "verified": 11,
           "carried": 0,
           "unverified": 1,
           "estimate": 2,
@@ -357,8 +357,8 @@
           "sawppy.turnbuckle"
         ],
         "sources": {
-          "total": 15,
-          "verified": 10,
+          "total": 14,
+          "verified": 9,
           "carried": 0,
           "unverified": 1,
           "estimate": 4,
@@ -448,8 +448,8 @@
         "verified_share": 0.92,
         "open_rows": [],
         "sources": {
-          "total": 16,
-          "verified": 15,
+          "total": 15,
+          "verified": 14,
           "carried": 0,
           "unverified": 0,
           "estimate": 1,
@@ -698,7 +698,7 @@
           "other": 0
         },
         "oldest_checked": "2026-12-15",
-        "newest_checked": "2026-12-21"
+        "newest_checked": "2026-12-24"
       },
       "plan": true,
       "plan_pages": {
@@ -1294,14 +1294,14 @@
       "component_map": {
         "file": "data/components/openflexure.json",
         "schema": "base",
-        "rows": 8,
-        "buyable_rows": 8,
-        "verified_rows": 8,
+        "rows": 9,
+        "buyable_rows": 9,
+        "verified_rows": 9,
         "verified_share": 1,
         "open_rows": [],
         "sources": {
-          "total": 10,
-          "verified": 10,
+          "total": 11,
+          "verified": 11,
           "carried": 0,
           "unverified": 0,
           "estimate": 0,

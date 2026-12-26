@@ -38,7 +38,7 @@
   "sigmanortec",
   "aliexpress",
   "readme",
-  "rpishop",
+  "botland_cz",
   "laskakit",
   "prusa",
   "craftcloud"
@@ -70,7 +70,7 @@
     {
      "component": "duck.pi",
      "qty": 1,
-     "source": "rpishop"
+     "source": "botland_cz"
     },
     {
      "component": "duck.imu",
