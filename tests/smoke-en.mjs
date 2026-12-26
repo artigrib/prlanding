@@ -276,7 +276,9 @@ await check('en quiz', '/en/quiz/', async (p, e) => {
   for (let i = 0; i < 3; i++) { await p.waitForSelector('.q-opt'); await noCzech(p, e, '#quiz'); await p.locator('.q-opt').nth(1).click(); }
   await p.waitForSelector('.res'); await p.waitForTimeout(300); await noCzech(p, e);
   const a = await p.locator('.res a.btn').first().getAttribute('href');
-  if (!/en\/kit\//.test(a)) e.push('result does not link to /en/kit/: ' + a);
+  if (!/en\/plan\//.test(a)) e.push('result does not link to /en/plan/: ' + a);
+  const d = await p.locator('.res a.btn').nth(1).getAttribute('href');
+  if (!/en\/kit\//.test(d)) e.push('result does not link to /en/kit/: ' + d);
 });
 await check('en 404', '/en/kit/no-such-kit/', async (p, e) => { await p.waitForSelector('#nf-cards a'); await isLang(p, e, 'en'); await noCzech(p, e); },
   { allow404: true, route: [/\/en\/kit\/no-such-kit\/$/, r => r.fulfill({ status: 404, contentType: 'text/html', body: fs.readFileSync(path.join(ROOT, '404.html')) })] });

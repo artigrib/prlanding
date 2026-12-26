@@ -17,18 +17,15 @@
    "price": 6.9,
    "currency": "EUR",
    "per": 1,
-   "stock": "Currently not available",
+   "stock": "In stock (100 pcs)",
    "eta_days": [
-    3,
-    7
+    2,
+    5
    ],
    "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
-   "checked": "2026-11-16",
+   "checked": "2026-12-24",
    "status": "verified",
-   "recommend": true,
-   "flag": "out_of_stock",
-   "flag_reason": "Not available on the stored copy of 2026-11-16; any A4988 / DRV8825 carrier with the Pololu pinout fits.",
-   "flag_reason_cs": "V uložené kopii z 16. 11. 2026 nedostupné; poslouží jakýkoli modul A4988 / DRV8825 s rozložením Pololu."
+   "recommend": true
   }
  ]
 }
