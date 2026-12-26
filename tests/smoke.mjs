@@ -54,7 +54,7 @@ await check('sim opened from the Czech home stays Czech', '/', async p => {
 
 // the header belongs to the whole catalogue: its button is the next step for the robot of the page, the menu marks the section
 for (const [path, pill, cur] of [['/', '/kviz.html', ''], ['/sada/koch/', '/plan/koch/', 'roboti'], ['/plan/koch/', '/sim/robot/', 'roboti'], ['/plan/so101/', '/navody/so101-sestaveni/', 'roboti'],
-  ['/navody/so101-sestaveni/', '/plan/so101/', 'navody'], ['/plan/otto/', '/navody/otto-sestaveni/', 'roboti'], ['/navody/otto-sestaveni/', '/plan/otto/', 'navody'], ['/katalog/', '/kviz.html', 'roboti'], ['/katalog/?typ=sim', '/kviz.html', 'sim'], ['/en/kit/koch/', '/en/plan/koch/', 'roboti']])
+  ['/navody/so101-sestaveni/', '/plan/so101/', 'navody'], ['/plan/otto/', '/navody/otto-sestaveni/', 'roboti'], ['/navody/otto-sestaveni/', '/plan/otto/', 'navody'], ['/plan/openflexure/', '/navody/openflexure-sestaveni/', 'roboti'], ['/navody/openflexure-sestaveni/', '/plan/openflexure/', 'navody'], ['/katalog/', '/kviz.html', 'roboti'], ['/katalog/?typ=sim', '/kviz.html', 'sim'], ['/en/kit/koch/', '/en/plan/koch/', 'roboti']])
   await check('header ' + path, path, async p => {
     const to = await p.locator('.site-h a.pill').evaluate(a => new URL(a.href).pathname);
     if (to !== pill) throw new Error('header button ' + to);

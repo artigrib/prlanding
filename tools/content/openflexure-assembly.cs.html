@@ -1,5 +1,5 @@
 <!--meta
-{"title":"Sestavení mikroskopu OpenFlexure krok za krokem | printedrobotics.cz",
+{"title":"Sestavení mikroskopu OpenFlexure | printedrobotics.cz",
  "description":"Návod na sestavení mikroskopu OpenFlexure v7 v šesti etapách: tisk, pohony na ohebných kloubech, optika, motory a elektronika, software a první snímek.",
  "ogTitle":"Sestavení mikroskopu OpenFlexure krok za krokem",
  "ogDesc":"Etapy stavby mikroskopu OpenFlexure s odhady času, kontrolními seznamy a řešením častých chyb. Podle návodu autorů pro verzi v7.0.0-beta6.",
@@ -8,13 +8,13 @@
  "article":true,"howto":true,"date":"2026-12-26",
  "image":"img/openflexure_white.jpg","imageW":1200,"imageH":900,"imageAlt":"Tištěný mikroskop OpenFlexure na stojanu se zásuvkou na elektroniku, vizualizace z CAD projektu"}
 -->
-<!-- draft (tools/build.mjs: draft: true): noindex, mimo sitemap, nikde neodkazováno. Před zveřejněním: kontrola majitelem, odstranit draft, přidat odkaz ze stránky návodů a ze stránek sady a plánu OpenFlexure. Časy etap: data/components/openflexure.json build_time (hlídá tests/guide-openflexure.test.mjs). -->
+<!-- Časy etap: data/components/openflexure.json build_time (hlídá tests/guide-openflexure.test.mjs). -->
 <section class="g doc-hero">
-<div class="a1 mono">Návod · koncept · 26. 12. 2026</div>
+<div class="a1 mono">Návod · 26. 12. 2026</div>
 <div class="a4" style="display:flex;flex-direction:column;gap:20px">
 <h1>Sestavení mikroskopu OpenFlexure krok za krokem</h1>
 <p class="lead">Postavte motorizovaný mikroskop OpenFlexure v7 od vytištěných dílů po první zaostřený snímek. Šest etap, u každé odhad času, obtížnost, kontrolní seznam a co dělat, když to nejde.</p>
-<p class="doc-note"><i aria-hidden="true"></i><span><b>Jak návod číst.</b> Je to koncept: tento mikroskop jsme sami nestavěli. Kroky, díly a počty šroubů jsou z <a href="https://build.openflexure.org/openflexure-microscope/v7.0.0-beta6/high_res_microscope.html">návodu autorů OpenFlexure</a> pro verzi v7.0.0-beta6, což je předběžné vydání z listopadu 2026. Co jsme doplnili sami, je označené <b>naše poznámka</b>. Všechny časy jsou <b>odhady</b>. Kde se náš návod a návod autorů liší, platí jejich. Mějte ho otevřený vedle sebe, mají v něm obrázek ke každému kroku.</span></p>
+<p class="doc-note"><i aria-hidden="true"></i><span><b>Jak návod číst.</b> Tento mikroskop jsme zatím sami nestavěli. Kroky, díly a počty šroubů jsou z <a href="https://build.openflexure.org/openflexure-microscope/v7.0.0-beta6/high_res_microscope.html">návodu autorů OpenFlexure</a> pro verzi v7.0.0-beta6, což je předběžné vydání z listopadu 2026. Co jsme doplnili sami, je označené <b>naše poznámka</b>. Všechny časy jsou <b>odhady</b>. Kde se náš návod a návod autorů liší, platí jejich. Mějte ho otevřený vedle sebe, mají v něm obrázek ke každému kroku.</span></p>
 <ol class="toc" aria-label="Obsah">
 <li><a href="#overview">Přehled</a></li><li><a href="#e0">0 Před stavbou</a></li><li><a href="#e1">1 Tisk</a></li><li><a href="#e2">2 Tělo a pohony</a></li><li><a href="#e3">3 Optika a světlo</a></li><li><a href="#e4">4 Motory a elektronika</a></li><li><a href="#e5">5 První snímek</a></li><li><a href="#troubleshooting">Řešení problémů</a></li><li><a href="#sources">Zdroje</a></li>
 </ol>

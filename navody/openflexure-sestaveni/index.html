@@ -4,13 +4,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sestavení mikroskopu OpenFlexure krok za krokem | printedrobotics.cz</title>
+<title>Sestavení mikroskopu OpenFlexure | printedrobotics.cz</title>
 <meta name="description" content="Návod na sestavení mikroskopu OpenFlexure v7 v šesti etapách: tisk, pohony na ohebných kloubech, optika, motory a elektronika, software a první snímek.">
 <link rel="canonical" href="https://printedrobotics.cz/navody/openflexure-sestaveni/">
 <link rel="alternate" hreflang="cs" href="https://printedrobotics.cz/navody/openflexure-sestaveni/">
 <link rel="alternate" hreflang="en" href="https://printedrobotics.cz/en/guides/openflexure-assembly/">
 <link rel="alternate" hreflang="x-default" href="https://printedrobotics.cz/navody/openflexure-sestaveni/">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="printedrobotics.cz">
@@ -38,18 +38,18 @@
 <div class="wrap"><div class="hbar">
 <div class="brand"><i aria-hidden="true"></i><a href="../../">printedrobotics</a><!--lang-sw--><span class="lang-sw"><span aria-current="true" lang="cs" title="Čeština">CZ</span><span class="sep" aria-hidden="true">/</span><a href="../../en/guides/openflexure-assembly/" hreflang="en" lang="en" data-lang="en" title="English">EN</a></span><!--/lang-sw--></div>
 <nav class="nav" aria-label="Hlavní menu"><a href="../../katalog/" data-nav="roboti">Roboti</a><a href="../../katalog/?typ=sim#katalog" data-nav="sim">Simulace</a><a href="../../navody/" data-nav="navody" aria-current="true">Návody</a><a href="../../pro-skoly/" data-nav="skoly">Pro školy</a></nav>
-<a class="pill" href="../../kviz.html"><span class="pill-l">Poradit s výběrem</span><span class="pill-s">Kvíz</span> <span aria-hidden="true">→</span></a>
+<a class="pill" href="../../plan/openflexure/"><span class="pill-l">Plán nákupu OpenFlexure</span><span class="pill-s">Plán nákupu</span> <span aria-hidden="true">→</span></a>
 </div></div>
 </header>
 <nav class="wrap crumb doc-crumb" aria-label="Drobečková navigace"><a href="../../">Úvod</a><span aria-hidden="true">/</span><a href="../../navody/">Návody</a><span aria-hidden="true">/</span><span style="color:var(--ink)">Sestavení OpenFlexure</span></nav>
 <main id="obsah" class="wrap doc">
-<!-- draft (tools/build.mjs: draft: true): noindex, mimo sitemap, nikde neodkazováno. Před zveřejněním: kontrola majitelem, odstranit draft, přidat odkaz ze stránky návodů a ze stránek sady a plánu OpenFlexure. Časy etap: data/components/openflexure.json build_time (hlídá tests/guide-openflexure.test.mjs). -->
+<!-- Časy etap: data/components/openflexure.json build_time (hlídá tests/guide-openflexure.test.mjs). -->
 <section class="g doc-hero">
-<div class="a1 mono">Návod · koncept · 26. 12. 2026</div>
+<div class="a1 mono">Návod · 26. 12. 2026</div>
 <div class="a4" style="display:flex;flex-direction:column;gap:20px">
 <h1>Sestavení mikroskopu OpenFlexure krok za krokem</h1>
 <p class="lead">Postavte motorizovaný mikroskop OpenFlexure v7 od vytištěných dílů po první zaostřený snímek. Šest etap, u každé odhad času, obtížnost, kontrolní seznam a co dělat, když to nejde.</p>
-<p class="doc-note"><i aria-hidden="true"></i><span><b>Jak návod číst.</b> Je to koncept: tento mikroskop jsme sami nestavěli. Kroky, díly a počty šroubů jsou z <a href="https://build.openflexure.org/openflexure-microscope/v7.0.0-beta6/high_res_microscope.html">návodu autorů OpenFlexure</a> pro verzi v7.0.0-beta6, což je předběžné vydání z listopadu 2026. Co jsme doplnili sami, je označené <b>naše poznámka</b>. Všechny časy jsou <b>odhady</b>. Kde se náš návod a návod autorů liší, platí jejich. Mějte ho otevřený vedle sebe, mají v něm obrázek ke každému kroku.</span></p>
+<p class="doc-note"><i aria-hidden="true"></i><span><b>Jak návod číst.</b> Tento mikroskop jsme zatím sami nestavěli. Kroky, díly a počty šroubů jsou z <a href="https://build.openflexure.org/openflexure-microscope/v7.0.0-beta6/high_res_microscope.html">návodu autorů OpenFlexure</a> pro verzi v7.0.0-beta6, což je předběžné vydání z listopadu 2026. Co jsme doplnili sami, je označené <b>naše poznámka</b>. Všechny časy jsou <b>odhady</b>. Kde se náš návod a návod autorů liší, platí jejich. Mějte ho otevřený vedle sebe, mají v něm obrázek ke každému kroku.</span></p>
 <ol class="toc" aria-label="Obsah">
 <li><a href="#overview">Přehled</a></li><li><a href="#e0">0 Před stavbou</a></li><li><a href="#e1">1 Tisk</a></li><li><a href="#e2">2 Tělo a pohony</a></li><li><a href="#e3">3 Optika a světlo</a></li><li><a href="#e4">4 Motory a elektronika</a></li><li><a href="#e5">5 První snímek</a></li><li><a href="#troubleshooting">Řešení problémů</a></li><li><a href="#sources">Zdroje</a></li>
 </ol>

@@ -1,4 +1,4 @@
-// OpenFlexure assembly guide (draft): both languages have the same stages, sources and figures, and the stage times and
+// OpenFlexure assembly guide: both languages have the same stages, sources and figures, and the stage times and
 // the bag of bits match the data the buying plan uses. node --test tests/guide-openflexure.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -56,7 +56,14 @@ test('the screw table adds up and the bag of bits covers it', () => {
   }
 });
 
-test('draft: noindex, labelled, not in the sitemap', () => {
-  for (const L of ['cs', 'en']) { assert.match(PAGE[L], /content="noindex,nofollow"/); assert.match(SRC[L], /· (koncept|draft) ·/); }
-  assert.doesNotMatch(read('sitemap.xml'), /openflexure-(sestaveni|assembly)/);
+test('published: indexed, in the sitemap, linked from the guides list and the plan, and it says we have not built it', () => {
+  const url = { cs: 'navody/openflexure-sestaveni/', en: 'en/guides/openflexure-assembly/' };
+  const list = { cs: read('navody/index.html'), en: read('en/guides/index.html') };
+  const plan = { cs: read('plan/openflexure/index.html'), en: read('en/plan/openflexure/index.html') };
+  for (const L of ['cs', 'en']) {
+    assert.match(PAGE[L], /content="index,follow"/);
+    assert.match(SRC[L], /jsme zatím sami nestavěli|haven’t built this microscope ourselves/);
+    for (const html of [list[L], plan[L]]) assert.ok(html.includes(url[L]), L);
+    assert.ok(read('sitemap.xml').includes(url[L]), L);
+  }
 });

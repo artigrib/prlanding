@@ -373,10 +373,9 @@
   "status": "estimate",
   "note": "Stage estimates for a first build, not measurements; we follow the official assembly instructions.",
   "guide": {
-   "cs": "https://openflexure.org/projects/microscope",
-   "en": "https://openflexure.org/projects/microscope"
+   "cs": "navody/openflexure-sestaveni/",
+   "en": "en/guides/openflexure-assembly/"
   },
-  "guide_label": "OpenFlexure Microscope (openflexure.org)",
   "printer_h_per_unit": 30,
   "printer_status": "estimate",
   "stages": [
@@ -439,11 +438,7 @@
     "openflexure.motor",
     "openflexure.sangaboard"
    ],
-   "link": {
-    "url": "https://openflexure.org/projects/microscope",
-    "label": "assembly instructions",
-    "label_cs": "návod ke stavbě"
-   }
+   "guide_stage": "e4"
   },
   {
    "id": "camera",
@@ -455,11 +450,7 @@
     "openflexure.camera",
     "openflexure.camera_cable"
    ],
-   "link": {
-    "url": "https://openflexure.org/projects/microscope",
-    "label": "assembly instructions",
-    "label_cs": "návod ke stavbě"
-   }
+   "guide_stage": "e3"
   },
   {
    "id": "optics",
@@ -471,22 +462,14 @@
     "openflexure.objective",
     "openflexure.tube_lens"
    ],
-   "link": {
-    "url": "https://openflexure.org/projects/microscope",
-    "label": "assembly instructions",
-    "label_cs": "návod ke stavbě"
-   }
+   "guide_stage": "e3"
   },
   {
    "id": "small",
    "name": "Bag of bits and illumination kit",
    "name_cs": "Sáček drobností a osvětlovací sada",
    "needed_for_wizard": false,
-   "link": {
-    "url": "https://openflexure.org/projects/microscope",
-    "label": "assembly instructions",
-    "label_cs": "návod ke stavbě"
-   }
+   "guide_stage": "e0"
   }
  ],
  "notes": [

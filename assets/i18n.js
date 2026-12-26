@@ -184,6 +184,7 @@
       if (m) return '/en/kit/' + m[1] + '/' + u.search + u.hash;
       m = /^\/plan\/([a-z0-9]+)\/?$/.exec(u.pathname);
       if (m) return '/en/plan/' + m[1] + '/' + u.search + u.hash;
+      if (u.pathname === '/navody/openflexure-sestaveni/') return '/en/guides/openflexure-assembly/' + u.search + u.hash;
       if (u.pathname === '/navody/otto-sestaveni/') return '/en/guides/otto-assembly/' + u.search + u.hash;
       if (u.pathname === '/navody/so101-sestaveni/') return '/en/guides/so101-assembly/' + u.search + u.hash;
       if (u.pathname === '/' || u.pathname === '/index.html') return '/en/' + u.search + u.hash;

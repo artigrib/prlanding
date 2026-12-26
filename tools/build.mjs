@@ -131,8 +131,8 @@ const CONTENT = [
   { id: 'sil', cs: 'navody/so101-lerobot-simulace/', en: 'en/guides/so101-lerobot-simulation/', nav: 'navody' },
   { id: 'sil-kamery', cs: 'navody/so101-lerobot-kamery/', en: 'en/guides/so101-lerobot-cameras/', nav: 'navody' },
   { id: 'checklist', cs: 'navody/so101-sestaveni/kontrolni-seznam/', en: 'en/guides/so101-assembly/checklist/', nav: 'navody' },
-  // draft: written from the authors' instructions, nobody here has built it; noindex, unlinked until the owner has reviewed it
-  { id: 'openflexure-assembly', cs: 'navody/openflexure-sestaveni/', en: 'en/guides/openflexure-assembly/', nav: 'navody', draft: true },
+  // from the authors' instructions, approved by the owner; not yet built by us, the page says so
+  { id: 'openflexure-assembly', cs: 'navody/openflexure-sestaveni/', en: 'en/guides/openflexure-assembly/', nav: 'navody' },
   // purchase plans: one page per robot map (data/components/<id>.json), generated from its data, SO-101 first
   ...['so101', ...robotIds().filter(id => id !== 'so101')].map(id => ({ id: id === 'so101' ? 'plan' : 'plan-' + id, ...planPaths(id), nav: null,
     draft: !!(loadMap(id).page || {}).draft, gen: L => planPageSource(PLAN[id], loadMap(id).page, L), from: `data/components/${id}.json` })),
@@ -257,17 +257,20 @@ function siteNav(path, root) {
   return `<nav class="nav" aria-label="${L === 'en' ? 'Main menu' : 'Hlavní menu'}">${links}</nav>`;
 }
 // header button = the next step for the robot of this page: kit -> its buying plan, plan -> its simulation (SO-101: the
-// and Otto: the build guide; no simulation: the kit page), SO-101 and Otto guides, SO-101 build log -> the plan. Pages without a robot -> the quiz.
+// Otto and OpenFlexure: the build guide; no simulation: the kit page), their guides, SO-101 build log -> the plan. Pages without a robot -> the quiz.
 function sitePill(path, root) {
   const en = path.startsWith('en/'), L = en ? 'en' : 'cs';
   const kit = (path.match(/^(?:sada|en\/kit)\/([^/]+)\//) || [])[1], plan = (path.match(/^(?:en\/)?plan\/([^/]+)\//) || [])[1];
   const so101 = /^(navody\/so101-|stavba\/so101\/|en\/guides\/so101-|en\/build\/so101\/)/.test(path);
   const otto = /^(navody\/otto-|en\/guides\/otto-)/.test(path);
+  const ofm = /^(navody\/openflexure-|en\/guides\/openflexure-)/.test(path);
   const planOf = id => `${en ? 'en/' : ''}plan/${id}/`;
   let to;   // [href, label, short label for phones]
   if (kit) to = [planOf(kit), en ? 'Buying plan' : 'Plán nákupu'];
   else if (plan === 'so101') to = en ? ['en/guides/so101-assembly/', 'SO-101 build guide', 'Guide'] : ['navody/so101-sestaveni/', 'Návod ke stavbě SO-101', 'Návod'];
   else if (plan === 'otto') to = en ? ['en/guides/otto-assembly/', 'Otto build guide', 'Guide'] : ['navody/otto-sestaveni/', 'Návod ke stavbě Otta', 'Návod'];
+  else if (plan === 'openflexure') to = en ? ['en/guides/openflexure-assembly/', 'OpenFlexure build guide', 'Guide'] : ['navody/openflexure-sestaveni/', 'Návod ke stavbě OpenFlexure', 'Návod'];
+  else if (ofm) to = [planOf('openflexure'), en ? 'OpenFlexure buying plan' : 'Plán nákupu OpenFlexure', en ? 'Buying plan' : 'Plán nákupu'];
   else if (otto) to = [planOf('otto'), en ? 'Otto buying plan' : 'Plán nákupu Otto', en ? 'Buying plan' : 'Plán nákupu'];
   else if (plan) {
     const r = W[L].PR_ROBOTS.find(x => x.id === plan);
