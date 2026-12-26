@@ -16,16 +16,16 @@
    "price": 3.5,
    "currency": "GBP",
    "per": 1,
-   "stock": "In stock (40 pcs)",
+   "stock": "In stock (1 pcs)",
    "eta_days": [
     5,
     15
    ],
-   "checked": "2026-10-21",
+   "checked": "2026-12-24",
    "status": "verified",
    "recommend": true,
-   "note": "Price on the page is without tax; Czech import VAT applies (see the shop note).",
-   "note_cs": "Cena na stránce je bez daně; připočtěte českou dovozní DPH (viz poznámka k obchodu)."
+   "note": "Only 1 piece was in stock on 24 Dec 2026 and the microscope needs 3: ask the shop before ordering. Price on the page is without tax; Czech import VAT applies (see the shop note).",
+   "note_cs": "24. 12. 2026 byl skladem jen 1 kus a mikroskop potřebuje 3: před objednávkou se zeptejte obchodu. Cena na stránce je bez daně; připočtěte českou dovozní DPH (viz poznámka k obchodu)."
   }
  ]
 }

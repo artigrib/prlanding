@@ -1,7 +1,7 @@
 /* ROBOTO ORIGIN simulation — tokens copied from /assets/site.css so the page stays standalone (like sim/so101). */
 :root{
   --ink:#0E0E0E; --ink-2:#3A3A36; --mute:#5E5E59; --line:#DADAD5; --line-2:#8A8A84;
-  --paper:#FFFFFF; --sand:#F4F4F1; --accent:#E8461E; --accent-d:#D23C15; --accent-text:#B33A16;
+  --paper:#FFFFFF; --sand:#F4F4F1; --accent:#E8461E; --act:#F4633A; --act-h:#FF7A52; --accent-text:#B33A16;
   --sans:'Inter Tight','Helvetica Neue',Arial,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
   --pad:clamp(16px,2.4vw,32px); --bh:64px; --pw:400px;
 }
@@ -30,7 +30,7 @@ button{font-family:inherit}
 .btn:hover{background:#2a2a2a;color:#fff}
 .btn-o{background:#fff;color:var(--ink)}
 .btn-o:hover{background:var(--sand);color:var(--ink)}
-.btn-act,.btn-o.btn-act{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}
+.btn-act,.btn-o.btn-act{background:var(--act);border-color:var(--act);color:var(--ink);font-weight:600}
 .btn.mini{min-height:36px;font-size:13px;padding:0 10px}
 
 .sim{display:grid;grid-template-columns:minmax(0,1fr) var(--pw);height:calc(100% - var(--bh));height:calc(100dvh - var(--bh))}

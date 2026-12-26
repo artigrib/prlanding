@@ -126,9 +126,12 @@ test('screw table: per joint and per arm, one source for plan, guide and checkli
 });
 
 test('a backordered line can be swapped to another recommended source', () => {
-  const p = buildPlan(data, { robot: 'pair', sources: { 'so101.servo.c018': 'openelab' } });
+  const p = buildPlan(data, { robot: 'pair', sources: { 'so101.servo.c018': 'aliexpress' } });
   const l = p.groups.flatMap((g) => g.lines).find((x) => x.component === 'so101.servo.c018');
-  assert.equal(l.source, 'openelab'); assert.equal(l.swapped, true); assert.equal(l.default_source, 'eckstein');
+  assert.equal(l.source, 'aliexpress'); assert.equal(l.swapped, true); assert.equal(l.default_source, 'eckstein');
+  // a sold-out source is ignored, also when a saved plan still names it
+  const s = buildPlan(data, { robot: 'pair', sources: { 'so101.servo.c018': 'openelab' } });
+  assert.equal(s.groups.flatMap((g) => g.lines).find((x) => x.component === 'so101.servo.c018').source, 'eckstein');
   // a source we do not recommend is ignored
   const q = buildPlan(data, { robot: 'pair_74v', sources: { 'so101.servo.c001': 'openelab' } });
   assert.equal(q.groups.flatMap((g) => g.lines).find((x) => x.component === 'so101.servo.c001').source, 'eckstein');

@@ -17,15 +17,15 @@
    "price": 12.03,
    "currency": "EUR",
    "per": 1,
-   "stock": "Resupply in progress (monthly)",
-   "eta_days": null,
+   "stock": "In stock (6 pcs)",
+   "eta_days": [
+    2,
+    6
+   ],
    "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
-   "checked": "2026-10-26",
+   "checked": "2026-12-24",
    "status": "verified",
-   "recommend": true,
-   "flag": "out_of_stock",
-   "flag_reason": "Being restocked when seen (stored copy 2026-10-26); the shop restocks monthly.",
-   "flag_reason_cs": "Při kontrole se doplňovalo (uložená kopie 26. 10. 2026); obchod doplňuje měsíčně."
+   "recommend": true
   }
  ]
 }

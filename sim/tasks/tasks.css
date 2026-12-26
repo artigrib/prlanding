@@ -8,7 +8,7 @@
 .hud .goal{margin:0 0 0 4px}
 .hud-p{font-family:var(--mono);font-size:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-variant-numeric:tabular-nums}
 .hud-p.hit{animation:hit .7s ease-out}
-@keyframes hit{0%{background:var(--accent);transform:scale(1.08)}100%{background:#fff;transform:none}}
+@keyframes hit{0%{background:var(--act);transform:scale(1.08)}100%{background:#fff;transform:none}}
 .hud-b{pointer-events:auto;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:14px;cursor:pointer}
 .hud-b:hover{background:var(--sand)}
 .jd{margin:20px 0 8px}.jd summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:pointer}

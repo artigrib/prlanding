@@ -139,6 +139,7 @@ export function planPageSource(data, page = {}, L = 'cs') {
  "ogTitle":${JSON.stringify(meta.ogTitle)},
  "ogDesc":${JSON.stringify(meta.ogDesc)},
  "h":${JSON.stringify(meta.h)},
+ "crumb":${JSON.stringify([[en ? 'Catalogue' : 'Katalog', 'katalog']])},"robot":${JSON.stringify(id)},"crumbName":${JSON.stringify(t.buy_label)},
  "print":true,
  "image":${JSON.stringify(meta.image)},"imageW":${meta.imageW},"imageH":${meta.imageH},"imageAlt":${JSON.stringify(meta.imageAlt)}}
 -->
@@ -213,7 +214,7 @@ ${arms ? '</details>\n' : ''}</div>
 <div class="a1 mono">${label(t.buy_label)}</div>
 <div class="a4">
 <div class="plan-bar no-print"><button type="button" class="btn btn-o" id="print-btn">${t.print_btn}</button><span class="muted">${t.ticks}</span></div>
-${kits ? '<div class="plan-notes" id="plan-notes"></div>\n' : ''}<div id="plan-groups"></div>
+${kits ? `<details class="plan-alts" id="notes-box"><summary>${en ? 'Before you order' : 'Na co si dát pozor'} (<span id="notes-n"></span>)</summary><div class="plan-notes" id="plan-notes"></div></details>\n` : ''}<div id="plan-groups"></div>
 <div id="plan-alt"></div>
 <p class="src">${t.no_affiliate}</p>
 </div>

@@ -26,6 +26,10 @@ export const SIM_RANK = { none: -1, S0: 0, S1: 1, S2: 2, arena: 2, S3: 3 };
 // A card pointing at a sim not listed here fails the status, so a new sim gets classified on purpose.
 export const LEGACY_SIMS = { so101: 'S3', arena: 'arena', origin: 'S2' };
 // stages a baseline can hold as true/false; a true stage may never become false
+// rows made only of screws, wire or hand tools: any hardware shop has them, so a missing price check does not hold a
+// robot back from "ready". A bundle that also holds bearings, rods, a power supply or a board does not belong here.
+export const SMALL_PARTS = new Set(['so101-fasteners', 'exomy-fasteners', 'svrn-fasteners', 'vert150-fasteners',
+  'screw-assortment-m2-m3-m4', 'silicone-wire-26awg', 'phillips-screwdrivers-0-1']);
 export const BOOL_STAGES = ['card', 'model', 'components', 'plan', 'guide'];
 
 const readJson = (root, f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
@@ -50,12 +54,14 @@ export function componentStatus(root, id) {
   const d = readJson(root, f);
   const rows = Array.isArray(d.components) ? d.components : [];
   let buyable = 0, verifiedRows = 0, oldest = null, newest = null;
+  const open = [];   // rows still without a price seen in a shop, small parts left out
   const sources = { total: 0, verified: 0, carried: 0, unverified: 0, estimate: 0, other: 0 };
   for (const row of rows) {
     const src = rowSources(root, row);
     if (!src.length) continue;
     buyable++;
     if (src.some(s => s && s.status === 'verified')) verifiedRows++;
+    else if (!SMALL_PARTS.has(row.part)) open.push(row.id);
     for (const s of src) {
       sources.total++;
       sources[s && s.status in sources && s.status !== 'total' && s.status !== 'other' ? s.status : 'other']++;
@@ -73,6 +79,7 @@ export function componentStatus(root, id) {
     buyable_rows: buyable,
     verified_rows: verifiedRows,
     verified_share: buyable ? Math.round((verifiedRows / buyable) * 100) / 100 : 0,
+    open_rows: open,
     sources,
     oldest_checked: oldest,
     newest_checked: newest
@@ -126,6 +133,8 @@ export function robotStatus(root, id, targets) {
   };
   // done = the final picture (docs/pipeline/PLAN.md 3.5) for this robot; the tracker's freshness is judged at view time
   st.done = { components: st.components && components.schema === 'base', plan: st.plan, sim: SIM_RANK[st.sim] >= SIM_RANK[target] };
+  // ready = the whole pipeline: the three above, and every part except screws, wire and tools has a price seen in a shop
+  st.ready = Object.values(st.done).every(Boolean) && components.buyable_rows > 0 && !components.open_rows.length;
   return st;
 }
 
