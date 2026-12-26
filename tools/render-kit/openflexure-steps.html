@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><title>OpenFlexure assembly steps</title>
+<style>html,body{margin:0;background:#EEEEEB}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js","three/addons/":"../../vendor/three/addons/"}}</script>
+</head><body>
+<script type="module">
+// Assembly-step illustrations of the OpenFlexure Microscope, driven by tools/render-kit/openflexure-steps.mjs.
+// Geometry: models/openflexure.glb (one named node per part, see models/NOTICE.txt, CERN-OHL-S-2.0).
+//   await setup()           -> part names
+//   await renderStep(spec)  -> { '1200.webp': dataURL, '1200.jpg': …, '600.webp': …, '600.jpg': … }
+// spec: { base: [parts already fitted], add: [parts of this step], glass: [parts drawn translucent],
+//         move: { part: [x, y, z] mm }, az, el, zoom, labels: [[number, part, [dx, dy] px]] }
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const W = 1200, H = 900, SS = 2, BG = '#EEEEEB', ACC = '#E8461E', GREY = '#ADADA7', INK = '#0E0E0E';
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.setPixelRatio(1); renderer.setSize(W * SS, H * SS, false);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(BG);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.8;
+const key = new THREE.DirectionalLight(0xffffff, 1.6);
+scene.add(key, key.target, new THREE.HemisphereLight(0xffffff, 0xd8d8d2, 0.5));
+const camera = new THREE.PerspectiveCamera(22, W / H, 0.01, 100);
+const M = {
+  grey: new THREE.MeshStandardMaterial({ color: GREY, roughness: 0.7 }),
+  acc: new THREE.MeshStandardMaterial({ color: ACC, roughness: 0.5 }),
+  glass: new THREE.MeshStandardMaterial({ color: GREY, roughness: 0.7, transparent: true, opacity: 0.16, depthWrite: false }),
+  edge: new THREE.LineBasicMaterial({ color: 0x2a2a28, transparent: true, opacity: 0.5 }),
+  edgeGlass: new THREE.LineBasicMaterial({ color: 0x2a2a28, transparent: true, opacity: 0.16 })
+};
+const parts = {};   // name -> { group, unit: model units per mm }
+
+window.setup = async () => {
+  await MeshoptDecoder.ready;
+  const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+  const root = (await loader.loadAsync('../../models/openflexure.glb')).scene;
+  root.updateMatrixWorld(true);
+  // a part = the closest named ancestor of a mesh; its geometry is baked to world space
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    let n = o; while (n && !(n.name && !/^mesh|^$/.test(n.name) && n.userData.name !== '')) n = n.parent;
+    const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+    const a = g.attributes.position, f = new Float32Array(a.count * 3), v = new THREE.Vector3();
+    for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); f.set([v.x, v.y, v.z], 3 * i); }
+    const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(f, 3)); b.computeVertexNormals();
+    const p = parts[n.name] ||= { group: new THREE.Group() };
+    p.group.add(new THREE.Mesh(b, M.grey), new THREE.LineSegments(new THREE.EdgesGeometry(b, 32), M.edge));
+  });
+  for (const p of Object.values(parts)) scene.add(p.group);
+  const box = new THREE.Box3(); for (const p of Object.values(parts)) box.expandByObject(p.group);
+  return { names: Object.keys(parts), size: box.getSize(new THREE.Vector3()).toArray(), min: box.min.toArray() };
+};
+
+window.renderStep = async (s) => {
+  const shown = new Set([...(s.base || []), ...(s.add || []), ...(s.glass || [])]);
+  for (const n of [...shown, ...Object.keys(s.move || {})]) if (!parts[n]) throw new Error('unknown part ' + n);
+  const box = new THREE.Box3();
+  for (const [n, p] of Object.entries(parts)) {
+    p.group.visible = shown.has(n);
+    if (!p.group.visible) continue;
+    const mv = (s.move || {})[n] || [0, 0, 0];
+    p.group.position.set(...mv.map((x) => x * s.unit));
+    const kind = (s.add || []).includes(n) ? 'acc' : (s.glass || []).includes(n) ? 'glass' : 'grey';
+    for (const c of p.group.children) c.material = c.isMesh ? M[kind] : kind === 'glass' ? M.edgeGlass : M.edge;
+    p.group.updateMatrixWorld(true); box.expandByObject(p.group);
+  }
+  const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
+  const az = THREE.MathUtils.degToRad(s.az), el = THREE.MathUtils.degToRad(s.el), d = r / Math.sin(THREE.MathUtils.degToRad(11)) / (s.zoom || 1);
+  const dir = new THREE.Vector3(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
+  camera.position.copy(c).addScaledVector(dir, d); camera.lookAt(c);
+  camera.near = d / 50; camera.far = d * 5; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+  const side = new THREE.Vector3(dir.z, 0, -dir.x);
+  key.target.position.copy(c); key.position.copy(c).addScaledVector(dir, d * 0.6).addScaledVector(side, -d * 0.6).add(new THREE.Vector3(0, d * 0.7, 0));
+  key.target.updateMatrixWorld();
+  renderer.render(scene, camera);
+
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(renderer.domElement, 0, 0, W, H);
+  for (const [num, n, [dx, dy]] of s.labels || []) {
+    const p = new THREE.Box3().setFromObject(parts[n].group).getCenter(new THREE.Vector3()).project(camera);
+    const x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H, lx = x + dx, ly = y + dy;
+    g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.moveTo(lx, ly); g.lineTo(x, y); g.stroke();
+    g.fillStyle = INK; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill();
+    g.beginPath(); g.arc(lx, ly, 25, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.font = "600 28px 'Inter','Helvetica Neue',Arial,sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(num, lx, ly + 1);
+  }
+  const out = {};
+  for (const w of [1200, 600]) {
+    const k = document.createElement('canvas'); k.width = w; k.height = w * 3 / 4;
+    const q = k.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(cv, 0, 0, k.width, k.height);
+    out[w + '.webp'] = k.toDataURL('image/webp', 0.84); out[w + '.jpg'] = k.toDataURL('image/jpeg', 0.84);
+  }
+  return out;
+};
+window.ready = true;
+</script>
+</body></html>

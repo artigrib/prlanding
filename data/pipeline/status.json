@@ -1318,7 +1318,7 @@
       "sim": "S3",
       "sim_target": "S3",
       "sim_page": "sim/robot/?id=openflexure",
-      "guide": false,
+      "guide": true,
       "device": false,
       "done": {
         "components": true,

@@ -1,0 +1,415 @@
+<!--meta
+{"title":"Sestavení mikroskopu OpenFlexure krok za krokem | printedrobotics.cz",
+ "description":"Návod na sestavení mikroskopu OpenFlexure v7 v šesti etapách: tisk, pohony na ohebných kloubech, optika, motory a elektronika, software a první snímek.",
+ "ogTitle":"Sestavení mikroskopu OpenFlexure krok za krokem",
+ "ogDesc":"Etapy stavby mikroskopu OpenFlexure s odhady času, kontrolními seznamy a řešením častých chyb. Podle návodu autorů pro verzi v7.0.0-beta6.",
+ "h":"Sestavení OpenFlexure",
+ "crumb":[["Návody","navody"]],
+ "article":true,"howto":true,"date":"2026-12-26",
+ "image":"img/openflexure_white.jpg","imageW":1200,"imageH":900,"imageAlt":"Tištěný mikroskop OpenFlexure na stojanu se zásuvkou na elektroniku, vizualizace z CAD projektu"}
+-->
+<!-- draft (tools/build.mjs: draft: true): noindex, mimo sitemap, nikde neodkazováno. Před zveřejněním: kontrola majitelem, odstranit draft, přidat odkaz ze stránky návodů a ze stránek sady a plánu OpenFlexure. Časy etap: data/components/openflexure.json build_time (hlídá tests/guide-openflexure.test.mjs). -->
+<section class="g doc-hero">
+<div class="a1 mono">Návod · koncept · 26. 12. 2026</div>
+<div class="a4" style="display:flex;flex-direction:column;gap:20px">
+<h1>Sestavení mikroskopu OpenFlexure krok za krokem</h1>
+<p class="lead">Postavte motorizovaný mikroskop OpenFlexure v7 od vytištěných dílů po první zaostřený snímek. Šest etap, u každé odhad času, obtížnost, kontrolní seznam a co dělat, když to nejde.</p>
+<p class="doc-note"><i aria-hidden="true"></i><span><b>Jak návod číst.</b> Je to koncept: tento mikroskop jsme sami nestavěli. Kroky, díly a počty šroubů jsou z <a href="https://build.openflexure.org/openflexure-microscope/v7.0.0-beta6/high_res_microscope.html">návodu autorů OpenFlexure</a> pro verzi v7.0.0-beta6, což je předběžné vydání z listopadu 2026. Co jsme doplnili sami, je označené <b>naše poznámka</b>. Všechny časy jsou <b>odhady</b>. Kde se náš návod a návod autorů liší, platí jejich. Mějte ho otevřený vedle sebe, mají v něm obrázek ke každému kroku.</span></p>
+<ol class="toc" aria-label="Obsah">
+<li><a href="#overview">Přehled</a></li><li><a href="#e0">0 Před stavbou</a></li><li><a href="#e1">1 Tisk</a></li><li><a href="#e2">2 Tělo a pohony</a></li><li><a href="#e3">3 Optika a světlo</a></li><li><a href="#e4">4 Motory a elektronika</a></li><li><a href="#e5">5 První snímek</a></li><li><a href="#troubleshooting">Řešení problémů</a></li><li><a href="#sources">Zdroje</a></li>
+</ol>
+<p class="doc-act"><a class="btn btn-o" href="{root}plan/openflexure/">Plán nákupu dílů <span aria-hidden="true">→</span></a><a class="btn btn-o" href="{root}sim/robot/?id=openflexure">Vyzkoušet v simulátoru <span aria-hidden="true">→</span></a></p>
+</div>
+</section>
+
+<section class="section" id="overview">
+<div class="g rule">
+<div class="a1 mono">Přehled</div>
+<div class="a4 prose">
+<h2>Šest etap, odhadem 5 až 12 hodin práce</h2>
+<figure class="doc-fig"><img src="{root}img/openflexure_white.jpg" alt="Tištěný mikroskop OpenFlexure na stojanu se zásuvkou na elektroniku, vizualizace z CAD projektu" width="1200" height="900" loading="lazy"><figcaption>Obr. 1 – Motorizovaná verze s objektivem RMS, vizualizace z CAD projektu (ne fotka stavby). Díly si prohlédnete na stránce <a href="{root}sada/openflexure/">OpenFlexure Microscope</a>.</figcaption></figure>
+<p>Stolek se pohybuje na flexurách: tenkých plastových kloubech vytištěných vcelku s tělem. Každou osou po velmi jemných krocích pohybuje jeden šroub. Držíme se pořadí autorů, v němž se optika montuje dřív než motory.<sup><a href="#sources">1</a></sup></p>
+<p><b>Která verze.</b> Návod popisuje mikroskop s <b>vysokým rozlišením</b> a objektivem RMS, podle autorů nejvíc vyzkoušenou verzi. <b>Levná</b> verze používá místo objektivu čočku z kamery Raspberry Pi; liší se jen optikou v <a href="#low-cost">etapě 3</a>. S objektivem 40× vidíte plochu asi 360 × 270 µm, s levnou optikou asi 750 × 560 µm, podobně jako s objektivem 20×.<sup><a href="#sources">1</a></sup> Autoři mají i vzpřímenou a ruční verzi, ty tu nepopisujeme.</p>
+<div class="doc-t-wrap" tabindex="0" role="region" aria-label="Etapy stavby a odhady času">
+<table class="doc-t">
+<thead><tr><th scope="col">Etapa</th><th scope="col">Odhad času</th><th scope="col">Obtížnost</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#e0">0 Před stavbou</a></th><td>nepočítáme</td><td>snadné</td></tr>
+<tr><th scope="row"><a href="#e1">1 Tisk</a></th><td>≈ 30 h tiskárna + 1–2 h práce</td><td>střední</td></tr>
+<tr><th scope="row"><a href="#e2">2 Tělo a pohony</a></th><td>2–4 h</td><td>náročné</td></tr>
+<tr><th scope="row"><a href="#e3">3 Optika a světlo</a></th><td>1–3 h</td><td>střední</td></tr>
+<tr><th scope="row"><a href="#e4">4 Motory a elektronika</a></th><td>0,5–2 h</td><td>střední</td></tr>
+<tr><th scope="row"><a href="#e5">5 První snímek</a></th><td>0,5–1 h</td><td>střední</td></tr>
+<tr><th scope="row">Celkem</th><td>≈ 5–12 h práce + ≈ 30 h tisku</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">Časy jsou naše odhady, ne měření; návod autorů žádné neuvádí. Když koupíte vytištěné díly, etapu 1 přeskočte.</p>
+</div>
+</div>
+</section>
+
+
+<section class="section" id="e0">
+<div class="g rule">
+<div class="a1 mono">0 — Před stavbou</div>
+<div class="a4 prose">
+<h2>Nářadí, šrouby a dvě věci, které ověřit před objednáním</h2>
+<p class="stage-meta"><span>Čas <b>do součtu nepočítáme</b></span><span>Obtížnost <b>snadné</b></span></p>
+<h3>Nářadí</h3>
+<ul>
+<li>Imbus 2,5 mm s kulovou hlavou a šroubovák Pozidriv č. 1.<sup><a href="#sources">1</a></sup> Mají-li vaše samořezné šrouby jinou hlavu, použijte šroubovák, který do nich sedí.</li>
+<li>Jemné štípací kleště a odlamovací nůž (autoři varují: ne skalpel).<sup><a href="#sources">1</a></sup></li>
+<li>Lehký strojní olej, viskozita ISO 22.<sup><a href="#sources">1</a></sup></li>
+<li>Počítač se čtečkou karet microSD.</li>
+<li><b>Naše poznámka:</b> miska na drobné šrouby, dobré světlo a na čočky rukavice, které nepouštějí vlákna, nebo čistý hadřík.</li>
+</ul>
+<h3>Dvě věci, které ověřit před objednáním</h3>
+<ul>
+<li><b>Paměť Raspberry Pi.</b> Současný software v3 beta potřebuje <b>Raspberry Pi 4 s aspoň 4 GB RAM</b>. Se 2 GB spustíte jen jeho verzi Lite, možná pomaleji, nebo starší stabilní verzi v2.11.0. Raspberry Pi 5 podporované není.<sup><a href="#sources">3</a></sup> V našem plánu nákupu je model se 2 GB, paměť proto zvolte podle toho, který software chcete.</li>
+<li><b>Plochý kabel ke kameře.</b> Potřebujete kabel dlouhý 200 mm, 15 pinů, rozteč 1 mm, <b>typ B</b>: kontakty má na koncích na opačných stranách. Je delší než ten, který se prodává s kamerou. Autoři varují, že špatný typ kabelu kameru během pár sekund spálí.<sup><a href="#sources">1</a></sup> V našem plánu nákupu kabel není, objednejte ho zvlášť.</li>
+</ul>
+<p>Dál potřebujete zdroj USB-C 5 V, který dá aspoň 3 A,<sup><a href="#sources">4</a></sup> a kartu microSD s kapacitou aspoň 16 GB, třídou A1 nebo A2 a rychlostí U3 nebo V30.<sup><a href="#sources">1</a></sup></p>
+<h3 id="screws">Šrouby a drobnosti</h3>
+<p>Počty pro verzi s vysokým rozlišením, sečtené z kroků v návodu autorů.<sup><a href="#sources">1</a></sup> Sloupec „V sáčku“ říká, co obsahuje sáček drobností od TauLab z našeho plánu nákupu.<sup><a href="#sources">5</a></sup></p>
+<div class="doc-t-wrap" tabindex="0" role="region" aria-label="Šrouby a drobnosti">
+<table class="doc-t" data-testid="screw-table">
+<thead><tr><th scope="col">Díl</th><th scope="col">Potřeba</th><th scope="col">V sáčku</th><th scope="col">Kam patří</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ocelová matice M3</th><td>20</td><td>32</td><td>tělo 12 (stolek 4, světlo 2, motory 6), stojan 4, optika 1, kondenzor 1, zásuvka 2</td></tr>
+<tr><th scope="row">Imbusový šroub M3×10</th><td>17</td><td>25</td><td>optika 1, stojan 4, rybina 2, motory 6, držáky vzorku 2, zásuvka 2</td></tr>
+<tr><th scope="row">Šroub M3×25 se šestihrannou hlavou</th><td>4</td><td>5</td><td>posuvové šrouby 3, šroub kondenzoru 1</td></tr>
+<tr><th scope="row">Mosazná matice M3</th><td>3</td><td>4</td><td>jedna na osu</td></tr>
+<tr><th scope="row">Podložka M3</th><td>8</td><td>15</td><td>posuvové šrouby 6, rybina 2</td></tr>
+<tr><th scope="row">Samořezný šroub č. 2 × 6,5 mm</th><td>18</td><td>20</td><td>kamera 2, deska s LED 2, víčko kondenzoru 2, kola motorů 6, krytky kabelů 2, Raspberry Pi 2, Sangaboard 2</td></tr>
+<tr><th scope="row">Vitonový kroužek 30 × 2 mm</th><td>3</td><td>5</td><td>jeden na osu</td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">K tomu jeden šroub M3×10 a jedna matice M3, které slouží jen jako nářadí, a jedna matice na zkušební výtisk. Levná optika má u kamery 4 samořezné šrouby místo 2, celkem tedy 20.</p>
+<h3>Kontrolní seznam</h3>
+<ul class="chk">
+<li>Tři motory 28BYJ-48 ve verzi na 5 V.</li>
+<li>Raspberry Pi 4 s dost velkou pamětí pro zvolený software a Camera Module 2.</li>
+<li>Plochý kabel 200 mm, ověřený typ B.</li>
+<li>Objektiv: závit RMS, Plan, tubus 160 mm, parfokální vzdálenost <b>45 mm</b>, zvětšení aspoň 20× (autoři doporučují 40×).<sup><a href="#sources">1</a></sup></li>
+<li>Achromatická tubusová čočka, f = 50 mm, průměr 12,7 mm.</li>
+<li>Sangaboard v0.5, deska s LED a kabelem, difuzor a čočka kondenzoru.</li>
+<li>Šrouby a drobnosti podle tabulky.</li>
+</ul>
+<h3>Když to nejde</h3>
+<ul>
+<li class="fix"><b>Na objektivu je 185.</b> Konjugovaná vzdálenost 185 mm znamená parfokální vzdálenost 35 mm, a ta ke standardnímu modulu optiky nesedí. Hledejte 45 mm, případně konjugovanou vzdálenost 195 mm.<sup><a href="#sources">1</a></sup></li>
+<li class="fix"><b>Na objektivu je ∞.</b> Je korigovaný na nekonečno a potřebuje jiný modul optiky a vysoký stojan.<sup><a href="#sources">1</a></sup></li>
+<li class="fix"><b>Sangaboard není k sehnání.</b> Autoři popisují náhradu ze samostatných budičů, software v3 beta ji ale nepodporuje.<sup><a href="#sources">1, 3</a></sup></li>
+</ul>
+</div>
+</div>
+</section>
+
+
+<section class="section" id="e1">
+<div class="g rule">
+<div class="a1 mono">1 — Tisk</div>
+<div class="a4 prose">
+<h2>Tisk bez podpor a zkouška před velkým dílem</h2>
+<p class="stage-meta"><span>Čas <b>≈ 30 h tiskárna + 1–2 h práce (odhad)</b></span><span>Obtížnost <b>střední</b></span></p>
+<p>Nastavení podle návodu autorů:<sup><a href="#sources">1</a></sup></p>
+<ul>
+<li><b>PLA</b>, tryska 0,4 mm, vrstva 0,2 mm, výplň podle výchozího nastavení tiskárny.</li>
+<li><b>Žádné podpory.</b> Díly jsou navržené pro tisk bez nich, podpory by mechanismus poškodily.</li>
+<li>Límec (brim) u všech dílů, které ho nemají vestavěný. Hlavní tělo má vlastní.</li>
+<li>V PrusaSliceru nastavte <b>Slice gap closing radius na 0,001 mm</b> (režim Expert, Print Settings, Advanced). Jinak slicer spojí vestavěný límec s tělem a může spojit i úchyty čoček. V náhledu první vrstvy musí být límec oddělený od těla.</li>
+</ul>
+<p><b>Nejdřív zkušební tisk.</b> Vytiskněte <code>leg_test.stl</code> a <code>nut_trap_test.stl</code> (asi 5 g). Můstek nahoře na nožce musí mezeru čistě překlenout a límec musí jít snadno odstranit. Potom si vyzkoušejte zatažení matice jako v <a href="#nuts">etapě 2</a>.<sup><a href="#sources">1</a></sup></p>
+<h3 id="what-to-print">Co vytisknout</h3>
+<p>Všechny soubory jsou na <a href="https://build.openflexure.org/openflexure-microscope/v7.0.0-beta6/high_res_microscope/printing.html">stránce tisku</a> autorů, jednotlivě i v jednom zipu. Sada spotřebuje asi 375 g PLA a navíc 20 g černého PLA.<sup><a href="#sources">1</a></sup></p>
+<ul>
+<li>Tělo a pohyb: <code>main_body.stl</code>, <code>feet.stl</code>, <code>large_gears.stl</code>, <code>small_gears.stl</code>, <code>cable_tidies.stl</code>, <code>sample_clips.stl</code>.</li>
+<li>Podstavec: <code>microscope_stand.stl</code> a <code>electronics_drawer-pi4_sanga_stack_11mm.stl</code>. Tato zásuvka je pro Raspberry Pi 4 a Sangaboard v0.5 s konektorem vysokým 11 mm; jiné kombinace potřebují jinou.</li>
+<li>Světlo: <code>illumination_dovetail.stl</code>, <code>condenser.stl</code> (z tmavého neprůsvitného filamentu), <code>condenser_board_spacer.stl</code>, <code>condenser_lid.stl</code>, <code>illumination_thumbscrew.stl</code>.</li>
+<li>Optika s vysokým rozlišením: <code>optics_picamera_2_rms_f50d13.stl</code> z <b>černého</b> filamentu, <code>picamera_2_cover.stl</code>.</li>
+<li>Místo ní levná optika: <code>lens_spacer_picamera_2_pilens.stl</code> z <b>černého</b> filamentu, <code>camera_platform_picamera_2_pilens.stl</code>.</li>
+<li>Přípravky: <code>actuator_assembly_tools.stl</code>, <code>gear_tools.stl</code>, <code>lens_tool.stl</code>.</li>
+</ul>
+<p>Ze všech dílů kromě hlavního těla odstraňte límec; tělo přijde na řadu v etapě 2. Většinu odštípněte kleštěmi a zbytek seřízněte nožem. Díl přitom podepřete palcem ruky, která drží nůž.<sup><a href="#sources">1</a></sup></p>
+<h3>Kontrolní seznam</h3>
+<ul class="chk">
+<li>Zkušební tisk: čistý můstek, límec jde sundat, matice v lůžku drží.</li>
+<li>První vrstva zkontrolovaná ve sliceru: tělo a límec jsou oddělené.</li>
+<li>Modul optiky (nebo držák čočky) je černý a uvnitř nejsou plastová vlákna.</li>
+<li>Vytištěné všechny tři patky a tři různé krytky kabelů.</li>
+</ul>
+<h3>Když to nejde</h3>
+<ul>
+<li class="fix"><b>Vlákna uvnitř modulu optiky.</b> Kazí obraz a těžko se odstraňují. Upravte teplotu tisku a díl vytiskněte znovu; neroztavujte je horkovzdušnou pistolí.<sup><a href="#sources">1</a></sup></li>
+<li class="fix"><b>Slicer dělá divné tvary.</b> Aktualizujte ho. U PrusaSliceru autoři doporučují verzi 2.3.3 nebo novější.<sup><a href="#sources">1</a></sup></li>
+<li class="fix"><b>Nemáte tiskárnu.</b> Kolik stojí tisk na zakázku, ukazuje <a href="{root}plan/openflexure/">plán nákupu</a>. Sami díly netiskneme ani neprodáváme.</li>
+</ul>
+</div>
+</div>
+</section>
+
+
+<section class="section" id="e2">
+<div class="g rule">
+<div class="a1 mono">2 — Tělo a pohony</div>
+<div class="a4 prose">
+<h2>Matice, posuvové šrouby a vitonové kroužky</h2>
+<p class="stage-meta"><span>Čas <b>2–4 h (odhad)</b></span><span>Obtížnost <b>náročné</b></span></p>
+<h3>Očištění těla a stojanu</h3>
+<ul>
+<li>Nožem a kleštěmi odstraňte límec těla.</li>
+<li>Vyštípněte <b>6 spojek</b> uvnitř sloupků pohonů a <b>4 spojky</b> u zadních nohou. Zbytky u nohou seřízněte zarovno, aby nebránily pohybu stolku.<sup><a href="#sources">1</a></sup> Naše poznámka: porovnejte díl s obrázkem autorů, kde jsou spojky červené, a nic jiného nestříhejte; tenké flexury vypadají podobně.</li>
+<li>Podpory ve stojanu vylomte kýváním tam a zpět.<sup><a href="#sources">1</a></sup></li>
+</ul>
+<h3 id="nuts">Zatažení matic</h3>
+<p>Zasuňte matici M3 do štěrbiny, do otvoru nad ní dejte pomocný šroub M3×10 a utahujte imbusem, dokud neucítíte přiměřený odpor. Šroub vyšroubujte, matice zůstane.<sup><a href="#sources">1</a></sup> Takto osaďte:</p>
+<ul>
+<li><b>4 matice</b> po stranách stolku,</li>
+<li><b>2 matice</b> v plošině nad osou Z (třetí otvor zůstane prázdný),</li>
+<li><b>6 matic</b> v držácích motorů, po dvou pro X, Y a Z,</li>
+<li><b>4 matice</b> pod výstupky stojanu.</li>
+</ul>
+<h3>Posuvové šrouby</h3>
+<ul>
+<li>Prostrčte šroub M3×25 velkým ozubeným kolem a tištěným klíčem na matice. Našroubujte pomocnou matici a utahujte ji proti držáku kola, dokud hlava šroubu nezapadne do kola. Matici a přípravky pak sundejte.</li>
+<li>Do otvoru vpředu na pohonu vložte <b>mosaznou matici</b>. Musí ležet naplocho; když je nakloněná, na mikroskop poklepejte.</li>
+<li>Na šroub navlékněte <b>dvě podložky</b> mírně zaoblenými stranami k sobě.</li>
+<li>Po závitu rozetřete jednu kapku oleje tak, aby byl sotva vidět. Nevynechávejte to, šrouby by se zničily.</li>
+<li>Prostrčte šroub shora pohonem a šroubujte ho do matice, dokud se matice úplně nezvedne. Když se matice protáčí, přidržte ji přípravkem na matice.<sup><a href="#sources">1</a></sup></li>
+</ul>
+<figure class="doc-fig"><picture><source type="image/webp" srcset="{root}img/assembly/openflexure/01-actuators-600.webp 600w, {root}img/assembly/openflexure/01-actuators-1200.webp 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)"><img src="{root}img/assembly/openflexure/01-actuators-1200.jpg" srcset="{root}img/assembly/openflexure/01-actuators-600.jpg 600w, {root}img/assembly/openflexure/01-actuators-1200.jpg 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)" alt="Hlavní tělo mikroskopu, nad ním tři velká ozubená kola a pod ním tři patky, zvýrazněné oranžově" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption>Obr. 2 – Každá osa má nahoře velké kolo s posuvovým šroubem (1) a dole patku s vitonovým kroužkem (2). Šrouby, matice a kroužky v modelu nejsou (vizualizace z CAD modelu).</figcaption></figure>
+<h3>Vitonové kroužky a patky</h3>
+<p>Podle autorů je to nejtěžší krok celé stavby; mají k němu <a href="https://www.youtube.com/watch?v=vwuFgYbz_MM&amp;t=1152s">video</a>.<sup><a href="#sources">1</a></sup> Každá patka je označená svou osou.</p>
+<ul>
+<li>Otáčejte kolem, dokud v otvoru pro matici jasně neuvidíte šroub. Zasuňte do otvoru <b>přípravek na matice</b>, aby držel vnitřek pohonu na místě.</li>
+<li>Obě ramena přípravku na kroužky zasuňte do jeho krytu.</li>
+<li>Provlékněte vitonový kroužek patkou, prostrčte jí přípravek a kroužek na něj z obou stran zahákněte. Musí ležet v drážce pod patkou a být napnutý rovnoměrně.</li>
+<li>Přiložte patku k pohonu písmenem ven. Zkontrolujte, že je přípravek na matice stále na místě, a zatlačte přípravek s kroužkem dovnitř, až kroužek zacvakne. Chce to sílu.</li>
+<li>Přípravek vytáhněte. Patka musí být zarovnaná se spodkem těla.</li>
+<li>Opakujte u zbylých dvou os.</li>
+</ul>
+<h3>Vystředění pohonů</h3>
+<p>Otáčejte každým kolem, dokud se otvor ve vnitřním sloupku nekryje se štěrbinou ve vnějším plášti. Má v něm být vidět závit šroubu a část mosazné matice, ale žádný plast vnitřního sloupku.<sup><a href="#sources">1</a></sup></p>
+<h3>Kontrolní seznam</h3>
+<ul class="chk">
+<li>12 matic v těle a 4 ve stojanu, všechny drží.</li>
+<li>Vyštípnutých 6 + 4 spojek a nic jiného.</li>
+<li>Každá osa má dvě podložky, naolejovaný šroub a mosaznou matici.</li>
+<li>Patky X, Y a Z na svých osách, zarovnané s tělem.</li>
+<li>Stolek se při ručním otáčení velkých kol pohybuje plynule (naše poznámka).</li>
+<li>Všechny tři osy vystředěné.</li>
+</ul>
+<h3>Když to nejde</h3>
+<ul>
+<li class="fix"><b>Kroužek praskl.</b> Pohon nebyl vystředěný nebo ho nedržel přípravek, kroužek byl napnutý nerovnoměrně, nebo je to špatný typ. Musí být z vitonu (ne z nitrilu), 30 × 2 mm, tvrdost 75, s tažností aspoň 150 %. Kupte náhradní.<sup><a href="#sources">1</a></sup></li>
+<li class="fix"><b>Šroub nejde do sloupku.</b> Otvor je těsný, protože tiskárna vytlačila moc materiálu. Nejlepší je tisk s opraveným nastavením. Jako náhradní řešení mají autoři přípravek (<code>actuator_drilling_jig.stl</code>), se kterým se otvor opatrně převrtá vrtákem 3 mm.<sup><a href="#sources">1</a></sup></li>
+<li class="fix"><b>Patka nejde nasadit.</b> Velmi opatrně objeďte nožem vnitřek oválného otvoru. Neřízněte do flexur.<sup><a href="#sources">1</a></sup></li>
+</ul>
+</div>
+</div>
+</section>
+
+
+<section class="section" id="e3">
+<div class="g rule">
+<div class="a1 mono">3 — Optika a světlo</div>
+<div class="a4 prose">
+<h2>Kamera, čočky a LED nad stolkem</h2>
+<p class="stage-meta"><span>Čas <b>1–3 h (odhad)</b></span><span>Obtížnost <b>střední</b></span></p>
+<p class="doc-note"><i aria-hidden="true"></i><span><b>Chraňte kameru.</b> Deska je citlivá na statickou elektřinu: nejdřív se dotkněte uzemněného kovu a desku držte jen za hrany.<sup><a href="#sources">1</a></sup></span></p>
+<h3>Modul optiky s vysokým rozlišením</h3>
+<ul>
+<li>Vyfoukejte z modulu prach a podívejte se skrz: nesmí v něm být plastová vlákna.</li>
+<li>Položte na stůl přípravek na čočky a na něj tubusovou čočku <b>vypuklejší stranou dolů</b>. Modul na ni pevně natlačte. Čočka musí sedět rovně, ne šikmo.</li>
+<li>Sloupněte z kamery fólii a přiloženým klíčem vyšroubujte její čočku, asi 4 celé otáčky. V této verzi se nepoužívá, schovejte ji.</li>
+<li>Přiložte kameru na zadní stranu modulu, na ni tištěný kryt a obojí připevněte 2 samořeznými šrouby. Neutahujte je silou.</li>
+<li>Pomalu zašroubujte objektiv a hlídejte, aby nešel šikmo.</li>
+<li>Zatlačte matici M3 do lůžka v modulu a zašroubujte do ní šroub M3×10 jen o pár otáček, aby zůstalo vidět asi 5 mm závitu.<sup><a href="#sources">1</a></sup></li>
+</ul>
+<figure class="doc-fig"><picture><source type="image/webp" srcset="{root}img/assembly/openflexure/02-optics-600.webp 600w, {root}img/assembly/openflexure/02-optics-1200.webp 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)"><img src="{root}img/assembly/openflexure/02-optics-1200.jpg" srcset="{root}img/assembly/openflexure/02-optics-600.jpg 600w, {root}img/assembly/openflexure/02-optics-1200.jpg 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)" alt="Rozložený modul optiky: objektiv, tubus, kamera a kryt nad sebou" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption>Obr. 3 – Modul optiky: objektiv (1), tištěný modul s tubusovou čočkou uvnitř (2), kamera bez čočky (3), kryt (4). Vizualizace z CAD modelu.</figcaption></figure>
+<h3 id="low-cost">Místo toho levná optika</h3>
+<p>Tady naopak čočku kamery použijete, jen otočenou. Položte ji na čistou plochu stranou, která mířila ke snímači, <b>dolů</b> a natlačte na ni černý držák čočky, až zacvakne. Kameru položte na plošinu tak, aby střed snímače byl nad důlkem, přiložte držák čočky a všechny tři díly spojte 4 samořeznými šrouby. Upevňovací matice a šroub jsou stejné.<sup><a href="#sources">1</a></sup></p>
+<h3>Plochý kabel</h3>
+<ul>
+<li>Položte kabel naplocho na stůl. Kontakty musí být na obou koncích na <b>opačných stranách</b> (typ B). <b>Špatný typ kameru během pár sekund spálí.</b></li>
+<li>Na konektoru kamery vytáhněte západku, zasuňte kabel kontakty k desce a západku zavřete.<sup><a href="#sources">1</a></sup></li>
+</ul>
+<h3>Montáž optiky a stojanu</h3>
+<ul>
+<li>Prostrčte modul spodem mikroskopu a hlavu jeho šroubu zasuňte do klíčové dírky na pohonu Z.</li>
+<li>Imbusem dosáhněte na šroub kapkovitým otvorem vpředu. Posuňte modul co nejvýš a utáhněte.</li>
+<li>Posaďte mikroskop na stojan, výstupky na výstupky, a připevněte ho 4 šrouby M3×10.<sup><a href="#sources">1</a></sup></li>
+</ul>
+<figure class="doc-fig"><picture><source type="image/webp" srcset="{root}img/assembly/openflexure/03-mount-600.webp 600w, {root}img/assembly/openflexure/03-mount-1200.webp 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)"><img src="{root}img/assembly/openflexure/03-mount-1200.jpg" srcset="{root}img/assembly/openflexure/03-mount-600.jpg 600w, {root}img/assembly/openflexure/03-mount-1200.jpg 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)" alt="Průhledný mikroskop na stojanu, uvnitř těla oranžově zvýrazněný modul optiky" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption>Obr. 4 – Modul optiky se vkládá zespodu a visí na pohonu Z pod stolkem (vizualizace z CAD modelu, tělo a stojan jsou zobrazené průhledně).</figcaption></figure>
+<h3>Světlo</h3>
+<ul>
+<li>Položte čočku kondenzoru na přípravek <b>plochou stranou dolů</b> a natlačte na ni rameno kondenzoru, až zacvakne.</li>
+<li>Prostrčte šroub M3×25 tištěnou hlavicí, vložte matici M3 do štěrbiny v rameni a šroub rukou zašroubujte, až se téměř dotkne rybiny. Dál zatím ne.</li>
+<li>Na kondenzor položte difuzor, tištěnou podložku a desku s LED a připevněte je 2 samořeznými šrouby. Pokud difuzor ještě není vystřižený, vyřízněte kolečko o průměru asi 14 mm z bílého polypropylenu 0,5 mm a udělejte do něj dva otvory pro šrouby.</li>
+<li>Připojte kabel LED: <b>červený vodič na svorku označenou +</b>. Nasaďte víčko a připevněte ho 2 samořeznými šrouby.</li>
+<li>Rybinu připevněte nad osu Z 2 šrouby M3×10 s podložkami. Kabel protáhněte shora rybinou a potom tělem mezi koly Z a Y.</li>
+<li>Zasuňte rameno do rybiny tak, aby bylo asi 5 mm nad stolkem, a rukou utáhněte šroub.<sup><a href="#sources">1</a></sup></li>
+</ul>
+<figure class="doc-fig"><picture><source type="image/webp" srcset="{root}img/assembly/openflexure/04-illumination-600.webp 600w, {root}img/assembly/openflexure/04-illumination-1200.webp 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)"><img src="{root}img/assembly/openflexure/04-illumination-1200.jpg" srcset="{root}img/assembly/openflexure/04-illumination-600.jpg 600w, {root}img/assembly/openflexure/04-illumination-1200.jpg 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)" alt="Mikroskop na stojanu, nad stolkem oranžově zvýrazněná rybina osvětlení a rameno kondenzoru" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption>Obr. 5 – Rybina (1) drží rameno s čočkou kondenzoru (2); deska s LED je pod víčkem (3). Vizualizace z CAD modelu.</figcaption></figure>
+<h3>Kontrolní seznam</h3>
+<ul class="chk">
+<li>Obě čočky sedí rovně, bez otisků prstů a prachu.</li>
+<li>Plochý kabel je ověřený typ B a u kamery zajištěný západkou.</li>
+<li>Modul optiky je co nejvýš a šroub je utažený.</li>
+<li>Plochý kabel i kabel LED vedou dolů do stojanu a nikde nejsou skřípnuté.</li>
+</ul>
+<h3>Když to nejde</h3>
+<ul>
+<li class="fix"><b>Čočka sedí šikmo.</b> Přitlačte díl znovu na přípravek, dokud se čočka nesrovná.<sup><a href="#sources">1</a></sup></li>
+<li class="fix"><b>Chybí klíč na čočku kamery.</b> Vytiskněte <code>picamera_2_lens_removal_tool.stl</code> ze souborů autorů.<sup><a href="#sources">1</a></sup></li>
+<li class="fix"><b>Modul nejde zasunout do klíčové dírky.</b> Naše poznámka: šroub je nejspíš zašroubovaný moc hluboko. Povolte ho, aby bylo vidět asi 5 mm závitu.</li>
+</ul>
+</div>
+</div>
+</section>
+
+
+<section class="section" id="e4">
+<div class="g rule">
+<div class="a1 mono">4 — Motory a elektronika</div>
+<div class="a4 prose">
+<h2>Tři motory, karta SD a zásuvka s elektronikou</h2>
+<p class="stage-meta"><span>Čas <b>0,5–2 h (odhad)</b></span><span>Obtížnost <b>střední</b></span></p>
+<h3>Motory</h3>
+<ul>
+<li>Na každý motor nasuňte malé kolo osazením k motoru, plochými stranami na sebe. Vedle hřídele zašroubujte až na doraz 2 samořezné šrouby.</li>
+<li>Konektory motorů si hned označte <b>X, Y a Z</b>; později je nerozeznáte.</li>
+<li>Ještě jednou zkontrolujte, že jsou pohony <a href="#e2">vystředěné</a>. S nasazenými motory už koly rukou neotočíte (naše poznámka).</li>
+<li>Kabel motoru X protáhněte kanálkem vedle pohonu, motor posaďte na výstupky tak, aby kola zabírala, a nasaďte krytku kabelu X. Každá krytka má jiný tvar. Kabel musí vést krytkou, ne pod ní.</li>
+<li>Motor i krytku připevněte 2 šrouby M3×10. Stejně připevněte Y a Z.</li>
+<li>Krytky X a Y zajistěte každou jedním samořezným šroubem.<sup><a href="#sources">1</a></sup></li>
+</ul>
+<figure class="doc-fig"><picture><source type="image/webp" srcset="{root}img/assembly/openflexure/05-motors-600.webp 600w, {root}img/assembly/openflexure/05-motors-1200.webp 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)"><img src="{root}img/assembly/openflexure/05-motors-1200.jpg" srcset="{root}img/assembly/openflexure/05-motors-600.jpg 600w, {root}img/assembly/openflexure/05-motors-1200.jpg 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)" alt="Pohled na mikroskop zezadu, tři motory s popisky X, Y a Z zvýrazněné oranžově" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption>Obr. 6 – Motory a malá kola zezadu, Z uprostřed. Krytky kabelů v modelu nejsou (vizualizace z CAD modelu).</figcaption></figure>
+<h3>Držáky vzorku</h3>
+<p>Koncem každého držáku prostrčte šroub M3×10 a přišroubujte držák ke stolku; imbus projde otvorem v ohybu držáku.<sup><a href="#sources">1</a></sup></p>
+<h3 id="sd">Karta SD</h3>
+<p>Udělejte to <b>dřív</b>, než Raspberry Pi vložíte do zásuvky. <b>Zápis smaže z karty všechno.</b> Postup podle instalační stránky autorů:<sup><a href="#sources">3</a></sup></p>
+<ul>
+<li>Nainstalujte <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a> <b>verze 2</b>.</li>
+<li>V nabídce App options upravte Content Repository, zvolte „Use custom URL“ a zadejte <code>https://build.openflexure.org/raspbian-openflexure/manifest.json</code>. Potvrďte a restartujte.</li>
+<li>Vyberte své Raspberry Pi a pak systém: <b>v3 beta</b> (Raspberry Pi 4 se 4 GB, Sangaboard v0.5 s firmwarem 1.3 nebo novějším), nebo starší stabilní <b>v2.11.0</b>. Verze <b>Full</b> má pracovní plochu, <b>Lite</b> se ovládá jen po síti.</li>
+<li>Vyberte kartu, mikroskop pojmenujte, nastavte uživatele a heslo a případně Wi-Fi. Zapište.</li>
+<li>Zasuňte kartu do slotu na spodní straně Raspberry Pi.</li>
+</ul>
+<h3>Zásuvka s elektronikou</h3>
+<ul>
+<li>Jednu matici M3 vložte do štěrbiny za otvorem vpředu na stojanu, druhou do štěrbiny v zásuvce u napájecího konektoru Sangaboardu.</li>
+<li>Zatlačte Raspberry Pi do zásuvky tak, aby konektory byly vidět v otvorech; je potřeba ho trochu natočit. Připevněte ho 2 samořeznými šrouby.</li>
+<li>Zvedněte západku konektoru <b>kamery</b> (mezi micro-HDMI a sluchátkovým konektorem), zasuňte plochý kabel kontakty <b>na opačnou stranu, než je západka</b>, a zavřete ji.</li>
+<li>Protáhněte plochý kabel štěrbinou v Sangaboardu a desku nasaďte na <b>všech 40 pinů</b> Raspberry Pi. Připevněte ji 2 samořeznými šrouby.</li>
+<li>Motory X, Y a Z zapojte do konektorů se stejným písmenem.</li>
+<li>Kabel LED zapojte na piny označené <b>CC</b> (konstantní proud). Naše poznámka: červený vodič patří k + vyznačenému na desce.</li>
+<li>Zasuňte zásuvku tak, abyste neskřípli kabel, a připevněte ji 2 šrouby M3×10.<sup><a href="#sources">1</a></sup></li>
+</ul>
+<figure class="doc-fig"><picture><source type="image/webp" srcset="{root}img/assembly/openflexure/06-electronics-600.webp 600w, {root}img/assembly/openflexure/06-electronics-1200.webp 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)"><img src="{root}img/assembly/openflexure/06-electronics-1200.jpg" srcset="{root}img/assembly/openflexure/06-electronics-600.jpg 600w, {root}img/assembly/openflexure/06-electronics-1200.jpg 1200w" sizes="(min-width: 800px) 736px, calc(100vw - 32px)" alt="Zásuvka s elektronikou vysunutá ze stojanu, nad ní Raspberry Pi a Sangaboard, zvýrazněné oranžově" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption>Obr. 7 – V zásuvce (1) je Raspberry Pi (2) a na něm Sangaboard (3). Kabely v modelu nejsou (vizualizace z CAD modelu).</figcaption></figure>
+<h3>Kontrolní seznam</h3>
+<ul class="chk">
+<li>Každý motor ve svém konektoru, kola zabírají, žádný kabel není skřípnutý.</li>
+<li>Karta SD zapsaná a zasunutá.</li>
+<li>Sangaboard sedí na všech 40 pinech, není posunutý o řadu.</li>
+<li>LED na pinech CC.</li>
+<li>Zdroj 5 V, aspoň 3 A, zatím nezapojený.</li>
+</ul>
+<h3>Když to nejde</h3>
+<ul>
+<li class="fix"><b>Desky do zásuvky nesedí.</b> Sangaboard s nižším konektorem 8,5 mm nebo Raspberry Pi 3 potřebují jinou zásuvku; autoři mají <a href="https://build.openflexure.org/openflexure-microscope/v7.0.0-beta6/customisations/drawer_options.html">tabulku variant</a>.<sup><a href="#sources">1</a></sup></li>
+<li class="fix"><b>Imager OpenFlexure nenabízí.</b> Zkontrolujte adresu repozitáře a že máte verzi 2. Verze 1.9.x systém vždy nenastaví správně.<sup><a href="#sources">3</a></sup></li>
+<li class="fix"><b>Vlastnoručně vyrobený Sangaboard nereaguje.</b> Nejdřív potřebuje firmware. Hotové desky ho obvykle mají.<sup><a href="#sources">1</a></sup></li>
+</ul>
+</div>
+</div>
+</section>
+
+
+<section class="section" id="e5">
+<div class="g rule">
+<div class="a1 mono">5 — První snímek</div>
+<div class="a4 prose">
+<h2>Připojení, kalibrace a ostření</h2>
+<p class="stage-meta"><span>Čas <b>0,5–1 h (odhad)</b></span><span>Obtížnost <b>střední</b></span></p>
+<h3>Než ho zapnete</h3>
+<ul>
+<li>Objektiv je uprostřed otvoru stolku a jeho vršek je kousek <b>pod</b> povrchem stolku. Když se skoro dotýká okraje, odšroubujte motor dané osy, otočte velkým kolem rukou a motor vraťte.</li>
+<li>LED je zhruba nad objektivem. Pokud ne, povolte dva šrouby nad motorem Z a posuňte ji do strany.<sup><a href="#sources">4</a></sup></li>
+</ul>
+<h3>Připojení</h3>
+<ul>
+<li>Zdroj USB-C zapojte do <b>Sangaboardu</b>. Napájí i Raspberry Pi.<sup><a href="#sources">1</a></sup></li>
+<li>Mikroskop připojte ethernetovým kabelem, autoři ho doporučují víc než Wi-Fi. Spouští se 30 až 60 sekund.<sup><a href="#sources">4</a></sup></li>
+<li>V prohlížeči otevřete <code>http://microscope.local:5000</code>; pokud jste mikroskop pojmenovali jinak, napište místo <code>microscope</code> jeho jméno. Některé sítě <code>.local</code> vynechávají. Nebo si nainstalujte <a href="https://openflexure.org/software/openflexure-connect">OpenFlexure Connect</a>, který mikroskop najde za vás.<sup><a href="#sources">3</a></sup></li>
+</ul>
+<h3>Kalibrace</h3>
+<p>Software v3 vás při prvním spuštění provede průvodcem. Ve verzi 2.11 je postup podobný, ale bez průvodce.<sup><a href="#sources">1, 4</a></sup></p>
+<ol>
+<li><b>Směr motoru Z.</b> Podržte tlačítko a odpovězte, kterým směrem se kolo točí.</li>
+<li><b>Světlo.</b> Bez vzorku na stolku vystřeďte LED nad objektiv. Položte na stolek kousek papíru a posouvejte rameno nahoru a dolů, dokud není světelný kruh co nejmenší, obvykle asi 1 cm nad papírem. Utáhněte všechny tři šrouby.</li>
+<li><b>Kamera.</b> Najděte prázdné místo, mírně rozostřete a spusťte Full Auto-Calibrate. Výsledkem má být rovnoměrný světle šedý obraz.</li>
+<li><b>Vzorek.</b> Položte sklíčko <b>krycím sklíčkem dolů</b>, objektiv se dívá zespodu. Nejlepší je barvený preparát s hodně detaily, postačí i čisté sklíčko s tečkou od lihového fixu.</li>
+<li><b>Ostření.</b> Klávesami Page Up a Page Down pohybujte osou Z, dokud neuvidíte detaily, a pak stiskněte A pro automatické ostření. Nemělo by být potřeba víc než asi 12 000 kroků na jednu či druhou stranu.</li>
+<li><b>Propojení kamery a stolku.</b> Se zaostřeným místem plným detailů spusťte Auto-Calibrate Using Camera. Potřebuje to skenování i pohyb kliknutím.<sup><a href="#sources">4</a></sup></li>
+</ol>
+<h3>Vypínání a péče</h3>
+<ul>
+<li>Vždy zvolte <b>Shutdown</b> na kartě Power, počkejte 5 sekund a teprve pak odpojte napájení. Náhlé odpojení je nejčastější příčina poškozené karty SD.</li>
+<li>Tři posuvové šrouby naolejujte aspoň jednou za 3 měsíce.<sup><a href="#sources">4</a></sup></li>
+<li>Mikroskop není certifikovaný zdravotnický prostředek, nepoužívejte ho k diagnostice (naše poznámka).</li>
+</ul>
+<h3>Kontrolní seznam</h3>
+<ul class="chk">
+<li>Všechny tři osy se hýbou a každé tlačítko hýbe tou správnou.</li>
+<li>Prázdný obraz je rovnoměrně světle šedý.</li>
+<li>Vzorek je ostrý a automatické ostření funguje.</li>
+<li>Propojení kamery a stolku proběhlo bez chyby.</li>
+<li>Víte, jak mikroskop vypnout.</li>
+</ul>
+<h3>Když to nejde</h3>
+<p>Časté problémy najdete níže.</p>
+</div>
+</div>
+</section>
+
+
+<section class="section" id="troubleshooting">
+<div class="g rule">
+<div class="a1 mono">Řešení problémů</div>
+<div class="a4 prose">
+<h2>Časté problémy: příznak, příčina, náprava</h2>
+<p class="doc-note"><i aria-hidden="true"></i><span><b>Nejdřív napájení.</b> Než přepojíte jakýkoli kabel, vypněte mikroskop v softwaru a odpojte ho od zdroje.<sup><a href="#sources">4</a></sup></span></p>
+<ul>
+<li class="fix"><b>Mikroskop není v síti vidět.</b> Počkejte dvě minuty. Pak zkontrolujte, že je karta SD zasunutá až na doraz, na Raspberry Pi svítí kontrolky a svítí i ethernetový port.<sup><a href="#sources">4</a></sup></li>
+<li class="fix"><b>Hýbe se jiný motor.</b> Kabely motorů jsou prohozené. Poznamenejte si, které tlačítko hýbe kterou osou, mikroskop vypněte, vytáhněte zásuvku a konektory prohoďte.<sup><a href="#sources">4</a></sup></li>
+<li class="fix"><b>Nehýbe se žádný motor.</b> Zkontrolujte, že Sangaboard sedí na všech pinech a má napájení a že jsou konektory zacvaknuté.<sup><a href="#sources">4</a></sup></li>
+<li class="fix"><b>Nehýbe se jeden motor.</b> Nejspíš má uvolněný kabel v Sangaboardu.<sup><a href="#sources">4</a></sup></li>
+<li class="fix"><b>Jednolitá barva, nejde zaostřit.</b> Nejčastěji je sklíčko vzhůru nohama: krycí sklíčko musí být u objektivu. Pak zkontrolujte, že tubusová čočka a objektiv nejsou šikmo a že se objektiv nedotýká sklíčka.<sup><a href="#sources">4</a></sup></li>
+<li class="fix"><b>Obraz je tmavý, nerovnoměrný nebo zabarvený.</b> Spusťte znovu kalibraci kamery. Když to nepomůže, srovnejte světlo a hledejte prach mezi LED a objektivem.<sup><a href="#sources">4</a></sup></li>
+<li class="fix"><b>„Moved the stage by … but saw no motion.“</b> V obraze je málo detailů. Zaostřete na členitější místo vzorku a propojení kamery a stolku zopakujte.<sup><a href="#sources">4</a></sup></li>
+<li class="fix"><b>Mikroskop se při skenování zpomaluje nebo vypíná.</b> Zdroj může být slabý; použijte 5 V a aspoň 3 A.<sup><a href="#sources">4</a></sup></li>
+<li class="fix"><b>Pořád nevíte.</b> Zeptejte se na <a href="https://openflexure.discourse.group/">fóru OpenFlexure</a>.</li>
+</ul>
+</div>
+</div>
+</section>
+
+
+<section class="section" id="sources">
+<div class="g rule">
+<div class="a1 mono">Zdroje</div>
+<div class="a4 prose src">
+<ol>
+<li>OpenFlexure: <a href="https://build.openflexure.org/openflexure-microscope/v7.0.0-beta6/high_res_microscope.html">návod ke stavbě v7.0.0-beta6</a>, mikroskop s vysokým rozlišením a s levnou optikou, včetně stránek dílů a řešení problémů (<a href="https://gitlab.com/openflexure/openflexure-microscope/-/tree/v7.0.0-beta6/docs">zdrojové soubory</a>, CERN-OHL-S-2.0). Ověřeno 26. 12. 2026.</li>
+<li>OpenFlexure: <a href="https://gitlab.com/openflexure/openflexure-microscope/-/tree/v7.0.0-beta5">zdroje OpenSCAD v7.0.0-beta5</a>, ze kterých je náš model a vizualizace (CERN-OHL-S-2.0). Vizualizace na této stránce sdílíme pod stejnou licencí.</li>
+<li>OpenFlexure: <a href="https://openflexure.org/projects/microscope/install">instalace softwaru</a> (verze systému, požadavky na Raspberry Pi, zápis karty). Ověřeno 26. 12. 2026.</li>
+<li>OpenFlexure: <a href="https://openflexure.gitlab.io/microscope-handbook">Microscope Handbook</a> (<a href="https://gitlab.com/openflexure/microscope-handbook">zdrojové soubory</a>, CC BY-SA 4.0): nastavení, kalibrace, údržba, řešení problémů. Ověřeno 26. 12. 2026.</li>
+<li>TauLab: <a href="https://taulab.eu/openflexure/3-ofmv7-bag-of-bits.html">OFMv7 bag of bits</a> (obsah sáčku). Ověřeno 18. 12. 2026.</li>
+</ol>
+<p>Mikroskop navrhl projekt OpenFlexure (Richard Bowman, Julian Stirling a další). Autoři s námi nejsou spojení a tento návod neschválili.</p>
+</div>
+</div>
+</section>

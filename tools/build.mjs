@@ -129,6 +129,8 @@ const CONTENT = [
   { id: 'sil', cs: 'navody/so101-lerobot-simulace/', en: 'en/guides/so101-lerobot-simulation/', nav: 'navody' },
   { id: 'sil-kamery', cs: 'navody/so101-lerobot-kamery/', en: 'en/guides/so101-lerobot-cameras/', nav: 'navody' },
   { id: 'checklist', cs: 'navody/so101-sestaveni/kontrolni-seznam/', en: 'en/guides/so101-assembly/checklist/', nav: 'navody' },
+  // draft: written from the authors' instructions, nobody here has built it; noindex, unlinked until the owner has reviewed it
+  { id: 'openflexure-assembly', cs: 'navody/openflexure-sestaveni/', en: 'en/guides/openflexure-assembly/', nav: 'navody', draft: true },
   // purchase plans: one page per robot map (data/components/<id>.json), generated from its data, SO-101 first
   ...['so101', ...robotIds().filter(id => id !== 'so101')].map(id => ({ id: id === 'so101' ? 'plan' : 'plan-' + id, ...planPaths(id), nav: null,
     draft: !!(loadMap(id).page || {}).draft, gen: L => planPageSource(PLAN[id], loadMap(id).page, L), from: `data/components/${id}.json` })),
