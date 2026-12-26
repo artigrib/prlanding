@@ -63,7 +63,7 @@
 <li>A LiPo charger, a fireproof bag and a battery voltage alarm.<sup><a href="#sources">1</a></sup></li>
 </ul>
 <h3>Check before you buy</h3>
-<p>The authors’ parts list dates from 2020 and some parts are no longer sold. For two of the replacements it matters which one you buy:</p>
+<p>The authors’ parts list dates from 2020 and some parts are no longer sold. Two parts look easy to replace, but it matters which one you buy. The buying plan lists the right ones, Camera Module 2 and the Adafruit board:</p>
 <ul>
 <li class="fix"><b>Camera: the authors’ software needs Camera Module 2, not Module 3.</b> It reads the picture from <code>/dev/video0</code> through the legacy camera system of Raspberry Pi OS.<sup><a href="#sources">4, 6</a></sup> According to Raspberry Pi, that system supports only Camera Module 1, Module 2 and the HQ Camera and will never support newer modules.<sup><a href="#sources">7</a></sup> With Module 3 the rover would drive, but you would have to get the picture working yourself.</li>
 <li class="fix"><b>Servo board: Adafruit and Waveshare are not powered the same way.</b> The authors’ diagram assumes the Adafruit Servo HAT, fed by its own 6 V branch.<sup><a href="#sources">2</a></sup> The Waveshare Servo Driver HAT has the same PCA9685 chip, but feeds the servos from its own 5 V rail, which is tied to the Raspberry Pi from the factory and delivers 3 A at most. Its VIN input takes 6 to 12 V.<sup><a href="#sources">8</a></sup> So don’t copy the authors’ wiring onto it unchanged, see <a href="#hat">stage 4</a>.</li>
@@ -159,6 +159,7 @@
 <li><b>Converter 2 (Raspberry Pi):</b> the cable with the USB-C plug on OUT+ and OUT−. If it is a data cable, use only red and GND and cut off the data wires.</li>
 <li><b>The battery connector</b> comes last. Plus to plus; the XT60 body is marked.</li>
 </ol>
+<p>The Adafruit Servo HAT comes as a kit. Solder on its Raspberry Pi header, the servo pins and the power terminal now.<sup><a href="#sources">12</a></sup></p>
 <h3 id="voltages">Setting the voltages</h3>
 <p>Do this <b>before you connect the Raspberry Pi or any servo to the converters</b>. Turn both switches off, connect the battery, turn on the main switch and measure the output with a multimeter while you turn the blue trimmer:<sup><a href="#sources">2</a></sup></p>
 <ul>
@@ -442,6 +443,7 @@ python config_motor_pins.py</code></pre>
 <li>Docker: <a href="https://docs.docker.com/engine/install/raspberry-pi-os/">Install on Raspberry Pi OS (32-bit)</a>. Checked 26 Dec 2026.</li>
 <li>Canonical: <a href="https://ubuntu.com/blog/ros-foxy-ros-melodic-eol">ROS Melodic end of life</a>. Checked 26 Dec 2026.</li>
 <li>Parallax: documentation of servos 900-00005 and 900-00008 in the project’s <a href="https://github.com/esa-prl/ExoMy/tree/master/Datasheets">Datasheets</a> folder. Checked 26 Dec 2026.</li>
+<li>Adafruit: <a href="https://www.adafruit.com/product/2327">16-Channel PWM / Servo HAT, product 2327</a>. Checked 26 Dec 2026.</li>
 </ol>
 <p class="a4 src" style="margin-top:16px">The step renders (figs 3 to 6) are made from the ExoMy CAD model (ESA Planetary Robotics Lab), modified, and carry the same GPL-3.0 licence as the model, see <a href="{root}img/assembly/exomy/NOTICE.txt">NOTICE</a>. printedrobotics.cz is not affiliated with the project or with ESA.</p>
 </div>

@@ -5,7 +5,7 @@
   "generated": "2026-12-18",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
-  "source": "Parts from the ExoMy purchasing BoM v1.0.2 (wiki BoM/PI_ExoMy_Purchasing_BoM.xlsx). Shop pages opened 2026-12-17/18. We are not a seller.",
+  "source": "Parts from the ExoMy purchasing BoM v1.0.2 (wiki BoM/PI_ExoMy_Purchasing_BoM.xlsx). Shop pages opened 2026-12-17/18; camera and servo board 2026-12-26. We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -38,7 +38,9 @@
   "rotorama",
   "prusa",
   "craftcloud",
-  "botland_cz"
+  "botland_cz",
+  "berrybase",
+  "rs_cz"
  ],
  "variants": {
   "checks": {},
@@ -72,7 +74,7 @@
     {
      "component": "exomy.pwm",
      "qty": 1,
-     "source": "rpishop"
+     "source": "digikey"
     },
     {
      "component": "exomy.cam",
@@ -266,16 +268,16 @@
    "level": "changed",
    "title": "Substitutes for the 2020 BoM",
    "title_cs": "Náhrady za BoM z roku 2020",
-   "text": "Servo HAT: Waveshare (PCA9685) instead of Adafruit; camera: Module 3 instead of the discontinued v2 (check the mast holder fits); LiPo: 3S 2800 mAh XT60 instead of Conrad 3S 3000 mAh; DC-DC: LM2596 instead of VMA404. RS had the Parallax servos unavailable on 2026-12-18; DigiKey had them.",
-   "text_cs": "Servo HAT: Waveshare (PCA9685) místo Adafruit; kamera: Module 3 místo ukončené v2 (ověřte držák ve stožáru); LiPo: 3S 2800 mAh XT60 místo Conrad 3S 3000 mAh; DC-DC: LM2596 místo VMA404. RS měl 18. 12. 2026 serva Parallax nedostupná, DigiKey je měl."
+   "text": "LiPo: 3S 2800 mAh XT60 instead of Conrad 3S 3000 mAh; DC-DC: LM2596 instead of VMA404. RS had the Parallax servos unavailable on 2026-12-18; DigiKey had them.",
+   "text_cs": "LiPo: 3S 2800 mAh XT60 místo Conrad 3S 3000 mAh; DC-DC: LM2596 místo VMA404. RS měl 18. 12. 2026 serva Parallax nedostupná, DigiKey je měl."
   },
   {
-   "id": "subs_fit",
+   "id": "keep_original",
    "level": "verify",
-   "title": "Two substitutes do not drop straight in",
-   "title_cs": "Dvě náhrady nejdou použít beze změny",
-   "text": "Camera: the authors' software uses the legacy camera system, which supports Camera Module 1, 2 and HQ but not Module 3; look for a Module 2 if you want the picture without changing the software. Servo board: the Waveshare HAT feeds the servos from its own 5 V rail (3 A at most) tied to the Raspberry Pi, so the authors' wiring with two converters does not fit it unchanged; the Adafruit HAT from the project BOM does. Details and sources are in stages 0 and 4 of the guide.",
-   "text_cs": "Kamera: software autorů používá starší systém kamery, který podporuje Camera Module 1, 2 a HQ, ale ne Module 3. Chcete-li obraz bez úprav softwaru, sežeňte Module 2. Deska serv: Waveshare HAT živí serva z vlastní větve 5 V (nejvýš 3 A) spojené s Raspberry Pi, takže na ni zapojení autorů se dvěma měniči beze změny nesedí; na Adafruit HAT z BOM projektu ano. Podrobnosti a zdroje jsou v etapách 0 a 4 návodu."
+   "title": "Do not substitute the camera and the servo board",
+   "title_cs": "Kameru a desku serv nenahrazujte",
+   "text": "Camera: the authors' software uses the legacy camera system, which supports Camera Module 1, 2 and HQ but not Module 3. Module 2 was hard to get on 2026-12-26: on order at RPishop, sold out at The Pi Hut. The delivery time above does not count this wait. BerryBase had the NoIR version of Module 2 in stock; it has no infrared filter, so daylight colours look off. The camera comes with a 15 cm cable; ExoMy needs about 30 cm through the mast. Servo board: the Waveshare HAT feeds the servos from its own 5 V rail (3 A at most) tied to the Raspberry Pi, so the authors' wiring does not fit it. Details and sources are in stages 0 and 4 of the guide.",
+   "text_cs": "Kamera: software autorů používá starší systém kamery, který podporuje Camera Module 1, 2 a HQ, ale ne Module 3. Module 2 se 26. 12. 2026 sháněl těžko: v RPishopu na objednávku, v The Pi Hut vyprodaný. Doba dodání výše toto čekání nezahrnuje. BerryBase měl skladem verzi NoIR; nemá infračervený filtr, takže barvy na denním světle nesedí. Kamera má kabel 15 cm, ExoMy potřebuje asi 30 cm skrz stožár. Deska serv: Waveshare HAT živí serva z vlastní větve 5 V (nejvýš 3 A) spojené s Raspberry Pi, takže na ni zapojení autorů nesedí. Podrobnosti a zdroje jsou v etapách 0 a 4 návodu."
   }
  ],
  "safety": [
@@ -311,14 +313,14 @@
   },
   {
    "id": "exomy.pwm",
-   "part": "waveshare-servo-driver-hat",
+   "part": "adafruit-servo-hat-2327",
    "group": "Electronics",
    "role": "PWM for 12 servos",
    "role_cs": "PWM pro 12 serv"
   },
   {
    "id": "exomy.cam",
-   "part": "raspberry-pi-camera-3",
+   "part": "rpi-camera-v2",
    "group": "Electronics",
    "role": "Head camera",
    "role_cs": "Kamera v hlavě"

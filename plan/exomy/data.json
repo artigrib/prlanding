@@ -1,10 +1,10 @@
 {
  "meta": {
   "robot": "exomy",
-  "generated": "2026-12-21",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
-  "source": "Parts from the ExoMy purchasing BoM v1.0.2 (wiki BoM/PI_ExoMy_Purchasing_BoM.xlsx). Shop pages opened 2026-12-17/18. We are not a seller.",
+  "source": "Parts from the ExoMy purchasing BoM v1.0.2 (wiki BoM/PI_ExoMy_Purchasing_BoM.xlsx). Shop pages opened 2026-12-17/18; camera and servo board 2026-12-26. We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -176,6 +176,40 @@
     2,
     6
    ]
+  },
+  "berrybase": {
+   "name": "BerryBase",
+   "country": "DE",
+   "url": "https://www.berrybase.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    6,
+    15
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    7
+   ],
+   "shipping_note": "Product pages say 'Prices incl. VAT plus shipping costs', free shipping from 200 €.",
+   "shipping_note_cs": "Stránky produktů uvádějí „ceny vč. DPH plus doprava“, doprava zdarma od 200 €."
+  },
+  "rs_cz": {
+   "name": "RS Components CZ",
+   "country": "CZ",
+   "url": "https://cz.rs-online.com/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    5
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "Free delivery over 1 650 CZK; the cost for smaller orders is not on the product page (range is our estimate).",
+   "shipping_note_cs": "Doprava zdarma nad 1 650 Kč; cenu u menších objednávek stránka produktu neuvádí (rozpětí je náš odhad).",
+   "eta_days_estimate": [
+    1,
+    5
+   ]
   }
  },
  "variants": {
@@ -210,7 +244,7 @@
     {
      "component": "exomy.pwm",
      "qty": 1,
-     "source": "rpishop"
+     "source": "digikey"
     },
     {
      "component": "exomy.cam",
@@ -404,16 +438,16 @@
    "level": "changed",
    "title": "Substitutes for the 2020 BoM",
    "title_cs": "Náhrady za BoM z roku 2020",
-   "text": "Servo HAT: Waveshare (PCA9685) instead of Adafruit; camera: Module 3 instead of the discontinued v2 (check the mast holder fits); LiPo: 3S 2800 mAh XT60 instead of Conrad 3S 3000 mAh; DC-DC: LM2596 instead of VMA404. RS had the Parallax servos unavailable on 2026-12-18; DigiKey had them.",
-   "text_cs": "Servo HAT: Waveshare (PCA9685) místo Adafruit; kamera: Module 3 místo ukončené v2 (ověřte držák ve stožáru); LiPo: 3S 2800 mAh XT60 místo Conrad 3S 3000 mAh; DC-DC: LM2596 místo VMA404. RS měl 18. 12. 2026 serva Parallax nedostupná, DigiKey je měl."
+   "text": "LiPo: 3S 2800 mAh XT60 instead of Conrad 3S 3000 mAh; DC-DC: LM2596 instead of VMA404. RS had the Parallax servos unavailable on 2026-12-18; DigiKey had them.",
+   "text_cs": "LiPo: 3S 2800 mAh XT60 místo Conrad 3S 3000 mAh; DC-DC: LM2596 místo VMA404. RS měl 18. 12. 2026 serva Parallax nedostupná, DigiKey je měl."
   },
   {
-   "id": "subs_fit",
+   "id": "keep_original",
    "level": "verify",
-   "title": "Two substitutes do not drop straight in",
-   "title_cs": "Dvě náhrady nejdou použít beze změny",
-   "text": "Camera: the authors' software uses the legacy camera system, which supports Camera Module 1, 2 and HQ but not Module 3; look for a Module 2 if you want the picture without changing the software. Servo board: the Waveshare HAT feeds the servos from its own 5 V rail (3 A at most) tied to the Raspberry Pi, so the authors' wiring with two converters does not fit it unchanged; the Adafruit HAT from the project BOM does. Details and sources are in stages 0 and 4 of the guide.",
-   "text_cs": "Kamera: software autorů používá starší systém kamery, který podporuje Camera Module 1, 2 a HQ, ale ne Module 3. Chcete-li obraz bez úprav softwaru, sežeňte Module 2. Deska serv: Waveshare HAT živí serva z vlastní větve 5 V (nejvýš 3 A) spojené s Raspberry Pi, takže na ni zapojení autorů se dvěma měniči beze změny nesedí; na Adafruit HAT z BOM projektu ano. Podrobnosti a zdroje jsou v etapách 0 a 4 návodu."
+   "title": "Do not substitute the camera and the servo board",
+   "title_cs": "Kameru a desku serv nenahrazujte",
+   "text": "Camera: the authors' software uses the legacy camera system, which supports Camera Module 1, 2 and HQ but not Module 3. Module 2 was hard to get on 2026-12-26: on order at RPishop, sold out at The Pi Hut. The delivery time above does not count this wait. BerryBase had the NoIR version of Module 2 in stock; it has no infrared filter, so daylight colours look off. The camera comes with a 15 cm cable; ExoMy needs about 30 cm through the mast. Servo board: the Waveshare HAT feeds the servos from its own 5 V rail (3 A at most) tied to the Raspberry Pi, so the authors' wiring does not fit it. Details and sources are in stages 0 and 4 of the guide.",
+   "text_cs": "Kamera: software autorů používá starší systém kamery, který podporuje Camera Module 1, 2 a HQ, ale ne Module 3. Module 2 se 26. 12. 2026 sháněl těžko: v RPishopu na objednávku, v The Pi Hut vyprodaný. Doba dodání výše toto čekání nezahrnuje. BerryBase měl skladem verzi NoIR; nemá infračervený filtr, takže barvy na denním světle nesedí. Kamera má kabel 15 cm, ExoMy potřebuje asi 30 cm skrz stožár. Deska serv: Waveshare HAT živí serva z vlastní větve 5 V (nejvýš 3 A) spojené s Raspberry Pi, takže na ni zapojení autorů nesedí. Podrobnosti a zdroje jsou v etapách 0 a 4 návodu."
   }
  ],
  "safety": [
@@ -561,70 +595,104 @@
   },
   {
    "id": "exomy.pwm",
-   "name": "Waveshare Servo Driver HAT, 16 ch, PCA9685",
-   "name_cs": "Waveshare Servo Driver HAT, 16 kanálů, PCA9685",
+   "name": "Adafruit 16-Channel PWM / Servo HAT for Raspberry Pi, kit (2327)",
+   "name_cs": "Adafruit Servo HAT pro Raspberry Pi, 16 kanálů, stavebnice (2327)",
    "specs": {
-    "code": "WAV074",
+    "mpn": "2327",
     "chip": "PCA9685"
    },
    "sources": [
     {
-     "id": "rpishop",
-     "supplier": "rpishop",
-     "label": "RPishop.cz",
-     "url": "https://rpishop.cz/servo-drivery/1602-waveshare-servo-driver-hat-pro-raspberry-pi-16kanalovy-12bit-i2c.html",
-     "price": 415,
+     "id": "digikey",
+     "supplier": "digikey",
+     "label": "DigiKey",
+     "url": "https://www.digikey.cz/en/products/detail/adafruit-industries-llc/2327/5629420",
+     "price": 472.29,
      "currency": "CZK",
      "per": 1,
-     "stock": "In stock (5+ pcs)",
+     "stock": "In stock (29 pcs)",
      "eta_days": [
-      1,
-      3
+      2,
+      5
      ],
-     "checked": "2026-12-18",
+     "checked": "2026-12-26",
      "status": "verified",
      "recommend": true,
-     "note": "Same PCA9685 chip and I²C address as the Adafruit HAT in the project BOM.",
-     "note_cs": "Stejný čip PCA9685 a adresa I²C jako Adafruit HAT z BOM projektu."
+     "note": "Comes as a kit: the pin headers and the power terminal have to be soldered on.",
+     "note_cs": "Dodává se jako stavebnice: konektory a svorku napájení je potřeba připájet."
+    },
+    {
+     "id": "berrybase",
+     "supplier": "berrybase",
+     "label": "BerryBase",
+     "url": "https://www.berrybase.de/en/adafruit-16-channel-pwm-servo-hat-for-raspberry-pi",
+     "price": 17.8,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "Only 1 left",
+     "eta_days": [
+      3,
+      7
+     ],
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true
     }
    ],
    "group": "Electronics",
    "role": "PWM for 12 servos",
    "role_cs": "PWM pro 12 serv",
-   "part": "waveshare-servo-driver-hat"
+   "part": "adafruit-servo-hat-2327"
   },
   {
    "id": "exomy.cam",
-   "name": "Raspberry Pi Camera Module 3",
-   "name_cs": "Raspberry Pi Camera Module 3",
+   "name": "Raspberry Pi Camera Module 2 (8 MP, IMX219), original",
+   "name_cs": "Raspberry Pi Camera Module 2 (8 MP, IMX219), originální",
    "specs": {
-    "code": "OFI103"
+    "sensor": "Sony IMX219, 8 MP"
    },
+   "constraints": [
+    "OpenFlexure is designed around the original Camera Module 2: clones with another board size may not fit the camera mount."
+   ],
    "sources": [
+    {
+     "id": "rs_cz",
+     "supplier": "rs_cz",
+     "label": "RS Components CZ",
+     "url": "https://cz.rs-online.com/web/p/kamery-raspberry-pi/9132664",
+     "price": 527.95,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "Temporarily sold out; the page said shipping resumes 9 Dec 2026",
+     "eta_days": [
+      1,
+      5
+     ],
+     "checked": "2026-10-26",
+     "status": "verified",
+     "recommend": true
+    },
     {
      "id": "rpishop",
      "supplier": "rpishop",
      "label": "RPishop.cz",
-     "url": "https://rpishop.cz/mipi-kamerove-moduly/5599-raspberry-pi-camera-3.html",
-     "price": 719,
+     "url": "https://rpishop.cz/mipi-kamerove-moduly/329-raspberry-pi-kamera-modul-v2.html",
+     "price": 399,
      "currency": "CZK",
      "per": 1,
-     "stock": "In stock (5+ pcs)",
-     "eta_days": [
-      1,
-      3
-     ],
-     "checked": "2026-12-17",
+     "stock": "On order; the restock date shown (25 Nov 2026) had passed",
+     "eta_days": null,
+     "checked": "2026-12-26",
      "status": "verified",
      "recommend": true,
-     "note": "Includes a 15 cm cable; ExoMy needs a longer one (≈ 30 cm) through the mast.",
-     "note_cs": "S kabelem 15 cm; ExoMy potřebuje delší (≈ 30 cm) skrz stožár."
+     "note": "Includes a 15 cm cable.",
+     "note_cs": "S kabelem 15 cm."
     }
    ],
    "group": "Electronics",
    "role": "Head camera",
    "role_cs": "Kamera v hlavě",
-   "part": "raspberry-pi-camera-3"
+   "part": "rpi-camera-v2"
   },
   {
    "id": "exomy.dcdc",

@@ -98,7 +98,7 @@
 <li>Nabíječka LiPo, ohnivzdorný vak a hlídač napětí baterie.<sup><a href="#zdroje">1</a></sup></li>
 </ul>
 <h3>Ověřte před nákupem</h3>
-<p>Kusovník autorů je z roku 2020 a část dílů se už neprodává. U dvou náhrad záleží na tom, jakou koupíte:</p>
+<p>Kusovník autorů je z roku 2020 a část dílů se už neprodává. Dva díly vypadají snadno nahraditelně, ale záleží na tom, které koupíte. Plán nákupu obsahuje ty správné, Camera Module 2 a desku Adafruit:</p>
 <ul>
 <li class="fix"><b>Kamera: kvůli softwaru autorů Camera Module 2, ne Module 3.</b> Software čte obraz z <code>/dev/video0</code> přes starší systém kamery v Raspberry Pi OS.<sup><a href="#zdroje">4, 6</a></sup> Ten podle Raspberry Pi podporuje jen Camera Module 1, Module 2 a HQ Camera, novější moduly nikdy podporovat nebude.<sup><a href="#zdroje">7</a></sup> S Module 3 by rover jezdil, ale obraz byste museli zprovoznit sami.</li>
 <li class="fix"><b>Deska pro serva: Adafruit a Waveshare se nenapájejí stejně.</b> Schéma autorů počítá s deskou Adafruit Servo HAT, kterou napájí samostatná větev 6 V.<sup><a href="#zdroje">2</a></sup> Waveshare Servo Driver HAT má stejný čip PCA9685, ale serva živí z vlastní větve 5 V, která je z výroby propojená s Raspberry Pi a dá nejvýš 3 A. Vstup VIN má 6 až 12 V.<sup><a href="#zdroje">8</a></sup> Zapojení autorů na ni proto nepřenášejte beze změny, viz <a href="#hat">etapa 4</a>.</li>
@@ -194,6 +194,7 @@
 <li><b>Měnič 2 (Raspberry Pi):</b> na OUT+ a OUT− kabel s koncovkou USB-C. Z datového kabelu použijte jen červenou a GND, datové vodiče odstřihněte.</li>
 <li><b>Konektor baterie</b> až nakonec. Plus na plus, označení je na těle XT60.</li>
 </ol>
+<p>Adafruit Servo HAT se dodává jako stavebnice. Připájejte teď konektor pro Raspberry Pi, piny pro serva a svorku napájení.<sup><a href="#zdroje">12</a></sup></p>
 <h3 id="napeti">Nastavení napětí</h3>
 <p>Udělejte to <b>dřív, než k měničům připojíte Raspberry Pi nebo serva</b>. Oba vypínače vypněte, připojte baterii, zapněte hlavní vypínač a na výstupu měřte multimetrem. Otáčejte modrým trimrem:<sup><a href="#zdroje">2</a></sup></p>
 <ul>
@@ -477,6 +478,7 @@ python config_motor_pins.py</code></pre>
 <li>Docker: <a href="https://docs.docker.com/engine/install/raspberry-pi-os/">Install on Raspberry Pi OS (32-bit)</a>. Ověřeno 26. 12. 2026.</li>
 <li>Canonical: <a href="https://ubuntu.com/blog/ros-foxy-ros-melodic-eol">konec podpory ROS Melodic</a>. Ověřeno 26. 12. 2026.</li>
 <li>Parallax: dokumentace serv 900-00005 a 900-00008 ve složce <a href="https://github.com/esa-prl/ExoMy/tree/master/Datasheets">Datasheets</a> projektu. Ověřeno 26. 12. 2026.</li>
+<li>Adafruit: <a href="https://www.adafruit.com/product/2327">16-Channel PWM / Servo HAT, produkt 2327</a>. Ověřeno 26. 12. 2026.</li>
 </ol>
 <p class="a4 src" style="margin-top:16px">Rendery kroků (obr. 3 až 6) vycházejí z CAD modelu ExoMy (ESA Planetary Robotics Lab), jsou upravené a stejně jako model mají licenci GPL-3.0, viz <a href="../../img/assembly/exomy/NOTICE.txt">NOTICE</a>. printedrobotics.cz není s projektem ani s ESA spojený.</p>
 </div>

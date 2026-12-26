@@ -26,6 +26,22 @@
    "checked": "2026-10-26",
    "status": "verified",
    "recommend": true
+  },
+  {
+   "id": "rpishop",
+   "supplier": "rpishop",
+   "label": "RPishop.cz",
+   "url": "https://rpishop.cz/mipi-kamerove-moduly/329-raspberry-pi-kamera-modul-v2.html",
+   "price": 399,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "On order; the restock date shown (25 Nov 2026) had passed",
+   "eta_days": null,
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true,
+   "note": "Includes a 15 cm cable.",
+   "note_cs": "S kabelem 15 cm."
   }
  ]
 }
