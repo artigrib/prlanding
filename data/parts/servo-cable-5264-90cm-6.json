@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "servo-cable-5264-90cm-6",
+ "name": "Bus servo cable 5264 3-pin, 900 mm, 6 pcs",
+ "name_cs": "Kabel pro sběrnicová serva 5264 3pin, 900 mm, 6 ks",
+ "specs": {
+  "sku": "34172",
+  "length": "900 mm"
+ },
+ "sources": [
+  {
+   "id": "waveshare",
+   "supplier": "waveshare",
+   "label": "Waveshare",
+   "url": "https://www.waveshare.com/sr-cable-5264-3pin.htm?sku=34172",
+   "price": 3.99,
+   "currency": "USD",
+   "per": 1,
+   "eta_days": [
+    7,
+    20
+   ],
+   "vat_customs": "Non-EU seller: price without VAT; import VAT and duty may apply.",
+   "checked": "2026-12-17",
+   "status": "verified",
+   "recommend": true,
+   "note": "The project asks for about 1 m of cable; two cables can be chained if a run is longer. Seen in a stored copy of the page dated 2026-12-17; stock is not stated.",
+   "note_cs": "Projekt počítá asi s 1 m kabelu; na delší úsek propojte dva. Viděno v uložené kopii stránky ze 17. 12. 2026; sklad stránka neuvádí."
+  }
+ ]
+}

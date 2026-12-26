@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "usb-c-pd-dc-12v-5a",
+ "name": "USB-C PD to DC 5.5 mm cable, 12 V 5 A (Adafruit 5450)",
+ "name_cs": "Kabel USB-C PD na DC 5,5 mm, 12 V 5 A (Adafruit 5450)",
+ "specs": {
+  "output": "12 V, 5 A",
+  "length": "1.2 m",
+  "plug": "5.5 × 2.5 mm, fits 2.1 mm"
+ },
+ "sources": [
+  {
+   "id": "eckstein",
+   "supplier": "eckstein",
+   "label": "Eckstein",
+   "url": "https://eckstein-shop.de/Adafruit-USB-Type-C-31-PD-to-55mm-Barrel-Jack-Cable-12V-5A-Output-EN",
+   "price": 13.95,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    4,
+    9
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true,
+   "note": "Carries the 60 W per port that the project asks for; common 3 A cables stop at 36 W. Stock is not stated on the page.",
+   "note_cs": "Přenese 60 W na port, jak projekt žádá; běžné kabely na 3 A končí na 36 W. Sklad stránka neuvádí."
+  }
+ ]
+}

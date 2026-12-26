@@ -1,11 +1,11 @@
 {
  "meta": {
   "robot": "koch",
-  "generated": "2026-12-24",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "Koch v1.1 README BOM (read 2026-12-18); Generation Robots pages opened 2026-12-18, some served as stored copies from 25–26 Oct 2026 (their own dates). We are not a seller.",
+  "source": "Koch v1.1 README BOM (read 2026-12-18); Generation Robots pages opened 2026-12-18, some served as stored copies from 25–26 Oct 2026 (their own dates). Converter and jumper wires opened 2026-12-26. We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -58,18 +58,6 @@
     15
    ],
    "shipping_status": "estimate"
-  },
-  "botland": {
-   "name": "Botland",
-   "country": "PL",
-   "url": "https://botland.store/",
-   "vat": "eu_oss",
-   "shipping_eur": [
-    8,
-    15
-   ],
-   "shipping_status": "estimate",
-   "shipping_note": "GLS from 8.07 € (seen 2026-10-30)"
   },
   "alza": {
    "name": "Alza",
@@ -139,6 +127,35 @@
     0
    ],
    "shipping_status": "unverified"
+  },
+  "laskakit": {
+   "name": "LaskaKit",
+   "country": "CZ",
+   "url": "https://www.laskakit.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.8
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Published CZ rates: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD to the door 103–115 Kč; pickup points free from 1,000 Kč, door delivery free from 2,000 Kč. Order by 11:00 on a working day for same-day dispatch from Rychnov nad Kněžnou.",
+   "shipping_note_cs": "Zveřejněné sazby v ČR: Zásilkovna 68 Kč, Balíkovna 70 Kč, DPD Pickup 77 Kč, GLS/DPD na adresu 103–115 Kč; na výdejní místo zdarma od 1 000 Kč, na adresu zdarma od 2 000 Kč. Objednávky do 11:00 v pracovní den odcházejí z Rychnova nad Kněžnou týž den.",
+   "dispatch_days": [
+    0,
+    1
+   ],
+   "transit_days": [
+    1,
+    2
+   ],
+   "shipping_source": {
+    "url": "https://www.laskakit.cz/en/shipping-and-payment/",
+    "checked": "2026-12-18"
+   },
+   "eta_days_estimate": [
+    1,
+    3
+   ]
   }
  },
  "variants": {
@@ -191,9 +208,24 @@
      "source": "eckstein"
     },
     {
-     "component": "koch.wiring",
+     "component": "koch.step_down",
      "qty": 1,
-     "source": "botland"
+     "source": "laskakit"
+    },
+    {
+     "component": "koch.wires_mm",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "koch.wires_mf",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "koch.wires_ff",
+     "qty": 1,
+     "source": "laskakit"
     },
     {
      "component": "koch.psu_12v",
@@ -254,9 +286,24 @@
      "source": "eckstein"
     },
     {
-     "component": "koch.wiring",
+     "component": "koch.step_down",
      "qty": 1,
-     "source": "botland"
+     "source": "laskakit"
+    },
+    {
+     "component": "koch.wires_mm",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "koch.wires_mf",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "koch.wires_ff",
+     "qty": 1,
+     "source": "laskakit"
     },
     {
      "component": "koch.psu_12v",
@@ -747,37 +794,138 @@
    "part": "bus-servo-driver-board"
   },
   {
-   "id": "koch.wiring",
-   "name": "DC-DC step-down 12 V → 5 V (≥ 3 A) and a set of Dupont jumper wires (follower)",
-   "name_cs": "Měnič DC-DC 12 V → 5 V (≥ 3 A) a sada propojovacích kabelů Dupont (follower)",
-   "specs": {},
-   "constraints": [],
-   "substitutes": [],
+   "id": "koch.step_down",
+   "name": "Step-down converter 5 V, 5 A (TPS40057), screw terminals",
+   "name_cs": "Step-down měnič 5 V, 5 A (TPS40057), svorky",
+   "specs": {
+    "code": "LA122032",
+    "input": "9–35 V",
+    "output": "5 V, 5 A max",
+    "size": "45 × 31 × 16 mm"
+   },
    "sources": [
     {
-     "id": "botland",
-     "supplier": "botland",
-     "label": "Buck converter + jumper wires, estimate",
-     "url": "https://botland.store/",
-     "price": 15,
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/step-down-menic-5v-5a-tps40057/",
+     "price": 4,
      "currency": "EUR",
      "per": 1,
+     "stock": "In stock (23 pcs)",
      "eta_days": [
-      3,
-      7
+      1,
+      3
      ],
-     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
-     "checked": "2026-12-18",
-     "status": "estimate",
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-26",
+     "status": "verified",
      "recommend": true,
-     "note": "Project BOM: voltage reducer ≈ 14 €, jumper wire set ≈ 9 € (Amazon FR). Any 12 V → 5 V buck module rated ≥ 3 A works.",
-     "note_cs": "BOM projektu: měnič ≈ 14 €, sada kabelů ≈ 9 € (Amazon FR). Poslouží libovolný měnič 12 V → 5 V na ≥ 3 A."
+     "note": "Fixed 5 V output, nothing to adjust. Check the polarity marks before connecting: a customer reports that IN+ is printed wrong on the underside.",
+     "note_cs": "Pevný výstup 5 V, nic se nenastavuje. Před zapojením zkontrolujte polaritu: podle zákazníka je IN+ na spodní straně označené chybně."
     }
    ],
    "group": "Electronics",
-   "role": "5 V for the follower's XL330s; jumper wires",
-   "role_cs": "5 V pro XL330 followeru; propojovací kabely",
-   "part": "koch-wiring-kit"
+   "role": "12 V → 5 V for the follower's XL330 servos",
+   "role_cs": "12 V → 5 V pro serva XL330 followeru",
+   "part": "step-down-5v-5a-tps40057"
+  },
+  {
+   "id": "koch.wires_mm",
+   "name": "Dupont jumper wires male–male 20 cm, 40 pcs",
+   "name_cs": "Propojovací kabely Dupont samec–samec 20 cm, 40 ks",
+   "specs": {
+    "code": "LA150005"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/dupont-propojovaci-kabely-m-m-40ks-samec-samec--20cm-/",
+     "price": 1.96,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (51 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Follower wiring",
+   "role_cs": "Zapojení followeru",
+   "part": "dupont-mm-20cm-40"
+  },
+  {
+   "id": "koch.wires_mf",
+   "name": "Dupont jumper wires male–female 10 cm, 40 pcs",
+   "name_cs": "Propojovací kabely Dupont samec–samice 10 cm, 40 ks",
+   "specs": {
+    "code": "LA150016"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/dupont-propojovaci-kabely-40ks-m-f-samec-samice--10cm-/",
+     "price": 1.55,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (93 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-26",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Electronics",
+   "role": "Follower wiring",
+   "role_cs": "Zapojení followeru",
+   "part": "dupont-mf-10cm-40"
+  },
+  {
+   "id": "koch.wires_ff",
+   "name": "Dupont jumper wires female–female 10 cm, 40 pcs",
+   "name_cs": "Propojovací kabely Dupont samice–samice 10 cm, 40 ks",
+   "specs": {
+    "code": "LA150015"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/dupont-propojovaci-kabely-40ks-f-f-samice-samice--10cm-/",
+     "price": 1.55,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (19 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2026-12-24",
+     "status": "verified",
+     "recommend": true,
+     "note": null,
+     "note_cs": null
+    }
+   ],
+   "group": "Electronics",
+   "role": "Follower wiring",
+   "role_cs": "Zapojení followeru",
+   "part": "dupont-ff-10cm-40"
   },
   {
    "id": "koch.psu_12v",

@@ -131,6 +131,8 @@ const CONTENT = [
   { id: 'sil', cs: 'navody/so101-lerobot-simulace/', en: 'en/guides/so101-lerobot-simulation/', nav: 'navody' },
   { id: 'sil-kamery', cs: 'navody/so101-lerobot-kamery/', en: 'en/guides/so101-lerobot-cameras/', nav: 'navody' },
   { id: 'checklist', cs: 'navody/so101-sestaveni/kontrolni-seznam/', en: 'en/guides/so101-assembly/checklist/', nav: 'navody' },
+  // draft: written from the authors' instructions, nobody here has built it; noindex, unlinked until the owner has reviewed it
+  { id: 'openflexure-assembly', cs: 'navody/openflexure-sestaveni/', en: 'en/guides/openflexure-assembly/', nav: 'navody', draft: true },
   // purchase plans: one page per robot map (data/components/<id>.json), generated from its data, SO-101 first
   ...['so101', ...robotIds().filter(id => id !== 'so101')].map(id => ({ id: id === 'so101' ? 'plan' : 'plan-' + id, ...planPaths(id), nav: null,
     draft: !!(loadMap(id).page || {}).draft, gen: L => planPageSource(PLAN[id], loadMap(id).page, L), from: `data/components/${id}.json` })),
@@ -142,6 +144,8 @@ const CONTENT = [
   { id: 'forge-flashlight', cs: 'navody/so101-baterka/', en: 'en/guides/so101-flashlight/', nav: null, draft: true },
   // draft: PR-Bench leaderboard (bench/), mock sample data until the first real run from the VPS; noindex, unlinked
   { id: 'bench', cs: 'bench/', en: 'en/bench/', nav: null, draft: true },
+  // draft: SVRN build guide; noindex, unlinked until the author's PDF guide has been worked in (data-todo="pdf" in the source)
+  { id: 'svrn-assembly', cs: 'navody/svrn-sestaveni/', en: 'en/guides/svrn-assembly/', nav: null, draft: true },
   // registry of open 3D-printable projects behind the curated catalogue (data/registry, tools/registry.mjs)
   { id: 'rejstrik', cs: 'katalog/rejstrik/', en: 'en/catalogue/registry/', nav: 'katalog' },
   // the full catalogue with filters; the home page shows a featured selection and links here

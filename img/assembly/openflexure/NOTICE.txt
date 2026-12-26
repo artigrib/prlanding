@@ -1,0 +1,15 @@
+OpenFlexure assembly step images (img/assembly/openflexure/) — printedrobotics.cz
+================================================================================
+
+Rendered by printedrobotics.cz with tools/render-kit/openflexure-steps.mjs (three.js, headless Chromium).
+None of the OpenFlexure project's own renders, photos or videos are used.
+
+Geometry: models/openflexure.glb, made from the OpenFlexure Microscope v7 OpenSCAD sources, tag v7.0.0-beta5
+          https://gitlab.com/openflexure/openflexure-microscope/-/tree/v7.0.0-beta5
+          Copyright Richard Bowman, Julian Stirling and the OpenFlexure contributors; full notices: models/NOTICE.txt
+Licence:  CERN Open Hardware Licence v2 - Strongly Reciprocal (CERN-OHL-S-2.0), https://ohwr.org/cern_ohl_s_v2.txt
+          These images are shared under the same licence, without any express or implied warranty.
+          Source location: https://github.com/artigrib/prlanding (tools/render-kit/openflexure-steps.{mjs,html})
+
+Changes / additions by printedrobotics.cz (2026-12-26): colours, camera, exploded positions, numbered labels.
+Screws, nuts, Viton bands, lenses, cables and the cable tidy caps are not modelled.

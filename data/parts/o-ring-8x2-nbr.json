@@ -1,0 +1,30 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "o-ring-8x2-nbr",
+ "name": "O-ring 8 × 2 mm, NBR 70",
+ "name_cs": "O-kroužek 8 × 2 mm, NBR 70",
+ "specs": {
+  "d": "8 mm",
+  "section": "2 mm"
+ },
+ "sources": [
+  {
+   "id": "loziska_aurednik",
+   "supplier": "loziska_aurednik",
+   "label": "Auředník – Rubena",
+   "url": "https://www.loziskaaurednik.cz/o-krouzek-8x2-nbr70/",
+   "price": 1.28,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (70 pcs)",
+   "eta_days": [
+    2,
+    7
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}
