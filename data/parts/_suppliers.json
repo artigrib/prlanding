@@ -725,6 +725,82 @@
     2,
     6
    ]
+  },
+  "cncshop": {
+   "name": "CNCshop",
+   "country": "CZ",
+   "url": "https://www.cncshop.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.96
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "DPD to the door 120 Kč for parcels up to 45 kg and 1.7 m; free over 2,000 Kč.",
+   "shipping_note_cs": "DPD na adresu 120 Kč u balíků do 45 kg a 1,7 m; zdarma nad 2 000 Kč.",
+   "shipping_source": {
+    "url": "https://www.cncshop.cz/cenik-dopravneho",
+    "checked": "2026-12-26"
+   },
+   "eta_days_estimate": [
+    2,
+    5
+   ]
+  },
+  "kugellager_express": {
+   "name": "Kugellager-Express",
+   "country": "DE",
+   "url": "https://www.kugellager-express.de/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    9.9,
+    15
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "The product page says international shipping starts at €9.90; the rate for Czechia is not stated (upper end is our estimate).",
+   "shipping_note_cs": "Stránka produktu uvádí dopravu do zahraničí od 9,90 €; sazbu pro Česko neuvádí (horní mez je náš odhad).",
+   "eta_days_estimate": [
+    3,
+    8
+   ]
+  },
+  "loziska_aurednik": {
+   "name": "Auředník Ložiska",
+   "country": "CZ",
+   "url": "https://www.loziskaaurednik.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    3,
+    6
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "GLS or Zásilkovna; the price is shown at checkout (range is our estimate). Items in stock usually arrive within 5 working days.",
+   "shipping_note_cs": "GLS nebo Zásilkovna; cenu ukáže pokladna (rozpětí je náš odhad). Zboží skladem obvykle dorazí do 5 pracovních dnů.",
+   "eta_days_estimate": [
+    2,
+    7
+   ]
+  },
+  "kaufland_cz": {
+   "name": "Kaufland.cz",
+   "country": "CZ",
+   "url": "https://www.kaufland.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Marketplace: the shipping price is set by the seller of each item; free for the item in this plan.",
+   "shipping_note_cs": "Tržiště: cenu dopravy určuje prodejce každé položky; u položky v tomto plánu je zdarma.",
+   "shipping_source": {
+    "url": "https://www.kaufland.cz/product/513662601/",
+    "checked": "2026-12-26"
+   },
+   "eta_days_estimate": [
+    4,
+    12
+   ]
   }
  }
 }

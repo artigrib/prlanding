@@ -64,42 +64,29 @@
    "shipping_note": "Shipping calculated at checkout; free over 250 € (seen 2026-12-18). Czechia is in the shop's country list.",
    "shipping_note_cs": "Doprava se počítá v pokladně; nad 250 € zdarma (ověřeno 18. 12. 2026). Česko je v seznamu zemí obchodu."
   },
-  "berrybase": {
-   "name": "BerryBase",
-   "country": "DE",
-   "url": "https://www.berrybase.de/",
-   "vat": "eu_oss",
+  "rpishop": {
+   "name": "RPishop.cz",
+   "country": "CZ",
+   "url": "https://rpishop.cz/",
+   "vat": "cz",
    "shipping_eur": [
-    6,
-    15
-   ],
-   "shipping_status": "estimate",
-   "eta_days_estimate": [
-    3,
-    7
-   ],
-   "shipping_note": "Product pages say 'Prices incl. VAT plus shipping costs', free shipping from 200 €.",
-   "shipping_note_cs": "Stránky produktů uvádějí „ceny vč. DPH plus doprava“, doprava zdarma od 200 €."
-  },
-  "welectron": {
-   "name": "Welectron",
-   "country": "DE",
-   "url": "https://www.welectron.com/",
-   "vat": "eu_oss",
-   "shipping_eur": [
-    9.9,
-    14.9
+    0,
+    4.1
    ],
    "shipping_status": "verified",
-   "shipping_note": "EU delivery: UPS Standard 9.90 € (up to 2 kg), DHL Paket 14.90 € (up to 5 kg); free from 200 € with DHL Paket.",
-   "shipping_note_cs": "Doručení v EU: UPS Standard 9,90 € (do 2 kg), DHL Paket 14,90 € (do 5 kg); od 200 € s DHL Paket zdarma.",
+   "shipping_note": "Balíkovna 69 Kč, PPL pickup 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD to the door 99 Kč; free from 2,000 Kč. Most carriers deliver in 1–2 business days.",
+   "shipping_note_cs": "Balíkovna 69 Kč, PPL výdejní místo 55 Kč, Zásilkovna 79 Kč, GLS 89 Kč, PPL/DPD na adresu 99 Kč; zdarma od 2 000 Kč. Většina dopravců doručí za 1–2 pracovní dny.",
+   "transit_days": [
+    1,
+    2
+   ],
    "shipping_source": {
-    "url": "https://www.welectron.com/Shipping-cost",
-    "checked": "2026-12-26"
+    "url": "https://www.rpishop.cz/doprava-a-platba",
+    "checked": "2026-12-18"
    },
    "eta_days_estimate": [
-    3,
-    7
+    1,
+    3
    ]
   },
   "laskakit": {
@@ -223,12 +210,12 @@
     {
      "component": "exomy.pwm",
      "qty": 1,
-     "source": "welectron"
+     "source": "rpishop"
     },
     {
      "component": "exomy.cam",
      "qty": 1,
-     "source": "welectron"
+     "source": "rpishop"
     },
     {
      "component": "exomy.dcdc",
@@ -566,42 +553,23 @@
    },
    "sources": [
     {
-     "id": "welectron",
-     "supplier": "welectron",
-     "label": "Welectron",
-     "url": "https://www.welectron.com/Waveshare-15275-Servo-Driver-HAT_1",
-     "price": 14.9,
-     "currency": "EUR",
+     "id": "rpishop",
+     "supplier": "rpishop",
+     "label": "RPishop.cz",
+     "url": "https://rpishop.cz/servo-drivery/1602-waveshare-servo-driver-hat-pro-raspberry-pi-16kanalovy-12bit-i2c.html",
+     "price": 415,
+     "currency": "CZK",
      "per": 1,
-     "stock": "In stock (10+ pcs)",
+     "stock": "In stock (5+ pcs)",
      "eta_days": [
-      3,
-      7
+      1,
+      3
      ],
-     "checked": "2026-12-26",
+     "checked": "2026-12-18",
      "status": "verified",
      "recommend": true,
      "note": "Same PCA9685 chip and I²C address as the Adafruit HAT in the project BOM.",
      "note_cs": "Stejný čip PCA9685 a adresa I²C jako Adafruit HAT z BOM projektu."
-    },
-    {
-     "id": "berrybase",
-     "supplier": "berrybase",
-     "label": "BerryBase – version (B)",
-     "url": "https://www.berrybase.de/en/waveshare-servo-driver-hat-b-16-channel-12-bit-pwm-i2c-5v-controller-for-raspberry-pi-jetson-nano",
-     "price": 14.9,
-     "currency": "EUR",
-     "per": 1,
-     "stock": "In stock (9 pcs)",
-     "eta_days": [
-      3,
-      7
-     ],
-     "checked": "2026-12-26",
-     "status": "verified",
-     "recommend": true,
-     "note": "Version (B): the servo pins point sideways, everything else is the same as the standard board (Waveshare). Same PCA9685 chip as the Adafruit HAT in the project BOM.",
-     "note_cs": "Verze (B): piny pro serva míří do strany, jinak je stejná jako základní deska (Waveshare). Stejný čip PCA9685 jako Adafruit HAT z BOM projektu."
     }
    ],
    "group": "Electronics",
@@ -618,23 +586,23 @@
    },
    "sources": [
     {
-     "id": "welectron",
-     "supplier": "welectron",
-     "label": "Welectron",
-     "url": "https://www.welectron.com/Official-Raspberry-Pi-Camera-Module-3",
-     "price": 28.9,
-     "currency": "EUR",
+     "id": "rpishop",
+     "supplier": "rpishop",
+     "label": "RPishop.cz",
+     "url": "https://rpishop.cz/mipi-kamerove-moduly/5599-raspberry-pi-camera-3.html",
+     "price": 719,
+     "currency": "CZK",
      "per": 1,
-     "stock": "In stock (100+ pcs)",
+     "stock": "In stock (5+ pcs)",
      "eta_days": [
-      3,
-      7
+      1,
+      3
      ],
-     "checked": "2026-12-26",
+     "checked": "2026-12-17",
      "status": "verified",
      "recommend": true,
-     "note": "Includes a 20 cm cable; ExoMy needs a longer one (≈ 30 cm) through the mast.",
-     "note_cs": "S kabelem 20 cm; ExoMy potřebuje delší (≈ 30 cm) skrz stožár."
+     "note": "Includes a 15 cm cable; ExoMy needs a longer one (≈ 30 cm) through the mast.",
+     "note_cs": "S kabelem 15 cm; ExoMy potřebuje delší (≈ 30 cm) skrz stožár."
     }
    ],
    "group": "Electronics",

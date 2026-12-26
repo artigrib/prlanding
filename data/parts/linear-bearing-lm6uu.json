@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "linear-bearing-lm6uu",
+ "name": "Linear ball bearing LM6UU (6 × 12 × 19 mm)",
+ "name_cs": "Lineární kuličkové ložisko LM6UU (6 × 12 × 19 mm)",
+ "specs": {
+  "d": "6 mm",
+  "D": "12 mm",
+  "L": "19 mm"
+ },
+ "sources": [
+  {
+   "id": "cncshop",
+   "supplier": "cncshop",
+   "label": "CNCshop",
+   "url": "https://www.cncshop.cz/lm-uzavrene-kulickove-pouzdro/pro341.html",
+   "price": 50,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock",
+   "eta_days": [
+    2,
+    5
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-26",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "$schema": "./schema/robot.schema.json",
  "meta": {
   "robot": "bhl",
-  "generated": "2026-12-18",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD prices in estimates converted at 1 EUR = 1.17 USD (assumption).",
   "source": "Parts from the paper 'Demonstrating Berkeley Humanoid Lite' (Table III, US prices, total $4,312) and the project's actuator BOM sheet. Shop pages opened 2026-12-18. We are not a seller.",
@@ -38,7 +38,8 @@
   "aliexpress",
   "bambulab",
   "prusa",
-  "craftcloud"
+  "craftcloud",
+  "botland_cz"
  ],
  "variants": {
   "checks": {},

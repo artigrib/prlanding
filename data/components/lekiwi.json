@@ -2,11 +2,11 @@
  "$schema": "./schema/robot.schema.json",
  "meta": {
   "robot": "lekiwi",
-  "generated": "2026-12-18",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "LeKiwi BOM.md (12 V version, read 2026-12-18); SO-101 servos and electronics shared with our SO-101 plan; shop pages opened 2026-12-15 to 2026-12-18. We are not a seller.",
+  "source": "LeKiwi BOM.md (12 V version, read 2026-12-18); SO-101 servos and electronics shared with our SO-101 plan; shop pages opened 2026-12-15 to 2026-12-26. We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -36,7 +36,6 @@
   "robotshop_eu",
   "berrybase",
   "waveshare",
-  "botland",
   "alza",
   "hornbach",
   "prusa",
@@ -44,7 +43,8 @@
   "openelab",
   "aliexpress",
   "sigmanortec",
-  "readme"
+  "readme",
+  "laskakit"
  ],
  "variants": {
   "checks": {},
@@ -96,9 +96,24 @@
      "source": "waveshare"
     },
     {
-     "component": "lekiwi.power",
+     "component": "lekiwi.battery",
      "qty": 1,
-     "source": "botland"
+     "source": "aliexpress"
+    },
+    {
+     "component": "lekiwi.wago",
+     "qty": 2,
+     "source": "berrybase"
+    },
+    {
+     "component": "lekiwi.dc_plug",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "lekiwi.converter",
+     "qty": 1,
+     "source": "laskakit"
     },
     {
      "component": "lekiwi.screws",
@@ -181,9 +196,24 @@
      "source": "waveshare"
     },
     {
-     "component": "lekiwi.power",
+     "component": "lekiwi.battery",
      "qty": 1,
-     "source": "botland"
+     "source": "aliexpress"
+    },
+    {
+     "component": "lekiwi.wago",
+     "qty": 2,
+     "source": "berrybase"
+    },
+    {
+     "component": "lekiwi.dc_plug",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "lekiwi.converter",
+     "qty": 1,
+     "source": "laskakit"
     },
     {
      "component": "lekiwi.screws",
@@ -239,9 +269,24 @@
      "source": "waveshare"
     },
     {
-     "component": "lekiwi.power",
+     "component": "lekiwi.battery",
      "qty": 1,
-     "source": "botland"
+     "source": "aliexpress"
+    },
+    {
+     "component": "lekiwi.wago",
+     "qty": 2,
+     "source": "berrybase"
+    },
+    {
+     "component": "lekiwi.dc_plug",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "lekiwi.converter",
+     "qty": 1,
+     "source": "laskakit"
     },
     {
      "component": "lekiwi.screws",
@@ -466,11 +511,32 @@
    "role_cs": "Přední kamera a kamera na zápěstí (jakákoli malá UVC kamera do držáků)"
   },
   {
-   "id": "lekiwi.power",
-   "part": "lekiwi-power-12v",
+   "id": "lekiwi.battery",
+   "part": "lekiwi-battery-12v",
    "group": "Base",
    "role": "Robot power: base, follower and Pi",
    "role_cs": "Napájení robota: základna, follower a Pi"
+  },
+  {
+   "id": "lekiwi.wago",
+   "part": "wago-221-413",
+   "group": "Base",
+   "role": "Splits plus and minus to the servo board and the converter",
+   "role_cs": "Rozdělí plus a minus do desky serv a měniče"
+  },
+  {
+   "id": "lekiwi.dc_plug",
+   "part": "dc-plug-male-cable-30cm",
+   "group": "Base",
+   "role": "Battery to the servo board",
+   "role_cs": "Z baterie do desky serv"
+  },
+  {
+   "id": "lekiwi.converter",
+   "part": "step-down-12v-usb-c-3a",
+   "group": "Base",
+   "role": "5 V for the Raspberry Pi",
+   "role_cs": "5 V pro Raspberry Pi"
   },
   {
    "id": "lekiwi.screws",
