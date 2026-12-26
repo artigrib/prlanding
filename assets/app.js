@@ -170,10 +170,11 @@
      selection; an old shared link /?typ=… goes to the full catalogue with that filter ---------- */
   if (page === 'home' && qs('typ')) location.replace(ROOT + (document.documentElement.lang === 'en' ? 'en/catalogue/' : 'katalog/') + '?typ=' + encodeURIComponent(qs('typ')) + '#katalog');
   if ($('#filters') && $('#cards')) {
-    // 'sim' = has a browser simulation (r.sim, set from the pipeline status by tools/build.mjs); 'do400' = parts with shipping up to 400 €; the rest are categories
-    var FILTERS = [['all', 'Vše'], ['sim', 'Se simulací'], ['arm', 'Ruce a dlaně'], ['mobile', 'Mobilní'], ['legged', 'Kráčející'], ['desk', 'Stolní'], ['combat', 'Bojoví roboti'], ['lab', 'Laboratoř'], ['do400', 'Díly do 400 €']];
-    function inFilter(r, f) { return f === 'all' || (f === 'sim' ? !!r.sim : f === 'do400' ? !!r.price && r.price[1] <= 400 : r.cat === f); }
+    // 'sim' = has a browser simulation (r.sim, set from the pipeline status by tools/build.mjs); 'do400' = parts with shipping up to 400 €; 'ready' = every main part has a price seen in a shop (r.ready, tools/pipeline.mjs); the rest are categories
+    var FILTERS = [['all', 'Vše'], ['ready', 'Kompletní plán'], ['sim', 'Se simulací'], ['arm', 'Ruce a dlaně'], ['mobile', 'Mobilní'], ['legged', 'Kráčející'], ['desk', 'Stolní'], ['combat', 'Bojoví roboti'], ['lab', 'Laboratoř'], ['do400', 'Díly do 400 €']];
+    function inFilter(r, f) { return f === 'all' || (f === 'sim' ? !!r.sim : f === 'do400' ? !!r.price && r.price[1] <= 400 : f === 'ready' ? !!r.ready : r.cat === f); }
     var filter = qs('typ'); if (!FILTERS.some(function (f) { return f[0] === filter; })) filter = 'all';
+    var READY_NOTE = document.documentElement.lang === 'en' ? 'simulation ready and every part except screws, wire and tools found in a shop' : 'simulace je hotová a každý díl kromě šroubů, kabelů a nářadí jsme našli v obchodě';
     function renderFilters() {
       $('#filters').innerHTML = FILTERS.map(function (f) {
         var n = R.filter(function (r) { return inFilter(r, f[0]); }).length;
@@ -190,11 +191,11 @@
     function renderCards() {
       markNav();
       var list = R.filter(function (r) { return inFilter(r, filter); });
-      $('#count').textContent = list.length + (list.length === 1 ? ' projekt' : list.length < 5 ? ' projekty' : ' projektů');
+      $('#count').textContent = list.length + (list.length === 1 ? ' projekt' : list.length < 5 ? ' projekty' : ' projektů') + (filter === 'ready' ? ' · ' + READY_NOTE : '');
       $('#cards').innerHTML = list.map(function (r) {
-        return '<a class="card" href="' + href(r.id) + '">' + tile(r, 'white', '<span class="tag' + (r.preparing ? ' tag-p' : '') + '">' + status(r) + '</span>', false, '(max-width:860px) 50vw, 33vw') +
+        return '<a class="card' + (r.ready ? ' card-ready' : '') + '" href="' + href(r.id) + '">' + tile(r, 'white', '<span class="tag' + (r.preparing ? ' tag-p' : '') + '">' + status(r) + '</span>', false, '(max-width:860px) 50vw, 33vw') +
           '<span class="card-meta"><span class="mono" style="color:var(--ink)">' + no(r) + '</span><span class="mono">' + (r.preparing ? 'Připravujeme' : esc(r.level)) + '</span></span>' +
-          '<span><h3>' + esc(r.name) + '</h3><span class="type">' + esc(r.type) + '</span>' + priceHtml(r) + '</span>' +
+          '<span><h3>' + esc(r.name) + '</h3><span class="type">' + esc(r.type) + '</span>' + priceHtml(r) + (r.ready ? '<span class="ready"><span aria-hidden="true">✓</span> Kompletní plán</span>' : '') + '</span>' +
           '<span class="spec1">' + r.card.map(function (s) { return esc(s[1]); }).join(' · ') + '</span>' +
           '<p class="desc">' + esc(r.short) + '</p>' +
           '<dl class="dl2">' + r.card.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl>' +

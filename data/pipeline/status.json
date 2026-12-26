@@ -28,6 +28,7 @@
         "buyable_rows": 13,
         "verified_rows": 11,
         "verified_share": 0.85,
+        "open_rows": [],
         "sources": {
           "total": 33,
           "verified": 23,
@@ -53,7 +54,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     },
     {
       "id": "lekiwi",
@@ -70,6 +72,9 @@
         "buyable_rows": 15,
         "verified_rows": 13,
         "verified_share": 0.87,
+        "open_rows": [
+          "lekiwi.power"
+        ],
         "sources": {
           "total": 30,
           "verified": 20,
@@ -95,7 +100,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "xle",
@@ -112,6 +118,10 @@
         "buyable_rows": 12,
         "verified_rows": 9,
         "verified_share": 0.75,
+        "open_rows": [
+          "xle.power",
+          "xle.wiring"
+        ],
         "sources": {
           "total": 17,
           "verified": 10,
@@ -137,7 +147,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "duck",
@@ -154,6 +165,12 @@
         "buyable_rows": 12,
         "verified_rows": 8,
         "verified_share": 0.67,
+        "open_rows": [
+          "duck.imu",
+          "duck.cell",
+          "duck.ubec",
+          "duck.small"
+        ],
         "sources": {
           "total": 17,
           "verified": 10,
@@ -179,7 +196,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "hand",
@@ -196,6 +214,9 @@
         "buyable_rows": 5,
         "verified_rows": 4,
         "verified_share": 0.8,
+        "open_rows": [
+          "hand.hardware"
+        ],
         "sources": {
           "total": 9,
           "verified": 5,
@@ -221,7 +242,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "otto",
@@ -238,6 +260,7 @@
         "buyable_rows": 7,
         "verified_rows": 7,
         "verified_share": 1,
+        "open_rows": [],
         "sources": {
           "total": 7,
           "verified": 7,
@@ -263,7 +286,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     },
     {
       "id": "spot",
@@ -280,6 +304,11 @@
         "buyable_rows": 13,
         "verified_rows": 10,
         "verified_share": 0.77,
+        "open_rows": [
+          "spot.lipo",
+          "spot.bearing",
+          "spot.m4"
+        ],
         "sources": {
           "total": 15,
           "verified": 12,
@@ -305,7 +334,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "sawppy",
@@ -322,6 +352,13 @@
         "buyable_rows": 14,
         "verified_rows": 9,
         "verified_share": 0.64,
+        "open_rows": [
+          "sawppy.lipo",
+          "sawppy.bearing",
+          "sawppy.extrusion",
+          "sawppy.shafts",
+          "sawppy.turnbuckle"
+        ],
         "sources": {
           "total": 15,
           "verified": 10,
@@ -347,7 +384,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "thor",
@@ -364,6 +402,10 @@
         "buyable_rows": 6,
         "verified_rows": 4,
         "verified_share": 0.67,
+        "open_rows": [
+          "thor.pcb",
+          "thor.mechanics"
+        ],
         "sources": {
           "total": 7,
           "verified": 5,
@@ -389,7 +431,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "exomy",
@@ -406,6 +449,7 @@
         "buyable_rows": 12,
         "verified_rows": 11,
         "verified_share": 0.92,
+        "open_rows": [],
         "sources": {
           "total": 14,
           "verified": 13,
@@ -431,7 +475,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     },
     {
       "id": "so102",
@@ -448,6 +493,9 @@
         "buyable_rows": 12,
         "verified_rows": 11,
         "verified_share": 0.92,
+        "open_rows": [
+          "so102.hardware"
+        ],
         "sources": {
           "total": 21,
           "verified": 15,
@@ -473,7 +521,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "aira",
@@ -490,6 +539,10 @@
         "buyable_rows": 9,
         "verified_rows": 7,
         "verified_share": 0.78,
+        "open_rows": [
+          "aira.electronics",
+          "aira.hardware"
+        ],
         "sources": {
           "total": 13,
           "verified": 8,
@@ -515,7 +568,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "parol6",
@@ -532,6 +586,11 @@
         "buyable_rows": 10,
         "verified_rows": 7,
         "verified_share": 0.7,
+        "open_rows": [
+          "parol6.mechanics",
+          "parol6.electrics",
+          "parol6.pneumatic"
+        ],
         "sources": {
           "total": 10,
           "verified": 7,
@@ -557,7 +616,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "bhl",
@@ -574,6 +634,17 @@
         "buyable_rows": 14,
         "verified_rows": 5,
         "verified_share": 0.36,
+        "open_rows": [
+          "bhl.m6512",
+          "bhl.m5010",
+          "bhl.acthw",
+          "bhl.pc",
+          "bhl.can",
+          "bhl.hub",
+          "bhl.grip",
+          "bhl.extr",
+          "bhl.misc"
+        ],
         "sources": {
           "total": 14,
           "verified": 5,
@@ -599,7 +670,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "osr",
@@ -616,6 +688,13 @@
         "buyable_rows": 18,
         "verified_rows": 13,
         "verified_share": 0.72,
+        "open_rows": [
+          "osr.structure",
+          "osr.boardparts",
+          "osr.pcbs",
+          "osr.wiring",
+          "osr.plates"
+        ],
         "sources": {
           "total": 20,
           "verified": 15,
@@ -641,7 +720,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "stackchan",
@@ -658,6 +738,9 @@
         "buyable_rows": 6,
         "verified_rows": 5,
         "verified_share": 0.83,
+        "open_rows": [
+          "stackchan.board"
+        ],
         "sources": {
           "total": 6,
           "verified": 5,
@@ -683,7 +766,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "svrn",
@@ -700,6 +784,7 @@
         "buyable_rows": 13,
         "verified_rows": 11,
         "verified_share": 0.85,
+        "open_rows": [],
         "sources": {
           "total": 19,
           "verified": 16,
@@ -725,7 +810,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     },
     {
       "id": "vert150",
@@ -742,6 +828,7 @@
         "buyable_rows": 13,
         "verified_rows": 11,
         "verified_share": 0.85,
+        "open_rows": [],
         "sources": {
           "total": 17,
           "verified": 14,
@@ -767,7 +854,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     },
     {
       "id": "orca",
@@ -784,6 +872,10 @@
         "buyable_rows": 5,
         "verified_rows": 3,
         "verified_share": 0.6,
+        "open_rows": [
+          "orca.power",
+          "orca.mechanics"
+        ],
         "sources": {
           "total": 5,
           "verified": 3,
@@ -809,7 +901,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "sesame",
@@ -826,6 +919,10 @@
         "buyable_rows": 10,
         "verified_rows": 8,
         "verified_share": 0.8,
+        "open_rows": [
+          "sesame.battery",
+          "sesame.charger"
+        ],
         "sources": {
           "total": 13,
           "verified": 10,
@@ -851,7 +948,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "koch",
@@ -868,6 +966,9 @@
         "buyable_rows": 11,
         "verified_rows": 10,
         "verified_share": 0.91,
+        "open_rows": [
+          "koch.wiring"
+        ],
         "sources": {
           "total": 16,
           "verified": 12,
@@ -893,7 +994,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "uc2",
@@ -910,6 +1012,12 @@
         "buyable_rows": 5,
         "verified_rows": 1,
         "verified_share": 0.2,
+        "open_rows": [
+          "uc2.objective",
+          "uc2.eyepiece",
+          "uc2.mirror",
+          "uc2.screws"
+        ],
         "sources": {
           "total": 5,
           "verified": 1,
@@ -935,7 +1043,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "sidekick",
@@ -952,6 +1061,13 @@
         "buyable_rows": 9,
         "verified_rows": 4,
         "verified_share": 0.44,
+        "open_rows": [
+          "sidekick.pump",
+          "sidekick.motor",
+          "sidekick.driver",
+          "sidekick.pcb",
+          "sidekick.small"
+        ],
         "sources": {
           "total": 10,
           "verified": 5,
@@ -977,7 +1093,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "poseidon",
@@ -994,6 +1111,9 @@
         "buyable_rows": 5,
         "verified_rows": 4,
         "verified_share": 0.8,
+        "open_rows": [
+          "poseidon.mech"
+        ],
         "sources": {
           "total": 6,
           "verified": 5,
@@ -1019,7 +1139,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "rc128",
@@ -1036,6 +1157,13 @@
         "buyable_rows": 9,
         "verified_rows": 4,
         "verified_share": 0.44,
+        "open_rows": [
+          "rc128.motor",
+          "rc128.esc",
+          "rc128.radio",
+          "rc128.bearing",
+          "rc128.small"
+        ],
         "sources": {
           "total": 10,
           "verified": 4,
@@ -1061,7 +1189,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "zcar2",
@@ -1078,6 +1207,13 @@
         "buyable_rows": 8,
         "verified_rows": 3,
         "verified_share": 0.38,
+        "open_rows": [
+          "zcar2.motor",
+          "zcar2.servo",
+          "zcar2.esc",
+          "zcar2.radio",
+          "zcar2.body"
+        ],
         "sources": {
           "total": 9,
           "verified": 3,
@@ -1103,7 +1239,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "lizard",
@@ -1120,6 +1257,14 @@
         "buyable_rows": 16,
         "verified_rows": 10,
         "verified_share": 0.63,
+        "open_rows": [
+          "lizard.esp32",
+          "lizard.motor",
+          "lizard.bearings",
+          "lizard.pcbs",
+          "lizard.elec",
+          "lizard.mech"
+        ],
         "sources": {
           "total": 16,
           "verified": 10,
@@ -1145,7 +1290,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": false
     },
     {
       "id": "openflexure",
@@ -1162,6 +1308,7 @@
         "buyable_rows": 8,
         "verified_rows": 8,
         "verified_share": 1,
+        "open_rows": [],
         "sources": {
           "total": 9,
           "verified": 9,
@@ -1187,7 +1334,8 @@
         "components": true,
         "plan": true,
         "sim": true
-      }
+      },
+      "ready": true
     }
   ]
 }
