@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "spot",
-  "generated": "2026-12-21",
+  "generated": "2026-12-26",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
   "source": "Parts from the SpotMicroAI getting-started list (12× MG996R, PCA9685, Raspberry Pi 4, sensors, hardware). Shop pages opened 2026-12-18. We are not a seller.",
@@ -448,7 +448,7 @@
      "supplier": "botland_cz",
      "label": "Botland CZ",
      "url": "https://botland.cz/moduly-a-sady-raspberry-pi-4b/28652-raspberry-pi-4-model-b-wifi-dualband-bluetooth-2gb-ram-18ghz-verze-s-dualni-ram.html",
-     "price": 1840,
+     "price": 1896,
      "currency": "CZK",
      "per": 1,
      "stock": "In stock (from an incoming delivery)",
@@ -456,7 +456,7 @@
       2,
       6
      ],
-     "checked": "2026-12-18",
+     "checked": "2026-12-26",
      "status": "verified",
      "recommend": true
     },

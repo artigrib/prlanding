@@ -1,0 +1,10 @@
+ExoMy assembly-step pictures (img/assembly/exomy/)
+
+Rendered from the ExoMy simulation model of this site (sim/models/exomy/visual.glb), which comes from the
+authors' CAD, release v1.0.2:
+  ExoMy by ESA Planetary Robotics Laboratory (Miro Voellmy, Maximilian Ehrhardt and contributors)
+  https://github.com/esa-prl/ExoMy
+Licence: GPL-3.0 (text: sim/models/exomy/LICENSE). The pictures are shared under the same licence.
+Changes: recoloured, parts moved apart, arrows, labels and screw sizes added. Screws and cables are not modelled.
+Source of the pictures: tools/render-kit/exomy-steps.mjs and exomy-steps.html.
+Rendered 2026-12-26 by printedrobotics.cz. No photos from the ExoMy wiki are used.
