@@ -374,5 +374,99 @@
    "role": "Screws, inserts, standoffs",
    "role_cs": "Šrouby, vložky, sloupky"
   }
- ]
+ ],
+ "page": {
+  "name": "ExoMy",
+  "compact": true,
+  "cs": {
+   "form": [
+    {
+     "legend": "Tištěné díly",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "Vytisknu si sám"
+      },
+      {
+       "value": "service",
+       "label": "Tiskový servis"
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "form": [
+    {
+     "legend": "Printed parts",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "I’ll print them"
+      },
+      {
+       "value": "service",
+       "label": "Print service"
+      }
+     ]
+    }
+   ]
+  },
+  "short": {
+   "exomy.drive": {
+    "cs": "Servo Parallax s plynulou rotací",
+    "en": "Parallax continuous rotation servo"
+   },
+   "exomy.steer": {
+    "cs": "Servo Parallax 180°",
+    "en": "Parallax 180° servo"
+   },
+   "exomy.pi": {
+    "cs": "Raspberry Pi 4, 2 GB",
+    "en": "Raspberry Pi 4, 2 GB"
+   },
+   "exomy.pwm": {
+    "cs": "Adafruit Servo HAT",
+    "en": "Adafruit Servo HAT"
+   },
+   "exomy.cam": {
+    "cs": "Raspberry Pi Camera Module 2",
+    "en": "Raspberry Pi Camera Module 2"
+   },
+   "exomy.dcdc": {
+    "cs": "Měnič LM2596",
+    "en": "LM2596 converter"
+   },
+   "exomy.lipo": {
+    "cs": "Baterie LiPo 3S, 2800 mAh",
+    "en": "LiPo battery 3S, 2800 mAh"
+   },
+   "exomy.alarm": {
+    "cs": "Hlídač napětí LiPo",
+    "en": "LiPo voltage alarm"
+   },
+   "exomy.xt60": {
+    "cs": "Konektory XT60, pár",
+    "en": "XT60 connectors, pair"
+   },
+   "exomy.switch": {
+    "cs": "Vypínač 3 A",
+    "en": "Switch, 3 A"
+   },
+   "exomy.ext": {
+    "cs": "Prodlužovací kabel serva 30 cm",
+    "en": "Servo extension cable, 30 cm"
+   },
+   "exomy.fasteners": {
+    "cs": "Šrouby a vložky",
+    "en": "Screws and inserts"
+   },
+   "exomy.printed": {
+    "cs": "Filament PLA, 1,5 kg",
+    "en": "PLA filament, 1.5 kg"
+   }
+  }
+ }
 }

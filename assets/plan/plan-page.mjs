@@ -137,10 +137,10 @@ function compactBody({ data, page, L, t, v, h, groups, next, disclaimers }) {
 <div class="plan-sum" id="plan-sum" aria-live="polite"></div>
 <form id="plan-form" class="pc-form">
 ${groups.map((g) => `<fieldset><legend>${g.legend}</legend><div class="pc-seg">${g.choices.map((c, i) => `<label><input type="radio" name="${escAttr(g.name)}" value="${escAttr(c.value)}"${i === 0 ? ' checked' : ''}><span>${c.short || c.label}</span></label>`).join('')}</div></fieldset>`).join('\n')}
-</form>${arms ? '\n<p class="plan-cfgnote" id="plan-cfgnote" hidden></p>' : ''}${t.check_short ? `\n<p class="gs-warn">${t.check_short}</p>` : ''}${(data.safety || []).length ? `\n<div class="gs-warn" role="note" aria-label="${t.safety_label}"><ul class="plan-safety" id="plan-safety"></ul></div>` : ''}
+</form>${arms ? '\n<p class="plan-cfgnote" id="plan-cfgnote" hidden></p>' : ''}${t.check_short ? `\n<p class="gs-warn">${t.check_short}</p>` : ''}${t.safety_short ? `\n<p class="gs-warn">${t.safety_short}</p>` : (data.safety || []).length ? `\n<div class="gs-warn" role="note" aria-label="${t.safety_h}"><ul class="plan-safety" id="plan-safety"></ul></div>` : ''}
 </div>
 <div class="pc-folds">
-${why.length ? fold(C.choose, why.map((g) => `<p><b>${g.legend}</b></p>\n<ul>${g.choices.map((c) => `<li><b>${c.label}.</b> ${c.small || ''}</li>`).join('')}</ul>`).join('\n'), 'vyber') + '\n' : ''}${kits ? fold(C.kits, '<section class="plan-kits" id="plan-kits" aria-labelledby="kits-h" data-testid="plan-kits"></section>\n<div id="plan-alt"></div>', 'sady') + '\n' : ''}${checks ? fold(t.warn_h, `<p>${t.warn_p}</p>
+${t.safety_short ? fold(`<span id="safety-h">${t.safety_h}</span>`, '<ul class="plan-safety" id="plan-safety"></ul>', 'bezpecnost') + '\n' : ''}${why.length ? fold(C.choose, why.map((g) => `<p><b>${g.legend}</b></p>\n<ul>${g.choices.map((c) => `<li><b>${c.label}.</b> ${c.small || ''}</li>`).join('')}</ul>`).join('\n'), 'vyber') + '\n' : ''}${kits ? fold(C.kits, '<section class="plan-kits" id="plan-kits" aria-labelledby="kits-h" data-testid="plan-kits"></section>\n<div id="plan-alt"></div>', 'sady') + '\n' : ''}${checks ? fold(t.warn_h, `<p>${t.warn_p}</p>
 <div id="variant-table"></div>
 <h3>${t.how_h}</h3>
 <ol id="variant-how"></ol>

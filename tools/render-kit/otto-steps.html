@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><title>Otto assembly steps</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+// Step pictures of Otto DIY, driven by tools/render-kit/otto-steps.mjs (sources, crops and licence: see there).
+//   await setup({ pages, stl, partsWipe })
+//   await renderStep(spec) -> { '1200.webp': dataURL, '1200.jpg': …, '600.webp': …, '600.jpg': … }
+import * as THREE from 'three';
+const W = 1200, H = 900, S = 2, U = 359, BG = [238, 238, 235], INK = '#0E0E0E', ACC = '#E8461E', FONT = '600 px Inter, Arial, sans-serif';
+const pages = {}, geo = {};
+let partsWipe = [];
+const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c; };
+
+window.setup = async (o) => {
+  partsWipe = o.partsWipe;
+  for (const [n, url] of Object.entries(o.pages)) { const i = new Image(); i.src = url; await i.decode(); pages[n] = i; }
+  for (const [n, b64] of Object.entries(o.stl)) {   // binary STL
+    const d = new DataView(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer), t = d.getUint32(80, true), f = new Float32Array(t * 9);
+    for (let i = 0; i < t; i++) for (let k = 0; k < 9; k++) f[i * 9 + k] = d.getFloat32(84 + i * 50 + 12 + k * 4, true);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(f, 3)); g.computeVertexNormals(); g.computeBoundingBox();
+    geo[n] = g;
+  }
+  await document.fonts.load(FONT.replace('px', '40px'));
+};
+
+/** One crop of a manual page, cleaned, at the page's own resolution. */
+function crop(cell, spec) {
+  const [n, x, y, w, h] = cell.crop, img = pages[n], k = img.width / U, c = canvas(w * k, h * k), g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+  const page = canvas(img.width, img.height), p = page.getContext('2d'); p.drawImage(img, 0, 0);
+  p.fillStyle = '#fff';
+  for (const [a, b, d, e] of [...(cell.wipe || []), ...(n === 3 ? partsWipe : [])]) p.fillRect(a * k, b * k, d * k, e * k);
+  if (cell.line) { const [a, b, d, e] = cell.line.map((v) => v * k); p.lineWidth = 1.1 * k; p.lineCap = 'round'; p.beginPath(); p.moveTo(a, b); p.lineTo(d, e); p.stroke(); }
+  const u = k * 0.359, Y = 460.3, R = (a, b, d, e) => [a * u, (b + Y) * u, d * u, e * u];   // wiring page, see w() in otto-steps.mjs
+  if (spec.only2) {   // only servo 2 stays connected: clear the other parts, wires and headers
+    for (const r of [[30, 540, 498, 203], [440, 540, 90, 48]]) p.fillRect(...R(...r));
+    const board = p.getImageData((170) * u, (770 + Y) * u, 1, 1).data;
+    p.fillStyle = `rgb(${board[0]},${board[1]},${board[2]})`;
+    for (const r of [[240, 743, 292, 52], [240, 743, 134, 130], [426, 743, 57, 130], [483, 743, 49, 130]]) p.fillRect(...R(...r));
+    const empty = (sx, dx, w) => p.drawImage(img, ...R(sx, 793, w, 80), ...R(dx, 793, w, 80));
+    empty(110, 242, 54); empty(110, 297, 54); empty(164, 428, 54); empty(374, 505, 27); empty(110, 374, 54);
+  }
+  g.drawImage(page, x * k, y * k, w * k, h * k, 0, 0, c.width, c.height);
+  if (cell.keep) {   // fade everything but the parts of this step
+    const f = canvas(c.width, c.height), q = f.getContext('2d');
+    q.fillStyle = 'rgba(255,255,255,.8)'; q.fillRect(0, 0, f.width, f.height);
+    for (const r of cell.keep) { const [a, b, d, e] = R(...r); q.clearRect(a - x * k, b - y * k, d, e); }
+    g.drawImage(f, 0, 0);
+  }
+  return c;
+}
+
+/** The paper around the drawing gets the background colour of the other guides; closed shapes stay white. */
+function tint(c) {
+  const g = c.getContext('2d'), w = c.width, h = c.height, im = g.getImageData(0, 0, w, h), d = im.data, out = new Uint8Array(w * h), st = [];
+  const put = (i) => { if (!out[i] && Math.min(d[4 * i], d[4 * i + 1], d[4 * i + 2]) > 200) { out[i] = 1; st.push(i); } };
+  for (let x = 0; x < w; x++) { put(x); put((h - 1) * w + x); }
+  for (let y = 0; y < h; y++) { put(y * w); put(y * w + w - 1); }
+  while (st.length) { const i = st.pop(), x = i % w; if (x) put(i - 1); if (x < w - 1) put(i + 1); if (i >= w) put(i - w); if (i < w * (h - 1)) put(i + w); }
+  for (let i = 0; i < w * h; i++) if (out[i]) for (let k = 0; k < 3; k++) d[4 * i + k] = d[4 * i + k] * BG[k] / 255;
+  g.putImageData(im, 0, 0);
+}
+
+const text = (g, s, x, y, px, color) => { g.font = FONT.replace('px', px + 'px'); g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y + px * 0.04); };
+const dot = (g, n, x, y) => { g.fillStyle = INK; g.beginPath(); g.arc(x, y, 27 * S, 0, 7); g.fill(); text(g, n, x, y, 30 * S, '#fff'); };
+
+function printed(g) {   // the six printed parts, laid out as line drawings
+  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W * S, H * S, false);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#EEEEEB'); r.outputColorSpace = THREE.LinearSRGBColorSpace; THREE.ColorManagement.enabled = false;
+  scene.background = new THREE.Color(BG[0] / 255, BG[1] / 255, BG[2] / 255);
+  const line = new THREE.LineBasicMaterial({ color: 0x1a1a1a });
+  const face = new THREE.MeshLambertMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 });
+  const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(-1, -2, 4); scene.add(sun, new THREE.AmbientLight(0xffffff, 2.2));
+  const put = (n, x, y) => {
+    const b = geo[n].boundingBox, o = new THREE.Group();
+    o.add(new THREE.Mesh(geo[n], face), new THREE.LineSegments(new THREE.EdgesGeometry(geo[n], 25), line));
+    o.position.set(x - (b.min.x + b.max.x) / 2, y - (b.min.y + b.max.y) / 2, -b.min.z); scene.add(o);
+  };
+  put('head_v3', -42, 42); put('body_v3', 42, 42); put('leg_v4', -75, -42); put('leg_v4', -35, -42); put('footL_v3', 22, -46); put('footR_v3', 88, -46);
+  const cam = new THREE.PerspectiveCamera(20, W / H, 1, 5000), t = new THREE.Vector3(10, 0, 8);
+  cam.up.set(0, 0, 1); cam.position.set(-60, -430, 400).add(t); cam.lookAt(t); r.render(scene, cam);
+  g.drawImage(r.domElement, 0, 0); r.dispose();
+}
+
+window.renderStep = async (spec) => {
+  const c = canvas(W * S, H * S), g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high';
+  if (spec.stl) printed(g);
+  else {
+    const [cols, rows] = spec.grid, pad = 60 * S, gap = 40 * S, cw = (c.width - 2 * pad - gap * (cols - 1)) / cols, ch = (c.height - 2 * pad - gap * (rows - 1)) / rows;
+    const pics = spec.cells.map((x) => crop(x, spec)), dots = [];
+    const fit = (p) => Math.min(cw / p.width, ch / p.height);
+    const same = Math.min(...pics.map(fit));
+    pics.forEach((p, i) => {
+      const cell = spec.cells[i], full = cols === 1 && rows === 1 && cell.keep, k = full ? Math.min(c.width / p.width, c.height / p.height) * 0.97 : Math.min(fit(p), same * 1.5);
+      const cx = full ? c.width / 2 : pad + (i % cols) * (cw + gap) + cw / 2, cy = full ? c.height / 2 : pad + Math.floor(i / cols) * (ch + gap) + ch / 2;
+      const x0 = cx - p.width * k / 2, y0 = cy - p.height * k / 2;
+      g.drawImage(p, x0, y0, p.width * k, p.height * k);
+      const u = pages[cell.crop[0]].width / U * 0.359 * k, X = (a) => x0 + (a - 36) * u, Y = (b) => y0 + (b - 168) * u;
+      if (cell.n) dots.push([cell.n, pad + (i % cols) * (cw + gap) + 4 * S, pad + Math.floor(i / cols) * (ch + gap) + 4 * S]);
+      if (spec.resistor) { g.fillStyle = ACC; g.fillRect(X(150), Y(726), 70 * u, 20 * u); dots.push(['150 Ω', X(185), Y(770), 1]); }
+      if (spec.keys) {
+        const f = (a) => x0 + (a - 604) * u, h = (b) => y0 + (b - 172) * u;
+        for (const [a, b, s] of [[560, 356, 'K / M'], [536, 500, 'J / N'], [1016, 356, 'A / Z'], [1040, 500, 'S / X']]) dots.push([s, f(a), h(b), 2]);
+      }
+    });
+    tint(c);
+    for (const [n, x, y, t] of dots) {
+      if (t === 1) text(g, n, x, y, 34 * S, ACC);
+      else if (t === 2) { g.fillStyle = INK; g.beginPath(); g.roundRect(x - 75 * S, y - 32 * S, 150 * S, 64 * S, 14 * S); g.fill(); text(g, n, x, y, 38 * S, '#fff'); }
+      else dot(g, n, x, y);
+    }
+  }
+  const out = {};
+  for (const w of [1200, 600]) {
+    const o = canvas(w, w * 0.75), q = o.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, o.width, o.height);
+    out[`${w}.webp`] = o.toDataURL('image/webp', 0.86); out[`${w}.jpg`] = o.toDataURL('image/jpeg', w === 1200 ? 0.8 : 0.84);
+  }
+  return out;
+};
+window.ready = true;
+</script>
+</body></html>
