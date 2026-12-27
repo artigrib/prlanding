@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "threaded-rod-m2-1m",
+ "name": "Threaded rod M2, 1 m (DIN 976, plain steel)",
+ "name_cs": "Závitová tyč M2, 1 m (DIN 976, ocel bez úpravy)",
+ "specs": {
+  "code": "836200"
+ },
+ "sources": [
+  {
+   "id": "prumex",
+   "supplier": "prumex",
+   "label": "Prumex",
+   "url": "https://www.prumex.cz/zavitova-tyc-din-976-m2x1000-4-8/",
+   "price": 139.75,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "At the supplier (100 pcs)",
+   "eta_days": [
+    5,
+    12
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-27",
+   "status": "verified",
+   "recommend": true,
+   "note": "The hand needs 300 mm. Not on the shop's own shelf; delivery within 4 working days from its supplier.",
+   "note_cs": "Ruka potřebuje 300 mm. Obchod ji nemá na vlastním skladě, od dodavatele přijde do 4 pracovních dnů."
+  }
+ ]
+}

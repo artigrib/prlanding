@@ -818,6 +818,90 @@
     4,
     12
    ]
+  },
+  "dnaelektro": {
+   "name": "DNA Elektro",
+   "country": "CZ",
+   "url": "https://www.dnaelektro.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    6.16
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Czech Post, 149 Kč flat; free over 5,000 Kč.",
+   "shipping_note_cs": "Česká pošta, jednotně 149 Kč; nad 5 000 Kč zdarma.",
+   "shipping_source": {
+    "url": "https://www.dnaelektro.cz/doprava",
+    "checked": "2026-12-27"
+   },
+   "eta_days_estimate": [
+    3,
+    8
+   ]
+  },
+  "rcprofi": {
+   "name": "RCprofi.cz",
+   "country": "CZ",
+   "url": "https://www.rcprofi.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.5
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Pickup points 89 Kč, home delivery 109 Kč (paid by card or transfer); own stores and orders over 3,000 Kč free.",
+   "shipping_note_cs": "Výdejní místa 89 Kč, na adresu 109 Kč (platba kartou nebo převodem); vlastní prodejny a objednávky nad 3 000 Kč zdarma.",
+   "shipping_source": {
+    "url": "https://www.rcprofi.cz/moznosti-dopravy.html",
+    "checked": "2026-12-27"
+   },
+   "eta_days_estimate": [
+    2,
+    12
+   ]
+  },
+  "prumex": {
+   "name": "Prumex",
+   "country": "CZ",
+   "url": "https://www.prumex.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    7.3
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Pickup points 95 Kč, home delivery 119–176 Kč, own store free. Orders placed over the holidays ship on 4 Jan 2027.",
+   "shipping_note_cs": "Výdejní místa 95 Kč, na adresu 119–176 Kč, vlastní prodejna zdarma. Objednávky přes svátky odcházejí 4. 1. 2027.",
+   "eta_days_estimate": [
+    2,
+    9
+   ],
+   "shipping_source": {
+    "url": "https://www.prumex.cz/moznosti-doruceni/",
+    "checked": "2026-12-25"
+   }
+  },
+  "cncshop_at": {
+   "name": "CNCShop.at",
+   "country": "AT",
+   "url": "https://www.cncshop.at/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    7.35,
+    18
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "GLS from €7.35; the shop works out the price for Czechia at checkout from the postcode (upper end is our estimate).",
+   "shipping_note_cs": "GLS od 7,35 €; cenu do Česka spočítá pokladna podle PSČ (horní mez je náš odhad).",
+   "eta_days_estimate": [
+    3,
+    8
+   ],
+   "shipping_source": {
+    "url": "https://www.cncshop.at/Versandinformationen",
+    "checked": "2026-12-27"
+   }
   }
  }
 }

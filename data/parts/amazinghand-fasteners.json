@@ -1,0 +1,28 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "amazinghand-fasteners",
+ "name": "Screws for plastics 2.5 × 6 mm (16) and 2.5 × 8 mm (30), 4 washers M2.5 with 8 mm outer diameter",
+ "name_cs": "Šrouby do plastu 2,5 × 6 mm (16) a 2,5 × 8 mm (30), 4 podložky M2,5 s vnějším průměrem 8 mm",
+ "specs": {},
+ "sources": [
+  {
+   "id": "hornbach",
+   "supplier": "hornbach",
+   "label": "Screws and washers, estimate",
+   "url": "https://www.hornbach.cz/",
+   "price": 5,
+   "currency": "EUR",
+   "per": 1,
+   "eta_days": [
+    1,
+    3
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-27",
+   "status": "estimate",
+   "recommend": true,
+   "note": "The project BOM counts about €2 for these; our estimate allows for whole packs.",
+   "note_cs": "BOM projektu za ně počítá asi 2 €; náš odhad počítá s celými baleními."
+  }
+ ]
+}

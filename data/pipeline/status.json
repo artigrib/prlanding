@@ -68,23 +68,21 @@
       "component_map": {
         "file": "data/components/lekiwi.json",
         "schema": "base",
-        "rows": 18,
-        "buyable_rows": 18,
-        "verified_rows": 16,
-        "verified_share": 0.89,
-        "open_rows": [
-          "lekiwi.battery"
-        ],
+        "rows": 20,
+        "buyable_rows": 20,
+        "verified_rows": 19,
+        "verified_share": 0.95,
+        "open_rows": [],
         "sources": {
-          "total": 33,
-          "verified": 23,
+          "total": 35,
+          "verified": 26,
           "carried": 8,
           "unverified": 0,
-          "estimate": 2,
+          "estimate": 1,
           "other": 0
         },
         "oldest_checked": "2026-10-27",
-        "newest_checked": "2026-12-26"
+        "newest_checked": "2026-12-27"
       },
       "plan": true,
       "plan_pages": {
@@ -101,7 +99,7 @@
         "plan": true,
         "sim": true
       },
-      "ready": false
+      "ready": true
     },
     {
       "id": "xle",
@@ -207,23 +205,21 @@
       "component_map": {
         "file": "data/components/hand.json",
         "schema": "base",
-        "rows": 5,
-        "buyable_rows": 5,
-        "verified_rows": 4,
-        "verified_share": 0.8,
-        "open_rows": [
-          "hand.hardware"
-        ],
+        "rows": 10,
+        "buyable_rows": 10,
+        "verified_rows": 9,
+        "verified_share": 0.9,
+        "open_rows": [],
         "sources": {
-          "total": 9,
-          "verified": 5,
+          "total": 14,
+          "verified": 10,
           "carried": 3,
           "unverified": 0,
           "estimate": 1,
           "other": 0
         },
         "oldest_checked": "2026-10-27",
-        "newest_checked": "2026-12-24"
+        "newest_checked": "2026-12-27"
       },
       "plan": true,
       "plan_pages": {
@@ -240,7 +236,7 @@
         "plan": true,
         "sim": true
       },
-      "ready": false
+      "ready": true
     },
     {
       "id": "otto",
@@ -728,23 +724,21 @@
       "component_map": {
         "file": "data/components/stackchan.json",
         "schema": "base",
-        "rows": 6,
-        "buyable_rows": 6,
+        "rows": 5,
+        "buyable_rows": 5,
         "verified_rows": 5,
-        "verified_share": 0.83,
-        "open_rows": [
-          "stackchan.board"
-        ],
+        "verified_share": 1,
+        "open_rows": [],
         "sources": {
-          "total": 6,
+          "total": 5,
           "verified": 5,
           "carried": 0,
           "unverified": 0,
-          "estimate": 1,
+          "estimate": 0,
           "other": 0
         },
         "oldest_checked": "2026-12-18",
-        "newest_checked": "2026-12-24"
+        "newest_checked": "2026-12-27"
       },
       "plan": true,
       "plan_pages": {
@@ -761,7 +755,7 @@
         "plan": true,
         "sim": true
       },
-      "ready": false
+      "ready": true
     },
     {
       "id": "svrn",
