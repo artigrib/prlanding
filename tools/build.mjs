@@ -16,6 +16,7 @@ import { loadRegistry, checkRegistry, renderRegistry, renderGaps, checkedDate } 
 import { generateData, OUT_CS, OUT_EN } from './catalogue.mjs';
 import { stepGuideSource, partSteps } from './guides/steps.mjs';
 import openflexureGuide from './guides/openflexure.mjs';
+import so101Guide from './guides/so101.mjs';
 import { writePipeline, computeStatus } from './pipeline.mjs';
 
 // component data (purchase plans): fail the build on a source without URL/date/status. Every robot map
@@ -121,7 +122,9 @@ const clip = (t, n) => t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1))
 
 /* ---------- content pages (schools, guides): written per language in tools/content/<id>.<cs|en>.html ---------- */
 // robots with a one-step-per-screen guide: their buying plan links each part to the step that uses it
-const STEP_GUIDES = { openflexure: openflexureGuide };
+const STEP_GUIDES = { so101: so101Guide, openflexure: openflexureGuide };
+// the guide's configuration: a pair of arms, printed yourself
+const SO101_TIME = (() => { const t = buildTime(SO101, 2, 'self'); return { total: t.work_hours, printer_h_per_unit: t.print_hours[0], stages: t.stages.map(s => ({ ...s, h: s.hours, printer: s.id === 'e1' })) }; })();
 const CONTENT = [
   { id: 'skoly', cs: 'pro-skoly/', en: 'en/for-schools/', nav: 'skoly' },
   { id: 'list', cs: 'pro-skoly/pracovni-list/', en: 'en/for-schools/worksheet/', nav: 'skoly' },
@@ -129,7 +132,8 @@ const CONTENT = [
   { id: 'lerobot', cs: 'navody/so101-lerobot-prvni-kroky/', en: 'en/guides/so101-lerobot-first-steps/', nav: 'navody' },
   { id: 'combat', cs: 'navody/bojovi-roboti-150-g/', en: 'en/guides/combat-robots-150-g/', nav: 'navody' },
   { id: 'licence', cs: 'navody/licence-open-source-hardwaru/', en: 'en/guides/open-source-hardware-licences/', nav: 'navody' },
-  { id: 'assembly', cs: 'navody/so101-sestaveni/', en: 'en/guides/so101-assembly/', nav: 'navody' },
+  { id: 'assembly', cs: 'navody/so101-sestaveni/', en: 'en/guides/so101-assembly/', nav: 'navody', from: 'tools/guides/so101.mjs',
+    gen: L => stepGuideSource(so101Guide, L, SO101_TIME, { plan: planPaths('so101')[L], guide: PLAN.so101.build_time.guide[L] }) },
   // public draft: from the authors' manual, not yet built by anyone; the page says so
   { id: 'otto-assembly', cs: 'navody/otto-sestaveni/', en: 'en/guides/otto-assembly/', nav: 'navody' },
   { id: 'sil', cs: 'navody/so101-lerobot-simulace/', en: 'en/guides/so101-lerobot-simulation/', nav: 'navody' },
@@ -636,11 +640,11 @@ const fillPhotos = (html, L) => html.replace(/<!--photo:([a-z0-9-]+)-->[\s\S]*?<
   return `<!--photo:${id}-->${photoSlot(id, L, PHOTO_SLOTS[id][L])}<!--/photo-->`;
 });
 // home: SO-101 build timeline (stage_0 … stage_6) from data/components/so101.json build_time — the same
-// estimates as the plan page and the assembly guide; stage names + one line from the guide's own headings
+// estimates as the plan page and the assembly guide; stage names + one line from tools/guides/so101.mjs
 function buildTimeline(L) {
-  const en = L === 'en', t = BT[L], src = read(`tools/content/assembly.${L}.html`);
-  const head = (id) => { const m = new RegExp(`<section class="section" id="${id}">[\\s\\S]*?<h2>([^<]+)</h2>`).exec(src); if (!m) throw new Error(`assembly.${L}: no heading for ${id}`); return m[1]; };
-  const intro = expandBt(/<h2>([^<]+)<\/h2>/.exec(src)[1], L, 'assembly intro');
+  const en = L === 'en', t = BT[L];
+  const head = (id) => { const s = so101Guide.stages.find(x => x.id === id); if (!s) throw new Error(`tools/guides/so101.mjs: no stage ${id}`); return s[L][2]; };
+  const intro = expandBt(so101Guide[L].intro, L, 'assembly intro');
   const st = buildTime(SO101, 2, 'self').stages, max = Math.max(...st.map(s => s.hours[1]));
   const pct = h => +(h / max * 100).toFixed(1);
   const rows = st.map((s, i) => {

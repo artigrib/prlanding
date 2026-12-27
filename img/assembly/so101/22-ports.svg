@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<!-- One USB cable per driver board. Schematic, drawn by printedrobotics.cz, see NOTICE.txt. -->
+<rect width="1200" height="900" fill="#EEEEEB"/>
+<path d="M530 366 C500 560 300 480 300 620" fill="none" stroke="#E8461E" stroke-width="12" stroke-linecap="round"/><path d="M670 366 C700 560 900 480 900 620" fill="none" stroke="#E8461E" stroke-width="12" stroke-linecap="round"/>
+<g fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="460" y="150" width="280" height="180" rx="14"/><path d="M420 366 L446 334 H754 L780 366 Z"/></g>
+<path d="M500 206 l30 24 l-30 24 M550 258 h50" fill="none" stroke="#ADADA7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="180" y="620" width="240" height="150" rx="12" fill="#2E3A33" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g fill="#E9E9E4"><rect x="204" y="642" width="34" height="22"/><rect x="250" y="642" width="34" height="22"/><rect x="296" y="642" width="34" height="22"/></g><text x="300.0" y="744" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-size="60" font-weight="600" text-anchor="middle">L</text>
+<rect x="780" y="620" width="240" height="150" rx="12" fill="#2E3A33" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g fill="#E9E9E4"><rect x="804" y="642" width="34" height="22"/><rect x="850" y="642" width="34" height="22"/><rect x="896" y="642" width="34" height="22"/></g><text x="900.0" y="744" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-size="60" font-weight="600" text-anchor="middle">F</text>
+</svg>

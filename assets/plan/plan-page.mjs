@@ -106,13 +106,27 @@ function nextBlock(data, page, L, t) {
   return { title: t.next_h, links: [{ href: /^https:/.test(g) ? g : '{root}' + g, label: t.next_guide, small: t.next_guide_small, external: /^https:/.test(g) }] };
 }
 
+/** "Check a listing": the form of the part checker, the same in both layouts. */
+const checker = (t) => `<div class="plan-check no-print">
+<h3>${t.chk_h}</h3>
+<p>${t.chk_p}</p>
+<label for="chk-exp">${t.chk_for}</label>
+<select id="chk-exp"></select>
+<label for="chk-text">${t.chk_text}</label>
+<textarea id="chk-text" rows="3" placeholder="${escAttr(t.chk_placeholder)}"></textarea>
+<button type="button" class="btn btn-o" id="chk-btn">${t.chk_btn}</button>
+<p id="chk-out" class="plan-chk-out" aria-live="polite"></p>
+</div>`;
+
 /** Body of the short layout (page.compact). Same ids as the long one, so plan.js fills both. */
 function compactBody({ data, page, L, t, v, h, groups, next, disclaimers }) {
   const id = data.meta.robot, en = L === 'en';
-  if ((data.kits || []).length || (data.safety || []).length || data.screws || Object.keys((data.variants && data.variants.checks) || {}).length || (data.variants && data.variants.arms))
-    throw new Error(`${id}: page.compact has no place yet for kits, safety notes, screws or a part check`);
-  const C = en ? { before: 'Before you order', tools: 'Tools and build time', arrived: 'What has arrived', about: 'Prices and terms' }
-    : { before: 'Než objednáte', tools: 'Nářadí a čas stavby', arrived: 'Co už dorazilo', about: 'Ceny a podmínky' };
+  if ((data.safety || []).length) throw new Error(`${id}: page.compact has no place yet for safety notes`);
+  const arms = !!(data.variants && data.variants.arms), checks = arms || Object.keys((data.variants && data.variants.checks) || {}).length > 0;
+  const kits = (data.kits || []).length > 0;
+  const why = groups.filter((g) => g.choices.some((c) => c.small));
+  const C = en ? { before: 'Before you order', tools: 'Tools and build time', arrived: 'What has arrived', about: 'Prices and terms', choose: 'Which to choose', care: 'Things to watch out for', kits: 'Ready-made kit or parts?' }
+    : { before: 'Než objednáte', tools: 'Nářadí a čas stavby', arrived: 'Co už dorazilo', about: 'Ceny a podmínky', choose: 'Co vybrat', care: 'Na co si dát pozor', kits: 'Hotová sada, nebo díly?' };
   const parts = JSON.stringify({ short: Object.fromEntries(Object.entries(page.short || {}).map(([k, n]) => [k, n[L]])), steps: page.steps || {} });
   const fold = (title, body, fid) => `<details class="gs-x" id="${fid}"><summary>${title}</summary><div>${body}</div></details>`;
   const guide = data.build_time.guide[L];
@@ -123,17 +137,21 @@ function compactBody({ data, page, L, t, v, h, groups, next, disclaimers }) {
 <div class="pc-top">
 <div class="plan-sum" id="plan-sum" aria-live="polite"></div>
 <form id="plan-form" class="pc-form">
-${groups.map((g) => `<fieldset><legend>${g.legend}</legend><div class="pc-seg">${g.choices.map((c, i) => `<label><input type="radio" name="${escAttr(g.name)}" value="${escAttr(c.value)}"${i === 0 ? ' checked' : ''}><span>${c.label}</span></label>`).join('')}</div></fieldset>`).join('\n')}
-</form>
+${groups.map((g) => `<fieldset><legend>${g.legend}</legend><div class="pc-seg">${g.choices.map((c, i) => `<label><input type="radio" name="${escAttr(g.name)}" value="${escAttr(c.value)}"${i === 0 ? ' checked' : ''}><span>${c.short || c.label}</span></label>`).join('')}</div></fieldset>`).join('\n')}
+</form>${arms ? '\n<p class="plan-cfgnote" id="plan-cfgnote" hidden></p>' : ''}${t.check_short ? `\n<p class="gs-warn">${t.check_short}</p>` : ''}
 </div>
 <div class="pc-folds">
-${fold(C.before, '<div class="plan-notes" id="plan-notes"></div>', 'notes-box')}
-${fold(C.tools, `<ul id="plan-tools"></ul><p id="plan-time"></p><ul id="plan-stages"></ul>`, 'naradi')}
+${why.length ? fold(C.choose, why.map((g) => `<p><b>${g.legend}</b></p>\n<ul>${g.choices.map((c) => `<li><b>${c.label}.</b> ${c.small || ''}</li>`).join('')}</ul>`).join('\n'), 'vyber') + '\n' : ''}${kits ? fold(C.kits, '<section class="plan-kits" id="plan-kits" aria-labelledby="kits-h" data-testid="plan-kits"></section>\n<div id="plan-alt"></div>', 'sady') + '\n' : ''}${checks ? fold(t.warn_h, `<p>${t.warn_p}</p>
+<div id="variant-table"></div>
+<h3>${t.how_h}</h3>
+<ol id="variant-how"></ol>
+<div id="variant-flags"></div>
+${checker(t)}`, 'varianta') + '\n' : ''}${fold(checks ? C.care : C.before, '<div class="plan-notes" id="plan-notes"></div>', 'notes-box')}
+${fold(C.tools, `<ul id="plan-tools"></ul><p id="plan-time"></p><ul id="plan-stages"></ul>${data.screws ? '<div id="plan-screws"></div>' : ''}`, 'naradi')}
 </div>
 <section id="nakup" aria-label="${t.buy_label}">
 <div id="plan-groups"></div>
-<div id="plan-alt"></div>
-</section>
+${kits ? '' : '<div id="plan-alt"></div>\n'}</section>
 <p class="src pc-foot">${t.ticks} <button type="button" class="btn-link no-print" id="print-btn">${t.print_btn}</button></p>
 <div class="pc-folds">
 ${fold(C.arrived, `<p>${t.arr_p}</p>
@@ -249,16 +267,7 @@ ${arms ? `<details class="plan-more" id="variant-more" open>\n<summary>${t.check
 <h3>${t.how_h}</h3>
 <ol id="variant-how"></ol>
 <div id="variant-flags"></div>
-<div class="plan-check no-print">
-<h3>${t.chk_h}</h3>
-<p>${t.chk_p}</p>
-<label for="chk-exp">${t.chk_for}</label>
-<select id="chk-exp"></select>
-<label for="chk-text">${t.chk_text}</label>
-<textarea id="chk-text" rows="3" placeholder="${escAttr(t.chk_placeholder)}"></textarea>
-<button type="button" class="btn btn-o" id="chk-btn">${t.chk_btn}</button>
-<p id="chk-out" class="plan-chk-out" aria-live="polite"></p>
-</div>
+${checker(t)}
 ${arms ? '</details>\n' : ''}</div>
 </div>
 </div>

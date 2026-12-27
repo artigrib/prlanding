@@ -37,7 +37,8 @@ test('the plan pages are in the sitemap with their language pair', () => {
 test('SO-101 and SVRN keep their own copy: robot-specific form, part check and next steps', () => {
   const so = readPage('plan/so101/'), sv = readPage('plan/svrn/'), sven = readPage('en/plan/svrn/');
   assert.match(so, /name="fv" value="12v"/);
-  assert.match(so, /<form id="plan-form" class="plan-form">/);            // two columns, as before
+  assert.match(so, /<form id="plan-form" class="pc-form">/);              // short layout
+  assert.match(so, /<details class="gs-x" id="varianta">[\s\S]*id="variant-table"[\s\S]*id="chk-btn"/);
   assert.match(so, /id="plan-kits"/);
   assert.match(so, /<div id="plan-screws"><\/div>/);
   assert.match(sv, /class="plan-form plan-form-3"/);

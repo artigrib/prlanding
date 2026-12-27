@@ -192,6 +192,9 @@
 .pc-name label{font-weight:500;line-height:1.35;cursor:pointer}
 .pc-step{font-size:14px;color:var(--mute);text-decoration:none;min-height:24px;display:inline-flex;align-items:center}
 .pc-step:hover{text-decoration:underline}
+.pc-role{font-size:14px;color:var(--ink-2)}
+.pc .gs-warn{margin:0!important}
+.pc .plan-kits{border-top:0;padding-top:0}
 .pc-warn{font-size:14px;color:var(--accent-text)}
 .pc-price{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pc-price small{display:block;font-size:13px;color:var(--mute)}

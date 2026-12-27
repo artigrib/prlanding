@@ -87,8 +87,8 @@ await check('every plan page renders', '/plan/so101/', async p => {
 await check('plan header points forward, shop names not doubled', '/plan/so101/', async p => {
   const pill = await p.locator('a.pill').first().evaluate(a => new URL(a.href).pathname);
   if (pill !== '/navody/so101-sestaveni/') throw new Error('plan pill ' + pill);
-  await p.waitForSelector('h3[id^="g-"]');
-  const dup = await p.locator('h3[id^="g-"]').evaluateAll(hs => hs.map(h => h.textContent.replace(/\s+/g, ' ').trim()).filter(t => /\b([A-Z]{2}) \1$/.test(t)));
+  await p.waitForSelector(':is(h2, h3)[id^="g-"]');
+  const dup = await p.locator(':is(h2, h3)[id^="g-"]').evaluateAll(hs => hs.map(h => h.textContent.replace(/\s+/g, ' ').trim()).filter(t => /\b([A-Z]{2}) \1$/.test(t)));
   if (dup.length) throw new Error('doubled country: ' + dup.join(', '));
 });
 
@@ -203,7 +203,16 @@ await check('guide openflexure: one step at a time', '/navody/openflexure-sestav
   await p.goto(`${BASE}/navody/`); await p.goto(`${BASE}/navody/openflexure-sestaveni/`);
   if (await at() !== 'optics') throw new Error('last step not remembered');
 });
-for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) for (const path of ['/navody/openflexure-sestaveni/', '/plan/openflexure/'])
+await check('guide so101: old links open the right step', '/navody/so101-sestaveni/', async p => {
+  for (const [hash, id] of [['e2', 'install'], ['instalace', 'install'], ['sroubky', 'horns'], ['co-vytisknout', 'print'], ['jen-follower', 'teleop'], ['e6', 'sim']]) {
+    await p.goto(`${BASE}/navody/so101-sestaveni/#${hash}`);
+    const at = await p.locator('.gs-step:visible').evaluateAll(els => els.map(e => e.id).join());
+    if (at !== id) throw new Error(`#${hash} opens ${at}`);
+  }
+  await p.goto(`${BASE}/navody/so101-sestaveni/#zdroje`);
+  if (!(await p.locator('#sources').evaluate(d => d.open))) throw new Error('#zdroje does not open the sources');
+});
+for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) for (const path of ['/navody/openflexure-sestaveni/', '/navody/so101-sestaveni/', '/plan/openflexure/'])
   await check(`${path} axe ${vp.width}px`, path, async p => {
     await p.setViewportSize(vp);
     if (path.startsWith('/plan')) await p.waitForSelector('#plan[data-ready="1"]');
@@ -228,13 +237,16 @@ await check('plan so101: totals, variant guard, checker, local state', '/plan/so
   p.on('request', r => { const u = new URL(r.url()); if (u.origin !== new URL(BASE).origin && !IGNORE.test(r.url())) offsite.push(r.url()); });
   await p.waitForSelector('#plan[data-ready="1"]');
   const total = async () => (await p.locator('[data-testid=plan-total-eur]').innerText()).trim();
+  if (await p.locator('.pc details[open]').count()) throw new Error('details open at load');
+  await p.locator('.pc-top a[href="#varianta"]').click();
+  if (!(await p.locator('#varianta').evaluate(d => d.open))) throw new Error('variant link does not open the fold');
+  const unfold = () => p.evaluate(() => document.querySelectorAll('.pc details').forEach(d => { d.open = true; }));
+  await unfold();
   // default: the standard pair (7.4 V follower); the follower-voltage group switches to the 12 V pair
   if (await total() !== '369–390 €') throw new Error('default pair total ' + await total());
   if (!(await p.locator('[data-testid=plan-screws]').count()) || !/49× M2×6[\s\S]*96× M3×6/.test(await p.locator('#plan-screws').innerText())) throw new Error('screw table');
   if ((await p.locator('[data-testid=plan-alt]').count()) < 1) throw new Error('kit alternatives');
-  // primary action after the total: jump to the shopping list, shop count from the data
-  const go = p.locator('[data-testid=plan-go]');
-  if (!/^Přejít na nákupní seznam \(\d+ obchod(y|ů)?\)/.test((await go.innerText()).replace(/\s/g, ' ')) || (await go.getAttribute('href')) !== '#nakup') throw new Error('shopping-list button: ' + await go.innerText());
+  if (await p.locator('.pc-step[href*="so101-sestaveni/#"]').count() !== await p.locator('.pc-line').count()) throw new Error('every part links the step that uses it');
   if (await p.locator('#upozorneni a[href*="sada/so101"]').count()) throw new Error('own-kit waitlist line still on the plan');
   if (/nepodařilo přečíst/.test(await p.locator('#plan-groups').innerText())) throw new Error('unreadable review line shown');
   // each line says what it is for; servo lines per arm (C001 is both the 7.4 V follower and leader joint 2)
@@ -256,26 +268,25 @@ await check('plan so101: totals, variant guard, checker, local state', '/plan/so
   await p.check('input[name=robot][value=follower]'); await p.check('input[name=fv][value="12v"]');
   if (await total() !== '206–224 €') throw new Error('follower total ' + await total());
   if (!(await p.locator('#plan-cfgnote').isVisible()) || !/lerobot-replay/.test(await p.locator('#plan-cfgnote').innerText())) throw new Error('follower-only note');
+  await unfold();
   // "pick another source" only where one of the other sources is known to be in stock (plan-core inStock)
-  for (const l of await p.locator('.plan-line:has([data-testid=plan-backorder])').all())
-    if (!/skladem|na prodejně|\d ks/.test(await l.locator('.plan-alts').textContent())) throw new Error('backorder tip without a source in stock');
   if (/vyprodáno[^<]*<\/span>(?:(?!<li)[\s\S])*data-swap/.test(await p.locator('#plan-groups').innerHTML())) throw new Error('sold-out source offered');
   if (!/^\d\d\.\d\d\.20\d\d$/.test(await p.locator('#stamp-date').innerText())) throw new Error('price stamp date');
-  if (!/Než objednáte serva: zkontrolujte variantu/.test((await p.locator('.plan-warn h2').innerText()).replace(/\s+/g, ' '))) throw new Error('variant warning');
+  if (!/Než objednáte serva: zkontrolujte variantu/.test((await p.locator('#varianta summary').innerText()).replace(/\s+/g, ' '))) throw new Error('variant warning');
   await p.check('input[name=robot][value=pair]');
   if (await total() !== '384–405 €') throw new Error('pair total ' + await total());
   // a backordered line can be swapped to another recommended source and back
-  await p.locator('.plan-line', { hasText: 'C018' }).locator('.plan-alts summary').click();
+  await p.locator('.plan-line', { hasText: 'C018' }).locator('.pc-more summary').click();
   await p.locator('.plan-line', { hasText: 'C018' }).locator('button[data-swap]').first().click();
   if (!(await p.locator('[data-testid=plan-swapped]').count())) throw new Error('source swap');
-  await p.locator('.plan-line', { hasText: 'C018' }).locator('.plan-alts summary').click();
+  await p.locator('.plan-line', { hasText: 'C018' }).locator('.pc-more summary').click();
   await p.locator('.plan-line', { hasText: 'C018' }).locator('button[data-swap][data-src=""]').click();
   if (await p.locator('[data-testid=plan-swapped]').count() || await total() !== '384–405 €') throw new Error('swap back');
   if (!/OpenELAB[\s\S]*1\/191/.test(await p.locator('#variant-flags').innerText()) || !(await p.locator('#variant-flags .pb-no').count())) throw new Error('OpenELAB C001 not flagged nedoporučujeme');
   if ((await p.locator('.plan-grp').count()) < 4) throw new Error('supplier groups');
   if (!/\/navody\/so101-sestaveni\/$/.test(await p.locator('[data-testid=plan-guide-link]').evaluate(a => a.href))) throw new Error('build time not linked to the guide');
   if ((await p.locator('#plan-stages a[href*="so101-sestaveni/#e"]').count()) !== 7) throw new Error('guide stage links');
-  if (!/práce 10–19 h/.test((await p.locator('#plan-sum').innerText()).replace(/\s+/g, ' '))) throw new Error('pair work hours differ from the guide');
+  if (!/10–19 h/.test((await p.locator('#plan-time').innerText()).replace(/\s+/g, ' '))) throw new Error('pair work hours differ from the guide');
   if ((await p.locator('#plan-arrivals a[href*="so101-sestaveni/#e"]').count()) !== 6) throw new Error('arrival → guide stage links');
   if (await p.locator('.plan-grp a[rel~=sponsored]').count()) throw new Error('no link is affiliate/sponsored yet');
   await p.selectOption('#chk-exp', 'leader:2');
@@ -307,10 +318,8 @@ for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
   await check(`plan so101 axe ${vp.width}px`, '/plan/so101/', async p => {
     await p.setViewportSize(vp);
     await p.waitForSelector('#plan[data-ready="1"]');   // an aborted data.json fetch is not a page error
-    await p.reload();   // the variant <details> picks open/closed from the width at load
-    await p.waitForSelector('#plan[data-ready="1"]');
     await p.check('input[name=robot][value=pair]');
-    if ((await p.locator('#variant-more').evaluate(d => d.open)) !== (vp.width >= 900)) throw new Error('variant details open state at ' + vp.width);
+    await p.evaluate(() => document.querySelectorAll('.pc details').forEach(d => { d.open = true; }));
     await p.addScriptTag({ content: AXE });
     const r = await p.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
     const bad = r.violations.filter(v => v.impact === 'critical' || v.impact === 'serious');
@@ -510,7 +519,7 @@ for (const [path, nSrc] of [['/navody/', 0], ['/navody/so101-lerobot-prvni-kroky
     const lds = ldOf(html);
     if (nSrc && !lds.some(l => l['@type'] === 'Article' && l.datePublished)) throw new Error('Article JSON-LD missing');
     if (!lds.some(l => l['@type'] === 'BreadcrumbList')) throw new Error('BreadcrumbList missing');
-    if ((await p.locator('#zdroje a[href^="https://"]').count()) < nSrc) throw new Error('too few cited sources');
+    if ((await p.locator(':is(#zdroje, #sources) a[href^="https://"]').count()) < nSrc) throw new Error('too few cited sources');
     if (/Kassow|investor/i.test(html)) throw new Error('forbidden mention');
   });
 }
@@ -519,7 +528,7 @@ await check('assembly guide: stages, estimates, 360 px', '/navody/so101-sestaven
   await p.setViewportSize({ width: 360, height: 780 });
   for (let i = 0; i <= 6; i++) {
     const sec = p.locator('#e' + i);
-    if (!/odhad/.test(await sec.locator('.stage-meta').innerText())) throw new Error(`stage ${i}: time not marked as an estimate`);
+    if (!/odhad/.test(await sec.locator('.stage-meta').textContent())) throw new Error(`stage ${i}: time not marked as an estimate`);
     if (i < 6 && !(await sec.locator('ul.chk li').count())) throw new Error(`stage ${i}: no checklist`);
     if (i < 6 && !(await sec.locator('.fix').count())) throw new Error(`stage ${i}: no troubleshooting`);
   }

@@ -1851,7 +1851,7 @@
  ],
  "page": {
   "name": "SO-101",
-  "form_columns": 2,
+  "compact": true,
   "cs": {
    "meta": {
     "title": "SO-101: díly, cena a kde koupit | printedrobotics.cz",
@@ -1872,12 +1872,14 @@
       {
        "value": "pair",
        "label": "Pár: leader + follower",
-       "small": "Vyberte, pokud chcete ruku ovládat a učit. Ovládací rukou (leader) hýbete vy a výkonná ruka (follower) ji kopíruje. Podle toho postupuje návod."
+       "small": "Vyberte, pokud chcete ruku ovládat a učit. Ovládací rukou (leader) hýbete vy a výkonná ruka (follower) ji kopíruje. Podle toho postupuje návod.",
+       "short": "Pár rukou"
       },
       {
        "value": "follower",
        "label": "Jen follower",
-       "small": "Levnější začátek, ale ruku nebudete ovládat. Po kalibraci ji rozhýbete jen přehráním nahraného pohybu. Leader můžete dokoupit později."
+       "small": "Levnější začátek, ale ruku nebudete ovládat. Po kalibraci ji rozhýbete jen přehráním nahraného pohybu. Leader můžete dokoupit později.",
+       "short": "Jen follower"
       }
      ]
     },
@@ -1888,12 +1890,14 @@
       {
        "value": "74v",
        "label": "7,4 V (standard)",
-       "small": "Standard, stačí na první pohyb i učení (podle kusovníku SO-ARM100). 6× C001 (1/345), zdroj 5 V, stejný jako u leaderu."
+       "small": "Standard, stačí na první pohyb i učení (podle kusovníku SO-ARM100). 6× C001 (1/345), zdroj 5 V, stejný jako u leaderu.",
+       "short": "7,4 V"
       },
       {
        "value": "12v",
        "label": "12 V (silnější)",
-       "small": "30 kg·cm místo ~19 u C001. 6× C018 (1/345), zdroj 12 V ≥5 A. Leader zůstává 7,4 V se zdrojem 5 V: zdroje nezaměňte."
+       "small": "30 kg·cm místo ~19 u C001. 6× C018 (1/345), zdroj 12 V ≥5 A. Leader zůstává 7,4 V se zdrojem 5 V: zdroje nezaměňte.",
+       "short": "12 V"
       }
      ]
     },
@@ -1904,12 +1908,14 @@
       {
        "value": "self",
        "label": "Vytisknu si sám",
-       "small": "Nejlevnější, pokud máte 3D tiskárnu. Soubory STL jsou volně k dispozici, PLA+."
+       "small": "Nejlevnější, pokud máte 3D tiskárnu. Soubory STL jsou volně k dispozici, PLA+.",
+       "short": "Vytisknu si sám"
       },
       {
        "value": "service",
        "label": "Tiskový servis",
-       "small": "Bez vlastní tiskárny. Nahrajete STL a necháte si udělat nabídku. Hotové vytištěné díly k objednání najdete pod nákupním seznamem."
+       "small": "Bez vlastní tiskárny. Nahrajete STL a necháte si udělat nabídku. Hotové vytištěné díly k objednání najdete pod nákupním seznamem.",
+       "short": "Tiskový servis"
       }
      ]
     }
@@ -1952,7 +1958,8 @@
     "Odkazy nejsou affiliate. Kdyby se to někdy změnilo, napíšeme to přímo u odkazu."
    ],
    "credit": " · soubory SO-101: <a href=\"https://github.com/TheRobotStudio/SO-ARM100\">TheRobotStudio/SO-ARM100</a> (Apache-2.0).",
-   "after": "Hotové sady od obchodů porovnáváme <a href=\"#plan-kits\">nahoře u konfigurace</a>."
+   "after": "Hotové sady od obchodů porovnáváme <a href=\"#plan-kits\">nahoře u konfigurace</a>.",
+   "check_short": "Serva vypadají stejně, ale mají různé převody. Než je objednáte, <a href=\"#varianta\">zkontrolujte variantu</a>."
   },
   "en": {
    "meta": {
@@ -1974,12 +1981,14 @@
       {
        "value": "pair",
        "label": "Pair: leader + follower",
-       "small": "Choose this to control the arm and teach it. You move the control arm (leader) and the working arm (follower) copies it. This is what the guide follows."
+       "small": "Choose this to control the arm and teach it. You move the control arm (leader) and the working arm (follower) copies it. This is what the guide follows.",
+       "short": "Pair of arms"
       },
       {
        "value": "follower",
        "label": "Follower only",
-       "small": "A cheaper start, but you can’t steer the arm. After calibration it only moves by replaying recorded motion. You can add a leader later."
+       "small": "A cheaper start, but you can’t steer the arm. After calibration it only moves by replaying recorded motion. You can add a leader later.",
+       "short": "Follower only"
       }
      ]
     },
@@ -1990,12 +1999,14 @@
       {
        "value": "74v",
        "label": "7.4 V (standard)",
-       "small": "Standard, enough for the first motion and for learning (per the SO-ARM100 bill of materials). 6× C001 (1/345), 5 V supply, the same as the leader’s."
+       "small": "Standard, enough for the first motion and for learning (per the SO-ARM100 bill of materials). 6× C001 (1/345), 5 V supply, the same as the leader’s.",
+       "short": "7.4 V"
       },
       {
        "value": "12v",
        "label": "12 V (stronger)",
-       "small": "30 kg·cm instead of ~19 for the C001. 6× C018 (1/345), 12 V ≥5 A supply. The leader stays 7.4 V on 5 V: don’t swap the supplies."
+       "small": "30 kg·cm instead of ~19 for the C001. 6× C018 (1/345), 12 V ≥5 A supply. The leader stays 7.4 V on 5 V: don’t swap the supplies.",
+       "short": "12 V"
       }
      ]
     },
@@ -2006,12 +2017,14 @@
       {
        "value": "self",
        "label": "I’ll print them myself",
-       "small": "Cheapest if you have a 3D printer. The STL files are free to download. PLA+."
+       "small": "Cheapest if you have a 3D printer. The STL files are free to download. PLA+.",
+       "short": "I’ll print them"
       },
       {
        "value": "service",
        "label": "Print service",
-       "small": "No printer of your own. Upload the STLs and get a quote. Ready-printed parts you can order are listed below the shopping list."
+       "small": "No printer of your own. Upload the STLs and get a quote. Ready-printed parts you can order are listed below the shopping list.",
+       "short": "Print service"
       }
      ]
     }
@@ -2054,7 +2067,62 @@
     "No link is an affiliate link. If that ever changes, we’ll say so right next to the link."
    ],
    "credit": " · SO-101 files: <a href=\"https://github.com/TheRobotStudio/SO-ARM100\">TheRobotStudio/SO-ARM100</a> (Apache-2.0).",
-   "after": "We compare ready-made kits from shops <a href=\"#plan-kits\">at the top, next to the configuration</a>."
+   "after": "We compare ready-made kits from shops <a href=\"#plan-kits\">at the top, next to the configuration</a>.",
+   "check_short": "The servos look the same but have different gear ratios. Before you order, <a href=\"#varianta\">check the variant</a>."
+  },
+  "short": {
+   "so101.servo.c018": {
+    "cs": "Servo STS3215-C018, 12 V, 1/345",
+    "en": "STS3215-C018 servo, 12 V, 1/345"
+   },
+   "so101.servo.c001": {
+    "cs": "Servo STS3215-C001, 7,4 V, 1/345",
+    "en": "STS3215-C001 servo, 7.4 V, 1/345"
+   },
+   "so101.servo.c044": {
+    "cs": "Servo STS3215-C044, 7,4 V, 1/191",
+    "en": "STS3215-C044 servo, 7.4 V, 1/191"
+   },
+   "so101.servo.c046": {
+    "cs": "Servo STS3215-C046, 7,4 V, 1/147",
+    "en": "STS3215-C046 servo, 7.4 V, 1/147"
+   },
+   "so101.bus_board": {
+    "cs": "Řídicí deska serv",
+    "en": "Servo driver board"
+   },
+   "so101.psu_12v": {
+    "cs": "Zdroj 12 V, aspoň 5 A",
+    "en": "12 V power supply, at least 5 A"
+   },
+   "so101.psu_5v": {
+    "cs": "Zdroj 5 V, aspoň 4 A",
+    "en": "5 V power supply, at least 4 A"
+   },
+   "so101.usb_c": {
+    "cs": "Datový kabel USB-C, 1 m",
+    "en": "USB-C data cable, 1 m"
+   },
+   "so101.clamps": {
+    "cs": "Svěrka ke stolu",
+    "en": "Table clamp"
+   },
+   "so101.fasteners": {
+    "cs": "Šrouby M2×6 a M3×6, horny",
+    "en": "M2×6 and M3×6 screws, horns"
+   },
+   "so101.tool.screwdriver": {
+    "cs": "Šroubováky PH0 a PH1",
+    "en": "#0 and #1 Phillips screwdrivers"
+   },
+   "so101.printed.follower": {
+    "cs": "Tištěné díly followeru",
+    "en": "Follower printed parts"
+   },
+   "so101.printed.leader": {
+    "cs": "Tištěné díly leaderu",
+    "en": "Leader printed parts"
+   }
   }
  }
 }

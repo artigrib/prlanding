@@ -1200,6 +1200,10 @@
     "check_label": {
      "type": "string"
     },
+    "check_short": {
+     "type": "string",
+     "description": "one-line warning above the list in the compact layout"
+    },
     "warn_h": {
      "type": "string"
     },
@@ -1361,6 +1365,10 @@
           },
           "small": {
            "type": "string"
+          },
+          "short": {
+           "type": "string",
+           "description": "label in the compact layout"
           }
          }
         }
