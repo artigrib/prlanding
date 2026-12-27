@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "screw-m5x50-din7985-a2",
+ "name": "Pan head screw M5 × 50, DIN 7985, stainless A2",
+ "name_cs": "Šroub M5 × 50 s čočkovitou hlavou, DIN 7985, nerez A2",
+ "specs": {
+  "thread": "M5 × 0.8",
+  "length": "50 mm"
+ },
+ "sources": [
+  {
+   "id": "hornbach",
+   "supplier": "hornbach",
+   "label": "Hornbach",
+   "url": "https://www.hornbach.cz/p/sroub-s-cockovitou-hlavou-a-krizovou-drazkou-din-7985-m5x50-mm-nerez-a2-1-ks/5217752/",
+   "price": 7,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "Home delivery in 1–2 days",
+   "eta_days": [
+    1,
+    3
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-27",
+   "status": "verified",
+   "recommend": true,
+   "note": "The authors use a screw with a plastic knob that you tighten by hand. This one needs a cross-head screwdriver.",
+   "note_cs": "Autoři mají šroub s plastovou hlavou na utažení rukou. Na tento potřebujete křížový šroubovák."
+  }
+ ]
+}

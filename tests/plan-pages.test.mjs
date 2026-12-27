@@ -98,5 +98,7 @@ test('compact layout: every element plan.js fills is there, parts are named and 
       assert.ok(ids.has(c.steps[id][0]), `${L}: step of ${id}`);
     }
   }
-  assert.throws(() => planPageSource(loadRobot('svrn', ROOT), { compact: true }, 'cs'), /no place yet/);
+  // safety notes stay visible in the short layout, outside the folded parts
+  for (const dir of Object.values(planPaths('poseidon'))) assert.match(readPage(dir), /<div class="gs-warn" role="note"[^>]*><ul class="plan-safety" id="plan-safety">/);
+  assert.doesNotMatch(readPage(planPaths('openflexure').cs), /id="plan-safety"/);
 });

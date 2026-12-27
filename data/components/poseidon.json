@@ -2,7 +2,7 @@
  "$schema": "./schema/robot.schema.json",
  "meta": {
   "robot": "poseidon",
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
   "oss_vat_uplift": 0.017,
@@ -13,7 +13,7 @@
    "unverified": "not seen; inferred or page silent",
    "estimate": "our assumption"
   },
-  "source": "Parts from our catalogue card and the project's hardware page. Shop pages opened 2026-12-17 to 2026-12-26 (each source keeps its date). We are not a seller: users buy directly from suppliers.",
+  "source": "Parts from our catalogue card and the project's hardware page. Shop pages opened 2026-12-17 to 2026-12-27 (each source keeps its date). We are not a seller: users buy directly from suppliers.",
   "license": {
    "hw": "BSD-2-Clause",
    "sw": "BSD-2-Clause",
@@ -54,12 +54,12 @@
   "how_to_verify": [
    "Motor: NEMA 17, 5 mm shaft, about 0.4 N·m or more.",
    "Coupler: 5 mm to 5 mm (motor shaft to M5 rod).",
-   "Driver current: set the DRV8825 limit to the motor's rated current before the first run."
+   "Driver current: set the DRV8825 limit to the motor's rated current before the first run (0.5 A = 0.25 V)."
   ],
   "how_to_verify_cs": [
    "Motor: NEMA 17, hřídel 5 mm, přídržný moment zhruba 0,4 N·m nebo víc.",
    "Spojka: 5 mm na 5 mm (hřídel motoru na tyč M5).",
-   "Proud driveru: před prvním spuštěním nastavte limit DRV8825 na jmenovitý proud motoru."
+   "Proud driveru: před prvním spuštěním nastavte limit DRV8825 na jmenovitý proud motoru (0,5 A = 0,25 V)."
   ]
  },
  "configs": {
@@ -67,7 +67,7 @@
    "name": "One pump",
    "name_cs": "Jedna pumpa",
    "print_units": 1,
-   "print_grams": 120,
+   "print_grams": 150,
    "lines": [
     {
      "component": "poseidon.ctrl",
@@ -113,6 +113,21 @@
      "component": "poseidon.screws",
      "qty": 1,
      "source": "laskakit"
+    },
+    {
+     "component": "poseidon.knob",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "poseidon.m5nut",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "poseidon.jumper",
+     "qty": 4,
+     "source": "laskakit"
     }
    ],
    "desc": "Controller ready for two more pumps.",
@@ -122,7 +137,7 @@
    "name": "Three pumps",
    "name_cs": "Tři pumpy",
    "print_units": 3,
-   "print_grams": 360,
+   "print_grams": 450,
    "lines": [
     {
      "component": "poseidon.ctrl",
@@ -168,6 +183,21 @@
      "component": "poseidon.screws",
      "qty": 1,
      "source": "laskakit"
+    },
+    {
+     "component": "poseidon.knob",
+     "qty": 3,
+     "source": "hornbach"
+    },
+    {
+     "component": "poseidon.m5nut",
+     "qty": 1,
+     "source": "hornbach"
+    },
+    {
+     "component": "poseidon.jumper",
+     "qty": 10,
+     "source": "laskakit"
     }
    ],
    "desc": "The full set the controller can drive.",
@@ -180,8 +210,8 @@
    "material": "PLA",
    "status": "estimate",
    "stl_url": "https://pachterlab.github.io/poseidon/hardware",
-   "note": "About 120 g of PLA per pump is our estimate (the card gives no figure).",
-   "note_cs": "Zhruba 120 g PLA na pumpu je náš odhad (karta údaj neuvádí)."
+   "note": "About 150 g of PLA per pump, from our own slicing (0.2 mm layers, 2 walls, 15 % infill). With 4 walls it is about 200 g.",
+   "note_cs": "Zhruba 150 g PLA na pumpu podle našeho sliceru (vrstva 0,2 mm, 2 stěny, výplň 15 %). Se 4 stěnami asi 200 g."
   },
   "service": {
    "price_eur_per_unit": [
@@ -206,8 +236,14 @@
  "tools": [
   {
    "id": "drivers",
-   "name": "Hex keys and screwdrivers for M3, a small wrench for M5",
-   "name_cs": "Imbusy a šroubováky na M3, malý klíč na M5",
+   "name": "Hex keys for M3 and the coupler, cross-head and small flat screwdriver, pliers",
+   "name_cs": "Imbusy na M3 a na spojku, křížový a malý plochý šroubovák, kleště",
+   "required": true
+  },
+  {
+   "id": "saw",
+   "name": "Hacksaw and file to cut the M5 rod",
+   "name_cs": "Pilka na kov a pilník na zkrácení tyče M5",
    "required": true
   },
   {
@@ -224,14 +260,14 @@
   },
   {
    "id": "multimeter",
-   "name": "Multimeter to set the driver current",
-   "name_cs": "Multimetr na nastavení proudu driveru",
-   "required": false
+   "name": "Multimeter: polarity of the 12 V supply and the driver current",
+   "name_cs": "Multimetr: polarita zdroje 12 V a proud driveru",
+   "required": true
   },
   {
    "id": "printer",
-   "name": "3D printer (PLA)",
-   "name_cs": "3D tiskárna (PLA)",
+   "name": "3D printer (PLA), bed at least 250 mm long or 235 × 235 mm diagonally",
+   "name_cs": "3D tiskárna (PLA), podložka dlouhá aspoň 250 mm, nebo 235 × 235 mm úhlopříčně",
    "required": true,
    "only_print": "self"
   }
@@ -242,11 +278,10 @@
   "status": "estimate",
   "note": "Stage estimates for a first build, not measurements.",
   "guide": {
-   "cs": "https://pachterlab.github.io/poseidon/hardware",
-   "en": "https://pachterlab.github.io/poseidon/hardware"
+   "cs": "navody/poseidon-sestaveni/",
+   "en": "en/guides/poseidon-assembly/"
   },
-  "guide_label": "Poseidon hardware (pachterlab.github.io)",
-  "printer_h_per_unit": 8,
+  "printer_h_per_unit": 12,
   "printer_status": "estimate",
   "stages": [
    {
@@ -280,8 +315,8 @@
    },
    {
     "id": "e4",
-    "name": "Firmware, GUI, calibration with water",
-    "name_cs": "Firmware, GUI, kalibrace s vodou",
+    "name": "Firmware, app, calibration with water",
+    "name_cs": "Firmware, aplikace, kalibrace s vodou",
     "h": [
      1,
      2
@@ -298,45 +333,36 @@
    "components": [
     "poseidon.motor"
    ],
-   "link": {
-    "url": "https://pachterlab.github.io/poseidon/hardware",
-    "label": "hardware guide",
-    "label_cs": "návod k hardwaru"
-   }
+   "guide_stage": "e2"
   },
   {
    "id": "ctrl",
-   "name": "Arduino + CNC Shield, drivers, 12 V supply",
-   "name_cs": "Arduino + CNC Shield, drivery, zdroj 12 V",
+   "name": "Arduino + CNC Shield, drivers, jumpers, 12 V supply",
+   "name_cs": "Arduino + CNC Shield, drivery, propojky, zdroj 12 V",
    "needed_for_wizard": true,
    "components": [
     "poseidon.ctrl",
     "poseidon.driver",
-    "poseidon.psu"
+    "poseidon.psu",
+    "poseidon.jumper"
    ],
-   "link": {
-    "url": "https://pachterlab.github.io/poseidon/hardware",
-    "label": "hardware guide",
-    "label_cs": "návod k hardwaru"
-   }
+   "guide_stage": "e3"
   },
   {
    "id": "mech",
-   "name": "Rods, linear bearings, coupler, M5 rod, screws",
-   "name_cs": "Tyče, lineární ložiska, spojka, tyč M5, šrouby",
+   "name": "Rods, linear bearings, coupler, M5 rod, M3 and M5 screws and nuts",
+   "name_cs": "Tyče, lineární ložiska, spojka, tyč M5, šrouby a matice M3 a M5",
    "needed_for_wizard": false,
    "components": [
     "poseidon.rod",
     "poseidon.lm6uu",
     "poseidon.coupler",
     "poseidon.leadscrew",
-    "poseidon.screws"
+    "poseidon.screws",
+    "poseidon.knob",
+    "poseidon.m5nut"
    ],
-   "link": {
-    "url": "https://pachterlab.github.io/poseidon/hardware",
-    "label": "hardware guide",
-    "label_cs": "návod k hardwaru"
-   }
+   "guide_stage": "e2"
   }
  ],
  "notes": [
@@ -347,6 +373,14 @@
    "title_cs": "Přidány drivery DRV8825",
    "text": "The CNC kit comes with A4988 drivers. The authors use DRV8825 at 1/32 microstepping for finer flow steps, so the plan adds one DRV8825 per pump; with the A4988 you can skip them.",
    "text_cs": "Sada CNC obsahuje drivery A4988. Autoři používají DRV8825 s mikrokrokováním 1/32 kvůli jemnějšímu dávkování, proto plán přidává jeden DRV8825 na pumpu; s A4988 je můžete vynechat."
+  },
+  {
+   "id": "knob",
+   "level": "changed",
+   "title": "Screw instead of a knob",
+   "title_cs": "Šroub místo knoflíku",
+   "text": "The authors press the syringe down with an M5 × 50 screw that has a plastic knob. The plan has a plain M5 × 50 screw instead; tighten it lightly with a screwdriver.",
+   "text_cs": "Autoři přitlačují stříkačku šroubem M5 × 50 s plastovým knoflíkem. V plánu je místo něj obyčejný šroub M5 × 50. Dotahujte ho šroubovákem jen lehce."
   }
  ],
  "safety": [
@@ -402,6 +436,20 @@
    "role_cs": "Šrouby a matice M3"
   },
   {
+   "id": "poseidon.knob",
+   "part": "screw-m5x50-din7985-a2",
+   "group": "Pump",
+   "role": "Presses the syringe into the holder, one per pump",
+   "role_cs": "Přitlačí stříkačku do lůžka, jeden na pumpu"
+  },
+  {
+   "id": "poseidon.m5nut",
+   "part": "nut-m5-a2-20",
+   "group": "Pump",
+   "role": "Two per pump: one in the carriage, one in the syringe holder",
+   "role_cs": "Dvě na pumpu: jedna do vozíku, jedna do držáku stříkačky"
+  },
+  {
    "id": "poseidon.ctrl",
    "part": "keyestudio-cnc-kit-uno",
    "group": "Electronics",
@@ -416,6 +464,13 @@
    "role_cs": "Driver krokového motoru, jeden na pumpu"
   },
   {
+   "id": "poseidon.jumper",
+   "part": "jumper-2-54mm",
+   "group": "Electronics",
+   "role": "Three per driver, one to enable the motors",
+   "role_cs": "Tři na driver, jedna na povolení motorů"
+  },
+  {
    "id": "poseidon.psu",
    "part": "psu-12v-5a-dc5521",
    "group": "Power",
@@ -424,6 +479,125 @@
   }
  ],
  "page": {
-  "name": "Poseidon"
+  "name": "Poseidon",
+  "compact": true,
+  "cs": {
+   "form": [
+    {
+     "legend": "Co stavíte",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "one",
+       "label": "Jedna pumpa"
+      },
+      {
+       "value": "three",
+       "label": "Tři pumpy"
+      }
+     ]
+    },
+    {
+     "legend": "Tištěné díly",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "Vytisknu si sám"
+      },
+      {
+       "value": "service",
+       "label": "Tiskový servis"
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "form": [
+    {
+     "legend": "What are you building",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "one",
+       "label": "One pump"
+      },
+      {
+       "value": "three",
+       "label": "Three pumps"
+      }
+     ]
+    },
+    {
+     "legend": "Printed parts",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "I’ll print them"
+      },
+      {
+       "value": "service",
+       "label": "Print service"
+      }
+     ]
+    }
+   ]
+  },
+  "short": {
+   "poseidon.motor": {
+    "cs": "Motor NEMA 17, 0,5 A",
+    "en": "NEMA 17 motor, 0.5 A"
+   },
+   "poseidon.rod": {
+    "cs": "Vodicí tyč Ø6 mm, 1 m (řezy 200 mm)",
+    "en": "Guide rod Ø6 mm, 1 m (cut to 200 mm)"
+   },
+   "poseidon.lm6uu": {
+    "cs": "Lineární ložisko LM6UU",
+    "en": "LM6UU linear bearing"
+   },
+   "poseidon.coupler": {
+    "cs": "Pružná spojka 5 × 5 mm",
+    "en": "Flexible coupler 5 × 5 mm"
+   },
+   "poseidon.leadscrew": {
+    "cs": "Závitová tyč M5, 1 m",
+    "en": "M5 threaded rod, 1 m"
+   },
+   "poseidon.screws": {
+    "cs": "Sada šroubů a matic M3",
+    "en": "M3 screw and nut set"
+   },
+   "poseidon.knob": {
+    "cs": "Šroub M5 × 50",
+    "en": "M5 × 50 screw"
+   },
+   "poseidon.m5nut": {
+    "cs": "Matice M5, 20 ks",
+    "en": "M5 nuts, 20 pcs"
+   },
+   "poseidon.ctrl": {
+    "cs": "Arduino Uno + CNC Shield",
+    "en": "Arduino Uno + CNC Shield"
+   },
+   "poseidon.driver": {
+    "cs": "Driver DRV8825",
+    "en": "DRV8825 driver"
+   },
+   "poseidon.jumper": {
+    "cs": "Propojka (jumper)",
+    "en": "Jumper cap"
+   },
+   "poseidon.psu": {
+    "cs": "Zdroj 12 V, 5 A",
+    "en": "12 V supply, 5 A"
+   },
+   "poseidon.printed": {
+    "cs": "Filament PLA, 150 g na pumpu",
+    "en": "PLA filament, 150 g per pump"
+   }
+  }
  }
 }
