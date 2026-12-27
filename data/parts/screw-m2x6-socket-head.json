@@ -1,0 +1,29 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "screw-m2x6-socket-head",
+ "name": "Socket head screw M2 × 6, DIN 912, stainless A2",
+ "name_cs": "Šroub s válcovou hlavou M2 × 6, imbus, DIN 912, nerez A2",
+ "specs": {},
+ "sources": [
+  {
+   "id": "sroubyonline",
+   "supplier": "sroubyonline",
+   "label": "SroubyOnline",
+   "url": "https://www.sroubyonline.cz/srouby-s-valcovou-hlavou-nerez-a2-bez-povrchove-upravy-din-912",
+   "price": 10.8,
+   "currency": "CZK",
+   "per": 10,
+   "stock": "In stock (340 pcs)",
+   "eta_days": [
+    2,
+    5
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-27",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
+   "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
+  }
+ ]
+}
