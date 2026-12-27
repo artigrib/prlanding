@@ -486,21 +486,21 @@
       "component_map": {
         "file": "data/components/so102.json",
         "schema": "base",
-        "rows": 15,
-        "buyable_rows": 15,
-        "verified_rows": 14,
-        "verified_share": 0.93,
+        "rows": 22,
+        "buyable_rows": 22,
+        "verified_rows": 22,
+        "verified_share": 1,
         "open_rows": [],
         "sources": {
-          "total": 24,
-          "verified": 18,
+          "total": 31,
+          "verified": 26,
           "carried": 5,
           "unverified": 0,
-          "estimate": 1,
+          "estimate": 0,
           "other": 0
         },
         "oldest_checked": "2026-10-27",
-        "newest_checked": "2026-12-26"
+        "newest_checked": "2026-12-27"
       },
       "plan": true,
       "plan_pages": {

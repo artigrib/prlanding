@@ -1,0 +1,31 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "servo-cable-5264-30cm-6",
+ "name": "Bus servo cable 5264 3-pin, 300 mm, 6 pcs",
+ "name_cs": "Kabel pro sběrnicová serva 5264 3pin, 300 mm, 6 ks",
+ "specs": {
+  "sku": "34171",
+  "length": "300 mm"
+ },
+ "sources": [
+  {
+   "id": "waveshare",
+   "supplier": "waveshare",
+   "label": "Waveshare",
+   "url": "https://www.waveshare.com/sr-cable-5264-3pin.htm?sku=34171",
+   "price": 1.99,
+   "currency": "USD",
+   "per": 6,
+   "eta_days": [
+    7,
+    20
+   ],
+   "vat_customs": "Non-EU seller: price without VAT; import VAT and duty may apply.",
+   "checked": "2026-12-27",
+   "status": "verified",
+   "recommend": true,
+   "note": "Sold as a pack of 6. The authors of SO-ARM 102 link this Waveshare cable on Amazon. Stock is not stated.",
+   "note_cs": "Prodává se balení 6 ks. Autoři SO-ARM 102 odkazují na tento kabel Waveshare na Amazonu. Sklad stránka neuvádí."
+  }
+ ]
+}

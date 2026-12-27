@@ -1,11 +1,11 @@
 {
  "meta": {
   "robot": "so102",
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "SO-ARM 102 BOM (docs/bom.md, read 2026-12-18); shop pages opened 2026-12-18 to 2026-12-26. We are not a seller: users buy directly from suppliers.",
+  "source": "SO-ARM 102 BOM (docs/bom.md, read 2026-12-18); shop pages opened 2026-12-18 to 2026-12-27. We are not a seller: users buy directly from suppliers.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -209,6 +209,27 @@
     2,
     7
    ]
+  },
+  "sroubyonline": {
+   "name": "SroubyOnline",
+   "country": "CZ",
+   "url": "https://www.sroubyonline.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.09
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "DPD 99 Kč incl. VAT; free over 4,000 Kč.",
+   "shipping_note_cs": "DPD 99 Kč včetně DPH; zdarma nad 4 000 Kč.",
+   "shipping_source": {
+    "url": "https://www.sroubyonline.cz/doprava-balne-a-postovne",
+    "checked": "2026-12-27"
+   },
+   "eta_days_estimate": [
+    2,
+    5
+   ]
   }
  },
  "variants": {
@@ -273,6 +294,11 @@
      "source": "eckstein_waveshare"
     },
     {
+     "component": "so102.servo_cable",
+     "qty": 2,
+     "source": "waveshare"
+    },
+    {
      "component": "so102.usb_c",
      "qty": 2,
      "source": "alza"
@@ -303,9 +329,39 @@
      "source": "loziska_aurednik"
     },
     {
-     "component": "so102.screws",
-     "qty": 1,
-     "source": "hornbach"
+     "component": "so102.m3x10",
+     "qty": 64,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m3x16",
+     "qty": 36,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m2x6",
+     "qty": 28,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m2x8",
+     "qty": 12,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m3x4_set",
+     "qty": 4,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.nut_m2",
+     "qty": 12,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.nut_m3",
+     "qty": 36,
+     "source": "sroubyonline"
     },
     {
      "component": "so102.clamps",
@@ -373,9 +429,39 @@
      "source": "hornbach"
     },
     {
-     "component": "so102.screws",
-     "qty": 1,
-     "source": "hornbach"
+     "component": "so102.m3x10",
+     "qty": 35,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m3x16",
+     "qty": 18,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m2x6",
+     "qty": 28,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m2x8",
+     "qty": 8,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m3x4_set",
+     "qty": 4,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.nut_m2",
+     "qty": 8,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.nut_m3",
+     "qty": 18,
+     "source": "sroubyonline"
     },
     {
      "component": "so102.clamps",
@@ -445,12 +531,6 @@
    "name": "Plastic-safe removable threadlocker (e.g. Vibra-Tite VC-3)",
    "name_cs": "Odnímatelné zajištění závitů bezpečné pro plast (např. Vibra-Tite VC-3)",
    "required": false
-  },
-  {
-   "id": "cables",
-   "name": "Two servo cables ≥ 22 cm (5264 3-pin)",
-   "name_cs": "Dva kabely serva ≥ 22 cm (5264, 3 piny)",
-   "required": true
   }
  ],
  "build_time": {
@@ -1114,6 +1194,40 @@
    "part": "psu-5v-4a-dc5521"
   },
   {
+   "id": "so102.servo_cable",
+   "name": "Bus servo cable 5264 3-pin, 300 mm, 6 pcs",
+   "name_cs": "Kabel pro sběrnicová serva 5264 3pin, 300 mm, 6 ks",
+   "specs": {
+    "sku": "34171",
+    "length": "300 mm"
+   },
+   "sources": [
+    {
+     "id": "waveshare",
+     "supplier": "waveshare",
+     "label": "Waveshare",
+     "url": "https://www.waveshare.com/sr-cable-5264-3pin.htm?sku=34171",
+     "price": 1.99,
+     "currency": "USD",
+     "per": 6,
+     "eta_days": [
+      7,
+      20
+     ],
+     "vat_customs": "Non-EU seller: price without VAT; import VAT and duty may apply.",
+     "checked": "2026-12-27",
+     "status": "verified",
+     "recommend": true,
+     "note": "Sold as a pack of 6. The authors of SO-ARM 102 link this Waveshare cable on Amazon. Stock is not stated.",
+     "note_cs": "Prodává se balení 6 ks. Autoři SO-ARM 102 odkazují na tento kabel Waveshare na Amazonu. Sklad stránka neuvádí."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Long cables (≥ 22 cm) for the pair; the other two come with the STS3250 servos",
+   "role_cs": "Dlouhé kabely (≥ 22 cm) pro pár; další dva přijdou se servy STS3250",
+   "part": "servo-cable-5264-30cm-6"
+  },
+  {
    "id": "so102.usb_c",
    "name": "USB-C data cable, ~1 m (C–C; A–C if your computer has no USB-C)",
    "name_cs": "Datový kabel USB-C, ~1 m (C–C; počítač bez USB-C: A–C)",
@@ -1368,38 +1482,228 @@
    "part": "o-ring-8x2-nbr"
   },
   {
-   "id": "so102.screws",
-   "name": "Screw assortment M2/M3/M4 (socket head, with nuts)",
-   "name_cs": "Sortiment šroubů M2/M3/M4 (imbus, s maticemi)",
+   "id": "so102.m3x10",
+   "name": "Countersunk screw M3 × 10, hex socket, DIN 7991, steel 10.9 zinc-plated",
+   "name_cs": "Zápustný šroub M3 × 10, imbus, DIN 7991, ocel 10.9 pozink",
    "specs": {},
-   "constraints": [],
-   "substitutes": [],
    "sources": [
     {
-     "id": "hornbach",
-     "supplier": "hornbach",
-     "label": "Screw assortment, estimate",
-     "country": "CZ",
-     "url": "https://www.hornbach.cz/",
-     "price": 20,
-     "currency": "EUR",
-     "per": 1,
+     "id": "sroubyonline",
+     "supplier": "sroubyonline",
+     "label": "SroubyOnline",
+     "url": "https://www.sroubyonline.cz/spojovaci-material/srouby/zapustne-srouby/din-7991-ocel-10-9-zinek-bily",
+     "price": 10.35,
+     "currency": "CZK",
+     "per": 10,
+     "stock": "In stock (2044 pcs)",
      "eta_days": [
-      1,
-      3
+      2,
+      5
      ],
      "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
-     "checked": "2026-12-18",
-     "status": "estimate",
+     "checked": "2026-12-27",
+     "status": "verified",
      "recommend": true,
-     "note": "Any M2/M3/M4 socket-head assortment; LeKiwi BOM lists one at 23.5 € (Amazon FR).",
-     "note_cs": "Libovolný sortiment imbusových šroubů M2/M3/M4; BOM LeKiwi uvádí 23,5 € (Amazon FR)."
+     "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
+     "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
     }
    ],
    "group": "Mechanics",
-   "role": "Countersunk M3×10 (64) and M3×16 (36), socket head M2×6 (28) and M2×8 (12), set screw M3×4 (4), nuts M2 (12) and M3 (36). Check that the assortment has countersunk ones",
-   "role_cs": "Zápustné M3×10 (64×) a M3×16 (36×), válcové M2×6 (28×) a M2×8 (12×), stavěcí M3×4 (4×), matice M2 (12×) a M3 (36×). Ověřte, že sortiment zápustné šrouby má",
-   "part": "screw-assortment-m2-m3-m4"
+   "role": "Servo horns, wrist, camera holder, gripper, handle",
+   "role_cs": "Unašeče serv, zápěstí, držák kamery, chapadlo, rukojeť",
+   "part": "screw-m3x10-countersunk"
+  },
+  {
+   "id": "so102.m3x16",
+   "name": "Countersunk screw M3 × 16, hex socket, DIN 7991, steel 10.9 zinc-plated",
+   "name_cs": "Zápustný šroub M3 × 16, imbus, DIN 7991, ocel 10.9 pozink",
+   "specs": {},
+   "sources": [
+    {
+     "id": "sroubyonline",
+     "supplier": "sroubyonline",
+     "label": "SroubyOnline",
+     "url": "https://www.sroubyonline.cz/spojovaci-material/srouby/zapustne-srouby/din-7991-ocel-10-9-zinek-bily",
+     "price": 10.5,
+     "currency": "CZK",
+     "per": 10,
+     "stock": "In stock (1291 pcs)",
+     "eta_days": [
+      2,
+      5
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-27",
+     "status": "verified",
+     "recommend": true,
+     "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
+     "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Base and shoulder holder",
+   "role_cs": "Základna a držák ramene",
+   "part": "screw-m3x16-countersunk"
+  },
+  {
+   "id": "so102.m2x6",
+   "name": "Socket head screw M2 × 6, DIN 912, stainless A2",
+   "name_cs": "Šroub s válcovou hlavou M2 × 6, imbus, DIN 912, nerez A2",
+   "specs": {},
+   "sources": [
+    {
+     "id": "sroubyonline",
+     "supplier": "sroubyonline",
+     "label": "SroubyOnline",
+     "url": "https://www.sroubyonline.cz/srouby-s-valcovou-hlavou-nerez-a2-bez-povrchove-upravy-din-912",
+     "price": 10.8,
+     "currency": "CZK",
+     "per": 10,
+     "stock": "In stock (340 pcs)",
+     "eta_days": [
+      2,
+      5
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-27",
+     "status": "verified",
+     "recommend": true,
+     "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
+     "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Servos of the follower",
+   "role_cs": "Serva followeru",
+   "part": "screw-m2x6-socket-head"
+  },
+  {
+   "id": "so102.m2x8",
+   "name": "Socket head screw M2 × 8, DIN 912, stainless A2",
+   "name_cs": "Šroub s válcovou hlavou M2 × 8, imbus, DIN 912, nerez A2",
+   "specs": {},
+   "sources": [
+    {
+     "id": "sroubyonline",
+     "supplier": "sroubyonline",
+     "label": "SroubyOnline",
+     "url": "https://www.sroubyonline.cz/srouby-s-valcovou-hlavou-nerez-a2-bez-povrchove-upravy-din-912",
+     "price": 9.75,
+     "currency": "CZK",
+     "per": 10,
+     "stock": "In stock (610 pcs)",
+     "eta_days": [
+      2,
+      5
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-27",
+     "status": "verified",
+     "recommend": true,
+     "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
+     "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Driver boards and the camera",
+   "role_cs": "Řídicí desky a kamera",
+   "part": "screw-m2x8-socket-head"
+  },
+  {
+   "id": "so102.m3x4_set",
+   "name": "Set screw M3 × 4, hex socket, flat point, DIN 913, steel",
+   "name_cs": "Stavěcí šroub M3 × 4, imbus, plochý konec, DIN 913, ocel",
+   "specs": {},
+   "sources": [
+    {
+     "id": "sroubyonline",
+     "supplier": "sroubyonline",
+     "label": "SroubyOnline",
+     "url": "https://www.sroubyonline.cz/spojovaci-material/srouby/staveci-srouby/din-913-ocel-bez-povrchove-upravy",
+     "price": 16.05,
+     "currency": "CZK",
+     "per": 10,
+     "stock": "In stock (120 pcs)",
+     "eta_days": [
+      2,
+      5
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-27",
+     "status": "verified",
+     "recommend": true,
+     "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
+     "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Gripper gear on the servo horn",
+   "role_cs": "Ozubené kolo chapadla na unašeči serva",
+   "part": "set-screw-m3x4-din913"
+  },
+  {
+   "id": "so102.nut_m2",
+   "name": "Hex nut M2, DIN 934, stainless A2",
+   "name_cs": "Šestihranná matice M2, DIN 934, nerez A2",
+   "specs": {},
+   "sources": [
+    {
+     "id": "sroubyonline",
+     "supplier": "sroubyonline",
+     "label": "SroubyOnline",
+     "url": "https://www.sroubyonline.cz/nerez-a2-din-934",
+     "price": 4.88,
+     "currency": "CZK",
+     "per": 10,
+     "stock": "In stock (2761 pcs)",
+     "eta_days": [
+      2,
+      5
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-27",
+     "status": "verified",
+     "recommend": true,
+     "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
+     "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "For the M2×8 screws",
+   "role_cs": "Ke šroubům M2×8",
+   "part": "nut-m2-din934"
+  },
+  {
+   "id": "so102.nut_m3",
+   "name": "Hex nut M3, DIN 934, stainless A2",
+   "name_cs": "Šestihranná matice M3, DIN 934, nerez A2",
+   "specs": {},
+   "sources": [
+    {
+     "id": "sroubyonline",
+     "supplier": "sroubyonline",
+     "label": "SroubyOnline",
+     "url": "https://www.sroubyonline.cz/nerez-a2-din-934",
+     "price": 3,
+     "currency": "CZK",
+     "per": 10,
+     "stock": "In stock (5627 pcs)",
+     "eta_days": [
+      2,
+      5
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-27",
+     "status": "verified",
+     "recommend": true,
+     "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
+     "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "For the M3×16 screws",
+   "role_cs": "Ke šroubům M3×16",
+   "part": "nut-m3-din934"
   },
   {
    "id": "so102.clamps",

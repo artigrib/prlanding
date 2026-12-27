@@ -1,0 +1,29 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "screw-m3x16-countersunk",
+ "name": "Countersunk screw M3 × 16, hex socket, DIN 7991, steel 10.9 zinc-plated",
+ "name_cs": "Zápustný šroub M3 × 16, imbus, DIN 7991, ocel 10.9 pozink",
+ "specs": {},
+ "sources": [
+  {
+   "id": "sroubyonline",
+   "supplier": "sroubyonline",
+   "label": "SroubyOnline",
+   "url": "https://www.sroubyonline.cz/spojovaci-material/srouby/zapustne-srouby/din-7991-ocel-10-9-zinek-bily",
+   "price": 10.5,
+   "currency": "CZK",
+   "per": 10,
+   "stock": "In stock (1291 pcs)",
+   "eta_days": [
+    2,
+    5
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-27",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
+   "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
+  }
+ ]
+}

@@ -49,11 +49,11 @@ export default {
   ],
   steps: [
     /* ---------- e0 ---------- */
-    { id: 'prepare', stage: 'e0', fig: '01-tools', parts: ['so102.screws'],
+    { id: 'prepare', stage: 'e0', fig: '01-tools', parts: ['so102.servo_cable', 'so102.m3x10', 'so102.m3x16', 'so102.m2x6', 'so102.m2x8', 'so102.m3x4_set', 'so102.nut_m2', 'so102.nut_m3'],
       cs: { t: 'Připravit nářadí a díly', alt: 'Výstražný trojúhelník: 5 V pro leader není 12 V pro follower. Nářadí: imbus 1,5 mm, imbus 2 mm a křížový šroubovák PH1',
         cap: 'Leader běží na 5 V, follower na 12 V.',
         need: [['', 'imbus 1,5 mm na M2'], ['', 'imbus 2 mm na M3'], ['', 'šroubovák PH1'], ['', 'pilka na kov a pilník']],
-        do: ['Projděte <a href="{root}plan/so102/">nákupní seznam</a>. Máte všechny díly?', 'Roztřiďte šrouby podle <a href="#screws">tabulky</a>. M3×10 a M3×16 mají zápustnou hlavu.[2]', 'Připravte dva kabely serva dlouhé aspoň 22 cm. Se servy nepřijdou.[2]', 'Zdroje popište L (5 V) a F (12 V).'],
+        do: ['Projděte <a href="{root}plan/so102/">nákupní seznam</a>. Máte všechny díly?', 'Roztřiďte šrouby podle <a href="#screws">tabulky</a>. M3×10 a M3×16 mají zápustnou hlavu.[2]', 'Připravte dva koupené kabely serva, dlouhé aspoň 22 cm.[2]', 'Zdroje popište L (5 V) a F (12 V).'],
         warn: 'Zdroj 12 V nikdy nepřipojujte k leaderu.',
         more: ['Tabulka šroubů', `<p>Počty jsme sečetli po stránkách příručky a sedí s kusovníkem autorů.[1,2]</p>
 ${screws('cs')}`],
@@ -65,7 +65,7 @@ ${screws('cs')}`],
       en: { t: 'Get the tools and parts ready', alt: 'Warning triangle: 5 V for the leader is not 12 V for the follower. Tools: 1.5 mm hex key, 2 mm hex key and a PH1 Phillips screwdriver',
         cap: 'The leader runs on 5 V, the follower on 12 V.',
         need: [['', '1.5 mm hex key for M2'], ['', '2 mm hex key for M3'], ['', '#1 Phillips screwdriver'], ['', 'hacksaw and file']],
-        do: ['Go through the <a href="{root}en/plan/so102/">shopping list</a>. Do you have every part?', 'Sort the screws using the <a href="#screws">table</a>. The M3×10 and M3×16 are countersunk.[2]', 'Get two servo cables at least 22 cm long. They don’t come with the servos.[2]', 'Label the power supplies L (5 V) and F (12 V).'],
+        do: ['Go through the <a href="{root}en/plan/so102/">shopping list</a>. Do you have every part?', 'Sort the screws using the <a href="#screws">table</a>. The M3×10 and M3×16 are countersunk.[2]', 'Get the two servo cables you bought, at least 22 cm long.[2]', 'Label the power supplies L (5 V) and F (12 V).'],
         warn: 'Never connect the 12 V supply to the leader.',
         more: ['Screw table', `<p>We added the counts up page by page from the booklet, and they match the authors’ bill of materials.[1,2]</p>
 ${screws('en')}`],
