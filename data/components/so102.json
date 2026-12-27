@@ -2,11 +2,11 @@
  "$schema": "./schema/robot.schema.json",
  "meta": {
   "robot": "so102",
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "SO-ARM 102 BOM (docs/bom.md, read 2026-12-18); shop pages opened 2026-12-18 to 2026-12-26. We are not a seller: users buy directly from suppliers.",
+  "source": "SO-ARM 102 BOM (docs/bom.md, read 2026-12-18); shop pages opened 2026-12-18 to 2026-12-27. We are not a seller: users buy directly from suppliers.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -42,7 +42,8 @@
   "aliexpress",
   "readme",
   "kugellager_express",
-  "loziska_aurednik"
+  "loziska_aurednik",
+  "sroubyonline"
  ],
  "variants": {
   "checks": {},
@@ -106,6 +107,11 @@
      "source": "eckstein_waveshare"
     },
     {
+     "component": "so102.servo_cable",
+     "qty": 2,
+     "source": "waveshare"
+    },
+    {
      "component": "so102.usb_c",
      "qty": 2,
      "source": "alza"
@@ -136,9 +142,39 @@
      "source": "loziska_aurednik"
     },
     {
-     "component": "so102.screws",
-     "qty": 1,
-     "source": "hornbach"
+     "component": "so102.m3x10",
+     "qty": 64,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m3x16",
+     "qty": 36,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m2x6",
+     "qty": 28,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m2x8",
+     "qty": 12,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m3x4_set",
+     "qty": 4,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.nut_m2",
+     "qty": 12,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.nut_m3",
+     "qty": 36,
+     "source": "sroubyonline"
     },
     {
      "component": "so102.clamps",
@@ -206,9 +242,39 @@
      "source": "hornbach"
     },
     {
-     "component": "so102.screws",
-     "qty": 1,
-     "source": "hornbach"
+     "component": "so102.m3x10",
+     "qty": 35,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m3x16",
+     "qty": 18,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m2x6",
+     "qty": 28,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m2x8",
+     "qty": 8,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.m3x4_set",
+     "qty": 4,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.nut_m2",
+     "qty": 8,
+     "source": "sroubyonline"
+    },
+    {
+     "component": "so102.nut_m3",
+     "qty": 18,
+     "source": "sroubyonline"
     },
     {
      "component": "so102.clamps",
@@ -255,6 +321,12 @@
    "required": true
   },
   {
+   "id": "saw",
+   "name": "Hacksaw and file: cut the Ø6 mm rod to 2 × 125 mm",
+   "name_cs": "Pilka na kov a pilník: tyč Ø6 mm na 2 × 125 mm",
+   "required": true
+  },
+  {
    "id": "pc",
    "name": "Computer with USB and Python for LeRobot",
    "name_cs": "Počítač s USB a Pythonem pro LeRobot",
@@ -272,25 +344,18 @@
    "name": "Plastic-safe removable threadlocker (e.g. Vibra-Tite VC-3)",
    "name_cs": "Odnímatelné zajištění závitů bezpečné pro plast (např. Vibra-Tite VC-3)",
    "required": false
-  },
-  {
-   "id": "cables",
-   "name": "Two servo cables ≥ 22 cm (5264 3-pin)",
-   "name_cs": "Dva kabely serva ≥ 22 cm (5264, 3 piny)",
-   "required": true
   }
  ],
  "build_time": {
   "status": "estimate",
-  "note": "Stage estimates for a first build, not measurements. We have no guide of our own: stages follow the project's booklet v0.9.",
+  "note": "Stage estimates for a first build, not measurements; we follow the authors' booklet v0.11.",
   "guide": {
-   "cs": "https://github.com/roboninecom/SO-ARM-102",
-   "en": "https://github.com/roboninecom/SO-ARM-102"
+   "cs": "navody/so102-sestaveni/",
+   "en": "en/guides/so102-assembly/"
   },
-  "guide_label": "SO-ARM 102 (Robonine, GitHub)",
   "printer_h_per_unit": 26,
-  "printer_status": "unverified",
-  "printer_note": "≈ 52 h per pair from our catalogue card.",
+  "printer_status": "verified",
+  "printer_note": "Slicer times of the authors' projects: 15.5 h + 14 h (follower) + 23 h (leader) = 52.5 h per pair (docs/printing.md, read 2026-12-27).",
   "stages": [
    {
     "id": "e0",
@@ -347,33 +412,21 @@
    "name": "Servos (keep 12 V and 7.4 V parcels apart)",
    "name_cs": "Serva (balíky 12 V a 7,4 V držte zvlášť)",
    "needed_for_wizard": true,
-   "link": {
-    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#servos",
-    "label": "servo table",
-    "label_cs": "tabulka serv"
-   }
+   "guide_stage": "e0"
   },
   {
    "id": "electronics",
    "name": "Bus servo adapters, power supplies, USB cables",
    "name_cs": "Adaptéry sběrnice serv, zdroje, kabely USB",
    "needed_for_wizard": true,
-   "link": {
-    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#electronics",
-    "label": "electronics",
-    "label_cs": "elektronika"
-   }
+   "guide_stage": "e0"
   },
   {
    "id": "mech",
    "name": "Bearings, rods, screws, clamps",
    "name_cs": "Ložiska, tyče, šrouby, svěrky",
    "needed_for_wizard": false,
-   "link": {
-    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#mechanical-parts",
-    "label": "mechanical parts",
-    "label_cs": "mechanické díly"
-   }
+   "guide_stage": "e2"
   }
  ],
  "notes": [
@@ -453,6 +506,13 @@
    "role_cs": "Napájení leaderu (5 V, ≥ 2 A)"
   },
   {
+   "id": "so102.servo_cable",
+   "part": "servo-cable-5264-30cm-6",
+   "group": "Electronics",
+   "role": "Long cables (≥ 22 cm) for the pair; the other two come with the STS3250 servos",
+   "role_cs": "Dlouhé kabely (≥ 22 cm) pro pár; další dva přijdou se servy STS3250"
+  },
+  {
    "id": "so102.usb_c",
    "part": "usb-c-data-cable-1m",
    "group": "Electronics",
@@ -495,11 +555,53 @@
    "role_cs": "Mezi každým servem leaderu a jeho unašečem (6 použitých, zbytek rezerva)"
   },
   {
-   "id": "so102.screws",
-   "part": "screw-assortment-m2-m3-m4",
+   "id": "so102.m3x10",
+   "part": "screw-m3x10-countersunk",
    "group": "Mechanics",
-   "role": "Screws and nuts M2/M3 (exact list in the project BOM)",
-   "role_cs": "Šrouby a matice M2/M3 (přesný seznam v BOM projektu)"
+   "role": "Servo horns, wrist, camera holder, gripper, handle",
+   "role_cs": "Unašeče serv, zápěstí, držák kamery, chapadlo, rukojeť"
+  },
+  {
+   "id": "so102.m3x16",
+   "part": "screw-m3x16-countersunk",
+   "group": "Mechanics",
+   "role": "Base and shoulder holder",
+   "role_cs": "Základna a držák ramene"
+  },
+  {
+   "id": "so102.m2x6",
+   "part": "screw-m2x6-socket-head",
+   "group": "Mechanics",
+   "role": "Servos of the follower",
+   "role_cs": "Serva followeru"
+  },
+  {
+   "id": "so102.m2x8",
+   "part": "screw-m2x8-socket-head",
+   "group": "Mechanics",
+   "role": "Driver boards and the camera",
+   "role_cs": "Řídicí desky a kamera"
+  },
+  {
+   "id": "so102.m3x4_set",
+   "part": "set-screw-m3x4-din913",
+   "group": "Mechanics",
+   "role": "Gripper gear on the servo horn",
+   "role_cs": "Ozubené kolo chapadla na unašeči serva"
+  },
+  {
+   "id": "so102.nut_m2",
+   "part": "nut-m2-din934",
+   "group": "Mechanics",
+   "role": "For the M2×8 screws",
+   "role_cs": "Ke šroubům M2×8"
+  },
+  {
+   "id": "so102.nut_m3",
+   "part": "nut-m3-din934",
+   "group": "Mechanics",
+   "role": "For the M3×16 screws",
+   "role_cs": "Ke šroubům M3×16"
   },
   {
    "id": "so102.clamps",
@@ -508,5 +610,173 @@
    "role": "Two per arm, base to table",
    "role_cs": "Dvě na ruku, základna ke stolu"
   }
- ]
+ ],
+ "page": {
+  "name": "SO-ARM 102",
+  "compact": true,
+  "cs": {
+   "form": [
+    {
+     "legend": "Co stavíte",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "pair",
+       "label": "Pár: leader + follower",
+       "short": "Pár rukou",
+       "small": "Leaderem hýbete rukou a follower pohyb opakuje. Podle toho postupuje návod."
+      },
+      {
+       "value": "follower",
+       "label": "Jen follower",
+       "small": "Pokud už máte leader SO-101. V LeRobotu funguje i s followerem SO-ARM 102."
+      }
+     ]
+    },
+    {
+     "legend": "Tištěné díly",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "Vytisknu si sám"
+      },
+      {
+       "value": "service",
+       "label": "Tiskový servis"
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "form": [
+    {
+     "legend": "What you are building",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "pair",
+       "label": "Pair: leader + follower",
+       "short": "Pair of arms",
+       "small": "You move the leader by hand and the follower copies it. This is what the guide follows."
+      },
+      {
+       "value": "follower",
+       "label": "Follower only",
+       "small": "If you already have an SO-101 leader. In LeRobot it also works with the SO-ARM 102 follower."
+      }
+     ]
+    },
+    {
+     "legend": "Printed parts",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "I’ll print them"
+      },
+      {
+       "value": "service",
+       "label": "Print service"
+      }
+     ]
+    }
+   ]
+  },
+  "short": {
+   "so102.servo.sts3250": {
+    "cs": "Servo STS3250, 12 V",
+    "en": "STS3250 servo, 12 V"
+   },
+   "so102.servo.sts3235": {
+    "cs": "Servo STS3235, 12 V",
+    "en": "STS3235 servo, 12 V"
+   },
+   "so102.servo.sts3215_12v": {
+    "cs": "Servo STS3215-C018, 12 V",
+    "en": "STS3215-C018 servo, 12 V"
+   },
+   "so102.servo.leader": {
+    "cs": "Servo STS3215-C044, 7,4 V",
+    "en": "STS3215-C044 servo, 7.4 V"
+   },
+   "so102.bus_board": {
+    "cs": "Řídicí deska serv",
+    "en": "Servo driver board"
+   },
+   "so102.psu_12v": {
+    "cs": "Zdroj 12 V, aspoň 5 A",
+    "en": "12 V power supply, at least 5 A"
+   },
+   "so102.psu_5v": {
+    "cs": "Zdroj 5 V, aspoň 4 A",
+    "en": "5 V power supply, at least 4 A"
+   },
+   "so102.usb_c": {
+    "cs": "Datový kabel USB-C, 1 m",
+    "en": "USB-C data cable, 1 m"
+   },
+   "so102.camera": {
+    "cs": "Kamera USB, OV2735",
+    "en": "USB camera, OV2735"
+   },
+   "so102.bearing": {
+    "cs": "Ložisko 6812, 60 × 78 × 10 mm",
+    "en": "6812 bearing, 60 × 78 × 10 mm"
+   },
+   "so102.gripper_bearing": {
+    "cs": "Přírubové ložisko MF106ZZ",
+    "en": "MF106ZZ flanged bearing"
+   },
+   "so102.gripper_rod": {
+    "cs": "Nerezová tyč Ø6 mm, 1 m",
+    "en": "Stainless steel rod Ø6 mm, 1 m"
+   },
+   "so102.oring": {
+    "cs": "O-kroužek 8 × 2 mm",
+    "en": "O-ring 8 × 2 mm"
+   },
+   "so102.clamps": {
+    "cs": "Svěrka ke stolu",
+    "en": "Table clamp"
+   },
+   "so102.printed": {
+    "cs": "Tištěné díly",
+    "en": "Printed parts"
+   },
+   "so102.m3x10": {
+    "cs": "Šroub M3×10, zápustná hlava",
+    "en": "M3×10 countersunk screw"
+   },
+   "so102.m3x16": {
+    "cs": "Šroub M3×16, zápustná hlava",
+    "en": "M3×16 countersunk screw"
+   },
+   "so102.m2x6": {
+    "cs": "Šroub M2×6, válcová hlava",
+    "en": "M2×6 socket head screw"
+   },
+   "so102.m2x8": {
+    "cs": "Šroub M2×8, válcová hlava",
+    "en": "M2×8 socket head screw"
+   },
+   "so102.m3x4_set": {
+    "cs": "Stavěcí šroub M3×4",
+    "en": "M3×4 set screw"
+   },
+   "so102.nut_m2": {
+    "cs": "Matice M2",
+    "en": "M2 nut"
+   },
+   "so102.nut_m3": {
+    "cs": "Matice M3",
+    "en": "M3 nut"
+   },
+   "so102.servo_cable": {
+    "cs": "Kabel serva 5264, 30 cm",
+    "en": "5264 servo cable, 30 cm"
+   }
+  }
+ }
 }

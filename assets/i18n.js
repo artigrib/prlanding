@@ -188,6 +188,7 @@
       if (u.pathname === '/navody/openflexure-sestaveni/') return '/en/guides/openflexure-assembly/' + u.search + u.hash;
       if (u.pathname === '/navody/poseidon-sestaveni/') return '/en/guides/poseidon-assembly/' + u.search + u.hash;
       if (u.pathname === '/navody/otto-sestaveni/') return '/en/guides/otto-assembly/' + u.search + u.hash;
+      if (u.pathname === '/navody/so102-sestaveni/') return '/en/guides/so102-assembly/' + u.search + u.hash;
       if (u.pathname === '/navody/so101-sestaveni/') return '/en/guides/so101-assembly/' + u.search + u.hash;
       if (u.pathname === '/' || u.pathname === '/index.html') return '/en/' + u.search + u.hash;
       if (u.pathname === '/kviz.html') return '/en/quiz/' + u.search + u.hash;

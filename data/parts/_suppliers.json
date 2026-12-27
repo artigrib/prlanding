@@ -902,6 +902,27 @@
     "url": "https://www.cncshop.at/Versandinformationen",
     "checked": "2026-12-27"
    }
+  },
+  "sroubyonline": {
+   "name": "SroubyOnline",
+   "country": "CZ",
+   "url": "https://www.sroubyonline.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.09
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "DPD 99 Kč incl. VAT; free over 4,000 Kč.",
+   "shipping_note_cs": "DPD 99 Kč včetně DPH; zdarma nad 4 000 Kč.",
+   "shipping_source": {
+    "url": "https://www.sroubyonline.cz/doprava-balne-a-postovne",
+    "checked": "2026-12-27"
+   },
+   "eta_days_estimate": [
+    2,
+    5
+   ]
   }
  }
 }

@@ -1,0 +1,12 @@
+SO-ARM 102 assembly step images (img/assembly/so102/) — printedrobotics.cz
+==========================================================================
+
+Source:  Robonine, SO-ARM 102, https://github.com/roboninecom/SO-ARM-102
+         commit 1e17154023adc37eb6af1244c2d746b83eae749c (22 Dec 2026)
+         docs/SO-ARM102_assembly_A5_v0.11.pdf, assets/images/3d print, assets/images/renders, assets/images/photos
+Copyright (c) 2026 Robonine
+Licence: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+
+Changes by printedrobotics.cz (tools/render-kit/so102-figs.mjs): cropped; in the booklet pages the page header, the
+parts column, the progress dots and the footer are painted over; scaled and centred on 1200 × 900; saved as WebP and
+JPEG in two sizes. The drawings themselves are unchanged. Robonine is not affiliated with us and has not endorsed this use.

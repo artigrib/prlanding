@@ -1,0 +1,29 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "set-screw-m3x4-din913",
+ "name": "Set screw M3 × 4, hex socket, flat point, DIN 913, steel",
+ "name_cs": "Stavěcí šroub M3 × 4, imbus, plochý konec, DIN 913, ocel",
+ "specs": {},
+ "sources": [
+  {
+   "id": "sroubyonline",
+   "supplier": "sroubyonline",
+   "label": "SroubyOnline",
+   "url": "https://www.sroubyonline.cz/spojovaci-material/srouby/staveci-srouby/din-913-ocel-bez-povrchove-upravy",
+   "price": 16.05,
+   "currency": "CZK",
+   "per": 10,
+   "stock": "In stock (120 pcs)",
+   "eta_days": [
+    2,
+    5
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-27",
+   "status": "verified",
+   "recommend": true,
+   "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
+   "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
+  }
+ ]
+}
