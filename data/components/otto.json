@@ -304,5 +304,79 @@
    "role": "Sensor and buzzer wiring (6 needed)",
    "role_cs": "Zapojení senzoru a bzučáku (potřeba 6)"
   }
- ]
+ ],
+ "page": {
+  "name": "Otto DIY",
+  "compact": true,
+  "cs": {
+   "form": [
+    {
+     "legend": "Tištěné díly",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "Vytisknu si sám"
+      },
+      {
+       "value": "service",
+       "label": "Tiskový servis"
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "form": [
+    {
+     "legend": "Printed parts",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "I’ll print them"
+      },
+      {
+       "value": "service",
+       "label": "Print service"
+      }
+     ]
+    }
+   ]
+  },
+  "short": {
+   "otto.servo": {
+    "cs": "Servo MG90S",
+    "en": "MG90S servo"
+   },
+   "otto.nano": {
+    "cs": "Arduino Nano, kompatibilní",
+    "en": "Arduino Nano, compatible"
+   },
+   "otto.shield": {
+    "cs": "Nano I/O shield",
+    "en": "Nano I/O shield"
+   },
+   "otto.sonar": {
+    "cs": "Senzor HC-SR04",
+    "en": "HC-SR04 sensor"
+   },
+   "otto.buzzer": {
+    "cs": "Pasivní bzučák 5 V",
+    "en": "Passive buzzer, 5 V"
+   },
+   "otto.battery": {
+    "cs": "Držák baterií 4× AA",
+    "en": "Battery holder, 4× AA"
+   },
+   "otto.wires": {
+    "cs": "Propojovací kabely, 40 ks",
+    "en": "Jumper wires, 40 pcs"
+   },
+   "otto.printed": {
+    "cs": "Filament PLA, 100 g",
+    "en": "PLA filament, 100 g"
+   }
+  }
+ }
 }

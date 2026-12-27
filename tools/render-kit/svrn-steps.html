@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><title>Project SVRN assembly steps</title>
+<style>html,body{margin:0;background:#EEEEEB}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js","three/addons/":"../../vendor/three/addons/"}}</script>
+</head><body>
+<script type="module">
+// Assembly-step illustrations of Project SVRN, driven by tools/render-kit/svrn-steps.mjs. Same look as exomy-steps.html.
+// Geometry: models/svrn.glb, our own arena model (tools/robots-cad/svrn.py). It follows the published concept of the
+// robot, not the author's files, and the body is solid: the electronics are drawn in the .svg pictures instead.
+//   await setup()          -> part keys <node>_<material> with their boxes (mm, model frame: x right, y up, z back to front)
+//   await renderStep(spec) -> { '1200.webp': dataURL, '1200.jpg': …, '600.webp': …, '600.jpg': … }
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const BG = '#EEEEEB', ACC = '#E8461E', ACC_D = '#B8380F', INK = '#0E0E0E';
+const FONT = "'Inter','Helvetica Neue',Arial,sans-serif";
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(BG);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.8;
+const key = new THREE.DirectionalLight(0xffffff, 1.5);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 10; key.shadow.blurSamples = 20; key.shadow.bias = -0.0003;
+scene.add(key, key.target, new THREE.HemisphereLight(0xffffff, 0xd8d8d2, 0.6));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({ opacity: 0.12 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const camera = new THREE.PerspectiveCamera(22, 4 / 3, 0.02, 40);
+
+const std = (color, roughness) => new THREE.MeshStandardMaterial({ color, roughness });
+const M = {
+  grey: std('#ADADA7', 0.7), servo: std('#4E4E4A', 0.55), acc: std(ACC, 0.5), accServo: std(ACC_D, 0.5),
+  // print seen through, for the pictures that show the servos inside it
+  clear: new THREE.MeshStandardMaterial({ color: '#ADADA7', roughness: 0.7, transparent: true, opacity: 0.22, depthWrite: false }),
+  edge: new THREE.LineBasicMaterial({ color: 0x2a2a28, transparent: true, opacity: 0.4 }),
+  edgeClear: new THREE.LineBasicMaterial({ color: 0x2a2a28, transparent: true, opacity: 0.16 })
+};
+const root = new THREE.Group(); scene.add(root);
+const parts = {};
+const block = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), std('#CFC7B8', 0.9)); block.castShadow = block.receiveShadow = true; scene.add(block);
+const mm = (v) => [v.x, v.y, v.z].map((x) => Math.round(x * 1000));
+const boxOf = (p) => p.mesh.geometry.boundingBox.clone().applyMatrix4(p.mesh.matrixWorld);
+
+window.setup = async () => {
+  await MeshoptDecoder.ready;
+  const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+  const gltf = await loader.loadAsync('../../models/svrn.glb');
+  gltf.scene.updateMatrixWorld(true);
+  const found = [];
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    let n = o; while (n && !/^(frame|wheel_\d|flipper|opt_\w+|jaw)$/.test(n.name)) n = n.parent;
+    found.push([`${n ? n.name : 'svrn'}_${o.material.name}`, o]);
+  });
+  for (const [k, o] of found) {
+    if (k === 'frame_servo') continue;   // the receiver on the lid is arena decoration: in the guide the board is inside
+    // quantized attributes are read into plain floats, in the world frame; the model unit is 100 mm
+    const a = o.geometry.attributes.position, w = new THREE.Vector3(), src = o.geometry.index ? [...o.geometry.index.array] : [...Array(a.count).keys()], groups = {};
+    for (let i = 0; i < src.length; i += 3) {
+      const tri = src.slice(i, i + 3).flatMap((v) => { w.fromBufferAttribute(a, v).applyMatrix4(o.matrixWorld); return [w.x / 10, w.y / 10, w.z / 10]; });
+      const x = (tri[0] + tri[3] + tri[6]) / 3, y = (tri[1] + tri[4] + tri[7]) / 3, z = (tri[2] + tri[5] + tri[8]) / 3;
+      if (k === 'frame_metal' && z < 0.02) continue;                                                     // the chip on that receiver
+      const key = k === 'frame_accent' || (k === 'frame_bolt' && y > 0.0104 && Math.abs(x) < 0.03) ? 'lid_' + k.split('_')[1] : k;
+      (groups[key] ||= []).push(...tri);
+    }
+    for (const [name, f] of Object.entries(groups)) {
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(f), 3)); g.computeVertexNormals(); g.computeBoundingBox();
+      const holder = new THREE.Group(), mesh = new THREE.Mesh(g, M.grey), line = new THREE.LineSegments(new THREE.EdgesGeometry(g, 32), M.edge);
+      mesh.castShadow = mesh.receiveShadow = true;
+      holder.add(mesh, line); root.add(holder);
+      parts[name] = { kind: name.split('_').pop(), holder, mesh, line };
+    }
+  }
+  root.updateMatrixWorld(true);
+  return Object.fromEntries(Object.entries(parts).map(([k, p]) => { const b = boxOf(p); return [k, [mm(b.min), mm(b.max)]]; }));
+};
+
+// spec: { show: regex, hot: regex, clear: regex, move: [[regex, [x,y,z] mm]], arrows: [[from, to]] (mm), tags: [{ t, at, off }],
+//         dots: [{ n, at }], az, el, zoom, pan, ground,
+//         block: [w, h, d] mm of a support under the body }
+const FLOOR = -0.015;     // underside of the body (m)
+window.renderStep = async (s) => {
+  const hit = (re, k) => !!re && new RegExp(re).test(k);
+  const all = new THREE.Box3();
+  for (const [k, p] of Object.entries(parts)) {
+    p.holder.visible = hit(s.show || '.', k);
+    p.holder.position.set(0, 0, 0);
+    for (const [re, d] of s.move || []) if (hit(re, k)) p.holder.position.add(new THREE.Vector3(...d).multiplyScalar(0.001));
+    const hot = hit(s.hot, k), clear = hit(s.clear, k), dark = p.kind !== 'print';
+    p.mesh.material = clear ? M.clear : hot ? (dark ? M.accServo : M.acc) : dark ? M.servo : M.grey;
+    p.mesh.castShadow = !clear; p.line.material = clear ? M.edgeClear : M.edge;
+  }
+  root.updateMatrixWorld(true);
+  for (const p of Object.values(parts)) if (p.holder.visible) all.union(boxOf(p));
+  const c = all.getCenter(new THREE.Vector3()), r = all.getSize(new THREE.Vector3()).length() / 2;
+  const az = THREE.MathUtils.degToRad(s.az ?? 40), el = THREE.MathUtils.degToRad(s.el ?? 24);
+  const d = (r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2))) * (s.zoom ?? 0.8);
+  camera.position.set(c.x + d * Math.cos(el) * Math.sin(az), c.y + d * Math.sin(el), c.z + d * Math.cos(el) * Math.cos(az));
+  camera.lookAt(c); camera.updateMatrixWorld();
+  if (s.pan) camera.position.addScaledVector(new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), s.pan[0] * r).addScaledVector(new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1), s.pan[1] * r);
+  block.visible = !!s.block;
+  if (s.block) { const [w, h, d] = s.block; block.scale.set(w / 1000, h / 1000, d / 1000); block.position.set(0, FLOOR - h / 2000, 0); }
+  ground.visible = s.ground !== false; ground.position.y = s.block ? FLOOR - s.block[1] / 1000 : all.min.y;
+  key.position.set(c.x - 0.25, c.y + 1.4, c.z + 0.45); key.target.position.copy(c);
+  const sc = r * 1.6; Object.assign(key.shadow.camera, { left: -sc, right: sc, top: sc, bottom: -sc, near: 0.05, far: 5 }); key.shadow.camera.updateProjectionMatrix();
+
+  const W = 2400, H = 1800, u = W / 1200;   // overlay sizes are given for the 1200 px output
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+  camera.aspect = W / H; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  renderer.render(scene, camera);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'); g.drawImage(renderer.domElement, 0, 0);
+  const px = (a) => { const p = new THREE.Vector3(...a).multiplyScalar(0.001).project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+  for (const [from, to] of s.arrows || []) {
+    const [x0, y0] = px(from), [x1, y1] = px(to), a = Math.atan2(y1 - y0, x1 - x0);
+    g.save(); g.strokeStyle = g.fillStyle = ACC; g.lineWidth = 3.2 * u; g.lineCap = 'round'; g.setLineDash([2 * u, 9 * u]);
+    g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1 - Math.cos(a) * 14 * u, y1 - Math.sin(a) * 14 * u); g.stroke();
+    g.beginPath(); g.moveTo(x1, y1);
+    for (const e of [-0.42, 0.42]) g.lineTo(x1 - Math.cos(a + e) * 22 * u, y1 - Math.sin(a + e) * 22 * u);
+    g.closePath(); g.fill(); g.restore();
+  }
+  const text = (t, x, y, size, align = 'center', col = INK) => { g.fillStyle = col; g.font = `600 ${size * u}px ${FONT}`; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(t, x, y + 0.5 * u); };
+  const dot = (x, y, t) => { g.beginPath(); g.arc(x, y, 28 * u, 0, 7); g.fillStyle = INK; g.fill(); g.lineWidth = 4 * u; g.strokeStyle = '#fff'; g.stroke(); text(t, x, y, 32, 'center', '#fff'); };
+  for (const o of s.dots || []) dot(...px(o.at), String(o.n));
+  for (const t of s.tags || []) {
+    const [x, y] = px(t.at), bx = x + t.off[0] * u, by = y + t.off[1] * u;
+    g.strokeStyle = INK; g.lineWidth = 3 * u; g.beginPath(); g.moveTo(x, y); g.lineTo(bx, by); g.stroke();
+    g.beginPath(); g.arc(x, y, 6 * u, 0, 7); g.fillStyle = INK; g.fill();
+    g.font = `600 ${36 * u}px ${FONT}`;
+    const w = g.measureText(t.t).width + 32 * u, h = 56 * u;
+    g.fillStyle = '#fff'; g.lineWidth = 3 * u; g.beginPath(); g.roundRect(bx - w / 2, by - h / 2, w, h, 8 * u); g.fill(); g.stroke();
+    text(t.t, bx, by, 36);
+  }
+  const out = {};
+  for (const w of [1200, 600]) {
+    const o = document.createElement('canvas'); o.width = w; o.height = w * H / W;
+    const og = o.getContext('2d'); og.imageSmoothingQuality = 'high'; og.drawImage(cv, 0, 0, w, o.height);
+    out[w + '.webp'] = o.toDataURL('image/webp', s.q || 0.82); out[w + '.jpg'] = o.toDataURL('image/jpeg', s.q || 0.82);
+  }
+  return out;
+};
+window.ready = true;
+</script>
+</body></html>

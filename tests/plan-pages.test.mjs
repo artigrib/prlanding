@@ -41,7 +41,8 @@ test('SO-101 and SVRN keep their own copy: robot-specific form, part check and n
   assert.match(so, /<details class="gs-x" id="varianta">[\s\S]*id="variant-table"[\s\S]*id="chk-btn"/);
   assert.match(so, /id="plan-kits"/);
   assert.match(so, /<div id="plan-screws"><\/div>/);
-  assert.match(sv, /class="plan-form plan-form-3"/);
+  assert.match(sv, /<form id="plan-form" class="pc-form">/);
+  assert.match(sv, /<details class="gs-x" id="varianta">[\s\S]*id="chk-btn"/);
   assert.match(sv, /name="module" value="grabber"/);
   assert.match(sv, /id="plan-safety"/);
   assert.match(sven, /href="https:\/\/www\.printables\.com\/model\/1272536[^"]*" rel="noopener"/);
@@ -98,5 +99,8 @@ test('compact layout: every element plan.js fills is there, parts are named and 
       assert.ok(ids.has(c.steps[id][0]), `${L}: step of ${id}`);
     }
   }
-  assert.throws(() => planPageSource(loadRobot('svrn', ROOT), { compact: true }, 'cs'), /no place yet/);
+  // safety notes stay in sight, above the folded parts
+  const svrn = planPageSource(loadRobot('svrn', ROOT), { compact: true }, 'cs');
+  assert.ok(svrn.indexOf('id="plan-safety"') > 0 && svrn.indexOf('id="plan-safety"') < svrn.indexOf('<details'));
+  assert.doesNotMatch(readPage(planPaths('openflexure').cs), /plan-safety/);
 });
