@@ -43,7 +43,11 @@ const M = {
 };
 const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);   // MuJoCo z-up -> three y-up
 const parts = {};
+const block = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), std('#CFC7B8', 0.9)); block.castShadow = block.receiveShadow = true; scene.add(block);
 const LID = 0.2045;     // rim of the box (m, body frame): the cover, mast and head are above it
+const HEAD = 0.335;     // the head is above this, the mast below
+/** which part of the box a loose piece is, from its extent (m, body frame) */
+const inBox = ([x0, x1], [y0], z0, z1) => (z0 > 0.162 && z1 < 0.186 ? 'pi' : x0 > 0.07 && z1 > 0.21 ? 'drill' : y0 > 0.05 ? 'port' : z0 < 0.107 && z1 < 0.16 ? 'battery' : z0 < 0.107 && z1 < 0.17 && x0 > 0.01 ? 'holder' : 'shell');
 
 // triangles of a mesh grouped into connected pieces (vertices joined on a 0.05 mm grid)
 function pieces(pos, idx) {
@@ -93,13 +97,18 @@ window.setup = async () => {
     if (body === 'chassis') {
       for (const t of pieces(pos, idx)) {
         const [lo, hi] = ext(t, 2);
-        if (lo > LID || hi < LID) { put((lo > LID ? 'lid_' : 'box_') + kind, t); continue; }
+        if (hi < LID) { put(`box_${inBox(ext(t, 0), ext(t, 1), lo, hi)}_${kind}`, t); continue; }
+        if (lo > LID) { put(`lid_${lo > HEAD ? 'head' : 'top'}_${kind}`, t); continue; }
         // the box, its cover and the mast touch, so they come out as one piece: cut it at the rim of the box
-        for (let i = 0; i < t.length; i += 3) { const tri = t.slice(i, i + 3); put((ext(tri, 2)[0] > LID ? 'lid_' : 'box_') + kind, tri); }
+        for (let i = 0; i < t.length; i += 3) { const tri = t.slice(i, i + 3); const z = ext(tri, 2)[0]; put((z > HEAD ? 'lid_head_' : z > LID ? 'lid_top_' : 'box_shell_') + kind, tri); }
       }
     } else if (kind === 'print' && body.startsWith('knuckle')) {
       // the thin upright plate (P32) is screwed to the wheel, not to the bracket
       for (const t of pieces(pos, idx)) { const [y0, y1] = ext(t, 1), [z0, z1] = ext(t, 2); put(y1 - y0 < 0.008 && z1 - z0 > 0.03 ? body.replace('knuckle', 'wheel') + '_print' : node.name, t); }
+    } else if (kind === 'servo' && body.startsWith('knuckle')) {
+      // the cross horn on top belongs to the steering servo above the bracket
+      const top = ext(idx, 2)[1];
+      for (const t of pieces(pos, idx)) put(ext(t, 2)[0] > top - 0.02 ? body + '_horn_servo' : node.name, t);
     } else put(node.name, idx);
     for (const [k, t] of Object.entries(groups)) addPart(k, at[body], kind, pos, t);
   }
@@ -108,7 +117,8 @@ window.setup = async () => {
 };
 
 // spec: { show: regex, hot: regex, clear: regex, move: [[regex, [x,y,z] mm]], arrows: [[from, to]] (mm), tags: [{ t, at, off }],
-//         legend: [label…], dots: [{ n, at }], az, el, zoom, pan, ground }
+//         dots: [{ n, at }], az, el, zoom, pan, ground,
+//         flip: true (upside down), block: [w, d, h] mm of a support under the chassis }
 window.renderStep = async (s) => {
   const hit = (re, k) => !!re && new RegExp(re).test(k);
   const all = new THREE.Box3();
@@ -120,7 +130,7 @@ window.renderStep = async (s) => {
     p.mesh.material = clear ? M.clear : hot ? (dark ? M.accServo : M.acc) : dark ? M.servo : M.grey;
     p.mesh.castShadow = !clear; p.line.material = clear ? M.edgeClear : M.edge;
   }
-  root.position.set(0, 0, 0); root.updateMatrixWorld(true);
+  root.rotation.x = s.flip ? Math.PI / 2 : -Math.PI / 2; root.position.set(0, 0, 0); root.updateMatrixWorld(true);
   for (const p of Object.values(parts)) if (p.holder.visible) all.union(boxOf(p));
   const c = all.getCenter(new THREE.Vector3()), r = all.getSize(new THREE.Vector3()).length() / 2;
   const az = THREE.MathUtils.degToRad(s.az ?? 40), el = THREE.MathUtils.degToRad(s.el ?? 24);
@@ -128,7 +138,9 @@ window.renderStep = async (s) => {
   camera.position.set(c.x + d * Math.cos(el) * Math.sin(az), c.y + d * Math.sin(el), c.z + d * Math.cos(el) * Math.cos(az));
   camera.lookAt(c); camera.updateMatrixWorld();
   if (s.pan) camera.position.addScaledVector(new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), s.pan[0] * r).addScaledVector(new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1), s.pan[1] * r);
-  ground.visible = s.ground !== false; ground.position.y = all.min.y;
+  block.visible = !!s.block;
+  if (s.block) { const [w, d, h] = s.block; block.scale.set(w / 1000, h / 1000, d / 1000); block.position.set(0.017, 0.108 - h / 2000, 0); }
+  ground.visible = s.ground !== false; ground.position.y = s.block ? 0.108 - s.block[2] / 1000 : all.min.y;
   key.position.set(c.x - 0.25, c.y + 1.4, c.z + 0.45); key.target.position.copy(c);
   const sc = r * 1.6; Object.assign(key.shadow.camera, { left: -sc, right: sc, top: sc, bottom: -sc, near: 0.05, far: 5 }); key.shadow.camera.updateProjectionMatrix();
 
@@ -138,7 +150,7 @@ window.renderStep = async (s) => {
   renderer.render(scene, camera);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const g = cv.getContext('2d'); g.drawImage(renderer.domElement, 0, 0);
-  const px = (a) => { const p = new THREE.Vector3(a[0] / 1000, a[2] / 1000, -a[1] / 1000).project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+  const px = (a) => { const p = root.localToWorld(new THREE.Vector3(...a).multiplyScalar(0.001)).project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
   for (const [from, to] of s.arrows || []) {
     const [x0, y0] = px(from), [x1, y1] = px(to), a = Math.atan2(y1 - y0, x1 - x0);
     g.save(); g.strokeStyle = g.fillStyle = ACC; g.lineWidth = 3.2 * u; g.lineCap = 'round'; g.setLineDash([2 * u, 9 * u]);
@@ -148,22 +160,16 @@ window.renderStep = async (s) => {
     g.closePath(); g.fill(); g.restore();
   }
   const text = (t, x, y, size, align = 'center', col = INK) => { g.fillStyle = col; g.font = `600 ${size * u}px ${FONT}`; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(t, x, y + 0.5 * u); };
-  const dot = (x, y, t) => { g.beginPath(); g.arc(x, y, 15 * u, 0, 7); g.fillStyle = INK; g.fill(); g.lineWidth = 2.5 * u; g.strokeStyle = '#fff'; g.stroke(); text(t, x, y, 17, 'center', '#fff'); };
+  const dot = (x, y, t) => { g.beginPath(); g.arc(x, y, 28 * u, 0, 7); g.fillStyle = INK; g.fill(); g.lineWidth = 4 * u; g.strokeStyle = '#fff'; g.stroke(); text(t, x, y, 32, 'center', '#fff'); };
   for (const o of s.dots || []) dot(...px(o.at), String(o.n));
   for (const t of s.tags || []) {
     const [x, y] = px(t.at), bx = x + t.off[0] * u, by = y + t.off[1] * u;
-    g.strokeStyle = INK; g.lineWidth = 1.6 * u; g.beginPath(); g.moveTo(x, y); g.lineTo(bx, by); g.stroke();
-    g.beginPath(); g.arc(x, y, 3.5 * u, 0, 7); g.fillStyle = INK; g.fill();
-    g.font = `600 ${18 * u}px ${FONT}`;
-    const w = g.measureText(t.t).width + 22 * u, h = 32 * u;
-    g.fillStyle = '#fff'; g.lineWidth = 2 * u; g.beginPath(); g.roundRect(bx - w / 2, by - h / 2, w, h, 4 * u); g.fill(); g.stroke();
-    text(t.t, bx, by, 18);
-  }
-  if (s.legend) {
-    g.font = `600 ${20 * u}px ${FONT}`;
-    const row = 44 * u, pad = 16 * u, w = pad * 2 + 44 * u + Math.max(...s.legend.map((t) => g.measureText(t).width)), h = pad * 2 + row * s.legend.length - 8 * u, bx = 28 * u, by = H - h - 28 * u;
-    g.fillStyle = 'rgba(255,255,255,0.92)'; g.beginPath(); g.roundRect(bx, by, w, h, 6 * u); g.fill();
-    s.legend.forEach((t, i) => { const cy = by + pad + row * i + 18 * u; dot(bx + pad + 15 * u, cy, String(i + 1)); text(t, bx + pad + 44 * u, cy, 20, 'left'); });
+    g.strokeStyle = INK; g.lineWidth = 3 * u; g.beginPath(); g.moveTo(x, y); g.lineTo(bx, by); g.stroke();
+    g.beginPath(); g.arc(x, y, 6 * u, 0, 7); g.fillStyle = INK; g.fill();
+    g.font = `600 ${36 * u}px ${FONT}`;
+    const w = g.measureText(t.t).width + 32 * u, h = 56 * u;
+    g.fillStyle = '#fff'; g.lineWidth = 3 * u; g.beginPath(); g.roundRect(bx - w / 2, by - h / 2, w, h, 8 * u); g.fill(); g.stroke();
+    text(t.t, bx, by, 36);
   }
   const out = {};
   for (const w of [1200, 600]) {

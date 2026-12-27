@@ -4,41 +4,66 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import guide from '../tools/guides/otto.mjs';
 import { buildTime } from '../assets/plan/plan-core.mjs';
 
 const at = f => new URL('../' + f, import.meta.url);
 const read = f => fs.readFileSync(at(f), 'utf8');
 const MAP = JSON.parse(read('data/components/otto.json'));
-const T = buildTime(MAP, 1, 'self');
 const PAGES = { cs: 'navody/otto-sestaveni/index.html', en: 'en/guides/otto-assembly/index.html' };
-const range = (h, L) => h.map(x => L === 'cs' ? String(x).replace('.', ',') : String(x)).join('–') + ' h';
+const HTML = Object.fromEntries(Object.entries(PAGES).map(([L, f]) => [L, read(f)]));
+const SRC = Object.fromEntries(Object.entries(HTML).map(([L, h]) => [L, h.split('<main')[1].split('</main>')[0]]));
+const all = (s, re) => [...s.matchAll(re)].map(m => m[1]);
 
-for (const [L, file] of Object.entries(PAGES)) {
-  const html = read(file);
-  test(`${L}: stage times match the build plan`, () => {
-    const cell = id => new RegExp(`data-stage="${id}">([^<]+)<`).exec(html)[1];
-    for (const st of T.stages) {
-      assert.ok(cell(st.id).includes(range(st.hours, L)), `${st.id}: ${cell(st.id)} ≠ ${range(st.hours, L)}`);
-      const meta = new RegExp(`id="${st.id}">[\\s\\S]*?class="stage-meta">([\\s\\S]*?)</p>`).exec(html)[1];
-      assert.ok(meta.includes(range(st.hours, L)), `${st.id}: stage line ${meta}`);
+test('one short step per screen: a picture, a few actions, the details folded', () => {
+  assert.equal(guide.steps.length, 19);
+  assert.equal(new Set(guide.steps.map(s => s.id)).size, guide.steps.length);
+  for (const s of guide.steps) for (const L of ['cs', 'en']) {
+    const c = s[L], words = [...c.do, c.warn || ''].join(' ').replace(/<[^>]+>|\[[\d,]+\]/g, '').split(/\s+/).length;
+    assert.ok(c.do.length >= 3 && c.do.length <= 5, `${s.id} ${L}: ${c.do.length} actions`);
+    assert.ok(c.alt && s.fig, `${s.id} ${L}: picture`);
+    assert.ok(words <= 95, `${s.id} ${L}: ${words} words before the folds`);
+  }
+});
+
+test('the screws of the steps add up to the manual: 4 short and 8 pointed', () => {
+  for (const [L, short, pointed] of [['cs', /krátký šroubek/, /špičatý šroubek/], ['en', /short screw/, /pointed screw/]]) {
+    const sum = re => guide.steps.flatMap(s => s[L].need).filter(([, p]) => re.test(p)).reduce((a, [q]) => a + parseInt(q, 10), 0);
+    assert.equal(sum(short), 4, L);
+    assert.equal(sum(pointed), 8, L);
+  }
+});
+
+for (const L of ['cs', 'en']) {
+  const html = HTML[L], n = x => String(x).replace('.', L === 'cs' ? ',' : '.');
+  test(`${L}: stage times equal build_time of the buying plan`, () => {
+    const st = MAP.build_time.stages, [lo, hi] = buildTime(MAP, 1, 'self').work_hours;
+    for (const s of st) {
+      const [a, b] = s.h || s.h_per_unit, sec = SRC[L].split(`id="${s.id}"`)[1].split('<section')[0];
+      assert.ok(sec.split('stage-meta')[1].split('</p>')[0].includes(`${n(a)}–${n(b)} h`), `${s.id} stage`);
+      assert.match(SRC[L], new RegExp(`href="#${s.id}"><span>[^<]+</span><small>${n(a)}–${n(b)} h`), `${s.id} step list`);
     }
-    assert.ok(cell('total').includes(range(T.work_hours, L)), cell('total'));
-    for (const id of ['e1', 'total']) assert.ok(cell(id).includes(`≈ ${T.print_hours[0]} h`), cell(id));
+    assert.ok(SRC[L].includes(`≈ ${lo}–${hi} h `), 'total');
+    assert.ok(SRC[L].includes(`≈ ${MAP.build_time.printer_h_per_unit} h`), 'print time');
   });
-  test(`${L}: in-page links, cited sources and step images exist`, () => {
-    const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
-    for (const [, a] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(a), '#' + a);
-    const n = (html.split(/id="(?:zdroje|sources)"/)[1].match(/<li>/g) || []).length;
-    for (const [, s] of html.matchAll(/<sup><a href="#(?:zdroje|sources)">([\d, ]+)<\/a>/g)) for (const x of s.split(', ')) assert.ok(+x >= 1 && +x <= n, 'source ' + x);
-    const imgs = [...html.matchAll(/src="[./]*(img\/assembly\/otto\/[^"]+)"/g)].map(m => m[1]);
-    assert.equal(imgs.length, 6);
-    for (const i of imgs) assert.ok(fs.existsSync(at(i)), i);
+  test(`${L}: links inside the page have a target, sources and pictures exist, old anchors work`, () => {
+    const ids = all(html, / id="([^"]+)"/g), set = new Set(ids);
+    assert.equal(ids.length, set.size, 'duplicate id');
+    for (const h of all(SRC[L], /href="#([^"]+)"/g)) assert.ok(set.has(h), '#' + h);
+    const old = ['e1', 'e2', 'e3', 'e4', 'pin-10', ...(L === 'cs' ? ['prehled', 'dily', 'zapojeni', 'zdroje'] : ['overview', 'parts', 'wiring', 'sources'])];
+    for (const h of old) assert.ok(set.has(h), 'old #' + h);
+    const sources = (SRC[L].split('id="sources"')[1].match(/<li>/g) || []).length;
+    for (const s of all(SRC[L], /<sup><a href="#sources">([^<]+)/g)) for (const x of s.split(',')) assert.ok(+x >= 1 && +x <= sources, 'source ' + x);
+    assert.doesNotMatch(SRC[L], /\[\d(,\d)*\]/, 'unexpanded source mark');
+    const figs = new Set(all(SRC[L], /(img\/assembly\/otto\/[^" ]+)/g));
+    assert.equal(figs.size, 19 * 4 + 1);
+    for (const f of figs) assert.ok(fs.statSync(at(f)).size < 120 * 1024, f);
   });
   test(`${L}: says it is an untested draft, credits the authors, and the plan links to it`, () => {
     assert.match(html, L === 'cs' ? /Tohle je koncept/ : /This is a draft/);
     assert.match(html, /CC BY-SA 4\.0/);
     assert.match(html, /https:\/\/www\.ottodiy\.com/);
-    assert.equal(MAP.build_time.guide[L] + 'index.html', file);
+    assert.equal(MAP.build_time.guide[L] + 'index.html', PAGES[L]);
     for (const a of MAP.arrivals) assert.ok(html.includes(`id="${a.guide_stage}"`), a.id);
   });
 }
@@ -48,7 +73,13 @@ test('the plan buys a passive buzzer and the stacked battery holder the guide de
   assert.match(JSON.parse(read('data/parts/battery-holder-4xaa-leads.json')).sources[0].note, /2×2/);
 });
 
+test('every part of the plan is used in a step, and the short plan keeps the safety note', () => {
+  const used = new Set(guide.steps.flatMap(s => s.parts || []));
+  for (const c of [...MAP.components.map(x => x.id), 'otto.printed']) { assert.ok(used.has(c), c); assert.ok(MAP.page.short[c], 'short name ' + c); }
+  for (const f of ['plan/otto/index.html', 'en/plan/otto/index.html']) assert.match(read(f), /class="gs-warn" role="note"[^>]*><ul class="plan-safety" id="plan-safety">/);
+});
+
 test('cs and en have the same structure', () => {
-  const shape = f => { const h = read(f).split('<main')[1]; return Object.fromEntries(['<section', '<h3', '<li', '<tr', '<sup>', '<img', 'class="fix"'].map(t => [t, h.split(t).length - 1])); };
-  assert.deepEqual(shape(PAGES.cs), shape(PAGES.en));
+  for (const re of [/<(h2|h3|li|tr|td|figure|sup|details)\b/g, /<sup><a href="#sources">([^<]+)/g, /(img\/assembly\/[^" ]+)/g, /<code>([^<]+)<\/code>/g, /href="(https?:[^"]+)"/g])
+    assert.deepEqual(all(SRC.cs, re), all(SRC.en, re), String(re));
 });

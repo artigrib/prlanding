@@ -164,10 +164,11 @@ for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
     await p.waitForSelector('#plan[data-ready="1"]');
     await p.check('input[name=robot][value=starter]');
     await p.check('input[name=module][value=grabber]');
+    await p.evaluate(() => document.querySelectorAll('main details').forEach(d => { d.open = true; }));   // short layout: the rest is folded
     await noCzech(p, e);
     if (!/^€\d+–\d+$/.test((await p.locator('[data-testid=plan-total-eur]').innerText()).trim())) e.push('total');
     if (!/not\sa\stoy/.test(await p.locator('#safety-h').textContent())) e.push('not-a-toy heading');
-    if (!/Watch\sthe\scontroller/.test(await p.locator('.plan-warn h2').innerText())) e.push('part check heading');
+    if (!/Watch\sthe\scontroller/.test(await p.locator('#varianta summary').innerText())) e.push('part check heading');
     if ((await p.locator('#plan-safety li').count()) !== 6) e.push('safety items');
     if (!(await p.locator('#chk-exp option').count())) e.push('part check options');
     const own = await p.locator('#plan-arrivals a').evaluateAll(as => as.map(a => new URL(a.href)).filter(u => u.origin === location.origin).map(u => u.pathname));

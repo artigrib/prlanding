@@ -1,11 +1,11 @@
 {
  "meta": {
   "robot": "lekiwi",
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "LeKiwi BOM.md (12 V version, read 2026-12-18); SO-101 servos and electronics shared with our SO-101 plan; shop pages opened 2026-12-15 to 2026-12-26. We are not a seller.",
+  "source": "LeKiwi BOM.md (12 V version, read 2026-12-18); SO-101 servos and electronics shared with our SO-101 plan; shop pages opened 2026-12-15 to 2026-12-27. We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -170,18 +170,6 @@
    ],
    "eta_note": "Our estimate. The shop publishes dispatch within 1 business day plus 3–5 business days FedEx transit for in-stock orders only; warehouse not stated: China warehouse if EU stock is out."
   },
-  "aliexpress": {
-   "name": "AliExpress",
-   "country": "CN",
-   "url": "https://www.aliexpress.com/",
-   "vat": "cn_ioss",
-   "shipping_eur": [
-    0,
-    0
-   ],
-   "duty_eur_per_line": 3,
-   "shipping_status": "estimate"
-  },
   "sigmanortec": {
    "name": "Sigmanortec",
    "country": "RO",
@@ -233,6 +221,39 @@
     1,
     3
    ]
+  },
+  "dnaelektro": {
+   "name": "DNA Elektro",
+   "country": "CZ",
+   "url": "https://www.dnaelektro.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    6.16
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Czech Post, 149 Kč flat; free over 5,000 Kč.",
+   "shipping_note_cs": "Česká pošta, jednotně 149 Kč; nad 5 000 Kč zdarma.",
+   "shipping_source": {
+    "url": "https://www.dnaelektro.cz/doprava",
+    "checked": "2026-12-27"
+   },
+   "eta_days_estimate": [
+    3,
+    8
+   ]
+  },
+  "aliexpress": {
+   "name": "AliExpress",
+   "country": "CN",
+   "url": "https://www.aliexpress.com/",
+   "vat": "cn_ioss",
+   "shipping_eur": [
+    0,
+    0
+   ],
+   "duty_eur_per_line": 3,
+   "shipping_status": "estimate"
   }
  },
  "variants": {
@@ -287,7 +308,17 @@
     {
      "component": "lekiwi.battery",
      "qty": 1,
-     "source": "aliexpress"
+     "source": "dnaelektro"
+    },
+    {
+     "component": "lekiwi.charger",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "lekiwi.dc_socket",
+     "qty": 1,
+     "source": "laskakit"
     },
     {
      "component": "lekiwi.wago",
@@ -296,7 +327,7 @@
     },
     {
      "component": "lekiwi.dc_plug",
-     "qty": 1,
+     "qty": 2,
      "source": "laskakit"
     },
     {
@@ -387,7 +418,17 @@
     {
      "component": "lekiwi.battery",
      "qty": 1,
-     "source": "aliexpress"
+     "source": "dnaelektro"
+    },
+    {
+     "component": "lekiwi.charger",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "lekiwi.dc_socket",
+     "qty": 1,
+     "source": "laskakit"
     },
     {
      "component": "lekiwi.wago",
@@ -396,7 +437,7 @@
     },
     {
      "component": "lekiwi.dc_plug",
-     "qty": 1,
+     "qty": 2,
      "source": "laskakit"
     },
     {
@@ -460,7 +501,17 @@
     {
      "component": "lekiwi.battery",
      "qty": 1,
-     "source": "aliexpress"
+     "source": "dnaelektro"
+    },
+    {
+     "component": "lekiwi.charger",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "lekiwi.dc_socket",
+     "qty": 1,
+     "source": "laskakit"
     },
     {
      "component": "lekiwi.wago",
@@ -469,7 +520,7 @@
     },
     {
      "component": "lekiwi.dc_plug",
-     "qty": 1,
+     "qty": 2,
      "source": "laskakit"
     },
     {
@@ -540,9 +591,9 @@
    "only_print": "self"
   },
   {
-   "id": "charger",
-   "name": "Charger for the 12 V battery (often included with it)",
-   "name_cs": "Nabíječka 12V baterie (často je v balení)",
+   "id": "solder",
+   "name": "Soldering iron and heat-shrink tubing (socket to the battery wires)",
+   "name_cs": "Páječka a smršťovací bužírka (zásuvka na vodiče baterie)",
    "required": true
   }
  ],
@@ -661,6 +712,14 @@
    "title_cs": "Ruka je SO-101",
    "text": "The arm parts are the same as in our SO-101 plan (12 V follower). If you already have an SO-101, choose 'Base only'.",
    "text_cs": "Díly ruky jsou stejné jako v našem plánu SO-101 (follower 12 V). Pokud SO-101 už máte, zvolte „Jen základna“."
+  },
+  {
+   "id": "battery",
+   "level": "verify",
+   "title": "Join the battery wires one at a time",
+   "title_cs": "Vodiče baterie spojujte po jednom",
+   "text": "The pack arrives charged and with bare wires. Insulate one wire while you work on the other, solder red to the plus of the socket (centre pin) and check the polarity with a multimeter before you plug in the robot. To charge, unplug the robot and plug the charger into the same socket.",
+   "text_cs": "Akumulátor přijde nabitý a s volnými vodiči. Když pracujete s jedním, druhý mějte zaizolovaný. Červený připájejte na plus zásuvky (střední kolík) a před zapojením robota ověřte polaritu multimetrem. Při nabíjení odpojte robota a nabíječku zapojte do stejné zásuvky."
   }
  ],
  "components": [
@@ -918,38 +977,107 @@
   },
   {
    "id": "lekiwi.battery",
-   "name": "12 V Li-ion battery pack, about 5 Ah, 5 A continuous, DC 5.5 × 2.1 mm plug, with charger",
-   "name_cs": "Akumulátor Li-ion 12 V, asi 5 Ah, trvale 5 A, konektor DC 5,5 × 2,1 mm, s nabíječkou",
+   "name": "Li-ion battery pack 3S2P 10.8 V, 5.2 Ah, with protection circuit and cable (Ansmann 2447-3050-60)",
+   "name_cs": "Akumulátor Li-ion 3S2P 10,8 V, 5,2 Ah, s ochranou a kabelem (Ansmann 2447-3050-60)",
    "specs": {
-    "voltage": "12 V (3S)",
-    "current": "5 A continuous",
-    "width": "up to 56 mm (58 mm with the EU mount)"
+    "voltage": "10.8 V nominal, 12.6 V full (3S)",
+    "current": "5.2 A max. discharge",
+    "size": "55 × 37.5 × 70 mm, 278 g",
+    "mpn": "2447-3050-60"
    },
    "sources": [
     {
-     "id": "aliexpress",
-     "supplier": "aliexpress",
-     "label": "Our estimate, no shop confirmed",
-     "url": "https://www.aliexpress.com/",
-     "price": 46,
-     "currency": "EUR",
+     "id": "dnaelektro",
+     "supplier": "dnaelektro",
+     "label": "DNA Elektro",
+     "url": "https://www.dnaelektro.cz/energie/akumulatory-baterie/C3412081-ansmann-3s2p-akkupack-6x-18650-kabel-li-ion-10-8v-5200mah-akupack-6-x-li-ion-10-8-v-5200-mah",
+     "price": 1465,
+     "currency": "CZK",
      "per": 1,
+     "stock": "Delivery in 2–5 days (no stock count)",
      "eta_days": [
-      10,
-      25
+      2,
+      5
      ],
-     "vat_customs": "Depends on the shop.",
-     "checked": "2026-12-26",
-     "status": "estimate",
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-27",
+     "status": "verified",
      "recommend": true,
-     "note": "Price from the LeKiwi BOM (45.79 € on Amazon FR). We found no shop that states 5 A and a size that fits the printed holder: OpenELAB's 3S 6000 mAh kit is 60 mm wide, and a cheaper pack on Kaufland.cz gives only 1–2 A.",
-     "note_cs": "Cena z BOM LeKiwi (45,79 € na Amazonu FR). Nenašli jsme obchod, který uvádí 5 A i rozměr do tištěného držáku: sada 3S 6000 mAh z OpenELABu je široká 60 mm a levnější akumulátor na Kaufland.cz dá jen 1–2 A."
+     "note": "The project asks for a 12 V, 5 A battery. The 5.2 A limit comes from Conrad's page for the same pack; this shop does not state it. 55 mm wide, so it fits the printed holder (up to 56 mm). The pack ends in bare wires and has no charger: the plan adds a DC socket and a charger.",
+     "note_cs": "Projekt chce baterii 12 V, 5 A. Limit 5,2 A uvádí stránka Conradu u stejného akumulátoru, tento obchod ho nepíše. Šířka 55 mm se vejde do tištěného držáku (do 56 mm). Akumulátor má volné vodiče a je bez nabíječky: plán přidává DC zásuvku a nabíječku."
     }
    ],
    "group": "Base",
    "role": "Robot power: base, follower and Pi",
    "role_cs": "Napájení robota: základna, follower a Pi",
-   "part": "lekiwi-battery-12v"
+   "part": "li-ion-3s2p-5200-ansmann"
+  },
+  {
+   "id": "lekiwi.charger",
+   "name": "Li-ion charger 3S, 12.6 V 2 A, DC 5.5 × 2.1 mm plug",
+   "name_cs": "Nabíječka Li-ion 3S, 12,6 V 2 A, konektor DC 5,5 × 2,1 mm",
+   "specs": {
+    "code": "LA123020B",
+    "output": "12.6 V, 2 A"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/nabijecka-li-ion-baterii-do-zasuvky-3s-12-6v-2a/",
+     "price": 9.85,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (14 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-27",
+     "status": "verified",
+     "recommend": true,
+     "note": "Pick the 3S 12.6 V version on the page.",
+     "note_cs": "Na stránce zvolte verzi 3S 12,6 V."
+    }
+   ],
+   "group": "Base",
+   "role": "Charges the battery through its DC socket",
+   "role_cs": "Nabíjí baterii přes její DC zásuvku",
+   "part": "charger-3s-12v6-2a"
+  },
+  {
+   "id": "lekiwi.dc_socket",
+   "name": "DC socket 5.5 × 2.1 mm female with 30 cm cable, 18 AWG",
+   "name_cs": "Zásuvka DC 5,5 × 2,1 mm samice s kabelem 30 cm, 18 AWG",
+   "specs": {
+    "code": "LA150062"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/en/konektor-dc-5-5-2-1mm-samice-25cm-kabel/",
+     "price": 1.14,
+     "currency": "EUR",
+     "per": 1,
+     "stock": "In stock (82 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-27",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Base",
+   "role": "On the battery wires: takes the robot plug or the charger",
+   "role_cs": "Na vodiče baterie: zapojí se do ní robot, nebo nabíječka",
+   "part": "dc-socket-female-cable-30cm"
   },
   {
    "id": "lekiwi.wago",
@@ -1011,8 +1139,8 @@
     }
    ],
    "group": "Base",
-   "role": "Battery to the servo board",
-   "role_cs": "Z baterie do desky serv",
+   "role": "One from the battery socket to the terminals, one from the terminals to the servo board",
+   "role_cs": "Jeden ze zásuvky baterie do svorek, druhý ze svorek do desky serv",
    "part": "dc-plug-male-cable-30cm"
   },
   {

@@ -1,0 +1,33 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "m5go-bottom2",
+ "name": "M5Stack M5GO Bottom2 for Core2, 500 mAh battery and two Grove ports",
+ "name_cs": "M5Stack M5GO Bottom2 pro Core2, akumulátor 500 mAh a dva porty Grove",
+ "specs": {
+  "sku": "A014-C",
+  "battery": "500 mAh",
+  "ports": "B (G26, G36) and C (G13, G14)"
+ },
+ "sources": [
+  {
+   "id": "botland_cz",
+   "supplier": "botland_cz",
+   "label": "Botland CZ",
+   "url": "https://botland.cz/core-serie/21833-m5go2-bottom-with-battery-for-m5stack-core2-m5stack-a014-c-6972934172570.html",
+   "price": 417,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (from an incoming delivery)",
+   "eta_days": [
+    2,
+    6
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-27",
+   "status": "verified",
+   "recommend": true,
+   "note": "Comes with 2× M3 × 16 and 2× M3 × 18 screws.",
+   "note_cs": "V balení 2× M3 × 16 a 2× M3 × 18."
+  }
+ ]
+}

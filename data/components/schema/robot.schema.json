@@ -1204,6 +1204,10 @@
      "type": "string",
      "description": "one-line warning above the list in the compact layout"
     },
+    "safety_short": {
+     "type": "string",
+     "description": "short safety note above the list in the compact layout; the full safety list is then folded (#bezpecnost)"
+    },
     "warn_h": {
      "type": "string"
     },

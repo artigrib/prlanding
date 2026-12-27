@@ -12,7 +12,7 @@ const T = {
 const TABS = { cs: { label: 'Stránky robota', parts: 'Díly', build: 'Sestavení' }, en: { label: 'Robot pages', parts: 'Parts', build: 'Assembly' } };
 
 const escAttr = (s) => String(s).replace(/&(?!\w+;)/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const cite = (s) => s.replace(/\[(\d(?:,\d)*)\]/g, (m, n) => `<sup><a href="#sources">${n.replace(/,/g, ', ')}</a></sup>`);
+const cite = (s) => s.replace(/\[(\d{1,2}(?:,\d{1,2})*)\]/g, (m, n) => `<sup><a href="#sources">${n.replace(/,/g, ', ')}</a></sup>`);
 
 /** The two tabs shared by the parts page and the build guide. on: 'parts' | 'build' */
 export const robotTabs = (L, parts, build, on) => `<nav class="rt" aria-label="${TABS[L].label}"><a href="${parts}"${on === 'parts' ? ' aria-current="page"' : ''}>${TABS[L].parts}</a><a href="${build}"${on === 'build' ? ' aria-current="page"' : ''}>${TABS[L].build}</a></nav>`;
