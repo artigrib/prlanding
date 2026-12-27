@@ -1,6 +1,6 @@
 <!--meta
 {"title":"News and plans | printedrobotics.cz",
- "description":"What we added to the simulations and the site, connecting your own AI to the SO-101 simulation, what we are working on and the PROTO ROBOT meetup.",
+ "description":"Simulations and buying plans for 28 robots, new build guides, connecting your own AI to the simulation, our plans and the PROTO ROBOT community.",
  "ogTitle":"printedrobotics.cz news",
  "h":"News",
  "image":"assets/media/og-home.jpg","imageW":1200,"imageH":630,"imageAlt":"The simulated SO-101 robot arm carrying a cube into a bowl"}
@@ -9,7 +9,7 @@
 <div class="a1 mono">News</div>
 <div class="a4" style="display:flex;flex-direction:column;gap:20px">
 <h1>What’s new and what we’re working on.</h1>
-<p class="lead">Updates to the simulations and the site, connecting your own AI to the simulation, plans and the PROTO ROBOT meetup in Prague.</p>
+<p class="lead">Simulations, guides and buying plans, connecting your own AI, what comes next and where to meet people who build robots.</p>
 </div>
 </section>
 
@@ -20,7 +20,17 @@
 </div>
 <div class="g" style="margin-top:clamp(24px,4vw,56px)">
 <div class="a1 hide-s"></div>
-<ol class="a4 news" reversed>
+<div class="a4">
+<ol class="news" reversed>
+<li><time datetime="2026-12-27">27 Dec 2026</time><span><b>SO-101 and OpenFlexure: guides one step at a time</b>Each screen shows one step: a picture, the parts you need and what to do. The site remembers where you stopped, and you can tick off the parts list.</span><a href="{root}en/guides/">Guides</a></li>
+<li><time datetime="2026-12-26">26 Dec 2026</time><span><b>Otto DIY: a build guide</b>A small walking robot, from printing to its first steps. It is a draft based on the authors’ manual; we have not built Otto with it yet.</span><a href="{root}en/guides/otto-assembly/">Guide</a></li>
+<li><time datetime="2026-12-26">26 Dec 2026</time><span><b>Which robots have a complete plan</b>The catalogue marks robots with a finished simulation and every part except screws, wire and tools found in a shop.</span><a href="{root}en/catalogue/?typ=ready#katalog">Catalogue</a></li>
+<li><time datetime="2026-12-23">23 Dec 2026</time><span><b>All 28 robots in simulation</b>Arms, rovers, walking robots and a microscope. Almost all have missions, and you can download your runs as a LeRobot dataset.</span><a href="{root}en/catalogue/?typ=sim#katalog">Simulations</a></li>
+<li><time datetime="2026-12-22">22 Dec 2026</time><span><b>Simpler simulation controls</b>W A S D or the arrow keys move the whole robot instead of single joints. You can also drag it with a mouse or a finger.</span><a href="{root}sim/robot/?id=lekiwi&amp;lang=en">Try it</a></li>
+<li><time datetime="2026-12-21">21 Dec 2026</time><span><b>Buying plans for all 28 robots</b>Parts lists with shops, prices and the date we checked them. Where we have no shop price, the plan shows an estimate.</span><a href="{root}en/catalogue/">Catalogue</a></li>
+</ol>
+<details class="news-more"><summary>Older news from October 2026</summary>
+<ol class="news" reversed>
 <li><time datetime="2026-10-30">30 Oct 2026</time><span><b>The ROBOTO ORIGIN humanoid in your browser</b>RoboParty’s open humanoid walks in the simulation with the policy its authors trained and published. Steer it with the keys or a joystick, and push it. It is a showcase: we do not sell parts and we are not affiliated with RoboParty.</span><a href="{root}en/sim/origin/">Simulation</a></li>
 <li><time datetime="2026-10-29">29 Oct 2026</time><span><b>Control the simulation with AI</b>Claude or another MCP client controls the simulated SO-101 in your browser tab, even in the background. Click Connect AI in the panel and give the AI the code it shows.</span><a href="{root}sim/so101/?lang=en">Simulation</a></li>
 <li><time datetime="2026-10-29">29 Oct 2026</time><span><b>Missions 06–10 with objects</b>Sorting line, breakfast, tidy desk, workshop and lab. 59 scanned objects with physics (NVIDIA SimReady and Google Scanned Objects, CC BY 4.0).</span><a href="{root}sim/so101/objects.html?lang=en">Objects</a></li>
@@ -31,6 +41,8 @@
 <li><time datetime="2026-10-29">29 Oct 2026</time><span><b>Arena: sound and your first match</b>Motors, spinning weapons and hits have new sound. A short guide walks you through the first match, and the Beginner opponent reacts more slowly.</span><a href="{root}sim/arena/?lang=en">Arena</a></li>
 <li><time datetime="2026-10-29">29 Oct 2026</time><span><b>Hands-on arm</b>Pull any link and its joint turns. Tap the jaws to open or close the gripper; in the pen mission you draw with your finger.</span><a href="{root}sim/so101/?lang=en">Simulation</a></li>
 </ol>
+</details>
+</div>
 </div>
 </section>
 
@@ -57,13 +69,14 @@
 <section id="pripravujeme" class="section" aria-labelledby="prip-h">
 <div class="g rule">
 <div class="a1 mono">03 — Coming soon</div>
-<h2 class="a4 h2" id="prip-h" style="max-width:52rem">What we’re working on. Not available to try yet.</h2>
+<h2 class="a4 h2" id="prip-h" style="max-width:52rem">What we’re working on. Not finished yet.</h2>
 </div>
 <div class="g prep-row">
 <div class="a1 hide-s"></div>
 <ul class="a4 soon">
 <li><span class="soon-t">Coming soon</span><h3>A real arm driven by the simulation</h3><p>A digital twin in the browser will drive your real SO-101. We plan for software to enforce joint and speed limits.</p></li>
 <li><span class="soon-t">Coming soon</span><h3>Combat robot builder</h3><p>Design a robot in the browser and test it in the arena.</p></li>
+<li><span class="soon-t">Coming soon</span><h3>A guide for every robot</h3><p>We want a step-by-step guide for all 28 robots. The finished ones are in <a href="{root}en/guides/">Guides</a>.</p></li>
 </ul>
 </div>
 <div class="g">
@@ -84,8 +97,9 @@
 <div class="a1 mono">04 — Community</div>
 <div class="a4 proto">
 <h2 class="h2" id="proto-h">PROTO ROBOT</h2>
-<p class="lead">A Prague meetup on robotics and physical AI: talks, live demos and people who build robots or want to start. The first one took place on 23 October 2026; the next is in the works.</p>
-<a class="btn btn-o" href="https://protorobot.cz/">Programme at protorobot.cz <span aria-hidden="true">↗</span></a>
+<p class="lead">Meetups in Prague and Brno for people who build robots or want to start. The first two took place in October and November 2026. Build Season, a robotics hackathon, is planned for March and April 2027: you can come without a team, and one of its two tracks is remote simulation.</p>
+<div class="doc-act"><a class="btn btn-o" href="https://protorobot.cz/en/hackathon/">About the hackathon <span aria-hidden="true">↗</span></a>
+<a class="btn btn-o" href="https://protorobot.cz/en/akce/">All events <span aria-hidden="true">↗</span></a></div>
 </div>
 </div>
 </section>
