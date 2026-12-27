@@ -19,6 +19,7 @@ import openflexureGuide from './guides/openflexure.mjs';
 import so101Guide from './guides/so101.mjs';
 import ottoGuide from './guides/otto.mjs';
 import exomyGuide from './guides/exomy.mjs';
+import svrnGuide from './guides/svrn.mjs';
 import { writePipeline, computeStatus } from './pipeline.mjs';
 
 // component data (purchase plans): fail the build on a source without URL/date/status. Every robot map
@@ -159,8 +160,10 @@ const CONTENT = [
     gen: L => stepGuideSource(exomyGuide, L, PLAN.exomy.build_time, { plan: planPaths('exomy')[L], guide: PLAN.exomy.build_time.guide[L] }) },
   // draft: PR-Bench leaderboard (bench/), mock sample data until the first real run from the VPS; noindex, unlinked
   { id: 'bench', cs: 'bench/', en: 'en/bench/', nav: null, draft: true },
-  // draft: SVRN build guide; noindex, unlinked until the author's PDF guide has been worked in (data-todo="pdf" in the source)
-  { id: 'svrn-assembly', cs: 'navody/svrn-sestaveni/', en: 'en/guides/svrn-assembly/', nav: null, draft: true },
+  // draft: SVRN build guide; noindex, unlinked until the author's PDF guide has been worked in (data-todo="pdf" in the source);
+  // the buying plan links the author's guide until then, so SVRN is not in STEP_GUIDES yet
+  { id: 'svrn-assembly', cs: 'navody/svrn-sestaveni/', en: 'en/guides/svrn-assembly/', nav: null, draft: true, from: 'tools/guides/svrn.mjs',
+    gen: L => stepGuideSource(svrnGuide, L, PLAN.svrn.build_time, { plan: planPaths('svrn')[L], guide: { cs: 'navody/svrn-sestaveni/', en: 'en/guides/svrn-assembly/' }[L] }) },
   // registry of open 3D-printable projects behind the curated catalogue (data/registry, tools/registry.mjs)
   { id: 'rejstrik', cs: 'katalog/rejstrik/', en: 'en/catalogue/registry/', nav: 'katalog' },
   // the full catalogue with filters; the home page shows a featured selection and links here

@@ -899,6 +899,7 @@
  ],
  "page": {
   "name": "Project SVRN",
+  "compact": true,
   "cs": {
    "meta": {
     "title": "Plán nákupu dílů Project SVRN (bojový robot 150 g)",
@@ -920,12 +921,14 @@
       {
        "value": "robot_only",
        "label": "Jen robot",
-       "small": "Vysílač a nabíječku už máte (např. z jiného robota)."
+       "small": "Vysílač a nabíječku už máte (např. z jiného robota).",
+       "short": "Jen robot"
       },
       {
        "value": "starter",
        "label": "Robot + vysílač + nabíječka",
-       "small": "Vše pro první robota. Vysílač i nabíječka poslouží i dalším."
+       "small": "Vše pro první robota. Vysílač i nabíječka poslouží i dalším.",
+       "short": "S vysílačem a nabíječkou"
       }
      ]
     },
@@ -1005,7 +1008,8 @@
     "Odkazy nejsou affiliate. Kdyby se to někdy změnilo, napíšeme to přímo u odkazu."
    ],
    "credit": " · Project SVRN: <a href=\"https://www.printables.com/model/1272536-project-svrn-combat-robot-150g-uk-antweight-us-fai\">Shoverobotics (Jordan Gell) na Printables</a>, licence CC BY 4.0 podle našeho katalogu (na stránce Printables jsme ji 30. 10. 2026 neviděli). Autor s námi není spojen.",
-   "after": "Chcete raději hotovou sadu? <a href=\"{root}sada/svrn/\">Sada Project SVRN</a>: nechte nám e-mail a dáme vědět."
+   "after": "Chcete raději hotovou sadu? <a href=\"{root}sada/svrn/\">Sada Project SVRN</a>: nechte nám e-mail a dáme vědět.",
+   "safety_short": "<b>Není to hračka.</b> Děti staví a řídí robota jen s dospělým. LiPo nabíjejte vždy pod dozorem ve vaku a nafouklou už nepoužívejte. <a href=\"#bezpecnost\">Všechna pravidla</a>"
   },
   "en": {
    "meta": {
@@ -1028,12 +1032,14 @@
       {
        "value": "robot_only",
        "label": "Robot only",
-       "small": "You already have a transmitter and a charger (e.g. from another robot)."
+       "small": "You already have a transmitter and a charger (e.g. from another robot).",
+       "short": "Robot only"
       },
       {
        "value": "starter",
        "label": "Robot + transmitter + charger",
-       "small": "Everything for a first robot. The transmitter and charger serve the next ones too."
+       "small": "Everything for a first robot. The transmitter and charger serve the next ones too.",
+       "short": "With transmitter and charger"
       }
      ]
     },
@@ -1065,7 +1071,8 @@
       {
        "value": "self",
        "label": "I print them myself",
-       "small": "The STLs are free; PLA and TPU."
+       "small": "The STLs are free; PLA and TPU.",
+       "short": "I’ll print them"
       },
       {
        "value": "service",
@@ -1116,7 +1123,62 @@
    "after": "Prefer a ready kit? <a href=\"{root}en/kit/svrn/\">Project SVRN kit</a>: leave your email and we’ll let you know.",
    "chk_p": "Paste the listing title or description. The check runs only in your browser; nothing is sent anywhere.",
    "ticks": "Ticks are stored only in your browser.",
-   "no_affiliate": "All links are plain links to the shops. None is an affiliate link and we get nothing for recommending them."
+   "no_affiliate": "All links are plain links to the shops. None is an affiliate link and we get nothing for recommending them.",
+   "safety_short": "<b>This is not a toy.</b> Children build and drive it only with an adult. Always charge the LiPo under supervision in its bag, and never use a puffed one. <a href=\"#bezpecnost\">All the rules</a>"
+  },
+  "short": {
+   "svrn.ctrl.malenki_nano_hv": {
+    "cs": "Řídicí deska Malenki Nano HV",
+    "en": "Malenki Nano HV control board"
+   },
+   "svrn.motor.n10": {
+    "cs": "Motor N10, 6 V",
+    "en": "N10 motor, 6 V"
+   },
+   "svrn.wheels": {
+    "cs": "Kola 34 mm",
+    "en": "34 mm wheels"
+   },
+   "svrn.switch": {
+    "cs": "Vypínač",
+    "en": "Switch"
+   },
+   "svrn.conn.jst_syp_f": {
+    "cs": "Konektor JST-SYP, samice",
+    "en": "JST-SYP connector, female"
+   },
+   "svrn.conn.jst_syp_m": {
+    "cs": "Konektor JST-SYP, samec",
+    "en": "JST-SYP connector, male"
+   },
+   "svrn.wire": {
+    "cs": "Kabel na motory a napájení",
+    "en": "Motor and power wire"
+   },
+   "svrn.fasteners": {
+    "cs": "Šrouby a matice",
+    "en": "Screws and nuts"
+   },
+   "svrn.servo": {
+    "cs": "Servo na 8,4 V",
+    "en": "Servo rated for 8.4 V"
+   },
+   "svrn.batt.lipo2s": {
+    "cs": "Baterie LiPo 2S, 300 mAh",
+    "en": "LiPo battery 2S, 300 mAh"
+   },
+   "svrn.tx.fsi6x": {
+    "cs": "Vysílač FlySky FS-i6X",
+    "en": "FlySky FS-i6X transmitter"
+   },
+   "svrn.charger": {
+    "cs": "Balanční nabíječka LiPo",
+    "en": "LiPo balance charger"
+   },
+   "svrn.printed": {
+    "cs": "Filament PLA a TPU",
+    "en": "PLA and TPU filament"
+   }
   }
  }
 }
