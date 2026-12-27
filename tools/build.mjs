@@ -18,6 +18,7 @@ import { stepGuideSource, partSteps } from './guides/steps.mjs';
 import openflexureGuide from './guides/openflexure.mjs';
 import so101Guide from './guides/so101.mjs';
 import so102Guide from './guides/so102.mjs';
+import poseidonGuide from './guides/poseidon.mjs';
 import ottoGuide from './guides/otto.mjs';
 import exomyGuide from './guides/exomy.mjs';
 import svrnGuide from './guides/svrn.mjs';
@@ -126,7 +127,7 @@ const clip = (t, n) => t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1))
 
 /* ---------- content pages (schools, guides): written per language in tools/content/<id>.<cs|en>.html ---------- */
 // robots with a one-step-per-screen guide: their buying plan links each part to the step that uses it
-const STEP_GUIDES = { so101: so101Guide, so102: so102Guide, otto: ottoGuide, exomy: exomyGuide, openflexure: openflexureGuide };
+const STEP_GUIDES = { so101: so101Guide, so102: so102Guide, otto: ottoGuide, exomy: exomyGuide, openflexure: openflexureGuide, poseidon: poseidonGuide };
 // the guides' configuration: a pair of arms, printed yourself
 const pairTime = plan => { const t = buildTime(plan, 2, 'self'); return { total: t.work_hours, printer_h_per_unit: t.print_hours[0], stages: t.stages.map(s => ({ ...s, h: s.hours, printer: s.id === 'e1' })) }; };
 const CONTENT = [
@@ -150,6 +151,9 @@ const CONTENT = [
   // from the authors' booklet, not yet built by us, the page says so
   { id: 'so102-assembly', cs: 'navody/so102-sestaveni/', en: 'en/guides/so102-assembly/', nav: 'navody', from: 'tools/guides/so102.mjs',
     gen: L => stepGuideSource(so102Guide, L, pairTime(PLAN.so102), { plan: planPaths('so102')[L], guide: PLAN.so102.build_time.guide[L] }) },
+  // from the authors' files and parts list (they show the assembly only in videos); not yet built by us, the page says so
+  { id: 'poseidon-assembly', cs: 'navody/poseidon-sestaveni/', en: 'en/guides/poseidon-assembly/', nav: 'navody', from: 'tools/guides/poseidon.mjs',
+    gen: L => stepGuideSource(poseidonGuide, L, PLAN.poseidon.build_time, { plan: planPaths('poseidon')[L], guide: PLAN.poseidon.build_time.guide[L] }) },
   // purchase plans: one page per robot map (data/components/<id>.json), generated from its data, SO-101 first
   ...['so101', ...robotIds().filter(id => id !== 'so101')].map(id => ({ id: id === 'so101' ? 'plan' : 'plan-' + id, ...planPaths(id), nav: null,
     draft: !!(loadMap(id).page || {}).draft, gen: L => planPageSource(PLAN[id], { ...loadMap(id).page, steps: STEP_GUIDES[id] && partSteps(STEP_GUIDES[id], L) }, L), from: `data/components/${id}.json` })),
@@ -277,7 +281,7 @@ function siteNav(path, root) {
   return `<nav class="nav" aria-label="${L === 'en' ? 'Main menu' : 'Hlavní menu'}">${links}</nav>`;
 }
 // header button = the next step for the robot of this page: kit -> its buying plan, plan -> its simulation (SO-101: the
-// Otto, OpenFlexure and SO-ARM 102: the build guide; no simulation: the kit page), their guides, SO-101 build log -> the plan. Pages without a robot -> the quiz.
+// Otto, OpenFlexure, SO-ARM 102 and Poseidon: the build guide; no simulation: the kit page), their guides, SO-101 build log -> the plan. Pages without a robot -> the quiz.
 function sitePill(path, root) {
   const en = path.startsWith('en/'), L = en ? 'en' : 'cs';
   const kit = (path.match(/^(?:sada|en\/kit)\/([^/]+)\//) || [])[1], plan = (path.match(/^(?:en\/)?plan\/([^/]+)\//) || [])[1];
@@ -285,6 +289,7 @@ function sitePill(path, root) {
   const otto = /^(navody\/otto-|en\/guides\/otto-)/.test(path);
   const ofm = /^(navody\/openflexure-|en\/guides\/openflexure-)/.test(path);
   const so102 = /^(navody\/so102-|en\/guides\/so102-)/.test(path);
+  const psd = /^(navody\/poseidon-|en\/guides\/poseidon-)/.test(path);
   const planOf = id => `${en ? 'en/' : ''}plan/${id}/`;
   let to;   // [href, label, short label for phones]
   if (kit) to = [planOf(kit), en ? 'Buying plan' : 'Plán nákupu'];
@@ -293,6 +298,8 @@ function sitePill(path, root) {
   else if (plan === 'openflexure') to = en ? ['en/guides/openflexure-assembly/', 'OpenFlexure build guide', 'Guide'] : ['navody/openflexure-sestaveni/', 'Návod ke stavbě OpenFlexure', 'Návod'];
   else if (plan === 'so102') to = en ? ['en/guides/so102-assembly/', 'SO-ARM 102 build guide', 'Guide'] : ['navody/so102-sestaveni/', 'Návod ke stavbě SO-ARM 102', 'Návod'];
   else if (so102) to = [planOf('so102'), en ? 'SO-ARM 102 buying plan' : 'Plán nákupu SO-ARM 102', en ? 'Buying plan' : 'Plán nákupu'];
+  else if (plan === 'poseidon') to = en ? ['en/guides/poseidon-assembly/', 'Poseidon build guide', 'Guide'] : ['navody/poseidon-sestaveni/', 'Návod ke stavbě Poseidonu', 'Návod'];
+  else if (psd) to = [planOf('poseidon'), en ? 'Poseidon buying plan' : 'Plán nákupu Poseidon', en ? 'Buying plan' : 'Plán nákupu'];
   else if (ofm) to = [planOf('openflexure'), en ? 'OpenFlexure buying plan' : 'Plán nákupu OpenFlexure', en ? 'Buying plan' : 'Plán nákupu'];
   else if (otto) to = [planOf('otto'), en ? 'Otto buying plan' : 'Plán nákupu Otto', en ? 'Buying plan' : 'Plán nákupu'];
   else if (plan) {

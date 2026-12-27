@@ -7,7 +7,7 @@
     "model": 28,
     "components": 28,
     "plan": 28,
-    "guide": 6,
+    "guide": 7,
     "sim_at_target": 28,
     "components_base_schema": 28,
     "done": 28
@@ -1093,21 +1093,21 @@
       "component_map": {
         "file": "data/components/poseidon.json",
         "schema": "base",
-        "rows": 9,
-        "buyable_rows": 9,
-        "verified_rows": 9,
+        "rows": 12,
+        "buyable_rows": 12,
+        "verified_rows": 12,
         "verified_share": 1,
         "open_rows": [],
         "sources": {
-          "total": 10,
-          "verified": 10,
+          "total": 13,
+          "verified": 13,
           "carried": 0,
           "unverified": 0,
           "estimate": 0,
           "other": 0
         },
         "oldest_checked": "2026-10-13",
-        "newest_checked": "2026-12-26"
+        "newest_checked": "2026-12-27"
       },
       "plan": true,
       "plan_pages": {
@@ -1117,7 +1117,7 @@
       "sim": "S3",
       "sim_target": "S3",
       "sim_page": "sim/robot/?id=poseidon",
-      "guide": false,
+      "guide": true,
       "device": false,
       "done": {
         "components": true,

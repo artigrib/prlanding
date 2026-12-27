@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<!-- The authors’ sketch goes to the Uno over USB. Schematic, drawn by printedrobotics.cz, see NOTICE.txt. -->
+<rect width="1200" height="900" fill="#EEEEEB"/>
+<rect x="110" y="250" width="470" height="310" rx="8" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4"/>
+<rect x="136" y="276" width="418" height="258" rx="4" fill="#2E3A33"/>
+<path d="M70 620 L110 566 H580 L620 620 Z" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round"/><text x="345" y="360" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="28" >arduino_serialCOM_v0.1</text>
+<circle cx="345" cy="440" r="36" fill="#E8461E"/>
+<path d="M330 440 H360 M348 426 L362 440 L348 454" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M620 600 C740 600 700 440 800 440" fill="none" stroke="#E8461E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="800" y="300" width="310" height="280" rx="16" fill="#2E3A33" stroke="#2A2A28" stroke-width="4"/>
+<rect x="780" y="400" width="80" height="80" rx="6" fill="#E9E9E4" stroke="#2A2A28" stroke-width="4"/>
+<text x="985" y="430" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="56" >Uno</text>
+<rect x="890" y="500" width="190" height="34" rx="4" fill="#111111"/>
+<circle cx="710" cy="320" r="28" fill="#0E0E0E"/><text x="710" y="331" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="32">1</text>
+<path d="M710 348 V506" fill="none" stroke="#0E0E0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

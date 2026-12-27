@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<!-- Motor plug: the two wires of one coil side by side; turning it reverses the motor. Schematic, drawn by printedrobotics.cz, see NOTICE.txt. -->
+<rect width="1200" height="900" fill="#EEEEEB"/>
+<rect x="110" y="250" width="300" height="320" rx="24" fill="#4E4E4A" stroke="#2A2A28" stroke-width="4"/>
+<circle cx="260" cy="410" r="70" fill="#ADADA7" stroke="#2A2A28" stroke-width="4"/>
+<circle cx="260" cy="410" r="18" fill="#E9E9E4" stroke="#2A2A28" stroke-width="4"/>
+<path d="M410 340 C560 340 600 318 742 318" fill="none" stroke="#E8461E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M410 385 C560 385 600 380 742 380" fill="none" stroke="#E8461E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M410 435 C560 435 600 442 742 442" fill="none" stroke="#2A2A28" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M410 480 C560 480 600 504 742 504" fill="none" stroke="#2A2A28" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="742" y="280" width="70" height="264" rx="6" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4"/>
+<circle cx="777" cy="318" r="11" fill="#2A2A28"/>
+<circle cx="777" cy="380" r="11" fill="#2A2A28"/>
+<circle cx="777" cy="442" r="11" fill="#2A2A28"/>
+<circle cx="777" cy="504" r="11" fill="#2A2A28"/>
+<rect x="850" y="240" width="240" height="344" rx="14" fill="#2E3A33" stroke="#2A2A28" stroke-width="4"/>
+<rect x="876" y="300" width="36" height="36" rx="4" fill="#111111"/>
+<circle cx="894" cy="318" r="8" fill="#E9E9E4"/>
+<rect x="876" y="362" width="36" height="36" rx="4" fill="#111111"/>
+<circle cx="894" cy="380" r="8" fill="#E9E9E4"/>
+<rect x="876" y="424" width="36" height="36" rx="4" fill="#111111"/>
+<circle cx="894" cy="442" r="8" fill="#E9E9E4"/>
+<rect x="876" y="486" width="36" height="36" rx="4" fill="#111111"/>
+<circle cx="894" cy="504" r="8" fill="#E9E9E4"/>
+<text x="1010" y="430" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="80" >X</text>
+<circle cx="590" cy="230" r="28" fill="#0E0E0E"/><text x="590" y="241" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="32">1</text>
+<path d="M590 258 V340" fill="none" stroke="#0E0E0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="590" cy="630" r="28" fill="#0E0E0E"/><text x="590" y="641" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="32">2</text>
+<path d="M590 602 V470" fill="none" stroke="#0E0E0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M700 690 C740 760 820 760 860 690" fill="none" stroke="#E8461E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M836 694 L862 686 L870 712" fill="none" stroke="#E8461E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="780" y="820" fill="#0E0E0E" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="44" >180°</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<!-- Reference voltage measured between the trimmer and GND. Schematic, drawn by printedrobotics.cz, see NOTICE.txt. -->
+<rect width="1200" height="900" fill="#EEEEEB"/>
+<rect x="150" y="250" width="360" height="400" rx="12" fill="#7A2E2E" stroke="#2A2A28" stroke-width="4"/>
+<circle cx="190" cy="300" r="10" fill="#E9E9E4"/>
+<circle cx="480" cy="300" r="10" fill="#E9E9E4"/>
+<circle cx="190" cy="344" r="10" fill="#E9E9E4"/>
+<circle cx="480" cy="344" r="10" fill="#E9E9E4"/>
+<circle cx="190" cy="388" r="10" fill="#E9E9E4"/>
+<circle cx="480" cy="388" r="10" fill="#E9E9E4"/>
+<circle cx="190" cy="432" r="10" fill="#E9E9E4"/>
+<circle cx="480" cy="432" r="10" fill="#E9E9E4"/>
+<circle cx="190" cy="476" r="10" fill="#E9E9E4"/>
+<circle cx="480" cy="476" r="10" fill="#E9E9E4"/>
+<circle cx="190" cy="520" r="10" fill="#E9E9E4"/>
+<circle cx="480" cy="520" r="10" fill="#E9E9E4"/>
+<circle cx="190" cy="564" r="10" fill="#E9E9E4"/>
+<circle cx="480" cy="564" r="10" fill="#E9E9E4"/>
+<circle cx="190" cy="608" r="10" fill="#E9E9E4"/>
+<circle cx="480" cy="608" r="10" fill="#E9E9E4"/>
+<rect x="250" y="440" width="160" height="130" rx="4" fill="#111111" stroke="#2A2A28" stroke-width="4"/>
+<circle cx="330" cy="360" r="44" fill="#E9E9E4" stroke="#2A2A28" stroke-width="4"/>
+<path d="M306 360 H354" fill="none" stroke="#2A2A28" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="425" y="614" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="22" >GND</text>
+<rect x="800" y="200" width="260" height="470" rx="26" fill="#F0B429" stroke="#2A2A28" stroke-width="4"/>
+<rect x="835" y="240" width="190" height="110" rx="8" fill="#DDE5D8" stroke="#2A2A28" stroke-width="4"/>
+<text x="930" y="316" fill="#0E0E0E" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="44" >0.25 V</text>
+<circle cx="930" cy="470" r="64" fill="#2A2A28"/>
+<path d="M930 470 L970 430" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="870" cy="620" r="14" fill="#2A2A28"/>
+<circle cx="990" cy="620" r="14" fill="#E8461E"/>
+<path d="M990 634 C990 800 640 780 600 640 C570 400 470 360 376 360" fill="none" stroke="#E8461E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M870 634 C870 740 700 720 660 640 C620 590 560 608 490 608" fill="none" stroke="#2A2A28" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="330" cy="180" r="28" fill="#0E0E0E"/><text x="330" y="191" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="32">1</text>
+<path d="M330 208 V314" fill="none" stroke="#0E0E0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="570" cy="700" r="28" fill="#0E0E0E"/><text x="570" y="711" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="32">2</text>
+<path d="M548 684 L492 616" fill="none" stroke="#0E0E0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
