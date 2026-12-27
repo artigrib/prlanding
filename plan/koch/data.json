@@ -398,6 +398,12 @@
    "required": true
   },
   {
+   "id": "multimeter",
+   "name": "Multimeter (to check the 5 V before connecting the servos)",
+   "name_cs": "Multimetr (kontrola 5 V před připojením serv)",
+   "required": false
+  },
+  {
    "id": "pc",
    "name": "Computer with USB and Python for LeRobot",
    "name_cs": "Počítač s USB a Pythonem pro LeRobot",
@@ -415,23 +421,22 @@
  "tools_note_cs": "Bez pájení: Koch v1.1 se skládá jen s propojovacími kabely a šrouby.",
  "build_time": {
   "status": "estimate",
-  "note": "Stage estimates for a first build, not measurements; stages follow the project's assembly video and README.",
+  "note": "Stage estimates for a first build, not measurements; the stages are those of our assembly guide.",
   "guide": {
-   "cs": "https://github.com/jess-moss/koch-v1-1#assembly-instructions",
-   "en": "https://github.com/jess-moss/koch-v1-1#assembly-instructions"
+   "cs": "navody/koch-sestaveni/",
+   "en": "en/guides/koch-assembly/"
   },
-  "guide_label": "Koch v1.1 (GitHub)",
   "printer_h_per_unit": 8,
   "printer_status": "estimate",
   "printer_note": "The project gives no print time.",
   "stages": [
    {
     "id": "e0",
-    "name": "Before you build: servo models and IDs",
-    "name_cs": "Před stavbou: modely a ID serv",
+    "name": "Before you build",
+    "name_cs": "Před stavbou",
     "h": [
-     0.5,
-     1
+     0.25,
+     0.5
     ]
    },
    {
@@ -447,6 +452,15 @@
    },
    {
     "id": "e2",
+    "name": "Wiring and servo IDs",
+    "name_cs": "Zapojení a ID serv",
+    "h": [
+     0.75,
+     1.5
+    ]
+   },
+   {
+    "id": "e3",
     "name": "Mechanics: follower and leader",
     "name_cs": "Mechanika: follower a leader",
     "h": [
@@ -455,12 +469,12 @@
     ]
    },
    {
-    "id": "e3",
-    "name": "Wiring and calibration in LeRobot",
-    "name_cs": "Zapojení a kalibrace v LeRobot",
+    "id": "e4",
+    "name": "First motion",
+    "name_cs": "První pohyb",
     "h": [
-     1,
-     2
+     0.5,
+     1
     ]
    }
   ]
@@ -471,33 +485,21 @@
    "name": "Dynamixel servos (follower and leader apart)",
    "name_cs": "Serva Dynamixel (follower a leader zvlášť)",
    "needed_for_wizard": true,
-   "link": {
-    "url": "https://github.com/jess-moss/koch-v1-1",
-    "label": "Koch v1.1 BOM",
-    "label_cs": "BOM Koch v1.1"
-   }
+   "guide_stage": "e0"
   },
   {
    "id": "electronics",
    "name": "Driver boards, power supplies, step-down converter, cables",
    "name_cs": "Řídicí desky, zdroje, měnič, kabely",
    "needed_for_wizard": true,
-   "link": {
-    "url": "https://github.com/jess-moss/koch-v1-1",
-    "label": "Koch v1.1 BOM",
-    "label_cs": "BOM Koch v1.1"
-   }
+   "guide_stage": "e2"
   },
   {
    "id": "frames",
    "name": "Frames, idlers, clamps",
    "name_cs": "Rámečky, volnoběžky, svěrky",
    "needed_for_wizard": false,
-   "link": {
-    "url": "https://github.com/jess-moss/koch-v1-1",
-    "label": "Koch v1.1 BOM",
-    "label_cs": "BOM Koch v1.1"
-   }
+   "guide_stage": "e3"
   }
  ],
  "notes": [
@@ -508,6 +510,14 @@
    "title_cs": "Některé ceny jsou z října",
    "text": "Three Generation Robots pages were served from stored copies of 25–26 Oct 2026; their check dates say so. Open the shop before ordering.",
    "text_cs": "Tři stránky Generation Robots se načetly z uložených kopií z 25.–26. 10. 2026; data kontroly to uvádějí. Před objednávkou otevřete obchod."
+  },
+  {
+   "id": "platform_screws",
+   "level": "verify",
+   "title": "Leader platform: one M2×5 screw may be missing",
+   "title_cs": "Podstavec leaderu: jeden šroub M2×5 může chybět",
+   "text": "The optional platform needs four M2×5 screws. By our count of the servo boxes three are left over, so buy one or two more. The authors’ parts list doesn’t mention them.",
+   "text_cs": "Volitelný podstavec potřebuje čtyři šrouby M2×5. Podle našeho součtu z krabiček serv zbudou tři, jeden nebo dva si proto dokupte. Kusovník autorů je neuvádí."
   }
  ],
  "components": [

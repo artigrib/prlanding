@@ -6,10 +6,12 @@
 <script type="module">
 // Assembly-step illustrations of the OpenFlexure Microscope, driven by tools/render-kit/openflexure-steps.mjs.
 // Geometry: models/openflexure.glb (one named node per part, see models/NOTICE.txt, CERN-OHL-S-2.0).
-//   await setup()           -> part names
+// tools/render-kit/koch-steps.mjs draws the two Koch arms with it as well.
+//   await setup(url, dark)  -> part names (url: another GLB, dark: pattern of the parts drawn dark grey, e.g. servos)
 //   await renderStep(spec)  -> { '1200.webp': dataURL, '1200.jpg': …, '600.webp': …, '600.jpg': … }
 // spec: { base: [parts already fitted], add: [parts of this step], glass: [parts drawn translucent],
-//         move: { part: [x, y, z] mm }, shift: [x, y, z] mm of the parts that are not drawn, az, el, zoom, labels: [[number, part, [dx, dy] px, bottom?]] }
+//         move: { part: [x, y, z] mm }, shift: [x, y, z] mm of the parts that are not drawn, az, el, zoom, labels: [[number, part, [dx, dy] px, bottom?]],
+//         paths: [moved parts that get a dashed line to their place] }
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -30,6 +32,7 @@ scene.add(key, key.target, new THREE.HemisphereLight(0xffffff, 0xd8d8d2, 0.5));
 const camera = new THREE.PerspectiveCamera(22, W / H, 0.01, 100);
 const M = {
   grey: new THREE.MeshStandardMaterial({ color: GREY, roughness: 0.7 }),
+  dark: new THREE.MeshStandardMaterial({ color: '#4E4E4A', roughness: 0.55 }),
   acc: new THREE.MeshStandardMaterial({ color: ACC, roughness: 0.5 }),
   glass: new THREE.MeshStandardMaterial({ color: GREY, roughness: 0.7, transparent: true, opacity: 0.16, depthWrite: false }),
   edge: new THREE.LineBasicMaterial({ color: 0x2a2a28, transparent: true, opacity: 0.5 }),
@@ -37,10 +40,11 @@ const M = {
 };
 const parts = {};   // name -> { group, unit: model units per mm }
 
-window.setup = async () => {
+window.setup = async (url = '../../models/openflexure.glb', dark = '') => {
+  for (const [n, p] of Object.entries(parts)) { scene.remove(p.group); delete parts[n]; }
   await MeshoptDecoder.ready;
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
-  const root = (await loader.loadAsync('../../models/openflexure.glb')).scene;
+  const root = (await loader.loadAsync(url)).scene;
   root.updateMatrixWorld(true);
   // a part = the closest named ancestor of a mesh; its geometry is baked to world space
   root.traverse((o) => {
@@ -50,7 +54,7 @@ window.setup = async () => {
     const a = g.attributes.position, f = new Float32Array(a.count * 3), v = new THREE.Vector3();
     for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); f.set([v.x, v.y, v.z], 3 * i); }
     const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(f, 3)); b.computeVertexNormals();
-    const p = parts[n.name] ||= { group: new THREE.Group() };
+    const p = parts[n.name] ||= { group: new THREE.Group(), dark: !!dark && new RegExp(dark).test(n.name) };
     p.group.add(new THREE.Mesh(b, M.grey), new THREE.LineSegments(new THREE.EdgesGeometry(b, 32), M.edge));
   });
   for (const p of Object.values(parts)) scene.add(p.group);
@@ -68,7 +72,7 @@ window.renderStep = async (s) => {
     p.group.position.set(...mv.map((x) => x * s.unit)); p.group.updateMatrixWorld(true);
     if (!p.group.visible) continue;   // still placed, so a label can point at where it will go
     const kind = (s.add || []).includes(n) ? 'acc' : (s.glass || []).includes(n) ? 'glass' : 'grey';
-    for (const c of p.group.children) c.material = c.isMesh ? M[kind] : kind === 'glass' ? M.edgeGlass : M.edge;
+    for (const c of p.group.children) c.material = c.isMesh ? M[kind === 'grey' && p.dark ? 'dark' : kind] : kind === 'glass' ? M.edgeGlass : M.edge;
     p.group.updateMatrixWorld(true); box.expandByObject(p.group);
   }
   const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
@@ -83,6 +87,14 @@ window.renderStep = async (s) => {
 
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(renderer.domElement, 0, 0, W, H);
+  for (const n of s.paths || []) {
+    const from = new THREE.Box3().setFromObject(parts[n].group).getCenter(new THREE.Vector3());
+    const [x0, y0, x1, y1] = [from, from.clone().sub(parts[n].group.position)].flatMap((v) => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; });
+    const ang = Math.atan2(y1 - y0, x1 - x0), head = (a) => [x1 - Math.cos(ang + a) * 22, y1 - Math.sin(ang + a) * 22];
+    g.save(); g.strokeStyle = g.fillStyle = INK; g.lineWidth = 3.2; g.lineCap = 'round'; g.setLineDash([2, 9]);
+    g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1 - Math.cos(ang) * 16, y1 - Math.sin(ang) * 16); g.stroke();
+    g.setLineDash([]); g.beginPath(); g.moveTo(x1, y1); g.lineTo(...head(0.42)); g.lineTo(...head(-0.42)); g.closePath(); g.fill(); g.restore();
+  }
   for (const [num, n, [dx, dy], bottom] of s.labels || []) {
     const lb = new THREE.Box3().setFromObject(parts[n].group), p = lb.getCenter(new THREE.Vector3());
     if (bottom) p.y = lb.min.y;   // the face the part sits on
