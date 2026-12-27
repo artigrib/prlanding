@@ -1,0 +1,33 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "ball-joint-m2-bore-2mm",
+ "name": "Ball joint M2 with ball, 2 mm bore (Graupner 3582), pack of 10",
+ "name_cs": "Kulový čep M2 s kuličkou, vrtání 2 mm (Graupner 3582), balení 10 ks",
+ "specs": {
+  "thread": "M2",
+  "bore": "2 mm",
+  "code": "PD-GR3582"
+ },
+ "sources": [
+  {
+   "id": "rcprofi",
+   "supplier": "rcprofi",
+   "label": "RCprofi.cz",
+   "url": "https://www.rcprofi.cz/kulovy-cep-m2-s-kulickou-s-vrtanim-2mm-10-ks",
+   "price": 263,
+   "currency": "CZK",
+   "per": 10,
+   "stock": "External warehouse, more than 10 pcs",
+   "eta_days": [
+    7,
+    12
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-27",
+   "status": "verified",
+   "recommend": true,
+   "note": "The project lists an M2 joint 19 mm long. This one has the same thread and bore, but the shop does not state its length: set the rod length during assembly, and try one joint on a printed finger before fitting all of them.",
+   "note_cs": "Projekt uvádí kloub M2 dlouhý 19 mm. Tento má stejný závit i vrtání, délku ale obchod nepíše: délku táhla nastavte při montáži a jeden kloub nejdřív vyzkoušejte na vytištěném prstu."
+  }
+ ]
+}

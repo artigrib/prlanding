@@ -1,11 +1,11 @@
 {
  "meta": {
   "robot": "hand",
-  "generated": "2026-12-24",
+  "generated": "2026-12-27",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "AmazingHand BOM (Google Sheet linked from the README, read 2026-12-18); shop pages opened 2026-12-18. We are not a seller.",
+  "source": "AmazingHand BOM (Google Sheet linked from the README, read 2026-12-18); shop pages opened 2026-12-18 to 2026-12-27 (each source keeps its date). We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -141,6 +141,69 @@
     0
    ],
    "shipping_status": "unverified"
+  },
+  "rcprofi": {
+   "name": "RCprofi.cz",
+   "country": "CZ",
+   "url": "https://www.rcprofi.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    4.5
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Pickup points 89 Kč, home delivery 109 Kč (paid by card or transfer); own stores and orders over 3,000 Kč free.",
+   "shipping_note_cs": "Výdejní místa 89 Kč, na adresu 109 Kč (platba kartou nebo převodem); vlastní prodejny a objednávky nad 3 000 Kč zdarma.",
+   "shipping_source": {
+    "url": "https://www.rcprofi.cz/moznosti-dopravy.html",
+    "checked": "2026-12-27"
+   },
+   "eta_days_estimate": [
+    2,
+    12
+   ]
+  },
+  "prumex": {
+   "name": "Prumex",
+   "country": "CZ",
+   "url": "https://www.prumex.cz/",
+   "vat": "cz",
+   "shipping_eur": [
+    0,
+    7.3
+   ],
+   "shipping_status": "verified",
+   "shipping_note": "Pickup points 95 Kč, home delivery 119–176 Kč, own store free. Orders placed over the holidays ship on 4 Jan 2027.",
+   "shipping_note_cs": "Výdejní místa 95 Kč, na adresu 119–176 Kč, vlastní prodejna zdarma. Objednávky přes svátky odcházejí 4. 1. 2027.",
+   "eta_days_estimate": [
+    2,
+    9
+   ],
+   "shipping_source": {
+    "url": "https://www.prumex.cz/moznosti-doruceni/",
+    "checked": "2026-12-25"
+   }
+  },
+  "cncshop_at": {
+   "name": "CNCShop.at",
+   "country": "AT",
+   "url": "https://www.cncshop.at/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    7.35,
+    18
+   ],
+   "shipping_status": "estimate",
+   "shipping_note": "GLS from €7.35; the shop works out the price for Czechia at checkout from the postcode (upper end is our estimate).",
+   "shipping_note_cs": "GLS od 7,35 €; cenu do Česka spočítá pokladna podle PSČ (horní mez je náš odhad).",
+   "eta_days_estimate": [
+    3,
+    8
+   ],
+   "shipping_source": {
+    "url": "https://www.cncshop.at/Versandinformationen",
+    "checked": "2026-12-27"
+   }
   }
  },
  "variants": {
@@ -173,7 +236,32 @@
      "source": "openelab"
     },
     {
-     "component": "hand.hardware",
+     "component": "hand.ball_joint",
+     "qty": 16,
+     "source": "rcprofi"
+    },
+    {
+     "component": "hand.rod",
+     "qty": 1,
+     "source": "prumex"
+    },
+    {
+     "component": "hand.pin10",
+     "qty": 8,
+     "source": "prumex"
+    },
+    {
+     "component": "hand.pin16",
+     "qty": 8,
+     "source": "prumex"
+    },
+    {
+     "component": "hand.bushing",
+     "qty": 8,
+     "source": "cncshop_at"
+    },
+    {
+     "component": "hand.fasteners",
      "qty": 1,
      "source": "hornbach"
     },
@@ -379,38 +467,204 @@
    "part": "feetech-scs0009"
   },
   {
-   "id": "hand.hardware",
-   "name": "AmazingHand hardware: 16 ball joints M2 L19, M2 threaded rod 300 mm, 8 axes Ø2 × 10 and 8 Ø2 × 16, 8 bushings 6 × 8 (GFM 0608-04), screws 2.5 × 6/8, 4 washers M2.5",
-   "name_cs": "Mechanika AmazingHand: 16 kulových kloubů M2 L19, závitová tyč M2 300 mm, 8 os Ø2 × 10 a 8 Ø2 × 16, 8 pouzder 6 × 8 (GFM 0608-04), šrouby 2,5 × 6/8, 4 podložky M2,5",
+   "id": "hand.ball_joint",
+   "name": "Ball joint M2 with ball, 2 mm bore (Graupner 3582), pack of 10",
+   "name_cs": "Kulový čep M2 s kuličkou, vrtání 2 mm (Graupner 3582), balení 10 ks",
+   "specs": {
+    "thread": "M2",
+    "bore": "2 mm",
+    "code": "PD-GR3582"
+   },
+   "sources": [
+    {
+     "id": "rcprofi",
+     "supplier": "rcprofi",
+     "label": "RCprofi.cz",
+     "url": "https://www.rcprofi.cz/kulovy-cep-m2-s-kulickou-s-vrtanim-2mm-10-ks",
+     "price": 263,
+     "currency": "CZK",
+     "per": 10,
+     "stock": "External warehouse, more than 10 pcs",
+     "eta_days": [
+      7,
+      12
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-27",
+     "status": "verified",
+     "recommend": true,
+     "note": "The project lists an M2 joint 19 mm long. This one has the same thread and bore, but the shop does not state its length: set the rod length during assembly, and try one joint on a printed finger before fitting all of them.",
+     "note_cs": "Projekt uvádí kloub M2 dlouhý 19 mm. Tento má stejný závit i vrtání, délku ale obchod nepíše: délku táhla nastavte při montáži a jeden kloub nejdřív vyzkoušejte na vytištěném prstu."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Ends of the finger linkages (16 used)",
+   "role_cs": "Konce táhel prstů (16 použitých)",
+   "part": "ball-joint-m2-bore-2mm"
+  },
+  {
+   "id": "hand.rod",
+   "name": "Threaded rod M2, 1 m (DIN 976, plain steel)",
+   "name_cs": "Závitová tyč M2, 1 m (DIN 976, ocel bez úpravy)",
+   "specs": {
+    "code": "836200"
+   },
+   "sources": [
+    {
+     "id": "prumex",
+     "supplier": "prumex",
+     "label": "Prumex",
+     "url": "https://www.prumex.cz/zavitova-tyc-din-976-m2x1000-4-8/",
+     "price": 139.75,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "At the supplier (100 pcs)",
+     "eta_days": [
+      5,
+      12
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-27",
+     "status": "verified",
+     "recommend": true,
+     "note": "The hand needs 300 mm. Not on the shop's own shelf; delivery within 4 working days from its supplier.",
+     "note_cs": "Ruka potřebuje 300 mm. Obchod ji nemá na vlastním skladě, od dodavatele přijde do 4 pracovních dnů."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Cut into the finger linkages (300 mm used)",
+   "role_cs": "Nařeže se na táhla prstů (použije se 300 mm)",
+   "part": "threaded-rod-m2-1m"
+  },
+  {
+   "id": "hand.pin10",
+   "name": "Dowel pin Ø2 × 10 mm, hardened (DIN 6325 m6)",
+   "name_cs": "Válcový kolík Ø2 × 10 mm, kalený (DIN 6325 m6)",
    "specs": {},
-   "constraints": [],
-   "substitutes": [],
+   "sources": [
+    {
+     "id": "prumex",
+     "supplier": "prumex",
+     "label": "Prumex",
+     "url": "https://www.prumex.cz/kolik-valcovy-kaleny-din-6325-2x10-m6/",
+     "price": 1.4,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (6,191 pcs)",
+     "eta_days": [
+      3,
+      9
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-27",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Finger axes",
+   "role_cs": "Osy prstů",
+   "part": "dowel-pin-2x10"
+  },
+  {
+   "id": "hand.pin16",
+   "name": "Dowel pin Ø2 × 16 mm, hardened (DIN 6325 m6)",
+   "name_cs": "Válcový kolík Ø2 × 16 mm, kalený (DIN 6325 m6)",
+   "specs": {
+    "code": "858626"
+   },
+   "sources": [
+    {
+     "id": "prumex",
+     "supplier": "prumex",
+     "label": "Prumex",
+     "url": "https://www.prumex.cz/kolik-valcovy-kaleny-din-6325-2x16-m6/",
+     "price": 1.28,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (742 pcs)",
+     "eta_days": [
+      3,
+      9
+     ],
+     "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+     "checked": "2026-12-27",
+     "status": "verified",
+     "recommend": true
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Finger axes",
+   "role_cs": "Osy prstů",
+   "part": "dowel-pin-2x16"
+  },
+  {
+   "id": "hand.bushing",
+   "name": "Flanged plain bearing igus GFM-0608-04 (6 × 8 × 4 mm)",
+   "name_cs": "Kluzné pouzdro s přírubou igus GFM-0608-04 (6 × 8 × 4 mm)",
+   "specs": {
+    "d": "6 mm",
+    "D": "8 mm",
+    "length": "4 mm",
+    "flange": "12 mm"
+   },
+   "sources": [
+    {
+     "id": "cncshop_at",
+     "supplier": "cncshop_at",
+     "label": "CNCShop.at",
+     "url": "https://www.cncshop.at/plain-bearing-iglidur-GFM-0608-04-mm-per-piece",
+     "price": 15.8,
+     "currency": "EUR",
+     "per": 10,
+     "stock": "Available immediately",
+     "eta_days": [
+      3,
+      8
+     ],
+     "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-27",
+     "status": "verified",
+     "recommend": true,
+     "note": "Order 10: from 10 pieces the price is €1.58 each, so ten cost less than eight at €2.47.",
+     "note_cs": "Objednejte 10 kusů: od 10 ks stojí kus 1,58 €, takže deset vyjde levněji než osm po 2,47 €."
+    }
+   ],
+   "group": "Mechanics",
+   "role": "Finger bearings",
+   "role_cs": "Uložení prstů",
+   "part": "igus-gfm-0608-04"
+  },
+  {
+   "id": "hand.fasteners",
+   "name": "Screws for plastics 2.5 × 6 mm (16) and 2.5 × 8 mm (30), 4 washers M2.5 with 8 mm outer diameter",
+   "name_cs": "Šrouby do plastu 2,5 × 6 mm (16) a 2,5 × 8 mm (30), 4 podložky M2,5 s vnějším průměrem 8 mm",
+   "specs": {},
    "sources": [
     {
      "id": "hornbach",
      "supplier": "hornbach",
-     "label": "Small hardware set, estimate",
-     "country": "CZ",
+     "label": "Screws and washers, estimate",
      "url": "https://www.hornbach.cz/",
-     "price": 40,
+     "price": 5,
      "currency": "EUR",
      "per": 1,
      "eta_days": [
-      3,
-      14
+      1,
+      3
      ],
      "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
-     "checked": "2026-12-18",
+     "checked": "2026-12-27",
      "status": "estimate",
      "recommend": true,
-     "note": "Project BOM (Amazon FR / AliExpress): ≈ 37 € for these items. Ball joints and igus bushings are model-shop and bearing-shop parts rather than a hardware-store item.",
-     "note_cs": "BOM projektu (Amazon FR / AliExpress): ≈ 37 € za tyto položky. Kulové klouby a pouzdra igus seženete spíš v modelářství a obchodě s ložisky než v železářství."
+     "note": "The project BOM counts about €2 for these; our estimate allows for whole packs.",
+     "note_cs": "BOM projektu za ně počítá asi 2 €; náš odhad počítá s celými baleními."
     }
    ],
    "group": "Mechanics",
-   "role": "Finger linkages and bearings",
-   "role_cs": "Táhla a uložení prstů",
-   "part": "amazinghand-hardware"
+   "role": "Servos, shells and linkages",
+   "role_cs": "Serva, kryty a táhla",
+   "part": "amazinghand-fasteners"
   },
   {
    "id": "hand.bus_board",

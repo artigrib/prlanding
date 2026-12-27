@@ -2,7 +2,7 @@
  "$schema": "./schema/robot.schema.json",
  "meta": {
   "robot": "stackchan",
-  "generated": "2026-12-18",
+  "generated": "2026-12-27",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
   "oss_vat_uplift": 0.017,
@@ -13,7 +13,7 @@
    "unverified": "not seen; inferred or page silent",
    "estimate": "our assumption"
   },
-  "source": "Parts from the project's case guide (case/README.md). Botland.cz, Botland and AMPUL listings opened 2026-11-12 / 2026-12-18. We are not a seller: users buy directly from suppliers.",
+  "source": "Build without the project's own servo board: Core2 + M5GO Bottom2, as in the Hawkridge guide on GitHub (read 2026-12-27) with Takao Akaki's SG90 case. Botland.cz listings opened 2026-12-18 to 2026-12-27. We are not a seller: users buy directly from suppliers.",
   "license": {
    "hw": "Apache-2.0",
    "status": "unverified",
@@ -31,71 +31,32 @@
  },
  "suppliers": [
   "botland_cz",
-  "ampul",
-  "jlcpcb",
   "prusa",
   "craftcloud"
  ],
  "variants": {
   "checks": {},
   "rules": [
-   "M5Stack: Core Basic, Gray, Go or Fire fit the v0 case; the firmware also supports Core2 and CoreS3.",
-   "Two servos of one kind: SG90 (PWM) or serial RS30X / SCS0009 (TTL version).",
-   "Battery: 3.7 V single cell with a PH 2.0 2-pin plug; the project tested 400 and 640 mAh packs."
+   "The M5GO Bottom2 fits only the M5Stack Core2, not Core Basic, Gray, Fire or CoreS3.",
+   "Two SG90 servos, 180° version."
   ],
   "rules_cs": [
-   "M5Stack: do pouzdra v0 se hodí Core Basic, Gray, Go nebo Fire; firmware podporuje i Core2 a CoreS3.",
-   "Dvě serva jednoho druhu: SG90 (PWM), nebo sériová RS30X / SCS0009 (verze TTL).",
-   "Akumulátor: jeden článek 3,7 V s konektorem PH 2,0 se 2 piny; projekt zkoušel 400 a 640 mAh."
+   "M5GO Bottom2 pasuje jen na M5Stack Core2, ne na Core Basic, Gray, Fire ani CoreS3.",
+   "Dvě serva SG90, verze 180°."
   ],
   "how_to_verify": [
    "SG90: 180° (not the 360° continuous version).",
-   "Battery: check polarity of the plug against the board before connecting."
+   "Measure the servo against the printed bracket: some servos sold as SG90 differ in size."
   ],
   "how_to_verify_cs": [
    "SG90: 180° (ne verze 360° s plynulou rotací).",
-   "Akumulátor: před připojením porovnejte polaritu konektoru s deskou."
+   "Servo přiměřte k vytištěnému držáku: některá serva prodávaná jako SG90 mají jiné rozměry."
   ]
  },
  "configs": {
-  "basic": {
-   "name": "Core Basic + SG90",
-   "name_cs": "Core Basic + SG90",
-   "print_units": 1,
-   "print_grams": 40,
-   "lines": [
-    {
-     "component": "stackchan.m5",
-     "qty": 1,
-     "source": "botland_cz"
-    },
-    {
-     "component": "stackchan.servo",
-     "qty": 2,
-     "source": "botland_cz"
-    },
-    {
-     "component": "stackchan.board",
-     "qty": 1,
-     "source": "jlcpcb"
-    },
-    {
-     "component": "stackchan.batt",
-     "qty": 1,
-     "source": "ampul"
-    },
-    {
-     "component": "stackchan.screws",
-     "qty": 1,
-     "source": "botland_cz"
-    }
-   ],
-   "desc": "The configuration of the original case guide.",
-   "desc_cs": "Sestava podle původního návodu k pouzdru."
-  },
   "core2": {
-   "name": "Core2 + SG90",
-   "name_cs": "Core2 + SG90",
+   "name": "Core2 + M5GO Bottom2 + SG90",
+   "name_cs": "Core2 + M5GO Bottom2 + SG90",
    "print_units": 1,
    "print_grams": 40,
    "lines": [
@@ -105,19 +66,19 @@
      "source": "botland_cz"
     },
     {
+     "component": "stackchan.base",
+     "qty": 1,
+     "source": "botland_cz"
+    },
+    {
      "component": "stackchan.servo",
      "qty": 2,
      "source": "botland_cz"
     },
     {
-     "component": "stackchan.board",
+     "component": "stackchan.cable",
      "qty": 1,
-     "source": "jlcpcb"
-    },
-    {
-     "component": "stackchan.batt",
-     "qty": 1,
-     "source": "ampul"
+     "source": "botland_cz"
     },
     {
      "component": "stackchan.screws",
@@ -125,8 +86,8 @@
      "source": "botland_cz"
     }
    ],
-   "desc": "Touch screen and microphone; check that your case version fits the Core2.",
-   "desc_cs": "Dotykový displej a mikrofon; ověřte, že vaše verze pouzdra Core2 pojme."
+   "desc": "Touch screen, microphone and a battery in the base. No custom circuit board.",
+   "desc_cs": "Dotykový displej, mikrofon a baterie v základně. Bez vlastní desky plošných spojů."
   }
  },
  "printing": {
@@ -134,9 +95,9 @@
    "filament_czk_per_kg": 450,
    "material": "PLA",
    "status": "estimate",
-   "stl_url": "https://github.com/stack-chan/stack-chan/blob/dev/v1.0/case/README.md",
-   "note": "Shell, feet, bracket and battery backpack; the grams are our estimate (the guide gives none).",
-   "note_cs": "Skořepina, nohy, držák a batoh na baterii; gramáž je náš odhad (návod ji neuvádí)."
+   "stl_url": "https://github.com/ToolKnox/hawkridge-stack-chan-sg90-m5stack-core2-robot",
+   "note": "Shell, feet and bracket of the SG90 case for the M5GO bottom; the grams are our estimate (the guide gives none).",
+   "note_cs": "Skořepina, nohy a držák z pouzdra SG90 pro základnu M5GO; gramáž je náš odhad (návod ji neuvádí)."
   },
   "service": {
    "price_eur_per_unit": [
@@ -166,12 +127,6 @@
    "required": true
   },
   {
-   "id": "solder",
-   "name": "Soldering iron (only if the battery needs a plug)",
-   "name_cs": "Páječka (jen pokud je třeba osadit konektor baterie)",
-   "required": false
-  },
-  {
    "id": "usbc",
    "name": "USB-C cable and a computer to flash the firmware",
    "name_cs": "Kabel USB-C a počítač na nahrání firmwaru",
@@ -191,10 +146,10 @@
   "status": "estimate",
   "note": "Stage estimates for a first build, not measurements.",
   "guide": {
-   "cs": "https://github.com/stack-chan/stack-chan/blob/dev/v1.0/case/README.md",
-   "en": "https://github.com/stack-chan/stack-chan/blob/dev/v1.0/case/README.md"
+   "cs": "https://github.com/ToolKnox/hawkridge-stack-chan-sg90-m5stack-core2-robot",
+   "en": "https://github.com/ToolKnox/hawkridge-stack-chan-sg90-m5stack-core2-robot"
   },
-  "guide_label": "Stack-chan case guide (GitHub)",
+  "guide_label": "Stack-chan with SG90 and Core2 (GitHub)",
   "printer_h_per_unit": 4,
   "printer_status": "estimate",
   "stages": [
@@ -211,8 +166,8 @@
    },
    {
     "id": "e2",
-    "name": "Board, servos and battery",
-    "name_cs": "Deska, serva a baterie",
+    "name": "Base and servos",
+    "name_cs": "Základna a serva",
     "h": [
      0.5,
      1.5
@@ -241,63 +196,57 @@
  "arrivals": [
   {
    "id": "m5",
-   "name": "M5Stack core module",
-   "name_cs": "Modul M5Stack",
-   "needed_for_wizard": true,
-   "link": {
-    "url": "https://github.com/stack-chan/stack-chan",
-    "label": "Stack-chan repository",
-    "label_cs": "repozitář Stack-chan"
-   }
-  },
-  {
-   "id": "board",
-   "name": "Servo board",
-   "name_cs": "Deska pro serva",
+   "name": "M5Stack Core2 and M5GO Bottom2",
+   "name_cs": "M5Stack Core2 a M5GO Bottom2",
    "needed_for_wizard": true,
    "components": [
-    "stackchan.board"
+    "stackchan.m5_core2",
+    "stackchan.base"
    ],
    "link": {
-    "url": "https://github.com/stack-chan/stack-chan/blob/dev/v1.0/case/README.md",
-    "label": "case guide",
-    "label_cs": "návod k pouzdru"
+    "url": "https://github.com/ToolKnox/hawkridge-stack-chan-sg90-m5stack-core2-robot",
+    "label": "build guide",
+    "label_cs": "návod na stavbu"
    }
   },
   {
    "id": "servos",
-   "name": "2× SG90 servos",
-   "name_cs": "2× servo SG90",
+   "name": "2× SG90 servos and Grove cables",
+   "name_cs": "2× servo SG90 a kabely Grove",
    "needed_for_wizard": true,
    "components": [
-    "stackchan.servo"
+    "stackchan.servo",
+    "stackchan.cable"
    ],
    "link": {
-    "url": "https://github.com/stack-chan/stack-chan/blob/dev/v1.0/case/README.md",
-    "label": "case guide",
-    "label_cs": "návod k pouzdru"
+    "url": "https://github.com/ToolKnox/hawkridge-stack-chan-sg90-m5stack-core2-robot",
+    "label": "build guide",
+    "label_cs": "návod na stavbu"
    }
   },
   {
    "id": "small",
-   "name": "Battery and screws",
-   "name_cs": "Baterie a šrouby",
+   "name": "Screws",
+   "name_cs": "Šrouby",
    "needed_for_wizard": false,
+   "components": [
+    "stackchan.screws"
+   ],
    "link": {
-    "url": "https://github.com/stack-chan/stack-chan/blob/dev/v1.0/case/README.md",
-    "label": "case guide",
-    "label_cs": "návod k pouzdru"
+    "url": "https://github.com/ToolKnox/hawkridge-stack-chan-sg90-m5stack-core2-robot",
+    "label": "build guide",
+    "label_cs": "návod na stavbu"
    }
   }
  ],
  "notes": [
   {
    "id": "board",
-   "level": "verify",
-   "title": "The servo board has no shop",
-   "title_cs": "Desku pro serva nikdo neprodává",
-   "text": "The project publishes the servo board as files to be fabricated (e.g. at JLCPCB); its schematics page says the Gerber, BOM and placement files are still being added. The board price in this plan is our estimate.",
-   "text_cs": "Projekt zveřejňuje desku pro serva jako soubory k výrobě (např. u JLCPCB); stránka se schématy uvádí, že soubory Gerber, BOM a osazovací soubor teprve doplňuje. Cena desky je v plánu náš odhad.",
+   "level": "info",
+   "title": "Why there is no servo board",
+   "title_cs": "Proč v plánu není deska pro serva",
+   "text": "The original case uses the project's own servo board. No shop that delivers to Czechia sells it, and its production files are not published yet. This plan uses the M5GO Bottom2 instead, which has a battery and Grove ports.",
+   "text_cs": "Původní pouzdro počítá s vlastní deskou projektu pro serva. Obchod, který by ji doručil do Česka, jsme nenašli a podklady k výrobě zatím nejsou zveřejněné. Plán proto používá základnu M5GO Bottom2, která má baterii a porty Grove.",
    "sources": [
     {
      "label": "Stack-chan schematics",
@@ -307,28 +256,50 @@
    ]
   },
   {
+   "id": "wiring",
+   "level": "verify",
+   "title": "Servo wiring and pins",
+   "title_cs": "Zapojení serv a piny",
+   "text": "The guide uses M5Stack's Grove-to-servo adapters; we replace them with Grove cables with pins, because the kit with the adapters was not in stock. Pan servo to port A (signal GPIO 33), tilt servo to port C (GPIO 13): black to brown, red to red, yellow to orange, leave white free and insulated. Set pins 33 and 13 in the firmware as the guide shows.",
+   "text_cs": "Návod používá adaptéry M5Stack z Grove na servo; nahrazujeme je kabely Grove s kolíky, protože sada s adaptéry nebyla skladem. Servo otáčení do portu A (signál GPIO 33), servo náklonu do portu C (GPIO 13): černý na hnědý, červený na červený, žlutý na oranžový, bílý nechte volný a zaizolovaný. Ve firmwaru nastavte piny 33 a 13 podle návodu.",
+   "sources": [
+    {
+     "label": "Stack-chan with SG90 and Core2",
+     "url": "https://github.com/ToolKnox/hawkridge-stack-chan-sg90-m5stack-core2-robot",
+     "checked": "2026-12-27"
+    }
+   ]
+  },
+  {
    "id": "screws",
    "level": "info",
-   "title": "Two screw sizes are not in the screw set",
-   "title_cs": "Dvě velikosti šroubů v sadě nejsou",
-   "text": "The set covers the 4× M2 × 4. The 2× M2 × 8 (feet and shell) and the optional 2× M3 × 15 come from a hardware store.",
-   "text_cs": "Sada pokryje 4× M2 × 4. Šrouby 2× M2 × 8 (nohy a skořepina) a volitelné 2× M3 × 15 kupte v železářství."
+   "title": "Screws",
+   "title_cs": "Šrouby",
+   "text": "The case needs 8× M2 × 5, which the set has. The guide holds the base with 2× M3 × 18 and 2× M3 × 15; the M5GO Bottom2 comes with M3 × 18 and M3 × 16.",
+   "text_cs": "Pouzdro potřebuje 8× M2 × 5, ty v sadě jsou. Návod drží základnu šrouby 2× M3 × 18 a 2× M3 × 15; v balení M5GO Bottom2 jsou M3 × 18 a M3 × 16.",
+   "sources": [
+    {
+     "label": "Stack-chan with SG90 and Core2",
+     "url": "https://github.com/ToolKnox/hawkridge-stack-chan-sg90-m5stack-core2-robot",
+     "checked": "2026-12-27"
+    }
+   ]
   }
  ],
  "components": [
-  {
-   "id": "stackchan.m5",
-   "part": "m5stack-core-basic",
-   "group": "Electronics",
-   "role": "Brain, face display and speaker",
-   "role_cs": "Řízení, displej s tváří a reproduktor"
-  },
   {
    "id": "stackchan.m5_core2",
    "part": "m5stack-core2",
    "group": "Electronics",
    "role": "Brain with touch screen and microphone",
    "role_cs": "Řízení s dotykovým displejem a mikrofonem"
+  },
+  {
+   "id": "stackchan.base",
+   "part": "m5go-bottom2",
+   "group": "Electronics",
+   "role": "Battery and servo ports under the Core2",
+   "role_cs": "Baterie a porty pro serva pod Core2"
   },
   {
    "id": "stackchan.servo",
@@ -338,25 +309,18 @@
    "role_cs": "Natáčení a kývání hlavy"
   },
   {
-   "id": "stackchan.board",
-   "part": "stackchan-servo-board",
+   "id": "stackchan.cable",
+   "part": "grove-male-jumper-5",
    "group": "Electronics",
-   "role": "Servo power and signals from the M5Stack bus",
-   "role_cs": "Napájení a signály serv ze sběrnice M5Stack"
-  },
-  {
-   "id": "stackchan.batt",
-   "part": "lipo-1s-400mah",
-   "group": "Power",
-   "role": "Battery in the backpack",
-   "role_cs": "Baterie v batohu"
+   "role": "Two used: one per servo",
+   "role_cs": "Dva použité: jeden na servo"
   },
   {
    "id": "stackchan.screws",
    "part": "screw-set-m2-m3-350",
    "group": "Mechanics",
-   "role": "Board and case screws",
-   "role_cs": "Šrouby desky a pouzdra"
+   "role": "Case screws",
+   "role_cs": "Šrouby pouzdra"
   }
  ],
  "page": {

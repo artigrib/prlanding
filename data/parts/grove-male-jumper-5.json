@@ -1,0 +1,29 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "grove-male-jumper-5",
+ "name": "Grove cable to 2.54 mm male pins, 20 cm, 5 pcs",
+ "name_cs": "Kabel Grove na kolíky 2,54 mm, 20 cm, 5 ks",
+ "specs": {},
+ "sources": [
+  {
+   "id": "botland_cz",
+   "supplier": "botland_cz",
+   "label": "Botland CZ",
+   "url": "https://botland.cz/grove-propojovaci-kabely/4402-grove-sada-5-vodicu-4kolikovy-2mm-zastrcky-254mm-20cm-5904422352035.html",
+   "price": 54,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (from an incoming delivery)",
+   "eta_days": [
+    2,
+    6
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-27",
+   "status": "verified",
+   "recommend": true,
+   "note": "Take the version with pins (zástrčky), not sockets: the pins go into the servo plug.",
+   "note_cs": "Vezměte verzi se zástrčkami (kolíky), ne se zásuvkami: kolíky patří do konektoru serva."
+  }
+ ]
+}
