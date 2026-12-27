@@ -255,6 +255,12 @@
    "required": true
   },
   {
+   "id": "saw",
+   "name": "Hacksaw and file: cut the Ø6 mm rod to 2 × 125 mm",
+   "name_cs": "Pilka na kov a pilník: tyč Ø6 mm na 2 × 125 mm",
+   "required": true
+  },
+  {
    "id": "pc",
    "name": "Computer with USB and Python for LeRobot",
    "name_cs": "Počítač s USB a Pythonem pro LeRobot",
@@ -282,15 +288,14 @@
  ],
  "build_time": {
   "status": "estimate",
-  "note": "Stage estimates for a first build, not measurements. We have no guide of our own: stages follow the project's booklet v0.9.",
+  "note": "Stage estimates for a first build, not measurements; we follow the authors' booklet v0.11.",
   "guide": {
-   "cs": "https://github.com/roboninecom/SO-ARM-102",
-   "en": "https://github.com/roboninecom/SO-ARM-102"
+   "cs": "navody/so102-sestaveni/",
+   "en": "en/guides/so102-assembly/"
   },
-  "guide_label": "SO-ARM 102 (Robonine, GitHub)",
   "printer_h_per_unit": 26,
-  "printer_status": "unverified",
-  "printer_note": "≈ 52 h per pair from our catalogue card.",
+  "printer_status": "verified",
+  "printer_note": "Slicer times of the authors' projects: 15.5 h + 14 h (follower) + 23 h (leader) = 52.5 h per pair (docs/printing.md, read 2026-12-27).",
   "stages": [
    {
     "id": "e0",
@@ -347,33 +352,21 @@
    "name": "Servos (keep 12 V and 7.4 V parcels apart)",
    "name_cs": "Serva (balíky 12 V a 7,4 V držte zvlášť)",
    "needed_for_wizard": true,
-   "link": {
-    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#servos",
-    "label": "servo table",
-    "label_cs": "tabulka serv"
-   }
+   "guide_stage": "e0"
   },
   {
    "id": "electronics",
    "name": "Bus servo adapters, power supplies, USB cables",
    "name_cs": "Adaptéry sběrnice serv, zdroje, kabely USB",
    "needed_for_wizard": true,
-   "link": {
-    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#electronics",
-    "label": "electronics",
-    "label_cs": "elektronika"
-   }
+   "guide_stage": "e0"
   },
   {
    "id": "mech",
    "name": "Bearings, rods, screws, clamps",
    "name_cs": "Ložiska, tyče, šrouby, svěrky",
    "needed_for_wizard": false,
-   "link": {
-    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#mechanical-parts",
-    "label": "mechanical parts",
-    "label_cs": "mechanické díly"
-   }
+   "guide_stage": "e2"
   }
  ],
  "notes": [
@@ -498,8 +491,8 @@
    "id": "so102.screws",
    "part": "screw-assortment-m2-m3-m4",
    "group": "Mechanics",
-   "role": "Screws and nuts M2/M3 (exact list in the project BOM)",
-   "role_cs": "Šrouby a matice M2/M3 (přesný seznam v BOM projektu)"
+   "role": "Countersunk M3×10 (64) and M3×16 (36), socket head M2×6 (28) and M2×8 (12), set screw M3×4 (4), nuts M2 (12) and M3 (36). Check that the assortment has countersunk ones",
+   "role_cs": "Zápustné M3×10 (64×) a M3×16 (36×), válcové M2×6 (28×) a M2×8 (12×), stavěcí M3×4 (4×), matice M2 (12×) a M3 (36×). Ověřte, že sortiment zápustné šrouby má"
   },
   {
    "id": "so102.clamps",
@@ -508,5 +501,147 @@
    "role": "Two per arm, base to table",
    "role_cs": "Dvě na ruku, základna ke stolu"
   }
- ]
+ ],
+ "page": {
+  "name": "SO-ARM 102",
+  "compact": true,
+  "cs": {
+   "form": [
+    {
+     "legend": "Co stavíte",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "pair",
+       "label": "Pár: leader + follower",
+       "short": "Pár rukou",
+       "small": "Leaderem hýbete rukou a follower pohyb opakuje. Podle toho postupuje návod."
+      },
+      {
+       "value": "follower",
+       "label": "Jen follower",
+       "small": "Pokud už máte leader SO-101. V LeRobotu funguje i s followerem SO-ARM 102."
+      }
+     ]
+    },
+    {
+     "legend": "Tištěné díly",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "Vytisknu si sám"
+      },
+      {
+       "value": "service",
+       "label": "Tiskový servis"
+      }
+     ]
+    }
+   ],
+   "check_short": "V seznamu nejsou dva kabely serva dlouhé aspoň 22 cm (5264, 3 piny). Pro pár je objednejte zvlášť. U šroubů ověřte, že M3×10 a M3×16 mají zápustnou hlavu."
+  },
+  "en": {
+   "form": [
+    {
+     "legend": "What you are building",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "pair",
+       "label": "Pair: leader + follower",
+       "short": "Pair of arms",
+       "small": "You move the leader by hand and the follower copies it. This is what the guide follows."
+      },
+      {
+       "value": "follower",
+       "label": "Follower only",
+       "small": "If you already have an SO-101 leader. In LeRobot it also works with the SO-ARM 102 follower."
+      }
+     ]
+    },
+    {
+     "legend": "Printed parts",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "I’ll print them"
+      },
+      {
+       "value": "service",
+       "label": "Print service"
+      }
+     ]
+    }
+   ],
+   "check_short": "The list doesn’t include two servo cables at least 22 cm long (5264, 3 pins). For a pair, order them separately. Check that your M3×10 and M3×16 screws are countersunk."
+  },
+  "short": {
+   "so102.servo.sts3250": {
+    "cs": "Servo STS3250, 12 V",
+    "en": "STS3250 servo, 12 V"
+   },
+   "so102.servo.sts3235": {
+    "cs": "Servo STS3235, 12 V",
+    "en": "STS3235 servo, 12 V"
+   },
+   "so102.servo.sts3215_12v": {
+    "cs": "Servo STS3215-C018, 12 V",
+    "en": "STS3215-C018 servo, 12 V"
+   },
+   "so102.servo.leader": {
+    "cs": "Servo STS3215-C044, 7,4 V",
+    "en": "STS3215-C044 servo, 7.4 V"
+   },
+   "so102.bus_board": {
+    "cs": "Řídicí deska serv",
+    "en": "Servo driver board"
+   },
+   "so102.psu_12v": {
+    "cs": "Zdroj 12 V, aspoň 5 A",
+    "en": "12 V power supply, at least 5 A"
+   },
+   "so102.psu_5v": {
+    "cs": "Zdroj 5 V, aspoň 4 A",
+    "en": "5 V power supply, at least 4 A"
+   },
+   "so102.usb_c": {
+    "cs": "Datový kabel USB-C, 1 m",
+    "en": "USB-C data cable, 1 m"
+   },
+   "so102.camera": {
+    "cs": "Kamera USB, OV2735",
+    "en": "USB camera, OV2735"
+   },
+   "so102.bearing": {
+    "cs": "Ložisko 6812, 60 × 78 × 10 mm",
+    "en": "6812 bearing, 60 × 78 × 10 mm"
+   },
+   "so102.gripper_bearing": {
+    "cs": "Přírubové ložisko MF106ZZ",
+    "en": "MF106ZZ flanged bearing"
+   },
+   "so102.gripper_rod": {
+    "cs": "Nerezová tyč Ø6 mm, 1 m",
+    "en": "Stainless steel rod Ø6 mm, 1 m"
+   },
+   "so102.oring": {
+    "cs": "O-kroužek 8 × 2 mm",
+    "en": "O-ring 8 × 2 mm"
+   },
+   "so102.screws": {
+    "cs": "Šrouby a matice M2 a M3",
+    "en": "M2 and M3 screws and nuts"
+   },
+   "so102.clamps": {
+    "cs": "Svěrka ke stolu",
+    "en": "Table clamp"
+   },
+   "so102.printed": {
+    "cs": "Tištěné díly",
+    "en": "Printed parts"
+   }
+  }
+ }
 }

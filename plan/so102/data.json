@@ -422,6 +422,12 @@
    "required": true
   },
   {
+   "id": "saw",
+   "name": "Hacksaw and file: cut the Ø6 mm rod to 2 × 125 mm",
+   "name_cs": "Pilka na kov a pilník: tyč Ø6 mm na 2 × 125 mm",
+   "required": true
+  },
+  {
    "id": "pc",
    "name": "Computer with USB and Python for LeRobot",
    "name_cs": "Počítač s USB a Pythonem pro LeRobot",
@@ -449,15 +455,14 @@
  ],
  "build_time": {
   "status": "estimate",
-  "note": "Stage estimates for a first build, not measurements. We have no guide of our own: stages follow the project's booklet v0.9.",
+  "note": "Stage estimates for a first build, not measurements; we follow the authors' booklet v0.11.",
   "guide": {
-   "cs": "https://github.com/roboninecom/SO-ARM-102",
-   "en": "https://github.com/roboninecom/SO-ARM-102"
+   "cs": "navody/so102-sestaveni/",
+   "en": "en/guides/so102-assembly/"
   },
-  "guide_label": "SO-ARM 102 (Robonine, GitHub)",
   "printer_h_per_unit": 26,
-  "printer_status": "unverified",
-  "printer_note": "≈ 52 h per pair from our catalogue card.",
+  "printer_status": "verified",
+  "printer_note": "Slicer times of the authors' projects: 15.5 h + 14 h (follower) + 23 h (leader) = 52.5 h per pair (docs/printing.md, read 2026-12-27).",
   "stages": [
    {
     "id": "e0",
@@ -514,33 +519,21 @@
    "name": "Servos (keep 12 V and 7.4 V parcels apart)",
    "name_cs": "Serva (balíky 12 V a 7,4 V držte zvlášť)",
    "needed_for_wizard": true,
-   "link": {
-    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#servos",
-    "label": "servo table",
-    "label_cs": "tabulka serv"
-   }
+   "guide_stage": "e0"
   },
   {
    "id": "electronics",
    "name": "Bus servo adapters, power supplies, USB cables",
    "name_cs": "Adaptéry sběrnice serv, zdroje, kabely USB",
    "needed_for_wizard": true,
-   "link": {
-    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#electronics",
-    "label": "electronics",
-    "label_cs": "elektronika"
-   }
+   "guide_stage": "e0"
   },
   {
    "id": "mech",
    "name": "Bearings, rods, screws, clamps",
    "name_cs": "Ložiska, tyče, šrouby, svěrky",
    "needed_for_wizard": false,
-   "link": {
-    "url": "https://github.com/roboninecom/SO-ARM-102/blob/main/docs/bom.md#mechanical-parts",
-    "label": "mechanical parts",
-    "label_cs": "mechanické díly"
-   }
+   "guide_stage": "e2"
   }
  ],
  "notes": [
@@ -1404,8 +1397,8 @@
     }
    ],
    "group": "Mechanics",
-   "role": "Screws and nuts M2/M3 (exact list in the project BOM)",
-   "role_cs": "Šrouby a matice M2/M3 (přesný seznam v BOM projektu)",
+   "role": "Countersunk M3×10 (64) and M3×16 (36), socket head M2×6 (28) and M2×8 (12), set screw M3×4 (4), nuts M2 (12) and M3 (36). Check that the assortment has countersunk ones",
+   "role_cs": "Zápustné M3×10 (64×) a M3×16 (36×), válcové M2×6 (28×) a M2×8 (12×), stavěcí M3×4 (4×), matice M2 (12×) a M3 (36×). Ověřte, že sortiment zápustné šrouby má",
    "part": "screw-assortment-m2-m3-m4"
   },
   {
