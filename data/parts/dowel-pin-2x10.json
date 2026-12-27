@@ -1,0 +1,27 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "dowel-pin-2x10",
+ "name": "Dowel pin Ø2 × 10 mm, hardened (DIN 6325 m6)",
+ "name_cs": "Válcový kolík Ø2 × 10 mm, kalený (DIN 6325 m6)",
+ "specs": {},
+ "sources": [
+  {
+   "id": "prumex",
+   "supplier": "prumex",
+   "label": "Prumex",
+   "url": "https://www.prumex.cz/kolik-valcovy-kaleny-din-6325-2x10-m6/",
+   "price": 1.4,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (6,191 pcs)",
+   "eta_days": [
+    3,
+    9
+   ],
+   "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
+   "checked": "2026-12-27",
+   "status": "verified",
+   "recommend": true
+  }
+ ]
+}
