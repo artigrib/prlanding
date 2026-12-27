@@ -54,7 +54,7 @@ await check('sim opened from the Czech home stays Czech', '/', async p => {
 
 // the header belongs to the whole catalogue: its button is the next step for the robot of the page, the menu marks the section
 for (const [path, pill, cur] of [['/', '/kviz.html', ''], ['/sada/koch/', '/plan/koch/', 'roboti'], ['/plan/koch/', '/navody/koch-sestaveni/', 'roboti'], ['/navody/koch-sestaveni/', '/plan/koch/', 'navody'], ['/plan/thor/', '/sim/robot/', 'roboti'], ['/plan/so101/', '/navody/so101-sestaveni/', 'roboti'],
-  ['/navody/so101-sestaveni/', '/plan/so101/', 'navody'], ['/plan/otto/', '/navody/otto-sestaveni/', 'roboti'], ['/navody/otto-sestaveni/', '/plan/otto/', 'navody'], ['/plan/openflexure/', '/navody/openflexure-sestaveni/', 'roboti'], ['/navody/openflexure-sestaveni/', '/plan/openflexure/', 'navody'], ['/katalog/', '/kviz.html', 'roboti'], ['/katalog/?typ=sim', '/kviz.html', 'sim'], ['/en/kit/koch/', '/en/plan/koch/', 'roboti']])
+  ['/navody/so101-sestaveni/', '/plan/so101/', 'navody'], ['/plan/otto/', '/navody/otto-sestaveni/', 'roboti'], ['/navody/otto-sestaveni/', '/plan/otto/', 'navody'], ['/plan/openflexure/', '/navody/openflexure-sestaveni/', 'roboti'], ['/navody/openflexure-sestaveni/', '/plan/openflexure/', 'navody'], ['/plan/poseidon/', '/navody/poseidon-sestaveni/', 'roboti'], ['/navody/poseidon-sestaveni/', '/plan/poseidon/', 'navody'], ['/katalog/', '/kviz.html', 'roboti'], ['/katalog/?typ=sim', '/kviz.html', 'sim'], ['/en/kit/koch/', '/en/plan/koch/', 'roboti']])
   await check('header ' + path, path, async p => {
     const to = await p.locator('.site-h a.pill').evaluate(a => new URL(a.href).pathname);
     if (to !== pill) throw new Error('header button ' + to);
@@ -245,7 +245,7 @@ await check('plan exomy: compact list with the safety note', '/plan/exomy/', asy
   if (await p.locator('.pc-line').count() !== 13 || await p.locator('.pc-step[href*="exomy-sestaveni/#"]').count() !== 13) throw new Error('parts with their step');
   if (!/LiPo/.test(await p.locator('.pc-top #plan-safety').innerText())) throw new Error('safety note');
 });
-for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) for (const path of ['/navody/openflexure-sestaveni/', '/navody/so101-sestaveni/', '/navody/otto-sestaveni/', '/navody/exomy-sestaveni/', '/navody/svrn-sestaveni/', '/navody/koch-sestaveni/', '/plan/openflexure/', '/plan/otto/', '/plan/exomy/', '/plan/svrn/', '/plan/koch/'])
+for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) for (const path of ['/navody/openflexure-sestaveni/', '/navody/so101-sestaveni/', '/navody/otto-sestaveni/', '/navody/exomy-sestaveni/', '/navody/svrn-sestaveni/', '/navody/poseidon-sestaveni/', '/navody/koch-sestaveni/', '/plan/openflexure/', '/plan/poseidon/', '/plan/otto/', '/plan/exomy/', '/plan/svrn/', '/plan/koch/'])
   await check(`${path} axe ${vp.width}px`, path, async p => {
     await p.setViewportSize(vp);
     if (path.startsWith('/plan')) await p.waitForSelector('#plan[data-ready="1"]');
@@ -270,6 +270,13 @@ await check('plan koch: compact list', '/plan/koch/', async p => {
   if (await p.locator('.pc-line').count() !== 15 || await p.locator('.pc-step[href*="koch-sestaveni/#"]').count() !== 15) throw new Error('parts with their step');
   await p.locator('input[value=leader]').check();
   if (await p.locator('.pc-line').count() !== 7) throw new Error('leader only');
+});
+await check('plan poseidon: compact list, safety visible', '/plan/poseidon/', async p => {
+  await p.waitForSelector('#plan[data-ready="1"]');
+  if (await p.locator('.pc-line').count() !== 13 || await p.locator('.pc-step[href*="poseidon-sestaveni/#"]').count() !== 13) throw new Error('parts with their step');
+  if (!(await p.locator('#plan-safety li').first().isVisible())) throw new Error('safety note hidden');
+  await p.locator('input[value=three]').check();
+  if (!/10× /.test(await p.locator('.pc-line', { hasText: 'Propojka' }).innerText())) throw new Error('three pumps: jumpers');
 });
 await check('plan so101: totals, variant guard, checker, local state', '/plan/so101/', async p => {
   const offsite = [];

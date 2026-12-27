@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<!-- Starting the control app from a terminal. Schematic, drawn by printedrobotics.cz, see NOTICE.txt. -->
+<rect width="1200" height="900" fill="#EEEEEB"/>
+<rect x="170" y="200" width="860" height="480" rx="18" fill="#1C1C1A" stroke="#2A2A28" stroke-width="4"/>
+<circle cx="210" cy="236" r="10" fill="#E8461E"/>
+<circle cx="242" cy="236" r="10" fill="#ADADA7"/>
+<circle cx="274" cy="236" r="10" fill="#ADADA7"/>
+<text x="220" y="330" fill="#FFFFFF" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="38"><tspan fill="#E8461E">$ </tspan>git clone …/poseidon</text>
+<text x="220" y="410" fill="#FFFFFF" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="38"><tspan fill="#E8461E">$ </tspan>cd poseidon/SOFTWARE</text>
+<text x="220" y="490" fill="#FFFFFF" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="38"><tspan fill="#E8461E">$ </tspan>python3 poseidon_main.py</text>
+<rect x="220" y="550" width="24" height="44" rx="2" fill="#E8461E"/>
+</svg>

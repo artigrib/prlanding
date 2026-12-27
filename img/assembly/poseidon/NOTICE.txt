@@ -1,0 +1,14 @@
+Poseidon assembly step images (img/assembly/poseidon/) — printedrobotics.cz
+================================================================================
+
+Rendered by printedrobotics.cz with tools/render-kit/poseidon-steps.mjs (three.js, headless Chromium).
+None of the poseidon project's own renders, photos or videos are used.
+
+Printed parts: HARDWARE/pump/stl/*.stl (Pump Base v51, Pump Carriage Sled v51, Pump Cover Slide v51, Pump Syringe Brace v51)
+          https://github.com/pachterlab/poseidon @ 5a139fed350bbf5d775ffa9650f465e557b6ccb0
+Licence:  BSD-2-Clause, Copyright (c) 2018, Pachter Lab. All rights reserved.
+          Full licence text with the conditions and the disclaimer: models/NOTICE.txt (poseidon.glb), sim/models/poseidon/LICENSE
+
+Changes / additions by printedrobotics.cz (2026-12-27): colours, camera, exploded positions, numbered labels.
+The motor, coupler, rods, bearings, screws, nuts and syringe are simple shapes we drew from nominal sizes.
+The .svg files are our own diagrams, not made from the model.
