@@ -78,7 +78,7 @@
       "model": true,
       "components": true,
       "plan": true,
-      "guide": false,
+      "guide": true,
       "sim": "S3"
     },
     "so102": {
@@ -134,7 +134,7 @@
       "model": true,
       "components": true,
       "plan": true,
-      "guide": false,
+      "guide": true,
       "sim": "arena"
     },
     "vert150": {
@@ -190,7 +190,7 @@
       "model": true,
       "components": true,
       "plan": true,
-      "guide": false,
+      "guide": true,
       "sim": "S3"
     },
     "rc128": {
@@ -222,7 +222,7 @@
       "model": true,
       "components": true,
       "plan": true,
-      "guide": false,
+      "guide": true,
       "sim": "S3"
     }
   }

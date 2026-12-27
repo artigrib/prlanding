@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><title>Poseidon assembly steps</title>
+<style>html,body{margin:0;background:#EEEEEB}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js","three/addons/":"../../vendor/three/addons/"}}</script>
+</head><body>
+<script type="module">
+// Assembly-step illustrations of the Poseidon syringe pump, driven by tools/render-kit/poseidon-steps.mjs.
+// Printed parts: the authors' STL files (BSD-2-Clause), already in assembly coordinates (mm, y up, x along the pump).
+// Bought parts are simple shapes drawn here from their nominal sizes; the syringe is a generic 10 ml one.
+//   await setup({ part: [x, y, z, …] })  -> part names
+//   await renderStep(spec)               -> { '1200.webp': dataURL, '1200.jpg': …, '600.webp': …, '600.jpg': … }
+// spec: { base, add, glass: [parts], car: carriage position (mm from the CAD position), move: { part: [x, y, z] },
+//         az, el, zoom, frame: [parts to frame], labels: [[number, part, [dx, dy] px]] }
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const W = 1200, H = 900, SS = 2, BG = '#EEEEEB', ACC = '#E8461E', GREY = '#A3A39C', INK = '#0E0E0E';
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.setPixelRatio(1); renderer.setSize(W * SS, H * SS, false);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(BG);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.7;
+const key = new THREE.DirectionalLight(0xffffff, 1.25);
+scene.add(key, key.target, new THREE.HemisphereLight(0xffffff, 0xd8d8d2, 0.35));
+const camera = new THREE.PerspectiveCamera(22, W / H, 1, 10000);
+const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.65, side: THREE.DoubleSide, ...o });
+const M = {
+  grey: mat(GREY), steel: mat('#7C7C78', { roughness: 0.45 }), acc: mat(ACC, { roughness: 0.5 }),
+  glass: mat(GREY, { transparent: true, opacity: 0.16, depthWrite: false }),
+  edge: new THREE.LineBasicMaterial({ color: 0x2a2a28, transparent: true, opacity: 0.5 }),
+  edgeGlass: new THREE.LineBasicMaterial({ color: 0x2a2a28, transparent: true, opacity: 0.16 })
+};
+const parts = {};   // name -> { group, bought, sled }
+
+// ---- shapes; every one is built along +x and then placed ----
+const cyl = (r, x0, x1, n = 48) => new THREE.CylinderGeometry(r, r, x1 - x0, n).rotateZ(-Math.PI / 2).translate((x0 + x1) / 2, 0, 0).toNonIndexed();
+const lathe = (pts, n = 48) => new THREE.LatheGeometry(pts.map(([x, r]) => new THREE.Vector2(r, x)), n).rotateZ(-Math.PI / 2).toNonIndexed();
+const hex = (af, x0, x1, hole) => {
+  const s = new THREE.Shape(), R = af / Math.sqrt(3);
+  for (let i = 0; i < 6; i++) s[i ? 'lineTo' : 'moveTo'](R * Math.sin(i * Math.PI / 3), R * Math.cos(i * Math.PI / 3));
+  const h = new THREE.Path(); h.absarc(0, 0, hole, 0, 2 * Math.PI); s.holes.push(h);
+  return new THREE.ExtrudeGeometry(s, { depth: x1 - x0, bevelEnabled: false, curveSegments: 24 }).rotateY(Math.PI / 2).translate(x0, 0, 0);
+};
+const thread = (d, pitch, x0, x1) => {
+  const p = [[x0, 0]]; for (let x = x0; x < x1 - pitch / 2; x += pitch) p.push([x, d / 2 - 0.6 * pitch], [x + pitch / 2, d / 2]);
+  p.push([x1, 0]); return lathe(p, 32);
+};
+const join = (...g) => mergeGeometries(g.map((x) => { const b = x.index ? x.toNonIndexed() : x; for (const a of Object.keys(b.attributes)) if (a !== 'position') b.deleteAttribute(a); return b; }));
+const capScrew = (d, len, headD, headH) => join(lathe([[-headH, 0], [-headH + 1.6, 0], [-headH + 1.6, headD * 0.24], [-headH, headD * 0.24], [-headH, headD / 2], [0, headD / 2], [0, d / 2]], 32), thread(d, 0.5, 0, len));
+
+function add(name, geo, { bought = true, sled = false, angle = 32 } = {}) {
+  const g = geo.index ? geo.toNonIndexed() : geo; g.computeVertexNormals();
+  const group = new THREE.Group();
+  group.add(new THREE.Mesh(g, M.grey), new THREE.LineSegments(new THREE.EdgesGeometry(g, angle), M.edge));
+  scene.add(group); parts[name] = { group, bought, sled };
+}
+
+window.setup = async (tris) => {
+  for (const [name, v] of Object.entries(tris)) {
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v), 3));
+    if (name === 'cover') g.translate(-74, 0, 0);   // from its place in the file into the pocket of the carriage
+    add(name, g, { bought: false, sled: name === 'carriage' || name === 'cover' });
+  }
+  const Y = 28.15, at = (g, x, y, z) => g.translate(x, y, z);
+  // NEMA 17, 42 x 42 x 40 mm, shaft 5 x 20 mm
+  const s = new THREE.Shape(), a = 21, c = 4; [[-a, -a + c], [-a, a - c], [-a + c, a], [a - c, a], [a, a - c], [a, -a + c], [a - c, -a], [-a + c, -a]].forEach(([x, y], i) => s[i ? 'lineTo' : 'moveTo'](x, y));
+  const body = (x0, x1) => new THREE.ExtrudeGeometry(s, { depth: x1 - x0, bevelEnabled: false }).rotateY(Math.PI / 2).translate(x0, 0, 0);
+  add('motor', at(join(body(-40, -31), body(-30.6, -9.4), body(-9, 0), cyl(11, 0, 2), cyl(2.5, 0, 20)), -123.5, Y, 0));
+  add('coupler', at(lathe([[0, 2.5], [0, 9.5], [8, 9.5], [8, 8.4], [9, 8.4], [9, 9.5], [12, 9.5], [12, 8.4], [13, 8.4], [13, 9.5], [16, 9.5], [16, 8.4], [17, 8.4], [17, 9.5], [25, 9.5], [25, 2.5], [0, 2.5]]), -115.5, Y, 0));
+  add('leadscrew', at(thread(5, 0.8, 0, 170), -102, Y, 0), { angle: 80 });
+  for (const [k, z] of [['l', -26.5], ['r', 26.5]]) {
+    add('rod_' + k, at(cyl(3, 0, 200), -118.5, 27, z));
+    add('bearing_' + k, at(lathe([[0, 3], [0, 6], [2, 6], [2, 5.6], [3, 5.6], [3, 6], [16, 6], [16, 5.6], [17, 5.6], [17, 6], [19, 6], [19, 3], [0, 3]]), -100.5, 27, z), { sled: true });
+    for (const [e, x] of [['m', -114.5], ['s', 78.5]]) {
+      add(`clamp_${e}${k}`, at(capScrew(3, 20, 5.5, 3).rotateZ(-Math.PI / 2), x, 50.2, z), { angle: 60 });
+      add(`clampnut_${e}${k}`, at(hex(5.5, 0, 2.4, 1.5).rotateX(Math.PI / 6).rotateZ(-Math.PI / 2), x, 40.2, z));
+    }
+  }
+  let i = 0; for (const y of [12.65, 43.65]) for (const z of [-15.5, 15.5]) add('motorscrew_' + ++i, at(capScrew(3, 20, 5.5, 3).rotateY(Math.PI), -108.5, y, z), { angle: 60 });
+  add('nut_sled', at(hex(8, 0, 4, 2.5), -93, Y, 0), { sled: true });
+  // syringe holder: the arm is tilted by 45 degrees; v = height above the V along the arm's normal
+  const R = 8.25, q = Math.SQRT1_2, axisY = 30 + R * Math.SQRT2, tilt = (g, v) => g.rotateX(Math.PI / 4).translate(104.5, axisY + v * q, v * q);
+  const brace = parts.brace.group.children.map((o) => o.geometry); for (const g of brace) { g.translate(-6.43, -5.7, -10.2); tilt(g, R); }
+  add('knob', tilt(join(lathe([[-3.6, 0], [-3.2, 3], [-1.5, 4.75], [0, 4.75], [0, 2.5]], 32), thread(5, 0.8, 0, 50)).rotateZ(-Math.PI / 2).translate(0, 50, 0), R + 2.8), { angle: 60 });
+  add('nut_arm', tilt(hex(8, 0, 4, 2.5).rotateZ(-Math.PI / 2).translate(0, 4, 0), 54.3 - 21.2 - R), {});
+  add('syringe', at(join(lathe([[0, 7.3], [0, 13], [1.6, 13], [1.6, R], [88, R], [90, 5], [90, 2], [100, 1.7], [100, 1], [90, 1], [88, 7.3], [1.6, 7.3], [0, 7.3]])), 83.7, axisY, 0));
+  add('plunger', at(join(cyl(7.2, 158, 164), new THREE.BoxGeometry(158, 11, 1.5).translate(79, 0, 0), new THREE.BoxGeometry(158, 1.5, 11).translate(79, 0, 0), cyl(9.5, 0, 1.6)), 0, axisY, 0), { sled: false });
+  return Object.keys(parts);
+};
+
+window.renderStep = async (s) => {
+  const shown = new Set([...(s.base || []), ...(s.add || []), ...(s.glass || [])]), box = new THREE.Box3();
+  for (const n of [...shown, ...Object.keys(s.move || {}), ...(s.labels || []).map((l) => l[1])]) if (!parts[n]) throw new Error('unknown part ' + n);
+  const car = s.car || 0, off = { plunger: -76.5 + car };
+  for (const [n, p] of Object.entries(parts)) {
+    p.group.visible = shown.has(n);
+    const mv = (s.move || {})[n] || [0, 0, 0];
+    p.group.position.set(mv[0] + (p.sled ? car : 0) + (off[n] || 0), mv[1], mv[2]); p.group.updateMatrixWorld(true);
+    if (!p.group.visible) continue;
+    const kind = (s.add || []).includes(n) ? 'acc' : (s.glass || []).includes(n) ? 'glass' : p.bought ? 'steel' : 'grey';
+    for (const c of p.group.children) c.material = c.isMesh ? M[kind] : kind === 'glass' ? M.edgeGlass : M.edge;
+    if (!s.frame || s.frame.includes(n)) box.expandByObject(p.group);
+  }
+  const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
+  const az = THREE.MathUtils.degToRad(s.az), el = THREE.MathUtils.degToRad(s.el), d = r / Math.sin(THREE.MathUtils.degToRad(11)) / (s.zoom || 1);
+  const dir = new THREE.Vector3(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
+  camera.position.copy(c).addScaledVector(dir, d); camera.lookAt(c);
+  camera.near = d / 50; camera.far = d * 5; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+  const side = new THREE.Vector3(dir.z, 0, -dir.x);
+  key.target.position.copy(c); key.position.copy(c).addScaledVector(dir, d * 0.6).addScaledVector(side, -d * 0.6).add(new THREE.Vector3(0, d * 0.7, 0));
+  key.target.updateMatrixWorld();
+  renderer.render(scene, camera);
+
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(renderer.domElement, 0, 0, W, H);
+  for (const [num, n, [dx, dy], pt] of s.labels || []) {
+    const p = pt ? new THREE.Vector3(...pt).add(parts[n].group.position) : new THREE.Box3().setFromObject(parts[n].group).getCenter(new THREE.Vector3());
+    p.project(camera);
+    const x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H, lx = x + dx, ly = y + dy;
+    g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.moveTo(lx, ly); g.lineTo(x, y); g.stroke();
+    g.fillStyle = INK; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill();
+    g.beginPath(); g.arc(lx, ly, 25, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.font = "600 28px 'Inter','Helvetica Neue',Arial,sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(num, lx, ly + 1);
+  }
+  const out = {};
+  for (const w of [1200, 600]) {
+    const k = document.createElement('canvas'); k.width = w; k.height = w * 3 / 4;
+    const q = k.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(cv, 0, 0, k.width, k.height);
+    out[w + '.webp'] = k.toDataURL('image/webp', 0.84); out[w + '.jpg'] = k.toDataURL('image/jpeg', 0.84);
+  }
+  return out;
+};
+window.ready = true;
+</script>
+</body></html>

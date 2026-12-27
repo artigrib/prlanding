@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<!-- The Setup tab of the control app, simplified; the labels are the app’s own. Schematic, drawn by printedrobotics.cz, see NOTICE.txt. -->
+<rect width="1200" height="900" fill="#EEEEEB"/>
+<rect x="110" y="110" width="980" height="680" rx="16" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4"/>
+<rect x="110" y="110" width="980" height="64" rx="16" fill="#2A2A28"/>
+<text x="600" y="153" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="30" >Poseidon Controller · Setup</text>
+<text x="170" y="247" fill="#0E0E0E" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="30">Select port</text>
+<rect x="520" y="205" width="330" height="60" rx="8" fill="#FFF3EE" stroke="#E8461E" stroke-width="3"/>
+<text x="685" y="247" fill="#0E0E0E" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="30" >COM3</text>
+<circle cx="920" cy="235" r="28" fill="#0E0E0E"/><text x="920" y="246" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="32">1</text>
+<text x="170" y="327" fill="#0E0E0E" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="30">Set Microstepping</text>
+<rect x="520" y="285" width="330" height="60" rx="8" fill="#FFF3EE" stroke="#E8461E" stroke-width="3"/>
+<text x="685" y="327" fill="#0E0E0E" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="30" >32</text>
+<circle cx="920" cy="315" r="28" fill="#0E0E0E"/><text x="920" y="326" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="32">2</text>
+<text x="170" y="407" fill="#0E0E0E" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="30">Syringe</text>
+<rect x="520" y="365" width="330" height="60" rx="8" fill="#FFF3EE" stroke="#E8461E" stroke-width="3"/>
+<text x="685" y="407" fill="#0E0E0E" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="30" >BD 10 mL</text>
+<circle cx="920" cy="395" r="28" fill="#0E0E0E"/><text x="920" y="406" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="32">3</text>
+<text x="170" y="487" fill="#0E0E0E" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="30">Units · Speed · Accel</text>
+<rect x="520" y="445" width="330" height="60" rx="8" fill="#FFF3EE" stroke="#E8461E" stroke-width="3"/>
+<text x="685" y="487" fill="#0E0E0E" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="30" >mm/s · 0.25 · 1</text>
+<circle cx="920" cy="475" r="28" fill="#0E0E0E"/><text x="920" y="486" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="32">4</text>
+<text x="170" y="567" fill="#0E0E0E" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="30">Jog Delta</text>
+<rect x="520" y="525" width="330" height="60" rx="8" fill="#FFF3EE" stroke="#E8461E" stroke-width="3"/>
+<text x="685" y="567" fill="#0E0E0E" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="30" >10.0</text>
+<circle cx="920" cy="555" r="28" fill="#0E0E0E"/><text x="920" y="566" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="32">5</text>
+<rect x="170" y="650" width="390" height="76" rx="12" fill="#E8461E"/>
+<text x="365" y="699" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="30" >Connect to Controller</text>
+<rect x="600" y="650" width="330" height="76" rx="12" fill="#E8461E"/>
+<text x="765" y="699" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="30" >Send all settings</text>
+<circle cx="1000" cy="688" r="28" fill="#0E0E0E"/><text x="1000" y="699" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="32">6</text>
+</svg>

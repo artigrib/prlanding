@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<!-- 12 V supply to the screw terminal of the CNC shield, plus to plus. Schematic, drawn by printedrobotics.cz, see NOTICE.txt. -->
+<rect width="1200" height="900" fill="#EEEEEB"/>
+<rect x="90" y="330" width="190" height="230" rx="20" fill="#4E4E4A" stroke="#2A2A28" stroke-width="4"/>
+<path d="M90 400 H50 M90 490 H50" fill="none" stroke="#2A2A28" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+<text x="185" y="460" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="40" >12 V</text>
+<path d="M280 445 H560" fill="none" stroke="#2A2A28" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M560 438 C640 438 640 370 730 370" fill="none" stroke="#E8461E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M560 452 C640 452 640 520 730 520" fill="none" stroke="#2A2A28" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="730" y="300" width="330" height="290" rx="14" fill="#2E3A33" stroke="#2A2A28" stroke-width="4"/>
+<rect x="760" y="325" width="90" height="95" rx="6" fill="#3D7FB5" stroke="#2A2A28" stroke-width="4"/>
+<rect x="760" y="470" width="90" height="95" rx="6" fill="#3D7FB5" stroke="#2A2A28" stroke-width="4"/>
+<circle cx="805" cy="372" r="24" fill="#E9E9E4" stroke="#2A2A28" stroke-width="4"/>
+<path d="M790 372 H820" fill="none" stroke="#2A2A28" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="805" cy="517" r="24" fill="#E9E9E4" stroke="#2A2A28" stroke-width="4"/>
+<path d="M790 517 H820" fill="none" stroke="#2A2A28" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="930" y="392" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="70" >+</text>
+<text x="930" y="537" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="70" >−</text>
+<circle cx="420" cy="340" r="28" fill="#0E0E0E"/><text x="420" y="351" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="32">1</text>
+<path d="M420 368 V430" fill="none" stroke="#0E0E0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="650" cy="290" r="28" fill="#0E0E0E"/><text x="650" y="301" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="32">2</text>
+<path d="M650 318 V392" fill="none" stroke="#0E0E0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="650" cy="610" r="28" fill="#0E0E0E"/><text x="650" y="621" fill="#FFFFFF" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" text-anchor="middle" font-size="32">3</text>
+<path d="M650 582 V500" fill="none" stroke="#0E0E0E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
