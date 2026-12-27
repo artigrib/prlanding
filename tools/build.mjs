@@ -17,6 +17,7 @@ import { generateData, OUT_CS, OUT_EN } from './catalogue.mjs';
 import { stepGuideSource, partSteps } from './guides/steps.mjs';
 import openflexureGuide from './guides/openflexure.mjs';
 import so101Guide from './guides/so101.mjs';
+import ottoGuide from './guides/otto.mjs';
 import { writePipeline, computeStatus } from './pipeline.mjs';
 
 // component data (purchase plans): fail the build on a source without URL/date/status. Every robot map
@@ -122,7 +123,7 @@ const clip = (t, n) => t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1))
 
 /* ---------- content pages (schools, guides): written per language in tools/content/<id>.<cs|en>.html ---------- */
 // robots with a one-step-per-screen guide: their buying plan links each part to the step that uses it
-const STEP_GUIDES = { so101: so101Guide, openflexure: openflexureGuide };
+const STEP_GUIDES = { so101: so101Guide, otto: ottoGuide, openflexure: openflexureGuide };
 // the guide's configuration: a pair of arms, printed yourself
 const SO101_TIME = (() => { const t = buildTime(SO101, 2, 'self'); return { total: t.work_hours, printer_h_per_unit: t.print_hours[0], stages: t.stages.map(s => ({ ...s, h: s.hours, printer: s.id === 'e1' })) }; })();
 const CONTENT = [
@@ -135,7 +136,8 @@ const CONTENT = [
   { id: 'assembly', cs: 'navody/so101-sestaveni/', en: 'en/guides/so101-assembly/', nav: 'navody', from: 'tools/guides/so101.mjs',
     gen: L => stepGuideSource(so101Guide, L, SO101_TIME, { plan: planPaths('so101')[L], guide: PLAN.so101.build_time.guide[L] }) },
   // public draft: from the authors' manual, not yet built by anyone; the page says so
-  { id: 'otto-assembly', cs: 'navody/otto-sestaveni/', en: 'en/guides/otto-assembly/', nav: 'navody' },
+  { id: 'otto-assembly', cs: 'navody/otto-sestaveni/', en: 'en/guides/otto-assembly/', nav: 'navody', from: 'tools/guides/otto.mjs',
+    gen: L => stepGuideSource(ottoGuide, L, { ...PLAN.otto.build_time, total: buildTime(PLAN.otto, 1, 'self').work_hours }, { plan: planPaths('otto')[L], guide: PLAN.otto.build_time.guide[L] }) },
   { id: 'sil', cs: 'navody/so101-lerobot-simulace/', en: 'en/guides/so101-lerobot-simulation/', nav: 'navody' },
   { id: 'sil-kamery', cs: 'navody/so101-lerobot-kamery/', en: 'en/guides/so101-lerobot-cameras/', nav: 'navody' },
   { id: 'checklist', cs: 'navody/so101-sestaveni/kontrolni-seznam/', en: 'en/guides/so101-assembly/checklist/', nav: 'navody' },

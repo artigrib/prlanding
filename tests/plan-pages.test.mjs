@@ -98,5 +98,8 @@ test('compact layout: every element plan.js fills is there, parts are named and 
       assert.ok(ids.has(c.steps[id][0]), `${L}: step of ${id}`);
     }
   }
-  assert.throws(() => planPageSource(loadRobot('svrn', ROOT), { compact: true }, 'cs'), /no place yet/);
+  // safety notes stay in sight, above the folded parts
+  const svrn = planPageSource(loadRobot('svrn', ROOT), { compact: true }, 'cs');
+  assert.ok(svrn.indexOf('id="plan-safety"') > 0 && svrn.indexOf('id="plan-safety"') < svrn.indexOf('<details'));
+  assert.doesNotMatch(readPage(planPaths('openflexure').cs), /plan-safety/);
 });

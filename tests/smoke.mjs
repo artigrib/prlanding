@@ -212,7 +212,20 @@ await check('guide so101: old links open the right step', '/navody/so101-sestave
   await p.goto(`${BASE}/navody/so101-sestaveni/#zdroje`);
   if (!(await p.locator('#sources').evaluate(d => d.open))) throw new Error('#zdroje does not open the sources');
 });
-for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) for (const path of ['/navody/openflexure-sestaveni/', '/navody/so101-sestaveni/', '/plan/openflexure/'])
+await check('guide otto: old links open the right step', '/navody/otto-sestaveni/', async p => {
+  for (const [hash, id] of [['e3', 'eyes'], ['dily', 'prepare'], ['zapojeni', 'wire-servos'], ['pin-10', 'buzzer-pin']]) {
+    await p.goto(`${BASE}/navody/otto-sestaveni/#${hash}`);
+    const at = await p.locator('.gs-step:visible').evaluateAll(els => els.map(e => e.id).join());
+    if (at !== id) throw new Error(`#${hash} opens ${at}`);
+  }
+  if (await p.goto(`${BASE}/navody/otto-sestaveni/#zapojeni`), !(await p.locator('#wiring').evaluate(d => d.open))) throw new Error('#zapojeni does not open the wiring table');
+});
+await check('plan otto: compact list with the safety note', '/plan/otto/', async p => {
+  await p.waitForSelector('#plan[data-ready="1"]');
+  if (await p.locator('.pc-line').count() !== 8 || await p.locator('.pc-step[href*="otto-sestaveni/#"]').count() !== 8) throw new Error('parts with their step');
+  if (!/dospělého/.test(await p.locator('.pc-top #plan-safety').innerText())) throw new Error('safety note');
+});
+for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) for (const path of ['/navody/openflexure-sestaveni/', '/navody/so101-sestaveni/', '/navody/otto-sestaveni/', '/plan/openflexure/', '/plan/otto/'])
   await check(`${path} axe ${vp.width}px`, path, async p => {
     await p.setViewportSize(vp);
     if (path.startsWith('/plan')) await p.waitForSelector('#plan[data-ready="1"]');

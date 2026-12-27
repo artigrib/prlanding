@@ -121,7 +121,6 @@ const checker = (t) => `<div class="plan-check no-print">
 /** Body of the short layout (page.compact). Same ids as the long one, so plan.js fills both. */
 function compactBody({ data, page, L, t, v, h, groups, next, disclaimers }) {
   const id = data.meta.robot, en = L === 'en';
-  if ((data.safety || []).length) throw new Error(`${id}: page.compact has no place yet for safety notes`);
   const arms = !!(data.variants && data.variants.arms), checks = arms || Object.keys((data.variants && data.variants.checks) || {}).length > 0;
   const kits = (data.kits || []).length > 0;
   const why = groups.filter((g) => g.choices.some((c) => c.small));
@@ -138,7 +137,7 @@ function compactBody({ data, page, L, t, v, h, groups, next, disclaimers }) {
 <div class="plan-sum" id="plan-sum" aria-live="polite"></div>
 <form id="plan-form" class="pc-form">
 ${groups.map((g) => `<fieldset><legend>${g.legend}</legend><div class="pc-seg">${g.choices.map((c, i) => `<label><input type="radio" name="${escAttr(g.name)}" value="${escAttr(c.value)}"${i === 0 ? ' checked' : ''}><span>${c.short || c.label}</span></label>`).join('')}</div></fieldset>`).join('\n')}
-</form>${arms ? '\n<p class="plan-cfgnote" id="plan-cfgnote" hidden></p>' : ''}${t.check_short ? `\n<p class="gs-warn">${t.check_short}</p>` : ''}
+</form>${arms ? '\n<p class="plan-cfgnote" id="plan-cfgnote" hidden></p>' : ''}${t.check_short ? `\n<p class="gs-warn">${t.check_short}</p>` : ''}${(data.safety || []).length ? `\n<div class="gs-warn" role="note" aria-label="${t.safety_h}"><ul class="plan-safety" id="plan-safety"></ul></div>` : ''}
 </div>
 <div class="pc-folds">
 ${why.length ? fold(C.choose, why.map((g) => `<p><b>${g.legend}</b></p>\n<ul>${g.choices.map((c) => `<li><b>${c.label}.</b> ${c.small || ''}</li>`).join('')}</ul>`).join('\n'), 'vyber') + '\n' : ''}${kits ? fold(C.kits, '<section class="plan-kits" id="plan-kits" aria-labelledby="kits-h" data-testid="plan-kits"></section>\n<div id="plan-alt"></div>', 'sady') + '\n' : ''}${checks ? fold(t.warn_h, `<p>${t.warn_p}</p>
