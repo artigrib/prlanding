@@ -8,3 +8,5 @@ Licence: GPL-3.0 (text: sim/models/exomy/LICENSE). The pictures are shared under
 Changes: recoloured, parts moved apart, arrows, labels and screw sizes added. Screws and cables are not modelled.
 Source of the pictures: tools/render-kit/exomy-steps.mjs and exomy-steps.html.
 Rendered 2026-12-26 by printedrobotics.cz. No photos from the ExoMy wiki are used.
+The .svg pictures (12-horn, 19-hat, 20-plugs, 25-power, 26-voltage, 27-card, 28-software, 29-bench) are our own
+schematic drawings, shared under the same licence; 25-power follows the authors' diagram ExoMy_bb.pdf.
