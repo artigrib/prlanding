@@ -1,0 +1,8 @@
+{ "root": "koch", "up": "y", "front": "+z",
+  "steps": [{"file": "koch-v1-1/hardware/leader/STEP/Leader_Arm.STEP", "parts_dir": "koch-v1-1/hardware/leader/STEP"}],
+  "rules": [
+    ["/Leader_(?!Robotis|Arm)[^/]*$", "", "print", 0.5],
+    ["DYNAMIXEL_XL330_M077", "XL330_M077#", "servo", 0.08],
+    ["FPX330_H101", "frame_FPX330_H101#", "accent", 0.3],
+    ["FPX330_S101", "frame_FPX330_S101#", "print", 0.5]
+  ] }

@@ -53,7 +53,7 @@ await check('sim opened from the Czech home stays Czech', '/', async p => {
 });
 
 // the header belongs to the whole catalogue: its button is the next step for the robot of the page, the menu marks the section
-for (const [path, pill, cur] of [['/', '/kviz.html', ''], ['/sada/koch/', '/plan/koch/', 'roboti'], ['/plan/koch/', '/sim/robot/', 'roboti'], ['/plan/so101/', '/navody/so101-sestaveni/', 'roboti'],
+for (const [path, pill, cur] of [['/', '/kviz.html', ''], ['/sada/koch/', '/plan/koch/', 'roboti'], ['/plan/koch/', '/navody/koch-sestaveni/', 'roboti'], ['/navody/koch-sestaveni/', '/plan/koch/', 'navody'], ['/plan/thor/', '/sim/robot/', 'roboti'], ['/plan/so101/', '/navody/so101-sestaveni/', 'roboti'],
   ['/navody/so101-sestaveni/', '/plan/so101/', 'navody'], ['/plan/otto/', '/navody/otto-sestaveni/', 'roboti'], ['/navody/otto-sestaveni/', '/plan/otto/', 'navody'], ['/plan/openflexure/', '/navody/openflexure-sestaveni/', 'roboti'], ['/navody/openflexure-sestaveni/', '/plan/openflexure/', 'navody'], ['/katalog/', '/kviz.html', 'roboti'], ['/katalog/?typ=sim', '/kviz.html', 'sim'], ['/en/kit/koch/', '/en/plan/koch/', 'roboti']])
   await check('header ' + path, path, async p => {
     const to = await p.locator('.site-h a.pill').evaluate(a => new URL(a.href).pathname);
@@ -212,7 +212,7 @@ await check('guide so101: old links open the right step', '/navody/so101-sestave
   await p.goto(`${BASE}/navody/so101-sestaveni/#zdroje`);
   if (!(await p.locator('#sources').evaluate(d => d.open))) throw new Error('#zdroje does not open the sources');
 });
-for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) for (const path of ['/navody/openflexure-sestaveni/', '/navody/so101-sestaveni/', '/plan/openflexure/'])
+for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) for (const path of ['/navody/openflexure-sestaveni/', '/navody/so101-sestaveni/', '/navody/koch-sestaveni/', '/plan/openflexure/', '/plan/koch/'])
   await check(`${path} axe ${vp.width}px`, path, async p => {
     await p.setViewportSize(vp);
     if (path.startsWith('/plan')) await p.waitForSelector('#plan[data-ready="1"]');
@@ -231,6 +231,12 @@ await check('plan openflexure: compact list', '/plan/openflexure/', async p => {
   if (!/1 z 10/.test(await p.locator('#plan-count').innerText())) throw new Error('bought count');
   await p.locator('input[value=low_cost]').check();
   if (await p.locator('.pc-line').count() !== 8 || await total() === before) throw new Error('low-cost optics');
+});
+await check('plan koch: compact list', '/plan/koch/', async p => {
+  await p.waitForSelector('#plan[data-ready="1"]');
+  if (await p.locator('.pc-line').count() !== 15 || await p.locator('.pc-step[href*="koch-sestaveni/#"]').count() !== 15) throw new Error('parts with their step');
+  await p.locator('input[value=leader]').check();
+  if (await p.locator('.pc-line').count() !== 7) throw new Error('leader only');
 });
 await check('plan so101: totals, variant guard, checker, local state', '/plan/so101/', async p => {
   const offsite = [];

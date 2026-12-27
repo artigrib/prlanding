@@ -1,0 +1,14 @@
+Koch v1.1 assembly step images (img/assembly/koch/) — printedrobotics.cz
+========================================================================
+
+Rendered by printedrobotics.cz with tools/render-kit/koch-steps.mjs (three.js, headless Chromium).
+None of the project's own renders, photos or videos are used.
+
+Geometry: Koch v1.1 STEP files, hardware/follower/STEP and hardware/leader/STEP
+          https://github.com/jess-moss/koch-v1-1/tree/1a553e1fa7d5404b51bbd83b99b0f7eba54888e0
+          Jess Moss, Hugging Face, after the low-cost robot arm by Alexander Koch
+Licence:  Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+
+Changes / additions by printedrobotics.cz (2026-12-27): meshes simplified, colours, camera, exploded positions,
+numbered labels, arrows. Screws, driver boards, the converter and cables are not modelled.
+The .svg diagrams (07 to 11 and 32) are our own drawings, not made from the model.

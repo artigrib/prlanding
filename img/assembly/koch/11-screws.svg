@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<!-- Screw length on an XL330 horn: 3 mm part with M2x6, 1.4 mm part with M2x4, never M2x8. Schematic, drawn by printedrobotics.cz, see NOTICE.txt. -->
+<rect width="1200" height="900" fill="#EEEEEB"/>
+<rect x="256" y="240" width="150" height="300" rx="8" fill="#4E4E4A" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="178" y="280" width="78" height="220" fill="#ADADA7" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="100" y="210" width="78" height="360" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="66" y="318" width="34" height="64" rx="8" fill="#0E0E0E"/><rect x="100" y="336" width="156" height="28" fill="#0E0E0E"/>
+<text x="205" y="180" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="38" text-anchor="middle" fill="#0E0E0E">M2×6</text>
+<text x="139.0" y="620" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="28" text-anchor="middle" fill="#0E0E0E">3 mm</text>
+<path d="M179 695 l18 20 l36 -42" fill="none" stroke="#0E0E0E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="594.4" y="240" width="150" height="300" rx="8" fill="#4E4E4A" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="516.4" y="280" width="78" height="220" fill="#ADADA7" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="480" y="210" width="36.4" height="360" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="446" y="318" width="34" height="64" rx="8" fill="#0E0E0E"/><rect x="480" y="336" width="104" height="28" fill="#0E0E0E"/>
+<text x="585" y="180" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="38" text-anchor="middle" fill="#0E0E0E">M2×4</text>
+<text x="498.2" y="620" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="28" text-anchor="middle" fill="#0E0E0E">1.4 mm</text>
+<path d="M559 695 l18 20 l36 -42" fill="none" stroke="#0E0E0E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="996" y="240" width="150" height="300" rx="8" fill="#4E4E4A" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="918" y="280" width="78" height="220" fill="#ADADA7" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="840" y="210" width="78" height="360" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="806" y="318" width="34" height="64" rx="8" fill="#E8461E"/><rect x="840" y="336" width="208" height="28" fill="#E8461E"/>
+<text x="945" y="180" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="38" text-anchor="middle" fill="#0E0E0E">M2×8</text>
+<text x="879.0" y="620" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="28" text-anchor="middle" fill="#0E0E0E">3 mm</text>
+<path d="M923 672 l44 44 M967 672 l-44 44" fill="none" stroke="#E8461E" stroke-width="12" stroke-linecap="round"/>
+</svg>

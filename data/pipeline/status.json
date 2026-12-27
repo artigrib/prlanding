@@ -7,7 +7,7 @@
     "model": 28,
     "components": 28,
     "plan": 28,
-    "guide": 5,
+    "guide": 6,
     "sim_at_target": 28,
     "components_base_schema": 28,
     "done": 28
@@ -980,7 +980,7 @@
       "sim": "S3",
       "sim_target": "S3",
       "sim_page": "sim/robot/?id=koch",
-      "guide": false,
+      "guide": true,
       "device": false,
       "done": {
         "components": true,

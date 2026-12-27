@@ -15,6 +15,7 @@ import { buildTime, screwTable, kitsFromEur, buildPlan } from '../assets/plan/pl
 import { loadRegistry, checkRegistry, renderRegistry, renderGaps, checkedDate } from './registry.mjs';
 import { generateData, OUT_CS, OUT_EN } from './catalogue.mjs';
 import { stepGuideSource, partSteps } from './guides/steps.mjs';
+import kochGuide from './guides/koch.mjs';
 import openflexureGuide from './guides/openflexure.mjs';
 import so101Guide from './guides/so101.mjs';
 import { writePipeline, computeStatus } from './pipeline.mjs';
@@ -122,9 +123,9 @@ const clip = (t, n) => t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1))
 
 /* ---------- content pages (schools, guides): written per language in tools/content/<id>.<cs|en>.html ---------- */
 // robots with a one-step-per-screen guide: their buying plan links each part to the step that uses it
-const STEP_GUIDES = { so101: so101Guide, openflexure: openflexureGuide };
-// the guide's configuration: a pair of arms, printed yourself
-const SO101_TIME = (() => { const t = buildTime(SO101, 2, 'self'); return { total: t.work_hours, printer_h_per_unit: t.print_hours[0], stages: t.stages.map(s => ({ ...s, h: s.hours, printer: s.id === 'e1' })) }; })();
+const STEP_GUIDES = { so101: so101Guide, openflexure: openflexureGuide, koch: kochGuide };
+// the arm guides' configuration: a pair of arms, printed yourself
+const pairTime = data => { const t = buildTime(data, 2, 'self'); return { total: t.work_hours, printer_h_per_unit: t.print_hours[0], stages: t.stages.map(s => ({ ...s, h: s.hours, printer: s.id === 'e1' })) }; };
 const CONTENT = [
   { id: 'skoly', cs: 'pro-skoly/', en: 'en/for-schools/', nav: 'skoly' },
   { id: 'list', cs: 'pro-skoly/pracovni-list/', en: 'en/for-schools/worksheet/', nav: 'skoly' },
@@ -133,7 +134,7 @@ const CONTENT = [
   { id: 'combat', cs: 'navody/bojovi-roboti-150-g/', en: 'en/guides/combat-robots-150-g/', nav: 'navody' },
   { id: 'licence', cs: 'navody/licence-open-source-hardwaru/', en: 'en/guides/open-source-hardware-licences/', nav: 'navody' },
   { id: 'assembly', cs: 'navody/so101-sestaveni/', en: 'en/guides/so101-assembly/', nav: 'navody', from: 'tools/guides/so101.mjs',
-    gen: L => stepGuideSource(so101Guide, L, SO101_TIME, { plan: planPaths('so101')[L], guide: PLAN.so101.build_time.guide[L] }) },
+    gen: L => stepGuideSource(so101Guide, L, pairTime(SO101), { plan: planPaths('so101')[L], guide: PLAN.so101.build_time.guide[L] }) },
   // public draft: from the authors' manual, not yet built by anyone; the page says so
   { id: 'otto-assembly', cs: 'navody/otto-sestaveni/', en: 'en/guides/otto-assembly/', nav: 'navody' },
   { id: 'sil', cs: 'navody/so101-lerobot-simulace/', en: 'en/guides/so101-lerobot-simulation/', nav: 'navody' },
@@ -142,6 +143,8 @@ const CONTENT = [
   // from the authors' instructions, approved by the owner; not yet built by us, the page says so
   { id: 'openflexure-assembly', cs: 'navody/openflexure-sestaveni/', en: 'en/guides/openflexure-assembly/', nav: 'navody', from: 'tools/guides/openflexure.mjs',
     gen: L => stepGuideSource(openflexureGuide, L, PLAN.openflexure.build_time, { plan: planPaths('openflexure')[L], guide: PLAN.openflexure.build_time.guide[L] }) },
+  { id: 'koch-assembly', cs: 'navody/koch-sestaveni/', en: 'en/guides/koch-assembly/', nav: 'navody', from: 'tools/guides/koch.mjs',
+    gen: L => stepGuideSource(kochGuide, L, pairTime(PLAN.koch), { plan: planPaths('koch')[L], guide: PLAN.koch.build_time.guide[L] }) },
   // purchase plans: one page per robot map (data/components/<id>.json), generated from its data, SO-101 first
   ...['so101', ...robotIds().filter(id => id !== 'so101')].map(id => ({ id: id === 'so101' ? 'plan' : 'plan-' + id, ...planPaths(id), nav: null,
     draft: !!(loadMap(id).page || {}).draft, gen: L => planPageSource(PLAN[id], { ...loadMap(id).page, steps: STEP_GUIDES[id] && partSteps(STEP_GUIDES[id], L) }, L), from: `data/components/${id}.json` })),
@@ -266,19 +269,22 @@ function siteNav(path, root) {
   return `<nav class="nav" aria-label="${L === 'en' ? 'Main menu' : 'Hlavní menu'}">${links}</nav>`;
 }
 // header button = the next step for the robot of this page: kit -> its buying plan, plan -> its simulation (SO-101: the
-// Otto and OpenFlexure: the build guide; no simulation: the kit page), their guides, SO-101 build log -> the plan. Pages without a robot -> the quiz.
+// Otto, OpenFlexure and Koch: the build guide; no simulation: the kit page), their guides, SO-101 build log -> the plan. Pages without a robot -> the quiz.
 function sitePill(path, root) {
   const en = path.startsWith('en/'), L = en ? 'en' : 'cs';
   const kit = (path.match(/^(?:sada|en\/kit)\/([^/]+)\//) || [])[1], plan = (path.match(/^(?:en\/)?plan\/([^/]+)\//) || [])[1];
   const so101 = /^(navody\/so101-|stavba\/so101\/|en\/guides\/so101-|en\/build\/so101\/)/.test(path);
   const otto = /^(navody\/otto-|en\/guides\/otto-)/.test(path);
   const ofm = /^(navody\/openflexure-|en\/guides\/openflexure-)/.test(path);
+  const koch = /^(navody\/koch-|en\/guides\/koch-)/.test(path);
   const planOf = id => `${en ? 'en/' : ''}plan/${id}/`;
   let to;   // [href, label, short label for phones]
   if (kit) to = [planOf(kit), en ? 'Buying plan' : 'Plán nákupu'];
   else if (plan === 'so101') to = en ? ['en/guides/so101-assembly/', 'SO-101 build guide', 'Guide'] : ['navody/so101-sestaveni/', 'Návod ke stavbě SO-101', 'Návod'];
   else if (plan === 'otto') to = en ? ['en/guides/otto-assembly/', 'Otto build guide', 'Guide'] : ['navody/otto-sestaveni/', 'Návod ke stavbě Otta', 'Návod'];
   else if (plan === 'openflexure') to = en ? ['en/guides/openflexure-assembly/', 'OpenFlexure build guide', 'Guide'] : ['navody/openflexure-sestaveni/', 'Návod ke stavbě OpenFlexure', 'Návod'];
+  else if (plan === 'koch') to = en ? ['en/guides/koch-assembly/', 'Koch build guide', 'Guide'] : ['navody/koch-sestaveni/', 'Návod ke stavbě Koch', 'Návod'];
+  else if (koch) to = [planOf('koch'), en ? 'Koch buying plan' : 'Plán nákupu Koch', en ? 'Buying plan' : 'Plán nákupu'];
   else if (ofm) to = [planOf('openflexure'), en ? 'OpenFlexure buying plan' : 'Plán nákupu OpenFlexure', en ? 'Buying plan' : 'Plán nákupu'];
   else if (otto) to = [planOf('otto'), en ? 'Otto buying plan' : 'Plán nákupu Otto', en ? 'Buying plan' : 'Plán nákupu'];
   else if (plan) {
