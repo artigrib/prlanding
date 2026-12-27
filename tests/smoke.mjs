@@ -212,7 +212,40 @@ await check('guide so101: old links open the right step', '/navody/so101-sestave
   await p.goto(`${BASE}/navody/so101-sestaveni/#zdroje`);
   if (!(await p.locator('#sources').evaluate(d => d.open))) throw new Error('#zdroje does not open the sources');
 });
-for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) for (const path of ['/navody/openflexure-sestaveni/', '/navody/so101-sestaveni/', '/navody/koch-sestaveni/', '/plan/openflexure/', '/plan/koch/'])
+await check('guide otto: old links open the right step', '/navody/otto-sestaveni/', async p => {
+  for (const [hash, id] of [['e3', 'eyes'], ['dily', 'prepare'], ['zapojeni', 'wire-servos'], ['pin-10', 'buzzer-pin']]) {
+    await p.goto(`${BASE}/navody/otto-sestaveni/#${hash}`);
+    const at = await p.locator('.gs-step:visible').evaluateAll(els => els.map(e => e.id).join());
+    if (at !== id) throw new Error(`#${hash} opens ${at}`);
+  }
+  if (await p.goto(`${BASE}/navody/otto-sestaveni/#zapojeni`), !(await p.locator('#wiring').evaluate(d => d.open))) throw new Error('#zapojeni does not open the wiring table');
+});
+await check('plan otto: compact list with the safety note', '/plan/otto/', async p => {
+  await p.waitForSelector('#plan[data-ready="1"]');
+  if (await p.locator('.pc-line').count() !== 8 || await p.locator('.pc-step[href*="otto-sestaveni/#"]').count() !== 8) throw new Error('parts with their step');
+  if (!/dospělého/.test(await p.locator('.pc-top #plan-safety').innerText())) throw new Error('safety note');
+});
+await check('guide exomy: old links open the right step', '/navody/exomy-sestaveni/', async p => {
+  for (const [hash, id, fold] of [['e2', 'harness'], ['napeti', 'voltages'], ['podvozky', 'steer'], ['co-vytisknout', 'print', 'what-to-print'], ['sroubky', 'bearings', 'screws'], ['hat', 'servo-board', 'hat']]) {
+    await p.goto(`${BASE}/navody/exomy-sestaveni/#${hash}`);
+    const at = await p.locator('.gs-step:visible').evaluateAll(els => els.map(e => e.id).join());
+    if (at !== id) throw new Error(`#${hash} opens ${at}`);
+    if (fold && !(await p.locator('#' + fold).evaluate(d => d.open))) throw new Error(`#${hash} does not open #${fold}`);
+  }
+});
+await check('guide svrn: old links open the right step', '/navody/svrn-sestaveni/', async p => {
+  for (const [hash, id] of [['e2', 'motor-wires'], ['sparovani', 'binding'], ['nastaveni', 'settings']]) {
+    await p.goto(`${BASE}/navody/svrn-sestaveni/#${hash}`);
+    const at = await p.locator('.gs-step:visible').evaluateAll(els => els.map(e => e.id).join());
+    if (at !== id) throw new Error(`#${hash} opens ${at}`);
+  }
+});
+await check('plan exomy: compact list with the safety note', '/plan/exomy/', async p => {
+  await p.waitForSelector('#plan[data-ready="1"]');
+  if (await p.locator('.pc-line').count() !== 13 || await p.locator('.pc-step[href*="exomy-sestaveni/#"]').count() !== 13) throw new Error('parts with their step');
+  if (!/LiPo/.test(await p.locator('.pc-top #plan-safety').innerText())) throw new Error('safety note');
+});
+for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) for (const path of ['/navody/openflexure-sestaveni/', '/navody/so101-sestaveni/', '/navody/otto-sestaveni/', '/navody/exomy-sestaveni/', '/navody/svrn-sestaveni/', '/navody/koch-sestaveni/', '/plan/openflexure/', '/plan/otto/', '/plan/exomy/', '/plan/svrn/', '/plan/koch/'])
   await check(`${path} axe ${vp.width}px`, path, async p => {
     await p.setViewportSize(vp);
     if (path.startsWith('/plan')) await p.waitForSelector('#plan[data-ready="1"]');
@@ -339,6 +372,10 @@ await check('plan svrn: totals, module, part check, safety, notes, local state',
   const offsite = [];
   p.on('request', r => { const u = new URL(r.url()); if (u.origin !== new URL(BASE).origin && !IGNORE.test(r.url())) offsite.push(r.url()); });
   await p.waitForSelector('#plan[data-ready="1"]');
+  if (!/hračka/.test(await p.locator('.pc-top .gs-warn').innerText())) throw new Error('safety note above the list');
+  await p.click('.pc-top .gs-warn a');
+  if (!(await p.locator('#plan-safety').isVisible())) throw new Error('the note does not open the full safety list');
+  await p.evaluate(() => document.querySelectorAll('main details').forEach(d => { d.open = true; }));   // short layout: the rest is folded
   const total = async () => (await p.locator('[data-testid=plan-total-eur]').innerText()).trim();
   if (await total() !== svrnTotal('robot_only')) throw new Error('robot-only total ' + await total());
   if (!/^\d\d\.\d\d\.20\d\d$/.test(await p.locator('#stamp-date').innerText())) throw new Error('price stamp date');

@@ -1,0 +1,34 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "igus-gfm-0608-04",
+ "name": "Flanged plain bearing igus GFM-0608-04 (6 × 8 × 4 mm)",
+ "name_cs": "Kluzné pouzdro s přírubou igus GFM-0608-04 (6 × 8 × 4 mm)",
+ "specs": {
+  "d": "6 mm",
+  "D": "8 mm",
+  "length": "4 mm",
+  "flange": "12 mm"
+ },
+ "sources": [
+  {
+   "id": "cncshop_at",
+   "supplier": "cncshop_at",
+   "label": "CNCShop.at",
+   "url": "https://www.cncshop.at/plain-bearing-iglidur-GFM-0608-04-mm-per-piece",
+   "price": 15.8,
+   "currency": "EUR",
+   "per": 10,
+   "stock": "Available immediately",
+   "eta_days": [
+    3,
+    8
+   ],
+   "vat_customs": "EU seller: price incl. VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-27",
+   "status": "verified",
+   "recommend": true,
+   "note": "Order 10: from 10 pieces the price is €1.58 each, so ten cost less than eight at €2.47.",
+   "note_cs": "Objednejte 10 kusů: od 10 ks stojí kus 1,58 €, takže deset vyjde levněji než osm po 2,47 €."
+  }
+ ]
+}

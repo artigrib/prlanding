@@ -2,11 +2,11 @@
  "$schema": "./schema/robot.schema.json",
  "meta": {
   "robot": "lekiwi",
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "LeKiwi BOM.md (12 V version, read 2026-12-18); SO-101 servos and electronics shared with our SO-101 plan; shop pages opened 2026-12-15 to 2026-12-26. We are not a seller.",
+  "source": "LeKiwi BOM.md (12 V version, read 2026-12-18); SO-101 servos and electronics shared with our SO-101 plan; shop pages opened 2026-12-15 to 2026-12-27. We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -41,10 +41,11 @@
   "prusa",
   "craftcloud",
   "openelab",
-  "aliexpress",
   "sigmanortec",
   "readme",
-  "laskakit"
+  "laskakit",
+  "dnaelektro",
+  "aliexpress"
  ],
  "variants": {
   "checks": {},
@@ -98,7 +99,17 @@
     {
      "component": "lekiwi.battery",
      "qty": 1,
-     "source": "aliexpress"
+     "source": "dnaelektro"
+    },
+    {
+     "component": "lekiwi.charger",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "lekiwi.dc_socket",
+     "qty": 1,
+     "source": "laskakit"
     },
     {
      "component": "lekiwi.wago",
@@ -107,7 +118,7 @@
     },
     {
      "component": "lekiwi.dc_plug",
-     "qty": 1,
+     "qty": 2,
      "source": "laskakit"
     },
     {
@@ -198,7 +209,17 @@
     {
      "component": "lekiwi.battery",
      "qty": 1,
-     "source": "aliexpress"
+     "source": "dnaelektro"
+    },
+    {
+     "component": "lekiwi.charger",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "lekiwi.dc_socket",
+     "qty": 1,
+     "source": "laskakit"
     },
     {
      "component": "lekiwi.wago",
@@ -207,7 +228,7 @@
     },
     {
      "component": "lekiwi.dc_plug",
-     "qty": 1,
+     "qty": 2,
      "source": "laskakit"
     },
     {
@@ -271,7 +292,17 @@
     {
      "component": "lekiwi.battery",
      "qty": 1,
-     "source": "aliexpress"
+     "source": "dnaelektro"
+    },
+    {
+     "component": "lekiwi.charger",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
+     "component": "lekiwi.dc_socket",
+     "qty": 1,
+     "source": "laskakit"
     },
     {
      "component": "lekiwi.wago",
@@ -280,7 +311,7 @@
     },
     {
      "component": "lekiwi.dc_plug",
-     "qty": 1,
+     "qty": 2,
      "source": "laskakit"
     },
     {
@@ -351,9 +382,9 @@
    "only_print": "self"
   },
   {
-   "id": "charger",
-   "name": "Charger for the 12 V battery (often included with it)",
-   "name_cs": "Nabíječka 12V baterie (často je v balení)",
+   "id": "solder",
+   "name": "Soldering iron and heat-shrink tubing (socket to the battery wires)",
+   "name_cs": "Páječka a smršťovací bužírka (zásuvka na vodiče baterie)",
    "required": true
   }
  ],
@@ -472,6 +503,14 @@
    "title_cs": "Ruka je SO-101",
    "text": "The arm parts are the same as in our SO-101 plan (12 V follower). If you already have an SO-101, choose 'Base only'.",
    "text_cs": "Díly ruky jsou stejné jako v našem plánu SO-101 (follower 12 V). Pokud SO-101 už máte, zvolte „Jen základna“."
+  },
+  {
+   "id": "battery",
+   "level": "verify",
+   "title": "Join the battery wires one at a time",
+   "title_cs": "Vodiče baterie spojujte po jednom",
+   "text": "The pack arrives charged and with bare wires. Insulate one wire while you work on the other, solder red to the plus of the socket (centre pin) and check the polarity with a multimeter before you plug in the robot. To charge, unplug the robot and plug the charger into the same socket.",
+   "text_cs": "Akumulátor přijde nabitý a s volnými vodiči. Když pracujete s jedním, druhý mějte zaizolovaný. Červený připájejte na plus zásuvky (střední kolík) a před zapojením robota ověřte polaritu multimetrem. Při nabíjení odpojte robota a nabíječku zapojte do stejné zásuvky."
   }
  ],
  "components": [
@@ -512,10 +551,24 @@
   },
   {
    "id": "lekiwi.battery",
-   "part": "lekiwi-battery-12v",
+   "part": "li-ion-3s2p-5200-ansmann",
    "group": "Base",
    "role": "Robot power: base, follower and Pi",
    "role_cs": "Napájení robota: základna, follower a Pi"
+  },
+  {
+   "id": "lekiwi.charger",
+   "part": "charger-3s-12v6-2a",
+   "group": "Base",
+   "role": "Charges the battery through its DC socket",
+   "role_cs": "Nabíjí baterii přes její DC zásuvku"
+  },
+  {
+   "id": "lekiwi.dc_socket",
+   "part": "dc-socket-female-cable-30cm",
+   "group": "Base",
+   "role": "On the battery wires: takes the robot plug or the charger",
+   "role_cs": "Na vodiče baterie: zapojí se do ní robot, nebo nabíječka"
   },
   {
    "id": "lekiwi.wago",
@@ -528,8 +581,8 @@
    "id": "lekiwi.dc_plug",
    "part": "dc-plug-male-cable-30cm",
    "group": "Base",
-   "role": "Battery to the servo board",
-   "role_cs": "Z baterie do desky serv"
+   "role": "One from the battery socket to the terminals, one from the terminals to the servo board",
+   "role_cs": "Jeden ze zásuvky baterie do svorek, druhý ze svorek do desky serv"
   },
   {
    "id": "lekiwi.converter",

@@ -85,6 +85,7 @@ test('"complete plan" robots: simulation at target and every part except screws,
     for (const page of [`sada/${st.id}/index.html`, `en/kit/${st.id}/index.html`]) assert.equal(/data-ready/.test(block(read(page))), !!r.ready, page);
   }
   // a part that is only an estimate holds the robot back; every exemption names a part that exists
-  assert.equal(status.robots.find(st => st.id === 'lekiwi').ready, false);
+  assert.equal(status.robots.find(st => st.id === 'sawppy').ready, false);
+  for (const id of ['lekiwi', 'hand', 'stackchan']) assert.equal(status.robots.find(st => st.id === id).ready, true, id);
   for (const id of SMALL_PARTS) assert.ok(fs.existsSync(`${ROOT}data/parts/${id}.json`), id);
 });

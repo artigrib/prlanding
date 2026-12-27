@@ -28,7 +28,7 @@ export const LEGACY_SIMS = { so101: 'S3', arena: 'arena', origin: 'S2' };
 // stages a baseline can hold as true/false; a true stage may never become false
 // rows made only of screws, wire or hand tools: any hardware shop has them, so a missing price check does not hold a
 // robot back from "ready". A bundle that also holds bearings, rods, a power supply or a board does not belong here.
-export const SMALL_PARTS = new Set(['so101-fasteners', 'exomy-fasteners', 'svrn-fasteners', 'vert150-fasteners',
+export const SMALL_PARTS = new Set(['so101-fasteners', 'exomy-fasteners', 'svrn-fasteners', 'vert150-fasteners', 'amazinghand-fasteners',
   'screw-assortment-m2-m3-m4', 'silicone-wire-26awg', 'phillips-screwdrivers-0-1']);
 export const BOOL_STAGES = ['card', 'model', 'components', 'plan', 'guide'];
 

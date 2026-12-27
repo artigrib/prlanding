@@ -2,11 +2,11 @@
  "$schema": "./schema/robot.schema.json",
  "meta": {
   "robot": "hand",
-  "generated": "2026-12-18",
+  "generated": "2026-12-27",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "AmazingHand BOM (Google Sheet linked from the README, read 2026-12-18); shop pages opened 2026-12-18. We are not a seller.",
+  "source": "AmazingHand BOM (Google Sheet linked from the README, read 2026-12-18); shop pages opened 2026-12-18 to 2026-12-27 (each source keeps its date). We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -38,7 +38,10 @@
   "prusa",
   "craftcloud",
   "aliexpress",
-  "readme"
+  "readme",
+  "rcprofi",
+  "prumex",
+  "cncshop_at"
  ],
  "variants": {
   "checks": {},
@@ -70,7 +73,32 @@
      "source": "openelab"
     },
     {
-     "component": "hand.hardware",
+     "component": "hand.ball_joint",
+     "qty": 16,
+     "source": "rcprofi"
+    },
+    {
+     "component": "hand.rod",
+     "qty": 1,
+     "source": "prumex"
+    },
+    {
+     "component": "hand.pin10",
+     "qty": 8,
+     "source": "prumex"
+    },
+    {
+     "component": "hand.pin16",
+     "qty": 8,
+     "source": "prumex"
+    },
+    {
+     "component": "hand.bushing",
+     "qty": 8,
+     "source": "cncshop_at"
+    },
+    {
+     "component": "hand.fasteners",
      "qty": 1,
      "source": "hornbach"
     },
@@ -244,11 +272,46 @@
    "role_cs": "Dvě na prst (ohyb a rozevření)"
   },
   {
-   "id": "hand.hardware",
-   "part": "amazinghand-hardware",
+   "id": "hand.ball_joint",
+   "part": "ball-joint-m2-bore-2mm",
    "group": "Mechanics",
-   "role": "Finger linkages and bearings",
-   "role_cs": "Táhla a uložení prstů"
+   "role": "Ends of the finger linkages (16 used)",
+   "role_cs": "Konce táhel prstů (16 použitých)"
+  },
+  {
+   "id": "hand.rod",
+   "part": "threaded-rod-m2-1m",
+   "group": "Mechanics",
+   "role": "Cut into the finger linkages (300 mm used)",
+   "role_cs": "Nařeže se na táhla prstů (použije se 300 mm)"
+  },
+  {
+   "id": "hand.pin10",
+   "part": "dowel-pin-2x10",
+   "group": "Mechanics",
+   "role": "Finger axes",
+   "role_cs": "Osy prstů"
+  },
+  {
+   "id": "hand.pin16",
+   "part": "dowel-pin-2x16",
+   "group": "Mechanics",
+   "role": "Finger axes",
+   "role_cs": "Osy prstů"
+  },
+  {
+   "id": "hand.bushing",
+   "part": "igus-gfm-0608-04",
+   "group": "Mechanics",
+   "role": "Finger bearings",
+   "role_cs": "Uložení prstů"
+  },
+  {
+   "id": "hand.fasteners",
+   "part": "amazinghand-fasteners",
+   "group": "Mechanics",
+   "role": "Servos, shells and linkages",
+   "role_cs": "Serva, kryty a táhla"
   },
   {
    "id": "hand.bus_board",

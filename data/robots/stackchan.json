@@ -20,13 +20,11 @@
   "docs": "https://github.com/stack-chan/stack-chan/blob/develop/case/README.md",
   "card": [["Osy", "2 (otáčení + náklon)"], ["Řízení", "M5Stack (ESP32)"]],
   "bom": [
-    ["Modul M5Stack Core (Basic/Gray/Go/Fire)", "1×"],
-    ["Mikroservo SG90 (nebo sériové RS30X / SCS0009)", "2×"],
-    ["Deska Stack-chan pro serva", "1×"],
-    ["Akumulátor Li-Pol 3,7 V s konektorem PH 2pin", "1×"],
-    ["Šrouby M2 × 4 mm", "4×"],
-    ["Šrouby M2 × 8 mm", "2×"],
-    ["Šrouby M3 × 15 mm (volitelně)", "2×"]
+    ["Modul M5Stack Core2", "1×"],
+    ["Základna M5GO Bottom2 (akumulátor 500 mAh, porty Grove)", "1×"],
+    ["Mikroservo SG90, 180°", "2×"],
+    ["Kabel Grove na kolíky 2,54 mm", "2×"],
+    ["Šrouby M2 × 5 mm", "8×"]
   ],
   "specs": [
     ["Stupně volnosti", "2 (otáčení + náklon hlavy)"],
@@ -46,13 +44,11 @@
     "software": "JavaScript (Moddable), blocks in the browser",
     "card": [["Axes", "2 (pan + tilt)"], ["Controller", "M5Stack (ESP32)"]],
     "bom": [
-      ["M5Stack Core module (Basic/Gray/Go/Fire)", "1×"],
-      ["SG90 micro servo (or serial RS30X / SCS0009)", "2×"],
-      ["Stack-chan servo board", "1×"],
-      ["3.7 V Li-Po battery with PH 2-pin connector", "1×"],
-      ["M2 × 4 mm screws", "4×"],
-      ["M2 × 8 mm screws", "2×"],
-      ["M3 × 15 mm screws (optional)", "2×"]
+      ["M5Stack Core2 module", "1×"],
+      ["M5GO Bottom2 base (500 mAh battery, Grove ports)", "1×"],
+      ["SG90 micro servo, 180°", "2×"],
+      ["Grove cable to 2.54 mm pins", "2×"],
+      ["M2 × 5 mm screws", "8×"]
     ],
     "specs": [
       ["Degrees of freedom", "2 (head pan + tilt)"],

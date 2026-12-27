@@ -1,0 +1,9 @@
+Project SVRN assembly-step pictures (img/assembly/svrn/)
+
+The rendered pictures (.webp, .jpg) show our own arena model of the robot (models/svrn.glb, tools/robots-cad/svrn.py).
+Its layout follows the published concept of
+  Project SVRN by Shoverobotics (Jordan Gell)
+  https://www.printables.com/model/1272536-project-svrn-combat-robot-150g-uk-antweight-us-fai
+but it is not made from the author's files, and the parts differ in shape. Source: tools/render-kit/svrn-steps.mjs.
+The .svg pictures are our own schematic drawings. The position of the pads on a real control board differs.
+Licence of all pictures: CC BY 4.0, printedrobotics.cz, 2026-12-27.
