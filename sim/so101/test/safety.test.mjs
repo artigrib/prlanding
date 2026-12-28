@@ -218,8 +218,8 @@ async function pairedBridge(opts) {
 
 test('agent link, real mode: 1 s deadman -> hold + onLinkLost, socket kept, aborted call answered CANCELLED', async () => {
   const { b, ws, ev } = await pairedBridge({ localDeadmanMs: REAL_DEADMAN_MS });
+  const silentFrom = performance.now(); // before the last message: the deadman counts from the moment it arrives
   ws.rx({ t: 'call', id: 'm1', tool: 'home', args: {} });
-  const silentFrom = performance.now();
   await sleep(600);
   assert.ok(ws.sent.filter((m) => m.t === 'ping').length >= 2, 'pings every 250 ms');
   assert.equal(ev.stops.length, 0);
