@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "vert150",
-  "generated": "2026-12-24",
+  "generated": "2026-12-28",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
   "oss_vat_uplift": 0.017,
@@ -592,7 +592,7 @@
       2,
       4
      ],
-     "checked": "2026-12-21",
+     "checked": "2026-12-28",
      "status": "verified",
      "recommend": true,
      "reviews": {
@@ -632,7 +632,7 @@
       2,
       4
      ],
-     "checked": "2026-12-21",
+     "checked": "2026-12-28",
      "status": "verified",
      "recommend": true,
      "note": "Select the rpm (1000, 600, 500, 300 or 200): the same for both motors. Stock was 1 pc on the checked date: ask the shop or buy the second elsewhere.",
@@ -662,7 +662,7 @@
       2,
       4
      ],
-     "checked": "2026-12-21",
+     "checked": "2026-12-28",
      "status": "verified",
      "recommend": true,
      "flag": "check_label",
@@ -708,7 +708,7 @@
       2,
       4
      ],
-     "checked": "2026-12-21",
+     "checked": "2026-12-28",
      "status": "verified",
      "recommend": true,
      "note": "Choose the CW or CCW shaft thread to match the weapon nut.",
@@ -745,7 +745,7 @@
       2,
       4
      ],
-     "checked": "2026-12-21",
+     "checked": "2026-12-28",
      "status": "verified",
      "recommend": true
     }
@@ -773,7 +773,7 @@
       2,
       4
      ],
-     "checked": "2026-12-21",
+     "checked": "2026-12-28",
      "status": "verified",
      "recommend": true,
      "reviews": {
@@ -808,7 +808,7 @@
       2,
       4
      ],
-     "checked": "2026-12-21",
+     "checked": "2026-12-28",
      "status": "verified",
      "recommend": true
     }
@@ -836,7 +836,7 @@
       2,
       4
      ],
-     "checked": "2026-12-21",
+     "checked": "2026-12-28",
      "status": "verified",
      "recommend": true,
      "reviews": {
@@ -984,7 +984,7 @@
       2,
       5
      ],
-     "checked": "2026-10-30",
+     "checked": "2026-12-28",
      "status": "verified",
      "recommend": true,
      "note": "No receiver needed (it is on the Malenki); 4× AA not included.",
@@ -1007,7 +1007,7 @@
      "per": 1,
      "stock": "In stock",
      "eta_days": null,
-     "checked": "2026-12-21",
+     "checked": "2026-12-28",
      "status": "verified",
      "recommend": true
     }
@@ -1041,7 +1041,7 @@
       2,
       5
      ],
-     "checked": "2026-12-21",
+     "checked": "2026-12-28",
      "status": "verified",
      "recommend": true,
      "note": "Set LiPo 2S, 0.3 A (1C). The output is XT60: check the box for a charge lead to JST-SYP, or buy one.",
@@ -1059,12 +1059,12 @@
      "supplier": "rotorama",
      "label": "Rotorama: ToolkitRC C4 (from 0.5 A)",
      "url": "https://www.rotorama.com/product/toolkitrc-c4-compact-ac-charger",
-     "price": 28.69,
+     "price": 29.49,
      "currency": "EUR",
      "per": 1,
      "stock": "In stock",
      "eta_days": null,
-     "checked": "2026-12-21",
+     "checked": "2026-12-28",
      "status": "verified",
      "recommend": false,
      "flag": "check_label",
@@ -1081,7 +1081,7 @@
      "per": 1,
      "stock": "In stock",
      "eta_days": null,
-     "checked": "2026-12-21",
+     "checked": "2026-12-28",
      "status": "verified",
      "recommend": false,
      "flag": "check_label",
