@@ -61,6 +61,7 @@ first-mission drop-off.
 - `waitlist_submit` grouped by `interest`, `school_lead_submit`, daily totals.
 - `cta_click` grouped by `id` (which buttons lead people on).
 - `kit_view` grouped by `kit`.
+- `shop_click`, uniques per week: **the main number of the 2027 plan**; grouped by `robot`, then by `shop`.
 
 ### 8. PR · Acquisition (Segmentation)
 

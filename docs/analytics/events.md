@@ -62,11 +62,11 @@ is then dropped).
 | Event | Properties | Fired from |
 |---|---|---|
 | `page_view` | `ref_domain` (referrer host only), `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` | every page with track.js |
-| `sim_load_start` | `sim` (`so101`/`arena`/…) | sim/so101/app.js, arena main.js |
-| `sim_loaded` | `sim`, `ms`, `detail` (`plain`/`objects`) | when the sim is interactive |
-| `sim_load_failed` | `sim`, `reason` (`no_webgl`/`no_wasm`/`error`/`context_lost`) | load errors |
-| `mission_start` | `mission` | first arm movement of a fresh attempt (MissionRunner.start) |
-| `mission_win` | `mission`, `stars` 0–3, `seconds`, `assisted` (planner or replay solved it) | ux.js win() |
+| `sim_load_start` | `sim` (`so101`/`arena`/`robot`/`tasks`/…), `robot` | sim/so101/app.js, arena main.js, sim/robot/app.js (model page), sim/tasks/app.js (missions). `robot` = the model id, only on the last two |
+| `sim_loaded` | `sim`, `robot`, `ms`, `detail` (`plain`/`objects`) | when the sim is interactive |
+| `sim_load_failed` | `sim`, `robot`, `reason` (`no_webgl`/`no_wasm`/`error`/`context_lost`) | load errors |
+| `mission_start` | `mission`, `robot` | first movement of a fresh attempt (MissionRunner.start; on /sim/tasks/ the first key, stick, slider or touch). No `robot` = SO-101 |
+| `mission_win` | `mission`, `robot`, `stars` 0–3, `seconds`, `assisted` (planner or replay solved it) | ux.js win(), sim/tasks/app.js finish() (no stars there) |
 | `hint_used` | `mission`, `level` (1 = HUD hint after 20 s, 2 = mission card) | hint buttons |
 | `solution_shown` | `mission` | the planner plays the solution (hint, demo button, shortcut) |
 | `mode_changed` | `mode` (`smart`/`joints`) | user switched control mode |
@@ -79,6 +79,7 @@ is then dropped).
 | `arena_match_end` | `result` (`win`/`loss`/`draw`, player 1's view), `kind` (`ko`/`decision`), `seconds`, `mode` | arena round ends |
 | `replay_shared` | `method` (`file`/`link`) | arena replay saved or shared |
 | `kit_view` | `kit` | `/sada/<id>/`, `/en/kit/<id>/` (automatic) |
+| `shop_click` | `shop` (supplier id), `robot`, `kind` (`part`/`kit`) | a link to a shop on `/plan/<robot>/`, `/en/plan/<robot>/`, left or middle click (assets/plan/shop-click.mjs) |
 | `waitlist_submit` | `interest` (ticked option ids, e.g. `so101,ai`) | waitlist form sent successfully |
 | `school_lead_submit` | – | school pilot form sent successfully |
 | `cta_click` | `id` | any element with `data-cta="…"` or `data-track="…"` |

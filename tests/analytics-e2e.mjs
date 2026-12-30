@@ -230,6 +230,41 @@ for (const [lang, url] of [['cs', '/'], ['en', '/en/']]) {
   ok(has(ev, 'mission_win', (e) => e.props.mission === 'bowl' && e.props.assisted === true), 'mission_win {assisted: true}');
   await s.close();
 
+  // buying plan: which shop was opened (the shop itself is never loaded)
+  const b = await c.newPage();
+  await c.route(/^https:\/\/(?!([a-z]+\.)?google)/, (x) => x.abort());
+  await b.goto(SITE + '/plan/otto/', { waitUntil: 'load' });
+  const buy = b.locator('#plan-groups a.pc-buy[href^="https:"]').first();
+  await buy.waitFor();
+  await buy.evaluate((a) => a.addEventListener('click', (e) => e.preventDefault(), { once: true }));
+  await buy.click();
+  await b.evaluate(() => window.prTrack.flush());
+  ev = await waitFor((e) => has(e, 'shop_click'));
+  ok(has(ev, 'shop_click', (e) => e.props.robot === 'otto' && !!e.props.shop && e.props.kind === 'part'), 'shop_click {shop, robot, kind}');
+  await b.close();
+
+  // catalogue simulations: the model page and the mission page
+  for (const [page_, sim] of [['robot', 'robot'], ['tasks', 'tasks']]) {
+    const t = await c.newPage();
+    t.on('pageerror', (e) => { console.log('PAGEERROR', e.message); fails++; });
+    await t.goto(`${SITE}/sim/${page_}/?id=exomy&test=1`, { waitUntil: 'load' });
+    await t.waitForFunction(() => window.__sim && (window.__sim.ready || window.__sim.error), null, { timeout: 180000 });
+    if (sim === 'tasks') {
+      await t.evaluate(() => { window.__sim.advance(0.2); window.prTrack.flush(); });
+      await sleep(2500);
+      ok(!has(stored(), 'mission_start', (e) => e.props.robot === 'exomy'), 'tasks: no mission_start before the visitor moves');
+      await t.keyboard.down('KeyW');
+      await t.evaluate(() => window.__sim.advance(0.5));
+      await t.keyboard.up('KeyW');
+    }
+    await t.evaluate(() => window.prTrack.flush());
+    ev = await waitFor((e) => has(e, 'sim_loaded', (x) => x.props.sim === sim) && (sim !== 'tasks' || has(e, 'mission_start', (x) => x.props.robot === 'exomy')));
+    ok(has(ev, 'sim_load_start', (e) => e.props.sim === sim && e.props.robot === 'exomy'), `${sim}: sim_load_start {robot}`);
+    ok(has(ev, 'sim_loaded', (e) => e.props.sim === sim && e.props.robot === 'exomy' && e.props.ms > 0), `${sim}: sim_loaded {robot, ms}`);
+    if (sim === 'tasks') ok(has(ev, 'mission_start', (e) => e.props.robot === 'exomy' && !!e.props.mission), 'tasks: mission_start {robot, mission}');
+    await t.close();
+  }
+
   // arena
   const r = await c.newPage();
   await r.goto(SITE + '/sim/arena/?debug', { waitUntil: 'load' });

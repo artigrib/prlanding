@@ -11,7 +11,7 @@
     "domain": { "type": "string", "pattern": "^[a-z0-9.-]{1,80}$" },
     "utm": { "type": "string", "pattern": "^[a-z0-9_.+-]{1,40}$" },
     "lang": { "type": "string", "enum": ["cs", "en"] },
-    "sim": { "type": "string", "enum": ["so101", "arena", "nastaveni", "objects", "lerobot"] },
+    "sim": { "type": "string", "enum": ["so101", "arena", "nastaveni", "objects", "lerobot", "robot", "tasks"] },
     "seconds": { "type": "integer", "min": 0, "max": 86400 },
     "ms": { "type": "integer", "min": 0, "max": 600000 }
   },
@@ -32,24 +32,24 @@
       }
     },
     "sim_load_start": {
-      "description": "A simulator started loading its engine.",
-      "props": { "sim": "sim" }
+      "description": "A simulator started loading its engine. robot = the model, on the catalogue simulations (sim = robot or tasks).",
+      "props": { "sim": "sim", "robot": "slug" }
     },
     "sim_loaded": {
       "description": "The simulator is ready. ms = time from load start; detail = scene variant.",
-      "props": { "sim": "sim", "ms": "ms", "detail": { "type": "string", "enum": ["plain", "objects"] } }
+      "props": { "sim": "sim", "robot": "slug", "ms": "ms", "detail": { "type": "string", "enum": ["plain", "objects"] } }
     },
     "sim_load_failed": {
       "description": "The simulator could not start.",
-      "props": { "sim": "sim", "reason": { "type": "string", "enum": ["no_webgl", "no_wasm", "error", "context_lost"] } }
+      "props": { "sim": "sim", "robot": "slug", "reason": { "type": "string", "enum": ["no_webgl", "no_wasm", "error", "context_lost"] } }
     },
     "mission_start": {
-      "description": "First interaction in a fresh attempt of a mission (SO-101).",
-      "props": { "mission": "slug" }
+      "description": "First interaction in a fresh attempt of a mission. robot = the model, on the catalogue simulations; missing = SO-101.",
+      "props": { "mission": "slug", "robot": "slug" }
     },
     "mission_win": {
       "description": "A mission was completed. assisted = the planner (hint/solution) or a replay solved it.",
-      "props": { "mission": "slug", "stars": { "type": "integer", "min": 0, "max": 3 }, "seconds": "seconds", "assisted": { "type": "boolean" } }
+      "props": { "mission": "slug", "robot": "slug", "stars": { "type": "integer", "min": 0, "max": 3 }, "seconds": "seconds", "assisted": { "type": "boolean" } }
     },
     "hint_used": {
       "description": "The visitor pressed a hint button. level 1 = hint in the HUD (after 20 s), 2 = hint in the mission card.",
@@ -98,6 +98,10 @@
     "kit_view": {
       "description": "A kit (product) page was shown.",
       "props": { "kit": "slug" }
+    },
+    "shop_click": {
+      "description": "A link to a shop was opened from a buying plan. shop = the supplier id in the plan data, robot = the plan, kind = a single part or a ready-made kit. Never the address or the part.",
+      "props": { "shop": "slug", "robot": "slug", "kind": { "type": "string", "enum": ["part", "kit"] } }
     },
     "waitlist_submit": {
       "description": "The waitlist form was sent successfully. interest = the ticked options (comma list of option ids), never the e-mail.",
