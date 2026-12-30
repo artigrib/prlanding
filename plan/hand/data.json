@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "hand",
-  "generated": "2026-12-27",
+  "generated": "2026-12-30",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
@@ -913,6 +913,23 @@
    "role": "Board to computer",
    "role_cs": "Deska k počítači",
    "part": "usb-c-data-cable-1m"
+  }
+ ],
+ "notes": [
+  {
+   "id": "kit",
+   "level": "info",
+   "title": "Ready-made kit",
+   "title_cs": "Hotová sada",
+   "text": "OpenELAB sells the Seeed Studio Amazing Hand kit, left or right, for €124.90. It has 8 servos, a servo driver board, a 5 V adapter, the structural parts and screws. Both versions were sold out with pre-orders open when we checked. We did not compare it line by line.",
+   "text_cs": "OpenELAB prodává sadu Seeed Studio Amazing Hand, levou nebo pravou, za 124,90 €. Obsahuje 8 serv, řídicí desku serv, 5V adaptér, konstrukční díly a šrouby. Při naší kontrole byly obě verze vyprodané, s možností předobjednávky. Řádek po řádku ji neporovnáváme.",
+   "sources": [
+    {
+     "label": "Seeed Studio Amazing Hand (OpenELAB)",
+     "url": "https://openelab.io/products/seeed-studio-amazing-hand-the",
+     "checked": "2026-12-30"
+    }
+   ]
   }
  ]
 }
