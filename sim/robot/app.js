@@ -4,10 +4,11 @@
 
 import { pickLang, STRINGS } from '../core/i18n.js';
 import { tr } from '../core/meta.js';
-import { hasWebGL, loadRobot, RobotSim } from '../core/engine.js';
+import { hasWebGL, loadMeta, loadRobot, RobotSim } from '../core/engine.js';
 import { JointPanel } from '../core/panel.js';
 import { Controls } from '../core/controls.js';
 import { MODELS_DIR } from '../core/mujoco.js';
+import { track } from '../core/track.js';
 
 const params = new URLSearchParams(location.search);
 const lang = pickLang();
@@ -28,7 +29,8 @@ const text = { 'loader-t': S.loading, 'joints-h': S.joints, 'b-home': S.home, 'b
   keys: S.keys, 'list-h': S.other, 'bar-t': S.title, 'kit-t': S.kit, 'tasks-t': S.tasks };
 for (const [k, v] of Object.entries(text)) $(k).textContent = v;
 
-function fail(msg, err) {
+function fail(msg, err, reason = 'error') {
+  if (id) track('sim_load_failed', { sim: 'robot', robot: id, reason }, { once: true });
   api.error = msg + (err ? ': ' + err.message : '');
   $('loader').hidden = true;
   $('err').hidden = false; $('err').textContent = msg;
@@ -57,7 +59,9 @@ async function showList(heading) {
 
 async function start() {
   if (!id) return showList(S.title);
-  if (!hasWebGL()) return fail(S.noWebGL);
+  if (!hasWebGL()) return fail(S.noWebGL, null, 'no_webgl');
+  const t0 = performance.now();
+  loadMeta(id).then(() => track('sim_load_start', { sim: 'robot', robot: id }), () => { /* a wrong id is not a simulation */ });
   let parts;
   try {
     parts = await loadRobot(id, (f) => { $('prog').style.width = Math.round(f * 100) + '%'; });
@@ -85,7 +89,7 @@ async function start() {
   const sim = new RobotSim(parts, {
     canvas: $('c'),
     onFrame: (dt) => controls.tick(dt),
-    onContextLost: () => fail(S.failed),
+    onContextLost: () => fail(S.failed, null, 'context_lost'),
     onContextRestored: () => { $('err').hidden = true; api.error = null; }
   });
   const J = sim.joints;
@@ -122,6 +126,7 @@ async function start() {
   });
   $('loader').hidden = true;
   api.ready = true;
+  track('sim_loaded', { sim: 'robot', robot: meta.id, ms: Math.round(performance.now() - t0) });
 }
 
 start().catch((e) => fail(S.failed, e));

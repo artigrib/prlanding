@@ -17,6 +17,7 @@ import { fetchBytes } from '../core/fetch.js';
 import { taskReader, workspace, Mission, Recorder, missionText } from '../core/tasks.js';
 import { exportLeRobotZip } from '../core/lerobot.js';
 import { downloadBytes } from '../core/dataset.js';
+import { track } from '../core/track.js';
 
 const params = new URLSearchParams(location.search);
 const lang = pickLang();
@@ -64,7 +65,8 @@ function tickImage() {
   return c;
 }
 
-function fail(msg, err) {
+function fail(msg, err, reason = 'error') {
+  track('sim_load_failed', { sim: 'tasks', robot: id, reason }, { once: true });
   api.error = msg + (err ? ': ' + err.message : '');
   $('loader').hidden = true;
   $('err').hidden = false; $('err').textContent = msg;
@@ -105,7 +107,9 @@ async function start() {
     if (meta.page && !meta.page.startsWith('/sim/tasks/')) { location.replace(new URL('../..' + meta.page, location.href).href + (lang === 'en' ? '?lang=en' : '')); return; }
     return showList(tr(meta.name, lang), L.noTasks, id);
   }
-  if (!hasWebGL()) return fail(S.noWebGL);
+  if (!hasWebGL()) return fail(S.noWebGL, null, 'no_webgl');
+  const t0 = performance.now();
+  track('sim_load_start', { sim: 'tasks', robot: id });
   let parts;
   try {
     parts = await loadRobot(id, (f) => { $('prog').style.width = Math.round(f * 100) + '%'; },
@@ -125,13 +129,13 @@ async function start() {
   const a = document.createElement('a'); a.href = meta.source.cad; a.rel = 'noopener'; a.textContent = S.source;
   src.append(a, ` · ${meta.source.authors} · ${S.licence} ${meta.source.license}`);
 
-  let controls, mission = null, rec, recOn = false;
+  let controls, mission = null, rec, recOn = false, touched = false;
   const episodes = [];
   const sim = new RobotSim(parts, {
     canvas: $('c'),
     onFrame: (dt) => controls.tick(dt),
     afterStep: (dt) => step(dt),
-    onContextLost: () => fail(S.failed),
+    onContextLost: () => fail(S.failed, null, 'context_lost'),
     onContextRestored: () => { $('err').hidden = true; api.error = null; }
   });
   const { mj } = parts, m = sim.m, d = sim.d, J = sim.joints;
@@ -230,7 +234,7 @@ async function start() {
   function begin(nextSeed = seed) {
     seed = nextSeed;
     if (rec.recording) rec.stop(false);                 // a restarted round is not a demonstration
-    sim.reset(); input.release(); input.pick(-1);
+    sim.reset(); input.release(); input.pick(-1); touched = false;
     mission = new Mission({ mj, m, d, meta, ws }, kind, seed).start();
     const tip = kind === 'drive' ? null : mission.targets[0].tip;      // two arms: start with the one the first point belongs to
     input.setMode(input.modes.find((x) => x.kind === 'arm' && x.tip === tip) || modeFor(input.modes, kind));
@@ -251,8 +255,17 @@ async function start() {
     const t = mission.targets[mission.k], arm = t && input.modes.find((x) => x.kind === 'arm' && x.tip === t.tip);
     if (arm && input.mode.kind === 'arm') input.setMode(arm);
   }
+  /** The visitor's first move in a round: watching the page load is not playing. */
+  function firstMove() {
+    if (touched || !mission || mission.done) return;
+    touched = true;
+    track('mission_start', { mission: kind, robot: meta.id });
+  }
+  $('c').addEventListener('pointerdown', firstMove);
+  $('joints').addEventListener('input', firstMove);
   function step(dt) {
     if (!mission) return;
+    if (!touched && (input.held.size || input.stick.x || input.stick.y)) firstMove();
     rec.tick();
     if (mission.done) return;
     const r = mission.update(dt);
@@ -265,6 +278,7 @@ async function start() {
     if (controls.touch && navigator.vibrate) navigator.vibrate(25);
   }
   function finish() {
+    track('mission_win', { mission: kind, robot: meta.id, seconds: Math.round(mission.time), assisted: false });
     let saved = false;
     if (rec.recording) { const demo = rec.stop(true); if (demo) { episodes.push(demo); saved = true; } }
     $('win-h').textContent = L.done;
@@ -323,6 +337,7 @@ async function start() {
   });
   $('loader').hidden = true;
   api.ready = true;
+  track('sim_loaded', { sim: 'tasks', robot: meta.id, ms: Math.round(performance.now() - t0) });
 }
 
 start().catch((e) => fail(S.failed, e));

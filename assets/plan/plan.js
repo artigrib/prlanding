@@ -5,6 +5,7 @@
 // State (configuration, ticks, tracking numbers) lives only in this browser (localStorage, guarded).
 // No network calls besides loading the data file; no carrier APIs; no accounts.
 import { buildPlan, checkPartVariant, soldOut, stockState, stockText, isoToday } from './plan-core.mjs';
+import { watchShopClicks } from './shop-click.mjs';
 
 const host = document.getElementById('plan');
 const L = host.dataset.lang === 'en' ? 'en' : 'cs';
@@ -140,6 +141,9 @@ try {
   $('plan-groups').innerHTML = `<p class="doc-note"><i aria-hidden="true"></i><span>${L === 'en' ? 'The plan data could not be loaded. Try reloading the page.' : 'Data plánu se nepodařilo načíst. Zkuste stránku načíst znovu.'}</span></p>`;
   throw e;
 }
+
+watchShopClicks(document, { suppliers: data.suppliers, robot: ROBOT,
+  track: (name, props) => (window.prTrackQ = window.prTrackQ || []).push([name, props]) });
 
 // short layout (page.compact in the robot's map): short part names and the guide step of each part come with the page
 const C = host.dataset.compact ? JSON.parse(host.dataset.compact) : null;
