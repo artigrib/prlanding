@@ -1,0 +1,11 @@
+LeKiwi assembly step images (img/assembly/lekiwi/) — printedrobotics.cz
+=======================================================================
+
+Photos (.jpg, .webp): the authors' assembly photos, media/assembly_imgs
+          https://github.com/SIGRobotics-UIUC/LeKiwi/tree/efa608d7
+          SIGRobotics UIUC (LeKiwi contributors)
+Licence:  Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+
+Changes by printedrobotics.cz (2026-12-31): cropped or centred on 1200 x 900, scaled, recompressed, metadata
+removed. Made with tools/render-kit/lekiwi-figs.py. Nothing in the photos is retouched.
+The .svg diagrams are our own drawings.

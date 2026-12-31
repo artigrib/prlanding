@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<!-- Keys: W forward, S back, A left, D right, Z and X turn, R faster, F slower. Schematic, drawn by printedrobotics.cz, see NOTICE.txt. -->
+<rect width="1200" height="900" fill="#EEEEEB"/>
+<rect x="230" y="300" width="110" height="110" rx="16" fill="#E8461E" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="285" y="372" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="46" text-anchor="middle" fill="#FFFFFF">W</text>
+<rect x="105" y="430" width="110" height="110" rx="16" fill="#E8461E" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="160" y="502" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="46" text-anchor="middle" fill="#FFFFFF">A</text>
+<rect x="230" y="430" width="110" height="110" rx="16" fill="#E8461E" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="285" y="502" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="46" text-anchor="middle" fill="#FFFFFF">S</text>
+<rect x="355" y="430" width="110" height="110" rx="16" fill="#E8461E" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="410" y="502" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="46" text-anchor="middle" fill="#FFFFFF">D</text>
+<path d="M285 280 V200 M262 226 L285 200 L308 226" stroke="#0E0E0E" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M285 560 V640 M262 614 L285 640 L308 614" stroke="#0E0E0E" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85 485 H20 M44 462 L20 485 L44 508" stroke="#0E0E0E" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M485 485 H550 M526 462 L550 485 L526 508" stroke="#0E0E0E" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="680" y="300" width="110" height="110" rx="16" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="735" y="372" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="46" text-anchor="middle" fill="#0E0E0E">Z</text>
+<rect x="820" y="300" width="110" height="110" rx="16" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="875" y="372" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="46" text-anchor="middle" fill="#0E0E0E">X</text>
+<rect x="680" y="500" width="110" height="110" rx="16" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="735" y="572" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="46" text-anchor="middle" fill="#0E0E0E">R</text>
+<rect x="820" y="500" width="110" height="110" rx="16" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="875" y="572" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="46" text-anchor="middle" fill="#0E0E0E">F</text>
+<path d="M770 270 a45 45 0 1 0 -75 -10 M695 260 l-6 -34 M695 260 l32 -12" stroke="#0E0E0E" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M840 270 a45 45 0 1 1 75 -10 M915 260 l6 -34 M915 260 l-32 -12" stroke="#0E0E0E" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="735" y="690" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="60" text-anchor="middle" fill="#0E0E0E">+</text>
+<text x="875" y="690" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="60" text-anchor="middle" fill="#0E0E0E">−</text>
+</svg>

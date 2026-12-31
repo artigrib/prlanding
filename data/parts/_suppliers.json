@@ -923,6 +923,23 @@
     2,
     5
    ]
+  },
+  "welectron": {
+   "name": "Welectron",
+   "country": "DE",
+   "url": "https://www.welectron.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    6,
+    15
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    8
+   ],
+   "shipping_note": "Prices incl. 19 % German VAT, plus shipping; the cost for Czechia is shown at checkout.",
+   "shipping_note_cs": "Ceny včetně 19% německé DPH, plus doprava; cenu do Česka ukáže pokladna."
   }
  }
 }

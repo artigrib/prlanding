@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "lekiwi",
-  "generated": "2026-12-30",
+  "generated": "2026-12-31",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
@@ -254,6 +254,23 @@
    ],
    "duty_eur_per_line": 3,
    "shipping_status": "estimate"
+  },
+  "welectron": {
+   "name": "Welectron",
+   "country": "DE",
+   "url": "https://www.welectron.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    6,
+    15
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    8
+   ],
+   "shipping_note": "Prices incl. 19 % German VAT, plus shipping; the cost for Czechia is shown at checkout.",
+   "shipping_note_cs": "Ceny včetně 19% německé DPH, plus doprava; cenu do Česka ukáže pokladna."
   }
  },
  "variants": {
@@ -303,7 +320,7 @@
     {
      "component": "lekiwi.camera",
      "qty": 2,
-     "source": "waveshare"
+     "source": "welectron"
     },
     {
      "component": "lekiwi.battery",
@@ -413,7 +430,7 @@
     {
      "component": "lekiwi.camera",
      "qty": 2,
-     "source": "waveshare"
+     "source": "welectron"
     },
     {
      "component": "lekiwi.battery",
@@ -496,7 +513,7 @@
     {
      "component": "lekiwi.camera",
      "qty": 2,
-     "source": "waveshare"
+     "source": "welectron"
     },
     {
      "component": "lekiwi.battery",
@@ -599,20 +616,19 @@
  ],
  "build_time": {
   "status": "estimate",
-  "note": "Stage estimates for a first build, not measurements. Stages follow the LeKiwi guide and the LeRobot docs.",
+  "note": "Stage estimates for a first build, not measurements; the stages are those of our assembly guide. The authors give 2 h for the assembly without the arm.",
   "guide": {
-   "cs": "https://huggingface.co/docs/lerobot/lekiwi",
-   "en": "https://huggingface.co/docs/lerobot/lekiwi"
+   "cs": "navody/lekiwi-sestaveni/",
+   "en": "en/guides/lekiwi-assembly/"
   },
-  "guide_label": "LeKiwi (LeRobot docs)",
-  "printer_h_per_unit": 30,
+  "printer_h_per_unit": 34,
   "printer_status": "estimate",
-  "printer_note": "Our estimate for base + SO-101 parts; the project gives no print time.",
+  "printer_note": "The authors give about 34 hours for all parts (3DPrinting.md); your printer may differ.",
   "stages": [
    {
     "id": "e0",
-    "name": "Before you build: servo labels, Pi image",
-    "name_cs": "Před stavbou: štítky serv, obraz pro Pi",
+    "name": "Before you build",
+    "name_cs": "Před stavbou",
     "h": [
      1,
      2
@@ -631,8 +647,8 @@
    },
    {
     "id": "e2",
-    "name": "Base: wheels, servos, battery, Pi",
-    "name_cs": "Základna: kola, serva, baterie, Pi",
+    "name": "Power and base",
+    "name_cs": "Napájení a základna",
     "h": [
      3,
      5
@@ -640,8 +656,8 @@
    },
    {
     "id": "e3",
-    "name": "SO-101 follower (and leader)",
-    "name_cs": "Follower SO-101 (a leader)",
+    "name": "Arm and top plate",
+    "name_cs": "Ruka a horní deska",
     "h": [
      4,
      8
@@ -649,8 +665,8 @@
    },
    {
     "id": "e4",
-    "name": "Software, calibration, first drive",
-    "name_cs": "Software, kalibrace, první jízda",
+    "name": "Software and first drive",
+    "name_cs": "Software a první jízda",
     "h": [
      2,
      4
@@ -712,6 +728,26 @@
    "title_cs": "Ruka je SO-101",
    "text": "The arm parts are the same as in our SO-101 plan (12 V follower). If you already have an SO-101, choose 'Base only'.",
    "text_cs": "Díly ruky jsou stejné jako v našem plánu SO-101 (follower 12 V). Pokud SO-101 už máte, zvolte „Jen základna“."
+  },
+  {
+   "id": "camera",
+   "level": "verify",
+   "title": "The camera has to fit the mounts",
+   "title_cs": "Kamera musí sedět na držáky",
+   "text": "The authors’ camera mounts have holes 28 × 28 mm apart. The Arducam UB0233 fits them. It was out of stock at Welectron on 31 December 2026; the authors link the same camera on Amazon. A smaller board, such as the 25 × 25 mm Waveshare OV2735, can’t be screwed on.",
+   "text_cs": "Držáky kamer od autorů mají otvory 28 × 28 mm od sebe. Sedí na ně Arducam UB0233. Ve Welectronu byla 31. 12. 2026 vyprodaná, autoři odkazují na stejnou kameru na Amazonu. Menší deska, třeba Waveshare OV2735 25 × 25 mm, přišroubovat nejde.",
+   "sources": [
+    {
+     "label": "LeKiwi – Assembly",
+     "url": "https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/Assembly.md",
+     "checked": "2026-12-31"
+    },
+    {
+     "label": "Arducam UB0233 (Welectron)",
+     "url": "https://www.welectron.com/Arducam-UB0233-5MP-Wide-Angle-USB-Camera-for-Computer_1",
+     "checked": "2026-12-31"
+    }
+   ]
   },
   {
    "id": "battery",
@@ -960,40 +996,47 @@
   },
   {
    "id": "lekiwi.camera",
-   "name": "USB camera module OV2735, 2 MP 1080p UVC, 96°, USB-C (Waveshare 33122)",
-   "name_cs": "USB kamera OV2735, 2 MP 1080p UVC, 96°, USB-C (Waveshare 33122)",
+   "name": "USB camera module Arducam UB0233, 5 MP OV5648 UVC, 90°, 1 m cable",
+   "name_cs": "USB kamera Arducam UB0233, 5 MP OV5648 UVC, 90°, kabel 1 m",
    "specs": {
-    "sensor": "OV2735, 1920 × 1080",
-    "fov": "96°",
-    "board": "25 × 25 mm",
-    "interface": "USB 2.0 Type-C, UVC"
+    "sensor": "OV5648, 2592 × 1944",
+    "fov": "90° horizontal",
+    "board": "32 × 32 mm",
+    "holes": "28 × 28 mm apart",
+    "interface": "USB 2.0, UVC, 1 m cable",
+    "current": "max 250 mA"
    },
    "constraints": [],
    "substitutes": [],
+   "other_options": [
+    "Amazon, ASIN B0972KK7BC: the listing LeKiwi’s authors link (price not checked, 2026-12-31)"
+   ],
    "sources": [
     {
-     "id": "waveshare",
-     "supplier": "waveshare",
-     "label": "Waveshare.com – OV2735 2MP USB Camera (A), SKU 33122",
-     "url": "https://www.waveshare.com/product/ai/cameras/ai-usb-cameras/ov2735-2mp-usb-camera-a.htm",
-     "price": 14.99,
-     "currency": "USD",
+     "id": "welectron",
+     "supplier": "welectron",
+     "label": "Welectron – Arducam UB0233 5MP Wide Angle USB Camera",
+     "url": "https://www.welectron.com/Arducam-UB0233-5MP-Wide-Angle-USB-Camera-for-Computer_1",
+     "price": 47.9,
+     "currency": "EUR",
      "per": 1,
-     "stock": "Not stated (Add to Cart shown)",
+     "stock": "Out of stock (31 Dec 2026)",
      "eta_days": [
       7,
       21
      ],
-     "vat_customs": "Non-EU (China) seller: under 150 € VAT is due on import (IOSS at checkout if the shop uses it, otherwise collected by the carrier) plus the EU 3 € per tariff line duty (from 1 Jul 2026). Over 150 €: import duty + VAT + carrier fee.",
-     "checked": "2026-12-18",
+     "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-31",
      "status": "verified",
-     "recommend": true
+     "recommend": true,
+     "note": "Out of stock on 31 Dec 2026: ask for a date, or look for the same model elsewhere. The delivery time is our estimate.",
+     "note_cs": "31. 12. 2026 vyprodáno: zeptejte se na termín, nebo stejný model hledejte jinde. Doba dodání je náš odhad."
     }
    ],
    "group": "Base",
-   "role": "Front and wrist cameras (any small UVC camera that fits the mounts)",
-   "role_cs": "Přední kamera a kamera na zápěstí (jakákoli malá UVC kamera do držáků)",
-   "part": "usb-camera-ov2735"
+   "role": "Front and wrist cameras (the authors’ mounts need holes 28 × 28 mm apart)",
+   "role_cs": "Přední kamera a kamera na zápěstí (držáky autorů mají otvory 28 × 28 mm od sebe)",
+   "part": "usb-camera-arducam-ub0233"
   },
   {
    "id": "lekiwi.battery",
@@ -1230,8 +1273,8 @@
     }
    ],
    "group": "Base",
-   "role": "Base and arm screws",
-   "role_cs": "Šrouby základny a ruky",
+   "role": "Base and top plate screws; buy 4× M2.5×12 and 16× self-tapping M2×5 separately",
+   "role_cs": "Šrouby základny a horní desky; 4× M2,5×12 a 16× samořezné M2×5 kupte zvlášť",
    "part": "screw-assortment-m2-m3-m4"
   },
   {
