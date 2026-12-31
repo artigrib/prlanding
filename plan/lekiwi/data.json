@@ -756,6 +756,26 @@
    "title_cs": "Vodiče baterie spojujte po jednom",
    "text": "The pack arrives charged and with bare wires. Insulate one wire while you work on the other, solder red to the plus of the socket (centre pin) and check the polarity with a multimeter before you plug in the robot. To charge, unplug the robot and plug the charger into the same socket.",
    "text_cs": "Akumulátor přijde nabitý a s volnými vodiči. Když pracujete s jedním, druhý mějte zaizolovaný. Červený připájejte na plus zásuvky (střední kolík) a před zapojením robota ověřte polaritu multimetrem. Při nabíjení odpojte robota a nabíječku zapojte do stejné zásuvky."
+  },
+  {
+   "id": "kit",
+   "level": "info",
+   "title": "Ready-made kits of the base",
+   "title_cs": "Hotové sady základny",
+   "text": "OpenELAB sells two kits of the LeKiwi base. The Seeed Studio kit (€229.95) has printed parts and a 12 V battery, but no Raspberry Pi or camera. The WowRobo kit costs €317.99 without a Raspberry Pi and €497.96 with a Raspberry Pi 5; it includes a battery and one camera. Neither includes the arm. The shop marked the Seeed kit and the WowRobo kit without a Pi as sold out, so check availability first. We did not compare them line by line.",
+   "text_cs": "OpenELAB prodává dvě sady základny LeKiwi. Sada Seeed Studio (229,95 €) má tištěné díly a 12V baterii, ale ne Raspberry Pi ani kameru. Sada WowRobo stojí 317,99 € bez Raspberry Pi a 497,96 € s Raspberry Pi 5; obsahuje baterii a jednu kameru. Ruka není ani v jedné. Sadu Seeed a sadu WowRobo bez Pi obchod označoval jako vyprodané, dostupnost si proto nejdřív ověřte. Řádek po řádku je neporovnáváme.",
+   "sources": [
+    {
+     "label": "Seeed Studio LeKiwi Kit (OpenELAB)",
+     "url": "https://openelab.io/cs/products/seeed-studio-lekiwi-kit12v-version-mobile-base-with-3d-printed-parts-and-battery",
+     "checked": "2026-11-22"
+    },
+    {
+     "label": "WowRobo LeKiwi (OpenELAB)",
+     "url": "https://openelab.io/cs/products/wowrobo-robotics-lekiwi-mobile-robot",
+     "checked": "2026-12-30"
+    }
+   ]
   }
  ],
  "components": [

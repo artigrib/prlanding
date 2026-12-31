@@ -2,7 +2,7 @@
  "$schema": "./schema/robot.schema.json",
  "meta": {
   "robot": "xle",
-  "generated": "2026-12-26",
+  "generated": "2026-12-30",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
@@ -365,6 +365,21 @@
    "title_cs": "Bez leader rukou",
    "text": "XLeRobot is driven with a keyboard, gamepad, Joy-Con or VR headset, so the BOM has no leader arms. Add two SO-101 leaders from our SO-101 plan if you want arm-to-arm teleoperation.",
    "text_cs": "XLeRobot se ovládá klávesnicí, gamepadem, Joy-Conem nebo VR brýlemi, proto BOM nemá leader ruce. Pro teleoperaci rukou přidejte dva leadery z našeho plánu SO-101."
+  },
+  {
+   "id": "kit",
+   "level": "info",
+   "title": "Ready-made kits",
+   "title_cs": "Hotové sady",
+   "text": "OpenELAB sells the WowRobo XLeRobot in two versions. The combo (€973.93) has two assembled SO-101 follower arms, three cameras and the servos and wheels of the base. The base expansion (€402.10) has only structural parts, fasteners, wiring and one camera. Neither includes a computer or a power bank. Check availability before you order. We did not compare them line by line.",
+   "text_cs": "OpenELAB prodává WowRobo XLeRobot ve dvou verzích. Combo (973,93 €) obsahuje dvě sestavené ruce SO-101 follower, tři kamery a serva i kola základny. Rozšíření základny (402,10 €) má jen konstrukční díly, spojovací materiál, kabeláž a jednu kameru. Počítač ani powerbanka nejsou v žádné z nich. Před objednáním ověřte dostupnost. Řádek po řádku je neporovnáváme.",
+   "sources": [
+    {
+     "label": "WowRobo XLeRobot (OpenELAB)",
+     "url": "https://openelab.io/sv/products/wowrobo-robotics-xlerobot-dual-arm",
+     "checked": "2026-12-30"
+    }
+   ]
   }
  ],
  "components": [
