@@ -185,6 +185,7 @@
       m = /^\/plan\/([a-z0-9]+)\/?$/.exec(u.pathname);
       if (m) return '/en/plan/' + m[1] + '/' + u.search + u.hash;
       if (u.pathname === '/navody/koch-sestaveni/') return '/en/guides/koch-assembly/' + u.search + u.hash;
+      if (u.pathname === '/navody/lekiwi-sestaveni/') return '/en/guides/lekiwi-assembly/' + u.search + u.hash;
       if (u.pathname === '/navody/openflexure-sestaveni/') return '/en/guides/openflexure-assembly/' + u.search + u.hash;
       if (u.pathname === '/navody/poseidon-sestaveni/') return '/en/guides/poseidon-assembly/' + u.search + u.hash;
       if (u.pathname === '/navody/otto-sestaveni/') return '/en/guides/otto-assembly/' + u.search + u.hash;

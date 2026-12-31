@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<!-- The robot plug is out of the battery socket and the charger plug is in. Schematic, drawn by printedrobotics.cz, see NOTICE.txt. -->
+<rect width="1200" height="900" fill="#EEEEEB"/>
+<rect x="80" y="330" width="260" height="230" rx="14" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="210" y="430" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="38" text-anchor="middle" fill="#0E0E0E">3S2P</text>
+<text x="210" y="482" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="32" text-anchor="middle" fill="#0E0E0E">≈ 11 V</text>
+<path d="M340 445 H440" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M340 445 H440" fill="none" stroke="#7A7A74" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="440" y="400" width="110" height="90" rx="12" fill="#4E4E4A" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M680 445 C780 445 780 300 880 300" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M680 445 C780 445 780 300 880 300" fill="none" stroke="#7A7A74" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="570" y="407" width="120" height="76" rx="10" fill="#E8461E" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="880" y="210" width="230" height="180" rx="14" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="995" y="290" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="38" text-anchor="middle" fill="#0E0E0E">3S</text>
+<text x="995" y="338" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="34" text-anchor="middle" fill="#0E0E0E">2 A</text>
+<path d="M1110 270 H1150 M1110 330 H1150" stroke="#2A2A28" stroke-width="12" stroke-linecap="round"/>
+<path d="M700 660 C800 660 780 700 880 700" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M700 660 C800 660 780 700 880 700" fill="none" stroke="#7A7A74" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="590" y="622" width="120" height="76" rx="10" fill="#ADADA7" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="880" y="620" width="230" height="160" rx="14" fill="#2E3A33" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="995" y="712" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="38" text-anchor="middle" fill="#FFFFFF">LeKiwi</text>
+<path d="M610 560 L690 600 M690 560 L610 600" stroke="#E8461E" stroke-width="12" stroke-linecap="round"/>
+</svg>
