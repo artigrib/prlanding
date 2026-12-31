@@ -7,7 +7,7 @@
     "model": 28,
     "components": 28,
     "plan": 28,
-    "guide": 8,
+    "guide": 9,
     "sim_at_target": 28,
     "components_base_schema": 28,
     "done": 28
@@ -82,7 +82,7 @@
           "other": 0
         },
         "oldest_checked": "2026-10-27",
-        "newest_checked": "2026-12-27"
+        "newest_checked": "2026-12-31"
       },
       "plan": true,
       "plan_pages": {
@@ -92,7 +92,7 @@
       "sim": "S3",
       "sim_target": "S3",
       "sim_page": "sim/robot/?id=lekiwi",
-      "guide": false,
+      "guide": true,
       "device": false,
       "done": {
         "components": true,

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<!-- 1: battery wires to the DC socket, 2: the meter shows plus on the centre contact. Schematic, drawn by printedrobotics.cz, see NOTICE.txt. -->
+<rect width="1200" height="900" fill="#EEEEEB"/>
+<circle cx="170" cy="170" r="28" fill="#0E0E0E"/><text x="170" y="181" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="32" text-anchor="middle" fill="#FFFFFF">1</text>
+<path d="M330 390 C420 390 420 420 500 420 H640" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M330 390 C420 390 420 420 500 420 H640" fill="none" stroke="#E8461E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 470 C420 470 420 460 500 460 H640" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M330 470 C420 470 420 460 500 460 H640" fill="none" stroke="#2A2A28" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="90" y="330" width="240" height="210" rx="14" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="210" y="425" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="36" text-anchor="middle" fill="#0E0E0E">3S2P</text>
+<text x="210" y="475" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="32" text-anchor="middle" fill="#0E0E0E">≈ 11 V</text>
+<rect x="480" y="404" width="90" height="32" rx="8" fill="#ADADA7" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="480" y="444" width="90" height="32" rx="8" fill="#ADADA7" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="640" y="385" width="150" height="110" rx="16" fill="#4E4E4A" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="790" cy="440" r="46" fill="#2A2A28" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="790" cy="440" r="13" fill="#E8461E"/>
+<circle cx="1010" cy="170" r="28" fill="#0E0E0E"/><text x="1010" y="181" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="32" text-anchor="middle" fill="#FFFFFF">2</text>
+<rect x="920" y="560" width="200" height="270" rx="18" fill="#D9A400" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="945" y="590" width="150" height="80" rx="8" fill="#E9E9E4" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1020" y="644" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="36" text-anchor="middle" fill="#0E0E0E">+11 V</text>
+<circle cx="1020" cy="745" r="40" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M970 830 C880 880 830 640 797 455" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M970 830 C880 880 830 640 797 455" fill="none" stroke="#E8461E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1070 830 C1190 900 1190 400 836 420" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M1070 830 C1190 900 1190 400 836 420" fill="none" stroke="#2A2A28" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

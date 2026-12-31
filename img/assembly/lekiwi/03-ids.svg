@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<!-- LeKiwi from above, the front is up: wheel servos 7 left, 8 back, 9 right, arm servos 1 to 6 in the middle. Schematic, drawn by printedrobotics.cz, see NOTICE.txt. -->
+<rect width="1200" height="900" fill="#EEEEEB"/>
+<circle cx="600" cy="500" r="235" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(351.4507091138661 356.5) rotate(-60)"><rect x="-95" y="-38" width="190" height="76" rx="20" fill="#ADADA7" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="-45" y="38" width="90" height="86" rx="8" fill="#4E4E4A" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(848.5492908861339 356.5) rotate(60)"><rect x="-95" y="-38" width="190" height="76" rx="20" fill="#ADADA7" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="-45" y="38" width="90" height="86" rx="8" fill="#4E4E4A" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(600.0 787.0) rotate(180)"><rect x="-95" y="-38" width="190" height="76" rx="20" fill="#ADADA7" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="-45" y="38" width="90" height="86" rx="8" fill="#4E4E4A" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+<circle cx="600" cy="455" r="62" fill="#FFFFFF" stroke="#2A2A28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="600" y="467" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="34" text-anchor="middle" fill="#0E0E0E">1–6</text>
+<circle cx="427" cy="400" r="40" fill="#E8461E"/><text x="427" y="413" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="38" text-anchor="middle" fill="#FFFFFF">7</text>
+<circle cx="773" cy="400" r="40" fill="#E8461E"/><text x="773" y="413" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="38" text-anchor="middle" fill="#FFFFFF">9</text>
+<circle cx="600" cy="700" r="40" fill="#E8461E"/><text x="600" y="713" font-family="Inter,Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="38" text-anchor="middle" fill="#FFFFFF">8</text>
+<path d="M600 200 V90 M600 90 l-34 40 M600 90 l34 40" stroke="#E8461E" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -45,7 +45,8 @@
   "readme",
   "laskakit",
   "dnaelektro",
-  "aliexpress"
+  "aliexpress",
+  "welectron"
  ],
  "variants": {
   "checks": {},
@@ -94,7 +95,7 @@
     {
      "component": "lekiwi.camera",
      "qty": 2,
-     "source": "waveshare"
+     "source": "welectron"
     },
     {
      "component": "lekiwi.battery",
@@ -204,7 +205,7 @@
     {
      "component": "lekiwi.camera",
      "qty": 2,
-     "source": "waveshare"
+     "source": "welectron"
     },
     {
      "component": "lekiwi.battery",
@@ -287,7 +288,7 @@
     {
      "component": "lekiwi.camera",
      "qty": 2,
-     "source": "waveshare"
+     "source": "welectron"
     },
     {
      "component": "lekiwi.battery",
@@ -390,20 +391,19 @@
  ],
  "build_time": {
   "status": "estimate",
-  "note": "Stage estimates for a first build, not measurements. Stages follow the LeKiwi guide and the LeRobot docs.",
+  "note": "Stage estimates for a first build, not measurements; the stages are those of our assembly guide. The authors give 2 h for the assembly without the arm.",
   "guide": {
-   "cs": "https://huggingface.co/docs/lerobot/lekiwi",
-   "en": "https://huggingface.co/docs/lerobot/lekiwi"
+   "cs": "navody/lekiwi-sestaveni/",
+   "en": "en/guides/lekiwi-assembly/"
   },
-  "guide_label": "LeKiwi (LeRobot docs)",
-  "printer_h_per_unit": 30,
+  "printer_h_per_unit": 34,
   "printer_status": "estimate",
-  "printer_note": "Our estimate for base + SO-101 parts; the project gives no print time.",
+  "printer_note": "The authors give about 34 hours for all parts (3DPrinting.md); your printer may differ.",
   "stages": [
    {
     "id": "e0",
-    "name": "Before you build: servo labels, Pi image",
-    "name_cs": "Před stavbou: štítky serv, obraz pro Pi",
+    "name": "Before you build",
+    "name_cs": "Před stavbou",
     "h": [
      1,
      2
@@ -422,8 +422,8 @@
    },
    {
     "id": "e2",
-    "name": "Base: wheels, servos, battery, Pi",
-    "name_cs": "Základna: kola, serva, baterie, Pi",
+    "name": "Power and base",
+    "name_cs": "Napájení a základna",
     "h": [
      3,
      5
@@ -431,8 +431,8 @@
    },
    {
     "id": "e3",
-    "name": "SO-101 follower (and leader)",
-    "name_cs": "Follower SO-101 (a leader)",
+    "name": "Arm and top plate",
+    "name_cs": "Ruka a horní deska",
     "h": [
      4,
      8
@@ -440,8 +440,8 @@
    },
    {
     "id": "e4",
-    "name": "Software, calibration, first drive",
-    "name_cs": "Software, kalibrace, první jízda",
+    "name": "Software and first drive",
+    "name_cs": "Software a první jízda",
     "h": [
      2,
      4
@@ -505,6 +505,26 @@
    "text_cs": "Díly ruky jsou stejné jako v našem plánu SO-101 (follower 12 V). Pokud SO-101 už máte, zvolte „Jen základna“."
   },
   {
+   "id": "camera",
+   "level": "verify",
+   "title": "The camera has to fit the mounts",
+   "title_cs": "Kamera musí sedět na držáky",
+   "text": "The authors’ camera mounts have holes 28 × 28 mm apart. The Arducam UB0233 fits them. It was out of stock at Welectron on 31 December 2026; the authors link the same camera on Amazon. A smaller board, such as the 25 × 25 mm Waveshare OV2735, can’t be screwed on.",
+   "text_cs": "Držáky kamer od autorů mají otvory 28 × 28 mm od sebe. Sedí na ně Arducam UB0233. Ve Welectronu byla 31. 12. 2026 vyprodaná, autoři odkazují na stejnou kameru na Amazonu. Menší deska, třeba Waveshare OV2735 25 × 25 mm, přišroubovat nejde.",
+   "sources": [
+    {
+     "label": "LeKiwi – Assembly",
+     "url": "https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/Assembly.md",
+     "checked": "2026-12-31"
+    },
+    {
+     "label": "Arducam UB0233 (Welectron)",
+     "url": "https://www.welectron.com/Arducam-UB0233-5MP-Wide-Angle-USB-Camera-for-Computer_1",
+     "checked": "2026-12-31"
+    }
+   ]
+  },
+  {
    "id": "battery",
    "level": "verify",
    "title": "Join the battery wires one at a time",
@@ -544,10 +564,10 @@
   },
   {
    "id": "lekiwi.camera",
-   "part": "usb-camera-ov2735",
+   "part": "usb-camera-arducam-ub0233",
    "group": "Base",
-   "role": "Front and wrist cameras (any small UVC camera that fits the mounts)",
-   "role_cs": "Přední kamera a kamera na zápěstí (jakákoli malá UVC kamera do držáků)"
+   "role": "Front and wrist cameras (the authors’ mounts need holes 28 × 28 mm apart)",
+   "role_cs": "Přední kamera a kamera na zápěstí (držáky autorů mají otvory 28 × 28 mm od sebe)"
   },
   {
    "id": "lekiwi.battery",
@@ -595,8 +615,8 @@
    "id": "lekiwi.screws",
    "part": "screw-assortment-m2-m3-m4",
    "group": "Base",
-   "role": "Base and arm screws",
-   "role_cs": "Šrouby základny a ruky"
+   "role": "Base and top plate screws; buy 4× M2.5×12 and 16× self-tapping M2×5 separately",
+   "role_cs": "Šrouby základny a horní desky; 4× M2,5×12 a 16× samořezné M2×5 kupte zvlášť"
   },
   {
    "id": "lekiwi.servo.c018",
@@ -654,5 +674,167 @@
    "role": "Leader to the table",
    "role_cs": "Leader ke stolu"
   }
- ]
+ ],
+ "page": {
+  "name": "LeKiwi",
+  "compact": true,
+  "cs": {
+   "form": [
+    {
+     "legend": "Co stavíte",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "full",
+       "label": "LeKiwi + leader"
+      },
+      {
+       "value": "robot",
+       "label": "Bez leaderu"
+      },
+      {
+       "value": "base",
+       "label": "Jen základna"
+      }
+     ]
+    },
+    {
+     "legend": "Tištěné díly",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "Vytisknu si sám"
+      },
+      {
+       "value": "service",
+       "label": "Tiskový servis"
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "form": [
+    {
+     "legend": "What are you building",
+     "name": "robot",
+     "choices": [
+      {
+       "value": "full",
+       "label": "LeKiwi + leader"
+      },
+      {
+       "value": "robot",
+       "label": "Without a leader"
+      },
+      {
+       "value": "base",
+       "label": "Base only"
+      }
+     ]
+    },
+    {
+     "legend": "Printed parts",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "I’ll print them"
+      },
+      {
+       "value": "service",
+       "label": "Print service"
+      }
+     ]
+    }
+   ]
+  },
+  "short": {
+   "lekiwi.wheel": {
+    "cs": "Omni kolo 100 mm",
+    "en": "Omni wheel, 100 mm"
+   },
+   "lekiwi.servo.base": {
+    "cs": "Servo kola STS3215 C018, 12 V",
+    "en": "Wheel servo STS3215 C018, 12 V"
+   },
+   "lekiwi.pi": {
+    "cs": "Raspberry Pi 5, 4 GB",
+    "en": "Raspberry Pi 5, 4 GB"
+   },
+   "lekiwi.sd": {
+    "cs": "Karta microSD 32 GB",
+    "en": "32 GB microSD card"
+   },
+   "lekiwi.camera": {
+    "cs": "Kamera Arducam UB0233",
+    "en": "Arducam UB0233 camera"
+   },
+   "lekiwi.battery": {
+    "cs": "Baterie Li-ion 3S, 5,2 Ah",
+    "en": "Li-ion battery 3S, 5.2 Ah"
+   },
+   "lekiwi.charger": {
+    "cs": "Nabíječka 12,6 V, 2 A",
+    "en": "Charger, 12.6 V, 2 A"
+   },
+   "lekiwi.dc_socket": {
+    "cs": "Zásuvka DC s kabelem",
+    "en": "DC socket with cable"
+   },
+   "lekiwi.wago": {
+    "cs": "Svorka Wago 221-413",
+    "en": "Wago 221-413 terminal"
+   },
+   "lekiwi.dc_plug": {
+    "cs": "Konektor DC s kabelem",
+    "en": "DC plug with cable"
+   },
+   "lekiwi.converter": {
+    "cs": "Měnič 12 V na 5 V, USB-C",
+    "en": "12 V to 5 V converter, USB-C"
+   },
+   "lekiwi.screws": {
+    "cs": "Sada šroubů M2, M3, M4",
+    "en": "M2, M3, M4 screw set"
+   },
+   "lekiwi.servo.c018": {
+    "cs": "Servo ruky STS3215 C018, 12 V",
+    "en": "Arm servo STS3215 C018, 12 V"
+   },
+   "lekiwi.servo.c001": {
+    "cs": "Servo leaderu C001, 7,4 V",
+    "en": "Leader servo C001, 7.4 V"
+   },
+   "lekiwi.servo.c044": {
+    "cs": "Servo leaderu C044, 7,4 V",
+    "en": "Leader servo C044, 7.4 V"
+   },
+   "lekiwi.servo.c046": {
+    "cs": "Servo leaderu C046, 7,4 V",
+    "en": "Leader servo C046, 7.4 V"
+   },
+   "lekiwi.bus_board": {
+    "cs": "Řídicí deska serv",
+    "en": "Servo driver board"
+   },
+   "lekiwi.psu_5v": {
+    "cs": "Zdroj 5 V pro leader",
+    "en": "5 V supply for the leader"
+   },
+   "lekiwi.usb_c": {
+    "cs": "Datový kabel USB-C",
+    "en": "USB-C data cable"
+   },
+   "lekiwi.clamps": {
+    "cs": "Svěrka ke stolu",
+    "en": "Table clamp"
+   },
+   "lekiwi.printed": {
+    "cs": "Filament na tištěné díly",
+    "en": "Filament for the printed parts"
+   }
+  }
+ }
 }

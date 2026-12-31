@@ -1,0 +1,41 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "usb-camera-arducam-ub0233",
+ "name": "USB camera module Arducam UB0233, 5 MP OV5648 UVC, 90°, 1 m cable",
+ "name_cs": "USB kamera Arducam UB0233, 5 MP OV5648 UVC, 90°, kabel 1 m",
+ "specs": {
+  "sensor": "OV5648, 2592 × 1944",
+  "fov": "90° horizontal",
+  "board": "32 × 32 mm",
+  "holes": "28 × 28 mm apart",
+  "interface": "USB 2.0, UVC, 1 m cable",
+  "current": "max 250 mA"
+ },
+ "constraints": [],
+ "substitutes": [],
+ "other_options": [
+  "Amazon, ASIN B0972KK7BC: the listing LeKiwi’s authors link (price not checked, 2026-12-31)"
+ ],
+ "sources": [
+  {
+   "id": "welectron",
+   "supplier": "welectron",
+   "label": "Welectron – Arducam UB0233 5MP Wide Angle USB Camera",
+   "url": "https://www.welectron.com/Arducam-UB0233-5MP-Wide-Angle-USB-Camera-for-Computer_1",
+   "price": 47.9,
+   "currency": "EUR",
+   "per": 1,
+   "stock": "Out of stock (31 Dec 2026)",
+   "eta_days": [
+    7,
+    21
+   ],
+   "vat_customs": "EU seller: price incl. VAT (DE 19 % shown; OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-31",
+   "status": "verified",
+   "recommend": true,
+   "note": "Out of stock on 31 Dec 2026: ask for a date, or look for the same model elsewhere. The delivery time is our estimate.",
+   "note_cs": "31. 12. 2026 vyprodáno: zeptejte se na termín, nebo stejný model hledejte jinde. Doba dodání je náš odhad."
+  }
+ ]
+}
