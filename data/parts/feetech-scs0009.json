@@ -26,11 +26,31 @@
    "checked": "2026-12-18",
    "status": "verified",
    "recommend": true,
-   "note": "Comes with 3 horns, screws and a JST cable.",
-   "note_cs": "V balení 3 páky, šrouby a kabel JST.",
+   "note": "Comes with 3 horns, 3 screws, a JST cable and the small JST board that links the servos.",
+   "note_cs": "V balení 3 páky, 3 šrouby, kabel JST a destička JST, která serva propojuje.",
    "flag": "out_of_stock",
    "flag_reason": "Sold out on 2026-12-18, pre-order only; the German warehouse ships again from 7 Jan 2027.",
    "flag_reason_cs": "18. 12. 2026 vyprodáno, jen předobjednávka; německý sklad znovu expeduje od 7. 1. 2027."
+  },
+  {
+   "id": "welectron",
+   "supplier": "welectron",
+   "label": "Welectron – Feetech SCS0009 Serial Bus Micro Servo",
+   "url": "https://www.welectron.com/Feetech-SCS0009-Serial-Bus-Micro-Servo_1",
+   "price": 12.45,
+   "currency": "EUR",
+   "per": 1,
+   "delivery": "Orderable, about 4 weeks",
+   "eta_days": [
+    28,
+    35
+   ],
+   "vat_customs": "EU seller: price incl. 19 % German VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+   "checked": "2026-12-31",
+   "status": "verified",
+   "recommend": false,
+   "note": "The page does not list the pack contents: ask whether horns, screws, the cable and the small JST board are included.",
+   "note_cs": "Stránka neuvádí obsah balení: zeptejte se, zda obsahuje páky, šrouby, kabel a destičku JST."
   }
  ]
 }

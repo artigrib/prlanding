@@ -6,7 +6,7 @@
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "AmazingHand BOM (Google Sheet linked from the README, read 2026-12-18); shop pages opened 2026-12-18 to 2026-12-27 (each source keeps its date). We are not a seller.",
+  "source": "AmazingHand BOM (Google Sheet linked from the README, read 2026-12-18); shop pages opened 2026-12-18 to 2026-12-31 (each source keeps its date). We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -41,7 +41,8 @@
   "readme",
   "rcprofi",
   "prumex",
-  "cncshop_at"
+  "cncshop_at",
+  "welectron"
  ],
  "variants": {
   "checks": {},
@@ -65,7 +66,7 @@
    "name": "One hand (right or left) with the Waveshare board",
    "name_cs": "Jedna ruka (pravá nebo levá) s deskou Waveshare",
    "print_units": 1,
-   "print_grams": 150,
+   "print_grams": 260,
    "lines": [
     {
      "component": "hand.servo",
@@ -89,7 +90,7 @@
     },
     {
      "component": "hand.pin16",
-     "qty": 8,
+     "qty": 10,
      "source": "prumex"
     },
     {
@@ -123,11 +124,11 @@
  "printing": {
   "self": {
    "filament_czk_per_kg": 600,
-   "material": "PLA + TPU (finger tips)",
+   "material": "PLA + flexible filament (finger and palm shells)",
    "status": "estimate",
    "stl_url": "https://github.com/pollen-robotics/AmazingHand",
-   "note": "Grams are our estimate; the BOM counts printed parts at €15.",
-   "note_cs": "Gramáž je náš odhad; BOM počítá tištěné díly za 15 €."
+   "note": "Grams added up from the authors' slicer previews (3D printing tips): about 180 g PLA and 75 g Filaflex 82A. The BOM counts printed parts at €15.",
+   "note_cs": "Gramáž je součet z náhledů tisku autorů: asi 180 g PLA a 75 g Filaflexu 82A. BOM počítá tištěné díly za 15 €."
   },
   "service": {
    "price_eur_per_unit": [
@@ -152,14 +153,26 @@
  "tools": [
   {
    "id": "drivers",
-   "name": "Small screwdrivers and pliers",
-   "name_cs": "Malé šroubováky a kleště",
+   "name": "PH0 screwdriver and flat pliers",
+   "name_cs": "Šroubovák PH0 a ploché kleště",
+   "required": true
+  },
+  {
+   "id": "drill",
+   "name": "Drill with 1.5 and 2 mm bits",
+   "name_cs": "Vrtačka s vrtáky 1,5 a 2 mm",
+   "required": true
+  },
+  {
+   "id": "cutter",
+   "name": "Rotary tool with a cutting disc, or strong cutting pliers, and a scalpel",
+   "name_cs": "Mikrobruska s řezným kotoučem nebo silné štípačky, a skalpel",
    "required": true
   },
   {
    "id": "tap",
-   "name": "M2 tap (the project recommends it for the ball joints)",
-   "name_cs": "Závitník M2 (projekt ho doporučuje pro kulové klouby)",
+   "name": "M2 tap (an M2 screw can replace it)",
+   "name_cs": "Závitník M2 (nahradí ho i šroub M2)",
    "required": false
   },
   {
@@ -178,20 +191,19 @@
  ],
  "build_time": {
   "status": "estimate",
-  "note": "Stage estimates, not measurements; stages follow the project's assembly guide.",
+  "note": "Stage estimates for a first build, not measurements; the stages are those of our assembly guide. The authors give no assembly time.",
   "guide": {
-   "cs": "https://github.com/pollen-robotics/AmazingHand",
-   "en": "https://github.com/pollen-robotics/AmazingHand"
+   "cs": "navody/amazinghand-sestaveni/",
+   "en": "en/guides/amazinghand-assembly/"
   },
-  "guide_label": "AmazingHand (GitHub)",
-  "printer_h_per_unit": 8,
+  "printer_h_per_unit": 29,
   "printer_status": "estimate",
-  "printer_note": "Our estimate; the project gives no print time.",
+  "printer_note": "Added up from the authors' slicer previews for a Prusa MK3S (3D printing tips); your printer may differ.",
   "stages": [
    {
     "id": "e0",
-    "name": "Servo IDs and calibration",
-    "name_cs": "ID a kalibrace serv",
+    "name": "Before you build",
+    "name_cs": "Před stavbou",
     "h": [
      1,
      2
@@ -202,25 +214,34 @@
     "name": "Printing",
     "name_cs": "Tisk",
     "h_per_unit": [
-     0.5,
-     1
+     1,
+     2
     ],
     "printer": true,
     "only_print": "self"
    },
    {
     "id": "e2",
-    "name": "Fingers: servos, ball-joint rods",
-    "name_cs": "Prsty: serva, táhla s kulovými klouby",
+    "name": "Four fingers",
+    "name_cs": "Čtyři prsty",
     "h": [
-     3,
-     5
+     5,
+     8
     ]
    },
    {
     "id": "e3",
-    "name": "Palm, wiring, first motion",
-    "name_cs": "Dlaň, zapojení, první pohyb",
+    "name": "Calibration",
+    "name_cs": "Kalibrace",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Palm and first motion",
+    "name_cs": "Dlaň a první pohyb",
     "h": [
      1,
      2
@@ -296,8 +317,8 @@
    "id": "hand.pin16",
    "part": "dowel-pin-2x16",
    "group": "Mechanics",
-   "role": "Finger axes",
-   "role_cs": "Osy prstů"
+   "role": "Finger axes (8) and the rod length jig (2)",
+   "role_cs": "Osy prstů (8) a měrka délky táhel (2)"
   },
   {
    "id": "hand.bushing",
@@ -310,8 +331,8 @@
    "id": "hand.fasteners",
    "part": "amazinghand-fasteners",
    "group": "Mechanics",
-   "role": "Servos, shells and linkages",
-   "role_cs": "Serva, kryty a táhla"
+   "role": "Shells, fingers, palm and linkages",
+   "role_cs": "Kryty, prsty, dlaň a táhla"
   },
   {
    "id": "hand.bus_board",
@@ -334,5 +355,91 @@
    "role": "Board to computer",
    "role_cs": "Deska k počítači"
   }
- ]
+ ],
+ "page": {
+  "name": "AmazingHand",
+  "compact": true,
+  "cs": {
+   "form": [
+    {
+     "legend": "Tištěné díly",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "Vytisknu si sám"
+      },
+      {
+       "value": "service",
+       "label": "Tiskový servis"
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "form": [
+    {
+     "legend": "Printed parts",
+     "name": "print",
+     "choices": [
+      {
+       "value": "self",
+       "label": "I’ll print them"
+      },
+      {
+       "value": "service",
+       "label": "Print service"
+      }
+     ]
+    }
+   ]
+  },
+  "short": {
+   "hand.servo": {
+    "cs": "Servo Feetech SCS0009",
+    "en": "Feetech SCS0009 servo"
+   },
+   "hand.ball_joint": {
+    "cs": "Kulový kloub M2",
+    "en": "M2 ball joint"
+   },
+   "hand.rod": {
+    "cs": "Závitová tyč M2",
+    "en": "M2 threaded rod"
+   },
+   "hand.pin10": {
+    "cs": "Kolík 2 × 10 mm",
+    "en": "2 × 10 mm pin"
+   },
+   "hand.pin16": {
+    "cs": "Kolík 2 × 16 mm",
+    "en": "2 × 16 mm pin"
+   },
+   "hand.bushing": {
+    "cs": "Pouzdro igus 6 mm",
+    "en": "igus 6 mm bushing"
+   },
+   "hand.fasteners": {
+    "cs": "Šrouby, matice a podložky",
+    "en": "Screws, nuts and washers"
+   },
+   "hand.bus_board": {
+    "cs": "Řídicí deska serv",
+    "en": "Servo driver board"
+   },
+   "hand.psu_5v": {
+    "cs": "Zdroj 5 V, 4 A",
+    "en": "5 V, 4 A supply"
+   },
+   "hand.usb_c": {
+    "cs": "Datový kabel USB-C",
+    "en": "USB-C data cable"
+   },
+   "hand.printed": {
+    "cs": "Filament na tištěné díly",
+    "en": "Filament for the printed parts"
+   }
+  }
+ }
 }

@@ -211,15 +211,15 @@
         "verified_share": 0.9,
         "open_rows": [],
         "sources": {
-          "total": 14,
-          "verified": 10,
+          "total": 15,
+          "verified": 11,
           "carried": 3,
           "unverified": 0,
           "estimate": 1,
           "other": 0
         },
         "oldest_checked": "2026-10-27",
-        "newest_checked": "2026-12-27"
+        "newest_checked": "2027-01-01"
       },
       "plan": true,
       "plan_pages": {

@@ -1,11 +1,11 @@
 {
  "meta": {
   "robot": "hand",
-  "generated": "2026-12-27",
+  "generated": "2027-01-01",
   "fx_czk_per_eur": 24.2,
   "fx_usd_per_eur": 1.087,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use. USD at 1.087 USD/EUR (Fed H.10, week of 7 Dec 2026).",
-  "source": "AmazingHand BOM (Google Sheet linked from the README, read 2026-12-18); shop pages opened 2026-12-18 to 2026-12-27 (each source keeps its date). We are not a seller.",
+  "source": "AmazingHand BOM (Google Sheet linked from the README, read 2026-12-18); shop pages opened 2026-12-18 to 2026-12-31 (each source keeps its date). We are not a seller.",
   "status_legend": {
    "verified": "seen on the source page on the checked date",
    "carried": "from an earlier check, not re-opened",
@@ -204,6 +204,23 @@
     "url": "https://www.cncshop.at/Versandinformationen",
     "checked": "2026-12-27"
    }
+  },
+  "welectron": {
+   "name": "Welectron",
+   "country": "DE",
+   "url": "https://www.welectron.com/",
+   "vat": "eu_oss",
+   "shipping_eur": [
+    6,
+    15
+   ],
+   "shipping_status": "estimate",
+   "eta_days_estimate": [
+    3,
+    8
+   ],
+   "shipping_note": "Prices incl. 19 % German VAT, plus shipping; the cost for Czechia is shown at checkout.",
+   "shipping_note_cs": "Ceny včetně 19% německé DPH, plus doprava; cenu do Česka ukáže pokladna."
   }
  },
  "variants": {
@@ -228,7 +245,7 @@
    "name": "One hand (right or left) with the Waveshare board",
    "name_cs": "Jedna ruka (pravá nebo levá) s deskou Waveshare",
    "print_units": 1,
-   "print_grams": 150,
+   "print_grams": 260,
    "lines": [
     {
      "component": "hand.servo",
@@ -252,7 +269,7 @@
     },
     {
      "component": "hand.pin16",
-     "qty": 8,
+     "qty": 10,
      "source": "prumex"
     },
     {
@@ -286,11 +303,11 @@
  "printing": {
   "self": {
    "filament_czk_per_kg": 600,
-   "material": "PLA + TPU (finger tips)",
+   "material": "PLA + flexible filament (finger and palm shells)",
    "status": "estimate",
    "stl_url": "https://github.com/pollen-robotics/AmazingHand",
-   "note": "Grams are our estimate; the BOM counts printed parts at €15.",
-   "note_cs": "Gramáž je náš odhad; BOM počítá tištěné díly za 15 €."
+   "note": "Grams added up from the authors' slicer previews (3D printing tips): about 180 g PLA and 75 g Filaflex 82A. The BOM counts printed parts at €15.",
+   "note_cs": "Gramáž je součet z náhledů tisku autorů: asi 180 g PLA a 75 g Filaflexu 82A. BOM počítá tištěné díly za 15 €."
   },
   "service": {
    "price_eur_per_unit": [
@@ -315,14 +332,26 @@
  "tools": [
   {
    "id": "drivers",
-   "name": "Small screwdrivers and pliers",
-   "name_cs": "Malé šroubováky a kleště",
+   "name": "PH0 screwdriver and flat pliers",
+   "name_cs": "Šroubovák PH0 a ploché kleště",
+   "required": true
+  },
+  {
+   "id": "drill",
+   "name": "Drill with 1.5 and 2 mm bits",
+   "name_cs": "Vrtačka s vrtáky 1,5 a 2 mm",
+   "required": true
+  },
+  {
+   "id": "cutter",
+   "name": "Rotary tool with a cutting disc, or strong cutting pliers, and a scalpel",
+   "name_cs": "Mikrobruska s řezným kotoučem nebo silné štípačky, a skalpel",
    "required": true
   },
   {
    "id": "tap",
-   "name": "M2 tap (the project recommends it for the ball joints)",
-   "name_cs": "Závitník M2 (projekt ho doporučuje pro kulové klouby)",
+   "name": "M2 tap (an M2 screw can replace it)",
+   "name_cs": "Závitník M2 (nahradí ho i šroub M2)",
    "required": false
   },
   {
@@ -341,20 +370,19 @@
  ],
  "build_time": {
   "status": "estimate",
-  "note": "Stage estimates, not measurements; stages follow the project's assembly guide.",
+  "note": "Stage estimates for a first build, not measurements; the stages are those of our assembly guide. The authors give no assembly time.",
   "guide": {
-   "cs": "https://github.com/pollen-robotics/AmazingHand",
-   "en": "https://github.com/pollen-robotics/AmazingHand"
+   "cs": "navody/amazinghand-sestaveni/",
+   "en": "en/guides/amazinghand-assembly/"
   },
-  "guide_label": "AmazingHand (GitHub)",
-  "printer_h_per_unit": 8,
+  "printer_h_per_unit": 29,
   "printer_status": "estimate",
-  "printer_note": "Our estimate; the project gives no print time.",
+  "printer_note": "Added up from the authors' slicer previews for a Prusa MK3S (3D printing tips); your printer may differ.",
   "stages": [
    {
     "id": "e0",
-    "name": "Servo IDs and calibration",
-    "name_cs": "ID a kalibrace serv",
+    "name": "Before you build",
+    "name_cs": "Před stavbou",
     "h": [
      1,
      2
@@ -365,25 +393,34 @@
     "name": "Printing",
     "name_cs": "Tisk",
     "h_per_unit": [
-     0.5,
-     1
+     1,
+     2
     ],
     "printer": true,
     "only_print": "self"
    },
    {
     "id": "e2",
-    "name": "Fingers: servos, ball-joint rods",
-    "name_cs": "Prsty: serva, táhla s kulovými klouby",
+    "name": "Four fingers",
+    "name_cs": "Čtyři prsty",
     "h": [
-     3,
-     5
+     5,
+     8
     ]
    },
    {
     "id": "e3",
-    "name": "Palm, wiring, first motion",
-    "name_cs": "Dlaň, zapojení, první pohyb",
+    "name": "Calibration",
+    "name_cs": "Kalibrace",
+    "h": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "Palm and first motion",
+    "name_cs": "Dlaň a první pohyb",
     "h": [
      1,
      2
@@ -454,11 +491,31 @@
      "checked": "2026-12-18",
      "status": "verified",
      "recommend": true,
-     "note": "Comes with 3 horns, screws and a JST cable.",
-     "note_cs": "V balení 3 páky, šrouby a kabel JST.",
+     "note": "Comes with 3 horns, 3 screws, a JST cable and the small JST board that links the servos.",
+     "note_cs": "V balení 3 páky, 3 šrouby, kabel JST a destička JST, která serva propojuje.",
      "flag": "out_of_stock",
      "flag_reason": "Sold out on 2026-12-18, pre-order only; the German warehouse ships again from 7 Jan 2027.",
      "flag_reason_cs": "18. 12. 2026 vyprodáno, jen předobjednávka; německý sklad znovu expeduje od 7. 1. 2027."
+    },
+    {
+     "id": "welectron",
+     "supplier": "welectron",
+     "label": "Welectron – Feetech SCS0009 Serial Bus Micro Servo",
+     "url": "https://www.welectron.com/Feetech-SCS0009-Serial-Bus-Micro-Servo_1",
+     "price": 12.45,
+     "currency": "EUR",
+     "per": 1,
+     "delivery": "Orderable, about 4 weeks",
+     "eta_days": [
+      28,
+      35
+     ],
+     "vat_customs": "EU seller: price incl. 19 % German VAT (OSS may switch to CZ 21 % at checkout). No customs.",
+     "checked": "2026-12-31",
+     "status": "verified",
+     "recommend": false,
+     "note": "The page does not list the pack contents: ask whether horns, screws, the cable and the small JST board are included.",
+     "note_cs": "Stránka neuvádí obsah balení: zeptejte se, zda obsahuje páky, šrouby, kabel a destičku JST."
     }
    ],
    "group": "Servos",
@@ -594,8 +651,8 @@
     }
    ],
    "group": "Mechanics",
-   "role": "Finger axes",
-   "role_cs": "Osy prstů",
+   "role": "Finger axes (8) and the rod length jig (2)",
+   "role_cs": "Osy prstů (8) a měrka délky táhel (2)",
    "part": "dowel-pin-2x16"
   },
   {
@@ -637,8 +694,8 @@
   },
   {
    "id": "hand.fasteners",
-   "name": "Screws for plastics 2.5 × 6 mm (16) and 2.5 × 8 mm (30), 4 washers M2.5 with 8 mm outer diameter",
-   "name_cs": "Šrouby do plastu 2,5 × 6 mm (16) a 2,5 × 8 mm (30), 4 podložky M2,5 s vnějším průměrem 8 mm",
+   "name": "Screws for plastics 2.5 × 6 mm (16) and 2.5 × 8 mm (30), M2 × 12 mm screws (8), M2 nuts (16), 4 washers M2.5 with 8 mm outer diameter",
+   "name_cs": "Šrouby do plastu 2,5 × 6 mm (16) a 2,5 × 8 mm (30), šrouby M2 × 12 mm (8), matice M2 (16), 4 podložky M2,5 s vnějším průměrem 8 mm",
    "specs": {},
    "sources": [
     {
@@ -646,7 +703,7 @@
      "supplier": "hornbach",
      "label": "Screws and washers, estimate",
      "url": "https://www.hornbach.cz/",
-     "price": 5,
+     "price": 8,
      "currency": "EUR",
      "per": 1,
      "eta_days": [
@@ -654,16 +711,16 @@
       3
      ],
      "vat_customs": "CZ seller: price incl. 21 % VAT. No customs.",
-     "checked": "2026-12-27",
+     "checked": "2027-01-01",
      "status": "estimate",
      "recommend": true,
-     "note": "The project BOM counts about €2 for these; our estimate allows for whole packs.",
-     "note_cs": "BOM projektu za ně počítá asi 2 €; náš odhad počítá s celými baleními."
+     "note": "The project BOM counts about €2 for the plastic screws and washers; its M2 screws and nuts come with the ball joints. Our estimate allows for whole packs.",
+     "note_cs": "BOM projektu počítá za šrouby do plastu a podložky asi 2 €, šrouby a matice M2 tam patří ke kloubům. Náš odhad počítá s celými baleními."
     }
    ],
    "group": "Mechanics",
-   "role": "Servos, shells and linkages",
-   "role_cs": "Serva, kryty a táhla",
+   "role": "Shells, fingers, palm and linkages",
+   "role_cs": "Kryty, prsty, dlaň a táhla",
    "part": "amazinghand-fasteners"
   },
   {
