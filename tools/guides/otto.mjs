@@ -30,6 +30,9 @@ ${table('Wiring table', ['Part', 'Signal', 'Power'], [['Left leg servo', S(2), s
 
 export default {
   robot: 'otto',
+  forms: true,   // a question form and a "built it" screen on the guide page
+  // one line for the kit page, next to the hours
+  skill: { cs: 'páječka jen pro napájení z baterií', en: 'soldering iron only for battery power' },
   figs: 'img/assembly/otto/',
   authors: `${REPO}/blob/${PIN}/OTTO_InstructionsManual_V04_arduino.pdf`,
   meta: {
@@ -54,7 +57,7 @@ export default {
   },
   image: 'img/otto_white.jpg',
   date: '2026-12-26',
-  modified: '2026-12-27',
+  modified: '2027-01-01',
   alias: {
     cs: { prehled: 'about', dily: 'prepare', zdroje: 'sources', zapojeni: 'wiring', 'pin-10': 'buzzer-pin' },
     en: { overview: 'about', parts: 'prepare', 'pin-10': 'buzzer-pin' }
@@ -530,7 +533,7 @@ void loop() {}`,
       id: 'wire-buzzer',
       stage: 'e3',
       fig: '14-buzzer',
-      parts: ['otto.buzzer'],
+      parts: ['otto.buzzer', 'otto.resistor'],
       cs: {
         t: 'Zapojit bzučák',
         alt: 'Zapojení bzučáku: vývod plus přes rezistor 150 ohmů na konektor 10, druhý vývod na G',

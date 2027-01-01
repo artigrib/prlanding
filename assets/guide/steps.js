@@ -34,6 +34,7 @@
     next.textContent = !last ? (en ? 'Next step' : 'Další krok') : st.done.indexOf(el.id) >= 0 ? (en ? 'Done ✓' : 'Hotovo ✓') : (en ? 'Finish' : 'Dokončit');
     el.querySelector('.gs-txt').insertBefore(go, el.querySelector('.gs-xs'));
     st.at = el.id;
+    finish('');
     if (phone.matches) nav.open = false;
     if (how) {
       save();
@@ -41,6 +42,13 @@
       window.scrollTo(0, phone.matches ? y : Math.min(window.pageYOffset, y));
       el.querySelector('h3').focus({ preventScroll: true });
     }
+  }
+  // after the last step: the "built it" form, where the guide has one
+  var fin = document.getElementById('gs-fin');
+  function finish(how) {
+    if (!fin) return;
+    fin.hidden = !(cur === steps.length - 1 && st.done.indexOf(steps[cur].id) >= 0);
+    if (how && !fin.hidden) { fin.scrollIntoView({ block: 'start' }); var h = fin.querySelector('h2'); if (h) h.focus({ preventScroll: true }); }
   }
   function move(i) {
     if (i < 0 || i >= steps.length) return;
@@ -76,7 +84,7 @@
   next.addEventListener('click', function () {
     var id = steps[cur].id;
     if (st.done.indexOf(id) < 0) st.done.push(id);
-    if (cur < steps.length - 1) move(cur + 1); else { save(); show(cur, ''); }
+    if (cur < steps.length - 1) move(cur + 1); else { save(); show(cur, ''); finish('nav'); }
   });
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || /^(input|textarea|select)$/i.test(e.target.tagName) || e.target.closest('.doc-t-wrap')) return;

@@ -83,3 +83,16 @@ test('cs and en have the same structure', () => {
   for (const re of [/<(h2|h3|li|tr|td|figure|sup|details)\b/g, /<sup><a href="#sources">([^<]+)/g, /(img\/assembly\/[^" ]+)/g, /<code>([^<]+)<\/code>/g, /href="(https?:[^"]+)"/g])
     assert.deepEqual(all(SRC.cs, re), all(SRC.en, re), String(re));
 });
+
+test('the resistor is bought with the other parts, and its step is known', () => {
+  assert.ok(MAP.configs.robot.lines.some(l => l.component === 'otto.resistor'));
+  assert.ok(!MAP.tools.some(t => t.id === 'resistor'), 'not hidden among the tools');
+  assert.match(read('plan/otto/index.html'), /150 Ω/);
+});
+
+test('the guide has a question form and a hidden "built it" screen in both languages', () => {
+  for (const L of ['cs', 'en']) {
+    assert.match(SRC[L], /<section class="gs-fin" id="gs-fin"[^>]* hidden>/, L);
+    for (const k of ['help', 'done']) assert.ok(SRC[L].includes(`data-soft="${k}" data-robot="Otto DIY"`), `${L} ${k}`);
+  }
+});

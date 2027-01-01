@@ -141,6 +141,16 @@
         .catch(function (er) { m.textContent = er && er.message === 'no-endpoint' ? NO_ENDPOINT_MSG : (EN ? 'Sending failed. Please try again.' : 'Odeslání se nezdařilo. Zkuste to prosím znovu.'); });
       return;
     }
+    // build guides (tools/guides/steps.mjs): a question from a step, or "I built it"; the sheet knows type "question"
+    if (kind === 'help' || kind === 'done') {
+      var en = document.documentElement.lang === 'en', ta = f.querySelector('textarea'), text = ta.value.trim();
+      if (!text) { ta.setAttribute('aria-invalid', 'true'); m.textContent = en ? 'Please write a few words first.' : 'Napište prosím nejdřív pár slov.'; ta.focus(); return; }
+      ta.removeAttribute('aria-invalid'); m.textContent = en ? 'Sending…' : 'Odesíláme…';
+      send({ _subject: (kind === 'done' ? 'Postaveno: ' : 'Dotaz k návodu: ') + robot, type: 'question', robot: robot + (kind === 'done' ? ' (postaveno)' : ' (návod)'), email: em.value.trim(), question: text, page: location.href, source: 'navod' })
+        .then(function () { f.innerHTML = '<b tabindex="-1">' + (en ? 'Sent, thank you.' : 'Odesláno, děkujeme.') + '</b><span class="muted">' + (en ? 'We’ll reply to ' : 'Ozveme se na ') + esc(em.value.trim()) + '.</span>'; f.firstChild.focus(); })
+        .catch(function (er) { m.textContent = er && er.message === 'no-endpoint' ? NO_ENDPOINT_MSG : (en ? 'Sending failed. Please try again.' : 'Odeslání se nezdařilo. Zkuste to prosím znovu.'); });
+      return;
+    }
     m.textContent = 'Odesíláme…';
     // waitlist (home, "Připravujeme"): same sender and sheet, its own type and the chosen interests
     var want = [].map.call(f.querySelectorAll('input[name=want]:checked, input[type=hidden][name=want]'), function (x) { return x.value; }).join(',');

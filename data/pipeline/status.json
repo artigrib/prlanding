@@ -249,21 +249,21 @@
       "component_map": {
         "file": "data/components/otto.json",
         "schema": "base",
-        "rows": 7,
-        "buyable_rows": 7,
-        "verified_rows": 7,
+        "rows": 8,
+        "buyable_rows": 8,
+        "verified_rows": 8,
         "verified_share": 1,
         "open_rows": [],
         "sources": {
-          "total": 7,
-          "verified": 7,
+          "total": 8,
+          "verified": 8,
           "carried": 0,
           "unverified": 0,
           "estimate": 0,
           "other": 0
         },
         "oldest_checked": "2026-12-18",
-        "newest_checked": "2026-12-26"
+        "newest_checked": "2027-01-01"
       },
       "plan": true,
       "plan_pages": {

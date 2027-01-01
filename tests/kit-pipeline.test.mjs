@@ -48,6 +48,17 @@ test('every catalogue robot has the block on both kit pages, matching the comput
   }
 });
 
+test('a robot with a public build guide links to it from its page, with the hours', () => {
+  for (const [id, cs, en] of [['otto', 'navody/otto-sestaveni/', 'en/guides/otto-assembly/'], ['so101', 'navody/so101-sestaveni/', 'en/guides/so101-assembly/']]) {
+    for (const [page, to] of [[`sada/${id}/index.html`, cs], [`en/kit/${id}/index.html`, en]]) {
+      const m = /<div data-k="build">.*? h (?:práce|of work)<.*?href="([^"]*)" data-pipe="guide"/.exec(block(read(page)));
+      assert.ok(m, page);
+      assert.equal(new URL(m[1], 'http://x/' + page).pathname, '/' + to, page);
+    }
+  }
+  assert.doesNotMatch(block(read('sada/svrn/index.html')), /data-pipe="guide"/, 'the hidden SVRN draft is not linked');
+});
+
 test('catalogue sim data comes from the status, not a hand-kept list', () => {
   for (const st of status.robots) {
     const r = byId[st.id];

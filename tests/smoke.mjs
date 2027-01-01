@@ -220,9 +220,21 @@ await check('guide otto: old links open the right step', '/navody/otto-sestaveni
   }
   if (await p.goto(`${BASE}/navody/otto-sestaveni/#zapojeni`), !(await p.locator('#wiring').evaluate(d => d.open))) throw new Error('#zapojeni does not open the wiring table');
 });
+await check('guide otto: the "built it" form opens after the last step and sends', '/navody/otto-sestaveni/', async p => {
+  let sent = '';
+  await p.route(/script\.google\.com/, r => { sent = r.request().postData(); return r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: '{"ok":true}' }); });
+  await p.goto(`${BASE}/navody/otto-sestaveni/#close`);
+  if (await p.locator('#gs-fin').isVisible()) throw new Error('shown before the end');
+  await p.locator('.gs-next').click();
+  await p.locator('#gf-done-q').fill('test'); await p.locator('#gf-done-m').fill('a@example.com');
+  await p.locator('#gs-fin button').click();
+  await p.locator('#gs-fin').getByText('Odesláno').waitFor();
+  const d = JSON.parse(sent);
+  if (d.type !== 'question' || d.robot !== 'Otto DIY (postaveno)' || d.question !== 'test') throw new Error(sent);
+});
 await check('plan otto: compact list with the safety note', '/plan/otto/', async p => {
   await p.waitForSelector('#plan[data-ready="1"]');
-  if (await p.locator('.pc-line').count() !== 8 || await p.locator('.pc-step[href*="otto-sestaveni/#"]').count() !== 8) throw new Error('parts with their step');
+  if (await p.locator('.pc-line').count() !== 9 || await p.locator('.pc-step[href*="otto-sestaveni/#"]').count() !== 9) throw new Error('parts with their step');
   if (!/dospělého/.test(await p.locator('.pc-top #plan-safety').innerText())) throw new Error('safety note');
 });
 await check('guide exomy: old links open the right step', '/navody/exomy-sestaveni/', async p => {
@@ -463,7 +475,7 @@ const PIPE = [['so101', 'S3', '../../sim/so101/'], ['svrn', 'arena', '../../sim/
 for (const [id, lvl, simHref] of PIPE) await check(`kit ${id}: pipeline block (${lvl})`, `/sada/${id}/`, async p => {
   const b = p.locator('[data-testid="kit-pipeline"]');
   if ((await b.getAttribute('data-sim')) !== lvl) throw new Error('sim level: ' + await b.getAttribute('data-sim'));
-  if ((await b.locator('dt').allInnerTexts()).join('|') !== 'Simulace|Plán nákupu|Ověření cen') throw new Error('rows');
+  if ((await b.locator('dt').allInnerTexts()).join('|') !== (id === 'so101' ? 'Simulace|Plán nákupu|Sestavení|Ověření cen' : 'Simulace|Plán nákupu|Ověření cen')) throw new Error('rows');
   const sim = b.locator('[data-pipe="sim"]');
   if ((await sim.getAttribute('href')) !== simHref) throw new Error('sim link: ' + await sim.getAttribute('href'));
   if ((await b.locator('[data-pipe="plan"]').getAttribute('href')) !== `../../plan/${id}/`) throw new Error('plan link');
