@@ -221,6 +221,8 @@ jobs:
         run: node tests/smoke.mjs
       - name: English smoke test
         run: node tests/smoke-en.mjs
+      - name: Buying plans, own printing and print service (cs, en)
+        run: node tests/smoke-plan-print.mjs
       - name: Hugging Face Space smoke test (dist-hf served at its own root)
         run: node tools/hf/build-space.mjs && node tests/smoke-space.mjs
 
