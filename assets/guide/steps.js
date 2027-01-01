@@ -35,6 +35,7 @@
     el.querySelector('.gs-txt').insertBefore(go, el.querySelector('.gs-xs'));
     st.at = el.id;
     finish('');
+    askAbout();
     if (phone.matches) nav.open = false;
     if (how) {
       save();
@@ -50,6 +51,14 @@
     fin.hidden = !(cur === steps.length - 1 && st.done.indexOf(steps[cur].id) >= 0);
     if (how && !fin.hidden) { fin.scrollIntoView({ block: 'start' }); var h = fin.querySelector('h2'); if (h) h.focus({ preventScroll: true }); }
   }
+  // the question form names the step it is about; once the reader has started to write, the step stays
+  var at = document.querySelector('#gs-help .gs-at'), q = at && at.closest('form').querySelector('textarea');
+  function askAbout() {
+    if (!at || q.value.trim()) return;
+    at.textContent = at.dataset.label + ' ' + (cur + 1) + ' – ' + steps[cur].querySelector('h3').textContent;
+    at.dataset.step = steps[cur].id;
+  }
+  if (at) at.closest('form').addEventListener('gs-sent', askAbout);
   function move(i) {
     if (i < 0 || i >= steps.length) return;
     history.pushState(null, '', '#' + steps[i].id);
@@ -68,6 +77,7 @@
     var id = decodeURIComponent(location.hash.slice(1)), i = index(id);
     if (i < 0) i = how ? cur : Math.max(0, index(st.at));
     show(i, how);
+    if (index(id) >= 0) save();   // a step opened by a link is remembered too
     if (id) reveal(id); else history.replaceState(null, '', '#' + steps[i].id);   // so Back can return to this step
   }
   document.addEventListener('click', function (e) {
@@ -87,7 +97,7 @@
     if (cur < steps.length - 1) move(cur + 1); else { save(); show(cur, ''); finish('nav'); }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || /^(input|textarea|select)$/i.test(e.target.tagName) || e.target.closest('.doc-t-wrap')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || /^(input|textarea|select)$/i.test(e.target.tagName) || e.target.closest('.doc-t-wrap,form')) return;
     if (e.key === 'ArrowRight') move(cur + 1); else if (e.key === 'ArrowLeft') move(cur - 1);
   });
   window.addEventListener('popstate', function () { route('nav'); });

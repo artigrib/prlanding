@@ -232,6 +232,21 @@ await check('guide otto: the "built it" form opens after the last step and sends
   const d = JSON.parse(sent);
   if (d.type !== 'question' || d.robot !== 'Otto DIY (postaveno)' || d.question !== 'test') throw new Error(sent);
 });
+await check('guide otto: a question is sent once, about the step it was written at', '/navody/otto-sestaveni/', async p => {
+  const sent = [];
+  await p.route(/script\.google\.com/, async r => { sent.push(JSON.parse(r.request().postData())); await new Promise(f => setTimeout(f, 600)); return r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: '{"ok":true}' }); });
+  await p.goto(`${BASE}/navody/otto-sestaveni/#wire-buzzer`);
+  await p.locator('#gs-help summary').click();
+  await p.locator('#gf-help-q').fill('nepípá'); await p.locator('#gf-help-m').fill('a@example.com');
+  await p.locator('.gs-next').click();
+  await p.evaluate(() => { const f = document.querySelector('#gs-help form'); f.requestSubmit(); f.requestSubmit(); });
+  await p.locator('#gf-help-m').fill('b@example.com');
+  await p.locator('#gs-help .soft-msg', { hasText: 'a@example.com' }).waitFor();
+  if (sent.length !== 1 || sent[0].email !== 'a@example.com' || !sent[0].page.endsWith('#wire-buzzer') || !/kroku\s14\s–\sZapojit bzučák\nnepípá$/.test(sent[0].question)) throw new Error(JSON.stringify(sent));
+  if (!/kroku\s15/.test(await p.locator('.gs-at').innerText())) throw new Error('the next question is about the current step');
+  await p.goto(`${BASE}/plan/otto/`); await p.goto(`${BASE}/navody/otto-sestaveni/`);
+  if (!p.url().endsWith('#battery')) throw new Error('step not remembered: ' + p.url());
+});
 await check('plan otto: compact list with the safety note', '/plan/otto/', async p => {
   await p.waitForSelector('#plan[data-ready="1"]');
   if (await p.locator('.pc-line').count() !== 9 || await p.locator('.pc-step[href*="otto-sestaveni/#"]').count() !== 9) throw new Error('parts with their step');

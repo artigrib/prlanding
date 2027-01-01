@@ -143,12 +143,16 @@
     }
     // build guides (tools/guides/steps.mjs): a question from a step, or "I built it"; the sheet knows type "question"
     if (kind === 'help' || kind === 'done') {
-      var en = document.documentElement.lang === 'en', ta = f.querySelector('textarea'), text = ta.value.trim();
+      if (f.hasAttribute('aria-busy')) return;
+      var en = document.documentElement.lang === 'en', ta = f.querySelector('textarea'), text = ta.value.trim(), mail = em.value.trim(), btn = f.querySelector('button[type=submit]');
+      var at = f.querySelector('.gs-at'), url = at ? location.href.split('#')[0] + '#' + at.dataset.step : location.href;
       if (!text) { ta.setAttribute('aria-invalid', 'true'); m.textContent = en ? 'Please write a few words first.' : 'Napište prosím nejdřív pár slov.'; ta.focus(); return; }
       ta.removeAttribute('aria-invalid'); m.textContent = en ? 'Sending…' : 'Odesíláme…';
-      send({ _subject: (kind === 'done' ? 'Postaveno: ' : 'Dotaz k návodu: ') + robot, type: 'question', robot: robot + (kind === 'done' ? ' (postaveno)' : ' (návod)'), email: em.value.trim(), question: text, page: location.href, source: 'navod' })
-        .then(function () { f.innerHTML = '<b tabindex="-1">' + (en ? 'Sent, thank you.' : 'Odesláno, děkujeme.') + '</b><span class="muted">' + (en ? 'We’ll reply to ' : 'Ozveme se na ') + esc(em.value.trim()) + '.</span>'; f.firstChild.focus(); })
-        .catch(function (er) { m.textContent = er && er.message === 'no-endpoint' ? NO_ENDPOINT_MSG : (en ? 'Sending failed. Please try again.' : 'Odeslání se nezdařilo. Zkuste to prosím znovu.'); });
+      var free = function () { f.removeAttribute('aria-busy'); btn.disabled = false; };
+      f.setAttribute('aria-busy', 'true'); btn.disabled = true;
+      send({ _subject: (kind === 'done' ? 'Postaveno: ' : 'Dotaz k návodu: ') + robot, type: 'question', robot: robot + (kind === 'done' ? ' (postaveno)' : ' (návod)'), email: mail, question: (at ? at.textContent + '\n' : '') + text, page: url, source: 'navod' })
+        .then(function () { free(); if (ta.value.trim() === text) ta.value = ''; f.dispatchEvent(new Event('gs-sent')); m.textContent = (en ? 'Sent, thank you. We’ll reply to ' : 'Odesláno, děkujeme. Ozveme se na ') + mail + '.'; })
+        .catch(function (er) { free(); m.textContent = er && er.message === 'no-endpoint' ? NO_ENDPOINT_MSG : (en ? 'Sending failed. Please try again.' : 'Odeslání se nezdařilo. Zkuste to prosím znovu.'); });
       return;
     }
     m.textContent = 'Odesíláme…';
@@ -160,6 +164,8 @@
       .then(function () { if (kind === 'waitlist') track('waitlist_submit', { interest: want }); f.innerHTML = '<b>Hotovo.</b><span class="muted">' + (kind === 'price' ? 'Cenu pošleme na ' + esc(em.value.trim()) + ', jakmile ji budeme znát.' : kind === 'waitlist' ? 'Jste na čekací listině. Napíšeme na ' + esc(em.value.trim()) + ', až půjde připojení vyzkoušet.' : 'Díky, ozveme se, až bude co ukázat.') + '</span>'; })
       .catch(function (er) { m.textContent = er && er.message === 'no-endpoint' ? NO_ENDPOINT_MSG : 'Odeslání se nezdařilo. Zkuste to prosím znovu.'; });
   });
+  // the guide's question form is sent only from here, so without this script it stays hidden
+  (function () { var h = document.getElementById('gs-help'); if (h) h.hidden = false; })();
   (function () { var ft = document.querySelector('.site-f'); if (ft && !ft.querySelector('form.soft')) { var d = document.createElement('div'); d.className = 'soft-foot'; d.innerHTML = softForm('news'); ft.insertBefore(d, ft.firstChild); } })();
 
   /* copy buttons next to code (shown only when the clipboard API exists) */

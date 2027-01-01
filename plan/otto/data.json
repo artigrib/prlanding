@@ -569,8 +569,8 @@
     }
    ],
    "group": "Electronics",
-   "role": "Sensor and buzzer wiring (6 needed)",
-   "role_cs": "Zapojení senzoru a bzučáku (potřeba 6)",
+   "role": "Sensor and buzzer wiring (7 needed)",
+   "role_cs": "Zapojení senzoru a bzučáku (potřeba 7)",
    "part": "dupont-ff-10cm-40"
   }
  ]
