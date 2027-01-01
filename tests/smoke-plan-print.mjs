@@ -79,5 +79,17 @@ for (const [id, L, label] of [['so101', 'cs', 'Tištěné díly, 2 ruce'], ['so1
     assert.equal((await read(p)).label, label);
   });
 
+// one service name for every LeKiwi configuration: it must not promise arms to somebody who builds only the base
+for (const [L, label] of [['cs', 'Tištěné díly pro LeKiwi'], ['en', 'Printed parts for LeKiwi']])
+  await check(`lekiwi ${L}: the quote names no arms, whatever you build`, L, async (p) => {
+    await open(p, 'lekiwi', L);
+    await choose(p, 'print', 'service');
+    for (const robot of ['full', 'robot', 'base']) {
+      await choose(p, 'robot', robot);
+      assert.equal((await read(p)).label, label, robot);
+      assert.equal(await p.getByRole('link', { name: `${T[L].quote} (${label})`, exact: true }).count(), 1, `${robot}: link by role and name`);
+    }
+  });
+
 await browser.close();
 if (failed) { console.log(`${failed} failed`); process.exit(1); }
