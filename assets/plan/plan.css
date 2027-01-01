@@ -220,4 +220,8 @@
   .pc-more[open]{grid-column:2/-1}
   .pc-more[open]~*,.pc-line:has(.pc-more[open]) .pc-buy{grid-row:3}
 }
+@media (max-width:420px){
+  .pc-seg:has(>label:nth-child(3)>input[name=robot]){flex-direction:column}
+  .plan-arr .arr-g{white-space:normal}
+}
 @media print{.pc-form,.pc-buy,.pc .plan-track{display:none!important}.pc-line{grid-template-columns:24px 1fr 90px;break-inside:avoid}}
