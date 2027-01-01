@@ -1,0 +1,12 @@
+AmazingHand assembly step images (img/assembly/hand/) — printedrobotics.cz
+=======================================================================
+
+Source:   docs/AmazingHand_Assembly.pdf, docs/AmazingHand_3DprintingTips.pdf, assets/Both_Hands-IDs.jpg and
+          assets/Patterns_Overview.jpg
+          https://github.com/pollen-robotics/AmazingHand/tree/3e8241074df3436a3044ced4881e3bb2133aa725
+Author:   Pollen Robotics
+Licence:  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+Changes by printedrobotics.cz (2027-01-01): cropped from the pages, put side by side on 1200 x 900, scaled,
+recompressed, metadata removed. Made with tools/render-kit/hand-figs.py. Nothing in the photos is retouched;
+the red arrows, lines and numbers are the authors'.

@@ -17,6 +17,7 @@ import { generateData, OUT_CS, OUT_EN } from './catalogue.mjs';
 import { stepGuideSource, partSteps } from './guides/steps.mjs';
 import kochGuide from './guides/koch.mjs';
 import lekiwiGuide from './guides/lekiwi.mjs';
+import handGuide from './guides/hand.mjs';
 import openflexureGuide from './guides/openflexure.mjs';
 import so101Guide from './guides/so101.mjs';
 import so102Guide from './guides/so102.mjs';
@@ -129,7 +130,7 @@ const clip = (t, n) => t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1))
 
 /* ---------- content pages (schools, guides): written per language in tools/content/<id>.<cs|en>.html ---------- */
 // robots with a one-step-per-screen guide: their buying plan links each part to the step that uses it
-const STEP_GUIDES = { so101: so101Guide, so102: so102Guide, otto: ottoGuide, exomy: exomyGuide, openflexure: openflexureGuide, koch: kochGuide, poseidon: poseidonGuide, lekiwi: lekiwiGuide };
+const STEP_GUIDES = { so101: so101Guide, so102: so102Guide, otto: ottoGuide, exomy: exomyGuide, openflexure: openflexureGuide, koch: kochGuide, poseidon: poseidonGuide, lekiwi: lekiwiGuide, hand: handGuide };
 // the guides' configuration: a pair of arms, printed yourself
 const pairTime = plan => { const t = buildTime(plan, 2, 'self'); return { total: t.work_hours, printer_h_per_unit: t.print_hours[0], stages: t.stages.map(s => ({ ...s, h: s.hours, printer: s.id === 'e1' })) }; };
 const CONTENT = [
@@ -161,6 +162,8 @@ const CONTENT = [
   // from the authors' instructions and photos, not yet built by us, the page says so
   { id: 'lekiwi-assembly', cs: 'navody/lekiwi-sestaveni/', en: 'en/guides/lekiwi-assembly/', nav: 'navody', from: 'tools/guides/lekiwi.mjs',
     gen: L => stepGuideSource(lekiwiGuide, L, PLAN.lekiwi.build_time, { plan: planPaths('lekiwi')[L], guide: PLAN.lekiwi.build_time.guide[L] }) },
+  { id: 'amazinghand-assembly', cs: 'navody/amazinghand-sestaveni/', en: 'en/guides/amazinghand-assembly/', nav: 'navody', from: 'tools/guides/hand.mjs',
+    gen: L => stepGuideSource(handGuide, L, PLAN.hand.build_time, { plan: planPaths('hand')[L], guide: PLAN.hand.build_time.guide[L] }) },
   // purchase plans: one page per robot map (data/components/<id>.json), generated from its data, SO-101 first
   ...['so101', ...robotIds().filter(id => id !== 'so101')].map(id => ({ id: id === 'so101' ? 'plan' : 'plan-' + id, ...planPaths(id), nav: null,
     draft: !!(loadMap(id).page || {}).draft, gen: L => planPageSource(PLAN[id], { ...loadMap(id).page, steps: STEP_GUIDES[id] && partSteps(STEP_GUIDES[id], L) }, L), from: `data/components/${id}.json` })),
@@ -288,7 +291,7 @@ function siteNav(path, root) {
   return `<nav class="nav" aria-label="${L === 'en' ? 'Main menu' : 'Hlavní menu'}">${links}</nav>`;
 }
 // header button = the next step for the robot of this page: kit -> its buying plan, plan -> its simulation (SO-101: the
-// Otto, OpenFlexure, SO-ARM 102, Koch, Poseidon and LeKiwi: the build guide; no simulation: the kit page), their guides, SO-101 build log -> the plan. Pages without a robot -> the quiz.
+// Otto, OpenFlexure, SO-ARM 102, Koch, Poseidon, LeKiwi and AmazingHand: the build guide; no simulation: the kit page), their guides, SO-101 build log -> the plan. Pages without a robot -> the quiz.
 function sitePill(path, root) {
   const en = path.startsWith('en/'), L = en ? 'en' : 'cs';
   const kit = (path.match(/^(?:sada|en\/kit)\/([^/]+)\//) || [])[1], plan = (path.match(/^(?:en\/)?plan\/([^/]+)\//) || [])[1];
@@ -299,6 +302,7 @@ function sitePill(path, root) {
   const so102 = /^(navody\/so102-|en\/guides\/so102-)/.test(path);
   const psd = /^(navody\/poseidon-|en\/guides\/poseidon-)/.test(path);
   const kiwi = /^(navody\/lekiwi-|en\/guides\/lekiwi-)/.test(path);
+  const hand = /^(navody\/amazinghand-|en\/guides\/amazinghand-)/.test(path);
   const planOf = id => `${en ? 'en/' : ''}plan/${id}/`;
   let to;   // [href, label, short label for phones]
   if (kit) to = [planOf(kit), en ? 'Buying plan' : 'Plán nákupu'];
@@ -312,7 +316,9 @@ function sitePill(path, root) {
   else if (plan === 'poseidon') to = en ? ['en/guides/poseidon-assembly/', 'Poseidon build guide', 'Guide'] : ['navody/poseidon-sestaveni/', 'Návod ke stavbě Poseidonu', 'Návod'];
   else if (psd) to = [planOf('poseidon'), en ? 'Poseidon buying plan' : 'Plán nákupu Poseidon', en ? 'Buying plan' : 'Plán nákupu'];
   else if (plan === 'lekiwi') to = en ? ['en/guides/lekiwi-assembly/', 'LeKiwi build guide', 'Guide'] : ['navody/lekiwi-sestaveni/', 'Návod ke stavbě LeKiwi', 'Návod'];
+  else if (plan === 'hand') to = en ? ['en/guides/amazinghand-assembly/', 'AmazingHand build guide', 'Guide'] : ['navody/amazinghand-sestaveni/', 'Návod ke stavbě AmazingHand', 'Návod'];
   else if (kiwi) to = [planOf('lekiwi'), en ? 'LeKiwi buying plan' : 'Plán nákupu LeKiwi', en ? 'Buying plan' : 'Plán nákupu'];
+  else if (hand) to = [planOf('hand'), en ? 'AmazingHand buying plan' : 'Plán nákupu AmazingHand', en ? 'Buying plan' : 'Plán nákupu'];
   else if (ofm) to = [planOf('openflexure'), en ? 'OpenFlexure buying plan' : 'Plán nákupu OpenFlexure', en ? 'Buying plan' : 'Plán nákupu'];
   else if (otto) to = [planOf('otto'), en ? 'Otto buying plan' : 'Plán nákupu Otto', en ? 'Buying plan' : 'Plán nákupu'];
   else if (plan) {
