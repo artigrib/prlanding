@@ -5,14 +5,14 @@ const T = {
   cs: { steps: 'Kroky sestavení', all: 'Všechny kroky', need: 'Potřebujete', fix: 'Když to nejde', check: (s) => `Kontrola etapy: ${s}`, step: (i, n) => `Krok ${i} z ${n}`,
     trouble: 'Další časté problémy', about: 'O tomto návodu', sources: 'Zdroje', time: 'Čas', diff: 'Obtížnost', noTime: 'do součtu nepočítáme', est: 'odhad', optional: 'volitelné', printer: (h) => `≈ ${h} h tiskárna + `, work: 'práce',
     form: { mail: 'E-mail', mailAnswer: 'E-mail pro odpověď', send: 'Odeslat', data: 'E-mail použijeme jen k odpovědi.', how: 'Jak s ním nakládáme', privacy: 'soukromi/',
-      helpT: 'Nedaří se? Zeptejte se nás', helpP: 'Napište, co se děje. S dotazem pošleme i krok, u kterého jste.', helpQ: 'Co se děje', at: 'Dotaz ke kroku',
+      helpT: 'Nedaří se? Zeptejte se nás', helpP: 'Napište, co se děje. S dotazem pošleme i níže uvedený krok.', helpQ: 'Co se děje', at: 'Dotaz ke kroku',
       doneT: (r) => `${r} je postavený?`, doneP: 'Gratulujeme! Napište nám, jak stavba šla a kde návod drhl. Fotku robota nám můžete poslat v odpovědi na náš e-mail, jen pokud chcete.', doneQ: 'Jak to šlo, jak dlouho to trvalo' },
     total: (a, b, p) => `≈ ${a}–${b} h práce a ≈ ${p} h tisku`, note: 'Sami jsme ho zatím nestavěli. Podle <a href="{authors}">návodu autorů</a>.' },
   en: { steps: 'Assembly steps', all: 'All steps', need: 'You need', fix: 'When it doesn’t work', check: (s) => `Stage check: ${s}`, step: (i, n) => `Step ${i} of ${n}`,
     trouble: 'More common problems', about: 'About this guide', sources: 'Sources', time: 'Time', diff: 'Difficulty', noTime: 'not counted in the total', est: 'estimate', optional: 'optional', printer: (h) => `≈ ${h} h printer + `, work: 'work',
     form: { mail: 'Email', mailAnswer: 'Email for the answer', send: 'Send', data: 'We use your email only to answer.', how: 'How we handle it', privacy: 'en/privacy/',
-      helpT: 'Stuck? Ask us', helpP: 'Tell us what is happening. We send the step you are on along with your question.', helpQ: 'What is happening', at: 'Question about step',
-      doneT: (r) => `Is ${r} built?`, doneP: 'Congratulations! Tell us how the build went and where the guide fell short. You can send a photo of the robot when we reply, only if you like.', doneQ: 'How it went, how long it took' },
+      helpT: 'Stuck? Ask us', helpP: 'Tell us what is happening. We’ll include the step shown below.', helpQ: 'What is happening', at: 'Question about step',
+      doneT: (r) => `Is ${r} built?`, doneP: 'Congratulations! Tell us how the build went and where the guide fell short. If you’d like to share a photo, attach it to your reply to our email.', doneQ: 'How it went, how long it took' },
     total: (a, b, p) => `≈ ${a}–${b} h of work and ≈ ${p} h of printing`, note: 'We haven’t built it ourselves yet. Based on the <a href="{authors}">authors’ instructions</a>.' }
 };
 const TABS = { cs: { label: 'Stránky robota', parts: 'Díly', build: 'Sestavení' }, en: { label: 'Robot pages', parts: 'Parts', build: 'Assembly' } };
@@ -33,7 +33,7 @@ const fixes = (list) => `<ul>${list.map(([a, b]) => `<li class="fix"><b>${a}</b>
 // sent by assets/app.js (form.soft) to the same sheet as the question form of the kit page; needs JavaScript
 const guideForm = (L, kind, name, title) => {
   const f = T[L].form, id = `gf-${kind}`;
-  return `<form class="soft gs-form" novalidate data-soft="${kind}" data-robot="${escAttr(name)}">
+  return `<form class="soft gs-form" novalidate onsubmit="return false" data-soft="${kind}" data-robot="${escAttr(name)}">
 ${title}<span class="muted">${f[kind + 'P']}</span>
 ${kind === 'help' ? `<b class="gs-at" data-label="${f.at}"></b>\n` : ''}<label class="field" for="${id}-q">${f[kind + 'Q']}<textarea id="${id}-q" name="note" rows="3" maxlength="900"></textarea></label>
 <label class="field" for="${id}-m">${kind === 'help' ? f.mailAnswer : f.mail}<input id="${id}-m" type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" inputmode="email"></label>
@@ -113,6 +113,6 @@ ${fold('', t.trouble, spans(g, L, 'troubleshooting') + (typeof g.trouble[L] === 
 ${fold('', t.about, spans(g, L, 'about') + g.about[L], 'about')}
 ${fold(' src', t.sources, spans(g, L, 'sources') + g.sources[L], 'sources')}
 </div>
-<script src="{root}assets/guide/steps.js" defer></script>
+<script src="{root}assets/guide/steps.js" defer onerror="document.getElementById('gs').classList.remove('gs-on')"></script>
 `;
 }

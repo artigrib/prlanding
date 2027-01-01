@@ -144,12 +144,12 @@
     // build guides (tools/guides/steps.mjs): a question from a step, or "I built it"; the sheet knows type "question"
     if (kind === 'help' || kind === 'done') {
       if (f.hasAttribute('aria-busy')) return;
-      var en = document.documentElement.lang === 'en', ta = f.querySelector('textarea'), text = ta.value.trim(), mail = em.value.trim(), btn = f.querySelector('button[type=submit]');
+      var en = document.documentElement.lang === 'en', ta = f.querySelector('textarea'), text = ta.value.trim(), mail = em.value.trim();
       var at = f.querySelector('.gs-at'), url = at ? location.href.split('#')[0] + '#' + at.dataset.step : location.href;
       if (!text) { ta.setAttribute('aria-invalid', 'true'); m.textContent = en ? 'Please write a few words first.' : 'Napište prosím nejdřív pár slov.'; ta.focus(); return; }
       ta.removeAttribute('aria-invalid'); m.textContent = en ? 'Sending…' : 'Odesíláme…';
-      var free = function () { f.removeAttribute('aria-busy'); btn.disabled = false; };
-      f.setAttribute('aria-busy', 'true'); btn.disabled = true;
+      var free = function () { f.removeAttribute('aria-busy'); };
+      f.setAttribute('aria-busy', 'true');   // the button stays enabled, so it keeps the focus
       send({ _subject: (kind === 'done' ? 'Postaveno: ' : 'Dotaz k návodu: ') + robot, type: 'question', robot: robot + (kind === 'done' ? ' (postaveno)' : ' (návod)'), email: mail, question: (at ? at.textContent + '\n' : '') + text, page: url, source: 'navod' })
         .then(function () { free(); if (ta.value.trim() === text) ta.value = ''; f.dispatchEvent(new Event('gs-sent')); m.textContent = (en ? 'Sent, thank you. We’ll reply to ' : 'Odesláno, děkujeme. Ozveme se na ') + mail + '.'; })
         .catch(function (er) { free(); m.textContent = er && er.message === 'no-endpoint' ? NO_ENDPOINT_MSG : (en ? 'Sending failed. Please try again.' : 'Odeslání se nezdařilo. Zkuste to prosím znovu.'); });
@@ -164,8 +164,8 @@
       .then(function () { if (kind === 'waitlist') track('waitlist_submit', { interest: want }); f.innerHTML = '<b>Hotovo.</b><span class="muted">' + (kind === 'price' ? 'Cenu pošleme na ' + esc(em.value.trim()) + ', jakmile ji budeme znát.' : kind === 'waitlist' ? 'Jste na čekací listině. Napíšeme na ' + esc(em.value.trim()) + ', až půjde připojení vyzkoušet.' : 'Díky, ozveme se, až bude co ukázat.') + '</span>'; })
       .catch(function (er) { m.textContent = er && er.message === 'no-endpoint' ? NO_ENDPOINT_MSG : 'Odeslání se nezdařilo. Zkuste to prosím znovu.'; });
   });
-  // the guide's question form is sent only from here, so without this script it stays hidden
-  (function () { var h = document.getElementById('gs-help'); if (h) h.hidden = false; })();
+  // the guide's forms are sent only from here: guide/steps.js shows them only when this is set
+  document.documentElement.setAttribute('data-forms', '');
   (function () { var ft = document.querySelector('.site-f'); if (ft && !ft.querySelector('form.soft')) { var d = document.createElement('div'); d.className = 'soft-foot'; d.innerHTML = softForm('news'); ft.insertBefore(d, ft.firstChild); } })();
 
   /* copy buttons next to code (shown only when the clipboard API exists) */

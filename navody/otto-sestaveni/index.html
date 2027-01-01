@@ -447,7 +447,7 @@ void loop() {}</code></pre>
 </section>
 </div>
 </div>
-<section class="gs-fin" id="gs-fin" aria-labelledby="gs-fin-h" hidden><form class="soft gs-form" novalidate data-soft="done" data-robot="Otto DIY">
+<section class="gs-fin" id="gs-fin" aria-labelledby="gs-fin-h" hidden><form class="soft gs-form" novalidate onsubmit="return false" data-soft="done" data-robot="Otto DIY">
 <h2 id="gs-fin-h" tabindex="-1">Otto DIY je postavený?</h2><span class="muted">Gratulujeme! Napište nám, jak stavba šla a kde návod drhl. Fotku robota nám můžete poslat v odpovědi na náš e-mail, jen pokud chcete.</span>
 <label class="field" for="gf-done-q">Jak to šlo, jak dlouho to trvalo<textarea id="gf-done-q" name="note" rows="3" maxlength="900"></textarea></label>
 <label class="field" for="gf-done-m">E-mail<input id="gf-done-m" type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" inputmode="email"></label>
@@ -455,8 +455,8 @@ void loop() {}</code></pre>
 <span class="soft-note">E-mail použijeme jen k odpovědi. <a href="../../soukromi/">Jak s ním nakládáme</a></span>
 <span class="soft-msg" role="status" aria-live="polite"></span></form></section>
 <div class="gs-end">
-<details class="gs-x" id="gs-help" hidden><summary>Nedaří se? Zeptejte se nás</summary><div><form class="soft gs-form" novalidate data-soft="help" data-robot="Otto DIY">
-<span class="muted">Napište, co se děje. S dotazem pošleme i krok, u kterého jste.</span>
+<details class="gs-x" id="gs-help" hidden><summary>Nedaří se? Zeptejte se nás</summary><div><form class="soft gs-form" novalidate onsubmit="return false" data-soft="help" data-robot="Otto DIY">
+<span class="muted">Napište, co se děje. S dotazem pošleme i níže uvedený krok.</span>
 <b class="gs-at" data-label="Dotaz ke kroku"></b>
 <label class="field" for="gf-help-q">Co se děje<textarea id="gf-help-q" name="note" rows="3" maxlength="900"></textarea></label>
 <label class="field" for="gf-help-m">E-mail pro odpověď<input id="gf-help-m" type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" inputmode="email"></label>
@@ -479,7 +479,7 @@ void loop() {}</code></pre>
 </ol>
 <p>Otto DIY: Camilo Parra Palacio a komunita Otto DIY, <a href="https://www.ottodiy.com">www.ottodiy.com</a>, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Kresby z manuálu jsme ořízli, složili po krocích, očíslovali a místy doplnili; tištěné díly jsme nakreslili ze souborů STL projektu. Upravené obrázky jsou pod stejnou licencí. S projektem nejsme propojeni.</p></div></details>
 </div>
-<script src="../../assets/guide/steps.js" defer></script>
+<script src="../../assets/guide/steps.js" defer onerror="document.getElementById('gs').classList.remove('gs-on')"></script>
 </main>
 <footer class="wrap site-f">
 <div class="g">

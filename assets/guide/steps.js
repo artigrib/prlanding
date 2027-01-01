@@ -45,20 +45,23 @@
     }
   }
   // after the last step: the "built it" form, where the guide has one
-  var fin = document.getElementById('gs-fin');
+  // (app.js sends the forms, so without it they stay hidden; it runs first, this script is deferred)
+  var sends = document.documentElement.hasAttribute('data-forms');
+  var fin = sends && document.getElementById('gs-fin');
   function finish(how) {
     if (!fin) return;
     fin.hidden = !(cur === steps.length - 1 && st.done.indexOf(steps[cur].id) >= 0);
     if (how && !fin.hidden) { fin.scrollIntoView({ block: 'start' }); var h = fin.querySelector('h2'); if (h) h.focus({ preventScroll: true }); }
   }
   // the question form names the step it is about; once the reader has started to write, the step stays
-  var at = document.querySelector('#gs-help .gs-at'), q = at && at.closest('form').querySelector('textarea');
+  var at = sends && document.querySelector('#gs-help .gs-at'), q = at && at.closest('form').querySelector('textarea');
   function askAbout() {
-    if (!at || q.value.trim()) return;
+    if (!at || (at.dataset.step && q.value.trim())) return;
     at.textContent = at.dataset.label + ' ' + (cur + 1) + ' – ' + steps[cur].querySelector('h3').textContent;
     at.dataset.step = steps[cur].id;
+    at.closest('details').hidden = false;
   }
-  if (at) at.closest('form').addEventListener('gs-sent', askAbout);
+  if (at) { at.closest('form').addEventListener('gs-sent', askAbout); q.addEventListener('input', askAbout); }
   function move(i) {
     if (i < 0 || i >= steps.length) return;
     history.pushState(null, '', '#' + steps[i].id);

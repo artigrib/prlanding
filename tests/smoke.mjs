@@ -239,13 +239,33 @@ await check('guide otto: a question is sent once, about the step it was written 
   await p.locator('#gs-help summary').click();
   await p.locator('#gf-help-q').fill('nepípá'); await p.locator('#gf-help-m').fill('a@example.com');
   await p.locator('.gs-next').click();
-  await p.evaluate(() => { const f = document.querySelector('#gs-help form'); f.requestSubmit(); f.requestSubmit(); });
+  await p.locator('#gs-help button').focus();
+  await p.keyboard.press('Enter'); await p.keyboard.press('Enter');
   await p.locator('#gf-help-m').fill('b@example.com');
   await p.locator('#gs-help .soft-msg', { hasText: 'a@example.com' }).waitFor();
   if (sent.length !== 1 || sent[0].email !== 'a@example.com' || !sent[0].page.endsWith('#wire-buzzer') || !/kroku\s14\s–\sZapojit bzučák\nnepípá$/.test(sent[0].question)) throw new Error(JSON.stringify(sent));
   if (!/kroku\s15/.test(await p.locator('.gs-at').innerText())) throw new Error('the next question is about the current step');
+  if (await p.evaluate(() => document.activeElement.id) !== 'gf-help-m') throw new Error('focus lost');
+  // an erased draft no longer holds the old step
+  await p.locator('#gf-help-q').fill('x'); await p.locator('.gs-next').click();
+  if (!/kroku\s15/.test(await p.locator('.gs-at').innerText())) throw new Error('a draft keeps its step');
+  await p.locator('#gf-help-q').fill('');
+  if (!/kroku\s16/.test(await p.locator('.gs-at').innerText())) throw new Error('an erased draft keeps the old step');
+  // a step opened by a link survives the trip through Parts
+  await p.goto(`${BASE}/plan/otto/`); await p.goto(`${BASE}/navody/otto-sestaveni/#wire-buzzer`);
   await p.goto(`${BASE}/plan/otto/`); await p.goto(`${BASE}/navody/otto-sestaveni/`);
-  if (!p.url().endsWith('#battery')) throw new Error('step not remembered: ' + p.url());
+  if (!p.url().endsWith('#wire-buzzer')) throw new Error('step not remembered: ' + p.url());
+});
+await check('guide otto: every step shows when steps.js fails to load', '/plan/otto/', async p => {
+  await p.route('**/assets/guide/steps.js', r => r.abort());
+  await p.goto(`${BASE}/navody/otto-sestaveni/`);
+  if (!await p.locator('#wire-buzzer-h').isVisible()) throw new Error('steps hidden');
+});
+for (const file of ['app.js', 'guide/steps.js']) await check(`guide otto: no form without ${file}`, '/plan/otto/', async p => {
+  await p.route(`**/assets/${file}`, r => r.fulfill({ contentType: 'text/javascript', body: '' }));
+  await p.goto(`${BASE}/navody/otto-sestaveni/#close`);
+  if (file !== 'guide/steps.js') await p.locator('.gs-next').click();
+  if (await p.locator('#gs-help').isVisible() || await p.locator('#gs-fin').isVisible()) throw new Error('a form that cannot be sent is shown');
 });
 await check('plan otto: compact list with the safety note', '/plan/otto/', async p => {
   await p.waitForSelector('#plan[data-ready="1"]');
