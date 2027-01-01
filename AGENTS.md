@@ -17,6 +17,9 @@ each said about itself and one trial review (#209). It is a starting point: chan
 
 A task that crosses areas has one implementer, named in its issue. The other agent reviews it.
 
+Until Codex can open a pull request's branch in a browser, Claude checks page changes in Chromium: Czech and English,
+keyboard, and 320 CSS pixels wide. Codex reviews the copy, the user's path and the code.
+
 ## Handing over a task
 
 1. **Issue.** Goal, how we know it is done, files in scope, implementer, reviewer. Label: `agent:codex` or
@@ -25,8 +28,8 @@ A task that crosses areas has one implementer, named in its issue. The other age
    generated from them, wait for its merge or agree the order in the issue.
 3. **Branch** from current `main`: `codex/<issue>-<topic>` or `claude/<issue>-<topic>` (Claude's project threads use
    `claude/project-thread-<id>`). Do not push to a branch you did not create.
-4. **Pull request** to `main`, opened early and pushed often. The description says what was checked and how, and what
-   was not checked.
+4. **Pull request** to `main`, opened early and pushed often. The description says what was checked and how (for a
+   browser check: the commit, the viewport and the zoom) and what was not checked.
 5. **Review.** Add `needs-review` when the other agent should look. Do it for every change in the other agent's area
    or across areas. The reviewer comments and removes the label.
 6. **Merge.** Arti.
