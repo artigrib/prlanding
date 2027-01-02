@@ -80,7 +80,8 @@ export function checkData(data, schema) {
       if (s.flag === 'mislabeled' && s.recommend) errors.push(`${where}: a mislabeled source cannot be recommended`);
       if (s.price != null && !s.currency) errors.push(`${where}: price without currency`);
       // a buyer can switch a row to any recommended, priced offer on the day it is in stock: the plan has to total it then
-      if (s.recommend && s.price != null && s.currency && s.kind !== 'reference') {
+      // (a currency that is not a string is the schema's to report)
+      if (s.recommend && s.price != null && typeof s.currency === 'string' && s.currency && s.kind !== 'reference') {
         try { toEur(data, s.price, s.currency); } catch { errors.push(`${where}: priced in ${s.currency}, and meta has no rate for it (fx_${s.currency.toLowerCase()}_per_eur)`); }
       }
       // a shop label must match its link: the source URL is on the supplier's own domain, and no other supplier is named

@@ -158,6 +158,9 @@ test('plan/<id>/data.json is the build\'s up-to-date resolution of every map', (
 // What a buyer can do with a plan: choose a configuration, a module and a print mode, then switch a row to another
 // source. Stock decides which sources can be selected, and stock changes without us (the price tracker writes it),
 // so every walk is done twice: on the data as it is and with every shop back in stock.
+// The page leaves out the parts that come with other parts (supplier "none"): they have no row, so no button to
+// switch them either.
+const rendered = (plan) => plan.groups.filter((g) => g.supplier !== 'none');
 const everyPlan = (d) => {
   const options = Object.entries(d.options || {}).reduce((acc, [k, o]) => acc.flatMap((a) => Object.keys(o.values).map((v) => ({ ...a, [k]: v }))), [{}]);
   return Object.keys(d.configs).flatMap((config) => options.flatMap((o) => ['self', 'service'].map((print) => ({ config, ...o, print }))));
@@ -173,7 +176,7 @@ function walkPlans(root, visit) {
       let plan;
       try { plan = buildPlan(d, opts); } catch (e) { throw new Error(`${id} ${JSON.stringify(opts)}: ${e.message}`, { cause: e }); }
       visit(id, d, opts, plan);
-      return plan.groups.flatMap((g) => g.lines);
+      return rendered(plan).flatMap((g) => g.lines);
     };
     for (const opts of everyPlan(d)) for (const l of rows(opts)) for (const a of l.alternatives || []) if (a.selectable) rows({ ...opts, sources: { [l.component]: a.id } });
   }
@@ -191,7 +194,7 @@ test('every plan gives a total in every state a buyer can reach, also on the day
 test('the check refuses an offer a buyer could select but the plan could not convert to euros', () => {
   const s = scratch();
   try {
-    // #229: SO-101, Duck, Sesame and LeKiwi share a servo with an offer in RON, and LeKiwi's map had no rate for it.
+    // #229: SO-101, Duck and LeKiwi share a servo with an offer in RON, and LeKiwi's map had no rate for it.
     // Switching the row to that offer threw "no FX rate for RON" and left the plan page without its list on every later visit.
     const m = clone(loadMap('lekiwi', ROOT));
     assert.ok(m.meta.fx_ron_per_eur > 0, 'LeKiwi has a RON rate');
@@ -199,6 +202,26 @@ test('the check refuses an offer a buyer could select but the plan could not con
     s.write('data/components/lekiwi.json', m);
     assert.deepEqual(checkComponents(s.dir), ['data/components/lekiwi.json: lekiwi.servo.c001 / sigmanortec: priced in RON, and meta has no rate for it (fx_ron_per_eur)']);
     assert.throws(() => walkPlans(s.dir, () => {}), /lekiwi .*no FX rate for RON/);
+    // a currency that is not a string is the schema's to report; the rate check leaves it alone
+    s.write('data/components/lekiwi.json', loadMap('lekiwi', ROOT));
+    const servo = clone(lib.parts['feetech-sts3215-c001']), i = servo.sources.findIndex((x) => x.currency === 'RON');
+    servo.sources[i].currency = 123;
+    s.write('data/parts/feetech-sts3215-c001.json', servo);
+    const errors = checkComponents(s.dir);
+    assert.ok(errors.length && errors.every((e) => e.includes(`$.sources[${i}].currency`)), errors.join('\n'));
+  } finally { s.done(); }
+});
+
+test('an exchange rate outside its sane range is refused: a negative rate would price an offer below zero', () => {
+  const s = scratch();
+  try {
+    for (const [key, bad] of [['fx_ron_per_eur', -50.9], ['fx_ron_per_eur', 0], ['fx_ron_per_eur', 50.9], ['fx_usd_per_eur', -1.087], ['fx_gbp_per_eur', 0]]) {
+      const m = clone(loadMap('lekiwi', ROOT));
+      m.meta[key] = bad;
+      s.write('data/components/lekiwi.json', m);
+      const errors = checkComponents(s.dir);
+      assert.ok(errors.some((e) => e.includes(`$.meta.${key}: ${bad} `)), `${key} = ${bad}: ${errors.join(' | ')}`);
+    }
   } finally { s.done(); }
 });
 
@@ -211,13 +234,13 @@ function hintRows(root) {
   const unseen = new Set(Object.entries(parts).flatMap(([id, p]) => p.sources.filter((s) => s.pick).map((s) => `${id}/${s.id}`)));
   const hints = unseen.size;
   walkPlans(root, (id, d, opts, plan) => {
+    const shown = rendered(plan);
     for (const g of plan.groups) for (const l of g.lines) {
       const c = d.components.find((x) => x.id === l.component), s = c && c.sources.find((x) => x.id === l.source);
       // the printed-parts row is filament or a print service: no shop page, no variant to choose
       if (!s) { assert.match(l.component, /\.printed\b/, `${id} ${JSON.stringify(opts)}: ${l.component} has no source "${l.source}"`); continue; }
       assert.deepEqual(l.pick, s.pick ?? null, `${id} ${JSON.stringify(opts)}: ${l.component}`);
-      // parts that come with other parts (supplier "none") are a group the page leaves out: no row, so no hint
-      if (s.pick && g.supplier !== 'none') unseen.delete(`${c.part}/${s.id}`);
+      if (s.pick && shown.includes(g)) unseen.delete(`${c.part}/${s.id}`);
     }
   });
   return { hints, unseen: [...unseen] };
@@ -241,6 +264,12 @@ test('a hint nobody can ever see is an error; a hint whose shop is sold out toda
     write(loose, (p) => { p.sources.find((x) => x.supplier === 'none').pick = hint; });
     assert.deepEqual(checkComponents(s.dir), []);
     assert.deepEqual(hintRows(s.dir).unseen, [`${loose}/${lib.parts[loose].sources.find((x) => x.supplier === 'none').id}`]);
+    //    ...and a second offer of such a part, at a real shop and in stock, has no row to be switched from
+    const user = robotIds(ROOT).map((id) => loadRobot(id, ROOT)).find((d) => d.components.some((c) => c.part === loose));
+    const shop = user.components.flatMap((c) => c.sources).find((x) => x.supplier !== 'none' && x.recommend && x.price != null && x.kind !== 'reference');
+    write(loose, (p) => { const x = { ...clone(shop), id: 'spare', stock: 'In stock', pick: hint }; delete x.flag; delete x.flag_reason; delete x.flag_reason_cs; p.sources.push(x); });
+    assert.deepEqual(checkComponents(s.dir), []);
+    assert.deepEqual(hintRows(s.dir).unseen, [`${loose}/spare`]);
     write(loose, () => {});
     // 2. a second source of the Nano, made here from the first one so that live prices and stock cannot break the test.
     //    A buyer can switch the row to it, so its hint has a row; also on a day that shop is sold out.

@@ -91,10 +91,11 @@ for (const [L, label] of [['cs', 'Tištěné díly pro LeKiwi'], ['en', 'Printed
     }
   });
 
-// Variant hints (#219). Every source with "pick", in every plan, is checked where a buyer meets it: in the plan as it
-// opens, in another configuration or module, or after the row is switched to that source. The view comes from the
-// plan's own data, so a new part, plan or configuration needs no entry here. The reference is the source itself,
-// independently of the fields buildPlan passes to the row. Several SO-102 sizes share the same shop URL.
+// Variant hints (#219). Every source with "pick" that a buyer can select today, in every plan, is checked where the
+// buyer meets it: in the plan as it opens, in another configuration or module, or after the row is switched to that
+// source. The view comes from the plan's own data, so a new part, plan or configuration needs no entry here. The
+// reference is the source itself, independently of the fields buildPlan passes to the row. Several SO-102 sizes
+// share the same shop URL.
 const optionSets = (data) => Object.entries(data.options || {}).reduce((acc, [k, o]) => acc.flatMap((a) => Object.keys(o.values).map((v) => ({ ...a, [k]: v }))), [{}]);
 function hintViews(data) {
   const views = new Map(), hidden = [];
@@ -129,14 +130,15 @@ async function showConfig(p, config) {
   }
   assert.ok(await shown(), `the page cannot show the configuration "${config}"`);
 }
-let hinted = 0;
+const hinted = new Set();   // part/source pairs with a hint, as the data has them: stock does not change this number
 for (const id of fs.readdirSync('plan').filter((d) => fs.existsSync(`plan/${d}/data.json`))) {
   const data = JSON.parse(fs.readFileSync(`plan/${id}/data.json`, 'utf8'));
+  for (const c of data.components) for (const source of c.sources) if (source.pick) hinted.add(`${c.part}/${source.id}`);
   const { views, hidden } = hintViews(data);
-  // A sold-out alternative cannot be selected today. tests/plan-library.test.mjs fails when a hint can never be shown.
-  for (const h of hidden) console.log(`note ${id}: ${h} cannot be selected today, its hint is not checked`);
+  // A sold-out second offer cannot be selected today: that is stock, not a fault, and the price tracker changes stock
+  // on its own. tests/plan-library.test.mjs fails when a hint can never be shown.
+  for (const h of hidden) console.log(`note ${id}: ${h} cannot be selected on the page today, its hint is not checked`);
   for (const view of views) {
-    hinted += view.rows.length;
     const where = [view.config, ...Object.entries(view.options).map(([k, v]) => `${k} ${v}`), view.swap && `row switched to ${view.swap[1]}`].filter(Boolean).join(', ');
     for (const L of ['cs', 'en']) await check(`${id} ${L}: shop variants are visible before opening details${where && ` (${where})`}`, L, async (p) => {
       await open(p, id, L);
@@ -168,8 +170,9 @@ for (const id of fs.readdirSync('plan').filter((d) => fs.existsSync(`plan/${d}/d
     });
   }
 }
-// the 16 hints of #219: fewer means that hints were lost on the way to plan/<id>/data.json, or removed on purpose
-if (hinted < 16) { console.log(`FAIL variant hints found in the plans: ${hinted}, at least 16 expected`); failed++; }
+// the 16 hints of #219, counted in the generated data: fewer means that hints were lost on the way to
+// plan/<id>/data.json, or removed on purpose
+if (hinted.size < 16) { console.log(`FAIL sources with a variant hint in plan/*/data.json: ${hinted.size}, at least 16 expected`); failed++; }
 
 await browser.close();
 if (failed) { console.log(`${failed} failed`); process.exit(1); }

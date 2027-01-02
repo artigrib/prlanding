@@ -48,7 +48,8 @@ robot that uses it gets the new price on the next build.
      in `"pick": { "cs": "…", "en": "…" }` on that entry of `sources`: one sentence of at most 90 characters per
      language. The plan row shows it under the part's name and reads it out with the shop link, but only while that
      source is the row's selected one. The longer explanation stays in `note` and `note_cs`, behind Details. There is
-     no list of hints to update: the tests find them in the data and open each one in a browser (step 4).
+     no list of hints to update: the tests find them in the data, and the browser check (step 4) opens each one that a
+     buyer can select that day. A hint on an offer no row can ever be switched to fails the unit tests.
    - A new shop goes into `data/parts/_suppliers.json` (shipping to CZ, `vat`: `eu_oss | cz | cz_nonvat | cn_ioss | non_eu | per_vendor | none`).
 2. **Map.** Add `data/components/<id>.json` with `"$schema": "./schema/robot.schema.json"`; `<id>` is the catalogue id
    (`data/robots/<id>.json`). The smallest working map is in `tests/plan-library.test.mjs` ("adding a robot is one
@@ -84,7 +85,7 @@ robot that uses it gets the new price on the next build.
    node tools/check-components.mjs        # schema + references + plan checks
    node tools/build.mjs                   # writes plan/<id>/data.json and both plan pages
    node --test tests/plan-*.test.mjs tests/arrivals-sync.test.mjs
-   node tests/smoke-plan-print.mjs        # in Chromium, with the server from docs/ci.md: the rows and every "pick" hint, cs and en
+   node tests/smoke-plan-print.mjs        # in Chromium, with the server from docs/ci.md: the rows and each "pick" hint a buyer can select today, cs and en
    git status --short                     # commit the map, new parts and the generated files
    ```
 
@@ -100,5 +101,6 @@ read the plans, their configurations and their hints from the data.
   never names another shop; documentation links are `reference`;
 - config and option lines use recommended, priced sources; kits, screws, arrivals, notes and variant rules are consistent
   (`checkData` in `assets/plan/plan-core.mjs`);
-- every recommended, priced offer is in a currency the map can convert (`meta.fx_<currency>_per_eur`), also when the
-  shop is sold out today: the page offers it as soon as the price tracker sees it back in stock.
+- every recommended, priced offer is in a currency the map can convert (`meta.fx_<currency>_per_eur`, each within a
+  sane range), also when the shop is sold out today: the page offers it as soon as the price tracker sees it back in
+  stock.
