@@ -4,7 +4,7 @@
 // Run from the repo root:  node --test sim/so101/test/safety.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FeetechBus, syncWritePacket, pingPacket, encodeReg, hex } from '../lib/feetech.js';
+import { FeetechBus, syncWritePacket, syncReadPacket, pingPacket, encodeReg, hex } from '../lib/feetech.js';
 import { VirtualArm, KinematicPlant } from '../lib/sts3215-emu.js';
 import { VirtualTransport } from '../lib/transport.js';
 import * as S from '../lib/so101-setup.js';
@@ -22,8 +22,8 @@ async function powered({ timeoutMs = 8 } = {}) {
   const t = new VirtualTransport(arm);
   const tx = [];
   // What the bus hands to the transport, in order: each packet with the time of that write and with the registers
-  // as the packet found them. A test adds its own marks to the list (a timer that fired, a transaction that ended)
-  // and can then say what came before what without reading a clock.
+  // as the packet found them. A test adds its own marks to the list (a timer that fired, the queue moving on) and
+  // can then say what came before what without reading a clock.
   const port = [];
   const write = t.write.bind(t);
   t.write = (bytes) => {
@@ -44,20 +44,24 @@ const holdPackets = (lastKnown) => [
   syncWritePacket(42, 2, [1, 2, 3, 4, 5].map((id) => [id, encodeReg('Goal_Position', lastKnown.get(id))])),
   syncWritePacket(40, 1, [[6, [0]]]),
 ];
+// The packet that opens the verification: a Sync Read of Present_Position (address 56, two bytes) from joints 1–5.
+const readPositions = syncReadPacket(56, 2, [1, 2, 3, 4, 5]);
 /** Names for a log's entries. A test's own mark stays as it is; a packet gets a name only if every byte is right, else its bytes. */
 function namer(lastKnown) {
   const [goals, gripperOff] = holdPackets(lastKnown).map(hex);
-  const names = new Map([[goals, 'goals'], [gripperOff, 'gripper off'], [hex(pingPacket(42)), 'ping 42']]);
+  const names = new Map([[goals, 'goals'], [gripperOff, 'gripper off'], [hex(readPositions), 'read positions'], [hex(pingPacket(42)), 'ping 42']]);
   return (x) => (typeof x === 'string' ? x : names.get(hex(x)) ?? hex(x));
 }
 /**
  * What the two emergency packets did by themselves, and which moment T1 names. `sent` is the port log from the first
- * emergency packet on. The next packet after the two belongs to the verification, so the registers it found are the
- * work of the two alone. T1 has to be taken after the first packet's write and before the second's.
+ * emergency packet on. The next packet after the two has to be the read that opens the verification. A read changes
+ * no register, and no third packet stands between the two and it: a packet there could undo the hold, and the
+ * verification would repair it before anybody looked. So the registers that read found are the work of the two
+ * alone. T1 has to be taken after the first packet's write and before the second's.
  */
 function heldByTheTwoAlone(h, t0, lastKnown, sent, label = '') {
   const [first, second] = sent, next = sent.slice(2).find((x) => typeof x !== 'string');
-  assert.ok(next, label + 'the verification sends a packet after the two');
+  assert.equal(next && namer(lastKnown)(next), 'read positions', label + 'after the two, the next packet on the port is the read that opens the verification');
   assert.deepEqual(next.goal.slice(0, 5), [1, 2, 3, 4, 5].map((id) => lastKnown.get(id)), label + 'goal := last known on joints 1–5 before any other packet');
   assert.deepEqual(next.torque, [1, 1, 1, 1, 1, 0], label + 'gripper released, joints still powered, before any other packet');
   assert.ok(Number.isFinite(h.t1Ms) && first.ms - t0 <= h.t1Ms && h.t1Ms <= second.ms - t0,
@@ -125,7 +129,8 @@ test('STOP does not wait for a stuck transaction: both emergency packets leave f
   for (let k = 0; k < 30; k++) {
     await moving(r, 2);
     const m = r.port.length;
-    const slow = r.bus.ping(42).then((x) => { r.port.push('stuck transaction ended'); return x; });   // nobody answers: the queue is blocked for 60 ms
+    const slow = r.bus.ping(42);                      // nobody answers: the queue is blocked for 60 ms
+    r.bus.lock(() => { r.port.push('queue free'); });  // next in the queue: its turn comes when the ping has given up
     for (let i = 0; i < 100 && r.port.length === m; i++) await null;      // until that ping is on the port, waiting for a reply
     assert.equal(r.port.length, m + 1, `press ${k}: the ping is on the port`);
     const lastKnown = lastKnownOf(r), what = namer(lastKnown);
@@ -136,21 +141,21 @@ test('STOP does not wait for a stuck transaction: both emergency packets leave f
     const h = await held;
     assert.ok(h.wire, `press ${k}: ${JSON.stringify(h)}`);
     assert.equal((await slow).comm, 'timeout');
-    // the ping, then both emergency packets, and only then the timer and the end of the stuck transaction
+    // The ping, then both emergency packets, and only then the timer. Nothing else reaches the port while the ping
+    // is stuck: the first packet after the two is the verification's read, and it took its turn in the queue.
     const seq = r.port.slice(m).map(what);
     assert.deepEqual(seq.slice(0, 3), ['ping 42', 'goals', 'gripper off'], `press ${k}: the emergency packets leave first`);
-    assert.ok(seq.indexOf('timer') > 2 && seq.indexOf('stuck transaction ended') > 2, `press ${k}: ${seq.join(', ')}`);
+    assert.ok(seq.indexOf('timer') > 2, `press ${k}: ${seq.join(', ')}`);
+    assert.deepEqual(seq.filter((x) => x !== 'timer').slice(3, 5), ['queue free', 'read positions'], `press ${k}: only the two jump the queue: ${seq.slice(0, 8).join(', ')}`);
     heldByTheTwoAlone(h, t0, lastKnown, r.port.slice(m + 1), `press ${k}: `);
     t1.push(h.t1Ms);
     await S.enableTorque(r.bus);                // gripper back on for the next round
   }
   // SR-15's target is T1 ≤ 30 ms at p95, and that takes a measurement on the real arm: the emulator in Node says
   // nothing about a browser tab or an adapter. Here T1 is the synchronous work before the first packet plus the time
-  // the machine took from this process, so p95 and max are printed for the record. The best press has to make it:
-  // that one shows the code's own path, and every one of the 30 would have to be held up for it to fail by chance.
-  const best = Math.min(...t1);
-  console.log(`# emulator STOP T1: best ${best.toFixed(2)} ms, p95 ${p95(t1).toFixed(2)} ms, max ${Math.max(...t1).toFixed(2)} ms over ${t1.length} presses`);
-  assert.ok(best < 30, `the quickest of ${t1.length} presses took ${best} ms from the trigger to the first emergency packet`);
+  // the machine took from this process. The three numbers are printed for the record; none of them passes or fails
+  // the test (#239). What every press is held to stands above: its T1 is the time of its first emergency packet.
+  console.log(`# emulator STOP T1: best ${Math.min(...t1).toFixed(2)} ms, p95 ${p95(t1).toFixed(2)} ms, max ${Math.max(...t1).toFixed(2)} ms over ${t1.length} presses`);
 });
 
 test('HOLD with a dead port reports wire=false quickly (caller closes the port and says so)', async () => {
