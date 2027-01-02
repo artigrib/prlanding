@@ -16,11 +16,12 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const lib = loadLibrary(ROOT);
 
-// a scratch copy of the data folders, so a test can add or break files without touching the repository
-function scratch() {
+// a scratch copy of the data folders, so a test can add or break files without touching the repository;
+// or of fewer folders, for a test that brings its own library
+function scratch(folders = ['data/components', 'data/parts']) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-parts-'));
-  for (const d of ['data/components', 'data/parts']) fs.cpSync(path.join(ROOT, d), path.join(dir, d), { recursive: true, filter: (s) => !s.includes('_history') });
-  const write = (f, v) => fs.writeFileSync(path.join(dir, f), JSON.stringify(v, null, 1) + '\n');
+  for (const d of folders) fs.cpSync(path.join(ROOT, d), path.join(dir, d), { recursive: true, filter: (s) => !s.includes('_history') });
+  const write = (f, v) => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), JSON.stringify(v, null, 1) + '\n'); };
   return { dir, write, done: () => fs.rmSync(dir, { recursive: true, force: true }) };
 }
 
@@ -262,42 +263,46 @@ test('a variant hint reaches the row in every plan, configuration, module and pr
 });
 
 test('a hint nobody can ever see is an error; a hint whose shop is sold out today is not', () => {
-  const s = scratch();
+  // A library of the test's own: the scratch folder gets the schemas and nothing else of the repository's data.
+  // Which real part comes without a shop, what the maps buy where, which offers carry a hint and which shops the
+  // library lists can all change without anything being wrong, and no such change reaches this test.
+  const s = scratch(['data/components/schema']);
   try {
-    // A robot and two parts of the test's own; only the shops are the library's. Which real part comes without a shop,
-    // what the maps buy where and which real offers carry a hint can all change without anything being wrong, and
-    // such a change must not fail this test.
-    // "loose" comes with another part: no shop, so the page has no row for it. "bought" has a row at a shop.
     const hint = { cs: 'Vyberte variantu A.', en: 'Choose variant A.' };
-    const offer = (id, supplier, more) => ({ id, supplier, label: `Offer "${id}"`, url: lib.suppliers[supplier].url, checked: DEMO.meta.generated,
-      status: 'estimate', recommend: true, price: 1, currency: 'EUR', per: 1, eta_days: null, stock: 'In stock', ...more });
-    const part = (id, sources) => s.write(`data/parts/${id}.json`, { $schema: '../components/schema/part.schema.json', id, name: id, name_cs: id, sources });
+    // three suppliers: a shop, a print service, and "none" for a part that comes with another part
+    const supplier = (id, name, more) => ({ name, country: 'CZ', url: `https://${id}.example/`, vat: 'cz', shipping_eur: [4, 4], shipping_status: 'estimate', ...more });
+    const suppliers = { shop: supplier('shop', 'Shop'), print: supplier('print', 'Print service'),
+      none: supplier('none', 'Comes with another part', { vat: 'none', shipping_eur: [0, 0] }) };
+    s.write('data/parts/_suppliers.json', { $schema: '../components/schema/suppliers.schema.json', suppliers });
+    // one robot with two parts: "loose" has no shop, so the page has no row for it; "bought" has a row at the shop
     const m = clone(DEMO);
-    m.suppliers.push('none');
+    m.suppliers = Object.keys(suppliers);
+    m.printing.service.sources = ['print'];
     m.components = ['loose', 'bought'].map((k) => ({ id: `demo.${k}`, part: `demo-${k}`, group: 'Parts', role: k, role_cs: k }));
     m.configs.base.lines = [{ component: 'demo.loose', qty: 1, source: 'none' }, { component: 'demo.bought', qty: 1, source: 'first' }];
     s.write('data/components/demo.json', m);
-    const none = offer('none', 'none', { price: 0 }), first = offer('first', 'fls');
-    const second = (more) => offer('second', 'fls', { pick: hint, ...more });
-    // what the robot's own hints add to the result of the real plans: how many hints, and which of them no row can show
-    const real = hintRows(ROOT);
-    const own = (loose, bought) => {
+    const offer = (id, at, more) => ({ id, supplier: at, label: `Offer "${id}"`, url: suppliers[at].url, checked: DEMO.meta.generated,
+      status: 'estimate', recommend: true, price: 1, currency: 'EUR', per: 1, eta_days: null, stock: 'In stock', ...more });
+    const part = (id, sources) => s.write(`data/parts/${id}.json`, { $schema: '../components/schema/part.schema.json', id, name: id, name_cs: id, sources });
+    const none = offer('none', 'none', { price: 0 }), first = offer('first', 'shop');
+    const second = (more) => offer('second', 'shop', { pick: hint, ...more });
+    // every case writes both parts in full: how many hints the library has then, and which of them no row can show
+    const hints = (loose, bought) => {
       part('demo-loose', loose); part('demo-bought', bought);
       assert.deepEqual(checkComponents(s.dir), []);
-      const r = hintRows(s.dir);
-      return { hints: r.hints - real.hints, unseen: r.unseen.filter((x) => !real.unseen.includes(x)) };
+      return hintRows(s.dir);
     };
-    assert.deepEqual(own([none], [first]), { hints: 0, unseen: [] });
+    assert.deepEqual(hints([none], [first]), { hints: 0, unseen: [] });
     // 1. parts that come with other parts have no shop: the schema allows the hint, the page has no row for it
-    assert.deepEqual(own([{ ...none, pick: hint }], [first]), { hints: 1, unseen: ['demo-loose/none'] });
-    //    ...and a second offer of such a part, at a real shop and in stock, has no row to be switched from
-    assert.deepEqual(own([none, offer('spare', 'fls', { pick: hint })], [first]), { hints: 1, unseen: ['demo-loose/spare'] });
+    assert.deepEqual(hints([{ ...none, pick: hint }], [first]), { hints: 1, unseen: ['demo-loose/none'] });
+    //    ...and a second offer of such a part, at the shop and in stock, has no row to be switched from
+    assert.deepEqual(hints([none, offer('spare', 'shop', { pick: hint })], [first]), { hints: 1, unseen: ['demo-loose/spare'] });
     // 2. a second offer of a part that has a row: a buyer can switch the row to it, so its hint has a row too;
     //    also on a day that shop is sold out
-    assert.deepEqual(own([none], [first, second()]), { hints: 1, unseen: [] });
-    assert.deepEqual(own([none], [first, second({ stock: 'Out of stock' })]), { hints: 1, unseen: [] });
+    assert.deepEqual(hints([none], [first, second()]), { hints: 1, unseen: [] });
+    assert.deepEqual(hints([none], [first, second({ stock: 'Out of stock' })]), { hints: 1, unseen: [] });
     // 3. an offer we do not recommend can never be selected: its hint would never show
-    assert.deepEqual(own([none], [first, second({ recommend: false })]), { hints: 1, unseen: ['demo-bought/second'] });
+    assert.deepEqual(hints([none], [first, second({ recommend: false })]), { hints: 1, unseen: ['demo-bought/second'] });
   } finally { s.done(); }
 });
 
