@@ -215,12 +215,18 @@ test('the check refuses an offer a buyer could select but the plan could not con
 test('an exchange rate outside its sane range is refused: a negative rate would price an offer below zero', () => {
   const s = scratch();
   try {
-    for (const [key, bad] of [['fx_ron_per_eur', -50.9], ['fx_ron_per_eur', 0], ['fx_ron_per_eur', 50.9], ['fx_usd_per_eur', -1.087], ['fx_gbp_per_eur', 0]]) {
-      const m = clone(loadMap('lekiwi', ROOT));
-      m.meta[key] = bad;
-      s.write('data/components/lekiwi.json', m);
-      const errors = checkComponents(s.dir);
-      assert.ok(errors.some((e) => e.includes(`$.meta.${key}: ${bad} `)), `${key} = ${bad}: ${errors.join(' | ')}`);
+    const rates = read('data/components/schema/robot.schema.json').properties.meta.properties;
+    for (const key of ['fx_czk_per_eur', 'fx_ron_per_eur', 'fx_gbp_per_eur', 'fx_usd_per_eur']) {
+      const { minimum: lo, maximum: hi } = rates[key];
+      assert.ok(lo > 0 && hi > lo, `${key}: the schema needs a range above zero, it has ${lo} to ${hi}`);
+      // both ends pass, the nearest values outside them fail, and so do zero and a negative rate
+      for (const [rate, fine] of [[lo, true], [hi, true], [lo - 0.01, false], [hi + 0.01, false], [0, false], [-lo, false]]) {
+        const m = clone(loadMap('lekiwi', ROOT));
+        m.meta[key] = rate;
+        s.write('data/components/lekiwi.json', m);
+        const said = checkComponents(s.dir).filter((e) => e.includes(`$.meta.${key}:`));
+        assert.equal(said.length === 0, fine, `${key} = ${rate}: ${said.join(' | ') || 'accepted'}`);
+      }
     }
   } finally { s.done(); }
 });
@@ -261,9 +267,18 @@ test('a hint nobody can ever see is an error; a hint whose shop is sold out toda
     // 1. parts that come with other parts have no shop: the schema allows the hint, the page has no row for it
     const [loose] = Object.entries(lib.parts).find(([, p]) => p.sources.some((x) => x.supplier === 'none')) || [];
     assert.ok(loose, 'a part with a source without a shop');
+    const none = lib.parts[loose].sources.find((x) => x.supplier === 'none').id;
+    //    The case needs every line of that part to start on the source without a shop. Today's maps do; the scratch
+    //    copy says so itself, so a map that one day buys the part at a shop in one configuration cannot break the test.
+    for (const id of robotIds(ROOT)) {
+      const m = clone(loadMap(id, ROOT)), mine = new Set(m.components.filter((c) => c.part === loose).map((c) => c.id));
+      if (!mine.size) continue;
+      for (const c of [...Object.values(m.configs), ...Object.values(m.options || {}).flatMap((o) => Object.values(o.values))]) for (const l of c.lines) if (mine.has(l.component)) l.source = none;
+      s.write(`data/components/${id}.json`, m);
+    }
     write(loose, (p) => { p.sources.find((x) => x.supplier === 'none').pick = hint; });
     assert.deepEqual(checkComponents(s.dir), []);
-    assert.deepEqual(hintRows(s.dir).unseen, [`${loose}/${lib.parts[loose].sources.find((x) => x.supplier === 'none').id}`]);
+    assert.deepEqual(hintRows(s.dir).unseen, [`${loose}/${none}`]);
     //    ...and a second offer of such a part, at a real shop and in stock, has no row to be switched from
     const user = robotIds(ROOT).map((id) => loadRobot(id, ROOT)).find((d) => d.components.some((c) => c.part === loose));
     const shop = user.components.flatMap((c) => c.sources).find((x) => x.supplier !== 'none' && x.recommend && x.price != null && x.kind !== 'reference');
