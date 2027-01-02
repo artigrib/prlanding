@@ -320,7 +320,7 @@ export function buildPlan(data, opts = {}) {
       source: s.id, label: s.label, url: s.url, price: s.price, currency: s.currency, unit_eur: round2(unit), subtotal_eur: subtotal,
       checked: s.checked, status: s.status, stock: s.stock, stock_date_past: stockState(s.stock, today).past, eta_days: eta,
       flag: s.flag || null, flag_reason: s.flag_reason || null, flag_reason_cs: s.flag_reason_cs || null,
-      note: s.note_cs ? s.note : null, note_cs: s.note_cs || null, reviews: pickReviews(s.reviews),
+      pick: s.pick || null, note: s.note_cs ? s.note : null, note_cs: s.note_cs || null, reviews: pickReviews(s.reviews),
       default_source: l.source, swapped: !!swap,
       alternatives
     };

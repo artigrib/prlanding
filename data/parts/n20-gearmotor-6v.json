@@ -25,6 +25,10 @@
    "checked": "2026-12-28",
    "status": "verified",
    "recommend": true,
+   "pick": {
+    "cs": "Pro oba motory zvolte stejné otáčky (200, 300, 500, 600 nebo 1000 ot./min).",
+    "en": "Choose one speed for both motors (200, 300, 500, 600 or 1000 rpm)."
+   },
    "note": "Select the rpm (1000, 600, 500, 300 or 200): the same for both motors. Stock was 1 pc on the checked date: ask the shop or buy the second elsewhere.",
    "note_cs": "Vyberte otáčky (1000, 600, 500, 300 nebo 200), pro oba motory stejné. V den kontroly byl skladem 1 ks: zeptejte se obchodu, nebo druhý kupte jinde."
   }

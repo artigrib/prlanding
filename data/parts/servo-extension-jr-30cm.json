@@ -20,6 +20,10 @@
    "checked": "2026-12-18",
    "status": "verified",
    "recommend": true,
+   "pick": {
+    "cs": "Vyberte délku 30 cm.",
+    "en": "Choose the 30 cm length."
+   },
    "note": "Choose 30 cm.",
    "note_cs": "Vyberte 30 cm."
   }

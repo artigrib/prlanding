@@ -127,6 +127,16 @@
        "out_of_stock"
       ]
      },
+     "pick": {
+      "description": "Short instruction shown beside the part name when the buyer must choose a variant at this shop.",
+      "type": "object",
+      "required": ["cs", "en"],
+      "additionalProperties": false,
+      "properties": {
+       "cs": { "type": "string", "pattern": "\\S" },
+       "en": { "type": "string", "pattern": "\\S" }
+      }
+     },
      "reviews": {
       "$ref": "#/$defs/reviews"
      }

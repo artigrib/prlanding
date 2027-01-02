@@ -22,6 +22,10 @@
    "checked": "2026-12-27",
    "status": "verified",
    "recommend": true,
+   "pick": {
+    "cs": "Vyberte rozměr M2.",
+    "en": "Choose size M2."
+   },
    "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
    "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
   }

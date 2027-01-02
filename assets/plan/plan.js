@@ -124,7 +124,7 @@ const stock = (t, checked) => stockText(t, L, { checked, today: TODAY, date });
 const extGuide = () => /^https:/.test(data.build_time.guide[L]);
 const guideUrl = (stage) => extGuide() ? data.build_time.guide[L] : ROOT + data.build_time.guide[L] + (stage ? '#' + stage : '');
 const linkUrl = (k) => { const u = k.url || k['url_' + L]; return /^https:/.test(u) ? u : ROOT + u; };
-const badge = (st, d) => `<span class="pb pb-${esc(st)}">${esc(S.status[st] || st)}${d ? ' ' + date(d) : ''}</span>`;
+const badge = (st, d) => `<span class="pb pb-${esc(st)}">${esc(S.status[st] || st)}${d ? ' ' + date(d).replace(/ /g, '\u00a0') : ''}</span>`;
 
 /* ---------- local state (guarded: private mode, blocked storage, previews) ---------- */
 function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { return {}; } }
@@ -249,6 +249,9 @@ const lineMore = (l) => {
   const t = (l.print_hours ? `<small>${S.printNote}: ${rng(l.print_hours)} ${S.h} (${S.est})</small>` : '') + (l.note_cs ? `<small>${esc(pick(l, 'note'))}</small>` : '');
   return t ? `<details class="pl-more"><summary>${S.more}</summary>${t}</details>` : '';
 };
+// The variant belongs to the selected source. Keep it visible and announce it on the shop link.
+const pickHint = (l, id) => l.pick ? `<span class="pl-pick" id="${id}-pick">${esc(l.pick[L])}</span>` : '';
+const pickAttr = (l, id) => l.pick ? ` aria-describedby="${id}-pick"` : '';
 function line(l, gi, total) {
   const k = `${current.robot}|${l.component}|${l.source}`;
   const id = `ord-${gi}-${l.component.replace(/[^a-z0-9]/gi, '-')}`;
@@ -261,10 +264,10 @@ function line(l, gi, total) {
   const bo = backorder(l.stock);
   return `<li class="plan-line" id="pl-${esc(l.component.replace(/[^a-z0-9]/gi, '-'))}">
 <span class="pl-chk"><input type="checkbox" id="${id}" data-k="${esc(k)}"${state.ordered[k] ? ' checked' : ''}><label for="${id}">${S.ordered}</label></span>
-<span class="pl-name"><b>${esc(pick(l, 'name'))}</b>${roleOf(l) ? `<span class="pl-role" data-testid="plan-role">${esc(roleOf(l))}</span>` : ''}${l.stock ? `<small>${S.backorder}: ${esc(stock(l.stock, l.checked))}</small>` : ''}${bo != null && l.alternatives.some((a) => a.selectable && a.in_stock) ? `<span class="plan-flag" data-testid="plan-backorder">${esc(S.backorderNote(bo))}</span>` : ''}${total > l.qty ? `<small data-testid="plan-same">${S.sameTotal(total)}</small>` : ''}${l.swapped ? `<small data-testid="plan-swapped">${S.swapped}</small>` : ''}${l.flag ? `<span class="${flagCls(l)}">${esc(L === 'cs' ? l.flag_reason_cs : l.flag_reason)}</span>` : ''}${lineMore(l)}${reviews(l.reviews)}</span>
+<span class="pl-name"><b>${esc(pick(l, 'name'))}</b>${pickHint(l, id)}${roleOf(l) ? `<span class="pl-role" data-testid="plan-role">${esc(roleOf(l))}</span>` : ''}${l.stock ? `<small>${S.backorder}: ${esc(stock(l.stock, l.checked))}</small>` : ''}${bo != null && l.alternatives.some((a) => a.selectable && a.in_stock) ? `<span class="plan-flag" data-testid="plan-backorder">${esc(S.backorderNote(bo))}</span>` : ''}${total > l.qty ? `<small data-testid="plan-same">${S.sameTotal(total)}</small>` : ''}${l.swapped ? `<small data-testid="plan-swapped">${S.swapped}</small>` : ''}${l.flag ? `<span class="${flagCls(l)}">${esc(L === 'cs' ? l.flag_reason_cs : l.flag_reason)}</span>` : ''}${lineMore(l)}${reviews(l.reviews)}</span>
 <span class="pl-qty">${qty}</span>
 <span class="pl-price">${price}</span>
-<span class="pl-src">${badge(l.status, l.checked)} <a href="${esc(l.url)}" rel="noopener">${l.source === 'filament' ? S.printed_by_you : S.open}<span class="sr-only"> (${esc(pick(l, 'name'))})</span></a></span>
+<span class="pl-src">${badge(l.status, l.checked)} <a href="${esc(l.url)}" rel="noopener"${pickAttr(l, id)}>${l.source === 'filament' ? S.printed_by_you : S.open}<span class="sr-only"> (${esc(pick(l, 'name'))})</span></a></span>
 ${alts}</li>`;
 }
 
@@ -291,9 +294,9 @@ function compactLine(l, gi) {
   return `<li class="plan-line pc-line" id="pl-${esc(l.component.replace(/[^a-z0-9]/gi, '-'))}">
 <input type="checkbox" id="${id}" data-k="${esc(cKey(l))}"${state.ordered[cKey(l)] ? ' checked' : ''}>
 <div class="pc-name"><label for="${id}">${l.qty > 1 && !counted ? `${l.qty}× ` : ''}${esc(nameOf(l))}</label>
-${servo ? `<span class="pc-role" data-testid="plan-role">${esc(roleOf(l))}</span>` : ''}${step ? `<a class="pc-step" href="${guideUrl(step[0])}">${esc(CT.step(step[1], step[2]))}</a>` : ''}${warn ? `<span class="pc-warn">${esc(warn)}</span>` : ''}</div>
+${pickHint(l, id)}${servo ? `<span class="pc-role" data-testid="plan-role">${esc(roleOf(l))}</span>` : ''}${step ? `<a class="pc-step" href="${guideUrl(step[0])}">${esc(CT.step(step[1], step[2]))}</a>` : ''}${warn ? `<span class="pc-warn">${esc(warn)}</span>` : ''}</div>
 <span class="pc-price">${price}${l.status === 'estimate' ? ` <small>${S.est}</small>` : ''}</span>
-<a class="pc-buy" href="${esc(l.url)}" rel="noopener">${actionOf(l)}<span class="sr-only"> (${esc(nameOf(l))})</span></a>
+<a class="pc-buy" href="${esc(l.url)}" rel="noopener"${pickAttr(l, id)}>${actionOf(l)}<span class="sr-only"> (${esc(nameOf(l))})</span></a>
 <details class="pc-more"><summary>${CT.more}<span class="sr-only"> (${esc(nameOf(l))})</span></summary><div>
 <p>${esc(pick(l, 'name'))}${roleOf(l) && !servo ? `. ${esc(roleOf(l))}` : ''}</p>
 <p>${l.price == null || l.range_eur ? '' : `${money(l.price, l.currency)}${l.per > 1 ? ` / ${l.per} ${S.qty}` : ` ${S.perPiece}`} · `}${badge(l.status, l.checked)}${l.stock ? ` · ${esc(stock(l.stock, l.checked))}` : ''}${l.print_hours ? ` · ${S.printNote} ${rng(l.print_hours)} ${S.h} (${S.est})` : ''}</p>

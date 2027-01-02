@@ -1,4 +1,4 @@
-// The printed-parts row of every short buying plan, in both languages: filament when you print, a quote when a service does.
+// Buying plan rows in both languages: printed parts in short plans and shop variants in both layouts.
 // Usage: node tests/smoke-plan-print.mjs  (needs a server on BASE, default http://127.0.0.1:8123)
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -90,6 +90,28 @@ for (const [L, label] of [['cs', 'Tištěné díly pro LeKiwi'], ['en', 'Printed
       assert.equal(await p.getByRole('link', { name: `${T[L].quote} (${label})`, exact: true }).count(), 1, `${robot}: link by role and name`);
     }
   });
+
+// All 16 variant hints occur in these default plans. Check the source itself, independently of
+// the fields buildPlan passes to the row. Several SO-102 sizes share the same shop URL.
+for (const [id, count] of Object.entries({ otto: 3, lekiwi: 1, so102: 7, svrn: 2, exomy: 1, vert150: 2 })) {
+  const { components } = JSON.parse(fs.readFileSync(`plan/${id}/data.json`, 'utf8'));
+  const picks = components.flatMap(c => c.sources.filter(s => s.pick).map(s => [c.id, s]));
+  for (const L of ['cs', 'en']) await check(`${id} ${L}: shop variants are visible before opening details`, L, async p => {
+    assert.equal(picks.length, count);
+    await open(p, id, L);
+    for (const [component, source] of picks) {
+      const row = p.locator(`.plan-line:has(input[data-k$="|${component}|${source.id}"])`);
+      const hint = row.locator('.pl-pick');
+      assert.ok(await hint.isVisible(), component);
+      assert.equal((await hint.innerText()).replace(/\u00a0/g, ' '), source.pick[L], component);
+      const link = row.locator('.pc-buy, .pl-src a');
+      assert.equal(await link.getAttribute('aria-describedby'), await hint.evaluate(el => el.id), component);
+      const details = row.locator('.pc-more, .pl-more');
+      assert.equal(await details.getAttribute('open'), null, component);
+      assert.ok((await details.textContent()).replace(/\u00a0/g, ' ').includes(L === 'cs' ? source.note_cs : source.note), component);
+    }
+  });
+}
 
 await browser.close();
 if (failed) { console.log(`${failed} failed`); process.exit(1); }

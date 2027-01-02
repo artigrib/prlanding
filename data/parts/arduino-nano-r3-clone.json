@@ -25,6 +25,10 @@
    "checked": "2026-12-18",
    "status": "verified",
    "recommend": true,
+   "pick": {
+    "cs": "Vyberte Nano s připájenými piny.",
+    "en": "Choose a Nano with the pins already soldered on."
+   },
    "note": "Variants: USB-C or mini USB, pins soldered or loose (128–154 Kč; the page does not say which price is which, we count the highest). Pick soldered pins.",
    "note_cs": "Varianty: USB-C nebo mini USB, piny připájené nebo volné (128–154 Kč; stránka neuvádí, která cena patří ke které, počítáme nejvyšší). Vyberte připájené piny."
   }

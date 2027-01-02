@@ -135,15 +135,27 @@
    "required": false
   },
   {
+   "id": "tape",
+   "name": "Electrical tape",
+   "name_cs": "Izolační páska",
+   "required": true
+  },
+  {
+   "id": "marker",
+   "name": "Marker",
+   "name_cs": "Fix",
+   "required": true
+  },
+  {
    "id": "solder",
-   "name": "Soldering iron (only for battery power)",
-   "name_cs": "Páječka (jen pro napájení z baterií)",
+   "name": "Soldering iron and solder (only for battery power)",
+   "name_cs": "Páječka a pájka (jen pro napájení z baterií)",
    "required": false
   },
   {
    "id": "usb",
-   "name": "USB cable matching the Nano variant (USB-C or mini USB)",
-   "name_cs": "USB kabel podle varianty Nano (USB-C nebo mini USB)",
+   "name": "USB data cable for your Nano (USB-C or mini USB)",
+   "name_cs": "Datový USB kabel k Nanu (USB-C nebo mini USB)",
    "required": true
   },
   {
