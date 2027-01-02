@@ -68,6 +68,19 @@ for (const L of ['cs', 'en']) {
   });
 }
 
+test('Otto print row and step 2 use the same five files for six parts', () => {
+  const folder = '34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL';
+  const files = ['OTTO_head_v3.stl', 'OTTO_body_v3.stl', 'OTTO_footL_v3.stl', 'OTTO_footR_v3.stl', 'OTTO_leg_v4.stl'];
+  const plan = JSON.parse(read('plan/otto/data.json'));
+  assert.equal(plan.printing.self.stl_url, `https://github.com/makezonefablab/OttoDIY/tree/${folder}`);
+  for (const L of ['cs', 'en']) {
+    const step = SRC[L].split('id="print"')[1].split('</article>')[0];
+    const links = [...step.matchAll(/<li><b>(\d+)×<\/b>\s*<a href="([^"]+)">([^<]+)<\/a><\/li>/g)];
+    assert.deepEqual(links.map(([, qty, url, label]) => [qty, url, label]), files.map(file =>
+      [file === 'OTTO_leg_v4.stl' ? '2' : '1', `https://raw.githubusercontent.com/makezonefablab/OttoDIY/${folder}/${file}`, file]), L);
+  }
+});
+
 test('the plan buys a passive buzzer and the stacked battery holder the guide describes', () => {
   assert.equal(MAP.components.find(c => c.id === 'otto.buzzer').part, 'buzzer-passive-5v');
   assert.match(JSON.parse(read('data/parts/battery-holder-4xaa-leads.json')).sources[0].note, /2×2/);
@@ -82,11 +95,15 @@ test('the USB route points to the wiring check even when the buyer skips the hol
   ]) {
     const holder = MAP.page.short['otto.battery'][lang];
     assert.match(holder, optional);
+    assert.doesNotMatch(holder, /[()]/, lang + ' Buy and Details already wrap the name in parentheses');
     assert.ok(read(kit + 'index.html').includes(holder), lang + ' kit list');
-    const note = MAP.page[lang].check_short;
-    assert.ok(note.includes('USB') && note.includes(ref), lang + ' wiring step');
+    const note = MAP.page[lang].tip_short;
+    assert.match(note, lang === 'cs' ? /Nano.*připájenými piny.*datový USB kabel/ : /Nano.*pins already soldered on.*USB data cable/);
+    assert.match(note, lang === 'cs' ? /cena.*držákem baterií.*odškrtávat/ : /total.*battery holder.*unticked/);
+    assert.ok(note.includes(ref), lang + ' wiring step');
     const plan = read((lang === 'cs' ? '' : 'en/') + 'plan/otto/index.html');
-    assert.ok(plan.indexOf(note) >= 0 && plan.indexOf(note) < plan.indexOf('id="nakup"'), lang + ' USB note before the shopping list');
+    const tip = plan.indexOf(`<p class="pc-tip">${note}</p>`);
+    assert.ok(tip >= 0 && tip < plan.indexOf('id="nakup"'), lang + ' USB tip before the shopping list');
   }
 });
 
