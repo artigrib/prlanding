@@ -25,7 +25,7 @@
     ["Bzučák", "1×"],
     ["Rezistor 150 Ω k bzučáku (podle našeho návodu)", "1×"],
     ["Propojovací kabely samice–samice", "7×"],
-    ["Držák baterií", "1×"]
+    ["Držák baterií 4× AA (volitelný)", "1×"]
   ],
   "specs": [["Serva", "4× SG90"], ["Řízení", "Arduino Nano"], ["Určeno", "14+, ve škole s dospělým"]],
   "related": ["spot", "duck", "so101"],
@@ -43,7 +43,7 @@
       ["Buzzer", "1×"],
       ["150 Ω resistor for the buzzer (for our guide)", "1×"],
       ["Female-to-female jumper wires", "7×"],
-      ["Battery holder", "1×"]
+      ["4× AA battery holder (optional)", "1×"]
     ],
     "specs": [["Servos", "4× SG90"], ["Controller", "Arduino Nano"], ["Intended for", "14+, at school with an adult"]]
   }
