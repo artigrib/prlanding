@@ -28,6 +28,10 @@
    "checked": "2026-12-28",
    "status": "verified",
    "recommend": true,
+   "pick": {
+    "cs": "Zvolte závit CW nebo CCW podle matice zbraně.",
+    "en": "Choose the CW or CCW thread to match the weapon nut."
+   },
    "note": "Choose the CW or CCW shaft thread to match the weapon nut.",
    "note_cs": "Zvolte závit hřídele CW nebo CCW podle matice zbraně."
   }

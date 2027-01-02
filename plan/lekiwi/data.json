@@ -1081,6 +1081,10 @@
      "checked": "2026-12-27",
      "status": "verified",
      "recommend": true,
+     "pick": {
+      "cs": "Vyberte verzi 3S, 12,6 V.",
+      "en": "Choose the 3S, 12.6 V version."
+     },
      "note": "Pick the 3S 12.6 V version on the page.",
      "note_cs": "Na stránce zvolte verzi 3S 12,6 V."
     }

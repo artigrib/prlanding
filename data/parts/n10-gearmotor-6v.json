@@ -25,6 +25,10 @@
    "checked": "2026-12-28",
    "status": "verified",
    "recommend": true,
+   "pick": {
+    "cs": "Pro všechny čtyři motory zvolte stejné otáčky, 600 nebo 1000 ot./min.",
+    "en": "Choose the same speed for all four motors, 600 or 1000 rpm."
+   },
    "note": "Select 1000 rpm or 600 rpm: the same for all four.",
    "note_cs": "Vyberte 1000 nebo 600 ot./min, pro všechny čtyři stejně.",
    "reviews": {

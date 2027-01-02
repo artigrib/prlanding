@@ -24,6 +24,10 @@
    "checked": "2027-01-01",
    "status": "verified",
    "recommend": true,
+   "pick": {
+    "cs": "Vyberte 150 Ω.",
+    "en": "Choose 150 Ω."
+   },
    "note": "Choose the 150 Ω variant on the shop page.",
    "note_cs": "Na stránce obchodu vyberte variantu 150 Ω."
   }

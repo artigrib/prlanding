@@ -25,6 +25,10 @@
    "checked": "2026-12-26",
    "status": "verified",
    "recommend": true,
+   "pick": {
+    "cs": "Vyberte 2×2 AA ve dvou vrstvách.",
+    "en": "Choose the stacked 2×2 AA holder."
+   },
    "note": "Choose the stacked 2×2×AA variant (two layers, 6 V with alkaline cells). The page does not say which price belongs to which variant; we read them in the listed order.",
    "note_cs": "Vyberte variantu 2×2×AA nad sebou (dvě vrstvy, 6 V s alkalickými články). Stránka neuvádí, která cena patří ke které variantě; čteme je v uvedeném pořadí."
   }

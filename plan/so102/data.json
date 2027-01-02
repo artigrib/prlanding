@@ -1504,6 +1504,10 @@
      "checked": "2026-12-27",
      "status": "verified",
      "recommend": true,
+     "pick": {
+      "cs": "Vyberte rozměr M3×10.",
+      "en": "Choose size M3×10."
+     },
      "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
      "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
     }
@@ -1536,6 +1540,10 @@
      "checked": "2026-12-27",
      "status": "verified",
      "recommend": true,
+     "pick": {
+      "cs": "Vyberte rozměr M3×16.",
+      "en": "Choose size M3×16."
+     },
      "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
      "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
     }
@@ -1568,6 +1576,10 @@
      "checked": "2026-12-27",
      "status": "verified",
      "recommend": true,
+     "pick": {
+      "cs": "Vyberte rozměr M2×6.",
+      "en": "Choose size M2×6."
+     },
      "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
      "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
     }
@@ -1600,6 +1612,10 @@
      "checked": "2026-12-27",
      "status": "verified",
      "recommend": true,
+     "pick": {
+      "cs": "Vyberte rozměr M2×8.",
+      "en": "Choose size M2×8."
+     },
      "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
      "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
     }
@@ -1632,6 +1648,10 @@
      "checked": "2026-12-27",
      "status": "verified",
      "recommend": true,
+     "pick": {
+      "cs": "Vyberte rozměr M3×4.",
+      "en": "Choose size M3×4."
+     },
      "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
      "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
     }
@@ -1664,6 +1684,10 @@
      "checked": "2026-12-27",
      "status": "verified",
      "recommend": true,
+     "pick": {
+      "cs": "Vyberte rozměr M2.",
+      "en": "Choose size M2."
+     },
      "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
      "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
     }
@@ -1696,6 +1720,10 @@
      "checked": "2026-12-27",
      "status": "verified",
      "recommend": true,
+     "pick": {
+      "cs": "Vyberte rozměr M3.",
+      "en": "Choose size M3."
+     },
      "note": "Price for a pack of 10. One page lists all sizes: pick this one.",
      "note_cs": "Cena za balení 10 ks. Na stránce jsou všechny rozměry: vyberte tento."
     }

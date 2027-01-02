@@ -25,6 +25,10 @@
    "checked": "2026-12-21",
    "status": "verified",
    "recommend": true,
+   "pick": {
+    "cs": "Vyberte PTK-7462W.",
+    "en": "Choose PTK-7462W."
+   },
    "note": "Select PTK-7462W (not the programmable 7465W) unless you want it.",
    "note_cs": "Vyberte PTK-7462W (programovatelné 7465W jen pokud ho chcete).",
    "reviews": {

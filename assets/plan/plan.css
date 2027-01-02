@@ -70,11 +70,12 @@
 .pl-chk label{font-size:14px;color:var(--ink-2)}
 .pl-name{display:flex;flex-direction:column;gap:2px;min-width:0}
 .pl-name b{font-weight:500}
+.pl-pick{font-size:14px;line-height:1.35;color:var(--ink-2);overflow-wrap:anywhere}
 .pl-name small{color:var(--mute);font-size:14px}
 .pl-more summary{cursor:pointer;width:max-content;font-size:14px;color:var(--ink-2);min-height:24px}
 .pl-more small{display:block;margin-top:4px}
 .pl-src{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-@media screen and (width > 860px){.pl-src>.pb-carried{white-space:normal;text-wrap:balance}}
+@media screen and (min-width:860.02px){.pl-src>.pb-carried{white-space:normal;text-wrap:balance}}
 .pl-src a{display:inline-flex;align-items:center;min-height:24px;text-underline-offset:3px}
 .plan-alts{grid-column:2 / -1;font-size:14px}
 .plan-alts summary{cursor:pointer;min-height:24px;color:var(--ink-2)}
@@ -125,6 +126,8 @@
   .plan-line{grid-template-columns:70px minmax(0,1fr) 60px minmax(0,1fr) 140px;font-size:10pt;break-inside:avoid}
   .plan-alts{display:none}
   .pl-more summary{display:none}
+  /* Full plans expand the original variant note before printing. Show the choice only once. */
+  .pl-name:has(.pl-more[open])>.pl-pick{display:none}
   .pl-src a::after{content:" " attr(href);font-size:8pt;word-break:break-all}
   .plan-grp{break-inside:auto}
 }
