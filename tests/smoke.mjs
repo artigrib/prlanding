@@ -55,9 +55,11 @@ await check('home carries only the path', '/', async p => {
 await check('sim opened from the Czech home stays Czech', '/', async p => {
   await Promise.all([p.waitForURL('**/sim/so101/**'), p.locator('[data-cta="hero-sim"]').first().click()]);
   await p.waitForFunction(() => window.PRI18N && document.documentElement.lang);
-  const lang = await p.evaluate(() => PRI18N.lang);
+  // Both values in one evaluation: while the simulator starts, its page is busy for seconds at a time, and a
+  // locator makes several trips into the page, each of which waits for a free moment (30 s in all were not
+  // enough on a loaded machine, #239).
+  const { lang, back } = await p.evaluate(() => { const a = document.querySelector('a.pill'); return { lang: PRI18N.lang, back: a && new URL(a.href).pathname }; });
   if (lang !== 'cs') throw new Error('sim language ' + lang);
-  const back = await p.locator('a.pill').first().evaluate(a => new URL(a.href).pathname);
   if (back !== '/') throw new Error('sim back link ' + back);
 });
 

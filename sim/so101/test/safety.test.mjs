@@ -21,12 +21,22 @@ async function powered({ timeoutMs = 8 } = {}) {
   arm.setWiring('chain');
   const t = new VirtualTransport(arm);
   const tx = [];
+  // What reaches the port, in order. A test adds its own marks to the list (a timer that fired, a transaction that
+  // ended) and can then say what came before what without reading a clock.
+  const port = [];
+  const write = t.write.bind(t);
+  t.write = (bytes) => { port.push(Uint8Array.from(bytes)); return write(bytes); };
   const bus = new FeetechBus(t, { timeoutMs, onPacket: (dir, b) => { if (dir === 'tx') tx.push(Uint8Array.from(b)); } });
   await t.open();
   const { units } = await S.configureFollower(bus, { real: true, speedDegS: 30 });
   const goals = await S.enableTorque(bus);
-  return { arm, plant, t, bus, tx, units, goals };
+  return { arm, plant, t, bus, tx, port, units, goals };
 }
+// the two emergency packets of a HOLD: Goal_Position (42) to joints 1–5, then Torque_Enable (40) = 0 to the gripper
+const isGoals = (b) => b instanceof Uint8Array && b[2] === BROADCAST_ID && b[4] === INST.SYNC_WRITE && b[5] === 42;
+const isGripperOff = (b) => b instanceof Uint8Array && b[2] === BROADCAST_ID && b[4] === INST.SYNC_WRITE && b[5] === 40 && b[7] === S.GRIPPER_ID && b[8] === 0;
+const what = (x) => (typeof x === 'string' ? x : isGoals(x) ? 'goals' : isGripperOff(x) ? 'gripper off' : 'packet');
+const lastKnownOf = (r) => new Map(S.ARM_IDS.map((id) => [id, r.arm.servos[id - 1].reg('Present_Position')]));
 const reg = (arm, name) => arm.servos.map((s) => s.reg(name));
 /** Stream goals toward +delta steps on every arm joint while the emulator runs, like the wizard does. */
 async function moving(r, steps = 10) {
@@ -41,10 +51,16 @@ test('stage-one STOP = HOLD: goal := present on joints 1–5, gripper torque off
   const r = await powered();
   await moving(r);
   const t0 = performance.now();
-  const lastKnown = new Map(S.ARM_IDS.map((id) => [id, r.arm.servos[id - 1].reg('Present_Position')]));
-  const n = r.tx.length;
-  const h = await S.holdAll(r.bus, { lastKnown, t0 });
+  const lastKnown = lastKnownOf(r);
+  const n = r.tx.length, m = r.port.length;
+  setTimeout(() => r.port.push('timer'), 0);      // set at the trigger: the first thing that could run "later"
+  const held = S.holdAll(r.bus, { lastKnown, t0 });
+  // SR-15 (T1, trigger -> emergency packet on the port): the goals are on the port before holdAll gives way once
+  assert.deepEqual(r.port.slice(m).map(what), ['goals'], 'the first emergency packet leaves in the turn of the trigger');
+  const h = await held;
   assert.ok(h.wire && h.ok, JSON.stringify(h));
+  // and the gripper packet is next: had the timer fired in between, its mark would stand between the two
+  assert.deepEqual(r.port.slice(m, m + 2).map(what), ['goals', 'gripper off'], 'the second emergency packet follows with no timer in between');
   // the first two packets after the trigger are the emergency sync writes: goals, then gripper torque
   const [a, b] = r.tx.slice(n);
   assert.equal(a[2], BROADCAST_ID); assert.equal(a[4], INST.SYNC_WRITE); assert.equal(a[5], 42);
@@ -58,7 +74,8 @@ test('stage-one STOP = HOLD: goal := present on joints 1–5, gripper torque off
   for (let k = 0; k < 50; k++) r.arm.update(0.02);
   const after = reg(r.arm, 'Present_Position');
   for (let i = 0; i < 5; i++) assert.ok(Math.abs(after[i] - before[i]) <= 1, `joint ${i + 1} moved after hold`);
-  assert.ok(h.t1Ms != null && h.t1Ms < 30, 'T1 ' + h.t1Ms);
+  // T1 is reported for the wizard. Its size is how long this process was kept waiting, so nothing is asserted about it.
+  assert.ok(Number.isFinite(h.t1Ms) && h.t1Ms >= 0, 'T1 ' + h.t1Ms);
 });
 
 test('stage-two STOP = LIMP: torque off on all six with read-back (after a hold)', async () => {
@@ -77,22 +94,32 @@ test('HOLD never switches torque on (a limp arm stays limp)', async () => {
   assert.deepEqual(reg(r.arm, 'Torque_Enable'), [0, 0, 0, 0, 0, 0]);
 });
 
-test('STOP latency T1 (trigger -> emergency packet on the port) is not delayed by a stuck transaction', async () => {
+test('STOP does not wait for a stuck transaction: both emergency packets leave first (SR-15, T1)', async () => {
   const r = await powered({ timeoutMs: 60 });
   const t1 = [];
   for (let k = 0; k < 30; k++) {
     await moving(r, 2);
-    const slow = r.bus.ping(42);                 // nobody answers: the queue is blocked for 60 ms
+    const m = r.port.length;
+    const slow = r.bus.ping(42).then((x) => { r.port.push('stuck transaction ended'); return x; });   // nobody answers: the queue is blocked for 60 ms
+    for (let i = 0; i < 100 && r.port.length === m; i++) await null;      // until that ping is on the port, waiting for a reply
+    assert.equal(r.port.length, m + 1, `press ${k}: the ping is on the port`);
     const t0 = performance.now();
-    const h = await S.holdAll(r.bus, { t0, lastKnown: new Map(S.ARM_IDS.map((id) => [id, r.arm.servos[id - 1].reg('Present_Position')])) });
+    setTimeout(() => r.port.push('timer'), 0);
+    const held = S.holdAll(r.bus, { t0, lastKnown: lastKnownOf(r) });
+    assert.deepEqual(r.port.slice(m + 1).map(what), ['goals'], `press ${k}: the first emergency packet leaves in the turn of the trigger`);
+    const h = await held;
+    assert.ok(h.wire, `press ${k}: ${JSON.stringify(h)}`);
+    assert.equal((await slow).comm, 'timeout');
+    // the ping, then both emergency packets, and only then the timer and the end of the stuck transaction
+    const seq = r.port.slice(m).map(what);
+    assert.deepEqual(seq.slice(0, 3), ['packet', 'goals', 'gripper off'], `press ${k}: the emergency packets leave first`);
+    assert.ok(seq.indexOf('timer') > 2 && seq.indexOf('stuck transaction ended') > 2, `press ${k}: ${seq.join(', ')}`);
     t1.push(h.t1Ms);
-    await slow;
     await S.enableTorque(r.bus);                // gripper back on for the next round
   }
-  const q = p95(t1);
-  console.log(`# emulator STOP T1: p95 ${q.toFixed(2)} ms, max ${Math.max(...t1).toFixed(2)} ms over ${t1.length} presses`);
-  assert.ok(q < 30, 'p95 T1 ' + q);          // SR-15 target T1 ≤ 30 ms p95
-  assert.ok(Math.max(...t1) < 60, 'T1 must not wait for the blocked transaction');
+  // For the record only: the emulator in Node says nothing about a browser tab or a real adapter, and on a busy
+  // machine this number is the time the process was not running. SR-15's target is T1 ≤ 30 ms at p95.
+  console.log(`# emulator STOP T1: p95 ${p95(t1).toFixed(2)} ms, max ${Math.max(...t1).toFixed(2)} ms over ${t1.length} presses`);
 });
 
 test('HOLD with a dead port reports wire=false quickly (caller closes the port and says so)', async () => {
