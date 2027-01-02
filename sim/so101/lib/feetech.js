@@ -186,10 +186,11 @@ export const hex = (bytes) => Array.from(bytes, (x) => x.toString(16).toUpperCas
  * All transactions are serialised (half-duplex bus; a live poll and a wizard action never interleave).
  */
 export class FeetechBus {
-  constructor(transport, { timeoutMs = 30, onPacket = null, skipEcho = false } = {}) {
+  constructor(transport, { timeoutMs = 30, onPacket = null, skipEcho = false, now = () => Date.now() } = {}) {
     this.t = transport;
     this.skipEcho = skipEcho;
     this.timeoutMs = timeoutMs;
+    this.now = now;                     // the clock of the reply deadline (a test can make it jump)
     this.onPacket = onPacket;           // (dir: 'tx'|'rx'|'bad', bytes) for the wire log
     this.reader = new PacketReader();
     this.chain = Promise.resolve();
@@ -210,10 +211,17 @@ export class FeetechBus {
     await this.t.write(bytes);
   }
 
-  /** Read status packets until `want(pkt)` says done, or timeout. Returns collected packets. */
+  /**
+   * Read status packets until `count` of them arrived, or timeout. Returns the collected packets.
+   * The deadline bounds the waiting, not the reading: when time is up, whatever has already arrived is still
+   * read, once (`read(0)`). A page or a process that was paused between sending and reading (a busy tab, a
+   * loaded machine) would otherwise report a timeout for a reply that arrived in time. After that one read the
+   * clock is not asked again, so a clock that steps back cannot reopen the wait.
+   */
   async _collect(count, timeoutMs, idFilter) {
     const out = [];
-    const deadline = Date.now() + timeoutMs;
+    const deadline = this.now() + timeoutMs;
+    let late = false;
     for (;;) {
       let p;
       while ((p = this.reader.next())) {
@@ -224,9 +232,10 @@ export class FeetechBus {
         out.push(p);
         if (out.length >= count) return out;
       }
-      const left = deadline - Date.now();
-      if (left <= 0) return out;
-      const chunk = await this.t.read(left);
+      if (late) return out;
+      const left = deadline - this.now();
+      if (left <= 0) late = true;
+      const chunk = await this.t.read(Math.max(0, left));
       if (chunk.length) this.reader.push(chunk);
     }
   }

@@ -10,6 +10,9 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8123';
 const IGNORE = /fonts\.(googleapis|gstatic)\.com/i;
 let failed = 0;
 
+// Chromium cannot read back a PDF that it streamed to a temp folder with ".." in its path: page.pdf() then fails
+// with "IO.read: Read failed" (the checklist check below). Hand it the same folder under its real path.
+if (process.env.TMPDIR) process.env.TMPDIR = fs.realpathSync(process.env.TMPDIR);
 const browser = await chromium.launch();
 
 async function check(name, path, fn) {
@@ -316,7 +319,9 @@ await check('plan openflexure: compact list', '/plan/openflexure/', async p => {
   const total = () => p.locator('[data-testid=plan-total-eur]').innerText(), before = await total();
   if (await p.locator('.pc-line').count() !== 10 || await p.locator('.pc-step[href*="openflexure-sestaveni/#"]').count() !== 10) throw new Error('parts with their step');
   await p.locator('.pc-line input').first().check();
-  if (!/1 z 10/.test(await p.locator('#plan-count').innerText())) throw new Error('bought count');
+  // \s: the typography pass (assets/app.js, on the next animation frame) glues "z" to the number with a no-break
+  // space, and this line reads the count sometimes before that pass and sometimes after it
+  if (!/1 z\s10/.test(await p.locator('#plan-count').innerText())) throw new Error('bought count');
   await p.locator('input[value=low_cost]').check();
   if (await p.locator('.pc-line').count() !== 8 || await total() === before) throw new Error('low-cost optics');
 });

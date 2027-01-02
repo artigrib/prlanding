@@ -4,7 +4,8 @@
 //
 //   await t.open()              connect (SerialTransport asks the user to pick a port)
 //   await t.write(Uint8Array)   send bytes
-//   await t.read(timeoutMs)     -> Uint8Array: whatever arrived (≥ 1 byte), or empty on timeout
+//   await t.read(timeoutMs)     -> Uint8Array: whatever arrived (≥ 1 byte), or empty on timeout;
+//                               read(0) waits one turn of the event loop and takes all that has arrived
 //   t.drain()                   discard buffered input
 //   await t.setBaudRate(baud)   reopen at a different baud rate
 //   await t.close()
@@ -34,7 +35,13 @@ class ByteQueue {
     this.chunks.length = 0;
     return out;
   }
+  /**
+   * Whatever arrived, or nothing after `timeoutMs`. A wait of zero still gives way once before it takes: bytes
+   * that a stream has already received reach this queue a few microtasks later, chunk by chunk, and a caller
+   * that is out of time wants all of them, not the first chunk.
+   */
   async read(timeoutMs) {
+    if (timeoutMs <= 0) { await sleep(0); return this.take(); }
     if (this.chunks.length) return this.take();
     await new Promise((res) => {
       const t = setTimeout(done, Math.max(0, timeoutMs));
