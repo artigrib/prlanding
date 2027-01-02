@@ -36,6 +36,8 @@ const S = {
     noteLevel: { verify: 'Ověřte', changed: 'Změna', info: 'Info' }, docs: 'dokumentace, ne obchod', guideExt: 'návod projektu',
     found2: 'V textu nalezeno', problems: 'Problém',
     backorderNote: (d) => `Na objednávku${d ? ` do ${d}` : ''}. Nechcete čekat? V „Další zdroje“ můžete zvolit jiný zdroj.`,
+    swapFailed: 'Tuto nabídku nelze použít. Původní výběr zůstává.',
+    swapReset: 'Uložený výběr se nepodařilo použít. U této sestavy znovu zobrazujeme doporučené zdroje.',
     useSrc: 'Použít tento zdroj', useDefault: 'Zpět na doporučený zdroj', swapped: 'Zvolili jste jiný než doporučený zdroj.', sameTotal: (n) => `Do košíku celkem ${n} ks, díl je v seznamu dvakrát.`,
     altsH: 'Hotové sady a díly místo jednotlivých položek', landedEst: 'S dopravou a dovozem (odhad)', landedEu: 'S dopravou (odhad)', stillNeeded: 'Ještě budete potřebovat',
     contents: 'Obsah sady podle', from: 'cena',
@@ -80,6 +82,8 @@ const S = {
     noteLevel: { verify: 'Verify', changed: 'Changed', info: 'Info' }, docs: 'documentation, not a shop', guideExt: 'project guide',
     found2: 'Found in the text', problems: 'Problem',
     backorderNote: (d) => `On backorder${d ? ` until ${d}` : ''}. Don’t want to wait? Pick another source under “Other sources”.`,
+    swapFailed: 'We couldn’t use this offer. Your previous choice still applies.',
+    swapReset: 'We couldn’t use your saved choices. This configuration now shows the recommended sources.',
     useSrc: 'Use this source', useDefault: 'Back to the recommended source', swapped: 'You picked a source other than the recommended one.', sameTotal: (n) => `Put ${n} pcs in the basket in total, the part is listed twice.`,
     altsH: 'Ready-made kits and parts instead of single lines', landedEst: 'Landed incl. import (estimate)', landedEu: 'Landed (estimate)', stillNeeded: 'You will still need',
     contents: 'Kit contents per', from: 'price',
@@ -294,13 +298,13 @@ function compactLine(l, gi) {
   return `<li class="plan-line pc-line" id="pl-${esc(l.component.replace(/[^a-z0-9]/gi, '-'))}">
 <input type="checkbox" id="${id}" data-k="${esc(cKey(l))}"${state.ordered[cKey(l)] ? ' checked' : ''}>
 <div class="pc-name"><label for="${id}">${l.qty > 1 && !counted ? `${l.qty}× ` : ''}${esc(nameOf(l))}</label>
-${pickHint(l, id)}${servo ? `<span class="pc-role" data-testid="plan-role">${esc(roleOf(l))}</span>` : ''}${step ? `<a class="pc-step" href="${guideUrl(step[0])}">${esc(CT.step(step[1], step[2]))}</a>` : ''}${warn ? `<span class="pc-warn">${esc(warn)}</span>` : ''}</div>
+${pickHint(l, id)}${l.swapped ? `<span class="pc-role" data-testid="plan-swapped">${S.swapped}</span>` : ''}${servo ? `<span class="pc-role" data-testid="plan-role">${esc(roleOf(l))}</span>` : ''}${step ? `<a class="pc-step" href="${guideUrl(step[0])}">${esc(CT.step(step[1], step[2]))}</a>` : ''}${warn ? `<span class="pc-warn">${esc(warn)}</span>` : ''}</div>
 <span class="pc-price">${price}${l.status === 'estimate' ? ` <small>${S.est}</small>` : ''}</span>
 <a class="pc-buy" href="${esc(l.url)}" rel="noopener"${pickAttr(l, id)}>${actionOf(l)}<span class="sr-only"> (${esc(nameOf(l))})</span></a>
 <details class="pc-more"><summary>${CT.more}<span class="sr-only"> (${esc(nameOf(l))})</span></summary><div>
 <p>${esc(pick(l, 'name'))}${roleOf(l) && !servo ? `. ${esc(roleOf(l))}` : ''}</p>
 <p>${l.price == null || l.range_eur ? '' : `${money(l.price, l.currency)}${l.per > 1 ? ` / ${l.per} ${S.qty}` : ` ${S.perPiece}`} · `}${badge(l.status, l.checked)}${l.stock ? ` · ${esc(stock(l.stock, l.checked))}` : ''}${l.print_hours ? ` · ${S.printNote} ${rng(l.print_hours)} ${S.h} (${S.est})` : ''}</p>
-${l.note_cs ? `<p>${esc(pick(l, 'note'))}</p>` : ''}${l.swapped ? `<p data-testid="plan-swapped">${S.swapped}</p>` : ''}${reviews(l.reviews)}${alts ? `<p>${S.alt}:</p><ul>${alts}</ul>` : ''}</div></details>
+${l.note_cs ? `<p>${esc(pick(l, 'note'))}</p>` : ''}${reviews(l.reviews)}${alts ? `<p>${S.alt}:</p><ul>${alts}</ul>` : ''}</div></details>
 </li>`;
 }
 function compactGroups(p) {
@@ -440,21 +444,40 @@ function renderNotes(p) {
 let current;
 // SO-101: two radio groups (robot = pair | follower, fv = 74v | 12v) pick one of data.configs
 const configOf = (o) => !('fv' in o) ? o.robot : o.robot === 'pair' ? (o.fv === '12v' ? 'pair' : 'pair_74v') : `follower_${o.fv}`;
-function render() {
+function render(change) {
   const opts = Object.fromEntries(OPTS.map((n) => [n, state[n]]));
-  const cfg = configOf(opts);
+  // Single-configuration plans have no robot radio. Use the same default as buildPlan.
+  const cfg = configOf(opts) || Object.keys(data.configs)[0];
   delete opts.fv; opts.robot = cfg;
-  if (!state.src[cfg] || typeof state.src[cfg] !== 'object') state.src[cfg] = {};
-  opts.sources = state.src[cfg];
-  current = buildPlan(data, opts);
+  const sources = { ...state.src[cfg] };
+  if (change) {
+    if (change.src) sources[change.swap] = change.src; else delete sources[change.swap];
+  }
+  // Try a new choice before saving it. An old choice can also become unpriceable between visits.
+  let reset = false;
+  try { current = buildPlan(data, { ...opts, sources }); }
+  catch (error) {
+    if (change) return false;
+    if (!Object.keys(sources).length) throw error;
+    current = buildPlan(data, opts);
+    delete state.src[cfg];
+    reset = true;
+  }
+  if (change) state.src[cfg] = sources;
+  if (change || reset) save();
   renderSummary(current); renderKits(current); renderVariants(current); renderGroups(current); renderTools(current); renderScrews(current); renderArrivals(current); renderNotes(current);
+  if (reset) $('plan-groups').insertAdjacentHTML('afterbegin', `<p class="plan-flag" role="alert">${S.swapReset}</p>`);
+  return true;
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-swap]');
   if (!b) return;
-  const m = state.src[current.robot] || (state.src[current.robot] = {});
-  if (b.dataset.src) m[b.dataset.swap] = b.dataset.src; else delete m[b.dataset.swap];
-  save(); render();
+  if (!render(b.dataset)) {
+    b.disabled = true;
+    b.insertAdjacentHTML('afterend', `<span class="plan-flag" role="alert">${S.swapFailed}</span>`);
+    b.closest('details').querySelector('summary').focus({ preventScroll: true });
+    return;
+  }
   const again = document.querySelector(`.plan-line input[data-k^="${CSS.escape(current.robot + '|' + b.dataset.swap + '|')}"]`);
   if (again) again.focus();
 });

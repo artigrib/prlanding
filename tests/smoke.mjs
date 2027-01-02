@@ -1,5 +1,6 @@
 // Playwright smoke test. Usage: node tests/smoke.mjs  (needs a server on BASE, default http://127.0.0.1:8123)
 import fs from 'node:fs';
+import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { buildPlan } from '../assets/plan/plan-core.mjs';
 const require = createRequire(import.meta.url);
@@ -341,6 +342,64 @@ await check('plan poseidon: compact list, safety visible', '/plan/poseidon/', as
   if (!(await p.locator('#plan-safety li').first().isVisible())) throw new Error('safety note hidden');
   await p.locator('input[value=three]').check();
   if (!/10× /.test(await p.locator('.pc-line', { hasText: 'Propojka' }).innerText())) throw new Error('three pumps: jumpers');
+});
+// Keep the alternative selectable and its price distinct even when the next shop update changes stock.
+async function mockExomyOffer(p, currency) {
+  await planReady(p);
+  const data = JSON.parse(fs.readFileSync('plan/exomy/data.json', 'utf8'));
+  const offer = data.components.find(c => c.id === 'exomy.pwm').sources.find(s => s.id === 'berrybase');
+  Object.assign(offer, { stock: 'In stock', flag: null, recommend: true, price: 99, currency });
+  if (currency === 'RON') delete data.meta.fx_ron_per_eur;
+  await p.route('**/plan/exomy/data.json', r => r.fulfill({ json: data }));
+}
+// ExoMy has no robot radio group. A swap must use the same configuration on click and on reload.
+for (const path of ['/plan/exomy/', '/en/plan/exomy/']) await check(`single-configuration source swap ${path}`, path, async p => {
+  await p.setViewportSize({ width: 320, height: 800 });
+  await mockExomyOffer(p, 'EUR');
+  await p.reload(); await planReady(p);
+  assert.equal(await p.locator('#plan-form input[name=robot]').count(), 0, 'expected a single configuration');
+  const row = p.locator('#pl-exomy-pwm');
+  const read = async () => ({
+    key: await row.locator('input').getAttribute('data-k'),
+    shop: await row.locator('.pc-buy').getAttribute('href'),
+    price: await row.locator('.pc-price').innerText(),
+    total: await p.locator('[data-testid=plan-total-eur]').innerText(),
+    notice: await row.locator('[data-testid=plan-swapped]').isVisible()
+  });
+  const choose = async src => {
+    await row.locator('summary').click();
+    await row.locator(`button[data-src="${src}"]`).click();
+  };
+  const before = await read();
+  assert.equal(before.key, 'rover|exomy.pwm|digikey');
+  await choose('berrybase');
+  const after = await read();
+  assert.equal(after.key, 'rover|exomy.pwm|berrybase', 'source did not switch to BerryBase');
+  assert.ok(after.notice, 'source change hidden in Details');
+  for (const k of ['shop', 'price', 'total']) assert.notEqual(after[k], before[k], k + ' did not change');
+  await p.reload(); await planReady(p);
+  assert.deepEqual(await read(), after, 'source choice lost on reload');
+  await choose('');
+  assert.deepEqual(await read(), before, 'could not restore the recommended source');
+  await p.reload(); await planReady(p);
+  assert.deepEqual(await read(), before, 'recommended source lost on reload');
+});
+await check('an unpriceable offer cannot break the saved plan', '/plan/exomy/', async p => {
+  await mockExomyOffer(p, 'RON');
+  await p.evaluate(() => localStorage.setItem('pr-plan-exomy', JSON.stringify({
+    src: { rover: { 'exomy.pwm': 'berrybase' }, other: { part: 'shop' } }
+  })));
+  await p.reload(); await planReady(p);
+  const row = p.locator('#pl-exomy-pwm');
+  const saved = () => p.evaluate(() => JSON.parse(localStorage.getItem('pr-plan-exomy')).src);
+  assert.equal(await row.locator('input').getAttribute('data-k'), 'rover|exomy.pwm|digikey');
+  assert.ok(await p.locator('#plan-groups > [role=alert]').isVisible(), 'silent reset');
+  assert.deepEqual(await saved(), { other: { part: 'shop' } }, 'reset only the broken configuration');
+  await row.locator('summary').click();
+  await row.locator('button[data-src="berrybase"]').press('Enter');
+  assert.ok(await row.locator('[role=alert]').isVisible(), 'silent failed swap');
+  assert.ok(await row.locator('summary:focus').count(), 'focus lost after a failed swap');
+  assert.deepEqual(await saved(), { other: { part: 'shop' } }, 'saved a broken offer');
 });
 await check('plan so101: totals, variant guard, checker, local state', '/plan/so101/', async p => {
   const offsite = [];
