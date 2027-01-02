@@ -74,6 +74,7 @@
 .pl-more summary{cursor:pointer;width:max-content;font-size:14px;color:var(--ink-2);min-height:24px}
 .pl-more small{display:block;margin-top:4px}
 .pl-src{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+@media screen and (width > 860px){.pl-src>.pb-carried{white-space:normal;text-wrap:balance}}
 .pl-src a{display:inline-flex;align-items:center;min-height:24px;text-underline-offset:3px}
 .plan-alts{grid-column:2 / -1;font-size:14px}
 .plan-alts summary{cursor:pointer;min-height:24px;color:var(--ink-2)}
