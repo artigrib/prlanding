@@ -103,37 +103,39 @@ test('the check catches bad files in the library and in maps', () => {
   } finally { s.done(); }
 });
 
+// A minimal robot that reuses parts already in the library (no new part, no new supplier). Tests that need a robot of
+// their own start from a copy of it.
+const DEMO = {
+  $schema: './schema/robot.schema.json',
+  meta: { robot: 'demo', generated: '2026-11-12', fx_czk_per_eur: 24.2, oss_vat_uplift: 0.017, affiliate_links: false,
+    status_legend: { verified: 'seen on the source page on the checked date', estimate: 'our assumption' } },
+  suppliers: ['fls', 'prusa', 'craftcloud'],
+  variants: { checks: {}, rules: [], rules_cs: [], how_to_verify: [], how_to_verify_cs: [] },
+  configs: {
+    base: { name: 'Robot', name_cs: 'Robot', print_grams: 40, lines: [
+      { component: 'demo.motor', qty: 2, source: 'fls' },
+      { component: 'demo.switch', qty: 1, source: 'fls' }
+    ] }
+  },
+  printing: {
+    self: { filament_czk_per_kg: 450, status: 'estimate', stl_url: 'https://www.printables.com/model/1' },
+    service: { price_eur_per_unit: [10, 20], status: 'estimate', eta_days: [5, 10], sources: ['prusa', 'craftcloud'] }
+  },
+  tools: [{ id: 'solder', name: 'Soldering iron', name_cs: 'Páječka', required: true }],
+  build_time: { status: 'estimate', guide: { cs: 'https://www.printables.com/model/1', en: 'https://www.printables.com/model/1' }, printer_h_per_unit: 3,
+    stages: [{ id: 'e1', name: 'Wiring', name_cs: 'Zapojení', h: [1, 2] }] },
+  arrivals: [{ id: 'motors', name: 'Motors', name_cs: 'Motory', needed_for_wizard: true,
+    link: { url: 'https://www.printables.com/model/1', label: 'Guide', label_cs: 'Návod' } }],
+  components: [
+    { id: 'demo.motor', part: 'n10-gearmotor-6v', group: 'Drive', role: 'Drive', role_cs: 'Pohon' },
+    { id: 'demo.switch', part: 'slide-switch-ss12d10', group: 'Electronics', role: 'Power switch', role_cs: 'Vypínač' }
+  ]
+};
+
 test('adding a robot is one JSON file: no code change, the plan builds from shared parts', () => {
   const s = scratch();
   try {
-    // a minimal robot that reuses parts already in the library (no new part, no new supplier)
-    const demo = {
-      $schema: './schema/robot.schema.json',
-      meta: { robot: 'demo', generated: '2026-11-12', fx_czk_per_eur: 24.2, oss_vat_uplift: 0.017, affiliate_links: false,
-        status_legend: { verified: 'seen on the source page on the checked date', estimate: 'our assumption' } },
-      suppliers: ['fls', 'prusa', 'craftcloud'],
-      variants: { checks: {}, rules: [], rules_cs: [], how_to_verify: [], how_to_verify_cs: [] },
-      configs: {
-        base: { name: 'Robot', name_cs: 'Robot', print_grams: 40, lines: [
-          { component: 'demo.motor', qty: 2, source: 'fls' },
-          { component: 'demo.switch', qty: 1, source: 'fls' }
-        ] }
-      },
-      printing: {
-        self: { filament_czk_per_kg: 450, status: 'estimate', stl_url: 'https://www.printables.com/model/1' },
-        service: { price_eur_per_unit: [10, 20], status: 'estimate', eta_days: [5, 10], sources: ['prusa', 'craftcloud'] }
-      },
-      tools: [{ id: 'solder', name: 'Soldering iron', name_cs: 'Páječka', required: true }],
-      build_time: { status: 'estimate', guide: { cs: 'https://www.printables.com/model/1', en: 'https://www.printables.com/model/1' }, printer_h_per_unit: 3,
-        stages: [{ id: 'e1', name: 'Wiring', name_cs: 'Zapojení', h: [1, 2] }] },
-      arrivals: [{ id: 'motors', name: 'Motors', name_cs: 'Motory', needed_for_wizard: true,
-        link: { url: 'https://www.printables.com/model/1', label: 'Guide', label_cs: 'Návod' } }],
-      components: [
-        { id: 'demo.motor', part: 'n10-gearmotor-6v', group: 'Drive', role: 'Drive', role_cs: 'Pohon' },
-        { id: 'demo.switch', part: 'slide-switch-ss12d10', group: 'Electronics', role: 'Power switch', role_cs: 'Vypínač' }
-      ]
-    };
-    s.write('data/components/demo.json', demo);
+    s.write('data/components/demo.json', DEMO);
     assert.deepEqual(checkComponents(s.dir), []);
     assert.ok(robotIds(s.dir).includes('demo'));
     const d = loadRobot('demo', s.dir);
@@ -143,7 +145,7 @@ test('adding a robot is one JSON file: no code change, the plan builds from shar
       assert.ok(plan.totals.landed_eur[0] > 0);
       assert.ok(plan.groups.some((g) => g.supplier === 'fls'));
     }
-    assert.deepEqual(partsOf(demo), ['n10-gearmotor-6v', 'slide-switch-ss12d10']);
+    assert.deepEqual(partsOf(DEMO), ['n10-gearmotor-6v', 'slide-switch-ss12d10']);
   } finally { s.done(); }
 });
 
@@ -219,7 +221,7 @@ test('an exchange rate outside its sane range is refused: a negative rate would 
     for (const key of ['fx_czk_per_eur', 'fx_ron_per_eur', 'fx_gbp_per_eur', 'fx_usd_per_eur']) {
       const { minimum: lo, maximum: hi } = rates[key];
       assert.ok(lo > 0 && hi > lo, `${key}: the schema needs a range above zero, it has ${lo} to ${hi}`);
-      // both ends pass, the nearest values outside them fail, and so do zero and a negative rate
+      // both ends pass; 0.01 outside either end fails, and so do zero and a negative rate
       for (const [rate, fine] of [[lo, true], [hi, true], [lo - 0.01, false], [hi + 0.01, false], [0, false], [-lo, false]]) {
         const m = clone(loadMap('lekiwi', ROOT));
         m.meta[key] = rate;
@@ -262,46 +264,40 @@ test('a variant hint reaches the row in every plan, configuration, module and pr
 test('a hint nobody can ever see is an error; a hint whose shop is sold out today is not', () => {
   const s = scratch();
   try {
+    // A robot and two parts of the test's own; only the shops are the library's. Which real part comes without a shop,
+    // what the maps buy where and which real offers carry a hint can all change without anything being wrong, and
+    // such a change must not fail this test.
+    // "loose" comes with another part: no shop, so the page has no row for it. "bought" has a row at a shop.
     const hint = { cs: 'Vyberte variantu A.', en: 'Choose variant A.' };
-    const write = (id, change) => { const p = clone(lib.parts[id]); change(p); s.write(`data/parts/${id}.json`, p); };
+    const offer = (id, supplier, more) => ({ id, supplier, label: `Offer "${id}"`, url: lib.suppliers[supplier].url, checked: DEMO.meta.generated,
+      status: 'estimate', recommend: true, price: 1, currency: 'EUR', per: 1, eta_days: null, stock: 'In stock', ...more });
+    const part = (id, sources) => s.write(`data/parts/${id}.json`, { $schema: '../components/schema/part.schema.json', id, name: id, name_cs: id, sources });
+    const m = clone(DEMO);
+    m.suppliers.push('none');
+    m.components = ['loose', 'bought'].map((k) => ({ id: `demo.${k}`, part: `demo-${k}`, group: 'Parts', role: k, role_cs: k }));
+    m.configs.base.lines = [{ component: 'demo.loose', qty: 1, source: 'none' }, { component: 'demo.bought', qty: 1, source: 'first' }];
+    s.write('data/components/demo.json', m);
+    const none = offer('none', 'none', { price: 0 }), first = offer('first', 'fls');
+    const second = (more) => offer('second', 'fls', { pick: hint, ...more });
+    // what the robot's own hints add to the result of the real plans: how many hints, and which of them no row can show
+    const real = hintRows(ROOT);
+    const own = (loose, bought) => {
+      part('demo-loose', loose); part('demo-bought', bought);
+      assert.deepEqual(checkComponents(s.dir), []);
+      const r = hintRows(s.dir);
+      return { hints: r.hints - real.hints, unseen: r.unseen.filter((x) => !real.unseen.includes(x)) };
+    };
+    assert.deepEqual(own([none], [first]), { hints: 0, unseen: [] });
     // 1. parts that come with other parts have no shop: the schema allows the hint, the page has no row for it
-    const [loose] = Object.entries(lib.parts).find(([, p]) => p.sources.some((x) => x.supplier === 'none')) || [];
-    assert.ok(loose, 'a part with a source without a shop');
-    const none = lib.parts[loose].sources.find((x) => x.supplier === 'none').id;
-    //    The case needs every line of that part to start on the source without a shop. Today's maps do; the scratch
-    //    copy says so itself, so a map that one day buys the part at a shop in one configuration cannot break the test.
-    for (const id of robotIds(ROOT)) {
-      const m = clone(loadMap(id, ROOT)), mine = new Set(m.components.filter((c) => c.part === loose).map((c) => c.id));
-      if (!mine.size) continue;
-      for (const c of [...Object.values(m.configs), ...Object.values(m.options || {}).flatMap((o) => Object.values(o.values))]) for (const l of c.lines) if (mine.has(l.component)) l.source = none;
-      s.write(`data/components/${id}.json`, m);
-    }
-    write(loose, (p) => { p.sources.find((x) => x.supplier === 'none').pick = hint; });
-    assert.deepEqual(checkComponents(s.dir), []);
-    assert.deepEqual(hintRows(s.dir).unseen, [`${loose}/${none}`]);
+    assert.deepEqual(own([{ ...none, pick: hint }], [first]), { hints: 1, unseen: ['demo-loose/none'] });
     //    ...and a second offer of such a part, at a real shop and in stock, has no row to be switched from
-    const user = robotIds(ROOT).map((id) => loadRobot(id, ROOT)).find((d) => d.components.some((c) => c.part === loose));
-    const shop = user.components.flatMap((c) => c.sources).find((x) => x.supplier !== 'none' && x.recommend && x.price != null && x.kind !== 'reference');
-    write(loose, (p) => { const x = { ...clone(shop), id: 'spare', stock: 'In stock', pick: hint }; delete x.flag; delete x.flag_reason; delete x.flag_reason_cs; p.sources.push(x); });
-    assert.deepEqual(checkComponents(s.dir), []);
-    assert.deepEqual(hintRows(s.dir).unseen, [`${loose}/spare`]);
-    write(loose, () => {});
-    // 2. a second source of the Nano, made here from the first one so that live prices and stock cannot break the test.
-    //    A buyer can switch the row to it, so its hint has a row; also on a day that shop is sold out.
-    const nano = 'arduino-nano-r3-clone';
-    const second = (change) => write(nano, (p) => {
-      const x = { ...clone(p.sources.find((y) => y.pick)), id: 'second', label: 'Second shop', stock: 'In stock', recommend: true, pick: hint };
-      delete x.flag; change(x); p.sources.push(x);
-    });
-    second(() => {});
-    assert.deepEqual(checkComponents(s.dir), []);
-    assert.deepEqual(hintRows(s.dir), { hints: hintRows(ROOT).hints + 1, unseen: [] });
-    second((x) => { x.stock = 'Out of stock'; });
-    assert.deepEqual(hintRows(s.dir).unseen, []);
-    // 3. a source we do not recommend can never be selected: its hint would never show
-    second((x) => { x.recommend = false; });
-    assert.deepEqual(checkComponents(s.dir), []);
-    assert.deepEqual(hintRows(s.dir).unseen, [`${nano}/second`]);
+    assert.deepEqual(own([none, offer('spare', 'fls', { pick: hint })], [first]), { hints: 1, unseen: ['demo-loose/spare'] });
+    // 2. a second offer of a part that has a row: a buyer can switch the row to it, so its hint has a row too;
+    //    also on a day that shop is sold out
+    assert.deepEqual(own([none], [first, second()]), { hints: 1, unseen: [] });
+    assert.deepEqual(own([none], [first, second({ stock: 'Out of stock' })]), { hints: 1, unseen: [] });
+    // 3. an offer we do not recommend can never be selected: its hint would never show
+    assert.deepEqual(own([none], [first, second({ recommend: false })]), { hints: 1, unseen: ['demo-bought/second'] });
   } finally { s.done(); }
 });
 
