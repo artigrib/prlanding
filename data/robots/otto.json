@@ -23,6 +23,8 @@
     ["Arduino Nano a deska", "1×"],
     ["Ultrazvukový senzor", "1×"],
     ["Bzučák", "1×"],
+    ["Rezistor 150 Ω k bzučáku (podle našeho návodu)", "1×"],
+    ["Propojovací kabely samice–samice", "7×"],
     ["Držák baterií", "1×"]
   ],
   "specs": [["Serva", "4× SG90"], ["Řízení", "Arduino Nano"], ["Určeno", "14+, ve škole s dospělým"]],
@@ -39,6 +41,8 @@
       ["Arduino Nano and board", "1×"],
       ["Ultrasonic sensor", "1×"],
       ["Buzzer", "1×"],
+      ["150 Ω resistor for the buzzer (for our guide)", "1×"],
+      ["Female-to-female jumper wires", "7×"],
       ["Battery holder", "1×"]
     ],
     "specs": [["Servos", "4× SG90"], ["Controller", "Arduino Nano"], ["Intended for", "14+, at school with an adult"]]

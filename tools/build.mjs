@@ -352,11 +352,13 @@ const PIPE = Object.fromEntries(computeStatus('.').robots.map(x => [x.id, x]));
 const PIPE_STALE = JSON.parse(read('data/pipeline/targets.json')).stale_days;
 const PIPE_T = {
   cs: { h: 'Stav projektu', sim: 'Simulace', plan: 'Plán nákupu', fresh: 'Ověření cen', open: 'Otevřít', openPlan: 'Otevřít plán',
+    build: 'Sestavení', openGuide: 'Otevřít návod', work: (a, b) => `${a}–${b} h práce`, print: h => `tiskárna ≈ ${h} h`, est: 'odhad', untested: 'Návod vychází z podkladů autorů, sami jsme podle něj ještě nestavěli.',
     noSim: 'Zatím jen 3D model bez kloubů, prohlédnete si ho nahoře v záložce 3D model. Simulaci s pohybem zatím nemáme.',
     ship: 's dopravou', self: 'díly tisknete sami', service: 'tisk ve službě', noPlan: 'Plán nákupu zatím nemáme.',
     rows: (v, n) => `${v} z ${n} položek má cenu ověřenou přímo u dodavatele`, ready: 'Kompletní plán: každý díl kromě šroubů, kabelů a nářadí jsme našli v obchodě.', noDate: 'Ceny zatím nemají datum ověření.',
     stale: 'Ceny se od té doby mohly změnit, před nákupem je ověřte u dodavatele.' },
   en: { h: 'Project status', sim: 'Simulation', plan: 'Buying plan', fresh: 'Prices checked', open: 'Open', openPlan: 'Open the plan',
+    build: 'Assembly', openGuide: 'Open the guide', work: (a, b) => `${a}–${b} h of work`, print: h => `printer ≈ ${h} h`, est: 'estimate', untested: 'The guide is based on the authors’ material; we have not built the robot with it yet.',
     noSim: 'Only a 3D model without joints so far; view it above in the 3D model tab. No moving simulation yet.',
     ship: 'with shipping', self: 'parts printed yourself', service: 'printed by a service', noPlan: 'No buying plan yet.',
     rows: (v, n) => `${v} of ${n} items have a price checked directly with the supplier`, ready: 'Complete plan: we found every part except screws, wire and tools in a shop.', noDate: 'Prices have no check date yet.',
@@ -389,12 +391,18 @@ function pipelineBlock(r, L, root, simHref) {
     freshDd = `<b>${span}</b><span class="pipe-age" data-checked="${checked.oldest}"></span><br><span class="muted">${esc(T.rows(c.verified_rows, c.buyable_rows))}.</span>${st.ready && !r.preparing ? `<br><span data-ready>${esc(T.ready)}</span>` : ''}<span class="pipe-stale" hidden><br>${esc(T.stale)}</span>`;
     freshAttr = ` data-checked="${checked.oldest}"`;
   }
+  // robots with our own build guide: hours, skills and the way in
+  let buildRow = '';
+  if (STEP_GUIDES[r.id]) {
+    const p = buildPlan(PLAN[r.id]), g = STEP_GUIDES[r.id], [lo, hi] = p.build_time.work_hours, n = x => String(x).replace('.', en ? '.' : ',');
+    buildRow = `<div data-k="build"><dt>${T.build}</dt><dd><b>${T.work(n(lo), n(hi))}</b> (${T.est}) · ${T.print(n(p.build_time.print_hours[0]))}${g.skill ? ' · ' + esc(g.skill[L]) : ''} · <a href="${root}${PLAN[r.id].build_time.guide[L]}" data-pipe="guide">${T.openGuide} <span aria-hidden="true">→</span></a><br><span class="muted">${T.untested}</span></dd></div>\n`;
+  }
   return `<section class="pipe" id="pipeline" data-testid="kit-pipeline" data-sim="${esc(lvl)}" data-stale-days="${PIPE_STALE}" aria-labelledby="pipe-h">
 <h2 class="mono pipe-h" id="pipe-h">${T.h}</h2>
 <dl class="pipe-l">
 <div data-k="sim"><dt>${T.sim}</dt><dd>${simDd}</dd></div>
 <div data-k="plan"><dt>${T.plan}</dt><dd>${planDd}</dd></div>
-<div data-k="fresh"${freshAttr}><dt>${T.fresh}</dt><dd>${freshDd}</dd></div>
+${buildRow}<div data-k="fresh"${freshAttr}><dt>${T.fresh}</dt><dd>${freshDd}</dd></div>
 </dl>
 </section>
 `;

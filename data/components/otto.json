@@ -75,6 +75,11 @@
      "source": "laskakit"
     },
     {
+     "component": "otto.resistor",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
      "component": "otto.battery",
      "qty": 1,
      "source": "laskakit"
@@ -128,12 +133,6 @@
    "name": "Hobby knife to clean printed parts",
    "name_cs": "Nůž na začištění výtisků",
    "required": false
-  },
-  {
-   "id": "resistor",
-   "name": "150 Ω resistor for the buzzer (any electronics shop)",
-   "name_cs": "Rezistor 150 Ω k bzučáku (z kteréhokoli obchodu s elektronikou)",
-   "required": true
   },
   {
    "id": "solder",
@@ -291,6 +290,13 @@
    "role_cs": "Zvuky"
   },
   {
+   "id": "otto.resistor",
+   "part": "resistor-150r-025w",
+   "group": "Electronics",
+   "role": "Protects the Nano pin that drives the buzzer",
+   "role_cs": "Chrání pin Nana, na kterém je bzučák"
+  },
+  {
    "id": "otto.battery",
    "part": "battery-holder-4xaa-leads",
    "group": "Power",
@@ -301,8 +307,8 @@
    "id": "otto.wires",
    "part": "dupont-ff-10cm-40",
    "group": "Electronics",
-   "role": "Sensor and buzzer wiring (6 needed)",
-   "role_cs": "Zapojení senzoru a bzučáku (potřeba 6)"
+   "role": "Sensor and buzzer wiring (7 needed)",
+   "role_cs": "Zapojení senzoru a bzučáku (potřeba 7)"
   }
  ],
  "page": {
@@ -364,6 +370,10 @@
    "otto.buzzer": {
     "cs": "Pasivní bzučák 5 V",
     "en": "Passive buzzer, 5 V"
+   },
+   "otto.resistor": {
+    "cs": "Rezistor 150 Ω",
+    "en": "150 Ω resistor"
    },
    "otto.battery": {
     "cs": "Držák baterií 4× AA",

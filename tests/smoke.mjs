@@ -220,9 +220,56 @@ await check('guide otto: old links open the right step', '/navody/otto-sestaveni
   }
   if (await p.goto(`${BASE}/navody/otto-sestaveni/#zapojeni`), !(await p.locator('#wiring').evaluate(d => d.open))) throw new Error('#zapojeni does not open the wiring table');
 });
+await check('guide otto: the "built it" form opens after the last step and sends', '/navody/otto-sestaveni/', async p => {
+  let sent = '';
+  await p.route(/script\.google\.com/, r => { sent = r.request().postData(); return r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: '{"ok":true}' }); });
+  await p.goto(`${BASE}/navody/otto-sestaveni/#close`);
+  if (await p.locator('#gs-fin').isVisible()) throw new Error('shown before the end');
+  await p.locator('.gs-next').click();
+  await p.locator('#gf-done-q').fill('test'); await p.locator('#gf-done-m').fill('a@example.com');
+  await p.locator('#gs-fin button').click();
+  await p.locator('#gs-fin').getByText('Odesláno').waitFor();
+  const d = JSON.parse(sent);
+  if (d.type !== 'question' || d.robot !== 'Otto DIY (postaveno)' || d.question !== 'test') throw new Error(sent);
+});
+await check('guide otto: a question is sent once, about the step it was written at', '/navody/otto-sestaveni/', async p => {
+  const sent = [];
+  await p.route(/script\.google\.com/, async r => { sent.push(JSON.parse(r.request().postData())); await new Promise(f => setTimeout(f, 600)); return r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: '{"ok":true}' }); });
+  await p.goto(`${BASE}/navody/otto-sestaveni/#wire-buzzer`);
+  await p.locator('#gs-help summary').click();
+  await p.locator('#gf-help-q').fill('nepípá'); await p.locator('#gf-help-m').fill('a@example.com');
+  await p.locator('.gs-next').click();
+  await p.locator('#gs-help button').focus();
+  await p.keyboard.press('Enter'); await p.keyboard.press('Enter');
+  await p.locator('#gf-help-m').fill('b@example.com');
+  await p.locator('#gs-help .soft-msg', { hasText: 'a@example.com' }).waitFor();
+  if (sent.length !== 1 || sent[0].email !== 'a@example.com' || !sent[0].page.endsWith('#wire-buzzer') || !/kroku\s14\s–\sZapojit bzučák\nnepípá$/.test(sent[0].question)) throw new Error(JSON.stringify(sent));
+  if (!/kroku\s15/.test(await p.locator('.gs-at').innerText())) throw new Error('the next question is about the current step');
+  if (await p.evaluate(() => document.activeElement.id) !== 'gf-help-m') throw new Error('focus lost');
+  // an erased draft no longer holds the old step
+  await p.locator('#gf-help-q').fill('x'); await p.locator('.gs-next').click();
+  if (!/kroku\s15/.test(await p.locator('.gs-at').innerText())) throw new Error('a draft keeps its step');
+  await p.locator('#gf-help-q').fill('');
+  if (!/kroku\s16/.test(await p.locator('.gs-at').innerText())) throw new Error('an erased draft keeps the old step');
+  // a step opened by a link survives the trip through Parts
+  await p.goto(`${BASE}/plan/otto/`); await p.goto(`${BASE}/navody/otto-sestaveni/#wire-buzzer`);
+  await p.goto(`${BASE}/plan/otto/`); await p.goto(`${BASE}/navody/otto-sestaveni/`);
+  if (!p.url().endsWith('#wire-buzzer')) throw new Error('step not remembered: ' + p.url());
+});
+await check('guide otto: every step shows when steps.js fails to load', '/plan/otto/', async p => {
+  await p.route('**/assets/guide/steps.js', r => r.abort());
+  await p.goto(`${BASE}/navody/otto-sestaveni/`);
+  if (!await p.locator('#wire-buzzer-h').isVisible()) throw new Error('steps hidden');
+});
+for (const file of ['app.js', 'guide/steps.js']) await check(`guide otto: no form without ${file}`, '/plan/otto/', async p => {
+  await p.route(`**/assets/${file}`, r => r.fulfill({ contentType: 'text/javascript', body: '' }));
+  await p.goto(`${BASE}/navody/otto-sestaveni/#close`);
+  if (file !== 'guide/steps.js') await p.locator('.gs-next').click();
+  if (await p.locator('#gs-help').isVisible() || await p.locator('#gs-fin').isVisible()) throw new Error('a form that cannot be sent is shown');
+});
 await check('plan otto: compact list with the safety note', '/plan/otto/', async p => {
   await p.waitForSelector('#plan[data-ready="1"]');
-  if (await p.locator('.pc-line').count() !== 8 || await p.locator('.pc-step[href*="otto-sestaveni/#"]').count() !== 8) throw new Error('parts with their step');
+  if (await p.locator('.pc-line').count() !== 9 || await p.locator('.pc-step[href*="otto-sestaveni/#"]').count() !== 9) throw new Error('parts with their step');
   if (!/dospělého/.test(await p.locator('.pc-top #plan-safety').innerText())) throw new Error('safety note');
 });
 await check('guide exomy: old links open the right step', '/navody/exomy-sestaveni/', async p => {
@@ -463,7 +510,7 @@ const PIPE = [['so101', 'S3', '../../sim/so101/'], ['svrn', 'arena', '../../sim/
 for (const [id, lvl, simHref] of PIPE) await check(`kit ${id}: pipeline block (${lvl})`, `/sada/${id}/`, async p => {
   const b = p.locator('[data-testid="kit-pipeline"]');
   if ((await b.getAttribute('data-sim')) !== lvl) throw new Error('sim level: ' + await b.getAttribute('data-sim'));
-  if ((await b.locator('dt').allInnerTexts()).join('|') !== 'Simulace|Plán nákupu|Ověření cen') throw new Error('rows');
+  if ((await b.locator('dt').allInnerTexts()).join('|') !== (id === 'so101' ? 'Simulace|Plán nákupu|Sestavení|Ověření cen' : 'Simulace|Plán nákupu|Ověření cen')) throw new Error('rows');
   const sim = b.locator('[data-pipe="sim"]');
   if ((await sim.getAttribute('href')) !== simHref) throw new Error('sim link: ' + await sim.getAttribute('href'));
   if ((await b.locator('[data-pipe="plan"]').getAttribute('href')) !== `../../plan/${id}/`) throw new Error('plan link');
