@@ -73,6 +73,23 @@ test('the plan buys a passive buzzer and the stacked battery holder the guide de
   assert.match(JSON.parse(read('data/parts/battery-holder-4xaa-leads.json')).sources[0].note, /2×2/);
 });
 
+test('the USB route points to the wiring check even when the buyer skips the holder', () => {
+  const step = guide.steps.findIndex(s => s.id === 'battery') + 1;
+  assert.ok(step, 'missing battery and wiring check');
+  for (const [lang, kit, optional, ref] of [
+    ['cs', 'sada/otto/', /volitelný/i, `kroku ${step}`],
+    ['en', 'en/kit/otto/', /optional/i, `step ${step}`]
+  ]) {
+    const holder = MAP.page.short['otto.battery'][lang];
+    assert.match(holder, optional);
+    assert.ok(read(kit + 'index.html').includes(holder), lang + ' kit list');
+    const note = MAP.page[lang].check_short;
+    assert.ok(note.includes('USB') && note.includes(ref), lang + ' wiring step');
+    const plan = read((lang === 'cs' ? '' : 'en/') + 'plan/otto/index.html');
+    assert.ok(plan.indexOf(note) >= 0 && plan.indexOf(note) < plan.indexOf('id="nakup"'), lang + ' USB note before the shopping list');
+  }
+});
+
 test('every part of the plan is used in a step, and the short plan keeps the safety note', () => {
   const used = new Set(guide.steps.flatMap(s => s.parts || []));
   for (const c of [...MAP.components.map(x => x.id), 'otto.printed']) { assert.ok(used.has(c), c); assert.ok(MAP.page.short[c], 'short name ' + c); }

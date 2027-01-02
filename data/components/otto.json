@@ -327,6 +327,7 @@
   "name": "Otto DIY",
   "compact": true,
   "cs": {
+   "check_short": "<b>Napájení přes USB bez pájení.</b> Vyberte Nano s připájenými piny a připravte si datový USB kabel. Držák baterií je v ceně, ale nemusíte ho kupovat ani odškrtávat. V kroku 15 přesto zkontrolujte zapojení.",
    "form": [
     {
      "legend": "Tištěné díly",
@@ -345,6 +346,7 @@
    ]
   },
   "en": {
+   "check_short": "<b>USB power without soldering.</b> Choose a Nano with pre-soldered pins and have a USB data cable ready. The total includes the battery holder, but you can skip buying it and leave it unticked. Still check the wiring in step 15.",
    "form": [
     {
      "legend": "Printed parts",
@@ -388,8 +390,8 @@
     "en": "150 Ω resistor"
    },
    "otto.battery": {
-    "cs": "Držák baterií 4× AA",
-    "en": "Battery holder, 4× AA"
+    "cs": "Držák baterií 4× AA (volitelný)",
+    "en": "4× AA battery holder (optional)"
    },
    "otto.wires": {
     "cs": "Propojovací kabely, 40 ks",
