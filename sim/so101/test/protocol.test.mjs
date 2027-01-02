@@ -188,6 +188,22 @@ test('undervoltage on 12 V servos is reported and weakens the servo', async () =
   assert.ok(st.value & ERR.VOLTAGE);
 });
 
+// A loaded machine pauses this process now and then, and a busy tab pauses the wizard. When the pause falls between
+// sending a packet and reading its reply and lasts longer than the timeout (8 ms here), the reply is in the buffer
+// by the time the bus looks. Being late to read it is not a timeout. The clock below is late at every look.
+test('a reply that already arrived is read even when the bus gets to it after the deadline', async () => {
+  const { t, arm } = await assembled();
+  let clock = 0;
+  const bus = new FeetechBus(t, { timeoutMs: 8, now: () => (clock += 1000) });
+  assert.equal((await bus.ping(3)).comm, 'ok');
+  const pos = await bus.syncReadReg('Present_Position', S.IDS);
+  assert.deepEqual([...pos.values()].map((r) => r.comm), S.IDS.map(() => 'ok'));
+  await S.enableTorque(bus);                            // where a full unit run once failed: "Servo 5 nepotvrdilo…"
+  assert.deepEqual([...(await bus.broadcastPing()).ids.keys()], S.IDS);
+  arm.setFault('cable', true);                          // a servo that does not answer is still a timeout
+  assert.equal((await bus.ping(6)).comm, 'timeout');
+});
+
 test('emergency stop turns torque off on every servo', async () => {
   const { bus } = await assembled();
   await S.enableTorque(bus);
