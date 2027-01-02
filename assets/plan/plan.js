@@ -37,7 +37,7 @@ const S = {
     found2: 'V textu nalezeno', problems: 'Problém',
     backorderNote: (d) => `Na objednávku${d ? ` do ${d}` : ''}. Nechcete čekat? V „Další zdroje“ můžete zvolit jiný zdroj.`,
     swapFailed: 'Tuto nabídku nelze použít. Původní výběr zůstává.',
-    swapReset: 'Uložený výběr se nepodařilo použít. U této sestavy znovu zobrazujeme doporučené zdroje.',
+    swapReset: 'Uložený výběr už nelze použít. V této konfiguraci jsme obnovili doporučené zdroje jen u uvedených dílů.',
     useSrc: 'Použít tento zdroj', useDefault: 'Zpět na doporučený zdroj', swapped: 'Zvolili jste jiný než doporučený zdroj.', sameTotal: (n) => `Do košíku celkem ${n} ks, díl je v seznamu dvakrát.`,
     altsH: 'Hotové sady a díly místo jednotlivých položek', landedEst: 'S dopravou a dovozem (odhad)', landedEu: 'S dopravou (odhad)', stillNeeded: 'Ještě budete potřebovat',
     contents: 'Obsah sady podle', from: 'cena',
@@ -83,7 +83,7 @@ const S = {
     found2: 'Found in the text', problems: 'Problem',
     backorderNote: (d) => `On backorder${d ? ` until ${d}` : ''}. Don’t want to wait? Pick another source under “Other sources”.`,
     swapFailed: 'We couldn’t use this offer. Your previous choice still applies.',
-    swapReset: 'We couldn’t use your saved choices. This configuration now shows the recommended sources.',
+    swapReset: 'We couldn’t use these saved choices. Only the listed parts in this configuration reverted to their recommended sources.',
     useSrc: 'Use this source', useDefault: 'Back to the recommended source', swapped: 'You picked a source other than the recommended one.', sameTotal: (n) => `Put ${n} pcs in the basket in total, the part is listed twice.`,
     altsH: 'Ready-made kits and parts instead of single lines', landedEst: 'Landed incl. import (estimate)', landedEu: 'Landed (estimate)', stillNeeded: 'You will still need',
     contents: 'Kit contents per', from: 'price',
@@ -454,19 +454,33 @@ function render(change) {
     if (change.src) sources[change.swap] = change.src; else delete sources[change.swap];
   }
   // Try a new choice before saving it. An old choice can also become unpriceable between visits.
-  let reset = false;
+  const reset = [];
   try { current = buildPlan(data, { ...opts, sources }); }
   catch (error) {
     if (change) return false;
     if (!Object.keys(sources).length) throw error;
+    // Let a broken default plan throw. Otherwise replay each active part once, even on a pair of arms.
     current = buildPlan(data, opts);
-    delete state.src[cfg];
-    reset = true;
+    const parts = new Map(current.groups.flatMap(g => g.lines.map(l => [l.component, l])));
+    const kept = {};
+    for (const [id, line] of parts) {
+      if (!sources[id]) continue;
+      kept[id] = sources[id];
+      try { current = buildPlan(data, { ...opts, sources: kept }); }
+      catch {
+        delete kept[id];
+        delete sources[id];  // Leave choices for inactive options alone.
+        reset.push(nameOf(line));
+      }
+    }
   }
-  if (change) state.src[cfg] = sources;
-  if (change || reset) save();
+  if (change || reset.length) {
+    if (Object.keys(sources).length) state.src[cfg] = sources;
+    else delete state.src[cfg];
+    save();
+  }
   renderSummary(current); renderKits(current); renderVariants(current); renderGroups(current); renderTools(current); renderScrews(current); renderArrivals(current); renderNotes(current);
-  if (reset) $('plan-groups').insertAdjacentHTML('afterbegin', `<p class="plan-flag" role="alert">${S.swapReset}</p>`);
+  if (reset.length) $('plan-groups').insertAdjacentHTML('afterbegin', `<p class="plan-flag" role="alert"><b>${esc(reset.join(', '))}</b><br>${S.swapReset}</p>`);
   return true;
 }
 document.addEventListener('click', (e) => {

@@ -354,8 +354,14 @@ async function mockExomyOffer(p, currency) {
   const data = JSON.parse(fs.readFileSync('plan/exomy/data.json', 'utf8'));
   const offer = data.components.find(c => c.id === 'exomy.pwm').sources.find(s => s.id === 'berrybase');
   Object.assign(offer, { stock: 'In stock', flag: null, recommend: true, price: 99, currency });
-  if (currency === 'RON') delete data.meta.fx_ron_per_eur;
+  if (currency === 'RON') {
+    delete data.meta.fx_ron_per_eur;
+    // Keep one working choice and exercise the thousands separator in the recovered total.
+    const drive = data.components.find(c => c.id === 'exomy.drive').sources.find(s => s.id === 'robotshop_eu');
+    Object.assign(drive, { stock: 'In stock', flag: null, recommend: true, price: 120, currency: 'EUR' });
+  }
   await p.route('**/plan/exomy/data.json', r => r.fulfill({ json: data }));
+  return data;
 }
 // ExoMy has no robot radio group. A swap must use the same configuration on click and on reload.
 for (const path of ['/plan/exomy/', '/en/plan/exomy/']) await check(`single-configuration source swap ${path}`, path, async p => {
@@ -401,10 +407,38 @@ await check('an unpriceable offer cannot break the saved plan', '/plan/exomy/', 
   assert.ok(await p.locator('#plan-groups > [role=alert]').isVisible(), 'silent reset');
   assert.deepEqual(await saved(), { other: { part: 'shop' } }, 'reset only the broken configuration');
   await row.locator('summary').click();
-  await row.locator('button[data-src="berrybase"]').press('Enter');
+  const failed = row.locator('button[data-src="berrybase"]');
+  await failed.press('Enter');
+  assert.ok(await failed.isDisabled());
+  assert.deepEqual(await failed.evaluate(b => [getComputedStyle(b).cursor, getComputedStyle(b).textDecorationLine]), ['default', 'none']);
   assert.ok(await row.locator('[role=alert]').isVisible(), 'silent failed swap');
   assert.ok(await row.locator('summary:focus').count(), 'focus lost after a failed swap');
   assert.deepEqual(await saved(), { other: { part: 'shop' } }, 'saved a broken offer');
+});
+for (const path of ['/plan/exomy/', '/en/plan/exomy/']) await check(`keep working sources after a failed price lookup ${path}`, path, async p => {
+  const data = await mockExomyOffer(p, 'RON');
+  const drive = { 'exomy.drive': 'robotshop_eu' }, other = { part: 'shop' };
+  const ordered = { 'rover|exomy.drive|robotshop_eu': 1 }, tracking = { 'rover|robotshop_eu': 'parcel-1' };
+  await p.evaluate(state => localStorage.setItem('pr-plan-exomy', JSON.stringify(state)), {
+    src: { rover: { 'exomy.pwm': 'berrybase', ...drive }, other }, ordered, tracking
+  });
+  const total = buildPlan(data, { sources: drive }).totals.landed_eur.join('–');
+  const alert = p.locator('#plan-groups > [role=alert]');
+  for (const first of [true, false]) {
+    await p.reload(); await planReady(p);
+    const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('pr-plan-exomy')));
+    assert.deepEqual(saved.src, { rover: drive, other });
+    assert.deepEqual(saved.ordered, ordered);
+    assert.deepEqual(saved.tracking, tracking);
+    assert.ok(await p.locator('#pl-exomy-drive input[data-k="rover|exomy.drive|robotshop_eu"]').isChecked());
+    assert.equal(await p.locator('#pl-exomy-pwm input').getAttribute('data-k'), 'rover|exomy.pwm|digikey');
+    assert.equal((await p.locator('[data-testid=plan-total-eur]').innerText()).replace(/[€,\s]/g, ''), total);
+    assert.equal(await alert.count(), first ? 1 : 0);
+    if (first) {
+      assert.ok(await alert.isVisible());
+      assert.equal(await alert.locator('b').innerText(), await p.locator('#pl-exomy-pwm label').innerText());
+    }
+  }
 });
 await check('plan so101: totals, variant guard, checker, local state', '/plan/so101/', async p => {
   const offsite = [];

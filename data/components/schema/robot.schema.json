@@ -1207,6 +1207,10 @@
     "check_label": {
      "type": "string"
     },
+    "tip_short": {
+     "type": "string",
+     "description": "Optional buying advice above the list in the compact layout, styled as ordinary text."
+    },
     "check_short": {
      "type": "string",
      "description": "one-line warning above the list in the compact layout"
