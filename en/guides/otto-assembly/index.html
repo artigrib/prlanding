@@ -65,9 +65,9 @@
 <div class="gs-txt"><span id="parts"></span>
 <p class="gs-n">Step 1 of 19</p>
 <h3 id="prepare-h" tabindex="-1">Get the tools and parts ready</h3>
-<ul class="gs-need" aria-label="You need"><li>small Phillips screwdriver</li><li>hobby knife</li><li>USB data cable that fits your Nano</li><li>electrical tape and a marker</li></ul>
+<ul class="gs-need" aria-label="You need"><li>small Phillips screwdriver</li><li>hobby knife</li><li>mini USB data cable for the Nano</li><li>electrical tape and a marker</li></ul>
 <ul class="gs-do">
-<li>Go through the <a href="../../../en/plan/otto/">shopping list</a>. Choose a Nano with the pins already soldered on.</li>
+<li>Go through the <a href="../../../en/plan/otto/">shopping list</a>. Choose the Nano with the pins already soldered on; it takes a mini USB cable.</li>
 <li>Find 4 short screws (#3) and 8 pointed ones (#5) in the servo bags.<sup><a href="#sources">1</a></sup></li>
 <li>Set out a <b>passive</b> buzzer and a 150 Ω resistor.</li>
 <li>Count out <b>7 female-to-female jumper wires</b> (a socket at each end). Four are for the eyes and three for the buzzer and resistor.</li>
@@ -78,6 +78,7 @@
 <li>6 printed parts: head, body, 2 legs, left foot, right foot.</li>
 <li>4 micro servos SG90, or MG90S with plastic gears. The manual does not use the plastic servo horns.</li>
 <li>Arduino Nano with soldered pins and a Nano I/O shield.</li>
+<li>A mini USB data cable for the Nano. The one in our plan is 30 cm long.</li>
 <li>HC-SR04 ultrasonic sensor (the eyes) and a passive 5 V buzzer.</li>
 <li>7 female-to-female jumper wires. We added a seventh wire to the six in the manual for the resistor.</li>
 <li>For battery power only, you need a 4× AA holder with the cells stacked 2×2, 4 alkaline AA cells, a soldering iron and solder.</li>
@@ -116,16 +117,16 @@
 <div class="gs-txt">
 <p class="gs-n">Step 3 of 19</p>
 <h3 id="nano-h" tabindex="-1">Set up the Nano and the computer</h3>
-<ul class="gs-need" aria-label="You need"><li><b>1×</b> Arduino Nano</li><li><b>1×</b> Nano I/O shield</li></ul>
+<ul class="gs-need" aria-label="You need"><li><b>1×</b> Arduino Nano</li><li><b>1×</b> Nano I/O shield</li><li><b>1×</b> mini USB cable</li></ul>
 <ul class="gs-do">
 <li>Install the <a href="https://www.arduino.cc/en/software">Arduino IDE</a>.</li>
 <li>Push the Nano into the shield. The pin labels on the two boards must match.</li>
-<li>Connect the Nano to the computer over USB.</li>
+<li>Connect the Nano to the computer with the mini USB cable.</li>
 <li>In Tools → Board → Arduino AVR Boards, choose <b>Arduino Nano</b>.</li>
 <li>Choose Tools → Processor → <b>ATmega328P</b>. Under Tools → Port, select the port that appeared when you plugged it in.</li>
 </ul>
 <div class="gs-xs">
-<details class="gs-x"><summary>When it doesn’t work</summary><div class="prose"><ul><li class="fix"><b>The upload fails.</b> Try Processor → <b>ATmega328P (Old Bootloader)</b>.<sup><a href="#sources">4</a></sup></li><li class="fix"><b>No port appears.</b> Try another USB cable, some only charge. Clone boards with a CH340 chip may need a driver from its maker, WCH.</li></ul></div></details>
+<details class="gs-x"><summary>When it doesn’t work</summary><div class="prose"><ul><li class="fix"><b>The upload fails.</b> Try Processor → <b>ATmega328P (Old Bootloader)</b>.<sup><a href="#sources">4</a></sup></li><li class="fix"><b>No port appears.</b> Try another mini USB cable, some only charge. Clone boards with a CH340 chip may need a driver from its maker, WCH.</li></ul></div></details>
 </div>
 </div>
 </article>
@@ -376,7 +377,7 @@ void loop() {}</code></pre>
 <div class="gs-txt"><span id="pin-10"></span>
 <p class="gs-n">Step 16 of 19</p>
 <h3 id="buzzer-pin-h" tabindex="-1">Fit the head and upload the code</h3>
-<ul class="gs-need" aria-label="You need"><li>computer with the Arduino IDE</li><li>USB cable</li></ul>
+<ul class="gs-need" aria-label="You need"><li>computer with the Arduino IDE</li><li>mini USB cable</li></ul>
 <ul class="gs-do">
 <li>With USB unplugged and the batteries out, tuck the wires clear of the slots for the clips.</li>
 <li>Face the eyes towards the tape mark and gently press the head down until it clicks. Connect USB.</li>
@@ -414,7 +415,7 @@ void loop() {}</code></pre>
 <tr><th scope="row">Right foot</th><td><code>j</code></td><td><code>n</code></td></tr>
 </tbody></table></div>
 <p>The setting is saved in the Nano’s memory after every letter, and the other examples use it too.<sup><a href="#sources">3</a></sup></p></div></details>
-<details class="gs-x"><summary>When it doesn’t work</summary><div class="prose"><ul><li class="fix"><b>A joint keeps moving after one letter or Otto keeps walking after <code>f</code>.</b> Select New Line and send <code>h</code>. If Otto stands crooked, send the other letter of the pair one at a time until Otto stands straight.</li><li class="fix"><b>The wrong leg moves.</b> Unplug USB, <a href="#open-head">take the head off</a> and check the servo cable numbers against the <a href="#wiring">wiring table</a>.</li></ul></div></details>
+<details class="gs-x"><summary>When it doesn’t work</summary><div class="prose"><ul><li class="fix"><b>A joint keeps moving after one letter or Otto keeps walking after <code>f</code>.</b> Select New Line and send <code>h</code>. If Otto stands crooked, send the other letter of the pair one at a time until Otto stands straight.</li><li class="fix"><b>The wrong leg moves.</b> Unplug USB, <a href="#open-head">take the head off</a> and check the servo cable numbers against the <a href="#wiring">wiring table</a>.</li><li class="fix"><b>The USB cable does not reach Otto on the floor.</b> The cable in our plan is 30 cm long. Put the laptop on the floor next to Otto, or use a longer mini USB data cable.</li></ul></div></details>
 </div>
 </div>
 </article>
@@ -441,7 +442,7 @@ void loop() {}</code></pre>
 <div class="gs-txt">
 <p class="gs-n">Step 19 of 19</p>
 <h3 id="close-h" tabindex="-1">Restart Otto and test again</h3>
-<ul class="gs-need" aria-label="You need"><li>USB cable</li></ul>
+<ul class="gs-need" aria-label="You need"><li>mini USB cable</li></ul>
 <ul class="gs-do">
 <li>With USB unplugged, check that both head clips hold and no wires are pinched.</li>
 <li>Leave the batteries out. Clear a path on the floor and reconnect USB. Otto starts walking on its own.</li>
@@ -473,7 +474,7 @@ void loop() {}</code></pre>
 <span class="soft-note">We use your email only to answer. <a href="../../../en/privacy/">How we handle it</a></span>
 <span class="soft-msg" role="status" aria-live="polite"></span></form></div></details>
 <p class="gs-note"><b>This is a draft.</b> Nobody has built the robot with this guide yet. It is based on the <a href="https://github.com/makezonefablab/OttoDIY/blob/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_InstructionsManual_V04_arduino.pdf">authors’ manual</a>. Drawings: <a href="https://www.ottodiy.com">Otto DIY</a> manual, CC BY-SA 4.0, modified.</p>
-<details class="gs-x" id="troubleshooting"><summary>More common problems</summary><div class="prose"><ul><li class="fix"><b>The Nano’s light goes out when you connect something.</b> Unplug USB at once and look for a short circuit, most often a connector pushed on the wrong way round.</li><li class="fix"><b>No port appears.</b> Try another USB cable. More fixes are in the step <a href="#nano">Set up the Nano and the computer</a>.</li><li class="fix"><b>Otto stands crooked.</b> A few degrees can be fixed in the step <a href="#trim">Trim the servos</a>. If that isn’t enough, the servo wasn’t <a href="#centre">centred</a>.</li><li class="fix"><b>Something doesn’t respond.</b> Unplug USB. If the head is on, <a href="#open-head">take it off</a>. Compare the wires with the <a href="#wiring">wiring table</a>.</li></ul></div></details>
+<details class="gs-x" id="troubleshooting"><summary>More common problems</summary><div class="prose"><ul><li class="fix"><b>The Nano’s light goes out when you connect something.</b> Unplug USB at once and look for a short circuit, most often a connector pushed on the wrong way round.</li><li class="fix"><b>No port appears.</b> Try another mini USB cable. More fixes are in the step <a href="#nano">Set up the Nano and the computer</a>.</li><li class="fix"><b>Otto stands crooked.</b> A few degrees can be fixed in the step <a href="#trim">Trim the servos</a>. If that isn’t enough, the servo wasn’t <a href="#centre">centred</a>.</li><li class="fix"><b>Something doesn’t respond.</b> Unplug USB. If the head is on, <a href="#open-head">take it off</a>. Compare the wires with the <a href="#wiring">wiring table</a>.</li></ul></div></details>
 <details class="gs-x" id="about"><summary>About this guide</summary><div class="prose"><span id="overview"></span><p>Otto is a small walking robot with four servos and an Arduino Nano. It walks, dances, beeps and turns away from obstacles. <a href="../../../sim/robot/?id=otto&amp;lang=en">Try it in the simulation</a>.</p>
 <p><b>Who it is for.</b> Schools, clubs and beginners aged 14 and over. An adult should be present when soldering. You only solder if you want battery power; over USB the robot runs without a soldering iron.</p>
 <p><b>Where the guide comes from.</b> We put it together from the authors’ manual, their library and the parts in our buying plan. Advice that is not from the authors is marked <b>our note</b>. Where this guide and the <a href="https://www.ottodiy.com">Otto DIY</a> instructions differ, the authors’ instructions win.</p>

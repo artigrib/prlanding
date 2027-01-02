@@ -21,6 +21,7 @@
   "bom": [
     ["Mikroservo SG90", "4×"],
     ["Arduino Nano a deska", "1×"],
+    ["Kabel mini USB k Nanu", "1×"],
     ["Ultrazvukový senzor", "1×"],
     ["Bzučák", "1×"],
     ["Rezistor 150 Ω k bzučáku (podle našeho návodu)", "1×"],
@@ -39,6 +40,7 @@
     "bom": [
       ["SG90 micro servo", "4×"],
       ["Arduino Nano and board", "1×"],
+      ["Mini USB cable for the Nano", "1×"],
       ["Ultrasonic sensor", "1×"],
       ["Buzzer", "1×"],
       ["150 Ω resistor for the buzzer (for our guide)", "1×"],

@@ -93,9 +93,9 @@ export default {
         t: 'Připravit nářadí a díly',
         alt: 'Všechny díly Otta: kabely, šroubovák, USB kabel, hlava, senzor, shield, Nano, bzučák, držák baterií, čtyři serva, tělo, nohy, chodidla a šroubky',
         cap: 'Na kresbě chybí sedmý propojovací kabel a rezistor 150 Ω.',
-        need: [['', 'malý křížový šroubovák'], ['', 'nůž na začištění'], ['', 'datový USB kabel k Nanu'], ['', 'izolační páska a fix']],
+        need: [['', 'malý křížový šroubovák'], ['', 'nůž na začištění'], ['', 'datový kabel mini USB k Nanu'], ['', 'izolační páska a fix']],
         do: [
-          'Projděte <a href="{root}plan/otto/">nákupní seznam</a>. Vyberte Nano s připájenými piny.',
+          'Projděte <a href="{root}plan/otto/">nákupní seznam</a>. Vyberte Nano s připájenými piny; připojuje se kabelem mini USB.',
           'Najděte v sáčcích serv 4 krátké šroubky (#3) a 8 špičatých (#5).[1]',
           'Připravte si <b>pasivní</b> bzučák a rezistor 150 Ω.',
           'Odpočítejte <b>7 kabelů samice–samice</b> (zdířka na obou koncích). Čtyři jsou pro oči a tři pro bzučák s rezistorem.',
@@ -105,6 +105,7 @@ export default {
 <li>6 vytištěných dílů: hlava, tělo, 2 nohy, levé a pravé chodidlo.</li>
 <li>4 mikroserva SG90, nebo MG90S s plastovými převody. Plastové páčky serv manuál nepoužívá.</li>
 <li>Arduino Nano s připájenými piny a Nano I/O shield.</li>
+<li>Datový kabel mini USB k Nanu. Ten z našeho plánu měří 30 cm.</li>
 <li>Ultrazvukový senzor HC-SR04 (oči) a pasivní bzučák 5 V.</li>
 <li>7 propojovacích kabelů samice–samice. K šesti z manuálu jsme kvůli rezistoru přidali sedmý.</li>
 <li>Jen pro napájení z baterií potřebujete držák 4× AA s články nad sebou 2×2, 4 alkalické články AA, páječku a pájku.</li>
@@ -115,9 +116,9 @@ export default {
         t: 'Get the tools and parts ready',
         alt: 'All of Otto’s parts: wires, screwdriver, USB cable, head, sensor, shield, Nano, buzzer, battery holder, four servos, body, legs, feet and screws',
         cap: 'The drawing leaves out the seventh jumper wire and the 150 Ω resistor.',
-        need: [['', 'small Phillips screwdriver'], ['', 'hobby knife'], ['', 'USB data cable that fits your Nano'], ['', 'electrical tape and a marker']],
+        need: [['', 'small Phillips screwdriver'], ['', 'hobby knife'], ['', 'mini USB data cable for the Nano'], ['', 'electrical tape and a marker']],
         do: [
-          'Go through the <a href="{root}en/plan/otto/">shopping list</a>. Choose a Nano with the pins already soldered on.',
+          'Go through the <a href="{root}en/plan/otto/">shopping list</a>. Choose the Nano with the pins already soldered on; it takes a mini USB cable.',
           'Find 4 short screws (#3) and 8 pointed ones (#5) in the servo bags.[1]',
           'Set out a <b>passive</b> buzzer and a 150 Ω resistor.',
           'Count out <b>7 female-to-female jumper wires</b> (a socket at each end). Four are for the eyes and three for the buzzer and resistor.',
@@ -127,6 +128,7 @@ export default {
 <li>6 printed parts: head, body, 2 legs, left foot, right foot.</li>
 <li>4 micro servos SG90, or MG90S with plastic gears. The manual does not use the plastic servo horns.</li>
 <li>Arduino Nano with soldered pins and a Nano I/O shield.</li>
+<li>A mini USB data cable for the Nano. The one in our plan is 30 cm long.</li>
 <li>HC-SR04 ultrasonic sensor (the eyes) and a passive 5 V buzzer.</li>
 <li>7 female-to-female jumper wires. We added a seventh wire to the six in the manual for the resistor.</li>
 <li>For battery power only, you need a 4× AA holder with the cells stacked 2×2, 4 alkaline AA cells, a soldering iron and solder.</li>
@@ -182,37 +184,37 @@ export default {
       id: 'nano',
       stage: 'e2',
       fig: '03-nano',
-      parts: ['otto.nano', 'otto.shield'],
+      parts: ['otto.nano', 'otto.shield', 'otto.usb'],
       cs: {
         t: 'Připravit Nano a počítač',
         alt: 'Arduino Nano se zasouvá shora do shieldu',
-        need: [['1×', 'Arduino Nano'], ['1×', 'Nano I/O shield']],
+        need: [['1×', 'Arduino Nano'], ['1×', 'Nano I/O shield'], ['1×', 'kabel mini USB']],
         do: [
           'Nainstalujte <a href="https://www.arduino.cc/en/software">Arduino IDE</a>.',
           'Zasuňte Nano do shieldu. Popisky pinů na obou deskách musí souhlasit.',
-          'Připojte Nano k počítači přes USB.',
+          'Připojte Nano k počítači kabelem mini USB.',
           'V nabídce Nástroje → Deska (Tools → Board) zvolte Arduino AVR Boards → <b>Arduino Nano</b>.',
           'V Nástrojích (Tools) vyberte Processor → <b>ATmega328P</b>. Pod položkou Port zvolte port, který se objevil po připojení.'
         ],
         fix: [
           ['Nahrání programu se nepovede.', 'Zkuste Processor → <b>ATmega328P (Old Bootloader)</b>.[4]'],
-          ['Neobjeví se žádný port.', 'Zkuste jiný USB kabel, některé umí jen nabíjet. Klony s čipem CH340 můžou potřebovat ovladač od výrobce čipu, WCH.']
+          ['Neobjeví se žádný port.', 'Zkuste jiný kabel mini USB, některé umí jen nabíjet. Klony s čipem CH340 můžou potřebovat ovladač od výrobce čipu, WCH.']
         ]
       },
       en: {
         t: 'Set up the Nano and the computer',
         alt: 'The Arduino Nano goes into the shield from above',
-        need: [['1×', 'Arduino Nano'], ['1×', 'Nano I/O shield']],
+        need: [['1×', 'Arduino Nano'], ['1×', 'Nano I/O shield'], ['1×', 'mini USB cable']],
         do: [
           'Install the <a href="https://www.arduino.cc/en/software">Arduino IDE</a>.',
           'Push the Nano into the shield. The pin labels on the two boards must match.',
-          'Connect the Nano to the computer over USB.',
+          'Connect the Nano to the computer with the mini USB cable.',
           'In Tools → Board → Arduino AVR Boards, choose <b>Arduino Nano</b>.',
           'Choose Tools → Processor → <b>ATmega328P</b>. Under Tools → Port, select the port that appeared when you plugged it in.'
         ],
         fix: [
           ['The upload fails.', 'Try Processor → <b>ATmega328P (Old Bootloader)</b>.[4]'],
-          ['No port appears.', 'Try another USB cable, some only charge. Clone boards with a CH340 chip may need a driver from its maker, WCH.']
+          ['No port appears.', 'Try another mini USB cable, some only charge. Clone boards with a CH340 chip may need a driver from its maker, WCH.']
         ]
       }
     },
@@ -631,7 +633,7 @@ void loop() {}`,
         t: 'Zacvaknout hlavu a nahrát program',
         alt: 'Hlava se nasazuje shora na tělo, západky míří do štěrbin po stranách těla',
         cap: 'Oči míří dopředu ve směru šipky uvnitř na dně těla. Přední stěnu jste označili páskou při <a href="#labels">značení kabelů</a>.',
-        need: [['', 'počítač s Arduino IDE'], ['', 'USB kabel']],
+        need: [['', 'počítač s Arduino IDE'], ['', 'kabel mini USB']],
         do: [
           'S odpojeným USB a bez baterií uložte kabely mimo štěrbiny pro západky.',
           'Otočte hlavu očima k označené stěně a jemně ji zatlačte, až zacvakne. Připojte USB.',
@@ -651,7 +653,7 @@ void loop() {}`,
         t: 'Fit the head and upload the code',
         alt: 'The head goes onto the body from above, with the clips aligned with the slots in the sides',
         cap: 'The eyes face the way the arrow inside the body points. You marked the front with tape when <a href="#labels">labelling the cables</a>.',
-        need: [['', 'computer with the Arduino IDE'], ['', 'USB cable']],
+        need: [['', 'computer with the Arduino IDE'], ['', 'mini USB cable']],
         do: [
           'With USB unplugged and the batteries out, tuck the wires clear of the slots for the clips.',
           'Face the eyes towards the tape mark and gently press the head down until it clicks. Connect USB.',
@@ -688,7 +690,8 @@ void loop() {}`,
 <p>Nastavení se po každém písmenu uloží do paměti Nana a používají ho i ostatní příklady.[3]</p>`],
         fix: [
           ['Kloub se po jednom písmenu dál otáčí nebo Otto po <code>f</code> nepřestává chodit.', 'Nastavte Nový řádek (NL) a pošlete <code>h</code>. Pokud Otto stojí křivě, posílejte po jednom druhé písmeno z dvojice, dokud se nesrovná.'],
-          ['Pohne se jiná noha, než má.', 'Odpojte USB, <a href="#open-head">sundejte hlavu</a> a porovnejte čísla na kabelech serv s <a href="#wiring">tabulkou zapojení</a>.']
+          ['Pohne se jiná noha, než má.', 'Odpojte USB, <a href="#open-head">sundejte hlavu</a> a porovnejte čísla na kabelech serv s <a href="#wiring">tabulkou zapojení</a>.'],
+          ['USB kabel k Ottovi na podlahu nedosáhne.', 'Kabel z našeho plánu měří 30 cm. Položte notebook na podlahu vedle Otta, nebo použijte delší datový kabel mini USB.']
         ]
       },
       en: {
@@ -707,7 +710,8 @@ void loop() {}`,
 <p>The setting is saved in the Nano’s memory after every letter, and the other examples use it too.[3]</p>`],
         fix: [
           ['A joint keeps moving after one letter or Otto keeps walking after <code>f</code>.', 'Select New Line and send <code>h</code>. If Otto stands crooked, send the other letter of the pair one at a time until Otto stands straight.'],
-          ['The wrong leg moves.', 'Unplug USB, <a href="#open-head">take the head off</a> and check the servo cable numbers against the <a href="#wiring">wiring table</a>.']
+          ['The wrong leg moves.', 'Unplug USB, <a href="#open-head">take the head off</a> and check the servo cable numbers against the <a href="#wiring">wiring table</a>.'],
+          ['The USB cable does not reach Otto on the floor.', 'The cable in our plan is 30 cm long. Put the laptop on the floor next to Otto, or use a longer mini USB data cable.']
         ]
       }
     },
@@ -759,7 +763,7 @@ void loop() {}`,
       cs: {
         t: 'Znovu zapnout a vyzkoušet Otta',
         alt: 'Sestavený Otto připojený USB kabelem k počítači',
-        need: [['', 'USB kabel']],
+        need: [['', 'kabel mini USB']],
         do: [
           'S odpojeným USB zkontrolujte, že obě západky hlavy drží a žádný kabel není skřípnutý.',
           'Baterie nechte venku. Uvolněte Ottovi cestu na podlaze a znovu připojte USB. Otto se sám rozejde.',
@@ -771,7 +775,7 @@ void loop() {}`,
       en: {
         t: 'Restart Otto and test again',
         alt: 'The assembled Otto connected to a computer by USB',
-        need: [['', 'USB cable']],
+        need: [['', 'mini USB cable']],
         do: [
           'With USB unplugged, check that both head clips hold and no wires are pinched.',
           'Leave the batteries out. Clear a path on the floor and reconnect USB. Otto starts walking on its own.',
@@ -785,13 +789,13 @@ void loop() {}`,
   trouble: {
     cs: [
       ['Po připojení něčeho zhasne kontrolka na Nanu.', 'Hned odpojte USB a hledejte zkrat, nejčastěji obráceně nasazený konektor.'],
-      ['Neobjeví se žádný port.', 'Zkuste jiný USB kabel. Další řešení je v kroku <a href="#nano">Připravit Nano a počítač</a>.'],
+      ['Neobjeví se žádný port.', 'Zkuste jiný kabel mini USB. Další řešení je v kroku <a href="#nano">Připravit Nano a počítač</a>.'],
       ['Otto stojí křivě.', 'O pár stupňů ho srovnáte v kroku <a href="#trim">Doladit serva</a>. Když to nestačí, servo nebylo <a href="#centre">vystředěné</a>.'],
       ['Něco nereaguje.', 'Odpojte USB. Pokud je hlava nasazená, <a href="#open-head">sundejte ji</a>. Porovnejte kabely s <a href="#wiring">tabulkou zapojení</a>.']
     ],
     en: [
       ['The Nano’s light goes out when you connect something.', 'Unplug USB at once and look for a short circuit, most often a connector pushed on the wrong way round.'],
-      ['No port appears.', 'Try another USB cable. More fixes are in the step <a href="#nano">Set up the Nano and the computer</a>.'],
+      ['No port appears.', 'Try another mini USB cable. More fixes are in the step <a href="#nano">Set up the Nano and the computer</a>.'],
       ['Otto stands crooked.', 'A few degrees can be fixed in the step <a href="#trim">Trim the servos</a>. If that isn’t enough, the servo wasn’t <a href="#centre">centred</a>.'],
       ['Something doesn’t respond.', 'Unplug USB. If the head is on, <a href="#open-head">take it off</a>. Compare the wires with the <a href="#wiring">wiring table</a>.']
     ]

@@ -282,7 +282,7 @@ for (const file of ['app.js', 'guide/steps.js']) await check(`guide otto: no for
 });
 await check('plan otto: compact list with the safety note', '/plan/otto/', async p => {
   await p.waitForSelector('#plan[data-ready="1"]');
-  if (await p.locator('.pc-line').count() !== 9 || await p.locator('.pc-step[href*="otto-sestaveni/#"]').count() !== 9) throw new Error('parts with their step');
+  if (await p.locator('.pc-line').count() !== 10 || await p.locator('.pc-step[href*="otto-sestaveni/#"]').count() !== 10) throw new Error('parts with their step');   // 10 since #247: the mini USB cable is a row
   if (!/dospělého/.test(await p.locator('.pc-top #plan-safety').innerText())) throw new Error('safety note');
 });
 await check('guide exomy: old links open the right step', '/navody/exomy-sestaveni/', async p => {
