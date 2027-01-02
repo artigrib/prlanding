@@ -351,9 +351,9 @@ async function mockExomyOffer(p, currency) {
   Object.assign(offer, { stock: 'In stock', flag: null, recommend: true, price: 99, currency });
   if (currency === 'RON') {
     delete data.meta.fx_ron_per_eur;
-    // Keep a second choice with a known price in the same configuration for the recovery check.
+    // Keep one working choice and exercise the thousands separator in the recovered total.
     const drive = data.components.find(c => c.id === 'exomy.drive').sources.find(s => s.id === 'robotshop_eu');
-    Object.assign(drive, { stock: 'In stock', flag: null, recommend: true, price: 99, currency: 'EUR' });
+    Object.assign(drive, { stock: 'In stock', flag: null, recommend: true, price: 120, currency: 'EUR' });
   }
   await p.route('**/plan/exomy/data.json', r => r.fulfill({ json: data }));
   return data;
@@ -427,7 +427,7 @@ for (const path of ['/plan/exomy/', '/en/plan/exomy/']) await check(`keep workin
     assert.deepEqual(saved.tracking, tracking);
     assert.ok(await p.locator('#pl-exomy-drive input[data-k="rover|exomy.drive|robotshop_eu"]').isChecked());
     assert.equal(await p.locator('#pl-exomy-pwm input').getAttribute('data-k'), 'rover|exomy.pwm|digikey');
-    assert.equal((await p.locator('[data-testid=plan-total-eur]').innerText()).replace(/[€\s]/g, ''), total);
+    assert.equal((await p.locator('[data-testid=plan-total-eur]').innerText()).replace(/[€,\s]/g, ''), total);
     assert.equal(await alert.count(), first ? 1 : 0);
     if (first) {
       assert.ok(await alert.isVisible());
