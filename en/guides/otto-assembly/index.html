@@ -149,7 +149,7 @@ void setup() {
   s.write(90);
 }
 void loop() {}</code></pre>
-<p class="gs-warn">Keep each shaft centred until you screw the part onto it.</p>
+<p class="gs-warn">Keep each shaft centred until you fit the part.</p>
 <div class="gs-xs">
 <details class="gs-x"><summary>Why centre the servos</summary><div class="prose"><p>Every joint must be able to turn 90° to both sides from its middle position. The manual asks you to check this at every joint.<sup><a href="#sources">1</a></sup> If you skip it, Otto will stand crooked and you will have to take the leg apart. <b>Our note:</b> the surest way is to let the Arduino centre the servos before you fit them.</p></div></details>
 <details class="gs-x"><summary>When it doesn’t work</summary><div class="prose"><ul><li class="fix"><b>The servo hums or gets hot.</b> Something blocks it. Unplug it and check for a pinched cable or a tight print.</li></ul></div></details>
@@ -191,7 +191,7 @@ void loop() {}</code></pre>
 </div>
 </article>
 <article class="gs-step" id="legs" aria-labelledby="legs-h">
-<figure class="gs-fig"><picture><source type="image/webp" srcset="../../../img/assembly/otto/07-legs-600.webp 600w, ../../../img/assembly/otto/07-legs-1200.webp 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)"><img src="../../../img/assembly/otto/07-legs-1200.jpg" srcset="../../../img/assembly/otto/07-legs-600.jpg 600w, ../../../img/assembly/otto/07-legs-1200.jpg 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)" alt="The legs fit onto the shafts on the upturned body and are held by short screws. The arrows show the travel to test after fastening, 90 degrees each way." width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption><ol class="gs-key"><li>fit</li><li>screw and test</li></ol></figcaption></figure>
+<figure class="gs-fig"><picture><source type="image/webp" srcset="../../../img/assembly/otto/07-legs-600.webp 600w, ../../../img/assembly/otto/07-legs-1200.webp 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)"><img src="../../../img/assembly/otto/07-legs-1200.jpg" srcset="../../../img/assembly/otto/07-legs-600.jpg 600w, ../../../img/assembly/otto/07-legs-1200.jpg 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)" alt="Arrows show the fitted legs turning 90 degrees each way. The second panel shows the short screws that hold the legs in place." width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption><ol class="gs-key"><li>fit and test</li><li>screw</li></ol></figcaption></figure>
 <div class="gs-txt">
 <p class="gs-n">Step 7 of 19</p>
 <h3 id="legs-h" tabindex="-1">Fit the legs</h3>
@@ -199,11 +199,11 @@ void loop() {}</code></pre>
 <ul class="gs-do">
 <li>Turn the body upside down.</li>
 <li>Push the legs onto the shafts, in line with the sides of the body.</li>
-<li>Drive a short screw into each shaft through the inside of the leg.</li>
 <li>Keep the servos unplugged. Slowly turn each leg 90° each way and back to centre. Stop if it resists. Never force it.</li>
+<li>Once both legs pass the test, drive a short screw into each shaft through the inside of the leg.</li>
 </ul>
 <div class="gs-xs">
-<details class="gs-x"><summary>When it doesn’t work</summary><div class="prose"><ul><li class="fix"><b>The leg turns less to one side.</b> Check for an obstruction. If the path is clear, remove the short screw, take the leg off, <a href="#centre">centre the servo</a> and refit the leg.</li><li class="fix"><b>The leg sits a few degrees off.</b> That is normal, the shaft has teeth. Pick the nearest tooth and trim the rest in the step <a href="#trim">Trim the servos</a>.</li></ul></div></details>
+<details class="gs-x"><summary>When it doesn’t work</summary><div class="prose"><ul><li class="fix"><b>The leg turns less to one side.</b> Check for an obstruction. If the path is clear, take the leg off, <a href="#centre">centre the servo</a> and refit the leg.</li><li class="fix"><b>The leg sits a few degrees off.</b> That is normal, the shaft has teeth. Pick the nearest tooth and trim the rest in the step <a href="#trim">Trim the servos</a>.</li></ul></div></details>
 </div>
 </div>
 </article>
@@ -232,9 +232,9 @@ void loop() {}</code></pre>
 <ul class="gs-need" aria-label="You need"><li>electrical tape and a marker</li></ul>
 <ul class="gs-do">
 <li>Stand Otto up. The arrow on the floor inside the body points forward. Mark the front wall with tape so you can find it even with a battery holder fitted.</li>
-<li>Point the arrow towards you to match the drawing. Otto’s left is now on your right.</li>
-<li>Label the leg servo cables 2 (left) and 3 (right).</li>
-<li>Label the foot servo cables 4 (left) and 5 (right).</li>
+<li>Point the arrow towards you to match the drawing.</li>
+<li>Label the leg servo cable on your right <b>2</b> and the one on your left <b>3</b>.</li>
+<li>Label the foot servo cable on your right <b>4</b> and the one on your left <b>5</b>.</li>
 <li>Does Otto stand straight with both feet flat?</li>
 </ul>
 <div class="gs-xs">
@@ -316,7 +316,7 @@ void loop() {}</code></pre>
 <h3 id="wire-sensor-h" tabindex="-1">Connect the eyes</h3>
 <ul class="gs-need" aria-label="You need"><li><b>4×</b> jumper wire</li></ul>
 <ul class="gs-do">
-<li><b>Use the labels on your sensor</b> or your notes from step 10. Trig and Echo may be reversed in the drawing.</li>
+<li><b>Use the labels on your sensor</b> or the pin order you noted when <a href="#eyes">fitting the eyes</a>. Trig and Echo may be reversed in the drawing.</li>
 <li>Connect Trig to S of header <b>8</b>.</li>
 <li>Connect Echo to S of header <b>9</b>.</li>
 <li>Connect Vcc to any free V.</li>
@@ -349,12 +349,12 @@ void loop() {}</code></pre>
 <div class="gs-txt">
 <p class="gs-n">Step 15 of 19</p>
 <h3 id="battery-h" tabindex="-1">Optional battery holder and wiring check</h3>
-<ul class="gs-need" aria-label="You need"><li>battery power only — 4× AA holder (2×2), soldering iron and solder</li></ul>
+<ul class="gs-need" aria-label="You need"><li>4× AA holder (2×2), soldering iron and solder (battery power only)</li></ul>
 <ul class="gs-do">
 <li>Unplug USB. For USB power only, go straight to the <b>wiring check for everyone</b>.</li>
 <li><b>Solder with an adult.</b> Swapping the wires can destroy the board.</li>
 <li>Fit the empty holder inside the body. On the shield, solder red to <b>Vin</b> and black to <b>Gnd</b>.<sup><a href="#sources">1</a></sup></li>
-<li><b>Wiring check for everyone</b> — Check brown on G and orange on S for each servo. Check Trig on 8 and Echo on 9 against the sensor labels.</li>
+<li><b>Wiring check for everyone</b><br>Check brown on G and orange on S for each servo. Check Trig on 8 and Echo on 9 against the sensor labels.</li>
 <li>The buzzer’s + leg goes through the resistor to 10. No bare leads should touch the board.</li>
 </ul>
 <div class="gs-xs">
@@ -362,7 +362,7 @@ void loop() {}</code></pre>
 <li><b>Our note:</b> use alkaline cells (4 × 1.5 V = 6 V). The Nano lists 6 V as the lowest allowed voltage on Vin and recommends at least 7 V,<sup><a href="#sources">5</a></sup> so rechargeable NiMH cells (about 4.8 V) are too weak, and Otto may misbehave as the cells run down.</li>
 <li><b>Our note:</b> take the cells out before you plug in USB, and when you put Otto away. There is no switch in the plan.</li>
 </ul></div></details>
-<details class="gs-x"><summary>Stage check: Head and wiring</summary><div class="prose"><ul class="chk"><li>If fitted, the holder is empty, with red on Vin and black on Gnd.</li><li>The connections match the <a href="#wiring">table in step 12</a>.</li></ul></div></details>
+<details class="gs-x"><summary>Stage check: Head and wiring</summary><div class="prose"><ul class="chk"><li>If fitted, the holder is empty, with red on Vin and black on Gnd.</li><li>The connections match the <a href="#wiring">wiring table</a>.</li></ul></div></details>
 </div>
 </div>
 </article>
@@ -372,7 +372,7 @@ void loop() {}</code></pre>
 <h2>First steps</h2>
 <p class="stage-meta"><span>Time <b>0.5–1 h (estimate)</b></span><span>Difficulty <b>easy</b></span></p></header>
 <article class="gs-step" id="buzzer-pin" aria-labelledby="buzzer-pin-h">
-<figure class="gs-fig"><picture><source type="image/webp" srcset="../../../img/assembly/otto/19-close-600.webp 600w, ../../../img/assembly/otto/19-close-1200.webp 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)"><img src="../../../img/assembly/otto/19-close-1200.jpg" srcset="../../../img/assembly/otto/19-close-600.jpg 600w, ../../../img/assembly/otto/19-close-1200.jpg 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)" alt="The head goes onto the body from above, with the clips aligned with the slots in the sides" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption><p>The eyes face the way the arrow inside the body points. You marked the front with tape in step 9.</p></figcaption></figure>
+<figure class="gs-fig"><picture><source type="image/webp" srcset="../../../img/assembly/otto/19-close-600.webp 600w, ../../../img/assembly/otto/19-close-1200.webp 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)"><img src="../../../img/assembly/otto/19-close-1200.jpg" srcset="../../../img/assembly/otto/19-close-600.jpg 600w, ../../../img/assembly/otto/19-close-1200.jpg 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)" alt="The head goes onto the body from above, with the clips aligned with the slots in the sides" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption><p>The eyes face the way the arrow inside the body points. You marked the front with tape when <a href="#labels">labelling the cables</a>.</p></figcaption></figure>
 <div class="gs-txt"><span id="pin-10"></span>
 <p class="gs-n">Step 16 of 19</p>
 <h3 id="buzzer-pin-h" tabindex="-1">Fit the head and upload the code</h3>
@@ -387,6 +387,7 @@ void loop() {}</code></pre>
 <pre class="gs-code" tabindex="0"><code>#define Buzzer 10</code></pre>
 <div class="gs-xs">
 <details class="gs-x"><summary>Why change the buzzer pin</summary><div class="prose"><p>The manual puts the buzzer on pin 10, but the library’s examples expect it on pin 13. Change the line in every example you open. We describe version 13.0.0 of the library.</p></div></details>
+<details class="gs-x" id="open-head"><summary>How to take the head off again</summary><div class="prose"><p><b>Our note.</b> Unplug USB. From outside, press both clips in through the slots in the sides of the body. Lift the head gently without pulling on the wires.</p><p>After checking the wiring, tuck the wires clear of the clips and snap the head back on. If you have uploaded the walking sketch, clear a path on the floor before reconnecting USB.</p></div></details>
 <details class="gs-x"><summary>When it doesn’t work</summary><div class="prose"><ul><li class="fix"><b>The head won’t click into place.</b> Don’t force it. Check which way the eyes face and free any wires caught under the clips.</li><li class="fix"><b>The upload fails or there is no port.</b> See the fixes in the step <a href="#nano">Set up the Nano and the computer</a>.</li></ul></div></details>
 </div>
 </div>
@@ -413,7 +414,7 @@ void loop() {}</code></pre>
 <tr><th scope="row">Right foot</th><td><code>j</code></td><td><code>n</code></td></tr>
 </tbody></table></div>
 <p>The setting is saved in the Nano’s memory after every letter, and the other examples use it too.<sup><a href="#sources">3</a></sup></p></div></details>
-<details class="gs-x"><summary>When it doesn’t work</summary><div class="prose"><ul><li class="fix"><b>A joint keeps moving after one letter or Otto keeps walking after <code>f</code>.</b> Select New Line and send <code>h</code>. If Otto stands crooked, send the other letter of the pair one at a time until Otto stands straight.</li><li class="fix"><b>The wrong leg moves.</b> The servo cables are swapped. Compare them with the <a href="#wiring">wiring table</a>.</li></ul></div></details>
+<details class="gs-x"><summary>When it doesn’t work</summary><div class="prose"><ul><li class="fix"><b>A joint keeps moving after one letter or Otto keeps walking after <code>f</code>.</b> Select New Line and send <code>h</code>. If Otto stands crooked, send the other letter of the pair one at a time until Otto stands straight.</li><li class="fix"><b>The wrong leg moves.</b> Unplug USB, <a href="#open-head">take the head off</a> and check the servo cable numbers against the <a href="#wiring">wiring table</a>.</li></ul></div></details>
 </div>
 </div>
 </article>
@@ -431,7 +432,7 @@ void loop() {}</code></pre>
 </ul>
 <div class="gs-xs">
 <details class="gs-x"><summary>More moves</summary><div class="prose"><p>Try <b>Otto_allmoves</b>, which goes through all the moves and sounds, or change the numbers in <code>Otto.walk(1,1000,1)</code>: steps, time of one step in milliseconds, direction.</p></div></details>
-<details class="gs-x"><summary>When it doesn’t work</summary><div class="prose"><ul><li class="fix"><b>Otto makes no sound.</b> Check that you changed the buzzer pin to 10. If you hear one tone or a buzz instead of a melody, you have an active buzzer.</li><li class="fix"><b>Otto keeps backing away from nothing.</b> Trig and Echo are swapped or a sensor wire is loose. Without an echo the example reads zero and takes it for an obstacle.</li><li class="fix"><b>Otto restarts while walking.</b> The supply may be too weak. Leave the batteries out and try another USB port.</li></ul></div></details>
+<details class="gs-x"><summary>When it doesn’t work</summary><div class="prose"><ul><li class="fix"><b>Otto makes no sound.</b> Check that you changed the buzzer pin to 10. If you hear one tone or a buzz instead of a melody, you have an active buzzer.</li><li class="fix"><b>Otto keeps backing away from nothing.</b> Unplug USB and <a href="#open-head">take the head off</a>. Check whether you swapped the Trig and Echo wires or a sensor wire has come loose. Without an echo the example reads zero and takes it for an obstacle.</li><li class="fix"><b>Otto restarts while walking.</b> The supply may be too weak. Leave the batteries out and try another USB port.</li></ul></div></details>
 </div>
 </div>
 </article>
@@ -472,7 +473,7 @@ void loop() {}</code></pre>
 <span class="soft-note">We use your email only to answer. <a href="../../../en/privacy/">How we handle it</a></span>
 <span class="soft-msg" role="status" aria-live="polite"></span></form></div></details>
 <p class="gs-note"><b>This is a draft.</b> Nobody has built the robot with this guide yet. It is based on the <a href="https://github.com/makezonefablab/OttoDIY/blob/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_InstructionsManual_V04_arduino.pdf">authors’ manual</a>. Drawings: <a href="https://www.ottodiy.com">Otto DIY</a> manual, CC BY-SA 4.0, modified.</p>
-<details class="gs-x" id="troubleshooting"><summary>More common problems</summary><div class="prose"><ul><li class="fix"><b>The Nano’s light goes out when you connect something.</b> Unplug USB at once and look for a short circuit, most often a connector pushed on the wrong way round.</li><li class="fix"><b>No port appears.</b> Try another USB cable. More fixes are in the step <a href="#nano">Set up the Nano and the computer</a>.</li><li class="fix"><b>Otto stands crooked.</b> A few degrees can be fixed in the step <a href="#trim">Trim the servos</a>. If that isn’t enough, the servo wasn’t <a href="#centre">centred</a>.</li><li class="fix"><b>Something doesn’t respond.</b> Compare the wires with the <a href="#wiring">wiring table</a>.</li></ul></div></details>
+<details class="gs-x" id="troubleshooting"><summary>More common problems</summary><div class="prose"><ul><li class="fix"><b>The Nano’s light goes out when you connect something.</b> Unplug USB at once and look for a short circuit, most often a connector pushed on the wrong way round.</li><li class="fix"><b>No port appears.</b> Try another USB cable. More fixes are in the step <a href="#nano">Set up the Nano and the computer</a>.</li><li class="fix"><b>Otto stands crooked.</b> A few degrees can be fixed in the step <a href="#trim">Trim the servos</a>. If that isn’t enough, the servo wasn’t <a href="#centre">centred</a>.</li><li class="fix"><b>Something doesn’t respond.</b> Unplug USB. If the head is on, <a href="#open-head">take it off</a>. Compare the wires with the <a href="#wiring">wiring table</a>.</li></ul></div></details>
 <details class="gs-x" id="about"><summary>About this guide</summary><div class="prose"><span id="overview"></span><p>Otto is a small walking robot with four servos and an Arduino Nano. It walks, dances, beeps and turns away from obstacles. <a href="../../../sim/robot/?id=otto&amp;lang=en">Try it in the simulation</a>.</p>
 <p><b>Who it is for.</b> Schools, clubs and beginners aged 14 and over. An adult should be present when soldering. You only solder if you want battery power; over USB the robot runs without a soldering iron.</p>
 <p><b>Where the guide comes from.</b> We put it together from the authors’ manual, their library and the parts in our buying plan. Advice that is not from the authors is marked <b>our note</b>. Where this guide and the <a href="https://www.ottodiy.com">Otto DIY</a> instructions differ, the authors’ instructions win.</p>

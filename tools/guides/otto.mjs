@@ -236,7 +236,7 @@ void setup() {
   s.write(90);
 }
 void loop() {}`,
-        warn: 'Hřídelí neotáčejte, dokud k ní nepřišroubujete díl.',
+        warn: 'Hřídelí neotáčejte, dokud na ni nenasadíte díl.',
         more: ['Proč serva středit', '<p>Každý kloub se musí ze střední polohy otočit o 90° na obě strany. Manuál to chce ověřit u každého kloubu.[1] Když to vynecháte, bude Otto stát křivě a nohu budete rozebírat. <b>Naše poznámka:</b> nejjistější je nechat serva vystředit Arduinem ještě před montáží.</p>'],
         fix: [['Servo bzučí nebo se zahřívá.', 'Něco ho blokuje. Odpojte ho a hledejte skřípnutý kabel nebo příliš těsný výtisk.']]
       },
@@ -259,7 +259,7 @@ void setup() {
   s.write(90);
 }
 void loop() {}`,
-        warn: 'Keep each shaft centred until you screw the part onto it.',
+        warn: 'Keep each shaft centred until you fit the part.',
         more: ['Why centre the servos', '<p>Every joint must be able to turn 90° to both sides from its middle position. The manual asks you to check this at every joint.[1] If you skip it, Otto will stand crooked and you will have to take the leg apart. <b>Our note:</b> the surest way is to let the Arduino centre the servos before you fit them.</p>'],
         fix: [['The servo hums or gets hot.', 'Something blocks it. Unplug it and check for a pinched cable or a tight print.']]
       }
@@ -336,33 +336,33 @@ void loop() {}`,
       fig: '07-legs',
       cs: {
         t: 'Nasadit nohy',
-        alt: 'Nohy se nasadí na hřídele v otočeném těle a připevní krátkými šroubky. Šipky ukazují rozsah zkoušky po přišroubování, 90 stupňů na každou stranu.',
-        key: ['nasadit', 'přišroubovat a vyzkoušet'],
+        alt: 'Šipky u nasazených nohou ukazují otočení o 90 stupňů na každou stranu. Na druhém obrázku se nohy připevní krátkými šroubky.',
+        key: ['nasadit a vyzkoušet', 'přišroubovat'],
         need: [['2×', 'noha'], ['2×', 'krátký šroubek (#3)']],
         do: [
           'Otočte tělo dnem vzhůru.',
           'Nasaďte nohy na hřídele, rovnoběžně s boky těla.',
-          'Vnitřkem nohy zašroubujte do každé hřídele krátký šroubek.',
-          'Serva nechte odpojená. Každou nohu pomalu otočte o 90° na obě strany a zpět do středu. Při odporu přestaňte, nic nepřetlačujte.'
+          'Serva nechte odpojená. Každou nohu pomalu otočte o 90° na každou stranu a vraťte ji do středu. Při odporu přestaňte, nic nepřetlačujte.',
+          'Až obě nohy projdou zkouškou, zašroubujte zevnitř každé nohy do hřídele krátký šroubek.'
         ],
         fix: [
-          ['Noha se na jednu stranu otočí méně.', 'Zkontrolujte, jestli jí něco nepřekáží. Pokud ne, vyšroubujte krátký šroubek, sundejte nohu, <a href="#centre">vystřeďte servo</a> a nasaďte nohu znovu.'],
+          ['Noha se na jednu stranu otočí méně.', 'Zkontrolujte, jestli jí něco nepřekáží. Pokud ne, sundejte nohu, <a href="#centre">vystřeďte servo</a> a nasaďte nohu znovu.'],
           ['Noha je o pár stupňů vedle.', 'To je normální, hřídel má zuby. Vyberte nejbližší zub a zbytek dolaďte v kroku <a href="#trim">Doladit serva</a>.']
         ]
       },
       en: {
         t: 'Fit the legs',
-        alt: 'The legs fit onto the shafts on the upturned body and are held by short screws. The arrows show the travel to test after fastening, 90 degrees each way.',
-        key: ['fit', 'screw and test'],
+        alt: 'Arrows show the fitted legs turning 90 degrees each way. The second panel shows the short screws that hold the legs in place.',
+        key: ['fit and test', 'screw'],
         need: [['2×', 'leg'], ['2×', 'short screw (#3)']],
         do: [
           'Turn the body upside down.',
           'Push the legs onto the shafts, in line with the sides of the body.',
-          'Drive a short screw into each shaft through the inside of the leg.',
-          'Keep the servos unplugged. Slowly turn each leg 90° each way and back to centre. Stop if it resists. Never force it.'
+          'Keep the servos unplugged. Slowly turn each leg 90° each way and back to centre. Stop if it resists. Never force it.',
+          'Once both legs pass the test, drive a short screw into each shaft through the inside of the leg.'
         ],
         fix: [
-          ['The leg turns less to one side.', 'Check for an obstruction. If the path is clear, remove the short screw, take the leg off, <a href="#centre">centre the servo</a> and refit the leg.'],
+          ['The leg turns less to one side.', 'Check for an obstruction. If the path is clear, take the leg off, <a href="#centre">centre the servo</a> and refit the leg.'],
           ['The leg sits a few degrees off.', 'That is normal, the shaft has teeth. Pick the nearest tooth and trim the rest in the step <a href="#trim">Trim the servos</a>.']
         ]
       }
@@ -404,10 +404,10 @@ void loop() {}`,
         cap: 'Na kresbě se Otto dívá na vás, jeho levá strana je tedy vpravo.',
         need: [['', 'izolační páska a fix']],
         do: [
-          'Postavte Otta před sebe. Šipka na dně těla ukazuje dopředu. Označte přední stěnu páskou, aby ji šlo poznat i po vložení držáku baterií.',
-          'Natočte šipku k sobě, jako by se na vás Otto díval. Jeho levá strana je teď po vaší pravici.',
-          'Kabely serv nohou označte 2 (levá) a 3 (pravá).',
-          'Kabely serv chodidel označte 4 (levé) a 5 (pravé).',
+          'Postavte Otta před sebe. Šipka uvnitř na dně těla ukazuje dopředu. Označte přední stěnu páskou, aby ji šlo poznat i po vložení držáku baterií.',
+          'Natočte šipku k sobě, jako by se na vás Otto díval.',
+          'Kabel serva nohy po vaší pravici označte číslem\u00a0<b>2</b>, po vaší levici číslem\u00a0<b>3</b>.',
+          'Kabel serva chodidla po vaší pravici označte číslem\u00a0<b>4</b>, po vaší levici číslem\u00a0<b>5</b>.',
           'Stojí Otto rovně na obou chodidlech?'
         ],
         check: ['Všechna čtyři serva jste před montáží vystředili.', 'Otto stojí rovně, chodidla leží na stole a nohy jsou v linii s tělem.', 'Do těla vedou čtyři označené kabely a žádný není skřípnutý.', 'Zbyly vám 2 špičaté šroubky na hlavu.']
@@ -419,9 +419,9 @@ void loop() {}`,
         need: [['', 'electrical tape and a marker']],
         do: [
           'Stand Otto up. The arrow on the floor inside the body points forward. Mark the front wall with tape so you can find it even with a battery holder fitted.',
-          'Point the arrow towards you to match the drawing. Otto’s left is now on your right.',
-          'Label the leg servo cables 2 (left) and 3 (right).',
-          'Label the foot servo cables 4 (left) and 5 (right).',
+          'Point the arrow towards you to match the drawing.',
+          'Label the leg servo cable on your right\u00a0<b>2</b> and the one on your left\u00a0<b>3</b>.',
+          'Label the foot servo cable on your right\u00a0<b>4</b> and the one on your left\u00a0<b>5</b>.',
           'Does Otto stand straight with both feet flat?'
         ],
         check: ['All four servos were centred before you fitted them.', 'Otto stands straight, with the feet flat and the legs in line with the body.', 'Four labelled cables come out inside the body and none is pinched.', 'You have 2 pointed screws left for the head.']
@@ -523,7 +523,7 @@ void loop() {}`,
         alt: 'Zapojení senzoru: Trig na konektoru 8, Echo na 9, napájení na volných pinech V a G',
         need: [['4×', 'propojovací kabel']],
         do: [
-          '<b>Řiďte se popisky na svém senzoru</b> nebo poznámkou z kroku 10. Trig a Echo mohou být na kresbě prohozené.',
+          '<b>Řiďte se popisky na svém senzoru</b> nebo pořadím pinů, které jste si zapsali při <a href="#eyes">vkládání očí</a>. Trig a Echo mohou být na kresbě prohozené.',
           'Trig zapojte na S konektoru <b>8</b>.',
           'Echo zapojte na S konektoru <b>9</b>.',
           'Vcc zapojte na kterékoli volné V.',
@@ -535,7 +535,7 @@ void loop() {}`,
         alt: 'Sensor wiring: Trig on header 8, Echo on 9, power on free V and G pins',
         need: [['4×', 'jumper wire']],
         do: [
-          '<b>Use the labels on your sensor</b> or your notes from step 10. Trig and Echo may be reversed in the drawing.',
+          '<b>Use the labels on your sensor</b> or the pin order you noted when <a href="#eyes">fitting the eyes</a>. Trig and Echo may be reversed in the drawing.',
           'Connect Trig to S of header <b>8</b>.',
           'Connect Echo to S of header <b>9</b>.',
           'Connect Vcc to any free V.',
@@ -585,38 +585,38 @@ void loop() {}`,
         alt: 'Držák baterií se vkládá do těla, jeho černý vodič vede na Gnd a červený na Vin',
         key: ['poloha držáku', 'zapojení vodičů'],
         cap: 'Držák je volitelný. V plánu není vypínač. Všechny zkoušky provedete přes USB, bez baterií.',
-        need: [['', 'jen pro baterie — držák 4× AA (2×2), páječka a pájka']],
+        need: [['', 'držák 4× AA (2×2), páječka a pájka (jen pro napájení z baterií)']],
         do: [
           'Odpojte USB. Pokud chcete používat jen USB, přejděte rovnou ke <b>kontrole pro všechny</b>.',
           '<b>Pájejte s dospělým.</b> Záměna vodičů může zničit desku.',
           'Vložte prázdný držák do těla. Na shieldu připájejte červený vodič na <b>Vin</b> a černý na <b>Gnd</b>.[1]',
-          '<b>Kontrola pro všechny</b> — U serv patří hnědý vodič na G a oranžový na S. Podle popisků senzoru ověřte Trig na 8 a Echo na 9.',
+          '<b>Kontrola pro všechny</b><br>U serv patří hnědý vodič na G a oranžový na S. Podle popisků senzoru ověřte Trig na 8 a Echo na 9.',
           'Vývod + bzučáku vede přes rezistor na 10. Žádný holý vývod se nesmí dotýkat desky.'
         ],
         more: ['Jaké baterie', `<ul>
 <li><b>Naše poznámka:</b> použijte alkalické články (4 × 1,5 V = 6 V). Nano uvádí na Vin 6 V jako nejnižší povolené napětí a doporučuje aspoň 7 V,[5] takže nabíjecí články NiMH (asi 4,8 V) jsou slabé a s vybitými články může Otto zlobit.</li>
 <li><b>Naše poznámka:</b> než připojíte USB nebo Otta uklidíte, vyndejte články. Vypínač v plánu není.</li>
 </ul>`],
-        check: ['Je-li v těle držák baterií, je prázdný. Červený vodič vede na Vin a černý na Gnd.', 'Zapojení souhlasí s <a href="#wiring">tabulkou v kroku 12</a>.']
+        check: ['Je-li v těle držák baterií, je prázdný. Červený vodič vede na Vin a černý na Gnd.', 'Zapojení souhlasí s <a href="#wiring">tabulkou zapojení</a>.']
       },
       en: {
         t: 'Optional battery holder and wiring check',
         alt: 'The battery holder goes into the body, its black wire goes to Gnd and the red one to Vin',
         key: ['holder position', 'wire connections'],
         cap: 'The holder is optional. The plan includes no switch. Run all tests over USB with the batteries out.',
-        need: [['', 'battery power only — 4× AA holder (2×2), soldering iron and solder']],
+        need: [['', '4× AA holder (2×2), soldering iron and solder (battery power only)']],
         do: [
           'Unplug USB. For USB power only, go straight to the <b>wiring check for everyone</b>.',
           '<b>Solder with an adult.</b> Swapping the wires can destroy the board.',
           'Fit the empty holder inside the body. On the shield, solder red to <b>Vin</b> and black to <b>Gnd</b>.[1]',
-          '<b>Wiring check for everyone</b> — Check brown on G and orange on S for each servo. Check Trig on 8 and Echo on 9 against the sensor labels.',
+          '<b>Wiring check for everyone</b><br>Check brown on G and orange on S for each servo. Check Trig on 8 and Echo on 9 against the sensor labels.',
           'The buzzer’s + leg goes through the resistor to 10. No bare leads should touch the board.'
         ],
         more: ['Which batteries', `<ul>
 <li><b>Our note:</b> use alkaline cells (4 × 1.5 V = 6 V). The Nano lists 6 V as the lowest allowed voltage on Vin and recommends at least 7 V,[5] so rechargeable NiMH cells (about 4.8 V) are too weak, and Otto may misbehave as the cells run down.</li>
 <li><b>Our note:</b> take the cells out before you plug in USB, and when you put Otto away. There is no switch in the plan.</li>
 </ul>`],
-        check: ['If fitted, the holder is empty, with red on Vin and black on Gnd.', 'The connections match the <a href="#wiring">table in step 12</a>.']
+        check: ['If fitted, the holder is empty, with red on Vin and black on Gnd.', 'The connections match the <a href="#wiring">wiring table</a>.']
       }
     },
     {
@@ -626,7 +626,7 @@ void loop() {}`,
       cs: {
         t: 'Zacvaknout hlavu a nahrát program',
         alt: 'Hlava se nasazuje shora na tělo, západky míří do štěrbin po stranách těla',
-        cap: 'Oči míří dopředu ve směru šipky na dně těla. Přední stěnu jste označili páskou v kroku 9.',
+        cap: 'Oči míří dopředu ve směru šipky uvnitř na dně těla. Přední stěnu jste označili páskou při <a href="#labels">značení kabelů</a>.',
         need: [['', 'počítač s Arduino IDE'], ['', 'USB kabel']],
         do: [
           'S odpojeným USB a bez baterií uložte kabely mimo štěrbiny pro západky.',
@@ -637,6 +637,7 @@ void loop() {}`,
         ],
         code: '#define Buzzer 10',
         more: ['Proč měnit pin bzučáku', '<p>Manuál zapojuje bzučák na pin 10, příklady v knihovně ho ale čekají na pinu 13. Řádek změňte v každém příkladu, který otevřete. Popisujeme knihovnu ve verzi 13.0.0.</p>'],
+        more2: ['Jak znovu sundat hlavu', '<p><b>Naše poznámka.</b> Odpojte USB. Zvenčí zatlačte obě západky dovnitř skrz štěrbiny v bocích těla. Opatrně zvedněte hlavu, abyste nezatáhli za kabely.</p><p>Po kontrole uložte kabely mimo západky a hlavu znovu zacvakněte. Pokud už jste nahráli program pro chůzi, před připojením USB uvolněte Ottovi cestu na podlaze.</p>', 'open-head'],
         fix: [
           ['Hlava nejde zacvaknout.', 'Netlačte silou. Zkontrolujte směr očí a uvolněte kabely pod západkami.'],
           ['Nahrání se nepovede nebo chybí port.', 'Řešení je v kroku <a href="#nano">Připravit Nano a počítač</a>.']
@@ -645,7 +646,7 @@ void loop() {}`,
       en: {
         t: 'Fit the head and upload the code',
         alt: 'The head goes onto the body from above, with the clips aligned with the slots in the sides',
-        cap: 'The eyes face the way the arrow inside the body points. You marked the front with tape in step 9.',
+        cap: 'The eyes face the way the arrow inside the body points. You marked the front with tape when <a href="#labels">labelling the cables</a>.',
         need: [['', 'computer with the Arduino IDE'], ['', 'USB cable']],
         do: [
           'With USB unplugged and the batteries out, tuck the wires clear of the slots for the clips.',
@@ -656,6 +657,7 @@ void loop() {}`,
         ],
         code: '#define Buzzer 10',
         more: ['Why change the buzzer pin', '<p>The manual puts the buzzer on pin 10, but the library’s examples expect it on pin 13. Change the line in every example you open. We describe version 13.0.0 of the library.</p>'],
+        more2: ['How to take the head off again', '<p><b>Our note.</b> Unplug USB. From outside, press both clips in through the slots in the sides of the body. Lift the head gently without pulling on the wires.</p><p>After checking the wiring, tuck the wires clear of the clips and snap the head back on. If you have uploaded the walking sketch, clear a path on the floor before reconnecting USB.</p>', 'open-head'],
         fix: [
           ['The head won’t click into place.', 'Don’t force it. Check which way the eyes face and free any wires caught under the clips.'],
           ['The upload fails or there is no port.', 'See the fixes in the step <a href="#nano">Set up the Nano and the computer</a>.']
@@ -682,7 +684,7 @@ void loop() {}`,
 <p>Nastavení se po každém písmenu uloží do paměti Nana a používají ho i ostatní příklady.[3]</p>`],
         fix: [
           ['Kloub se po jednom písmenu dál otáčí nebo Otto po <code>f</code> nepřestává chodit.', 'Nastavte Nový řádek (NL) a pošlete <code>h</code>. Pokud Otto stojí křivě, posílejte po jednom druhé písmeno z dvojice, dokud se nesrovná.'],
-          ['Pohne se jiná noha, než má.', 'Prohozené kabely serv. Porovnejte je s <a href="#wiring">tabulkou zapojení</a>.']
+          ['Pohne se jiná noha, než má.', 'Odpojte USB, <a href="#open-head">sundejte hlavu</a> a porovnejte čísla na kabelech serv s <a href="#wiring">tabulkou zapojení</a>.']
         ]
       },
       en: {
@@ -701,7 +703,7 @@ void loop() {}`,
 <p>The setting is saved in the Nano’s memory after every letter, and the other examples use it too.[3]</p>`],
         fix: [
           ['A joint keeps moving after one letter or Otto keeps walking after <code>f</code>.', 'Select New Line and send <code>h</code>. If Otto stands crooked, send the other letter of the pair one at a time until Otto stands straight.'],
-          ['The wrong leg moves.', 'The servo cables are swapped. Compare them with the <a href="#wiring">wiring table</a>.']
+          ['The wrong leg moves.', 'Unplug USB, <a href="#open-head">take the head off</a> and check the servo cable numbers against the <a href="#wiring">wiring table</a>.']
         ]
       }
     },
@@ -717,13 +719,13 @@ void loop() {}`,
           'Otevřete příklad <b>Otto_avoid</b>.',
           'Na řádku <code>#define Buzzer</code> opět změňte 13 na 10.',
           '<b>Po nahrání se Otto sám rozejde.</b> Uvolněte mu na podlaze cestu a nechte USB kabel volný. Pak program nahrajte.',
-          'Dejte Ottovi ruku před oči. Když ji přiblížíte na méně než 15 cm, má překvapeně pípnout, couvnout a otočit se.',
+          'Dejte Ottovi ruku před oči. Když je ruka asi 15 cm od očí nebo blíž, měl by Otto překvapeně pípnout, couvnout a otočit se.',
           'Zastavíte ho odpojením USB.'
         ],
         more: ['Další pohyby', '<p>Zkuste <b>Otto_allmoves</b>, který projde všechny pohyby a zvuky, nebo změňte čísla v <code>Otto.walk(1,1000,1)</code>: počet kroků, doba kroku v milisekundách, směr.</p>'],
         fix: [
           ['Otto nevydává zvuk.', 'Ověřte, že jste pin bzučáku změnili na 10. Když místo melodie slyšíte jeden tón nebo bzučení, máte aktivní bzučák.'],
-          ['Otto pořád couvá, i když před ním nic není.', 'Prohozené Trig a Echo nebo uvolněný kabel senzoru. Bez ozvěny příklad naměří nulu a bere ji jako překážku.'],
+          ['Otto pořád couvá, i když před ním nic není.', 'Odpojte USB a <a href="#open-head">sundejte hlavu</a>. Ověřte, že jste nezaměnili Trig a Echo a že všechny kabely senzoru drží. Bez ozvěny příklad naměří nulu a bere ji jako překážku.'],
           ['Otto se při chůzi restartuje.', 'Napájení může být slabé. Nechte baterie venku a zkuste jiný USB port.']
         ]
       },
@@ -741,7 +743,7 @@ void loop() {}`,
         more: ['More moves', '<p>Try <b>Otto_allmoves</b>, which goes through all the moves and sounds, or change the numbers in <code>Otto.walk(1,1000,1)</code>: steps, time of one step in milliseconds, direction.</p>'],
         fix: [
           ['Otto makes no sound.', 'Check that you changed the buzzer pin to 10. If you hear one tone or a buzz instead of a melody, you have an active buzzer.'],
-          ['Otto keeps backing away from nothing.', 'Trig and Echo are swapped or a sensor wire is loose. Without an echo the example reads zero and takes it for an obstacle.'],
+          ['Otto keeps backing away from nothing.', 'Unplug USB and <a href="#open-head">take the head off</a>. Check whether you swapped the Trig and Echo wires or a sensor wire has come loose. Without an echo the example reads zero and takes it for an obstacle.'],
           ['Otto restarts while walking.', 'The supply may be too weak. Leave the batteries out and try another USB port.']
         ]
       }
@@ -781,13 +783,13 @@ void loop() {}`,
       ['Po připojení něčeho zhasne kontrolka na Nanu.', 'Hned odpojte USB a hledejte zkrat, nejčastěji obráceně nasazený konektor.'],
       ['Neobjeví se žádný port.', 'Zkuste jiný USB kabel. Další řešení je v kroku <a href="#nano">Připravit Nano a počítač</a>.'],
       ['Otto stojí křivě.', 'O pár stupňů ho srovnáte v kroku <a href="#trim">Doladit serva</a>. Když to nestačí, servo nebylo <a href="#centre">vystředěné</a>.'],
-      ['Něco nereaguje.', 'Porovnejte kabely s <a href="#wiring">tabulkou zapojení</a>.']
+      ['Něco nereaguje.', 'Odpojte USB. Pokud je hlava nasazená, <a href="#open-head">sundejte ji</a>. Porovnejte kabely s <a href="#wiring">tabulkou zapojení</a>.']
     ],
     en: [
       ['The Nano’s light goes out when you connect something.', 'Unplug USB at once and look for a short circuit, most often a connector pushed on the wrong way round.'],
       ['No port appears.', 'Try another USB cable. More fixes are in the step <a href="#nano">Set up the Nano and the computer</a>.'],
       ['Otto stands crooked.', 'A few degrees can be fixed in the step <a href="#trim">Trim the servos</a>. If that isn’t enough, the servo wasn’t <a href="#centre">centred</a>.'],
-      ['Something doesn’t respond.', 'Compare the wires with the <a href="#wiring">wiring table</a>.']
+      ['Something doesn’t respond.', 'Unplug USB. If the head is on, <a href="#open-head">take it off</a>. Compare the wires with the <a href="#wiring">wiring table</a>.']
     ]
   },
   about: {

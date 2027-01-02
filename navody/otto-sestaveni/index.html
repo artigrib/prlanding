@@ -149,7 +149,7 @@ void setup() {
   s.write(90);
 }
 void loop() {}</code></pre>
-<p class="gs-warn">Hřídelí neotáčejte, dokud k ní nepřišroubujete díl.</p>
+<p class="gs-warn">Hřídelí neotáčejte, dokud na ni nenasadíte díl.</p>
 <div class="gs-xs">
 <details class="gs-x"><summary>Proč serva středit</summary><div class="prose"><p>Každý kloub se musí ze střední polohy otočit o 90° na obě strany. Manuál to chce ověřit u každého kloubu.<sup><a href="#sources">1</a></sup> Když to vynecháte, bude Otto stát křivě a nohu budete rozebírat. <b>Naše poznámka:</b> nejjistější je nechat serva vystředit Arduinem ještě před montáží.</p></div></details>
 <details class="gs-x"><summary>Když to nejde</summary><div class="prose"><ul><li class="fix"><b>Servo bzučí nebo se zahřívá.</b> Něco ho blokuje. Odpojte ho a hledejte skřípnutý kabel nebo příliš těsný výtisk.</li></ul></div></details>
@@ -191,7 +191,7 @@ void loop() {}</code></pre>
 </div>
 </article>
 <article class="gs-step" id="legs" aria-labelledby="legs-h">
-<figure class="gs-fig"><picture><source type="image/webp" srcset="../../img/assembly/otto/07-legs-600.webp 600w, ../../img/assembly/otto/07-legs-1200.webp 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)"><img src="../../img/assembly/otto/07-legs-1200.jpg" srcset="../../img/assembly/otto/07-legs-600.jpg 600w, ../../img/assembly/otto/07-legs-1200.jpg 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)" alt="Nohy se nasadí na hřídele v otočeném těle a připevní krátkými šroubky. Šipky ukazují rozsah zkoušky po přišroubování, 90 stupňů na každou stranu." width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption><ol class="gs-key"><li>nasadit</li><li>přišroubovat a vyzkoušet</li></ol></figcaption></figure>
+<figure class="gs-fig"><picture><source type="image/webp" srcset="../../img/assembly/otto/07-legs-600.webp 600w, ../../img/assembly/otto/07-legs-1200.webp 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)"><img src="../../img/assembly/otto/07-legs-1200.jpg" srcset="../../img/assembly/otto/07-legs-600.jpg 600w, ../../img/assembly/otto/07-legs-1200.jpg 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)" alt="Šipky u nasazených nohou ukazují otočení o 90 stupňů na každou stranu. Na druhém obrázku se nohy připevní krátkými šroubky." width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption><ol class="gs-key"><li>nasadit a vyzkoušet</li><li>přišroubovat</li></ol></figcaption></figure>
 <div class="gs-txt">
 <p class="gs-n">Krok 7 z 19</p>
 <h3 id="legs-h" tabindex="-1">Nasadit nohy</h3>
@@ -199,11 +199,11 @@ void loop() {}</code></pre>
 <ul class="gs-do">
 <li>Otočte tělo dnem vzhůru.</li>
 <li>Nasaďte nohy na hřídele, rovnoběžně s boky těla.</li>
-<li>Vnitřkem nohy zašroubujte do každé hřídele krátký šroubek.</li>
-<li>Serva nechte odpojená. Každou nohu pomalu otočte o 90° na obě strany a zpět do středu. Při odporu přestaňte, nic nepřetlačujte.</li>
+<li>Serva nechte odpojená. Každou nohu pomalu otočte o 90° na každou stranu a vraťte ji do středu. Při odporu přestaňte, nic nepřetlačujte.</li>
+<li>Až obě nohy projdou zkouškou, zašroubujte zevnitř každé nohy do hřídele krátký šroubek.</li>
 </ul>
 <div class="gs-xs">
-<details class="gs-x"><summary>Když to nejde</summary><div class="prose"><ul><li class="fix"><b>Noha se na jednu stranu otočí méně.</b> Zkontrolujte, jestli jí něco nepřekáží. Pokud ne, vyšroubujte krátký šroubek, sundejte nohu, <a href="#centre">vystřeďte servo</a> a nasaďte nohu znovu.</li><li class="fix"><b>Noha je o pár stupňů vedle.</b> To je normální, hřídel má zuby. Vyberte nejbližší zub a zbytek dolaďte v kroku <a href="#trim">Doladit serva</a>.</li></ul></div></details>
+<details class="gs-x"><summary>Když to nejde</summary><div class="prose"><ul><li class="fix"><b>Noha se na jednu stranu otočí méně.</b> Zkontrolujte, jestli jí něco nepřekáží. Pokud ne, sundejte nohu, <a href="#centre">vystřeďte servo</a> a nasaďte nohu znovu.</li><li class="fix"><b>Noha je o pár stupňů vedle.</b> To je normální, hřídel má zuby. Vyberte nejbližší zub a zbytek dolaďte v kroku <a href="#trim">Doladit serva</a>.</li></ul></div></details>
 </div>
 </div>
 </article>
@@ -231,10 +231,10 @@ void loop() {}</code></pre>
 <h3 id="labels-h" tabindex="-1">Označit čtyři kabely</h3>
 <ul class="gs-need" aria-label="Potřebujete"><li>izolační páska a fix</li></ul>
 <ul class="gs-do">
-<li>Postavte Otta před sebe. Šipka na dně těla ukazuje dopředu. Označte přední stěnu páskou, aby ji šlo poznat i po vložení držáku baterií.</li>
-<li>Natočte šipku k sobě, jako by se na vás Otto díval. Jeho levá strana je teď po vaší pravici.</li>
-<li>Kabely serv nohou označte 2 (levá) a 3 (pravá).</li>
-<li>Kabely serv chodidel označte 4 (levé) a 5 (pravé).</li>
+<li>Postavte Otta před sebe. Šipka uvnitř na dně těla ukazuje dopředu. Označte přední stěnu páskou, aby ji šlo poznat i po vložení držáku baterií.</li>
+<li>Natočte šipku k sobě, jako by se na vás Otto díval.</li>
+<li>Kabel serva nohy po vaší pravici označte číslem <b>2</b>, po vaší levici číslem <b>3</b>.</li>
+<li>Kabel serva chodidla po vaší pravici označte číslem <b>4</b>, po vaší levici číslem <b>5</b>.</li>
 <li>Stojí Otto rovně na obou chodidlech?</li>
 </ul>
 <div class="gs-xs">
@@ -316,7 +316,7 @@ void loop() {}</code></pre>
 <h3 id="wire-sensor-h" tabindex="-1">Zapojit oči</h3>
 <ul class="gs-need" aria-label="Potřebujete"><li><b>4×</b> propojovací kabel</li></ul>
 <ul class="gs-do">
-<li><b>Řiďte se popisky na svém senzoru</b> nebo poznámkou z kroku 10. Trig a Echo mohou být na kresbě prohozené.</li>
+<li><b>Řiďte se popisky na svém senzoru</b> nebo pořadím pinů, které jste si zapsali při <a href="#eyes">vkládání očí</a>. Trig a Echo mohou být na kresbě prohozené.</li>
 <li>Trig zapojte na S konektoru <b>8</b>.</li>
 <li>Echo zapojte na S konektoru <b>9</b>.</li>
 <li>Vcc zapojte na kterékoli volné V.</li>
@@ -349,12 +349,12 @@ void loop() {}</code></pre>
 <div class="gs-txt">
 <p class="gs-n">Krok 15 z 19</p>
 <h3 id="battery-h" tabindex="-1">Volitelný držák baterií a kontrola zapojení</h3>
-<ul class="gs-need" aria-label="Potřebujete"><li>jen pro baterie — držák 4× AA (2×2), páječka a pájka</li></ul>
+<ul class="gs-need" aria-label="Potřebujete"><li>držák 4× AA (2×2), páječka a pájka (jen pro napájení z baterií)</li></ul>
 <ul class="gs-do">
 <li>Odpojte USB. Pokud chcete používat jen USB, přejděte rovnou ke <b>kontrole pro všechny</b>.</li>
 <li><b>Pájejte s dospělým.</b> Záměna vodičů může zničit desku.</li>
 <li>Vložte prázdný držák do těla. Na shieldu připájejte červený vodič na <b>Vin</b> a černý na <b>Gnd</b>.<sup><a href="#sources">1</a></sup></li>
-<li><b>Kontrola pro všechny</b> — U serv patří hnědý vodič na G a oranžový na S. Podle popisků senzoru ověřte Trig na 8 a Echo na 9.</li>
+<li><b>Kontrola pro všechny</b><br>U serv patří hnědý vodič na G a oranžový na S. Podle popisků senzoru ověřte Trig na 8 a Echo na 9.</li>
 <li>Vývod + bzučáku vede přes rezistor na 10. Žádný holý vývod se nesmí dotýkat desky.</li>
 </ul>
 <div class="gs-xs">
@@ -362,7 +362,7 @@ void loop() {}</code></pre>
 <li><b>Naše poznámka:</b> použijte alkalické články (4 × 1,5 V = 6 V). Nano uvádí na Vin 6 V jako nejnižší povolené napětí a doporučuje aspoň 7 V,<sup><a href="#sources">5</a></sup> takže nabíjecí články NiMH (asi 4,8 V) jsou slabé a s vybitými články může Otto zlobit.</li>
 <li><b>Naše poznámka:</b> než připojíte USB nebo Otta uklidíte, vyndejte články. Vypínač v plánu není.</li>
 </ul></div></details>
-<details class="gs-x"><summary>Kontrola etapy: Hlava a zapojení</summary><div class="prose"><ul class="chk"><li>Je-li v těle držák baterií, je prázdný. Červený vodič vede na Vin a černý na Gnd.</li><li>Zapojení souhlasí s <a href="#wiring">tabulkou v kroku 12</a>.</li></ul></div></details>
+<details class="gs-x"><summary>Kontrola etapy: Hlava a zapojení</summary><div class="prose"><ul class="chk"><li>Je-li v těle držák baterií, je prázdný. Červený vodič vede na Vin a černý na Gnd.</li><li>Zapojení souhlasí s <a href="#wiring">tabulkou zapojení</a>.</li></ul></div></details>
 </div>
 </div>
 </article>
@@ -372,7 +372,7 @@ void loop() {}</code></pre>
 <h2>První kroky</h2>
 <p class="stage-meta"><span>Čas <b>0,5–1 h (odhad)</b></span><span>Obtížnost <b>snadné</b></span></p></header>
 <article class="gs-step" id="buzzer-pin" aria-labelledby="buzzer-pin-h">
-<figure class="gs-fig"><picture><source type="image/webp" srcset="../../img/assembly/otto/19-close-600.webp 600w, ../../img/assembly/otto/19-close-1200.webp 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)"><img src="../../img/assembly/otto/19-close-1200.jpg" srcset="../../img/assembly/otto/19-close-600.jpg 600w, ../../img/assembly/otto/19-close-1200.jpg 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)" alt="Hlava se nasazuje shora na tělo, západky míří do štěrbin po stranách těla" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption><p>Oči míří dopředu ve směru šipky na dně těla. Přední stěnu jste označili páskou v kroku 9.</p></figcaption></figure>
+<figure class="gs-fig"><picture><source type="image/webp" srcset="../../img/assembly/otto/19-close-600.webp 600w, ../../img/assembly/otto/19-close-1200.webp 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)"><img src="../../img/assembly/otto/19-close-1200.jpg" srcset="../../img/assembly/otto/19-close-600.jpg 600w, ../../img/assembly/otto/19-close-1200.jpg 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)" alt="Hlava se nasazuje shora na tělo, západky míří do štěrbin po stranách těla" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption><p>Oči míří dopředu ve směru šipky uvnitř na dně těla. Přední stěnu jste označili páskou při <a href="#labels">značení kabelů</a>.</p></figcaption></figure>
 <div class="gs-txt"><span id="pin-10"></span>
 <p class="gs-n">Krok 16 z 19</p>
 <h3 id="buzzer-pin-h" tabindex="-1">Zacvaknout hlavu a nahrát program</h3>
@@ -387,6 +387,7 @@ void loop() {}</code></pre>
 <pre class="gs-code" tabindex="0"><code>#define Buzzer 10</code></pre>
 <div class="gs-xs">
 <details class="gs-x"><summary>Proč měnit pin bzučáku</summary><div class="prose"><p>Manuál zapojuje bzučák na pin 10, příklady v knihovně ho ale čekají na pinu 13. Řádek změňte v každém příkladu, který otevřete. Popisujeme knihovnu ve verzi 13.0.0.</p></div></details>
+<details class="gs-x" id="open-head"><summary>Jak znovu sundat hlavu</summary><div class="prose"><p><b>Naše poznámka.</b> Odpojte USB. Zvenčí zatlačte obě západky dovnitř skrz štěrbiny v bocích těla. Opatrně zvedněte hlavu, abyste nezatáhli za kabely.</p><p>Po kontrole uložte kabely mimo západky a hlavu znovu zacvakněte. Pokud už jste nahráli program pro chůzi, před připojením USB uvolněte Ottovi cestu na podlaze.</p></div></details>
 <details class="gs-x"><summary>Když to nejde</summary><div class="prose"><ul><li class="fix"><b>Hlava nejde zacvaknout.</b> Netlačte silou. Zkontrolujte směr očí a uvolněte kabely pod západkami.</li><li class="fix"><b>Nahrání se nepovede nebo chybí port.</b> Řešení je v kroku <a href="#nano">Připravit Nano a počítač</a>.</li></ul></div></details>
 </div>
 </div>
@@ -413,7 +414,7 @@ void loop() {}</code></pre>
 <tr><th scope="row">Pravé chodidlo</th><td><code>j</code></td><td><code>n</code></td></tr>
 </tbody></table></div>
 <p>Nastavení se po každém písmenu uloží do paměti Nana a používají ho i ostatní příklady.<sup><a href="#sources">3</a></sup></p></div></details>
-<details class="gs-x"><summary>Když to nejde</summary><div class="prose"><ul><li class="fix"><b>Kloub se po jednom písmenu dál otáčí nebo Otto po <code>f</code> nepřestává chodit.</b> Nastavte Nový řádek (NL) a pošlete <code>h</code>. Pokud Otto stojí křivě, posílejte po jednom druhé písmeno z dvojice, dokud se nesrovná.</li><li class="fix"><b>Pohne se jiná noha, než má.</b> Prohozené kabely serv. Porovnejte je s <a href="#wiring">tabulkou zapojení</a>.</li></ul></div></details>
+<details class="gs-x"><summary>Když to nejde</summary><div class="prose"><ul><li class="fix"><b>Kloub se po jednom písmenu dál otáčí nebo Otto po <code>f</code> nepřestává chodit.</b> Nastavte Nový řádek (NL) a pošlete <code>h</code>. Pokud Otto stojí křivě, posílejte po jednom druhé písmeno z dvojice, dokud se nesrovná.</li><li class="fix"><b>Pohne se jiná noha, než má.</b> Odpojte USB, <a href="#open-head">sundejte hlavu</a> a porovnejte čísla na kabelech serv s <a href="#wiring">tabulkou zapojení</a>.</li></ul></div></details>
 </div>
 </div>
 </article>
@@ -426,12 +427,12 @@ void loop() {}</code></pre>
 <li>Otevřete příklad <b>Otto_avoid</b>.</li>
 <li>Na řádku <code>#define Buzzer</code> opět změňte 13 na 10.</li>
 <li><b>Po nahrání se Otto sám rozejde.</b> Uvolněte mu na podlaze cestu a nechte USB kabel volný. Pak program nahrajte.</li>
-<li>Dejte Ottovi ruku před oči. Když ji přiblížíte na méně než 15 cm, má překvapeně pípnout, couvnout a otočit se.</li>
+<li>Dejte Ottovi ruku před oči. Když je ruka asi 15 cm od očí nebo blíž, měl by Otto překvapeně pípnout, couvnout a otočit se.</li>
 <li>Zastavíte ho odpojením USB.</li>
 </ul>
 <div class="gs-xs">
 <details class="gs-x"><summary>Další pohyby</summary><div class="prose"><p>Zkuste <b>Otto_allmoves</b>, který projde všechny pohyby a zvuky, nebo změňte čísla v <code>Otto.walk(1,1000,1)</code>: počet kroků, doba kroku v milisekundách, směr.</p></div></details>
-<details class="gs-x"><summary>Když to nejde</summary><div class="prose"><ul><li class="fix"><b>Otto nevydává zvuk.</b> Ověřte, že jste pin bzučáku změnili na 10. Když místo melodie slyšíte jeden tón nebo bzučení, máte aktivní bzučák.</li><li class="fix"><b>Otto pořád couvá, i když před ním nic není.</b> Prohozené Trig a Echo nebo uvolněný kabel senzoru. Bez ozvěny příklad naměří nulu a bere ji jako překážku.</li><li class="fix"><b>Otto se při chůzi restartuje.</b> Napájení může být slabé. Nechte baterie venku a zkuste jiný USB port.</li></ul></div></details>
+<details class="gs-x"><summary>Když to nejde</summary><div class="prose"><ul><li class="fix"><b>Otto nevydává zvuk.</b> Ověřte, že jste pin bzučáku změnili na 10. Když místo melodie slyšíte jeden tón nebo bzučení, máte aktivní bzučák.</li><li class="fix"><b>Otto pořád couvá, i když před ním nic není.</b> Odpojte USB a <a href="#open-head">sundejte hlavu</a>. Ověřte, že jste nezaměnili Trig a Echo a že všechny kabely senzoru drží. Bez ozvěny příklad naměří nulu a bere ji jako překážku.</li><li class="fix"><b>Otto se při chůzi restartuje.</b> Napájení může být slabé. Nechte baterie venku a zkuste jiný USB port.</li></ul></div></details>
 </div>
 </div>
 </article>
@@ -472,7 +473,7 @@ void loop() {}</code></pre>
 <span class="soft-note">E-mail použijeme jen k odpovědi. <a href="../../soukromi/">Jak s ním nakládáme</a></span>
 <span class="soft-msg" role="status" aria-live="polite"></span></form></div></details>
 <p class="gs-note"><b>Tohle je koncept.</b> Podle návodu zatím nikdo robota nepostavil. Vychází z <a href="https://github.com/makezonefablab/OttoDIY/blob/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_InstructionsManual_V04_arduino.pdf">manuálu autorů</a>. Kresby: manuál <a href="https://www.ottodiy.com">Otto DIY</a>, CC BY-SA 4.0, upravené.</p>
-<details class="gs-x" id="troubleshooting"><summary>Další časté problémy</summary><div class="prose"><ul><li class="fix"><b>Po připojení něčeho zhasne kontrolka na Nanu.</b> Hned odpojte USB a hledejte zkrat, nejčastěji obráceně nasazený konektor.</li><li class="fix"><b>Neobjeví se žádný port.</b> Zkuste jiný USB kabel. Další řešení je v kroku <a href="#nano">Připravit Nano a počítač</a>.</li><li class="fix"><b>Otto stojí křivě.</b> O pár stupňů ho srovnáte v kroku <a href="#trim">Doladit serva</a>. Když to nestačí, servo nebylo <a href="#centre">vystředěné</a>.</li><li class="fix"><b>Něco nereaguje.</b> Porovnejte kabely s <a href="#wiring">tabulkou zapojení</a>.</li></ul></div></details>
+<details class="gs-x" id="troubleshooting"><summary>Další časté problémy</summary><div class="prose"><ul><li class="fix"><b>Po připojení něčeho zhasne kontrolka na Nanu.</b> Hned odpojte USB a hledejte zkrat, nejčastěji obráceně nasazený konektor.</li><li class="fix"><b>Neobjeví se žádný port.</b> Zkuste jiný USB kabel. Další řešení je v kroku <a href="#nano">Připravit Nano a počítač</a>.</li><li class="fix"><b>Otto stojí křivě.</b> O pár stupňů ho srovnáte v kroku <a href="#trim">Doladit serva</a>. Když to nestačí, servo nebylo <a href="#centre">vystředěné</a>.</li><li class="fix"><b>Něco nereaguje.</b> Odpojte USB. Pokud je hlava nasazená, <a href="#open-head">sundejte ji</a>. Porovnejte kabely s <a href="#wiring">tabulkou zapojení</a>.</li></ul></div></details>
 <details class="gs-x" id="about"><summary>O tomto návodu</summary><div class="prose"><span id="prehled"></span><p>Otto je malý chodící robot se čtyřmi servy a Arduinem Nano. Chodí, tancuje, píská a vyhýbá se překážkám. <a href="../../sim/robot/?id=otto">Vyzkoušejte ho v simulaci</a>.</p>
 <p><b>Pro koho je.</b> Pro školy, kroužky a začátečníky od 14 let. U pájení má být dospělý. Pájet musíte, jen když chcete napájení z baterií; přes USB robot funguje i bez páječky.</p>
 <p><b>Odkud návod je.</b> Sestavili jsme ho z manuálu autorů, jejich knihovny a dílů v našem plánu nákupu. Rady, které nejsou od autorů, jsou označené <b>naše poznámka</b>. Kde se návod liší od pokynů projektu <a href="https://www.ottodiy.com">Otto DIY</a>, platí pokyny autorů.</p>
