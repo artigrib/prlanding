@@ -155,37 +155,110 @@ test('plan/<id>/data.json is the build\'s up-to-date resolution of every map', (
   }
 });
 
-// Variant hints (#219): "pick" on a source says which variant to choose at that shop. The plan row shows it under the
-// part's name, so it has to reach the row wherever that source is the selected one.
+// What a buyer can do with a plan: choose a configuration, a module and a print mode, then switch a row to another
+// source. Stock decides which sources can be selected, and stock changes without us (the price tracker writes it),
+// so every walk is done twice: on the data as it is and with every shop back in stock.
 const everyPlan = (d) => {
   const options = Object.entries(d.options || {}).reduce((acc, [k, o]) => acc.flatMap((a) => Object.keys(o.values).map((v) => ({ ...a, [k]: v }))), [{}]);
   return Object.keys(d.configs).flatMap((config) => options.flatMap((o) => ['self', 'service'].map((print) => ({ config, ...o, print }))));
 };
+const restocked = (d) => {
+  const c = clone(d);
+  for (const x of c.components) for (const s of x.sources) { s.stock = 'In stock'; if (s.flag === 'out_of_stock') delete s.flag; }
+  return c;
+};
+function walkPlans(root, visit) {
+  for (const id of robotIds(root)) for (const d of [loadRobot(id, root)].flatMap((x) => [x, restocked(x)])) {
+    const rows = (opts) => {
+      let plan;
+      try { plan = buildPlan(d, opts); } catch (e) { throw new Error(`${id} ${JSON.stringify(opts)}: ${e.message}`, { cause: e }); }
+      visit(id, d, opts, plan);
+      return plan.groups.flatMap((g) => g.lines);
+    };
+    for (const opts of everyPlan(d)) for (const l of rows(opts)) for (const a of l.alternatives || []) if (a.selectable) rows({ ...opts, sources: { [l.component]: a.id } });
+  }
+}
+
+test('every plan gives a total in every state a buyer can reach, also on the day a sold-out shop is back in stock', () => {
+  let states = 0;
+  walkPlans(ROOT, (id, d, opts, plan) => {
+    states++;
+    assert.ok(plan.totals.landed_eur.every((x) => Number.isFinite(x) && x > 0), `${id} ${JSON.stringify(opts)}: ${plan.totals.landed_eur}`);
+  });
+  assert.ok(states > 300, `states walked: ${states}`);
+});
+
+test('the check refuses an offer a buyer could select but the plan could not convert to euros', () => {
+  const s = scratch();
+  try {
+    // #229: SO-101, Duck, Sesame and LeKiwi share a servo with an offer in RON, and LeKiwi's map had no rate for it.
+    // Switching the row to that offer threw "no FX rate for RON" and left the plan page without its list on every later visit.
+    const m = clone(loadMap('lekiwi', ROOT));
+    assert.ok(m.meta.fx_ron_per_eur > 0, 'LeKiwi has a RON rate');
+    delete m.meta.fx_ron_per_eur;
+    s.write('data/components/lekiwi.json', m);
+    assert.deepEqual(checkComponents(s.dir), ['data/components/lekiwi.json: lekiwi.servo.c001 / sigmanortec: priced in RON, and meta has no rate for it (fx_ron_per_eur)']);
+    assert.throws(() => walkPlans(s.dir, () => {}), /lekiwi .*no FX rate for RON/);
+  } finally { s.done(); }
+});
+
+// Variant hints (#219): "pick" on a source says which variant to choose at that shop. The plan row shows it under the
+// part's name while that source is the row's selected one.
+/** Every row must carry the hint of its selected source, or none. Returns how many sources under `root` have a hint,
+ *  and which of them no row on the page can ever show. */
+function hintRows(root) {
+  const parts = loadLibrary(root).parts;
+  const unseen = new Set(Object.entries(parts).flatMap(([id, p]) => p.sources.filter((s) => s.pick).map((s) => `${id}/${s.id}`)));
+  const hints = unseen.size;
+  walkPlans(root, (id, d, opts, plan) => {
+    for (const g of plan.groups) for (const l of g.lines) {
+      const c = d.components.find((x) => x.id === l.component), s = c && c.sources.find((x) => x.id === l.source);
+      // the printed-parts row is filament or a print service: no shop page, no variant to choose
+      if (!s) { assert.match(l.component, /\.printed\b/, `${id} ${JSON.stringify(opts)}: ${l.component} has no source "${l.source}"`); continue; }
+      assert.deepEqual(l.pick, s.pick ?? null, `${id} ${JSON.stringify(opts)}: ${l.component}`);
+      // parts that come with other parts (supplier "none") are a group the page leaves out: no row, so no hint
+      if (s.pick && g.supplier !== 'none') unseen.delete(`${c.part}/${s.id}`);
+    }
+  });
+  return { hints, unseen: [...unseen] };
+}
 
 test('a variant hint reaches the row in every plan, configuration, module and print mode, and every hint has a row', () => {
-  const unseen = new Set(Object.entries(lib.parts).flatMap(([id, p]) => p.sources.filter((s) => s.pick).map((s) => `${id}/${s.id}`)));
-  assert.ok(unseen.size >= 16, `sources with a hint: ${unseen.size}`);
-  let rows = 0;
-  for (const id of robotIds(ROOT)) {
-    const d = loadRobot(id, ROOT);
-    const byId = Object.fromEntries(d.components.map((c) => [c.id, c]));
-    const rowsOf = (opts) => {
-      const lines = buildPlan(d, opts).groups.flatMap((g) => g.lines);
-      for (const l of lines) {
-        const c = byId[l.component], s = c && c.sources.find((x) => x.id === l.source);
-        // the printed-parts row is filament or a print service: no shop page, no variant to choose
-        if (!s) { assert.match(l.component, /\.printed\b/, `${id} ${JSON.stringify(opts)}: ${l.component} has no source "${l.source}"`); continue; }
-        assert.deepEqual(l.pick, s.pick ?? null, `${id} ${JSON.stringify(opts)}: ${l.component}`);
-        if (s.pick) { rows++; unseen.delete(`${c.part}/${s.id}`); }
-      }
-      return lines;
-    };
-    // the plan as it opens, then every source a buyer can switch a row to
-    for (const opts of everyPlan(d)) for (const l of rowsOf(opts)) for (const a of l.alternatives || []) if (a.selectable) rowsOf({ ...opts, sources: { [l.component]: a.id } });
-  }
-  assert.ok(rows >= 16, `rows with a hint: ${rows}`);
+  const r = hintRows(ROOT);
+  assert.ok(r.hints >= 16, `sources with a hint: ${r.hints}`);
   // alternatives are listed without their hint: a hint on a source that no row can select is never shown
-  assert.deepEqual([...unseen], [], 'sources with a hint that no plan row can select');
+  assert.deepEqual(r.unseen, [], 'sources with a hint that no row on the page can show');
+});
+
+test('a hint nobody can ever see is an error; a hint whose shop is sold out today is not', () => {
+  const s = scratch();
+  try {
+    const hint = { cs: 'Vyberte variantu A.', en: 'Choose variant A.' };
+    const write = (id, change) => { const p = clone(lib.parts[id]); change(p); s.write(`data/parts/${id}.json`, p); };
+    // 1. parts that come with other parts have no shop: the schema allows the hint, the page has no row for it
+    const [loose] = Object.entries(lib.parts).find(([, p]) => p.sources.some((x) => x.supplier === 'none')) || [];
+    assert.ok(loose, 'a part with a source without a shop');
+    write(loose, (p) => { p.sources.find((x) => x.supplier === 'none').pick = hint; });
+    assert.deepEqual(checkComponents(s.dir), []);
+    assert.deepEqual(hintRows(s.dir).unseen, [`${loose}/${lib.parts[loose].sources.find((x) => x.supplier === 'none').id}`]);
+    write(loose, () => {});
+    // 2. a second source of the Nano, made here from the first one so that live prices and stock cannot break the test.
+    //    A buyer can switch the row to it, so its hint has a row; also on a day that shop is sold out.
+    const nano = 'arduino-nano-r3-clone';
+    const second = (change) => write(nano, (p) => {
+      const x = { ...clone(p.sources.find((y) => y.pick)), id: 'second', label: 'Second shop', stock: 'In stock', recommend: true, pick: hint };
+      delete x.flag; change(x); p.sources.push(x);
+    });
+    second(() => {});
+    assert.deepEqual(checkComponents(s.dir), []);
+    assert.deepEqual(hintRows(s.dir), { hints: hintRows(ROOT).hints + 1, unseen: [] });
+    second((x) => { x.stock = 'Out of stock'; });
+    assert.deepEqual(hintRows(s.dir).unseen, []);
+    // 3. a source we do not recommend can never be selected: its hint would never show
+    second((x) => { x.recommend = false; });
+    assert.deepEqual(checkComponents(s.dir), []);
+    assert.deepEqual(hintRows(s.dir).unseen, [`${nano}/second`]);
+  } finally { s.done(); }
 });
 
 test('switching a row to another source switches the hint with it', () => {

@@ -79,6 +79,10 @@ export function checkData(data, schema) {
       if (s.flag && (!s.flag_reason || !s.flag_reason_cs)) errors.push(`${where}: flag "${s.flag}" needs flag_reason and flag_reason_cs`);
       if (s.flag === 'mislabeled' && s.recommend) errors.push(`${where}: a mislabeled source cannot be recommended`);
       if (s.price != null && !s.currency) errors.push(`${where}: price without currency`);
+      // a buyer can switch a row to any recommended, priced offer on the day it is in stock: the plan has to total it then
+      if (s.recommend && s.price != null && s.currency && s.kind !== 'reference') {
+        try { toEur(data, s.price, s.currency); } catch { errors.push(`${where}: priced in ${s.currency}, and meta has no rate for it (fx_${s.currency.toLowerCase()}_per_eur)`); }
+      }
       // a shop label must match its link: the source URL is on the supplier's own domain, and no other supplier is named
       const sup = data.suppliers[s.supplier];
       if (sup && host(s.url) !== host(sup.url)) errors.push(`${where}: URL ${host(s.url)} is not on the supplier's domain ${host(sup.url)}`);
