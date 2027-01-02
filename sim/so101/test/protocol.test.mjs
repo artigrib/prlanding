@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  checksum, packet, PacketReader, encodeSM, decodeSM, encodeReg, decodeReg, FeetechBus, INST, ERR,
+  checksum, packet, statusPacket, PacketReader, encodeSM, decodeSM, encodeReg, decodeReg, FeetechBus, INST, ERR,
   syncWritePacket, syncReadPacket, hex, BROADCAST_ID
 } from '../lib/feetech.js';
 import { VirtualArm, KinematicPlant, collide } from '../lib/sts3215-emu.js';
@@ -188,20 +188,68 @@ test('undervoltage on 12 V servos is reported and weakens the servo', async () =
   assert.ok(st.value & ERR.VOLTAGE);
 });
 
+// ---------- a bus that is late (#236) ----------
 // A loaded machine pauses this process now and then, and a busy tab pauses the wizard. When the pause falls between
-// sending a packet and reading its reply and lasts longer than the timeout (8 ms here), the reply is in the buffer
-// by the time the bus looks. Being late to read it is not a timeout. The clock below is late at every look.
+// sending a packet and reading its reply and lasts longer than the timeout (8 ms here), the reply has arrived by the
+// time the bus looks. Being late to read it is not a timeout: the bus looks once more, waits for nothing, and stops.
+const lateAtEveryLook = () => { let c = 0; return () => (c += 1000); };
+const clockAt = (...at) => () => at.shift();
+
 test('a reply that already arrived is read even when the bus gets to it after the deadline', async () => {
   const { t, arm } = await assembled();
-  let clock = 0;
-  const bus = new FeetechBus(t, { timeoutMs: 8, now: () => (clock += 1000) });
+  const bus = new FeetechBus(t, { timeoutMs: 8, now: lateAtEveryLook() });
   assert.equal((await bus.ping(3)).comm, 'ok');
   const pos = await bus.syncReadReg('Present_Position', S.IDS);
   assert.deepEqual([...pos.values()].map((r) => r.comm), S.IDS.map(() => 'ok'));
   await S.enableTorque(bus);                            // where a full unit run once failed: "Servo 5 nepotvrdilo…"
   assert.deepEqual([...(await bus.broadcastPing()).ids.keys()], S.IDS);
-  arm.setFault('cable', true);                          // a servo that does not answer is still a timeout
+  // a servo that does not answer is still a timeout, after one look that waits for nothing
+  arm.setFault('cable', true);
+  const waits = [], read = t.read.bind(t);
+  t.read = (ms) => { waits.push(ms); return read(ms); };
   assert.equal((await bus.ping(6)).comm, 'timeout');
+  assert.deepEqual(waits, [0]);
+});
+
+test('the look after the deadline is the last one, whatever the clock says then', async () => {
+  const scripted = (reads) => { const waits = []; return { waits, drain() {}, write: async () => {}, read: async (ms) => { waits.push(ms); return reads(ms, waits.length); } }; };
+  // a sync read of two servos may take 8 + 2 × 2 ms. The first read brings reply 1 and half of reply 2, then time
+  // is up: the last look gets the other half
+  const r1 = Uint8Array.from(statusPacket(1, 0, [7])), r2 = Uint8Array.from(statusPacket(2, 0, [9]));
+  let t = scripted((ms, n) => (n === 1 ? Uint8Array.from([...r1, ...r2.slice(0, 4)]) : n === 2 ? r2.slice(4) : new Uint8Array(0)));
+  let bus = new FeetechBus(t, { timeoutMs: 8, now: clockAt(0, 0, 20, 20) });
+  const m = await bus.syncRead(56, 1, [1, 2]);
+  assert.deepEqual([...m].map(([id, r]) => [id, r.comm, r.data && r.data[0]]), [[1, 'ok', 7], [2, 'ok', 9]]);
+  assert.deepEqual(t.waits, [12, 0]);
+  // the wall clock is set back 50 ms right after time was up. A servo that would answer a second, longer wait is
+  // not waited for: the time it had is over
+  t = scripted((ms) => (ms > 0 ? Uint8Array.from(statusPacket(1, 0)) : new Uint8Array(0)));
+  bus = new FeetechBus(t, { timeoutMs: 8, now: clockAt(0, 9, -50, 20) });
+  assert.equal((await bus.ping(1)).comm, 'timeout');
+  assert.deepEqual(t.waits, [0]);
+});
+
+test('replies that a serial port hands over in several chunks all reach a bus that is late', async () => {
+  // a port that answers inside its write: every reply is in the readable stream before write() returns, and the
+  // transport's read loop moves the chunks to its queue one by one
+  const port = (split) => {
+    let ctl; const rd = new PacketReader();
+    return { open: async () => {}, close: async () => {},
+      readable: new ReadableStream({ start(c) { ctl = c; } }),
+      writable: new WritableStream({ write(bytes) {
+        rd.push(bytes);
+        for (let p; (p = rd.next());) {
+          const ids = p.code === INST.SYNC_READ ? p.params.slice(2) : p.id === BROADCAST_ID ? S.IDS : [p.id];
+          for (const id of ids) for (const chunk of split(statusPacket(id, 0, p.code === INST.SYNC_READ ? [id, 0] : []))) ctl.enqueue(chunk);
+        }
+      } }) };
+  };
+  const lateBus = async (split) => { const t = new SerialTransport(); t.port = port(split); await t.open(); return new FeetechBus(t, { timeoutMs: 8, now: lateAtEveryLook() }); };
+  const perReply = (pkt) => [Uint8Array.from(pkt)], perByte = (pkt) => Array.from(pkt, (b) => Uint8Array.of(b));
+  const m = await (await lateBus(perReply)).syncRead(56, 2, S.IDS);
+  assert.deepEqual([...m.values()].map((r) => r.comm), S.IDS.map(() => 'ok'));
+  assert.deepEqual([...(await (await lateBus(perReply)).broadcastPing()).ids.keys()], S.IDS);
+  assert.equal((await (await lateBus(perByte)).ping(1)).comm, 'ok');
 });
 
 test('emergency stop turns torque off on every servo', async () => {

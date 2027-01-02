@@ -213,9 +213,10 @@ export class FeetechBus {
 
   /**
    * Read status packets until `count` of them arrived, or timeout. Returns the collected packets.
-   * The deadline bounds the waiting, not the reading: when time is up, whatever the transport has already
-   * buffered is still read once. A page or a process that was paused between sending and reading (a busy tab,
-   * a loaded machine) would otherwise report a timeout for a reply that arrived in time.
+   * The deadline bounds the waiting, not the reading: when time is up, whatever has already arrived is still
+   * read, once (`read(0)`). A page or a process that was paused between sending and reading (a busy tab, a
+   * loaded machine) would otherwise report a timeout for a reply that arrived in time. After that one read the
+   * clock is not asked again, so a clock that steps back cannot reopen the wait.
    */
   async _collect(count, timeoutMs, idFilter) {
     const out = [];
@@ -231,8 +232,9 @@ export class FeetechBus {
         out.push(p);
         if (out.length >= count) return out;
       }
+      if (late) return out;
       const left = deadline - this.now();
-      if (left <= 0) { if (late) return out; late = true; }
+      if (left <= 0) late = true;
       const chunk = await this.t.read(Math.max(0, left));
       if (chunk.length) this.reader.push(chunk);
     }
