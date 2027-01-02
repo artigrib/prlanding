@@ -93,7 +93,13 @@ for (const [L, label] of [['cs', 'Tištěné díly pro LeKiwi'], ['en', 'Printed
 
 // All 16 variant hints occur in these default plans. Check the source itself, independently of
 // the fields buildPlan passes to the row. Several SO-102 sizes share the same shop URL.
-for (const [id, count] of Object.entries({ otto: 3, lekiwi: 1, so102: 7, svrn: 2, exomy: 1, vert150: 2 })) {
+const HINTS = { otto: 3, lekiwi: 1, so102: 7, svrn: 2, exomy: 1, vert150: 2 };
+// A plan that gets its first hint has to join the table: without this line its rows would go unchecked.
+const hinted = fs.readdirSync('plan').filter((d) => fs.existsSync(`plan/${d}/data.json`)
+  && JSON.parse(fs.readFileSync(`plan/${d}/data.json`, 'utf8')).components.some((c) => c.sources.some((s) => s.pick)));
+const unlisted = hinted.filter((d) => !(d in HINTS));
+if (unlisted.length) { console.log(`FAIL plans with a variant hint that HINTS does not list: ${unlisted.join(', ')}`); failed++; }
+for (const [id, count] of Object.entries(HINTS)) {
   const { components } = JSON.parse(fs.readFileSync(`plan/${id}/data.json`, 'utf8'));
   const picks = components.flatMap(c => c.sources.filter(s => s.pick).map(s => [c.id, s]));
   for (const L of ['cs', 'en']) await check(`${id} ${L}: shop variants are visible before opening details`, L, async p => {

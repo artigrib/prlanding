@@ -19,7 +19,7 @@ const DOCS_URL = /^https:\/\/(github\.com|huggingface\.co)\/|\/wiki\//;
 /* ---------------- data checks ---------------- */
 
 /** Minimal JSON Schema (2020-12 subset) validator: type, required, properties, additionalProperties (schema or false),
- *  items, enum, const, pattern, minLength, minimum, maximum, minItems, maxItems, anyOf, $ref (#/$defs/…). */
+ *  items, enum, const, pattern, minLength, maxLength, minimum, maximum, minItems, maxItems, anyOf, $ref (#/$defs/…). */
 export function validateSchema(schema, data) {
   const errors = [];
   const root = schema;
@@ -38,6 +38,7 @@ export function validateSchema(schema, data) {
     if (typeof v === 'string') {
       if (s.pattern && !new RegExp(s.pattern).test(v)) errors.push(`${path}: ${JSON.stringify(v)} does not match ${s.pattern}`);
       if (s.minLength != null && v.length < s.minLength) errors.push(`${path}: too short`);
+      if (s.maxLength != null && [...v].length > s.maxLength) errors.push(`${path}: ${[...v].length} characters, at most ${s.maxLength}`);
     }
     if (typeof v === 'number') {
       if (s.minimum != null && v < s.minimum) errors.push(`${path}: ${v} < ${s.minimum}`);

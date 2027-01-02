@@ -128,13 +128,13 @@
       ]
      },
      "pick": {
-      "description": "Short instruction shown beside the part name when the buyer must choose a variant at this shop.",
+      "description": "Short instruction shown beside the part name when the buyer must choose a variant at this shop. One sentence: the row shows it on a 320 px screen and reads it out with the shop link.",
       "type": "object",
       "required": ["cs", "en"],
       "additionalProperties": false,
       "properties": {
-       "cs": { "type": "string", "pattern": "\\S" },
-       "en": { "type": "string", "pattern": "\\S" }
+       "cs": { "type": "string", "pattern": "\\S", "maxLength": 90 },
+       "en": { "type": "string", "pattern": "\\S", "maxLength": 90 }
       }
      },
      "reviews": {

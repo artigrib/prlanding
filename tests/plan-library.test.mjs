@@ -154,3 +154,77 @@ test('plan/<id>/data.json is the build\'s up-to-date resolution of every map', (
     assert.equal(fs.readFileSync(f, 'utf8'), resolvedJson(loadRobot(id, ROOT)), `${f} is stale: run node tools/build.mjs`);
   }
 });
+
+// Variant hints (#219): "pick" on a source says which variant to choose at that shop. The plan row shows it under the
+// part's name, so it has to reach the row wherever that source is the selected one.
+const everyPlan = (d) => {
+  const options = Object.entries(d.options || {}).reduce((acc, [k, o]) => acc.flatMap((a) => Object.keys(o.values).map((v) => ({ ...a, [k]: v }))), [{}]);
+  return Object.keys(d.configs).flatMap((config) => options.flatMap((o) => ['self', 'service'].map((print) => ({ config, ...o, print }))));
+};
+
+test('a variant hint reaches the row in every plan, configuration, module and print mode, and every hint has a row', () => {
+  const unseen = new Set(Object.entries(lib.parts).flatMap(([id, p]) => p.sources.filter((s) => s.pick).map((s) => `${id}/${s.id}`)));
+  assert.ok(unseen.size >= 16, `sources with a hint: ${unseen.size}`);
+  let rows = 0;
+  for (const id of robotIds(ROOT)) {
+    const d = loadRobot(id, ROOT);
+    const byId = Object.fromEntries(d.components.map((c) => [c.id, c]));
+    const rowsOf = (opts) => {
+      const lines = buildPlan(d, opts).groups.flatMap((g) => g.lines);
+      for (const l of lines) {
+        const c = byId[l.component], s = c && c.sources.find((x) => x.id === l.source);
+        // the printed-parts row is filament or a print service: no shop page, no variant to choose
+        if (!s) { assert.match(l.component, /\.printed\b/, `${id} ${JSON.stringify(opts)}: ${l.component} has no source "${l.source}"`); continue; }
+        assert.deepEqual(l.pick, s.pick ?? null, `${id} ${JSON.stringify(opts)}: ${l.component}`);
+        if (s.pick) { rows++; unseen.delete(`${c.part}/${s.id}`); }
+      }
+      return lines;
+    };
+    // the plan as it opens, then every source a buyer can switch a row to
+    for (const opts of everyPlan(d)) for (const l of rowsOf(opts)) for (const a of l.alternatives || []) if (a.selectable) rowsOf({ ...opts, sources: { [l.component]: a.id } });
+  }
+  assert.ok(rows >= 16, `rows with a hint: ${rows}`);
+  // alternatives are listed without their hint: a hint on a source that no row can select is never shown
+  assert.deepEqual([...unseen], [], 'sources with a hint that no plan row can select');
+});
+
+test('switching a row to another source switches the hint with it', () => {
+  // the second source is made here from the row's own one, so live prices and stock cannot break the test
+  const d = clone(loadRobot('otto', ROOT));
+  const c = d.components.find((x) => x.id === 'otto.nano'), first = c.sources.find((x) => x.pick);
+  assert.ok(first, 'the Nano source has a hint');
+  const second = { ...clone(first), id: 'second', label: 'Second shop', stock: 'In stock', recommend: true };
+  delete second.pick; delete second.flag;
+  c.sources.push(second);
+  const row = (sources) => buildPlan(d, { sources }).groups.flatMap((g) => g.lines).find((l) => l.component === 'otto.nano');
+  assert.equal(row().source, first.id);
+  assert.deepEqual(row().pick, first.pick);
+  assert.ok(row().alternatives.find((a) => a.id === 'second').selectable);
+  assert.equal(row({ 'otto.nano': 'second' }).source, 'second');
+  assert.equal(row({ 'otto.nano': 'second' }).pick, null, 'the hint of the source it left does not follow the row');
+  second.pick = { cs: 'Vyberte verzi s USB-C.', en: 'Choose the USB-C version.' };
+  assert.deepEqual(row().pick, first.pick, 'the hint of an alternative stays off the row');
+  assert.deepEqual(row({ 'otto.nano': 'second' }).pick, second.pick);
+});
+
+test('the check refuses a variant hint that is not one short sentence in Czech and English', () => {
+  const part = 'resistor-150r-025w', file = `data/parts/${part}.json`;
+  const at = lib.parts[part].sources.findIndex((x) => x.pick);
+  assert.ok(at >= 0, `${part} has a hint`);
+  const cs = 'Vyberte 150 Ω.', en = 'Choose 150 Ω.';
+  const bad = { 'a plain string': en, 'English missing': { cs }, 'empty English': { cs, en: '' }, 'blank Czech': { cs: '   ', en },
+    'a third language': { cs, en, de: 'Wählen Sie 150 Ω.' }, 'longer than 90 characters': { cs, en: 'Choose '.padEnd(91, 'x') } };
+  const s = scratch();
+  try {
+    const put = (pick) => { const p = clone(lib.parts[part]); p.sources[at].pick = pick; s.write(file, p); return checkComponents(s.dir); };
+    for (const [name, pick] of Object.entries(bad)) {
+      const e = put(pick);
+      assert.ok(e.length && e.every((x) => x.startsWith(`${file}: $.sources[${at}].pick`)), `${name}: ${JSON.stringify(e)}`);
+    }
+    assert.match(put(bad['longer than 90 characters']).join('\n'), /pick\.en: 91 characters, at most 90/);
+    assert.deepEqual(put({ cs, en: 'Choose '.padEnd(90, 'x') }), [], '90 characters are allowed');
+    // the limit holds for what is in the library today, with room to spare
+    const longest = Math.max(...Object.values(lib.parts).flatMap((p) => p.sources.filter((x) => x.pick).flatMap((x) => [[...x.pick.cs].length, [...x.pick.en].length])));
+    assert.ok(longest <= 90, `longest hint: ${longest}`);
+  } finally { s.done(); }
+});

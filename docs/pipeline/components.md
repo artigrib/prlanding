@@ -44,6 +44,11 @@ robot that uses it gets the new price on the next build.
      `verified` (seen on the page that day), `carried` (copied from an earlier check), `unverified`, `estimate`.
    - The URL must be on the shop's domain (`_suppliers.json` `url`). Documentation pages (GitHub, wiki) are
      `"kind": "reference"`, never a shop offer.
+   - When the shop's page offers several variants (sizes, speeds, soldered or loose pins), say which one to take
+     in `"pick": { "cs": "…", "en": "…" }`: one sentence of at most 90 characters per language. The plan row shows it
+     under the part's name and reads it out with the shop link. The longer explanation stays in `note` and
+     `note_cs`, behind Details. A hint shows only while its source is the row's selected one, and the plans that
+     have hints are listed in `tests/smoke-plan-print.mjs` (`HINTS`).
    - A new shop goes into `data/parts/_suppliers.json` (shipping to CZ, `vat`: `eu_oss | cz | cz_nonvat | cn_ioss | non_eu | per_vendor | none`).
 2. **Map.** Add `data/components/<id>.json` with `"$schema": "./schema/robot.schema.json"`; `<id>` is the catalogue id
    (`data/robots/<id>.json`). The smallest working map is in `tests/plan-library.test.mjs` ("adding a robot is one
