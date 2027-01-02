@@ -1,7 +1,7 @@
 {
  "meta": {
   "robot": "otto",
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "fx_czk_per_eur": 24.2,
   "fx_note": "Assumption: CNB daily rate not fetched; update before use.",
   "source": "Parts list from the Otto DIY build guide (hackaday.io project 11776). Prices seen on LaskaKit 2026-12-18 unless a source says otherwise. We are not a seller.",
@@ -108,6 +108,11 @@
      "source": "laskakit"
     },
     {
+     "component": "otto.usb",
+     "qty": 1,
+     "source": "laskakit"
+    },
+    {
      "component": "otto.shield",
      "qty": 1,
      "source": "laskakit"
@@ -201,9 +206,9 @@
    "required": false
   },
   {
-   "id": "usb",
-   "name": "USB data cable for your Nano (USB-C or mini USB)",
-   "name_cs": "Datový USB kabel k Nanu (USB-C nebo mini USB)",
+   "id": "pc",
+   "name": "Computer with the Arduino IDE and a USB-A port (or a USB-C to USB-A adapter)",
+   "name_cs": "Počítač s Arduino IDE a portem USB-A (nebo s redukcí z USB-C na USB-A)",
    "required": true
   },
   {
@@ -302,6 +307,22 @@
    "title_cs": "Bzučák musí být pasivní",
    "text": "Until 26 December 2026 this plan listed an active buzzer. An active one has its own oscillator and gives a single tone; Otto’s melodies need a passive one. Connect it through a 150 Ω resistor.",
    "text_cs": "Do 26. 12. 2026 byl v plánu aktivní bzučák. Ten má vlastní generátor a vydává jeden tón; melodie Otta potřebují pasivní. Zapojte ho přes rezistor 150 Ω."
+  },
+  {
+   "id": "mini_usb",
+   "level": "changed",
+   "title": "The Nano with soldered pins has a mini USB socket",
+   "title_cs": "Nano s připájenými piny má konektor mini USB",
+   "text": "Until 2 January 2027 this plan said to have a USB data cable ready, USB-C or mini USB. On that day LaskaKit sold the Nano with soldered pins only with a mini USB socket; the USB-C board came with loose pins only. The plan now lists a 30 cm mini USB cable from the same shop. Skip it if you already have a mini USB cable that carries data.",
+   "text_cs": "Do 2. 1. 2027 plán radil připravit si datový USB kabel, USB-C nebo mini USB. LaskaKit ten den prodával Nano s připájenými piny jen s konektorem mini USB; deska s USB-C byla jen s nepřipájenými piny. V plánu je proto nově kabel mini USB 30 cm ze stejného obchodu. Pokud už datový kabel mini USB máte, nekupujte ho.",
+   "sources": [
+    {
+     "label": "LaskaKit: Arduino Nano R3, ATmega328 Klon",
+     "url": "https://www.laskakit.cz/arduino-nano-r3--atmega328p-klon--nepripajene-piny/",
+     "checked": "2027-01-02",
+     "kind": "shop"
+    }
+   ]
   }
  ],
  "safety": [
@@ -356,7 +377,7 @@
    "name_cs": "Arduino Nano R3 kompatibilní (ATmega328P, CH340)",
    "specs": {
     "mcu": "ATmega328P",
-    "usb": "USB-C or mini USB (variant)",
+    "usb": "mini USB on the variant with soldered pins; USB-C only with loose pins",
     "usb_uart": "CH340"
    },
    "sources": [
@@ -368,26 +389,61 @@
      "price": 154,
      "currency": "CZK",
      "per": 1,
-     "stock": "In stock (80–164 pcs per variant)",
+     "stock": "In stock (155 pcs)",
      "eta_days": [
       1,
       3
      ],
-     "checked": "2026-12-18",
+     "checked": "2027-01-02",
      "status": "verified",
      "recommend": true,
      "pick": {
-      "cs": "Vyberte Nano s připájenými piny.",
-      "en": "Choose a Nano with the pins already soldered on."
+      "cs": "Vyberte „Konektor: miniUSB“ a „Provedení: Připájené piny“.",
+      "en": "Choose miniUSB with soldered pins (code LA100004S)."
      },
-     "note": "Variants: USB-C or mini USB, pins soldered or loose (128–154 Kč; the page does not say which price is which, we count the highest). Pick soldered pins.",
-     "note_cs": "Varianty: USB-C nebo mini USB, piny připájené nebo volné (128–154 Kč; stránka neuvádí, která cena patří ke které, počítáme nejvyšší). Vyberte připájené piny."
+     "note": "One product page with three variants on 2 January 2027: USB-C with loose pins (138 CZK), miniUSB with loose pins (128 CZK), miniUSB with soldered pins (154 CZK, code LA100004S). This row counts the soldered one. Soldered pins come only with the mini USB socket, so the plan lists a mini USB cable. The shop names the variants in Czech on its English page too: of the two pin options, take the one that does not begin with “Ne”. The page lists the names, codes, prices and stock in the same order; we read them as belonging together in that order.",
+     "note_cs": "Jedna stránka se třemi variantami (2. 1. 2027): USB-C s nepřipájenými piny (138 Kč), miniUSB s nepřipájenými piny (128 Kč), miniUSB s připájenými piny (154 Kč, kód LA100004S). Tento řádek počítá s tou připájenou. Připájené piny má jen deska s konektorem mini USB, proto je v plánu kabel mini USB. Stránka uvádí názvy, kódy, ceny a sklad ve stejném pořadí; čteme je tak, že k sobě v tomto pořadí patří."
     }
    ],
    "group": "Electronics",
    "role": "Controller",
    "role_cs": "Řídicí deska",
    "part": "arduino-nano-r3-clone"
+  },
+  {
+   "id": "otto.usb",
+   "name": "Mini USB cable, 30 cm",
+   "name_cs": "Kabel mini USB, 30 cm",
+   "specs": {
+    "code": "LA150156",
+    "length": "30 cm",
+    "plugs": "mini USB and USB-A (USB-A as seen in the shop's photos)"
+   },
+   "sources": [
+    {
+     "id": "laskakit",
+     "supplier": "laskakit",
+     "label": "LaskaKit",
+     "url": "https://www.laskakit.cz/30cm-miniusb-kabel/",
+     "price": 24,
+     "currency": "CZK",
+     "per": 1,
+     "stock": "In stock (98 pcs)",
+     "eta_days": [
+      1,
+      3
+     ],
+     "checked": "2027-01-02",
+     "status": "verified",
+     "recommend": true,
+     "note": "Skip this row if you already have a mini USB cable that carries data. LaskaKit sells this one as “miniUSB kabel (Arduino Nano) 30cm”, a related product on the Nano’s page; its photos show a USB-A plug for the computer. Nobody here has tried it. At 30 cm, the computer has to be right next to the robot while the cable is in; a longer mini USB data cable works too. A computer with only USB-C ports also needs a USB-C to USB-A adapter.",
+     "note_cs": "Pokud už datový kabel mini USB máte, tento řádek přeskočte. LaskaKit ho prodává jako „miniUSB kabel (Arduino Nano) 30cm“ mezi souvisejícími produkty na stránce Nana; na fotografiích má pro počítač zástrčku USB-A. Nikdo z nás ho nezkoušel. Při délce 30 cm musí být počítač hned vedle robota, dokud je kabel zapojený; poslouží i delší datový kabel mini USB. K počítači, který má jen porty USB-C, potřebujete ještě redukci z USB-C na USB-A."
+    }
+   ],
+   "group": "Electronics",
+   "role": "Connects the Nano to the computer: uploading and USB power",
+   "role_cs": "Spojuje Nano s počítačem: nahrávání programu a napájení přes USB",
+   "part": "mini-usb-cable-30cm"
   },
   {
    "id": "otto.shield",

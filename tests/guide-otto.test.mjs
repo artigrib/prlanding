@@ -98,12 +98,35 @@ test('the USB route points to the wiring check even when the buyer skips the hol
     assert.doesNotMatch(holder, /[()]/, lang + ' Buy and Details already wrap the name in parentheses');
     assert.ok(read(kit + 'index.html').includes(holder), lang + ' kit list');
     const note = MAP.page[lang].tip_short;
-    assert.match(note, lang === 'cs' ? /Nano.*připájenými piny.*datový USB kabel/ : /Nano.*pins already soldered on.*USB data cable/);
-    assert.match(note, lang === 'cs' ? /cena.*držákem baterií.*odškrtávat/ : /total.*battery holder.*unticked/);
+    assert.match(note, lang === 'cs' ? /Nano.*připájenými piny.*konektor mini USB/ : /Nano.*pins already soldered on.*mini USB socket/);
+    assert.match(note, lang === 'cs' ? /cena.*kabelem mini USB.*držákem baterií.*odškrtávat/ : /total.*mini USB cable.*battery holder.*unticked/);
     assert.ok(note.includes(ref), lang + ' wiring step');
     const plan = read((lang === 'cs' ? '' : 'en/') + 'plan/otto/index.html');
     const tip = plan.indexOf(`<p class="pc-tip">${note}</p>`);
     assert.ok(tip >= 0 && tip < plan.indexOf('id="nakup"'), lang + ' USB tip before the shopping list');
+  }
+});
+
+// LaskaKit, 2 January 2027: soldered pins come only with the mini USB socket (#247). Until then the plan asked for
+// "a USB data cable, USB-C or mini USB" among the tools, and a buyer found out at step 3 which one.
+test('the Nano row names the mini USB variant, and its cable is a row of the plan and a part of the guide', () => {
+  const part = id => JSON.parse(read(`data/parts/${id}.json`)), offer = p => p.sources.find(s => s.id === 'laskakit');
+  const lines = MAP.configs.robot.lines.map(l => l.component), cable = part(MAP.components.find(c => c.id === 'otto.usb').part);
+  const pick = offer(part('arduino-nano-r3-clone')).pick;
+  assert.match(pick.cs, /„Konektor: miniUSB“.*„Provedení: Připájené piny“/, 'Czech: the two choices as the shop labels them');
+  assert.match(pick.en, /miniUSB.*soldered pins.*LA100004S/, 'English: the shop has no English labels, so the code');
+  assert.equal(lines[lines.indexOf('otto.nano') + 1], 'otto.usb', 'the cable is listed right after the board it fits');
+  assert.equal(offer(cable).supplier, offer(part('arduino-nano-r3-clone')).supplier, 'one order brings both');
+  assert.ok(!MAP.tools.some(t => /kabel|cable/i.test(t.name_cs + t.name)), 'the cable is bought, not assumed to be at home');
+  assert.ok(guide.steps.find(s => s.id === 'nano').parts.includes('otto.usb'), 'the row leads to the step that plugs the cable in');
+  for (const L of ['cs', 'en']) {
+    assert.match(L === 'cs' ? cable.name_cs : cable.name, /mini USB.*30 cm/i, L + ' part name');
+    assert.match(MAP.page.short['otto.usb'][L], /mini USB.*30 cm/i, L + ' row name');
+    assert.match(offer(cable)[L === 'cs' ? 'note_cs' : 'note'], L === 'cs' ? /přeskočte.*Nikdo z nás ho nezkoušel.*30 cm/ : /Skip this row.*Nobody here has tried it.*30 cm/, L + ': skippable, untried, short');
+    const ready = guide.steps.flatMap(s => s[L].need.map(([, what]) => what)).filter(x => /USB/.test(x));
+    assert.equal(ready.length, 4, L + ': steps 1, 3, 16 and 19 ask for the cable');
+    for (const x of ready) assert.match(x, /mini USB/, `${L}: ${x}`);
+    assert.match(guide.steps.find(s => s.id === 'trim')[L].fix.map(f => f.join(' ')).join(' '), /30 cm/, L + ': the first floor test says how short the cable is');
   }
 });
 

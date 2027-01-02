@@ -5,7 +5,7 @@
  "name_cs": "Arduino Nano R3 kompatibilní (ATmega328P, CH340)",
  "specs": {
   "mcu": "ATmega328P",
-  "usb": "USB-C or mini USB (variant)",
+  "usb": "mini USB on the variant with soldered pins; USB-C only with loose pins",
   "usb_uart": "CH340"
  },
  "sources": [
@@ -17,20 +17,20 @@
    "price": 154,
    "currency": "CZK",
    "per": 1,
-   "stock": "In stock (80–164 pcs per variant)",
+   "stock": "In stock (155 pcs)",
    "eta_days": [
     1,
     3
    ],
-   "checked": "2026-12-18",
+   "checked": "2027-01-02",
    "status": "verified",
    "recommend": true,
    "pick": {
-    "cs": "Vyberte Nano s připájenými piny.",
-    "en": "Choose a Nano with the pins already soldered on."
+    "cs": "Vyberte „Konektor: miniUSB“ a „Provedení: Připájené piny“.",
+    "en": "Choose miniUSB with soldered pins (code LA100004S)."
    },
-   "note": "Variants: USB-C or mini USB, pins soldered or loose (128–154 Kč; the page does not say which price is which, we count the highest). Pick soldered pins.",
-   "note_cs": "Varianty: USB-C nebo mini USB, piny připájené nebo volné (128–154 Kč; stránka neuvádí, která cena patří ke které, počítáme nejvyšší). Vyberte připájené piny."
+   "note": "One product page with three variants on 2 January 2027: USB-C with loose pins (138 CZK), miniUSB with loose pins (128 CZK), miniUSB with soldered pins (154 CZK, code LA100004S). This row counts the soldered one. Soldered pins come only with the mini USB socket, so the plan lists a mini USB cable. The shop names the variants in Czech on its English page too: of the two pin options, take the one that does not begin with “Ne”. The page lists the names, codes, prices and stock in the same order; we read them as belonging together in that order.",
+   "note_cs": "Jedna stránka se třemi variantami (2. 1. 2027): USB-C s nepřipájenými piny (138 Kč), miniUSB s nepřipájenými piny (128 Kč), miniUSB s připájenými piny (154 Kč, kód LA100004S). Tento řádek počítá s tou připájenou. Připájené piny má jen deska s konektorem mini USB, proto je v plánu kabel mini USB. Stránka uvádí názvy, kódy, ceny a sklad ve stejném pořadí; čteme je tak, že k sobě v tomto pořadí patří."
   }
  ]
 }

@@ -1,0 +1,32 @@
+{
+ "$schema": "../components/schema/part.schema.json",
+ "id": "mini-usb-cable-30cm",
+ "name": "Mini USB cable, 30 cm",
+ "name_cs": "Kabel mini USB, 30 cm",
+ "specs": {
+  "code": "LA150156",
+  "length": "30 cm",
+  "plugs": "mini USB and USB-A (USB-A as seen in the shop's photos)"
+ },
+ "sources": [
+  {
+   "id": "laskakit",
+   "supplier": "laskakit",
+   "label": "LaskaKit",
+   "url": "https://www.laskakit.cz/30cm-miniusb-kabel/",
+   "price": 24,
+   "currency": "CZK",
+   "per": 1,
+   "stock": "In stock (98 pcs)",
+   "eta_days": [
+    1,
+    3
+   ],
+   "checked": "2027-01-02",
+   "status": "verified",
+   "recommend": true,
+   "note": "Skip this row if you already have a mini USB cable that carries data. LaskaKit sells this one as “miniUSB kabel (Arduino Nano) 30cm”, a related product on the Nano’s page; its photos show a USB-A plug for the computer. Nobody here has tried it. At 30 cm, the computer has to be right next to the robot while the cable is in; a longer mini USB data cable works too. A computer with only USB-C ports also needs a USB-C to USB-A adapter.",
+   "note_cs": "Pokud už datový kabel mini USB máte, tento řádek přeskočte. LaskaKit ho prodává jako „miniUSB kabel (Arduino Nano) 30cm“ mezi souvisejícími produkty na stránce Nana; na fotografiích má pro počítač zástrčku USB-A. Nikdo z nás ho nezkoušel. Při délce 30 cm musí být počítač hned vedle robota, dokud je kabel zapojený; poslouží i delší datový kabel mini USB. K počítači, který má jen porty USB-C, potřebujete ještě redukci z USB-C na USB-A."
+  }
+ ]
+}

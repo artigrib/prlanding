@@ -65,9 +65,9 @@
 <div class="gs-txt"><span id="dily"></span>
 <p class="gs-n">Krok 1 z 19</p>
 <h3 id="prepare-h" tabindex="-1">Připravit nářadí a díly</h3>
-<ul class="gs-need" aria-label="Potřebujete"><li>malý křížový šroubovák</li><li>nůž na začištění</li><li>datový USB kabel k Nanu</li><li>izolační páska a fix</li></ul>
+<ul class="gs-need" aria-label="Potřebujete"><li>malý křížový šroubovák</li><li>nůž na začištění</li><li>datový kabel mini USB k Nanu</li><li>izolační páska a fix</li></ul>
 <ul class="gs-do">
-<li>Projděte <a href="../../plan/otto/">nákupní seznam</a>. Vyberte Nano s připájenými piny.</li>
+<li>Projděte <a href="../../plan/otto/">nákupní seznam</a>. Vyberte Nano s připájenými piny; připojuje se kabelem mini USB.</li>
 <li>Najděte v sáčcích serv 4 krátké šroubky (#3) a 8 špičatých (#5).<sup><a href="#sources">1</a></sup></li>
 <li>Připravte si <b>pasivní</b> bzučák a rezistor 150 Ω.</li>
 <li>Odpočítejte <b>7 kabelů samice–samice</b> (zdířka na obou koncích). Čtyři jsou pro oči a tři pro bzučák s rezistorem.</li>
@@ -78,6 +78,7 @@
 <li>6 vytištěných dílů: hlava, tělo, 2 nohy, levé a pravé chodidlo.</li>
 <li>4 mikroserva SG90, nebo MG90S s plastovými převody. Plastové páčky serv manuál nepoužívá.</li>
 <li>Arduino Nano s připájenými piny a Nano I/O shield.</li>
+<li>Datový kabel mini USB k Nanu. Ten z našeho plánu měří 30 cm.</li>
 <li>Ultrazvukový senzor HC-SR04 (oči) a pasivní bzučák 5 V.</li>
 <li>7 propojovacích kabelů samice–samice. K šesti z manuálu jsme kvůli rezistoru přidali sedmý.</li>
 <li>Jen pro napájení z baterií potřebujete držák 4× AA s články nad sebou 2×2, 4 alkalické články AA, páječku a pájku.</li>
@@ -116,16 +117,16 @@
 <div class="gs-txt">
 <p class="gs-n">Krok 3 z 19</p>
 <h3 id="nano-h" tabindex="-1">Připravit Nano a počítač</h3>
-<ul class="gs-need" aria-label="Potřebujete"><li><b>1×</b> Arduino Nano</li><li><b>1×</b> Nano I/O shield</li></ul>
+<ul class="gs-need" aria-label="Potřebujete"><li><b>1×</b> Arduino Nano</li><li><b>1×</b> Nano I/O shield</li><li><b>1×</b> kabel mini USB</li></ul>
 <ul class="gs-do">
 <li>Nainstalujte <a href="https://www.arduino.cc/en/software">Arduino IDE</a>.</li>
 <li>Zasuňte Nano do shieldu. Popisky pinů na obou deskách musí souhlasit.</li>
-<li>Připojte Nano k počítači přes USB.</li>
+<li>Připojte Nano k počítači kabelem mini USB.</li>
 <li>V nabídce Nástroje → Deska (Tools → Board) zvolte Arduino AVR Boards → <b>Arduino Nano</b>.</li>
 <li>V Nástrojích (Tools) vyberte Processor → <b>ATmega328P</b>. Pod položkou Port zvolte port, který se objevil po připojení.</li>
 </ul>
 <div class="gs-xs">
-<details class="gs-x"><summary>Když to nejde</summary><div class="prose"><ul><li class="fix"><b>Nahrání programu se nepovede.</b> Zkuste Processor → <b>ATmega328P (Old Bootloader)</b>.<sup><a href="#sources">4</a></sup></li><li class="fix"><b>Neobjeví se žádný port.</b> Zkuste jiný USB kabel, některé umí jen nabíjet. Klony s čipem CH340 můžou potřebovat ovladač od výrobce čipu, WCH.</li></ul></div></details>
+<details class="gs-x"><summary>Když to nejde</summary><div class="prose"><ul><li class="fix"><b>Nahrání programu se nepovede.</b> Zkuste Processor → <b>ATmega328P (Old Bootloader)</b>.<sup><a href="#sources">4</a></sup></li><li class="fix"><b>Neobjeví se žádný port.</b> Zkuste jiný kabel mini USB, některé umí jen nabíjet. Klony s čipem CH340 můžou potřebovat ovladač od výrobce čipu, WCH.</li></ul></div></details>
 </div>
 </div>
 </article>
@@ -376,7 +377,7 @@ void loop() {}</code></pre>
 <div class="gs-txt"><span id="pin-10"></span>
 <p class="gs-n">Krok 16 z 19</p>
 <h3 id="buzzer-pin-h" tabindex="-1">Zacvaknout hlavu a nahrát program</h3>
-<ul class="gs-need" aria-label="Potřebujete"><li>počítač s Arduino IDE</li><li>USB kabel</li></ul>
+<ul class="gs-need" aria-label="Potřebujete"><li>počítač s Arduino IDE</li><li>kabel mini USB</li></ul>
 <ul class="gs-do">
 <li>S odpojeným USB a bez baterií uložte kabely mimo štěrbiny pro západky.</li>
 <li>Otočte hlavu očima k označené stěně a jemně ji zatlačte, až zacvakne. Připojte USB.</li>
@@ -414,7 +415,7 @@ void loop() {}</code></pre>
 <tr><th scope="row">Pravé chodidlo</th><td><code>j</code></td><td><code>n</code></td></tr>
 </tbody></table></div>
 <p>Nastavení se po každém písmenu uloží do paměti Nana a používají ho i ostatní příklady.<sup><a href="#sources">3</a></sup></p></div></details>
-<details class="gs-x"><summary>Když to nejde</summary><div class="prose"><ul><li class="fix"><b>Kloub se po jednom písmenu dál otáčí nebo Otto po <code>f</code> nepřestává chodit.</b> Nastavte Nový řádek (NL) a pošlete <code>h</code>. Pokud Otto stojí křivě, posílejte po jednom druhé písmeno z dvojice, dokud se nesrovná.</li><li class="fix"><b>Pohne se jiná noha, než má.</b> Odpojte USB, <a href="#open-head">sundejte hlavu</a> a porovnejte čísla na kabelech serv s <a href="#wiring">tabulkou zapojení</a>.</li></ul></div></details>
+<details class="gs-x"><summary>Když to nejde</summary><div class="prose"><ul><li class="fix"><b>Kloub se po jednom písmenu dál otáčí nebo Otto po <code>f</code> nepřestává chodit.</b> Nastavte Nový řádek (NL) a pošlete <code>h</code>. Pokud Otto stojí křivě, posílejte po jednom druhé písmeno z dvojice, dokud se nesrovná.</li><li class="fix"><b>Pohne se jiná noha, než má.</b> Odpojte USB, <a href="#open-head">sundejte hlavu</a> a porovnejte čísla na kabelech serv s <a href="#wiring">tabulkou zapojení</a>.</li><li class="fix"><b>USB kabel k Ottovi na podlahu nedosáhne.</b> Kabel z našeho plánu měří 30 cm. Položte notebook na podlahu vedle Otta, nebo použijte delší datový kabel mini USB.</li></ul></div></details>
 </div>
 </div>
 </article>
@@ -441,7 +442,7 @@ void loop() {}</code></pre>
 <div class="gs-txt">
 <p class="gs-n">Krok 19 z 19</p>
 <h3 id="close-h" tabindex="-1">Znovu zapnout a vyzkoušet Otta</h3>
-<ul class="gs-need" aria-label="Potřebujete"><li>USB kabel</li></ul>
+<ul class="gs-need" aria-label="Potřebujete"><li>kabel mini USB</li></ul>
 <ul class="gs-do">
 <li>S odpojeným USB zkontrolujte, že obě západky hlavy drží a žádný kabel není skřípnutý.</li>
 <li>Baterie nechte venku. Uvolněte Ottovi cestu na podlaze a znovu připojte USB. Otto se sám rozejde.</li>
@@ -473,7 +474,7 @@ void loop() {}</code></pre>
 <span class="soft-note">E-mail použijeme jen k odpovědi. <a href="../../soukromi/">Jak s ním nakládáme</a></span>
 <span class="soft-msg" role="status" aria-live="polite"></span></form></div></details>
 <p class="gs-note"><b>Tohle je koncept.</b> Podle návodu zatím nikdo robota nepostavil. Vychází z <a href="https://github.com/makezonefablab/OttoDIY/blob/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_InstructionsManual_V04_arduino.pdf">manuálu autorů</a>. Kresby: manuál <a href="https://www.ottodiy.com">Otto DIY</a>, CC BY-SA 4.0, upravené.</p>
-<details class="gs-x" id="troubleshooting"><summary>Další časté problémy</summary><div class="prose"><ul><li class="fix"><b>Po připojení něčeho zhasne kontrolka na Nanu.</b> Hned odpojte USB a hledejte zkrat, nejčastěji obráceně nasazený konektor.</li><li class="fix"><b>Neobjeví se žádný port.</b> Zkuste jiný USB kabel. Další řešení je v kroku <a href="#nano">Připravit Nano a počítač</a>.</li><li class="fix"><b>Otto stojí křivě.</b> O pár stupňů ho srovnáte v kroku <a href="#trim">Doladit serva</a>. Když to nestačí, servo nebylo <a href="#centre">vystředěné</a>.</li><li class="fix"><b>Něco nereaguje.</b> Odpojte USB. Pokud je hlava nasazená, <a href="#open-head">sundejte ji</a>. Porovnejte kabely s <a href="#wiring">tabulkou zapojení</a>.</li></ul></div></details>
+<details class="gs-x" id="troubleshooting"><summary>Další časté problémy</summary><div class="prose"><ul><li class="fix"><b>Po připojení něčeho zhasne kontrolka na Nanu.</b> Hned odpojte USB a hledejte zkrat, nejčastěji obráceně nasazený konektor.</li><li class="fix"><b>Neobjeví se žádný port.</b> Zkuste jiný kabel mini USB. Další řešení je v kroku <a href="#nano">Připravit Nano a počítač</a>.</li><li class="fix"><b>Otto stojí křivě.</b> O pár stupňů ho srovnáte v kroku <a href="#trim">Doladit serva</a>. Když to nestačí, servo nebylo <a href="#centre">vystředěné</a>.</li><li class="fix"><b>Něco nereaguje.</b> Odpojte USB. Pokud je hlava nasazená, <a href="#open-head">sundejte ji</a>. Porovnejte kabely s <a href="#wiring">tabulkou zapojení</a>.</li></ul></div></details>
 <details class="gs-x" id="about"><summary>O tomto návodu</summary><div class="prose"><span id="prehled"></span><p>Otto je malý chodící robot se čtyřmi servy a Arduinem Nano. Chodí, tancuje, píská a vyhýbá se překážkám. <a href="../../sim/robot/?id=otto">Vyzkoušejte ho v simulaci</a>.</p>
 <p><b>Pro koho je.</b> Pro školy, kroužky a začátečníky od 14 let. U pájení má být dospělý. Pájet musíte, jen když chcete napájení z baterií; přes USB robot funguje i bez páječky.</p>
 <p><b>Odkud návod je.</b> Sestavili jsme ho z manuálu autorů, jejich knihovny a dílů v našem plánu nákupu. Rady, které nejsou od autorů, jsou označené <b>naše poznámka</b>. Kde se návod liší od pokynů projektu <a href="https://www.ottodiy.com">Otto DIY</a>, platí pokyny autorů.</p>
