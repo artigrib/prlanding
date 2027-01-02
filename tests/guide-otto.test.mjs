@@ -82,11 +82,15 @@ test('the USB route points to the wiring check even when the buyer skips the hol
   ]) {
     const holder = MAP.page.short['otto.battery'][lang];
     assert.match(holder, optional);
+    assert.doesNotMatch(holder, /[()]/, lang + ' Buy and Details already wrap the name in parentheses');
     assert.ok(read(kit + 'index.html').includes(holder), lang + ' kit list');
-    const note = MAP.page[lang].check_short;
-    assert.ok(note.includes('USB') && note.includes(ref), lang + ' wiring step');
+    const note = MAP.page[lang].tip_short;
+    assert.match(note, lang === 'cs' ? /Nano.*připájenými piny.*datový USB kabel/ : /Nano.*pins already soldered on.*USB data cable/);
+    assert.match(note, lang === 'cs' ? /cena.*držákem baterií.*odškrtávat/ : /total.*battery holder.*unticked/);
+    assert.ok(note.includes(ref), lang + ' wiring step');
     const plan = read((lang === 'cs' ? '' : 'en/') + 'plan/otto/index.html');
-    assert.ok(plan.indexOf(note) >= 0 && plan.indexOf(note) < plan.indexOf('id="nakup"'), lang + ' USB note before the shopping list');
+    const tip = plan.indexOf(`<p class="pc-tip">${note}</p>`);
+    assert.ok(tip >= 0 && tip < plan.indexOf('id="nakup"'), lang + ' USB tip before the shopping list');
   }
 });
 
