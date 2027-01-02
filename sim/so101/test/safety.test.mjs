@@ -4,7 +4,7 @@
 // Run from the repo root:  node --test sim/so101/test/safety.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FeetechBus, INST, BROADCAST_ID } from '../lib/feetech.js';
+import { FeetechBus, syncWritePacket, syncReadPacket, pingPacket, encodeReg, hex } from '../lib/feetech.js';
 import { VirtualArm, KinematicPlant } from '../lib/sts3215-emu.js';
 import { VirtualTransport } from '../lib/transport.js';
 import * as S from '../lib/so101-setup.js';
@@ -21,13 +21,52 @@ async function powered({ timeoutMs = 8 } = {}) {
   arm.setWiring('chain');
   const t = new VirtualTransport(arm);
   const tx = [];
+  // What the bus hands to the transport, in order: each packet with the time of that write and with the registers
+  // as the packet found them. A test adds its own marks to the list (a timer that fired, the queue moving on) and
+  // can then say what came before what without reading a clock.
+  const port = [];
+  const write = t.write.bind(t);
+  t.write = (bytes) => {
+    port.push(Object.assign(Uint8Array.from(bytes), { ms: performance.now(), goal: reg(arm, 'Goal_Position'), torque: reg(arm, 'Torque_Enable') }));
+    return write(bytes);
+  };
   const bus = new FeetechBus(t, { timeoutMs, onPacket: (dir, b) => { if (dir === 'tx') tx.push(Uint8Array.from(b)); } });
   await t.open();
   const { units } = await S.configureFollower(bus, { real: true, speedDegS: 30 });
   const goals = await S.enableTorque(bus);
-  return { arm, plant, t, bus, tx, units, goals };
+  return { arm, plant, t, bus, tx, port, units, goals };
 }
 const reg = (arm, name) => arm.servos.map((s) => s.reg(name));
+const lastKnownOf = (r) => new Map(S.ARM_IDS.map((id) => [id, r.arm.servos[id - 1].reg('Present_Position')]));
+// The two emergency packets of a HOLD, byte for byte: Goal_Position (address 42, two bytes) for joints 1–5 with the
+// positions known at the trigger, then Torque_Enable (address 40, one byte) = 0 for the gripper (6) and nobody else.
+const holdPackets = (lastKnown) => [
+  syncWritePacket(42, 2, [1, 2, 3, 4, 5].map((id) => [id, encodeReg('Goal_Position', lastKnown.get(id))])),
+  syncWritePacket(40, 1, [[6, [0]]]),
+];
+// The packet that opens the verification: a Sync Read of Present_Position (address 56, two bytes) from joints 1–5.
+const readPositions = syncReadPacket(56, 2, [1, 2, 3, 4, 5]);
+/** Names for a log's entries. A test's own mark stays as it is; a packet gets a name only if every byte is right, else its bytes. */
+function namer(lastKnown) {
+  const [goals, gripperOff] = holdPackets(lastKnown).map(hex);
+  const names = new Map([[goals, 'goals'], [gripperOff, 'gripper off'], [hex(readPositions), 'read positions'], [hex(pingPacket(42)), 'ping 42']]);
+  return (x) => (typeof x === 'string' ? x : names.get(hex(x)) ?? hex(x));
+}
+/**
+ * What the two emergency packets did by themselves, and which moment T1 names. `sent` is the port log from the first
+ * emergency packet on. The next packet after the two has to be the read that opens the verification. A read changes
+ * no register, and no third packet stands between the two and it: a packet there could undo the hold, and the
+ * verification would repair it before anybody looked. So the registers that read found are the work of the two
+ * alone. T1 has to be taken after the first packet's write and before the second's.
+ */
+function heldByTheTwoAlone(h, t0, lastKnown, sent, label = '') {
+  const [first, second] = sent, next = sent.slice(2).find((x) => typeof x !== 'string');
+  assert.equal(next && namer(lastKnown)(next), 'read positions', label + 'after the two, the next packet on the port is the read that opens the verification');
+  assert.deepEqual(next.goal.slice(0, 5), [1, 2, 3, 4, 5].map((id) => lastKnown.get(id)), label + 'goal := last known on joints 1–5 before any other packet');
+  assert.deepEqual(next.torque, [1, 1, 1, 1, 1, 0], label + 'gripper released, joints still powered, before any other packet');
+  assert.ok(Number.isFinite(h.t1Ms) && first.ms - t0 <= h.t1Ms && h.t1Ms <= second.ms - t0,
+    `${label}T1 ${h.t1Ms} ms is not the time of the first emergency packet (the two were written ${first.ms - t0} and ${second.ms - t0} ms after the trigger)`);
+}
 /** Stream goals toward +delta steps on every arm joint while the emulator runs, like the wizard does. */
 async function moving(r, steps = 10) {
   for (let k = 0; k < steps; k++) {
@@ -41,14 +80,22 @@ test('stage-one STOP = HOLD: goal := present on joints 1–5, gripper torque off
   const r = await powered();
   await moving(r);
   const t0 = performance.now();
-  const lastKnown = new Map(S.ARM_IDS.map((id) => [id, r.arm.servos[id - 1].reg('Present_Position')]));
-  const n = r.tx.length;
-  const h = await S.holdAll(r.bus, { lastKnown, t0 });
+  const lastKnown = lastKnownOf(r), what = namer(lastKnown);
+  const n = r.tx.length, m = r.port.length;
+  setTimeout(() => r.port.push('timer'), 0);      // set at the trigger: the first thing that could run "later"
+  const held = S.holdAll(r.bus, { lastKnown, t0 });
+  // SR-15 (T1, trigger -> emergency packet on the port): the goals, all five, are on the port before holdAll gives way once
+  assert.deepEqual(r.port.slice(m).map(what), ['goals'], 'the first emergency packet leaves in the turn of the trigger');
+  const h = await held;
   assert.ok(h.wire && h.ok, JSON.stringify(h));
-  // the first two packets after the trigger are the emergency sync writes: goals, then gripper torque
-  const [a, b] = r.tx.slice(n);
-  assert.equal(a[2], BROADCAST_ID); assert.equal(a[4], INST.SYNC_WRITE); assert.equal(a[5], 42);
-  assert.equal(b[4], INST.SYNC_WRITE); assert.equal(b[5], 40); assert.equal(b[7], S.GRIPPER_ID); assert.equal(b[8], 0);
+  // and the gripper packet is next: had the timer fired in between, its mark would stand between the two
+  assert.deepEqual(r.port.slice(m, m + 2).map(what), ['goals', 'gripper off'], 'the second emergency packet follows with no timer in between');
+  // the packet log the wizard shows starts with the same two
+  assert.deepEqual(r.tx.slice(n, n + 2).map(what), ['goals', 'gripper off']);
+  // The checks below look at the arm after the verification, which would repair a wrong emergency packet. This one
+  // looks before it. T1 is reported for the wizard; its size is the synchronous work before the first packet plus
+  // the time the machine took from this process, so one press says nothing about it.
+  heldByTheTwoAlone(h, t0, lastKnown, r.port.slice(m));
   const tq = reg(r.arm, 'Torque_Enable');
   assert.deepEqual(tq, [1, 1, 1, 1, 1, 0], 'arm joints keep torque, gripper released');
   const goal = reg(r.arm, 'Goal_Position'), pres = reg(r.arm, 'Present_Position');
@@ -58,7 +105,6 @@ test('stage-one STOP = HOLD: goal := present on joints 1–5, gripper torque off
   for (let k = 0; k < 50; k++) r.arm.update(0.02);
   const after = reg(r.arm, 'Present_Position');
   for (let i = 0; i < 5; i++) assert.ok(Math.abs(after[i] - before[i]) <= 1, `joint ${i + 1} moved after hold`);
-  assert.ok(h.t1Ms != null && h.t1Ms < 30, 'T1 ' + h.t1Ms);
 });
 
 test('stage-two STOP = LIMP: torque off on all six with read-back (after a hold)', async () => {
@@ -77,22 +123,39 @@ test('HOLD never switches torque on (a limp arm stays limp)', async () => {
   assert.deepEqual(reg(r.arm, 'Torque_Enable'), [0, 0, 0, 0, 0, 0]);
 });
 
-test('STOP latency T1 (trigger -> emergency packet on the port) is not delayed by a stuck transaction', async () => {
+test('STOP does not wait for a stuck transaction: both emergency packets leave first (SR-15, T1)', async () => {
   const r = await powered({ timeoutMs: 60 });
   const t1 = [];
   for (let k = 0; k < 30; k++) {
     await moving(r, 2);
-    const slow = r.bus.ping(42);                 // nobody answers: the queue is blocked for 60 ms
+    const m = r.port.length;
+    const slow = r.bus.ping(42);                      // nobody answers: the queue is blocked for 60 ms
+    r.bus.lock(() => { r.port.push('queue free'); });  // next in the queue: its turn comes when the ping has given up
+    for (let i = 0; i < 100 && r.port.length === m; i++) await null;      // until that ping is on the port, waiting for a reply
+    assert.equal(r.port.length, m + 1, `press ${k}: the ping is on the port`);
+    const lastKnown = lastKnownOf(r), what = namer(lastKnown);
     const t0 = performance.now();
-    const h = await S.holdAll(r.bus, { t0, lastKnown: new Map(S.ARM_IDS.map((id) => [id, r.arm.servos[id - 1].reg('Present_Position')])) });
+    setTimeout(() => r.port.push('timer'), 0);
+    const held = S.holdAll(r.bus, { t0, lastKnown });
+    assert.deepEqual(r.port.slice(m + 1).map(what), ['goals'], `press ${k}: the first emergency packet leaves in the turn of the trigger`);
+    const h = await held;
+    assert.ok(h.wire, `press ${k}: ${JSON.stringify(h)}`);
+    assert.equal((await slow).comm, 'timeout');
+    // The ping, then both emergency packets, and only then the timer. Nothing else reaches the port while the ping
+    // is stuck: the first packet after the two is the verification's read, and it took its turn in the queue.
+    const seq = r.port.slice(m).map(what);
+    assert.deepEqual(seq.slice(0, 3), ['ping 42', 'goals', 'gripper off'], `press ${k}: the emergency packets leave first`);
+    assert.ok(seq.indexOf('timer') > 2, `press ${k}: ${seq.join(', ')}`);
+    assert.deepEqual(seq.filter((x) => x !== 'timer').slice(3, 5), ['queue free', 'read positions'], `press ${k}: only the two jump the queue: ${seq.slice(0, 8).join(', ')}`);
+    heldByTheTwoAlone(h, t0, lastKnown, r.port.slice(m + 1), `press ${k}: `);
     t1.push(h.t1Ms);
-    await slow;
     await S.enableTorque(r.bus);                // gripper back on for the next round
   }
-  const q = p95(t1);
-  console.log(`# emulator STOP T1: p95 ${q.toFixed(2)} ms, max ${Math.max(...t1).toFixed(2)} ms over ${t1.length} presses`);
-  assert.ok(q < 30, 'p95 T1 ' + q);          // SR-15 target T1 ≤ 30 ms p95
-  assert.ok(Math.max(...t1) < 60, 'T1 must not wait for the blocked transaction');
+  // SR-15's target is T1 ≤ 30 ms at p95, and that takes a measurement on the real arm: the emulator in Node says
+  // nothing about a browser tab or an adapter. Here T1 is the synchronous work before the first packet plus the time
+  // the machine took from this process. The three numbers are printed for the record; none of them passes or fails
+  // the test (#239). What every press is held to stands above: its T1 is the time of its first emergency packet.
+  console.log(`# emulator STOP T1: best ${Math.min(...t1).toFixed(2)} ms, p95 ${p95(t1).toFixed(2)} ms, max ${Math.max(...t1).toFixed(2)} ms over ${t1.length} presses`);
 });
 
 test('HOLD with a dead port reports wire=false quickly (caller closes the port and says so)', async () => {
