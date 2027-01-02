@@ -70,6 +70,20 @@ for (const [L, label, filament] of [['cs', 'Tištěné díly, 1 robot', 'Filamen
     assert.ok(r.price.includes(String(lo)) && r.price.includes(String(hi)), r.price);
   });
 
+for (const L of ['cs', 'en']) await check(`otto ${L}: Tab keeps all five file links above the step controls`, L, async (p) => {
+  await p.setViewportSize({ width: 320, height: 680 });
+  await open(p, 'otto', L);
+  await p.locator('#pl-otto-printed .pc-step').press('Enter');
+  await p.locator('#print.cur h3').focus();
+  const files = p.locator('#print .gs-need a');
+  assert.equal(await files.count(), 5);
+  for (let i = 0; i < 5; i++) {
+    await p.keyboard.press('Tab');
+    assert.ok(await files.nth(i).evaluate(a => a === document.activeElement &&
+      a.getBoundingClientRect().bottom <= document.querySelector('.gs-go').getBoundingClientRect().top), 'hidden or skipped file ' + (i + 1));
+  }
+});
+
 // how many: once, never "2× Printed parts, 2 arms"
 for (const [id, L, label] of [['so101', 'cs', 'Tištěné díly, 2 ruce'], ['so101', 'en', 'Printed parts, 2 arms'], ['koch', 'cs', '2× Tištěné díly na jednu ruku'], ['koch', 'en', '2× Printed parts per arm']])
   await check(`${id} ${L}: a pair is counted once`, L, async (p) => {

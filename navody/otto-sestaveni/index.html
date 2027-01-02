@@ -49,7 +49,7 @@
 <script>document.getElementById('gs').classList.add('gs-on')</script>
 <details class="gs-nav" id="gs-nav" open><summary><span id="gs-now">Kroky sestavení</span><span class="gs-all">Všechny kroky</span></summary>
 <nav aria-label="Kroky sestavení"><ol>
-<li data-stage="e1"><a class="gs-st" href="#e1"><span>Díly a tisk</span><small>0,2–0,5 h</small></a><ol><li><a href="#prepare">Připravit nářadí a díly</a></li><li><a href="#print">Vytisknout šest dílů</a></li></ol></li>
+<li data-stage="e1"><a class="gs-st" href="#e1"><span>Díly a tisk</span><small>0,2–0,5 h</small></a><ol><li><a href="#prepare">Připravit nářadí a díly</a></li><li><a href="#print">Stáhnout pět souborů a vytisknout šest dílů</a></li></ol></li>
 <li data-stage="e2"><a class="gs-st" href="#e2"><span>Serva a nohy</span><small>0,5–1 h</small></a><ol><li><a href="#nano">Připravit Nano a počítač</a></li><li><a href="#centre">Vystředit serva</a></li><li><a href="#feet">Servo do každého chodidla</a></li><li><a href="#body">Dvě serva do těla</a></li><li><a href="#legs">Nasadit nohy</a></li><li><a href="#join">Spojit chodidla s nohama</a></li><li><a href="#labels">Označit čtyři kabely</a></li></ol></li>
 <li data-stage="e3"><a class="gs-st" href="#e3"><span>Hlava a zapojení</span><small>0,5–1 h</small></a><ol><li><a href="#eyes">Vložit oči do hlavy</a></li><li><a href="#board">Přišroubovat desku do hlavy</a></li><li><a href="#wire-servos">Zapojit serva</a></li><li><a href="#wire-sensor">Zapojit oči</a></li><li><a href="#wire-buzzer">Zapojit bzučák</a></li><li><a href="#battery">Volitelný držák baterií a kontrola zapojení</a></li></ol></li>
 <li data-stage="e4"><a class="gs-st" href="#e4"><span>První kroky</span><small>0,5–1 h</small></a><ol><li><a href="#buzzer-pin">Zacvaknout hlavu a nahrát program</a></li><li><a href="#trim">Doladit serva</a></li><li><a href="#walk">Nechat ho jít</a></li><li><a href="#close">Znovu zapnout a vyzkoušet Otta</a></li></ol></li>
@@ -90,12 +90,12 @@
 <figure class="gs-fig"><picture><source type="image/webp" srcset="../../img/assembly/otto/02-print-600.webp 600w, ../../img/assembly/otto/02-print-1200.webp 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)"><img src="../../img/assembly/otto/02-print-1200.jpg" srcset="../../img/assembly/otto/02-print-600.jpg 600w, ../../img/assembly/otto/02-print-1200.jpg 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)" alt="Šest tištěných dílů: hlava, tělo, dvě stejné nohy a dvě zrcadlově obrácená chodidla" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption><p>Hlava, tělo, dvě stejné nohy, levé a pravé chodidlo.</p></figcaption></figure>
 <div class="gs-txt">
 <p class="gs-n">Krok 2 z 19</p>
-<h3 id="print-h" tabindex="-1">Vytisknout šest dílů</h3>
-<ul class="gs-need" aria-label="Potřebujete"><li><b>≈ 100 g</b> PLA</li></ul>
+<h3 id="print-h" tabindex="-1">Stáhnout pět souborů a vytisknout šest dílů</h3>
+<ul class="gs-need" aria-label="Potřebujete"><li><b>1×</b> <a href="https://raw.githubusercontent.com/makezonefablab/OttoDIY/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_head_v3.stl">OTTO_head_v3.stl</a></li><li><b>1×</b> <a href="https://raw.githubusercontent.com/makezonefablab/OttoDIY/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_body_v3.stl">OTTO_body_v3.stl</a></li><li><b>1×</b> <a href="https://raw.githubusercontent.com/makezonefablab/OttoDIY/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_footL_v3.stl">OTTO_footL_v3.stl</a></li><li><b>1×</b> <a href="https://raw.githubusercontent.com/makezonefablab/OttoDIY/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_footR_v3.stl">OTTO_footR_v3.stl</a></li><li><b>2×</b> <a href="https://raw.githubusercontent.com/makezonefablab/OttoDIY/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_leg_v4.stl">OTTO_leg_v4.stl</a></li><li><b>≈ 100 g</b> PLA</li></ul>
 <ul class="gs-do">
-<li>V <a href="https://github.com/makezonefablab/OttoDIY/tree/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL">repozitáři projektu</a> jsou i starší verze. Stáhněte jen těchto pět souborů.</li>
-<li>V programu pro přípravu tisku vložte jednou <code>OTTO_head_v3.stl</code>, <code>OTTO_body_v3.stl</code>, <code>OTTO_footL_v3.stl</code> a <code>OTTO_footR_v3.stl</code>.</li>
-<li>Přidejte dvě kopie <code>OTTO_leg_v4.stl</code>.</li>
+<li>Stáhněte všech pět souborů výše, každý jednou. Ve složce projektu jsou i starší verze.</li>
+<li>V programu pro přípravu tisku nastavte u nohy (OTTO_leg_v4.stl) 2 kusy a u ostatních dílů po jednom.</li>
+<li>Při objednávce tisku pošlete všech pět souborů a uveďte stejné počty kusů.</li>
 <li>Nastavte vrstvu 0,15 mm, výplň 20 %, žádné podpory ani raft.<sup><a href="#sources">2</a></sup> Vytiskněte všech šest dílů.</li>
 <li>Začistěte místa, kam přijdou serva. Řežte směrem od ruky.</li>
 </ul>
