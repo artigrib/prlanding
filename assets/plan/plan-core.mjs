@@ -18,7 +18,7 @@ const DOCS_URL = /^https:\/\/(github\.com|huggingface\.co)\/|\/wiki\//;
 /* ---------------- data checks ---------------- */
 
 /** Minimal JSON Schema (2020-12 subset) validator: type, required, properties, additionalProperties (schema or false),
- *  items, enum, const, pattern, minLength, minimum, maximum, minItems, maxItems, anyOf, $ref (#/$defs/…). */
+ *  items, enum, const, pattern, minLength, maxLength, minimum, maximum, minItems, maxItems, anyOf, $ref (#/$defs/…). */
 export function validateSchema(schema, data) {
   const errors = [];
   const root = schema;
@@ -37,6 +37,7 @@ export function validateSchema(schema, data) {
     if (typeof v === 'string') {
       if (s.pattern && !new RegExp(s.pattern).test(v)) errors.push(`${path}: ${JSON.stringify(v)} does not match ${s.pattern}`);
       if (s.minLength != null && v.length < s.minLength) errors.push(`${path}: too short`);
+      if (s.maxLength != null && [...v].length > s.maxLength) errors.push(`${path}: ${[...v].length} characters, at most ${s.maxLength}`);
     }
     if (typeof v === 'number') {
       if (s.minimum != null && v < s.minimum) errors.push(`${path}: ${v} < ${s.minimum}`);
@@ -78,6 +79,11 @@ export function checkData(data, schema) {
       if (s.flag && (!s.flag_reason || !s.flag_reason_cs)) errors.push(`${where}: flag "${s.flag}" needs flag_reason and flag_reason_cs`);
       if (s.flag === 'mislabeled' && s.recommend) errors.push(`${where}: a mislabeled source cannot be recommended`);
       if (s.price != null && !s.currency) errors.push(`${where}: price without currency`);
+      // a buyer can switch a row to any recommended, priced offer on the day it is in stock: the plan has to total it then
+      // (a currency that is not a string is the schema's to report)
+      if (s.recommend && s.price != null && typeof s.currency === 'string' && s.currency && s.kind !== 'reference') {
+        try { toEur(data, s.price, s.currency); } catch { errors.push(`${where}: priced in ${s.currency}, and meta has no rate for it (fx_${s.currency.toLowerCase()}_per_eur)`); }
+      }
       // a shop label must match its link: the source URL is on the supplier's own domain, and no other supplier is named
       const sup = data.suppliers[s.supplier];
       if (sup && host(s.url) !== host(sup.url)) errors.push(`${where}: URL ${host(s.url)} is not on the supplier's domain ${host(sup.url)}`);

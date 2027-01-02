@@ -51,6 +51,12 @@ test('schema validator: types, enums, patterns, refs', () => {
   assert.deepEqual(validateSchema(s, { a: 'xy', b: 1 }), []);
   assert.equal(validateSchema(s, { a: 'y', b: 3 }).length, 2);
   assert.equal(validateSchema(s, {}).length, 1);
+  // string lengths count characters, not UTF-16 units
+  const len = { type: 'string', minLength: 1, maxLength: 3 };
+  assert.deepEqual(validateSchema(len, 'abc'), []);
+  assert.deepEqual(validateSchema(len, '𝒶𝒷𝒸'), []);
+  assert.deepEqual(validateSchema(len, 'abcd'), ['$: 4 characters, at most 3']);
+  assert.deepEqual(validateSchema(len, ''), ['$: too short']);
 });
 
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);

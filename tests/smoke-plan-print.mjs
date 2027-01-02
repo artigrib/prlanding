@@ -91,27 +91,88 @@ for (const [L, label] of [['cs', 'Tištěné díly pro LeKiwi'], ['en', 'Printed
     }
   });
 
-// All 16 variant hints occur in these default plans. Check the source itself, independently of
-// the fields buildPlan passes to the row. Several SO-102 sizes share the same shop URL.
-for (const [id, count] of Object.entries({ otto: 3, lekiwi: 1, so102: 7, svrn: 2, exomy: 1, vert150: 2 })) {
-  const { components } = JSON.parse(fs.readFileSync(`plan/${id}/data.json`, 'utf8'));
-  const picks = components.flatMap(c => c.sources.filter(s => s.pick).map(s => [c.id, s]));
-  for (const L of ['cs', 'en']) await check(`${id} ${L}: shop variants are visible before opening details`, L, async p => {
-    assert.equal(picks.length, count);
-    await open(p, id, L);
-    for (const [component, source] of picks) {
-      const row = p.locator(`.plan-line:has(input[data-k$="|${component}|${source.id}"])`);
-      const hint = row.locator('.pl-pick');
-      assert.ok(await hint.isVisible(), component);
-      assert.equal((await hint.innerText()).replace(/\u00a0/g, ' '), source.pick[L], component);
-      const link = row.locator('.pc-buy, .pl-src a');
-      assert.equal(await link.getAttribute('aria-describedby'), await hint.evaluate(el => el.id), component);
-      const details = row.locator('.pc-more, .pl-more');
-      assert.equal(await details.getAttribute('open'), null, component);
-      assert.ok((await details.textContent()).replace(/\u00a0/g, ' ').includes(L === 'cs' ? source.note_cs : source.note), component);
+// Variant hints (#219). Every source with "pick" that a buyer can select today, in every plan, is checked where the
+// buyer meets it: in the plan as it opens, in another configuration or module, or after the row is switched to that
+// source. The view comes from the plan's own data, so a new part, plan or configuration needs no entry here. The
+// reference is the source itself, independently of the fields buildPlan passes to the row. Several SO-102 sizes
+// share the same shop URL.
+const optionSets = (data) => Object.entries(data.options || {}).reduce((acc, [k, o]) => acc.flatMap((a) => Object.keys(o.values).map((v) => ({ ...a, [k]: v }))), [{}]);
+function hintViews(data) {
+  const views = new Map(), hidden = [];
+  for (const c of data.components) for (const source of c.sources.filter((s) => s.pick)) {
+    let best = null;
+    for (const [ci, config] of Object.keys(data.configs).entries()) for (const all of optionSets(data)) {
+      // the page leaves out the parts that come with other parts (supplier "none")
+      const line = buildPlan(data, { config, ...all }).groups.filter((g) => g.supplier !== 'none').flatMap((g) => g.lines).find((l) => l.component === c.id);
+      if (!line) continue;
+      const swap = line.source !== source.id;
+      if (swap && !line.alternatives.some((a) => a.id === source.id && a.selectable)) continue;
+      const options = Object.fromEntries(Object.entries(all).filter(([k, v]) => v !== data.options[k].default));
+      const steps = (swap ? 4 : 0) + (ci ? 1 : 0) + Object.keys(options).length;   // the fewest clicks from the plan as it opens
+      if (!best || steps < best.steps) best = { steps, config: ci ? config : null, options, swap: swap ? [c.id, source.id] : null };
     }
-  });
+    if (!best) { hidden.push(`${c.id} / ${source.id}`); continue; }
+    const key = JSON.stringify([best.config, best.options, best.swap]);
+    if (!views.has(key)) views.set(key, { ...best, rows: [] });
+    views.get(key).rows.push([c.id, source]);
+  }
+  return { views: [...views.values()], hidden };
 }
+// The configuration radios are one group, or two on SO-101 (arms and voltage): try them until the rows are that configuration's.
+async function showConfig(p, config) {
+  const shown = () => p.evaluate((c) => [...document.querySelectorAll('.plan-line input[data-k]')].some((i) => i.dataset.k.startsWith(c + '|')), config);
+  const values = (name) => p.locator(`input[name="${name}"]`).evaluateAll((els) => els.map((e) => e.value));
+  const volts = await values('fv');
+  for (const robot of await values('robot')) for (const fv of volts.length ? volts : [null]) {
+    if (await shown()) return;
+    await choose(p, 'robot', robot);
+    if (fv) await choose(p, 'fv', fv);
+  }
+  assert.ok(await shown(), `the page cannot show the configuration "${config}"`);
+}
+const hinted = new Set();   // part/source pairs with a hint, as the data has them: stock does not change this number
+for (const id of fs.readdirSync('plan').filter((d) => fs.existsSync(`plan/${d}/data.json`))) {
+  const data = JSON.parse(fs.readFileSync(`plan/${id}/data.json`, 'utf8'));
+  for (const c of data.components) for (const source of c.sources) if (source.pick) hinted.add(`${c.part}/${source.id}`);
+  const { views, hidden } = hintViews(data);
+  // A sold-out second offer cannot be selected today: that is stock, not a fault, and the price tracker changes stock
+  // on its own. tests/plan-library.test.mjs fails when a hint can never be shown.
+  for (const h of hidden) console.log(`note ${id}: ${h} cannot be selected on the page today, its hint is not checked`);
+  for (const view of views) {
+    const where = [view.config, ...Object.entries(view.options).map(([k, v]) => `${k} ${v}`), view.swap && `row switched to ${view.swap[1]}`].filter(Boolean).join(', ');
+    for (const L of ['cs', 'en']) await check(`${id} ${L}: shop variants are visible before opening details${where && ` (${where})`}`, L, async (p) => {
+      await open(p, id, L);
+      if (view.config) await showConfig(p, view.config);
+      for (const [k, v] of Object.entries(view.options)) await choose(p, k, v);
+      if (view.swap) {
+        const [component, to] = view.swap;
+        const row = p.locator(`.plan-line:has(input[data-k*="|${component}|"])`).first();
+        await row.locator('.plan-alts > summary, .pc-more > summary').click();
+        await row.locator(`button[data-swap="${component}"][data-src="${to}"]`).click();
+      }
+      for (const [component, source] of view.rows) {
+        const rows = p.locator(`.plan-line:has(input[data-k$="|${component}|${source.id}"])`);
+        await rows.first().waitFor({ timeout: 5000 }).catch(() => assert.fail(view.swap && view.swap[0] === component
+          ? `${component}: the row did not switch to ${source.id} after its "use this source" button` : `${component}: no row buys from ${source.id}`));
+        for (const row of await rows.all()) {
+          const hint = row.locator('.pl-pick');
+          assert.ok(await hint.isVisible(), `${component}: the row shows no hint`);
+          const text = (await hint.innerText()).replace(/\u00a0/g, ' ');
+          assert.equal(text, source.pick[L], `${component}: the hint reads "${text}", the source says "${source.pick[L]}"`);
+          const link = row.locator('.pc-buy, .pl-src a');
+          assert.equal(await link.getAttribute('aria-describedby'), await hint.evaluate((el) => el.id), `${component}: the shop link is not described by the hint`);
+          // the long note is optional: a full row without one has no Details of its own
+          const details = row.locator('.pc-more, .pl-more');
+          if (await details.count()) assert.equal(await details.getAttribute('open'), null, `${component}: Details is open`);
+          if (source.note_cs) assert.ok((await details.textContent()).replace(/\u00a0/g, ' ').includes(L === 'cs' ? source.note_cs : source.note), `${component}: the longer note is not in Details`);
+        }
+      }
+    });
+  }
+}
+// the 16 hints of #219, counted in the generated data: fewer means that hints were lost on the way to
+// plan/<id>/data.json, or removed on purpose
+if (hinted.size < 16) { console.log(`FAIL sources with a variant hint in plan/*/data.json: ${hinted.size}, at least 16 expected`); failed++; }
 
 await browser.close();
 if (failed) { console.log(`${failed} failed`); process.exit(1); }
