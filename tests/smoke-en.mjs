@@ -309,6 +309,31 @@ await check('language banner: suggest once, no layout shift, remember dismissal'
   if (p.url().includes('/en/')) e.push('redirected');
 }, { locale: 'en-US', init: () => { window.__cls = 0; new PerformanceObserver(l => { for (const x of l.getEntries()) if (!x.hadRecentInput) window.__cls += x.value; }).observe({ type: 'layout-shift', buffered: true }); } });
 
+// A plan link opens one step. The language suggestion can stay open as the builder moves on.
+for (const [guide, locale] of [['/navody/otto-sestaveni/', 'en-US'], ['/en/guides/otto-assembly/', 'cs-CZ']]) {
+  await check(`Otto language switch keeps focus visible and follows the step from ${guide}`, guide + '#print', async (p, e) => {
+    await p.locator('.lang-banner').waitFor();
+    await p.locator('#print-h').focus();
+    for (const stop of await p.locator('#print :is(a, button, summary):visible').all()) {
+      await p.keyboard.press('Tab');
+      const visible = await stop.evaluate(a => {
+        const r = a.getBoundingClientRect();
+        return document.activeElement === a && a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      });
+      if (!visible) e.push('skipped or covered: ' + await stop.innerText());
+    }
+    await p.keyboard.press('ArrowRight');
+    await p.locator('#nano.cur').waitFor();
+    for (const selector of ['.lang-sw a', '.lang-banner a']) {
+      if (await p.locator(selector).evaluate(a => a.hash) !== '#nano') e.push(selector + ' lost the Nano step');
+    }
+    await p.locator('.lang-banner a').press('Enter');
+    await p.waitForURL(u => u.pathname !== guide, { waitUntil: 'domcontentloaded' });
+    await isLang(p, e, locale.slice(0, 2));
+    if (!await p.locator('#nano.cur').isVisible()) e.push('switched to the wrong step');
+  }, { locale, viewport: { width: 320, height: 680 } });
+}
+
 if (!process.env.SKIP_SIMS) {
   await check('sim so101 ?lang=en', '/sim/so101/?test=1&lang=en', async (p, e) => {
     await p.waitForFunction(() => window.__sim, null, { timeout: 120000 });

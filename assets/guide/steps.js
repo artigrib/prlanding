@@ -28,6 +28,8 @@
       a.classList.toggle('done', done); if (done) n++;
     });
     now.textContent = nav.querySelector('li.cur .gs-st span').textContent;
+    // Both translations share step ids. The banner may still point to the step opened from the plan.
+    document.querySelectorAll('.lang-sw a[data-lang], .lang-banner a[data-lang]').forEach(function (a) { a.hash = el.id; });
     bar.firstChild.style.width = n / steps.length * 100 + '%';
     prev.disabled = i === 0;
     var last = i === steps.length - 1;

@@ -85,13 +85,30 @@
   .gs-on .gs-nav li[data-stage]:not(.cur) ol{display:block}
   .gs-end{margin:32px 0 0}
   .gs-on .gs-go{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
-  html:has(.gs-on){scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  html:has(.gs-on){--gs-controls:calc(88px + env(safe-area-inset-bottom));scroll-padding-bottom:var(--gs-controls)}
+  html:has(.gs-on):has(.lang-banner){scroll-padding-top:112px} /* two-row header returns on Shift+Tab */
   body:has(.gs-on) .site-f{padding-bottom:96px}
-  body:has(.gs-on) .lang-banner{bottom:calc(88px + env(safe-area-inset-bottom))}
+  body:has(.gs-on) .lang-banner{bottom:var(--gs-controls)}
+}
+/* Leave room for the language suggestion (85px on two lines) above the controls while it is open. */
+@media screen{
+  html:has(.gs-on):has(.lang-banner){
+    --gs-clearance:calc(var(--gs-controls,16px) + var(--gs-banner,96px));
+    scroll-padding-bottom:var(--gs-clearance)
+  }
+  html:has(.gs-on):has(.lang-banner) .site-f{padding-bottom:var(--gs-clearance)}
+}
+/* On short screens keep the switch and dismiss button, and let the header scroll away. */
+@media (max-height:380px){
+  html:has(.gs-on):has(.lang-banner){--gs-banner:46px;scroll-padding-top:8px}
+  body:has(.gs-on):has(.lang-banner) .site-h{position:static}
+  body:has(.gs-on) .lang-banner{padding-block:0}
+  body:has(.gs-on) .lang-banner span{display:none}
 }
 @media (prefers-reduced-motion:reduce){.gs-bar i{transition:none}}
 @media print{
   .rt,.gs-nav,.gs-go,.gs-bar,.gs-n{display:none!important}
+  body:has(.gs) .lang-banner{display:none}
   .gs{display:block}.gs-end{margin-left:0}
   .gs-on .section:not(.cur){display:block}
   .gs-step,.gs-on .gs-step:not(.cur){display:grid;grid-template-columns:2fr 3fr;break-inside:avoid;margin-top:16pt}
