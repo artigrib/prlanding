@@ -356,8 +356,8 @@
     "prusa",
     "craftcloud"
    ],
-   "line_name": "Printed parts, base + arms (estimate)",
-   "line_name_cs": "Tištěné díly, základna + ruce (odhad)",
+   "line_name": "Printed parts for LeKiwi (estimate)",
+   "line_name_cs": "Tištěné díly pro LeKiwi (odhad)",
    "note": "No published price: upload the STLs for a quote. Range is our estimate.",
    "note_cs": "Cena není zveřejněná: nahrajte STL a nechte si udělat nabídku. Rozpětí je náš odhad."
   }

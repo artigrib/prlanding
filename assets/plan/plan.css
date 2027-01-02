@@ -186,7 +186,7 @@
 .pc .plan-grp header span{font-size:15px;color:var(--mute);text-align:right}
 .pc .plan-lines{margin:0}
 .pc .pg-vat{padding-top:10px}
-.pc-line{grid-template-columns:24px minmax(0,1fr) auto 72px;gap:0 16px;padding:12px 0 0;font-size:16px}
+.pc-line{grid-template-columns:24px minmax(0,1fr) auto minmax(72px,max-content);gap:0 16px;padding:12px 0 0;font-size:16px}
 .pc-line>input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ink)}
 .pc-name{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .pc-name label{font-weight:500;line-height:1.35;cursor:pointer}

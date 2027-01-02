@@ -147,9 +147,11 @@ watchShopClicks(document, { suppliers: data.suppliers, robot: ROBOT,
 
 // short layout (page.compact in the robot's map): short part names and the guide step of each part come with the page
 const C = host.dataset.compact ? JSON.parse(host.dataset.compact) : null;
-const CT = L === 'en' ? { buy: 'Buy', files: 'Files', step: (n, t) => `Step ${n}: ${t}`, more: 'Details', incl: 'incl. VAT and shipping', wait: (n) => `longest wait: ${n}`, bought: (a, b) => `Bought ${a} of ${b}`, out: 'Not in stock, check the date at the shop' }
-  : { buy: 'Koupit', files: 'Soubory', step: (n, t) => `Krok ${n}: ${t}`, more: 'Podrobnosti', incl: 's DPH a dopravou', wait: (n) => `nejdéle čekáte na: ${n}`, bought: (a, b) => `Koupeno ${a} z ${b}`, out: 'Není skladem, ověřte termín v obchodě' };
-const nameOf = (l) => (C && C.short[l.component]) || pick(l, 'name');
+const CT = L === 'en' ? { buy: 'Buy', files: 'Files', quote: 'Request a quote', step: (n, t) => `Step ${n}: ${t}`, more: 'Details', incl: 'incl. VAT and shipping', wait: (n) => `longest wait: ${n}`, bought: (a, b) => `Bought ${a} of ${b}`, out: 'Not in stock, check the date at the shop' }
+  : { buy: 'Koupit', files: 'Soubory', quote: 'Poptat tisk', step: (n, t) => `Krok ${n}: ${t}`, more: 'Podrobnosti', incl: 's DPH a dopravou', wait: (n) => `nejdéle čekáte na: ${n}`, bought: (a, b) => `Koupeno ${a} z ${b}`, out: 'Není skladem, ověřte termín v obchodě' };
+// the short name of the printed parts is the filament to buy; with a print service the row is the service itself (the price says "estimate")
+const nameOf = (l) => (l.source === 'quote' ? pick(l, 'name').replace(/ \((odhad|estimate)\)$/, '') : (C && C.short[l.component]) || pick(l, 'name'));
+const actionOf = (l) => ({ filament: CT.files, quote: CT.quote })[l.source] || CT.buy;
 
 const form = $('plan-form');
 const OPTS = [...new Set([...form.querySelectorAll('input[type=radio]')].map((i) => i.name))];   // robot, print, module…
@@ -283,14 +285,15 @@ function compactLine(l, gi) {
   const id = `ord-${gi}-${l.component.replace(/[^a-z0-9]/gi, '-')}${l.arm ? '-' + l.arm : ''}`, step = C.steps[l.component];
   const servo = !!(l.arm && data.variants && data.variants.arms && /\.servo\./.test(l.component));   // which arm and joints: sort the servos by it
   const warn = [soldOut(l) || stockState(l.stock, TODAY).backorder ? CT.out : '', l.flag ? (L === 'cs' ? l.flag_reason_cs : l.flag_reason) : ''].filter(Boolean).join(' ');
+  const counted = l.source === 'quote' && nameOf(l).includes(`, ${l.qty} `);   // "Printed parts, 2 arms" already says how many
   const price = l.range_eur ? rngE(l.range_eur) : eur(l.subtotal_eur);
   const alts = l.alternatives.map((a) => `<li>${a.recommend ? '' : `<span class="pb pb-no">${S.notRec}</span> `}<a href="${esc(a.url)}" rel="noopener">${esc(a.label)}</a> · ${a.price == null ? '—' : money(a.price, a.currency) + (a.per > 1 ? ` / ${a.per} ${S.qty}` : '')} ${badge(a.status, a.checked)}${a.stock ? ` <span class="muted">${esc(stock(a.stock, a.checked))}</span>` : ''}${a.flag ? `<br><span class="${flagCls(a)}">${esc(L === 'cs' ? a.flag_reason_cs : a.flag_reason)}</span>` : ''}${a.reviews ? '<br>' + reviews(a.reviews) : ''}${a.selectable ? `<br><button type="button" class="btn-link" data-swap="${esc(l.component)}" data-src="${esc(a.id === l.default_source ? '' : a.id)}">${a.id === l.default_source ? S.useDefault : S.useSrc}<span class="sr-only"> (${esc(a.label)})</span></button>` : ''}</li>`).join('');
   return `<li class="plan-line pc-line" id="pl-${esc(l.component.replace(/[^a-z0-9]/gi, '-'))}">
 <input type="checkbox" id="${id}" data-k="${esc(cKey(l))}"${state.ordered[cKey(l)] ? ' checked' : ''}>
-<div class="pc-name"><label for="${id}">${l.qty > 1 ? `${l.qty}× ` : ''}${esc(nameOf(l))}</label>
+<div class="pc-name"><label for="${id}">${l.qty > 1 && !counted ? `${l.qty}× ` : ''}${esc(nameOf(l))}</label>
 ${servo ? `<span class="pc-role" data-testid="plan-role">${esc(roleOf(l))}</span>` : ''}${step ? `<a class="pc-step" href="${guideUrl(step[0])}">${esc(CT.step(step[1], step[2]))}</a>` : ''}${warn ? `<span class="pc-warn">${esc(warn)}</span>` : ''}</div>
 <span class="pc-price">${price}${l.status === 'estimate' ? ` <small>${S.est}</small>` : ''}</span>
-<a class="pc-buy" href="${esc(l.url)}" rel="noopener">${l.source === 'filament' ? CT.files : CT.buy}<span class="sr-only"> (${esc(nameOf(l))})</span></a>
+<a class="pc-buy" href="${esc(l.url)}" rel="noopener">${actionOf(l)}<span class="sr-only"> (${esc(nameOf(l))})</span></a>
 <details class="pc-more"><summary>${CT.more}<span class="sr-only"> (${esc(nameOf(l))})</span></summary><div>
 <p>${esc(pick(l, 'name'))}${roleOf(l) && !servo ? `. ${esc(roleOf(l))}` : ''}</p>
 <p>${l.price == null || l.range_eur ? '' : `${money(l.price, l.currency)}${l.per > 1 ? ` / ${l.per} ${S.qty}` : ` ${S.perPiece}`} · `}${badge(l.status, l.checked)}${l.stock ? ` · ${esc(stock(l.stock, l.checked))}` : ''}${l.print_hours ? ` · ${S.printNote} ${rng(l.print_hours)} ${S.h} (${S.est})` : ''}</p>
