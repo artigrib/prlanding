@@ -145,7 +145,7 @@
    "filament_czk_per_kg": 450,
    "material": "PLA",
    "status": "estimate",
-   "stl_url": "https://www.thingiverse.com/thing:1568652",
+   "stl_url": "https://github.com/makezonefablab/OttoDIY/tree/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL",
    "note": "Six parts (head, body, 2 legs, 2 feet), PLA, no supports, 0.15 mm, 20 % infill; grams are our estimate.",
    "note_cs": "Šest dílů (hlava, tělo, 2 nohy, 2 chodidla), PLA, bez podpor, 0,15 mm, výplň 20 %; gramáž je náš odhad."
   },

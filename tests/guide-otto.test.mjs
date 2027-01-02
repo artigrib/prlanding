@@ -68,6 +68,19 @@ for (const L of ['cs', 'en']) {
   });
 }
 
+test('Otto print row and step 2 use the same five files for six parts', () => {
+  const folder = '34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL';
+  const files = ['OTTO_head_v3.stl', 'OTTO_body_v3.stl', 'OTTO_footL_v3.stl', 'OTTO_footR_v3.stl', 'OTTO_leg_v4.stl'];
+  const plan = JSON.parse(read('plan/otto/data.json'));
+  assert.equal(plan.printing.self.stl_url, `https://github.com/makezonefablab/OttoDIY/tree/${folder}`);
+  for (const L of ['cs', 'en']) {
+    const step = SRC[L].split('id="print"')[1].split('</article>')[0];
+    const links = [...step.matchAll(/<li><b>(\d+)×<\/b>\s*<a href="([^"]+)">([^<]+)<\/a><\/li>/g)];
+    assert.deepEqual(links.map(([, qty, url, label]) => [qty, url, label]), files.map(file =>
+      [file === 'OTTO_leg_v4.stl' ? '2' : '1', `https://raw.githubusercontent.com/makezonefablab/OttoDIY/${folder}/${file}`, file]), L);
+  }
+});
+
 test('the plan buys a passive buzzer and the stacked battery holder the guide describes', () => {
   assert.equal(MAP.components.find(c => c.id === 'otto.buzzer').part, 'buzzer-passive-5v');
   assert.match(JSON.parse(read('data/parts/battery-holder-4xaa-leads.json')).sources[0].note, /2×2/);

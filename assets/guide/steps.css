@@ -85,6 +85,7 @@
   .gs-on .gs-nav li[data-stage]:not(.cur) ol{display:block}
   .gs-end{margin:32px 0 0}
   .gs-on .gs-go{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+  html:has(.gs-on){scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   body:has(.gs-on) .site-f{padding-bottom:96px}
   body:has(.gs-on) .lang-banner{bottom:calc(88px + env(safe-area-inset-bottom))}
 }

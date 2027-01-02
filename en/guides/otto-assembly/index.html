@@ -49,7 +49,7 @@
 <script>document.getElementById('gs').classList.add('gs-on')</script>
 <details class="gs-nav" id="gs-nav" open><summary><span id="gs-now">Assembly steps</span><span class="gs-all">All steps</span></summary>
 <nav aria-label="Assembly steps"><ol>
-<li data-stage="e1"><a class="gs-st" href="#e1"><span>Parts and printing</span><small>0.2–0.5 h</small></a><ol><li><a href="#prepare">Get the tools and parts ready</a></li><li><a href="#print">Print the six parts</a></li></ol></li>
+<li data-stage="e1"><a class="gs-st" href="#e1"><span>Parts and printing</span><small>0.2–0.5 h</small></a><ol><li><a href="#prepare">Get the tools and parts ready</a></li><li><a href="#print">Download five files and print six parts</a></li></ol></li>
 <li data-stage="e2"><a class="gs-st" href="#e2"><span>Servos and legs</span><small>0.5–1 h</small></a><ol><li><a href="#nano">Set up the Nano and the computer</a></li><li><a href="#centre">Centre the servos</a></li><li><a href="#feet">Fit a servo into each foot</a></li><li><a href="#body">Fit two servos into the body</a></li><li><a href="#legs">Fit the legs</a></li><li><a href="#join">Join the feet and legs</a></li><li><a href="#labels">Label the four cables</a></li></ol></li>
 <li data-stage="e3"><a class="gs-st" href="#e3"><span>Head and wiring</span><small>0.5–1 h</small></a><ol><li><a href="#eyes">Put the eyes into the head</a></li><li><a href="#board">Screw the board into the head</a></li><li><a href="#wire-servos">Connect the servos</a></li><li><a href="#wire-sensor">Connect the eyes</a></li><li><a href="#wire-buzzer">Connect the buzzer</a></li><li><a href="#battery">Optional battery holder and wiring check</a></li></ol></li>
 <li data-stage="e4"><a class="gs-st" href="#e4"><span>First steps</span><small>0.5–1 h</small></a><ol><li><a href="#buzzer-pin">Fit the head and upload the code</a></li><li><a href="#trim">Trim the servos</a></li><li><a href="#walk">Let it walk</a></li><li><a href="#close">Restart Otto and test again</a></li></ol></li>
@@ -90,12 +90,12 @@
 <figure class="gs-fig"><picture><source type="image/webp" srcset="../../../img/assembly/otto/02-print-600.webp 600w, ../../../img/assembly/otto/02-print-1200.webp 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)"><img src="../../../img/assembly/otto/02-print-1200.jpg" srcset="../../../img/assembly/otto/02-print-600.jpg 600w, ../../../img/assembly/otto/02-print-1200.jpg 1200w" sizes="(min-width: 1000px) 46vw, calc(100vw - 32px)" alt="The six printed parts: head, body, two identical legs and two mirror-image feet" width="1200" height="900" loading="lazy" decoding="async"></picture><figcaption><p>Head, body, two identical legs, left and right foot.</p></figcaption></figure>
 <div class="gs-txt">
 <p class="gs-n">Step 2 of 19</p>
-<h3 id="print-h" tabindex="-1">Print the six parts</h3>
-<ul class="gs-need" aria-label="You need"><li><b>≈ 100 g</b> PLA</li></ul>
+<h3 id="print-h" tabindex="-1">Download five files and print six parts</h3>
+<ul class="gs-need" aria-label="You need"><li><b>1×</b> <a href="https://raw.githubusercontent.com/makezonefablab/OttoDIY/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_head_v3.stl">OTTO_head_v3.stl</a></li><li><b>1×</b> <a href="https://raw.githubusercontent.com/makezonefablab/OttoDIY/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_body_v3.stl">OTTO_body_v3.stl</a></li><li><b>1×</b> <a href="https://raw.githubusercontent.com/makezonefablab/OttoDIY/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_footL_v3.stl">OTTO_footL_v3.stl</a></li><li><b>1×</b> <a href="https://raw.githubusercontent.com/makezonefablab/OttoDIY/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_footR_v3.stl">OTTO_footR_v3.stl</a></li><li><b>2×</b> <a href="https://raw.githubusercontent.com/makezonefablab/OttoDIY/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL/OTTO_leg_v4.stl">OTTO_leg_v4.stl</a></li><li><b>≈ 100 g</b> PLA</li></ul>
 <ul class="gs-do">
-<li>The <a href="https://github.com/makezonefablab/OttoDIY/tree/34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL">project’s repository</a> includes older versions. Download only these five files.</li>
-<li>In your printing software, load one each of <code>OTTO_head_v3.stl</code>, <code>OTTO_body_v3.stl</code>, <code>OTTO_footL_v3.stl</code> and <code>OTTO_footR_v3.stl</code>.</li>
-<li>Add two copies of <code>OTTO_leg_v4.stl</code>.</li>
+<li>Download each file above once. The project folder also contains older versions.</li>
+<li>In your printing software, set the quantity to 2 for the leg and 1 for each other part.</li>
+<li>If you use a print service, upload all five files and specify the same quantities.</li>
 <li>Set 0.15 mm layers, 20% infill, no supports and no raft.<sup><a href="#sources">2</a></sup> Print all six pieces.</li>
 <li>Clean the spots where the servos sit. Cut away from your hand.</li>
 </ul>

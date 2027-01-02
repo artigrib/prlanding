@@ -4,6 +4,10 @@
 // Pictures: tools/render-kit/otto-steps.mjs, drawn from the same manual (img/assembly/otto/NOTICE.txt).
 const REPO = 'https://github.com/makezonefablab/OttoDIY';
 const PIN = '34bdbaafc3e2b33659bed06a2583d0872da2bd69/OTTO_V02_BOM_STP_STL';
+const printFiles = [
+  ['1×', 'OTTO_head_v3.stl'], ['1×', 'OTTO_body_v3.stl'],
+  ['1×', 'OTTO_footL_v3.stl'], ['1×', 'OTTO_footR_v3.stl'], ['2×', 'OTTO_leg_v4.stl']
+].map(([qty, file]) => [qty, `<a href="https://raw.githubusercontent.com/makezonefablab/OttoDIY/${PIN}/${file}">${file}</a>`]);
 
 const table = (label, head, rows) => `<div class="doc-t-wrap" tabindex="0" role="region" aria-label="${label}"><table class="doc-t">
 <thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
@@ -136,14 +140,14 @@ export default {
       fig: '02-print',
       parts: ['otto.printed'],
       cs: {
-        t: 'Vytisknout šest dílů',
+        t: 'Stáhnout pět souborů a vytisknout šest dílů',
         alt: 'Šest tištěných dílů: hlava, tělo, dvě stejné nohy a dvě zrcadlově obrácená chodidla',
         cap: 'Hlava, tělo, dvě stejné nohy, levé a pravé chodidlo.',
-        need: [['≈ 100 g', 'PLA']],
+        need: [...printFiles, ['≈ 100 g', 'PLA']],
         do: [
-          `V <a href="${REPO}/tree/${PIN}">repozitáři projektu</a> jsou i starší verze. Stáhněte jen těchto pět souborů.`,
-          'V programu pro přípravu tisku vložte jednou <code>OTTO_head_v3.stl</code>, <code>OTTO_body_v3.stl</code>, <code>OTTO_footL_v3.stl</code> a <code>OTTO_footR_v3.stl</code>.',
-          'Přidejte dvě kopie <code>OTTO_leg_v4.stl</code>.',
+          'Stáhněte všech pět souborů výše, každý jednou. Ve složce projektu jsou i starší verze.',
+          'V programu pro přípravu tisku nastavte u nohy (OTTO_leg_v4.stl) 2 kusy a u ostatních dílů po jednom.',
+          'Při objednávce tisku pošlete všech pět souborů a uveďte stejné počty kusů.',
           'Nastavte vrstvu 0,15 mm, výplň 20 %, žádné podpory ani raft.[2] Vytiskněte všech šest dílů.',
           'Začistěte místa, kam přijdou serva. Řežte směrem od ruky.'
         ],
@@ -155,14 +159,14 @@ export default {
         check: ['Vytištěné je levé i pravé chodidlo; jsou zrcadlově obrácená.', 'Servo jde do každého chodidla i nohy zasunout bez násilí.', 'Otvory pro hřídele serv jsou čisté.']
       },
       en: {
-        t: 'Print the six parts',
+        t: 'Download five files and print six parts',
         alt: 'The six printed parts: head, body, two identical legs and two mirror-image feet',
         cap: 'Head, body, two identical legs, left and right foot.',
-        need: [['≈ 100 g', 'PLA']],
+        need: [...printFiles, ['≈ 100 g', 'PLA']],
         do: [
-          `The <a href="${REPO}/tree/${PIN}">project’s repository</a> includes older versions. Download only these five files.`,
-          'In your printing software, load one each of <code>OTTO_head_v3.stl</code>, <code>OTTO_body_v3.stl</code>, <code>OTTO_footL_v3.stl</code> and <code>OTTO_footR_v3.stl</code>.',
-          'Add two copies of <code>OTTO_leg_v4.stl</code>.',
+          'Download each file above once. The project folder also contains older versions.',
+          'In your printing software, set the quantity to 2 for the leg and 1 for each other part.',
+          'If you use a print service, upload all five files and specify the same quantities.',
           'Set 0.15 mm layers, 20% infill, no supports and no raft.[2] Print all six pieces.',
           'Clean the spots where the servos sit. Cut away from your hand.'
         ],
