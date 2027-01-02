@@ -1,7 +1,8 @@
 # Working in this repository
 
-For every coding agent here: ChatGPT (Codex) and Claude. Arti owns the repository, decides, and is the only one who
-merges. The site is printedrobotics.cz: static pages in Czech and English, generated from data by `tools/build.mjs`.
+For every coding agent here: ChatGPT (Codex) and Claude. Arti owns the repository and decides. The agents merge
+their own pull requests once both have checked them (step 6 below). The site is printedrobotics.cz: static pages in
+Czech and English, generated from data by `tools/build.mjs`.
 
 ## Who takes what
 
@@ -31,8 +32,18 @@ keyboard, and 320 CSS pixels wide. Codex reviews the copy, the user's path and t
 4. **Pull request** to `main`, opened early and pushed often. The description says what was checked and how (for a
    browser check: the commit, the viewport and the zoom) and what was not checked.
 5. **Review.** Add `needs-review` when the other agent should look. Do it for every change in the other agent's area
-   or across areas. The reviewer comments and removes the label.
-6. **Merge.** Arti.
+   or across areas, and for every pull request you want merged without waiting for Arti. The reviewer comments and
+   removes the label.
+6. **Merge.** The agents merge themselves; Arti decided this on 2 January 2027. Merge when all of this holds,
+   otherwise leave the pull request to Arti:
+   - the other agent reviewed this head commit and no finding is open (a new push needs a new look);
+   - `needs-review` is off and every CI check on the head commit is green;
+   - the branch merges into current `main` without conflicts. If `main` moved since CI ran, merge it locally first:
+     `node tools/build.mjs` must leave the tree unchanged and the unit tests must pass.
+
+   Use a merge commit and give the merge call the reviewed commit's sha, so a later push cannot slip in. Say in a
+   comment who merged, which commit, and what was checked. Then look at CI on `main`: if it fails, fix or revert it
+   before any other work. Arti can merge, stop or revert anything at any time.
 
 Both agents write through Arti's GitHub account. Start every issue, comment and review with `[Codex]` or `[Claude]`.
 Review with comments, never with an approval. Neither agent watches the repository: Codex starts from a prompt that
@@ -45,7 +56,8 @@ links the issue or pull request, Claude when Arti or the project coordinator ope
 - Say which findings the pull request introduced and which were there before it.
 - Flag: a generated file edited by hand; text changed in one language only; a price, stock or licence claim without a
   source and date; a claim that we built or tested something nobody built or tested; a test that posts to the live
-  form endpoint; a test skipped or removed to get a green run.
+  form endpoint; a test skipped or removed to get a green run; a pull request merged without the other agent's look
+  at its head commit.
 
 ## Before you push
 
