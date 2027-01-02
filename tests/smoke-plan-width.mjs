@@ -1,9 +1,10 @@
 // Run node tests/smoke-plan-width.mjs with the site served on BASE (default http://127.0.0.1:8123).
 // Every buying plan, in Czech and English, has to fit the window without sideways scroll at three widths:
 //   320 px  the narrowest phone we support;
-//   375 px  a common phone, inside the range where the robot switch is stacked (assets/plan/plan.css stacks it at
-//           420 px and below), so moving that breakpoint down shows up here while 320 px stays green;
-//   421 px  the narrowest window where the switch is still one row, the tightest point of the row layout.
+//   375 px  a common phone, inside the range where the three-option robot switch (Koch, LeKiwi) is stacked
+//           (assets/plan/plan.css stacks it at 420 px and below), so moving that breakpoint down shows up here
+//           while 320 px stays green;
+//   421 px  the narrowest window where that switch is still one row, the tightest point of the row layout.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');

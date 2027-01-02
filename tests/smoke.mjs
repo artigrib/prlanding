@@ -28,6 +28,11 @@ async function check(name, path, fn) {
   else console.log(`ok   ${name}`);
   await ctx.close();
 }
+// A buying plan draws itself from data.json, which can still be on its way when the page fires load. A check that
+// leaves or reloads a plan has to wait for the plan first: otherwise the browser aborts that request and plan.js
+// reports "Failed to fetch" as a page error of the check. CI's Chromium 141 does this when the answer is a few
+// milliseconds late; Chromium 159 drops the error together with the page.
+const planReady = p => p.waitForSelector('#plan[data-ready="1"]');
 
 // home = the SO-101 path only (try -> buy -> build); everything else is one click away in the footer
 await check('home carries only the path', '/', async p => {
@@ -252,16 +257,18 @@ await check('guide otto: a question is sent once, about the step it was written 
   await p.locator('#gf-help-q').fill('');
   if (!/kroku\s16/.test(await p.locator('.gs-at').innerText())) throw new Error('an erased draft keeps the old step');
   // a step opened by a link survives the trip through Parts
-  await p.goto(`${BASE}/plan/otto/`); await p.goto(`${BASE}/navody/otto-sestaveni/#wire-buzzer`);
-  await p.goto(`${BASE}/plan/otto/`); await p.goto(`${BASE}/navody/otto-sestaveni/`);
+  await p.goto(`${BASE}/plan/otto/`); await planReady(p); await p.goto(`${BASE}/navody/otto-sestaveni/#wire-buzzer`);
+  await p.goto(`${BASE}/plan/otto/`); await planReady(p); await p.goto(`${BASE}/navody/otto-sestaveni/`);
   if (!p.url().endsWith('#wire-buzzer')) throw new Error('step not remembered: ' + p.url());
 });
 await check('guide otto: every step shows when steps.js fails to load', '/plan/otto/', async p => {
+  await planReady(p);
   await p.route('**/assets/guide/steps.js', r => r.abort());
   await p.goto(`${BASE}/navody/otto-sestaveni/`);
   if (!await p.locator('#wire-buzzer-h').isVisible()) throw new Error('steps hidden');
 });
 for (const file of ['app.js', 'guide/steps.js']) await check(`guide otto: no form without ${file}`, '/plan/otto/', async p => {
+  await planReady(p);
   await p.route(`**/assets/${file}`, r => r.fulfill({ contentType: 'text/javascript', body: '' }));
   await p.goto(`${BASE}/navody/otto-sestaveni/#close`);
   if (file !== 'guide/steps.js') await p.locator('.gs-next').click();
@@ -412,6 +419,7 @@ await check('plan so101: totals, variant guard, checker, local state', '/plan/so
   if (offsite.length) throw new Error('off-site requests: ' + offsite.join(', '));
 });
 await check('plan so101 works without storage', '/plan/so101/', async p => {
+  await planReady(p);
   await p.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); });
   await p.reload(); await p.waitForSelector('#plan[data-ready="1"]');
   await p.check('input[name=robot][value=pair]');
